@@ -7,8 +7,8 @@ from idleonwikibot.models.world_3.worship.worship_trial import WorshipTrial
 from idleonwikibot.models.world_3.worship.worship_wave import WorshipWave
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 from idleonwikibot.repos.world_3.worship.worship_totem_repo import WorshipTotemRepo
 from idleonwikibot.repos.world_3.worship.worship_wave_repo import WorshipWaveRepo

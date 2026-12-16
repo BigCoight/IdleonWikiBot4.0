@@ -16,7 +16,7 @@
   scales by the character's own efficiency is drawn at the factor's low bound,
   with a generated note (``blessingNote``, :func:`core.bonuses.text_effect.scaled`).
 - **God Ranks** (`GodRankTermRepo`): every bonus a rule scales by God Rank, in
-  the code's order. Each is named through the bonus flow (``grant_entries``:
+  the code's order. Each is named through the bonus flow (``StatFeeds``:
   its name, system, page and the game's text); one the flow names nowhere (a
   number in the rule) is Divinity's own. ``stat`` is the stat the rule
   computes, ``form`` ``times`` (so much per rank) or ``power`` (a factor per
@@ -60,9 +60,10 @@ from idleonwikibot.repos.world_5.divinity.god_rank_term_repo import (
 )
 from idleonwikibot.repos.world_5.divinity.minor_link_repo import MinorLinkRepo
 from idleonwikibot.repos.world_5.divinity.polytheism_repo import PolytheismRepo
-from idleonwikibot.subjects._core.bonus_entries import grant_entries
+from idleonwikibot.subjects._core.bonus_shown import FeedShown
 from idleonwikibot.subjects.world_5.divinity.minor_link import MinorLinkCalculator
 from idleonwikibot.subjects.world_5.divinity.polytheism import PolytheismCalculator
+from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 
 #: The rule that raises every blessing's max level past its base.
 BLESSING_MAX = "Divinity.BlessingMaxLV"
@@ -105,7 +106,8 @@ def god_rank_rows(source: Source) -> list[dict[str, Any]]:
     rows: list[dict[str, Any]] = []
     for term in source.repo(GodRankTermRepo).as_list:
         stat = stats.get(stat_of(term))
-        named = grant_entries(source, stat).get(flow_term(term)) if stat is not None else None
+        feed = source.repo(bonus_views.StatFeeds).feed(stat_of(term), flow_term(term))
+        named = FeedShown.of(feed.bonus, source, name=feed.name, item=feed.item).published(source.item_name) if feed is not None else None
         row: dict[str, Any] = {"order": len(rows) + 1, "stat": stat.name if stat is not None else None,
                                "form": term.form, "past": term.past}
         if named is not None:
@@ -114,8 +116,7 @@ def god_rank_rows(source: Source) -> list[dict[str, Any]]:
         if number or _owned(flow_term(term)):
             row["perRank"] = (float(term.by) if number else 1) * float(term.scale)
         if stat_of(term) == BLESSING:
-            reached = [god for at, god in enumerate(gods) if at not in term.unless]
-            row["gods"] = reached
+            row["gods"] = [god for at, god in enumerate(gods) if at not in term.unless]
             skipped = [god for at, god in enumerate(gods) if at in term.unless]
             if skipped and named is not None and "all" in str(named.get("text", "")).lower():
                 row["note"] = (f"The game's text says all Divinity gods; its code applies this to every god's "

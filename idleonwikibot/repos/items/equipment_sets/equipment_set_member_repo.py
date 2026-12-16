@@ -9,9 +9,9 @@ from idleonwikibot.models._core.plain_values import TextRows
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The section lists a set's members in three groups, in this order, and writes
 #: ``none`` where a set has none of that kind. Amarok is four pieces of armour
@@ -50,7 +50,7 @@ class EquipmentSetMemberRepo(Repository[ItemSet]):
     the item alone cannot address a row.
     """
 
-    sets = KeyedSection(TextRows, "EquipmentSets")
+    sets = Section(TextRows, "EquipmentSets", keyed=True)
     place = Place("Equipment Sets")
     #: The keys are pairs rather than item ids, so `names_from` has nothing to
     #: resolve; `ItemSet.display_name` is filled from the item where a caller

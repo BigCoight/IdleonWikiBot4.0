@@ -10,11 +10,11 @@ from __future__ import annotations
 
 from typing import Self
 
-from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.rule_price import RulePick
 from idleonwikibot.models.general.maps.map_station import MapStation
+from idleonwikibot.views.picture_index import PictureIndex
 
 
 class StationPicture(Shown[MapStation]):
@@ -23,8 +23,8 @@ class StationPicture(Shown[MapStation]):
     file: str = ""
 
     @classmethod
-    def of(cls, one: MapStation, source: Source) -> Self:
-        return cls(file=PictureIndex.for_version(source.version).of("MapStationRepo", one.key).file)
+    def of(cls, one: MapStation, source: Source, **given: object) -> Self:
+        return super().of(one, source, file=PictureIndex.for_version(source.version).of("MapStationRepo", one.key).file)
 
 
 class PortalPicture(Shown[RulePick]):
@@ -33,5 +33,5 @@ class PortalPicture(Shown[RulePick]):
     file: str = ""
 
     @classmethod
-    def of(cls, one: RulePick, source: Source) -> Self:
-        return cls(file=PictureIndex.for_version(source.version).of("PortalAnimationRepo", one.row).file)
+    def of(cls, one: RulePick, source: Source, **given: object) -> Self:
+        return super().of(one, source, file=PictureIndex.for_version(source.version).of("PortalAnimationRepo", one.row).file)

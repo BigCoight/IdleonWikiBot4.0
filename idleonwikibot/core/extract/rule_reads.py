@@ -297,6 +297,11 @@ class Bundle:
             call = f"{self.forwards[block]}.{key}"
         return self.branches.get(call)
 
+    def keyed(self, block: str) -> list[str]:
+        """Every branch of ``block``'s dispatch by its ``<Block>.<key>``: what a call with a key worked
+        out at run time may reach."""
+        return sorted(name for name in self.branches if name.partition(".")[0] == block and "." in name)
+
 
 _BUNDLES: dict[tuple[int, int], Bundle] = {}
 
@@ -368,9 +373,9 @@ def called_branches(
     """Every branch of ``calls``, and those they call, each as ``rule_of(branch)`` gives it.
 
     Returns:
-        The records by the name each call uses, and the calls no branch answers (a key worked out
-        at run time, a block the walker refuses, a function returning nothing); the runner refuses
-        those where it reaches one.
+        The records by the name each call uses, and the calls no branch answers (a block the walker
+        refuses, a function returning nothing); the runner refuses those where it reaches one. A call
+        whose key is worked out at run time stores every branch of its block's dispatch.
     """
     stored: dict[str, Json] = {}
     missing: list[str] = []
@@ -380,6 +385,9 @@ def called_branches(
         if call in stored or call in missing:
             continue
         branch = bundle.find(call)
+        if branch is None and "." not in call and bundle.keyed(call):
+            todo.extend(bundle.keyed(call))
+            continue
         try:
             record = None if branch is None else rule_of(branch)
         except FactNotFound:

@@ -32,7 +32,7 @@ from idleonwikibot.repos.world_7.jelly_operation.jelly_obstruction_repo import (
     JellyObstructionRepo,
 )
 from idleonwikibot.repos.world_7.jelly_operation.jelly_rules_facts import JellyRulesFacts
-from idleonwikibot.subjects.world_7.jelly_operation import jelly_operator
+from idleonwikibot.subjects.world_7 import jelly_operator
 
 JO = "q._customBlock_JellyOperation"
 DNSM = 'a.engine.getGameAttribute("DNSM")'

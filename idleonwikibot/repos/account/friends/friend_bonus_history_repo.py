@@ -9,6 +9,7 @@ from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
 from idleonwikibot.models.account.friends.friend_bonus_era import FriendBonusEra
+from idleonwikibot.models.account.friends.friend_bonuses_record import FriendBonusesRecord
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.history_runs import runs, stored
@@ -33,7 +34,6 @@ class FriendBonusHistoryRepo(Repository[FriendBonusEra]):
     def build(self) -> None:
         own = self.version.fact_records().get(FRIEND_BONUSES.name)
         root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
-        for first, last, day, record in runs(stored(self, history.FRIEND_BONUSES_FILE, root, own)):
-            if record is None:
-                continue
-            self.add(first, FriendBonusEra(first=first, last=last, published=day, record=record))
+        for run in runs(stored(self, history.FRIEND_BONUSES_FILE, root, own, FriendBonusesRecord)):
+            if run.value is not None:
+                self.add(run.first, FriendBonusEra.from_record(run, record=run.value))

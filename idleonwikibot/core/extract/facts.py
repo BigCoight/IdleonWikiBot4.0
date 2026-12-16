@@ -35,10 +35,8 @@ from pydantic import BaseModel, ValidationError
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.errors import ExtractionError, FactNotFound
-from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition, find_definitions
-from idleonwikibot.core.extract.values import json_of
 from idleonwikibot.overrides.constants import bot_parameter
 
 #: How a refusal shows what it matched: characters of each match, and how many matches.
@@ -139,19 +137,6 @@ class Fact[M: BaseModel]:
             ) from error
 
 
-def as_record(model: BaseModel) -> dict[str, Json]:
-    """``model`` as the plain record it was read from: the keys it was given,
-    spelled as the export spells them, and nothing it was not given.
-
-    For a repository that hands a record, or part of one, to an exported model
-    that validates the same keys. Passing the record model itself would be
-    refused: pydantic validates a model field from a dict, not from an instance
-    of another model.
-    """
-    found: dict[str, Evaluated] = model.model_dump(by_alias=True, exclude_unset=True)
-    return {name: json_of(value) for name, value in found.items()}
-
-
 #: What a reader's answer is remembered by: what it asked, then the node's kind and byte span.
 type MemoryKey = tuple[str | int, ...]
 
@@ -246,10 +231,10 @@ def _body_length(definition: Definition) -> int:
     return definition.body.end_byte - definition.body.start_byte
 
 
-def read_facts(
+def read_facts[M: BaseModel](
     tree: Tree,
     source: bytes,
-    facts: tuple[Fact[BaseModel], ...],
+    facts: tuple[Fact[M], ...],
     seconds: dict[str, float] | None = None,
 ) -> tuple[dict[str, Record], dict[str, str]]:
     """Read every fact, keeping what failed apart from what did not.
@@ -290,7 +275,7 @@ def read_facts(
 RETIRED = "retired in "
 
 
-def retired(fact: Fact[BaseModel], why: str) -> str:
+def retired[M: BaseModel](fact: Fact[M], why: str) -> str:
     """``why`` as recorded: a retired fact's refusal says so first."""
     return why if fact.retired_in is None else f"{RETIRED}{fact.retired_in}: the game removed this rule ({why})"
 

@@ -34,9 +34,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.world_2.alchemy.alchemy_bubbles.alchemy_bubble_repo import (
         AlchemyBubbleRepo,
     )
-    from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-        ArcadeBucketDrawRepo,
-    )
+    from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
     from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
@@ -194,19 +192,20 @@ def code_grants(
             )
 
 
-def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, draws: ArcadeBucketDrawRepo | None, found: Found) -> None:
+def arcade(odds: ArcadeOddsRepo, grants: ArcadeGrantFacts, buckets_held: ArcadeBucketRepo | None, found: Found) -> None:
     """Every item an Arcade ball can win, at its odds per ball launched.
 
     `ArcadeOddsRepo` holds a row per reward, split per item where the reward
     is one of several; a reward of one item is that item. A reward that gives
     no item (balls, currencies, a portal) has no source. The source is named
-    after the buckets that grant it (`ArcadeBucketDrawRepo`'s names, the
+    after the buckets that grant it (`ArcadeBucketRepo`'s names, the
     wiki's: the game names none), in the buckets' order.
     """
     buckets: dict[str, list[str]] = {}
-    for draw in draws.as_list if draws is not None else []:
-        if draw.bucket and draw.bucket not in buckets.setdefault(draw.reward, []):
-            buckets[draw.reward].append(draw.bucket)
+    for bucket in buckets_held.as_list if buckets_held is not None else []:
+        for reward in bucket.rewards:
+            if bucket.name and bucket.name not in buckets.setdefault(reward.reward, []):
+                buckets[reward.reward].append(bucket.name)
     for row in odds.as_list:
         named = ", ".join(buckets.get(str(row.reward), []))
         grant = grants.get(str(row.reward))

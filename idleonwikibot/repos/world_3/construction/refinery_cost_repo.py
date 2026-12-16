@@ -7,9 +7,9 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_3.construction.refinery_cost import RefineryCost
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Columns 0-5 are item names; the quantity for column N is at N + OFFSET.
 SLOTS = section_column(6)

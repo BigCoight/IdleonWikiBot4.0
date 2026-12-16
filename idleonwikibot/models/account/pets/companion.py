@@ -7,8 +7,16 @@ from typing import Self
 from pydantic import model_validator
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, without_marks
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
+from idleonwikibot.models._core.term_row import WordsInDesc
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    Numeric,
+    ShippedName,
+    spaced,
+)
 
 #: What the game writes in the upgrade's price column for a companion it does
 #: not sell an upgrade for. Measured on 1.20: **87 of the 169 companions carry
@@ -19,8 +27,12 @@ from idleonwikibot.models._core.types import Count, DisplayText, Numeric, Shippe
 #: what a consumer would otherwise put on a page.
 NO_UPGRADE = 9999
 
+#: What the game writes as a companion's bonus for a row it has not released: the developer's own
+#: sentence, carried by 81 of the 175 rows on 1.25.
+SHELVED = "Not officially in the game and may never be"
 
-class Companion(Model):
+
+class Companion(Model, WordsInDesc):
     """One row of the game's CompanionDB data.
 
     ``id`` is the monster's registration key, **not text a player ever sees**.
@@ -51,10 +63,8 @@ class Companion(Model):
     large_sprite_offset_y: Count = column(4)
     #: How far across the companion's sprite is drawn from its anchor.
     sprite_offset_x: Count = column(5)
-    #: What recycling a spare copy returns, in Pet Crystals. Confirmed against
-    #: the wiki's own table -- 2000 for King Doot, 450 for Rift Slug, 150 for
-    #: Dedotated Ram and Crystal Custard -- and it falls with the rarity band,
-    #: which is what the wiki colours its rows by.
+    #: What recycling a spare copy returns, in Pet Crystals: 2000 for King Doot, 450 for Rift Slug,
+    #: 150 for Dedotated Ram and Crystal Custard. It falls with the rarity band.
     recycle_crystals: Count = column(6)
     #: What the companion is worth in a pet tournament. The game's own name:
     #: `_customBlock_Stuff2("PetTournyPOW", row, upgraded)` reads this column
@@ -87,14 +97,12 @@ class Companion(Model):
     pool: Count | None = None
     #: What that pool is called -- `Legacy`, `Fallen Spirits`, `Shallow Waters`,
     #: `Exclusive Pets`, `Spectacular Pets`. **The game names none of them**;
-    #: the names are the wiki's own, written in
-    #: `overrides/names/companion_groups.toml` and already what
-    #: `{{CompanionTable|group=...}}` is called by. Empty for a companion in no
+    #: the names are written in `overrides/names/companion_groups.toml`. Empty for a companion in no
     #: pool. Carried on the row rather than left as a join, so a page can file
     #: a companion under its banner without holding the pool table as well.
     group: str = ""
     #: Which rarity band inside a pulled pool, counting from the rarest, or
-    #: None where the group has no bands. The wiki's row colour is this.
+    #: None where the group has no bands.
     band: Count | None = None
     #: The Gem Shop bundle that sells it, where one does.
     bundle: str = ""
@@ -103,6 +111,9 @@ class Companion(Model):
     #: no pulled pool is not pulled at all, and the pool the game is not
     #: running has no odds it computes. A number here would claim otherwise.
     chances: list[float] = []
+    #: Whether the game has released it: false where its bonus is :data:`SHELVED`, a row nobody can obtain
+    #: (set from ``desc`` as the row is read).
+    released: bool = True
 
     #: The companion's shipped name. Companions are monsters, so this comes
     #: from the monster table: `slimeB` is `Glunko The Massive`. Six of them
@@ -150,7 +161,27 @@ class Companion(Model):
         if self.upgrade_cost == NO_UPGRADE:
             for name in ("upgrade_cost", "tournament_power_plus", "desc2", "bonus2"):
                 object.__setattr__(self, name, None)
+        object.__setattr__(self, "released", spaced(self.desc) != SHELVED)
         return self
 
     def render(self) -> str:
         return str(self.id)
+
+    @property
+    def shown_name(self) -> str:
+        """Its shipped name, else its internal name."""
+        return str(self.display_name or self.id)
+
+    def derived(self) -> dict[str, object]:
+        """Its name, and its two effects as a reader sees them.
+
+        **The brace is the game's plus**: it writes ``{5% All Skill Efficiency`` where a reader sees
+        ``+5%``, the number already in the string (23 of the 26 rows starting with one agree with
+        ``bonus``), so it is not a slot to fill. No companion string holds ``}``.
+        """
+        return {"name": self.shown_name, "effect": str(self.desc).replace("{", "+"),
+                "effect_upgraded": None if self.desc2 is None else str(self.desc2).replace("{", "+")}
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A companion's bonus, its display mark dropped."""
+        return BonusFace(name=self.display_name, text=without_marks(text, "{"))

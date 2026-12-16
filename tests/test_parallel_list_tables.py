@@ -11,7 +11,13 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from idleonwikibot.models.world_6.sneaking.sneaking_item import SneakingHat
+from idleonwikibot.models.world_6.sneaking.sneaking_item import (
+    SneakingCharm,
+    SneakingGemstone,
+    SneakingHandItem,
+    SneakingHat,
+    SneakingItem,
+)
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.enemies.deathnote.death_note_monster_repo import (
     DeathNoteMonsterRepo,
@@ -25,7 +31,7 @@ from idleonwikibot.repos.world_2.obols.obol_rarity_repo import ObolRarityRepo
 from idleonwikibot.repos.world_4.rift.rift_bonus_repo import RiftBonusRepo
 from idleonwikibot.repos.world_4.rift.rift_monster_repo import RiftMonsterRepo
 from idleonwikibot.repos.world_4.rift.rift_task_repo import RiftTaskRepo
-from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo import (
+from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrade_repo import (
     CosmoUpgradeRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
@@ -51,6 +57,12 @@ def rift(**replace: object) -> list[object]:
     lists.update(replace)
     return list(lists.values())
 
+
+
+def _kind[T: SneakingItem](item: SneakingItem, kind: type[T]) -> T:
+    """``item`` as the kind of ninja item its row reads as."""
+    assert isinstance(item, kind)
+    return item
 
 def test_a_task_carries_every_level_that_runs_it(tmp_build: BuildVersion) -> None:
     # The fifth list is the only place the game states which task a rift level
@@ -159,8 +171,8 @@ def test_a_five_wide_ninja_row_is_read_rather_than_refused(
     )
 
     assert isinstance(items.require("NjItem0"), SneakingHat)
-    assert items.require("NjItem0").description == "A basic hat"
-    assert items.require("NjTr0").growth == 13
+    assert _kind(items.require("NjItem0"), SneakingHat).description == "A basic hat"
+    assert _kind(items.require("NjTr0"), SneakingCharm).growth == 13
 
 
 def test_each_ninja_kind_reads_its_own_columns(tmp_build: BuildVersion) -> None:
@@ -178,11 +190,11 @@ def test_each_ninja_kind_reads_its_own_columns(tmp_build: BuildVersion) -> None:
         )
     )
 
-    assert items.require("NjItem0").description == "A basic hat"
-    assert items.require("NjGl0").hand_kind == 0
-    assert items.require("NjWep0").hand_kind == 1
-    assert items.require("NjWep0").base_value == 10
-    assert items.require("NjGem0").scale == 10000
+    assert _kind(items.require("NjItem0"), SneakingHat).description == "A basic hat"
+    assert _kind(items.require("NjGl0"), SneakingHandItem).hand_kind == 0
+    assert _kind(items.require("NjWep0"), SneakingHandItem).hand_kind == 1
+    assert _kind(items.require("NjWep0"), SneakingHandItem).base_value == 10
+    assert _kind(items.require("NjGem0"), SneakingGemstone).scale == 10000
 
 
 def test_a_ninja_kind_the_game_adds_is_a_problem_not_a_base_row(

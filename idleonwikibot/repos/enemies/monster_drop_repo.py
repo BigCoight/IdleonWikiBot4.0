@@ -11,10 +11,10 @@ from idleonwikibot.models.enemies.enemy_rules import NinjaHatRule
 from idleonwikibot.models.enemies.enemy_table import EnemyTable
 from idleonwikibot.models.enemies.numbers import positional
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import bosses, difficulties, drop_inserts
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
     TaskShopUpgradeRepo,
 )
@@ -44,7 +44,7 @@ class MonsterDropRepo(Repository[EnemyTable]):
     merit-gated items at the end, at merit level 1.
     """
 
-    drops_of = KeyedSection(TextRows, "MonsterDrops")
+    drops_of = Section(TextRows, "MonsterDrops", keyed=True)
     columns_from = "MonsterDrops"
     place = Place("Enemies")
     names_from = NameSource.MONSTER

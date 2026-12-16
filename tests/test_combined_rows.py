@@ -7,7 +7,9 @@ import pytest
 from idleonwikibot.models.account.guild_bonuses.guild_bonus import (
     GuildBonus as GuildBonusModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join, combined_repositories
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.combined_captures import combined_repositories
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus_repo import GuildBonusRepo
 from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
     GuildBonusScreenRepo,
@@ -29,6 +31,7 @@ def test_a_row_lacking_a_joined_field_is_refused() -> None:
         class _Short(Combined[_ShortRow]):
             primary = GuildBonusRepo
             joins = (Join(GuildBonusScreenRepo, to="position", drop=("index",)),)
+        assert _Short.primary is GuildBonusRepo
 
 
 def test_a_joined_field_typed_otherwise_than_its_source_is_refused() -> None:
@@ -36,6 +39,7 @@ def test_a_joined_field_typed_otherwise_than_its_source_is_refused() -> None:
         class _Wrong(Combined[_WrongRow]):
             primary = GuildBonusRepo
             joins = (Join(GuildBonusScreenRepo, to="position", drop=("index",)),)
+        assert _Wrong.primary is GuildBonusRepo
 
 
 def test_every_combined_repository_declares_its_row_beside_it() -> None:

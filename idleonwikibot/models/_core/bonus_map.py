@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedById, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class BonusMap(Model):
+class BonusMap(Model, KeyedById, WordsInBonus):
     """One entry of an id-to-bonus table.
 
     Three sections share this shape exactly -- `IDforCardBonus`,

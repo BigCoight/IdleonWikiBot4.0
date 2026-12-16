@@ -39,14 +39,15 @@ from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.wiki import files, new_art
+from idleonwikibot.core.wiki.asset_files import game_hashes
 from idleonwikibot.core.wiki.client import Refused, Wiki, WikiError
-from idleonwikibot.core.wiki.picture_index import PictureIndex, game_hashes, rules
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
+from idleonwikibot.core.wiki.wiki_file_list import wiki_files
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo
+from idleonwikibot.views.picture_index import PictureIndex, rules
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -205,8 +206,8 @@ def _new_art(wiki: Wiki, images: files.ImageIndex, label: str, sections: Path,
     """The build's new pictures the wiki lacks: each under its kind's name, or held with the reason."""
     assets = Source.for_version(Version(label, sections)).repo(AssetRepo)
     found = new_art.judge(
-        new_art.arrivals(label, exported), dict(assets.items()), game_hashes(images.root),
-        WikiFiles.from_wiki(wiki), PictureIndex.load(label, exported), rules(),
+        new_art.arrivals(label, exported), dict(assets.items()), game_hashes(label, exported),
+        wiki_files(wiki), PictureIndex.load(label, exported), rules(),
         override_file(RowPicturesFile).new_art,
     )
     for problem in found.problems:

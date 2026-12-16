@@ -1,61 +1,30 @@
-"""``Module:Vendors/data.json``: what each shop sells, for how much, and how many a day.
-
-- **Shops** (`VendorRepo`, `MapNameRepo`): the nine shops in the game's order,
-  each named by the map it stands on.
-- **Prices** (`VendorPriceFacts`, `ItemRepo`): ``BuyPrice`` in the game's code,
-  ``4 × sell price``, before the price bribe takes its share off.
-- **Stock**: ``ShopQTY``, the daily stock before ``ShopQtyBonus``.
-
-``Module:Vendors`` lays it out: a picker of the shops' vendors, and a section
-per shop.
-"""
+"""``Module:Vendors/data.json``: what each shop sells, for how much, and how many a day, slot by slot
+(`VendorSlotRepo`), with the wiki's picture of the shop's vendor; ``Module:Vendors`` lays it out, a picker of
+the shops' vendors and a section per shop."""
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
-from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.repos.items.vendors.vendor_price_facts import ONLY, VendorPriceFacts
-from idleonwikibot.repos.items.vendors.vendor_repo import VendorRepo
-
-#: The wiki's pictures of each shop's vendor, where the file is not
-#: ``<shop> Vendor.gif``.
-VENDOR_FILES = {"Blunder Hills": "Blunder Hills Vend.gif", "YumYum Grotto": "Yum Yum Grotto Vendor.gif"}
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models.overrides.wiki.vendor_pictures import VendorPicturesFile
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos.items.vendors import index as vendors
 
 
-def vendor_file(shop: str) -> str:
-    """The wiki's picture of a shop's vendor."""
-    return VENDOR_FILES.get(shop, f"{shop} Vendor.gif")
+class VendorPictured(d.Shown[vendors.VendorSlot]):
+    """A slot with the wiki's file of its shop's vendor (``vendor_pictures.toml``)."""
+
+    vendor_file: str
+
+    @classmethod
+    def of(cls, one: vendors.VendorSlot, source: Source, **given: object) -> VendorPictured:
+        return super().of(one, source, vendor_file=override_file(VendorPicturesFile).file_of(one.shop))
 
 
-class Vendors(Subject):
-    """Each shop's stock: a section per shop, a row per item in the shop's order."""
+class Vendors(d.Subject):
+    """Each shop's stock: a row per item in the shop's order."""
 
-    place = Place("Vendors")
+    place = d.Place("Vendors")
 
-    # Data only: Module:Vendors lays it out (a section per shop, with a picker).
-    shop = Table("shop_rows", key="slot", notes=False, pictures=("vendor_file",))
-
-    def shop_rows(self) -> list[dict[str, Any]]:
-        maps = self.source.repo(MapNameRepo).as_list
-        items = self.source.repo(ItemRepo)
-        rule = self.source.repo(VendorPriceFacts).by_key.get(ONLY)
-        rows = []
-        for shop in self.source.repo(VendorRepo).as_list:
-            name = str(maps[int(shop.map_index)].name)
-            for number, stocked in enumerate(shop.stock, start=1):
-                item = items.get(stocked.item)
-                sell = getattr(item.specific, "sell_price", None) if item and item.specific else None
-                rows.append({
-                    "slot": f"{name} {number}",
-                    "shop": name,
-                    "vendor_file": vendor_file(name),
-                    "number": number,
-                    "item": self.source.item_name(stocked.item),
-                    "price": None if rule is None or sell is None else rule.multiplier * float(sell),
-                    "stock": int(stocked.quantity),
-                })
-        return rows
+    shop = d.Table(vendors.VendorSlotRepo, key="slot", row=VendorPictured, notes=False, pictures=("vendor_file",),
+                   names={"vendor_file": "vendor_file"})

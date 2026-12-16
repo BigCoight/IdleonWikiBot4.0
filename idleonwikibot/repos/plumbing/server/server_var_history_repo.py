@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models.plumbing.server.server_var_reading import ServerVarReading
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The section the server pass writes the readings as.
 HISTORY = "_server_vars_history"

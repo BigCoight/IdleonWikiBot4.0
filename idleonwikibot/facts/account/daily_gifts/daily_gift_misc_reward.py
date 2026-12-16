@@ -18,7 +18,9 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.holes import Chance, Int, Number, Text
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.currency import Currency
 from idleonwikibot.models._core.types import ItemId
+from idleonwikibot.models.account.daily_gifts.daily_gift_rows import DailyGiftMiscDraw
 from idleonwikibot.repos._core.places import Place
 
 
@@ -34,6 +36,12 @@ class DailyGiftMiscReward(Model):
     second_least: int
     second_most: int
     second_counter: int
+
+    def drawn(self, second: Currency) -> DailyGiftMiscDraw:
+        """The reward's two outcomes, ``second`` the currency its counter names."""
+        return DailyGiftMiscDraw(chance=self.chance, first=Currency(item=self.first), first_least=self.first_least,
+                                 first_most=self.first_most, second=second, second_least=self.second_least,
+                                 second_most=self.second_most)
 
 
 def _drawn(item: str, then: str) -> str:

@@ -17,8 +17,8 @@ from idleonwikibot.models.world_4.breeding.breeding_territory_enemy import (
 )
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The column after the five enemy groups.
 X1 = section_column(20)

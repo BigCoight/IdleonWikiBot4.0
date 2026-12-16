@@ -24,6 +24,7 @@ sum it names. A branch that returns nothing is refused.
 
 from __future__ import annotations
 
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -34,7 +35,12 @@ from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import Block, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
-from idleonwikibot.core.logic.dispatch import Branch, scan
+from idleonwikibot.core.logic.dispatch import (
+    Branch,
+    returns_a_value,
+    scan,
+    whole_function,
+)
 from idleonwikibot.facts._core.rules import Rules
 
 if TYPE_CHECKING:
@@ -89,8 +95,9 @@ def branch_node(body: Node, source: bytes, key: str) -> Node:
     return find_branch(body, source, key).body
 
 
-def find_branch(body: Node, source: bytes, key: str) -> Branch:
-    """The branch ``key`` of the dispatch function ``body`` belongs to.
+def find_branch(body: Node, source: bytes, key: str, block: str = "") -> Branch:
+    """The branch ``key`` of the dispatch function ``body`` belongs to; a function that is no dispatch is
+    one branch, keyed by its ``block``.
 
     Raises:
         FactNotFound: If no branch has that key.
@@ -100,13 +107,16 @@ def find_branch(body: Node, source: bytes, key: str) -> Branch:
     if parameters is None:
         raise FactNotFound("the block's body is not a function's")
     definition = Definition(
-        name="",
+        name=block,
         owner="",
         body=body,
         parameters=tuple(text_of(one, source) for one in parameters.named_children),
         offset=body.start_byte,
     )
-    for branch in scan(definition, source).taken:
+    taken = scan(definition, source).taken
+    if not taken and block and returns_a_value(body):
+        taken = [whole_function(definition)]
+    for branch in taken:
         if branch.key == key:
             return branch
     raise FactNotFound(f"no branch {key!r}")
@@ -131,7 +141,9 @@ def rules_fact(
     Args:
         page_inputs: Per key, the terms a page sets rather than the game, by the name the page
             calls them (``{"Cost_FountainUPG": {"L": "Holes[31][t][i]"}}``: the upgrade's level is
-            the page's ``L``). A declared term the rule no longer reads refuses the fact.
+            the page's ``L``). A term may be one a branch of this fact the rule calls reads, in that
+            branch's own names (``TomePTS`` reads ``DNSM.h.TomeQTY[t]`` through ``TomePCT``). A
+            declared term no branch reaching it reads refuses the fact.
         place: The system whose code the branches are (:attr:`Fact.place`).
     """
 
@@ -155,16 +167,43 @@ class RulesRead:
 
     def __call__(self, body: Node, source: bytes) -> Record:
         rules: dict[str, Json] = {}
-        for branch in self.branches(body, source):
-            found = rule_reads.branch_reads(branch)
-            rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": found.record()}
-            checked_inputs(branch.key, self.page_inputs, found, rule)
+        branches = self.branches(body, source)
+        reads: dict[str, rule_reads.Reads] = {}
+        for branch in branches:
+            reads[branch.key] = rule_reads.branch_reads(branch)
+        for branch in branches:
+            rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": reads[branch.key].record()}
+            self._check_inputs(branch.key, self._reached(branch.key, reads), rule)
             rules[branch.key] = rule
         return {"block": self.block, "rules": rules}
 
+    def _reached(self, key: str, reads: Mapping[str, rule_reads.Reads]) -> set[str]:
+        """The terms the branch ``key`` reads, with those of the fact's own branches it calls, and theirs."""
+        terms: set[str] = set()
+        todo: list[str] = [key]
+        seen: set[str] = set()
+        while todo:
+            one = todo.pop()
+            if one in seen or one not in reads:
+                continue
+            seen.add(one)
+            terms |= reads[one].terms
+            todo.extend(call.removeprefix(f"{self.block}.") for call in reads[one].calls)
+        return terms
+
     def set_by_page(self, key: str) -> set[str]:
         """The terms a page sets for the branch ``key``."""
-        return set_by_page(self.page_inputs, key)
+        return {term for at, _name, term in self.page_inputs if at == key}
+
+    def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json]) -> None:
+        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads."""
+        inputs = {name: term for at, name, term in self.page_inputs if at == key}
+        unread = sorted(term for term in inputs.values() if term not in terms)
+        if unread:
+            raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
+        if inputs:
+            stored: dict[str, Json] = {**inputs}
+            rule["page_inputs"] = stored
 
     def branches(self, body: Node, source: bytes) -> list[Branch]:
         """Each branch the fact captures, in the order of ``keys``.
@@ -172,7 +211,7 @@ class RulesRead:
         Raises:
             FactNotFound: If a key has no branch.
         """
-        return [find_branch(body, source, key) for key in self.keys]
+        return [find_branch(body, source, key, self.block) for key in self.keys]
 
 
 def checked_inputs(
@@ -195,3 +234,9 @@ def checked_inputs(
 def set_by_page(declared: tuple[tuple[str, str, str], ...], key: str) -> set[str]:
     """The terms a page sets for the rule ``key``, of the ``(key, page input, term)`` ``declared``."""
     return {term for at, _name, term in declared if at == key}
+
+
+def function_body(statements: Sequence[str], expression: str | None) -> str:
+    """A rule's statements and expression joined as the bundle runs them, as one function's source."""
+    returned = [] if expression is None else [f"return {expression}"]
+    return "function _(){" + ";".join([*statements, *returned]) + "}"

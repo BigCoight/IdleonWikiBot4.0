@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.enemies.deathnote.death_note_mob import DeathNoteMob
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The first world the section covers. Its list 0 is world 1, so the position in
 #: the section is one less than the world it belongs to.

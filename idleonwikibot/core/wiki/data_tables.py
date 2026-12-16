@@ -40,7 +40,9 @@ def filled_by_data_page() -> dict[str, set[str]]:
     """Which Cargo tables each data page fills, followed through its module.
 
     Only the modules kept in `wiki/` that call a store template appear; a
-    subject whose module only draws fills nothing and is absent.
+    subject whose module only draws fills nothing and is absent, and so is a
+    module that reads no data page of its own (one whose stores the item pages
+    fill, a call per source).
     """
     by_store = tables_by_store()
     found: dict[str, set[str]] = {}
@@ -52,7 +54,15 @@ def filled_by_data_page() -> dict[str, set[str]]:
         if not stores:
             continue
         subject = page.title.split(":", 1)[1]
+        if not _reads_its_data_page(page.text, subject):
+            continue
         found[f"Module:{subject}/data.json"] = {
             by_store[one] for one in stores if one in by_store
         }
     return found
+
+
+def _reads_its_data_page(text: str, subject: str) -> bool:
+    """Whether a module's source loads ``Module:<subject>/data.json``: by its title, or by the subject's name
+    handed to ``Module:GameTable`` (``T.rows('Talent', ...)``)."""
+    return f"{subject}/data.json" in text or re.search(rf"""T\.\w+\(\s*['"]{re.escape(subject)}['"]""", text) is not None

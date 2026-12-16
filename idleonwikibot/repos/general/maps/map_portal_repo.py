@@ -14,8 +14,8 @@ from idleonwikibot.models.general.maps.map_info import MapInfo
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.overrides.constants.general.maps import LABEL_WIDTH
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Lists in a `MapDetails` row: the portal requirements, then a list whose first
 #: value is the crowd limit, then the map's label position on the world map.

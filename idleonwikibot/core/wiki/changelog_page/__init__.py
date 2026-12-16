@@ -35,7 +35,7 @@ template. On top of that:
 - ``[readable.<Repo>]`` renames or hides a field, names the field a row is
   called by where its key is an index, and says what a name's ``{`` stands for
   where no curve does (``fill``, a mission's requirement);
-- a row carries its picture where the wiki holds one (:mod:`wiki.picture_index`).
+- a row carries its picture where the wiki holds one (:mod:`views.picture_index`).
 
 An unlisted bare number is an amount and goes through ``{{Numdisplay}}``; a field
 whose name says it is a chance or a rate and that ``number_templates.toml`` does

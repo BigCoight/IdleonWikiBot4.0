@@ -7,9 +7,9 @@ from idleonwikibot.models.world_3.trapping.trap_box import TrapBox, TrapBoxTime
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_3.trapping import EXPERIENCE, SHINY
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Columns of a `TrapBoxInfo` row.
 TIME = section_column(0)
@@ -30,7 +30,7 @@ class TrappingTrapBoxRepo(Repository[TrapBox]):
     something to file each set under, not because the game uses them.
     """
 
-    boxes = GroupedSection(Figures, "TrapBoxInfo")
+    boxes = Section(Figures, "TrapBoxInfo", grouped=True)
     place = Place("Trapping")
     names_from = NameSource.ITEM
 

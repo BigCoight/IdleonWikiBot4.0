@@ -7,9 +7,10 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.wiki.curves import curve
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.world_7.research.research import grid
+from idleonwikibot.subjects.world_7.research import grid
 
 
 @pytest.fixture(scope="module")
@@ -32,9 +33,9 @@ def test_marks_keep_the_curves_they_are_filled_with(squares: dict[int, dict[str,
     # `|` the level and `$` the square's own number per level.
     smart = squares[31]
     assert "up to +$." in smart["text"] and "+{% Research EXP Gain" in smart["text"]
-    assert (smart["curve"], smart["dollar"]) == ({"kind": "add", "per": 5}, {"kind": "add", "per": 25})
+    assert (smart["curve"], smart["dollar"]) == (curve("add", per=5), curve("add", per=25))
     assert "gives }x Gaming Bit Multi" in squares[87]["text"]
-    assert squares[87]["curve"] == {"kind": "add", "per": 200}
+    assert squares[87]["curve"] == curve("add", per=200)
     assert squares[50]["text"].startswith("Get +| extra Research PTS")
     assert all("curve" in one for one in squares.values())
     assert [number for number, one in squares.items() if "$" in one["text"]] ==         [number for number, one in squares.items() if "dollar" in one]

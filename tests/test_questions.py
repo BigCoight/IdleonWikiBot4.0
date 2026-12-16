@@ -35,7 +35,7 @@ def project(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Iterator[Path]:
     # word only this project uses to reach somebody outside it.
     fake_overrides = build_overrides(
         tmp_path,
-        copy=("section_indexes", "save_containers", "written_questions"),
+        copy=("section_indexes", "save_indexes", "save_containers", "places", "written_questions"),
     )
     monkeypatch.setattr("idleonwikibot.repos._core.overrides.loader.OVERRIDES_DIR", fake_overrides)
     # Three roots, not one: `generated/` is a sibling of the documents, not a

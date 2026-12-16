@@ -21,8 +21,7 @@ class JellyPlot(Model):
 
     class Meta:
         match_on = "number"
-        title = "number"
-        hide = ("number",)
+        hide = ("number", "first_slot")
 
     @property
     def slots(self) -> list[int]:

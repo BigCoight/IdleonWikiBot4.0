@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_2.arcade.arcade_reward import ArcadeReward
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ArcadeRewardRepo(Repository[ArcadeReward]):
@@ -17,11 +17,7 @@ class ArcadeRewardRepo(Repository[ArcadeReward]):
     would keep one of them.
     """
 
-    tiers = GroupedSection(ArcadeReward, "ArcadeRewardPossibilities", group="tier")
+    tiers = Section(ArcadeReward, "ArcadeRewardPossibilities", group="tier", grouped=True)
     place = Place("Arcade")
-
-    def build(self) -> None:
-        for tier in self.tiers:
-            for reward in tier.rows.values():
-                self.add(f"{tier.position}:{reward.id}", reward)
+    row_key = "{tier}:{id}"
 

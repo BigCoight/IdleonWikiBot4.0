@@ -10,8 +10,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.sneaking.beanstalk_food import BeanstalkFood
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.items.item_repo import ItemRepo
 
 RULE = "Beanstalk"

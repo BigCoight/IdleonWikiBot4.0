@@ -95,7 +95,7 @@ index = 33
 name = "Bravery_EnemyName"
 evidence = "rule"
 first = "DIRTY_NAPKIN"
-note = "read by bravery_enemy_repo"
+note = "read by bravery_script"
 
 [[entry]]
 section = "HolesInfo"
@@ -103,7 +103,7 @@ index = 34
 name = "BraveryEnemyLines"
 evidence = "content"
 first = "Eww_gross_who_knows_where_that_thing_has_been"
-note = "read by bravery_enemy_repo"
+note = "read by bravery_script"
 
 [[entry]]
 section = "HolesInfo"
@@ -111,7 +111,7 @@ index = 35
 name = "BraveryDefeatLines"
 evidence = "content"
 first = "So_you_as_well_have_an_undying_lust_for_battle,_I_wish_you_could've_fought_with_me_in_my_final_hour..."
-note = "read by bravery_line_repo"
+note = "read by bravery_script"
 
 [[entry]]
 section = "HolesInfo"
@@ -119,7 +119,7 @@ index = 36
 name = "BraveryFledLines"
 evidence = "content"
 first = "Maybe_when_I_was_younger,_before_I_came_to_understand_the_virtue_of_bravery..."
-note = "read by bravery_line_repo"
+note = "read by bravery_script"
 
 [[entry]]
 section = "HolesInfo"
@@ -247,7 +247,7 @@ index = 62
 name = "JusticeCases"
 evidence = "rule"
 first = "0|Can_I_has_{_coins_pwease?|c-1.h2|h-1|ch|coincheck"
-note = "read by justice_case_repo"
+note = "read by justice_cases"
 
 [[entry]]
 section = "HolesInfo"
@@ -255,7 +255,7 @@ index = 63
 name = "Justice_EnemyName"
 evidence = "rule"
 first = "Little_Timmy"
-note = "read by justice_case_repo"
+note = "read by justice_cases"
 
 [[entry]]
 section = "HolesInfo"

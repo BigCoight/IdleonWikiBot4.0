@@ -8,7 +8,7 @@ from collections.abc import Callable, Iterable, Mapping
 from idleonwikibot.core.export.parts import UNBUILT
 from idleonwikibot.core.logic.run_rule import REFUSED
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
-from idleonwikibot.repos._core.combined import holding_repositories
+from idleonwikibot.repos._core.combined_captures import holding_repositories
 
 #: A problem that means the repository's rows are not the game's: a code fact
 #: the extract stage could not read, a rule reading a value nothing binds, or

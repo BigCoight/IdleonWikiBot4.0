@@ -48,15 +48,14 @@ def layouts(built: Subject) -> dict[str, dict[str, Json]]:
         declared = built.declare(name, table)
         layout: dict[str, Json] = {SNAKE.get(key, key): value for key, value in declared.items() if key not in DATA}
         box = layout.get("at_level")
-        if isinstance(box, dict) and isinstance(outputs := box.get("outputs"), list):
-            filled: list[Json] = [[one[0], {"value": value_name(one[0])}, *one[2:]]
-                                  for one in outputs if isinstance(one, list) and one and isinstance(one[0], str)]
-            layout["at_level"] = {**box, "outputs": filled}
+        if isinstance(box, dict) and box:
+            outputs: list[Json] = [_reading_its_formula(one) for one in _items(box.get("outputs"))]
+            merged: dict[str, Json] = {**box, "outputs": outputs}
+            layout["at_level"] = merged
         # What the declaration works out from the rows is read from the values.
         values = declared.get("values")
-        computed: set[str] = set(values) if isinstance(values, dict) else set()
-        columns = layout.get("columns")
-        for column in columns if isinstance(columns, list) else []:
+        computed = values if isinstance(values, dict) else {}
+        for column in _items(layout.get("columns")):
             if not isinstance(column, dict):
                 continue
             if f"{column.get('id')}_head" in computed:
@@ -68,6 +67,18 @@ def layouts(built: Subject) -> dict[str, dict[str, Json]]:
                 layout[option] = {"value": option}
         out[name] = layout
     return out
+
+
+def _items(value: Json) -> list[Json]:
+    """A declaration's list, or none where it holds none."""
+    return value if isinstance(value, list) else []
+
+
+def _reading_its_formula(output: Json) -> Json:
+    """A box's output with its formula read from the table's values, by the output's name."""
+    if not isinstance(output, list) or not output or not isinstance(output[0], str):
+        return output
+    return [output[0], {"value": value_name(output[0])}, *output[2:]]
 
 
 def headings_from_data(table: Any) -> list[str]:

@@ -50,3 +50,12 @@ def test_a_bare_local_may_be_a_page_input() -> None:
     sites = {"Kill": (Name("_customBlock_TotalStats"), '$_ * TotalStats("D")')}
     fact = site_rules_fact("t", sites, "t", {"Kill": {"chance": "t"}}, place=())
     assert fact.validate(fact.read(parse(TWICE).root_node, TWICE)).rules["Kill"].page_inputs == {"chance": "t"}
+
+
+def test_a_page_input_on_a_local_is_read_as_the_build_names_the_local() -> None:
+    # The minifier names a site's locals afresh in each build: `d[1]` here is the `l[1]` declared.
+    renamed = TWICE.replace(b"var l=e;;)0==l[0]&&(l[1]=5*c.asNumber(l[1]))", b"var d=e;;)0==d[0]&&(d[1]=5*c.asNumber(d[1]))")
+    sites: dict[str, SiteRule] = {"Raised": SiteRule(Literal("X_Twice"), "5 * $_", alike=True)}
+    fact = site_rules_fact("t", sites, "t", {"Raised": {"base": "l[1]"}}, place=())
+    rule = fact.validate(fact.read(parse(renamed).root_node, renamed)).rules["Raised"]
+    assert (rule.expression, rule.page_inputs) == ("5*c.asNumber(d[1])", {"base": "d[1]"})

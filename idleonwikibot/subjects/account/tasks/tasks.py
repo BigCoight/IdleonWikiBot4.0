@@ -1,346 +1,142 @@
 """``Module:Tasks/data.json``: the task board, world by world.
 
-- **Tasks**: each world's eight tasks, a row per tier: the threshold, the
-  unlock points and the merits it gives (`TaskRepo`).
-- **Daily tasks**: the rows from position 8 on. The board's ninth slot shows
-  one of them at a time; each has one tier and gives no merits.
-- **Merit shop**: each world's purchases (`TaskShopUpgradeRepo`): the text, the
-  words its `}` takes (one per purchase), and the task a purchase needs with
-  the tier the first purchase needs (each one after needs one more).
-- **Unlocks**: the items and gems each unlock tier opens (`TaskUnlockRepo`),
-  the task trophies each unlock needs, and the unlocks each anvil tab needs.
+- **Tasks** (`TaskBoard`): each world's eight tasks, a row per tier: the threshold, the unlock points and the
+  merits it gives; a task counting a shop purchase, each tier's price and the price to it; a world's
+  achievement task, the achievements it counts.
+- **Daily tasks** (`TaskDailyRepo`): the rows from position 8 on. The board's ninth slot shows one of them at
+  a time; each has one tier and gives no merits.
+- **Merit shop** (`TaskShopListingRepo`): each world's purchases: the text, the words its ``}`` takes (one per
+  purchase), and the task a purchase needs with the tier the first purchase needs (each one after needs one
+  more).
+- **Unlocks** (`TaskUnlockTierRepo`): the items and gems each unlock tier opens; the task trophies each unlock
+  needs (`TaskTrophyRepo`) and the unlocks each anvil tab needs (`TaskTabRepo`).
 
-Every text is the game's own, marks and all; the tables fill them. The keys
-the unconverted ``Module:Tasks`` reads are published beside the declared
-tables until nothing reads them.
+Every text is the game's own, marks and all; the tables fill them.
 """
 
 from __future__ import annotations
 
-import math
-from typing import Any
-
-from idleonwikibot.core.wiki.asset_files import asset_file
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.curves import PerLevel, curve
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Notes, Subject, Table
+from idleonwikibot.core.wiki.subject import Notes
+from idleonwikibot.core.wiki.task_words import (
+    item_file,
+    label,
+    merit_icon,
+    merit_line,
+    png,
+    requirement_line,
+    shop_picture,
+)
 from idleonwikibot.core.wiki.world_titles import world_title
-from idleonwikibot.models._core.types import spaced
-from idleonwikibot.overrides.constants import pending
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
-from idleonwikibot.repos.account.achievements.achievement_task_facts import ONLY as COUNT
-from idleonwikibot.repos.account.achievements.achievement_task_facts import (
-    AchievementTaskFacts,
-)
-from idleonwikibot.repos.account.merit_shops.task_shop_upgrade_repo import (
-    TaskShopUpgradeRepo,
-)
-from idleonwikibot.repos.account.tasks.task_repo import TaskRepo
-from idleonwikibot.repos.account.tasks.task_unlock_repo import TaskUnlockRepo
-from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.repos.items.vendors.shop_task_purchase_facts import (
-    ShopTaskPurchaseFacts,
-)
-from idleonwikibot.repos.items.vendors.vendor_price_facts import ONLY, VendorPriceFacts
+from idleonwikibot.repos.account.tasks import index as tasks
+from idleonwikibot.repos.account.tasks.task_board_repo import TaskBoardRow
 
-#: How many of a world's rows are tasks; the rest are its daily tasks.
-TASKS_PER_WORLD = pending(8)
+#: A note is named by the world's page, the task (or ``Merit Shop``) and the tier (1 for a daily task, the
+#: purchase's place in the shop).
+NOTES = Notes(page="Data:Tasks Notes", template="TasksNote", keys=("world_name", "list", "row"))
 
-#: The item id a gem reward carries in `TaskUnlocks`. On such a row the
-#: second field holds how many gems rather than an anvil tab.
-GEMS = "PremiumGem"
+#: The ``list`` a merit shop purchase's note is filed under.
+MERIT_SHOP = "Merit Shop"
 
-#: The unlocks each anvil tab from the second on needs: the task board's own
-#: list (`_GenINFO[20]` of `ActorEvents_312`, `7 22 60 90 106 119 999 999`).
-#: The board reads the first six; `999` is a sentinel and is not published.
-UNLOCKS_FOR_TABS = pending((7, 22, 60, 90, 106, 119))
-
-
-def merits(tier: int) -> int:
-    """The merits a task's tier *k* (from 0) gives: the game's `MeritsGiven`."""
-    return 1 + tier // 5
-
-
-def points(first_tier_points: float, world: int, tier: int) -> int:
-    """The unlock points tier *k* (from 0) of a task in world *w* (from 0) gives."""
-    return math.floor(first_tier_points + (world + 1) * tier)
-
-
-def trophies(unlock: int) -> int:
-    """The task trophies unlock *t* (from 1) needs: the game's `UnlockPtsFORMULA`."""
-    return (
-        9 * unlock
-        + 2 * max(0, unlock - 5)
-        + 7 * max(0, unlock - 12)
-        + 11 * max(0, unlock - 20)
-        + 1
-    )
-
-
-def world_tasks(source: Source) -> list[dict[str, Any]]:
-    """Each world's tasks and daily tasks, in the order the board lists them."""
-    by_world: dict[int, list[Any]] = {}
-    for one in source.repo(TaskRepo).as_list:
-        by_world.setdefault(int(one.group), []).append(one)
-    worlds = []
-    for world, rows in sorted(by_world.items()):
-        tasks, dailies = [], []
-        for position, one in enumerate(rows):
-            words = spaced(one.level_text).split("|")
-            thresholds = [value for value in one.thresholds if value is not None]
-            if position < TASKS_PER_WORLD:
-                tasks.append(
-                    {
-                        "position": position,
-                        "name": spaced(one.name),
-                        "text": spaced(one.description),
-                        "tiers": [
-                            {
-                                "tier": tier + 1,
-                                "threshold": threshold,
-                                "word": words[tier] if tier < len(words) and words[tier] != "Blank420q" else None,
-                                "points": points(one.points_base, world, tier),
-                                "merits": merits(tier),
-                            }
-                            for tier, threshold in enumerate(thresholds)
-                        ],
-                    }
-                )
-            else:
-                dailies.append(
-                    {
-                        "position": position,
-                        "name": spaced(one.name),
-                        "text": spaced(one.description),
-                        "threshold": thresholds[0] if thresholds else None,
-                        "points": points(one.points_base, world, 0),
-                    }
-                )
-        worlds.append({"world": world, "tasks": tasks, "dailies": dailies})
-    return worlds
-
-
-def reward_name(source: Source, reward: str) -> str | None:
-    """A merit shop reward's item name, where the reward is an item."""
-    item = source.repo(ItemRepo).get(reward)
-    return spaced(item.display_name) if item is not None else None
-
-
-def merit_shops(source: Source, worlds: list[dict[str, Any]]) -> dict[int, list[dict[str, Any]]]:
-    """Each world's merit shop in the order the shop lists it, unwritten rows left out."""
-    repo = source.repo(TaskShopUpgradeRepo)
-    task_names = {world["world"]: [task["name"] for task in world["tasks"]] for world in worlds}
-    shops: dict[int, list[dict[str, Any]]] = {}
-    positions: dict[int, int] = {}
-    for one in repo.as_list:
-        shop = int(one.shop)
-        position = positions.get(shop, 0)
-        positions[shop] = position + 1
-        # An unwritten row reads `IDK_YET`, or the word `cost` where the price goes.
-        if repo.is_placeholder("", one) or not str(one.cost).replace(".", "", 1).isdigit():
-            continue
-        required = int(one.required_task) if one.requires_task else None
-        names = task_names.get(shop, [])
-        # The shop draws the second line only where no task is needed; on the
-        # others it holds the placeholder `Descline2` and the requirement shows.
-        lines = [spaced(one.description_1)] + ([spaced(one.description_2)] if required is None else [])
-        # `}` takes the word at the purchases made so far: one per purchase.
-        words = spaced(one.level_text).split("|") if "}" in spaced(one.description_1) else []
-        shops.setdefault(shop, []).append(
-            {
-                "position": position,
-                "text": " ".join(part for part in lines if part),
-                "fills": words[: int(one.max_level or 0)],
-                "bonusPerPurchase": one.bonus_per_level,
-                "cost": float(one.cost),
-                "maxPurchases": one.max_level,
-                "requiredTask": names[required] if required is not None and required < len(names) else None,
-                "requiredTier": one.required_task_count if required is not None else None,
-                # The picture the shop draws: the reward's own (an item's, by its
-                # name) or the game's picture of that id.
-                "reward": None if str(one.reward) == "Blank" else str(one.reward),
-                "rewardName": reward_name(source, str(one.reward)),
-                # The anvil recipe each purchase unlocks, in purchase order.
-                "recipes": [source.item_name(item) for item in one.recipes] if one.recipes else None,
-            }
-        )
-    return shops
-
-
-def unlocks(source: Source) -> list[dict[str, Any]]:
-    """Each world's unlock tiers: the items, or gems, each tier opens."""
-    out = []
-    for _key, world in source.repo(TaskUnlockRepo).items():
-        tiers = []
-        for tier, entries in enumerate(world.tiers):
-            opened: list[dict[str, Any]] = []
-            for entry in entries:
-                if entry.item == GEMS:
-                    opened.append({"gems": entry.tab})
-                else:
-                    opened.append({"item": source.item_name(entry.item)})
-            tiers.append({"tier": tier + 1, "opens": opened})
-        out.append({"world": int(world.world), "tiers": tiers})
-    return out
-
-
-#: The wiki's own art for the merit shop pictures whose wiki file is not the game sprite's
-#: bytes, by the game's picture id (TaskShopDesc column 10). Every other picture is the file
-#: `asset_files.toml` finds for the sprite, and an item's own picture is its name's.
+#: The wiki's own art for the merit shop pictures whose wiki file is not the game sprite's bytes, by the game's
+#: picture id (``TaskShopDesc`` column 10).
 WIKI_ART = {
     "TaskSz1": "Spirited Merit Shop 2", "TaskSz2": "Spirited Merit Shop 3", "TaskSz3": "Spirited Merit Shop 4",
     "TaskSz4": "Spirited Merit Shop 5",
 }
 
 
-def _shop_picture(reward: str) -> str | None:
-    """The wiki file (without ``.png``) of the picture the merit shop draws for ``reward``."""
-    found = asset_file(f"assets/data/{reward}.png")
-    return found.removesuffix(".png") if found else WIKI_ART.get(reward)
+class TierShown(d.Shown[TaskBoardRow]):
+    """A tier's label, the world's merit icon its merits follow, and the note's keys."""
 
-#: A note is named by the world's page, the task (or ``Merit Shop``) and the
-#: tier (1 for a daily task, the purchase's place in the shop).
-NOTES = Notes(page="Data:Tasks Notes", template="TasksNote", keys=("world_name", "list", "row"))
+    tier_shown: str
+    merit_before: str
+    world_name: str
+    list: str
+    row: int
+
+    @classmethod
+    def of(cls, one: TaskBoardRow, source: Source, **given: object) -> TierShown:
+        return super().of(one, source, tier_shown=label(one.tier), merit_before=merit_line(one.world),
+                          world_name=world_title(one.world + 1), list=one.name, row=one.tier)
 
 
-def _merit(world: int) -> str:
-    return f"[[File:{world_title(world + 1)} Merit.png|20px|link=]] "
+class DailyShown(d.Shown[tasks.TaskDaily]):
+    """A daily task's note keys: its world's page, its name, and its one tier."""
+
+    world_name: str
+    list: str
+    row: int
+
+    @classmethod
+    def of(cls, one: tasks.TaskDaily, source: Source, **given: object) -> DailyShown:
+        return super().of(one, source, world_name=world_title(one.world + 1), list=one.name, row=1)
 
 
-class Tasks(Subject):
+class ShopShown(d.Shown[tasks.TaskShopListing]):
+    """A purchase's picture, its words joined, what each purchase adds as a curve, the line naming the task it
+    needs, the world's merit icon, and the note's keys."""
+
+    image: str | None
+    image_file: str | None
+    fills: str
+    per: PerLevel
+    needs_before: str | None
+    merit: str
+    world_name: str
+    list: str
+    row: int
+
+    @classmethod
+    def of(cls, one: tasks.TaskShopListing, source: Source, **given: object) -> ShopShown:
+        image = shop_picture(one.reward_name, one.reward, WIKI_ART)
+        return super().of(one, source, image=image, image_file=png(image), fills=" / ".join(one.fills),
+                          per=curve("add", per=one.bonus_per_purchase), needs_before=requirement_line(one.required_task),
+                          merit=merit_icon(one.world), world_name=world_title(one.world + 1), list=MERIT_SHOP,
+                          row=one.number)
+
+
+class UnlockShown(d.Shown[tasks.TaskUnlockTier]):
+    """A tier's label, and the picture of each item it opens."""
+
+    tier_shown: str
+    first_item_file: str | None
+    second_item_file: str | None
+
+    @classmethod
+    def of(cls, one: tasks.TaskUnlockTier, source: Source, **given: object) -> UnlockShown:
+        return super().of(one, source, tier_shown=label(one.tier),
+                          first_item_file=item_file(source.item_name, one.first_item),
+                          second_item_file=item_file(source.item_name, one.second_item))
+
+
+class Tasks(d.Subject):
     """The task board: each task's tiers, the daily tasks, the merit shops and the unlocks."""
 
-    place = Place("Tasks")
+    place = d.Place("Tasks")
 
-    # One task's tiers: world= and position= choose it. The game's text: { is the
-    # tier's threshold, } its word; the game's own words are linked, no fill.
-    task = Table("task_rows", key="tier", filters=("world", "position"), notes=NOTES)
+    # One task's tiers: world= and position= choose it. The game's text: { is the tier's threshold, } its word;
+    # the game's own words are linked, no fill.
+    task = d.Table(tasks.TaskBoard, key="tier", row=TierShown, filters=("world", "position"), notes=NOTES,
+                   hidden=("step",), names={"tier_shown": "tier_shown", "merit_before": "merit_before",
+                                            "world_name": "world_name", "tier_cost": "tier_cost",
+                                            "total_cost": "total_cost"})
     # A world's daily tasks: world= chooses it; each has one tier and no merits.
-    dailies = Table("daily_rows", key="name", filters=("world",), notes=NOTES)
-    # A world's merit shop: world= chooses it. A purchase's { is its bonus at the
-    # purchases made (the level box), } the word for each purchase, all listed;
-    # the task it needs is its own small line, in place of the text's second.
-    shop = Table(
-        "shop_rows",
-        key="number",
-        filters=("world",),
-        notes=NOTES,
-        files={"image_file": lambda row: f"{row['image']}.png" if row["image"] else None},
-    )
+    dailies = d.Table(tasks.TaskDailyRepo, key="name", row=DailyShown, filters=("world",), notes=NOTES,
+                      names={"world_name": "world_name"})
+    # A world's merit shop: world= chooses it. A purchase's { is its bonus at the purchases made (the level box),
+    # } the word for each purchase, all listed; the task it needs is its own small line, in place of the text's
+    # second.
+    shop = d.Table(tasks.TaskShopListingRepo, key="number", row=ShopShown, filters=("world",), notes=NOTES,
+                   pictures=("image_file",), hidden=("bonus_per_purchase", "required_task", "reward", "reward_name"),
+                   names={"image_file": "image_file", "max_purchases": "max_purchases", "needs_before": "needs_before",
+                          "required_tier": "required_tier", "world_name": "world_name"})
     # One anvil tab's unlocks: set= chooses it. A tier opens an item or gems.
-    unlocks = Table(
-        "unlock_rows",
-        key="tier",
-        filters=("set",),
-        notes=False,
-        files={"first_item_file": lambda row: f"{row['first']}.png" if row["first_kind"] == "item" else None,
-               "second_item_file": lambda row: f"{row['second']}.png" if row["second_kind"] == "item" else None},
-    )
-    trophies = Table("trophy_rows", key="unlock", notes=False)
-    tabs = Table("tab_rows", key="tab", notes=False)
-
-    def _worlds(self) -> list[dict[str, Any]]:
-        worlds = world_tasks(self.source)
-        shops = merit_shops(self.source, worlds)
-        for world in worlds:
-            world["shop"] = shops.get(world["world"], [])
-        return worlds
-
-    def task_rows(self) -> list[dict[str, Any]]:
-        rows = self._task_rows()
-        # A task counting a shop purchase: each tier's price, and the price of every tier to it.
-        bought = {key: self._buy_price(one.item) for key, one in self.source.repo(ShopTaskPurchaseFacts).items()}
-        totals: dict[tuple[int, int], float] = {}
-        for row in rows:
-            price = bought.get(f"{row['world']}:{row['position']}")
-            if price is None:
-                continue
-            key = (row["world"], row["position"])
-            row["tier_cost"] = float(row["threshold"]) * price
-            totals[key] = totals.get(key, 0.0) + row["tier_cost"]
-            row["total_cost"] = totals[key]
-        # A world's achievement task: the achievements it can count.
-        counts = self._achievement_counts()
-        for row in rows:
-            # Once a task: on its first tier.
-            if (row["world"], row["position"]) in counts and row["tier"] == 1:
-                row["achievements"] = counts[(row["world"], row["position"])]
-        return rows
-
-    def _achievement_counts(self) -> dict[tuple[int, int], int]:
-        """Each achievement task's count of its world's achievements, as the game counts them (`AchievementTaskFacts`)."""
-        rule = self.source.repo(AchievementTaskFacts).by_key.get(COUNT)
-        if rule is None:
-            return {}
-        skipped = rule.skipped.replace("_", " ")
-        counts: dict[tuple[int, int], int] = {}
-        for one in self.source.repo(AchievementRepo).as_list:
-            if one.index < rule.counted and str(one.name).replace("_", " ") != skipped:
-                key = (one.index // rule.per_world, rule.task)
-                counts[key] = counts.get(key, 0) + 1
-        return counts
-
-    def _buy_price(self, item: str) -> float | None:
-        """What a shop asks for an item: its sell price times the shops' multiplier (`VendorPriceFacts`)."""
-        rule = self.source.repo(VendorPriceFacts).by_key.get(ONLY)
-        found = self.source.repo(ItemRepo).get(item)
-        sell = getattr(found.specific, "sell_price", None) if found and found.specific else None
-        return None if rule is None or sell is None else rule.multiplier * float(sell)
-
-    def _task_rows(self) -> list[dict[str, Any]]:
-        return [
-            {"world": world["world"], "position": task["position"], "name": task["name"], "tier": tier["tier"],
-             "tier_shown": str(tier["tier"]), "text": task["text"], "threshold": tier["threshold"],
-             "word": tier["word"], "points": tier["points"], "merits": tier["merits"],
-             "merit_before": "<br>" + _merit(world["world"]),
-             "world_name": world_title(world["world"] + 1), "list": task["name"], "row": tier["tier"]}
-            for world in world_tasks(self.source) for task in world["tasks"] for tier in task["tiers"]
-        ]
-
-    def daily_rows(self) -> list[dict[str, Any]]:
-        return [
-            {"world": world["world"], "name": daily["name"], "text": daily["text"], "threshold": daily["threshold"],
-             "points": daily["points"], "world_name": world_title(world["world"] + 1), "list": daily["name"], "row": 1}
-            for world in world_tasks(self.source) for daily in world["dailies"]
-        ]
-
-    def shop_rows(self) -> list[dict[str, Any]]:
-        out = []
-        for world in self._worlds():
-            for one in world["shop"]:
-                needs = one["requiredTask"]
-                out.append({
-                    "world": world["world"], "number": one["position"] + 1,
-                    "image": one["rewardName"] or (_shop_picture(one["reward"]) if one["reward"] else None),
-                    "text": one["text"], "fills": " / ".join(one["fills"]),
-                    "per": {"kind": "add", "per": one["bonusPerPurchase"]},
-                    "required_tier": one["requiredTier"] if needs else None,
-                    "needs_before": f"<br><small>''Requires [[#{needs}|{needs}]] tier " if needs else None,
-                    "cost": one["cost"], "merit": _merit(world["world"]), "max_purchases": one["maxPurchases"],
-                    "world_name": world_title(world["world"] + 1), "list": "Merit Shop", "row": one["position"] + 1,
-                    "recipes": one["recipes"],
-                })
-        return out
-
-    def unlock_rows(self) -> list[dict[str, Any]]:
-        out = []
-        for world in unlocks(self.source):
-            for tier in world["tiers"]:
-                row: dict[str, Any] = {"set": world["world"], "tier": tier["tier"], "tier_shown": str(tier["tier"])}
-                for side, opened in zip(("first", "second"), tier["opens"] + [None, None], strict=False):
-                    kind = None if opened is None else ("gems" if "gems" in opened else "item")
-                    row[f"{side}_kind"] = kind
-                    row[side] = None if opened is None else opened.get("gems", opened.get("item"))
-                out.append(row)
-        return out
-
-    def trophy_rows(self) -> list[dict[str, Any]]:
-        total = sum(len(world["tiers"]) for world in unlocks(self.source))
-        out, previous = [], 0
-        for unlock in range(1, total + 1):
-            out.append({"unlock": unlock, "trophies": trophies(unlock), "step": trophies(unlock) - previous})
-            previous = trophies(unlock)
-        return out
-
-    def tab_rows(self) -> list[dict[str, Any]]:
-        return [{"tab": at + 2, "unlocks": need} for at, need in enumerate(UNLOCKS_FOR_TABS)]
+    unlocks = d.Table(tasks.TaskUnlockTierRepo, key="tier", row=UnlockShown, filters=("set",), notes=False,
+                      pictures=("first_item_file", "second_item_file"), hidden=("first_item", "second_item"),
+                      names={"tier_shown": "tier_shown", "first_kind": "first_kind", "second_kind": "second_kind",
+                             "first_item_file": "first_item_file", "second_item_file": "second_item_file"})
+    trophies = d.Table(tasks.TaskTrophyRepo, key="unlock", notes=False)
+    tabs = d.Table(tasks.TaskTabRepo, key="tab", notes=False)

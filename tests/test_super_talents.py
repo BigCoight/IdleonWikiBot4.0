@@ -12,11 +12,11 @@ import pytest
 from pydantic import BaseModel, Field
 
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.logic.new_account import build_profile
 from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
     GameValue,
-    build_profile,
 )
 from idleonwikibot.core.wiki.blocks import holds
 from idleonwikibot.core.wiki.source import Source

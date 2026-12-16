@@ -235,6 +235,15 @@ def load(name: str, root: Path = HISTORY_ROOT) -> History | None:
     return History.from_json(json.loads(generated_files.read_bytes(path)))
 
 
+def read_as_declared[M: BaseModel](fact: Fact[M], label: str, record: Json | None, root: Path = HISTORY_ROOT) -> bool:
+    """Whether ``record``, build ``label``'s held read of ``fact``, is what the fact as declared now reads there:
+    its history is of the declaration as it stands and holds that build's read with this value. A build whose
+    facts were extracted under another declaration holds a record the code no longer makes."""
+    held = load(fact.name, root)
+    return held is not None and held.declaration == declaration_hash(fact) and any(
+        one.label == label and one.value == digest(record) for one in held.builds)
+
+
 def save(history: History, root: Path = HISTORY_ROOT) -> Path:
     root.mkdir(parents=True, exist_ok=True)
     path = root / f"{history.name}.json"

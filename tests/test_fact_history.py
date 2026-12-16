@@ -14,9 +14,11 @@ from idleonwikibot.core.extract.fact_history import (
     canonical,
     declaration_hash,
     digest,
+    read_as_declared,
     save,
     wanted,
 )
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.world_3.construction.tiny_cog_roll import TINY_COG_ROLL
 
 BUILDS = [("1.20", "a" * 64), ("1.21", "b" * 64), ("1.22", "c" * 64)]
@@ -102,3 +104,14 @@ def test_a_facts_declaration_counts_only_the_code_that_decides_its_value() -> No
     closure = _closure(Path(declaring_module(TINY_COG_ROLL).__file__ or ""))
     parts = {one.relative_to(PACKAGE_ROOT).as_posix() for one in closure}
     assert parts and all(one == "__init__.py" or one.startswith(VALUE_PARTS) for one in parts)
+
+
+def test_a_record_is_as_declared_only_where_the_current_history_holds_its_value(tmp_path: Path) -> None:
+    record: Json = {"startCap": 2}
+    other: Json = {"startCap": 3}
+    save(History(TINY_COG_ROLL.name, declaration_hash(TINY_COG_ROLL), [BuildRead("1.20", "a" * 12, digest(record))]), tmp_path)
+    assert read_as_declared(TINY_COG_ROLL, "1.20", record, tmp_path)
+    assert not read_as_declared(TINY_COG_ROLL, "1.20", other, tmp_path)
+    assert not read_as_declared(TINY_COG_ROLL, "1.21", record, tmp_path)
+    save(History(TINY_COG_ROLL.name, "an older declaration", [BuildRead("1.20", "a" * 12, digest(record))]), tmp_path)
+    assert not read_as_declared(TINY_COG_ROLL, "1.20", record, tmp_path)

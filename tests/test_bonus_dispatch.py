@@ -4,8 +4,9 @@ a match joins fields with ``:`` as a key joins arguments."""
 from __future__ import annotations
 
 from idleonwikibot.core.bonuses.resolve import Source
+from idleonwikibot.core.bonuses.row_reads import dispatches
+from idleonwikibot.core.bonuses.row_reads import values_at as field_values
 from idleonwikibot.core.bonuses.terms import Term
-from idleonwikibot.core.bonuses.working import dispatches, field_values
 from idleonwikibot.core.extract.game_values import JsonLike
 
 

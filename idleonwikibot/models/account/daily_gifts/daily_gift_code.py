@@ -16,6 +16,8 @@ class DailyGiftCode(Model):
     reward: DisplayText = column(1)
 
     class Meta:
+        show = ("code",)
+        hide = ("position",)
         match_on = "code"
 
     def render(self) -> str:

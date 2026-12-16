@@ -8,10 +8,11 @@ from collections.abc import Mapping
 from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.facts.account.daily_gifts.daily_gift_rules import DAILY_GIFT_RULES
 from idleonwikibot.overrides.constants.account.daily_gifts import NAMETAG_COPIES
-from idleonwikibot.repos._core.declared import Valued, ValuedRepo
+from idleonwikibot.repos._core.bound_rules import ValuedRepo
 from idleonwikibot.repos._core.declared_sections import KEY_PARTS
 from idleonwikibot.repos._core.overrides.saves import named_slot
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.account.daily_gifts.daily_gift_row_repos import (
     DailyGiftBoxRepo,
     DailyGiftPlushieLevelRepo,
@@ -24,35 +25,35 @@ class DailyGiftOddsRepo(ValuedRepo):
     """`RewardOdds(set, slot)`: a reward's chance in a gift box, before any gear is owned."""
 
     place = Place("Daily Gifts")
-    valued = Valued(DAILY_GIFT_RULES, "RewardOdds", over=DailyGiftRewardRepo, terms=(("t", "set"), ("i", "slot")))
+    declared = Rule(DAILY_GIFT_RULES, "RewardOdds", over=DailyGiftRewardRepo, terms=(("t", "set"), ("i", "slot")), mode=Mode.VALUED)
 
 
 class DailyGiftQuantityRepo(ValuedRepo):
     """`RewardQTY(box)`: how many rewards a box type gives."""
 
     place = Place("Daily Gifts")
-    valued = Valued(DAILY_GIFT_RULES, "RewardQTY", over=DailyGiftBoxRepo, terms=(("t", "box"),))
+    declared = Rule(DAILY_GIFT_RULES, "RewardQTY", over=DailyGiftBoxRepo, terms=(("t", "box"),), mode=Mode.VALUED)
 
 
 class DailyGiftLevelCopiesRepo(ValuedRepo):
     """`PlushieLvREQ(level)`: the copies a plushie level needs."""
 
     place = Place("Daily Gifts")
-    valued = Valued(DAILY_GIFT_RULES, "PlushieLvREQ", over=DailyGiftPlushieLevelRepo, terms=(("t", "level"),))
+    declared = Rule(DAILY_GIFT_RULES, "PlushieLvREQ", over=DailyGiftPlushieLevelRepo, terms=(("t", "level"),), mode=Mode.VALUED)
 
 
 class DailyGiftSetsOpenRepo(ValuedRepo):
     """`SetsAvailable`: how many sets the calendar draws from."""
 
     place = Place("Daily Gifts")
-    valued = Valued(DAILY_GIFT_RULES, "SetsAvailable")
+    declared = Rule(DAILY_GIFT_RULES, "SetsAvailable", mode=Mode.VALUED)
 
 
 class DailyGiftTopLevelRepo(ValuedRepo):
     """`PlushieLvMax`: a plushie's top level."""
 
     place = Place("Daily Gifts")
-    valued = Valued(DAILY_GIFT_RULES, "PlushieLvMax")
+    declared = Rule(DAILY_GIFT_RULES, "PlushieLvMax", mode=Mode.VALUED)
 
 
 class DailyGiftOddsHatOwnedRepo(ValuedRepo):
@@ -60,7 +61,7 @@ class DailyGiftOddsHatOwnedRepo(ValuedRepo):
 
     sets: DailyGiftSetRepo
     place = Place("Daily Gifts")
-    valued = DailyGiftOddsRepo.valued
+    declared = DailyGiftOddsRepo.declared
 
     def given(self) -> Mapping[tuple[str, tuple[int | str, ...]], GameValue]:
         return {named_slot("Hats on the Hat Rack"): [one.hat for one in self.sets.as_list]}
@@ -71,7 +72,7 @@ class DailyGiftOddsCapeOwnedRepo(ValuedRepo):
 
     sets: DailyGiftSetRepo
     place = Place("Daily Gifts")
-    valued = DailyGiftOddsRepo.valued
+    declared = DailyGiftOddsRepo.declared
 
     def given(self) -> Mapping[tuple[str, tuple[int | str, ...]], GameValue]:
         return {named_slot("Capes on the Cape Vine"): [one.cape for one in self.sets.as_list]}
@@ -83,7 +84,7 @@ class DailyGiftOddsNametagOwnedRepo(ValuedRepo):
 
     sets: DailyGiftSetRepo
     place = Place("Daily Gifts")
-    valued = DailyGiftOddsRepo.valued
+    declared = DailyGiftOddsRepo.declared
 
     def given(self) -> Mapping[tuple[str, tuple[int | str, ...]], GameValue]:
         return {named_slot("Nametag copies owned"): NAMETAG_COPIES}

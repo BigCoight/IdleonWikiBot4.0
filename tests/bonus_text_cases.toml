@@ -1,5 +1,5 @@
 # Bonus rows a list draws without text or with a mark nothing fills, per system and kind,
-# on the newest build (tests/test_wiki_bonuses.py). Only fall.
+# on the newest build (tests/test_bonus_wording.py). Only fall.
 
 ["Alchemy Bubbles"]
 "unfilled" = 8
@@ -53,7 +53,7 @@
 "unfilled" = 1
 
 ["Jelly Operation"]
-"unfilled" = 25
+"unfilled" = 10
 
 ["Laboratory"]
 "unfilled" = 3
@@ -66,6 +66,9 @@
 
 ["Minehead"]
 "unfilled" = 5
+
+["Ore Munch"]
+"unfilled" = 2
 
 ["Research"]
 "unfilled" = 5
@@ -92,13 +95,16 @@
 "unfilled" = 5
 
 ["The Bell"]
-"unfilled" = 6
+"unfilled" = 3
 
 ["The Caverns"]
 "unfilled" = 24
 
 ["The Harp"]
-"unfilled" = 4
+"unfilled" = 2
+
+["The Lamp"]
+"unfilled" = 1
 
 ["Tome"]
 "unfilled" = 3

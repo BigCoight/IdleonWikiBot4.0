@@ -19,6 +19,56 @@ from idleonwikibot.core.extract.rolls.common import (
 )
 
 
+def _math(node: Node, name: str, source: bytes) -> list[Node] | None:
+    """The arguments of ``Math.<name>(...)``, or None where ``node`` is no such call."""
+    node = unwrapped(node)
+    callee = node.child_by_field_name("function") if node.type == "call_expression" else None
+    held = callee.child_by_field_name("object") if callee is not None and callee.type == "member_expression" else None
+    called = callee.child_by_field_name("property") if callee is not None else None
+    arguments = node.child_by_field_name("arguments")
+    if held is None or called is None or arguments is None:
+        return None
+    if text_of(held, source) != "Math" or text_of(called, source) != name:
+        return None
+    return list(arguments.named_children)
+
+
+def _product(node: Node, source: bytes) -> tuple[Node, Node] | None:
+    """The two sides of ``a*b``, or None where ``node`` is no product."""
+    node = unwrapped(node)
+    operator = node.child_by_field_name("operator")
+    left, right = node.child_by_field_name("left"), node.child_by_field_name("right")
+    if node.type != "binary_expression" or operator is None or text_of(operator, source) != "*" or left is None or right is None:
+        return None
+    return unwrapped(left), unwrapped(right)
+
+
+def _uniform(node: Node, source: bytes) -> bool:
+    """Whether ``node`` is ``c.randomFloat()``, a uniform draw in [0, 1)."""
+    node = unwrapped(node)
+    callee = node.child_by_field_name("function") if node.type == "call_expression" else None
+    called = callee.child_by_field_name("property") if callee is not None and callee.type == "member_expression" else None
+    arguments = node.child_by_field_name("arguments")
+    return called is not None and text_of(called, source) == RANDOM_FLOAT and arguments is not None and not arguments.named_children
+
+
+def stepped_draw(node: Node, source: bytes) -> dict[str, float] | None:
+    """``base*Math.pow(ratio,Math.floor(scale*Math.pow(c.randomFloat(),power)))``: an amount stepped by a power
+    of a uniform draw, as its four numbers; None for any other shape."""
+    outer = _product(node, source)
+    powered = _math(outer[1], "pow", source) if outer is not None else None
+    floored = _math(powered[1], "floor", source) if powered is not None and len(powered) == 2 else None
+    inner = _product(floored[0], source) if floored is not None and len(floored) == 1 else None
+    drawing = _math(inner[1], "pow", source) if inner is not None else None
+    if outer is None or powered is None or inner is None or drawing is None or len(drawing) != 2 or not _uniform(drawing[0], source):
+        return None
+    numbers = [unwrapped(one) for one in (outer[0], powered[0], inner[0], drawing[1])]
+    if any(one.type != "number" for one in numbers):
+        return None
+    base, ratio, scale, power = (float(literal(one, source)) for one in numbers)
+    return {"base": base, "ratio": ratio, "scale": scale, "power": power}
+
+
 class _Values:
     """Reads the values a branch's statements hold."""
 
@@ -45,6 +95,9 @@ class _Values:
             member = self._random_call(_rounded(right))
             if left.type == "string" and member is not None and member[0] == RANDOM_INT:
                 return {"family": literal(left, self.source), "low": member[1], "high": member[2]}
+        stepped = stepped_draw(node, self.source)
+        if stepped is not None:
+            return {"computed": text_of(node, self.source), "stepped": stepped}
         return {"computed": text_of(node, self.source)}
 
     def _random_call(self, node: Node) -> tuple[str, float, float] | None:

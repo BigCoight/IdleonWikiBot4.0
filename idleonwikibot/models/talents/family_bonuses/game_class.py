@@ -4,13 +4,15 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column, held
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.term_row import KeyedByIndex
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class GameClass(BonusCurved):
+class GameClass(BonusCurved, KeyedByIndex):
     """A class: what it gives the family and the account, and what it becomes.
 
     Four tables describe the classes between them. They are joined by class
@@ -68,3 +70,12 @@ class GameClass(BonusCurved):
         return {
             "second_curve": LevelCurve.of(self.second_family_scaling),
         }
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A family bonus's curve, and the second its `}` reads."""
+        return BonusFace(name=str(self.name), text=text, curve=counted(self.bonus_curve),
+                         second_curve=counted(self.second_curve))
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``family_bonus``."""
+        return str(self.family_bonus)

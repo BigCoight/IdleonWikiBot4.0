@@ -7,11 +7,16 @@ from pathlib import Path
 
 import pytest
 
-from idleonwikibot.core.extract.game_values import JsonLike
-from idleonwikibot.core.wiki import picture_index as pi
-from idleonwikibot.core.wiki.picture_index import PictureIndex, Rule
-from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.paths import EXPORTED_ROOT, SECTIONS_ROOT
+from idleonwikibot.views import picture_index_build as pi
+from idleonwikibot.views.picture_index import (
+    MissingIndex,
+    PictureIndex,
+    Rule,
+    WikiFiles,
+)
+from idleonwikibot.views.picture_index import rules as row_rules
 
 WIKI = WikiFiles(
     {"a1": ("Gold Ball Shop 1.png",), "b2": ("Menagerie Mission 1.png", "Twin Copy.png"),
@@ -23,7 +28,7 @@ GAME = {"assets/data/PachiShopICON0.png": "a1", "assets/data/PachiShopICON1.png"
         "assets/data/MenaIconY0.png": "b2"}
 
 
-def built(rows: dict[str, dict[str, dict[str, object]]], rules: dict[str, Rule]) -> pi.Built:
+def built(rows: dict[str, dict[str, dict[str, Json]]], rules: dict[str, Rule]) -> pi.Built:
     return pi.build(rows, GAME, WIKI, rules)
 
 
@@ -117,7 +122,7 @@ def test_the_index_reads_back_and_names_its_command_when_absent(tmp_path: Path) 
     assert index.unpictured() == {"R": ["0"]}
     assert index.named("StatueFlairRepo", "power statue").file == "Power Statue.png"
     assert not index.named("ItemRepo", "Power Statue")
-    with pytest.raises(pi.MissingIndex, match="wiki-pictures --version 1.00"):
+    with pytest.raises(MissingIndex, match="wiki-pictures --version 1.00"):
         PictureIndex.load("1.00", tmp_path)
 
 
@@ -147,8 +152,8 @@ def test_every_rule_names_a_repository_and_fields_a_rule_takes() -> None:
     from idleonwikibot.repos._core.registry import all_repositories
 
     known = {one.__name__ for one in all_repositories()}
-    assert set(pi.rules()) <= known
-    assert all(rule.item or rule.none or rule.owner or rule.asset or rule.picture for rule in pi.rules().values())
+    assert set(row_rules()) <= known
+    assert all(rule.item or rule.none or rule.owner or rule.asset or rule.picture for rule in row_rules().values())
 
 
 def _builds() -> list[str]:
@@ -167,7 +172,7 @@ def test_every_sprite_rule_finds_its_sprite_on_every_row(label: str) -> None:
     source = Source.for_version(Version(label))
     by_name = {one.__name__: one for one in all_repositories()}
     lacking = []
-    for repository, rule in pi.rules().items():
+    for repository, rule in row_rules().items():
         if not (rule.asset or rule.rows):
             continue
         try:
@@ -207,11 +212,11 @@ def test_an_item_named_by_the_wiki_is_drawn_by_that_name(monkeypatch: pytest.Mon
 
 def test_a_row_leaving_its_picture_field_blank_is_given_no_name() -> None:
     armory = Rule("ArmoryUpgradeRepo", asset="RAupg{#i}", picture="Royal Armory Upgrade {shelf+1}.png")
-    shelved: dict[str, JsonLike] = {"shelf": 3}
-    unshelved: dict[str, JsonLike] = {"shelf": None}
+    shelved: dict[str, Json] = {"shelf": 3}
+    unshelved: dict[str, Json] = {"shelf": None}
     assert armory.names(shelved, 54) == ["Royal Armory Upgrade 4.png"]
     assert armory.names(unshelved, 54) == []
-    rows: dict[str, dict[str, dict[str, JsonLike]]] = {"ArmoryUpgradeRepo": {"Guardian Loyalty": unshelved}}
+    rows: dict[str, dict[str, dict[str, Json]]] = {"ArmoryUpgradeRepo": {"Guardian Loyalty": unshelved}}
     out = pi.build(rows, {"assets/data/RAupg0.png": "new"}, WIKI, {"ArmoryUpgradeRepo": armory})
     entry = out.rows["ArmoryUpgradeRepo"]["Guardian Loyalty"]
     assert "want" not in entry and "shelf" in entry["none"]

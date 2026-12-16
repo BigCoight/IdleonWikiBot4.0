@@ -87,7 +87,9 @@ def test_named_amounts_are_the_games(cut: Callable[..., Version]) -> None:
     def at(term: str, value: float) -> float:
         from idleonwikibot.core.logic.run_rule import run_rule
 
-        return float(run_rule(rate, INPUTS, (0, 0), nothing | {term: value}))
+        found = run_rule(rate, INPUTS, (0, 0), nothing | {term: value})
+        assert isinstance(found, int | float)
+        return float(found)
 
     base = at(next(iter(terms)), 0)
     texts = {one["key"]: one["text"] for one in load("named_bonuses")["bonus"]}

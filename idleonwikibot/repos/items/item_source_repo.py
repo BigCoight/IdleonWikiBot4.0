@@ -83,9 +83,7 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_liquid_shop_cost_repo import (
     AlchemyLiquidShopCostRepo,
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts import AlchemyShopRewardFacts
-from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-    ArcadeBucketDrawRepo,
-)
+from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
 from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
 from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
 from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
@@ -185,7 +183,7 @@ class ItemSourceRepo(ItemSourceCodeRoutes, ItemSourceRoutes, DropTableReads, Rep
     bubbles: AlchemyBubbleRepo | None
     arcade_odds: ArcadeOddsRepo | None
     arcade_grants: ArcadeGrantFacts | None
-    arcade_draws: ArcadeBucketDrawRepo | None
+    arcade_buckets: ArcadeBucketRepo | None
     crossover: CrossoverRewardFacts | None
     nodes: SkillingNodeRepo | None
     critters: TrappingCritterRepo | None

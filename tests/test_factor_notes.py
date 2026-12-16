@@ -2,33 +2,41 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.bonuses.resolve import equipment_totals
-from idleonwikibot.core.wiki.factor_notes import (
-    add_factor_notes,
-    last_only_note,
-    where_kinds,
-)
+from collections.abc import Callable
+
+from idleonwikibot.core.bonuses.formulas import Formulas
+from idleonwikibot.core.wiki.effect_notes import total_note
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
+from idleonwikibot.models.items.worn_stat import WornStat
 from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus, StatBonusGrant
+from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
+from idleonwikibot.views.plumbing.bonus_index.bonus_notes import (
+    FACTORS,
+    LastOnly,
+    factor_read,
+    factored,
+)
 
 
-def test_where_kinds_reads_the_item_types_kept() -> None:
-    assert where_kinds("specific.kind=Equip&specific.Type=Circle Obol|Square Obol") == ["Circle Obol", "Square Obol"]
-    assert where_kinds("specific.kind=Equip&specific.Type!=Circle Obol") == []
-
-
-def test_each_declared_factor_notes_the_kinds_its_total_sums() -> None:
-    factored = [one for one in equipment_totals() if one.factor and where_kinds(one.where)]
-    assert factored, "bonus_terms.toml declares a total with a factor"
-    total = factored[0]
-    grant = StatBonusGrant(repository="R", key="k", name="n", term=total.factor)
+def test_a_factor_notes_the_rows_of_its_total() -> None:
+    factor, (_, rows) = next(iter(FACTORS.items()))
+    grant = StatBonusGrant(repository="R", key="k", name="n", term="t", via=factor)
     other = StatBonusGrant(repository="R", key="other", name="o", term="other")
-    entries: dict[str, dict[str, object]] = {"k": {}, "other": {}}
-    kinds = dict.fromkeys(where_kinds(total.where), ("Things", ""))
-    add_factor_notes([StatBonus(id=total.rule, grants=[grant, other])], entries, kinds, lambda one: one.key)
-    assert entries["k"]["note"] == "Multiplies only what things add to a stat, not the whole stat."
-    assert "note" not in entries["other"]
+    assert factored([StatBonus(id="TotalStats.Mining_Power", grants=[grant, other])]) == {grant.bonus: rows}
+    assert total_note(rows, None) == f"Multiplies only what {rows} add to a stat, not the whole stat."
+    assert total_note(None, None) is None
+
+
+def test_each_factor_is_read_by_a_worn_stat(newest: Callable[[], Version]) -> None:
+    record = Source.for_version(newest()).repo(WornItemRepo).fact(STAT_FORMULAS)
+    assert record is not None
+    formulas = Formulas.read(record)
+    for factor in FACTORS:
+        assert any(factor_read(formulas.code(stat.rule), factor) for stat in WornStat), factor
 
 
 def test_a_last_only_note_names_the_stats_and_the_total_they_start_from() -> None:
-    note = last_only_note(["Weapon_Power", "STR"], "Hat Rack")
-    assert "Weapon Power and STR" in note and "the Hat Rack's total" in note
+    note = total_note("obols", LastOnly(stats=["Weapon_Power", "STR"], starts_from="Hat Rack"))
+    assert note is not None and "Weapon Power and STR" in note and "the Hat Rack's total" in note

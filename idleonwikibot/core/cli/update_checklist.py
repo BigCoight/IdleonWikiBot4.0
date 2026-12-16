@@ -231,11 +231,13 @@ def _wiki_parts(args: argparse.Namespace, found: update_day.Findings) -> None:
 
 def _unpictured(args: argparse.Namespace, found: update_day.Findings) -> None:
     """Part 6c: the published rows the picture index gives no picture and no reason."""
-    from idleonwikibot.core.wiki.picture_index import PictureIndex, rules
-    from idleonwikibot.subjects._core.bonus_systems import bonus_systems
+    from idleonwikibot.models.overrides.wiki.bonus_systems import BonusSystemsFile
+    from idleonwikibot.repos._core.overrides.files import override_file
+    from idleonwikibot.views.picture_index import PictureIndex, rules
 
     index = PictureIndex.load(found.label, args.exported_root)
-    found.unpictured = update_day.unpictured(index, set(rules()) | set(bonus_systems()[0]))
+    systems = {one.repository for one in override_file(BonusSystemsFile).system}
+    found.unpictured = update_day.unpictured(index, set(rules()) | systems)
 
 
 def _unread(args: argparse.Namespace, found: update_day.Findings) -> None:

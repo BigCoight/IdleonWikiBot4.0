@@ -6,8 +6,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.guild_bonuses.guild_icon import GuildIcon
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: ``["Time_Candy", "0", "5", "Blue", "Red", ...]`` -- shape, then the first and
 #: last icon number it covers, then one colour name per icon in that range.

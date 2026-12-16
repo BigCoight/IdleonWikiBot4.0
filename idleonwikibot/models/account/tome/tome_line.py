@@ -16,6 +16,8 @@ class TomeLine(Model):
     """
 
     name: DisplayText
+    #: The line's place in `Tome`, from 0: the rules' argument.
+    index: Count = 0
     key_quantity: Count
     #: The shape's name, or empty where the game's number names none this
     #: knows. **A line is published either way**: the name, the quantity and
@@ -36,7 +38,7 @@ class TomeLine(Model):
     class Meta:
         match_on = "name"
         #: Where the line sits in the tome's own interface.
-        hide = ("ui_position", "scaling_id")
+        hide = ("ui_position", "scaling_id", "index")
         show = ("key_quantity",)
 
     def render(self) -> str:

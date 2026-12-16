@@ -67,10 +67,9 @@ def palette(source: Source) -> list[dict[str, Any]]:
     colours = source.repo(GamingPaletteRows)
     # A colour's bonus has more multipliers than its Black Stars, some without a top: no colour's most is known.
     caps = upgrade_caps(source, "GamingStatType", "PaletteBonus", {})
-    rows = []
-    for at, one in enumerate(colours.as_list):
-        place = needs(colours.part(one, GamingPalettePlaceRepo), "a place for every palette colour")
-        rows.append({
+    places = [needs(colours.part(one, GamingPalettePlaceRepo), "a place for every palette colour") for one in colours.as_list]
+    rows: list[dict[str, object]] = [
+        {
             "index": at, "row": place.row, "column": place.column, "shifted": place.shifted,
             "name": spaced(one.name), "rgb": [int(one.red), int(one.green), int(one.blue)],
             "text": palette_text(one, rule),
@@ -81,5 +80,7 @@ def palette(source: Source) -> list[dict[str, Any]]:
             "levelUpScale": max(rule.scale_least, float(one.level_up_exponent) - rule.scale_less),
             "note": palette_note(one.read),
             **cap_fields(caps.of(at)),
-        })
+        }
+        for at, (one, place) in enumerate(zip(colours.as_list, places, strict=True))
+    ]
     return rows

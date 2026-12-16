@@ -4,48 +4,48 @@ from __future__ import annotations
 
 import json
 import re
-import tomllib
-from collections import Counter
-from collections.abc import Callable, Mapping
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
 import pytest
 
-from idleonwikibot.core.extract.game_values import JsonLike, is_entry
-from idleonwikibot.core.wiki.bonus_wording import (
-    unwritten,
-    unwritten_by_system,
-    worded,
-    wordings,
-)
-from idleonwikibot.core.wiki.picture_index import MissingIndex, PictureIndex
-from idleonwikibot.core.wiki.row_patterns import cased as _cased
-from idleonwikibot.core.wiki.row_patterns import filled as _filled
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonusPlace
+from idleonwikibot.models._core.bonus_face import counted, cut_from, without_marks
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models.overrides.wiki.bonus_systems import (
+    BonusSystem,
+    BonusSystemsFile,
+)
+from idleonwikibot.models.plumbing.bonus_index.bonus_entry import BonusEntry
+from idleonwikibot.models.plumbing.bonus_index.bonus_feeds import Feeds
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey, StatBonusPlace
 from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.row_paths import cased as titled
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects._core.bonus_curves import row_curve
-from idleonwikibot.subjects._core.bonus_entries import BonusKey, _distinct
-from idleonwikibot.subjects._core.bonus_systems import System, bonus_systems, named
-from idleonwikibot.subjects.all_systems.bonus_list import place_label
-from idleonwikibot.subjects.all_systems.bonuses import _payload
+from idleonwikibot.subjects.all_systems.bonuses import Bonuses
+from idleonwikibot.views.picture_index import MissingIndex, PictureIndex
+from idleonwikibot.views.plumbing.bonus_index.bonus_display import place_label
+from idleonwikibot.views.plumbing.bonus_index.bonus_names import bonus_names, listed_name
 
 MODULE = Path(__file__).parents[1] / "wiki" / "Module_Bonuses.lua"
 
 
 def test_the_games_capitals_read_as_the_wiki_writes_a_name() -> None:
-    assert _cased("HEARTY_DIGGY") == "Hearty Diggy"
-    assert _cased("COPPER_SET") == "Copper Set"
-    assert _cased("Skill Mastery: MINING 200") == "Skill Mastery: Mining 200"
+    assert titled("HEARTY_DIGGY") == "Hearty Diggy"
+    assert titled("COPPER_SET") == "Copper Set"
+    assert titled("Skill Mastery: MINING 200") == "Skill Mastery: Mining 200"
 
 
-def test_a_name_is_written_from_the_rows_fields() -> None:
-    system = System("RiftSkillMasteryFacts", "Skill Mastery",
-                    name="Skill Mastery: {skillWord} {levelRequired}", case="title")
-    assert named(system, {"skillWord": "MINING", "levelRequired": 200}, "0:1") == (
-        "Skill Mastery: Mining 200")
+def test_a_name_is_the_systems_pattern_over_the_rows_own() -> None:
+    mastery = BonusSystem(repository="RiftSkillMasteryFacts", name="Skill Mastery: {}", case="title")
+    entry = BonusEntry(repository="RiftSkillMasteryFacts", key="0:1", name="MINING 200")
+    assert listed_name(mastery, entry) == "Skill Mastery: Mining 200"
+    # A pattern without {} names every row of the system; a row with no name is named by its key.
+    assert listed_name(BonusSystem(repository="BallotBonusRepo", name="Bonus Ballot"), entry) == "Bonus Ballot"
+    assert listed_name(BonusSystem(repository="X"), BonusEntry(repository="X", key="7")) == "7"
 
 
 def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
@@ -53,34 +53,46 @@ def test_a_shared_name_is_told_apart_by_slot_then_by_stat() -> None:
     # apart by the stat each feeds, which is how a list names the one it means.
     box = [BonusKey("PostOfficeBoxUpgradeRepo", "Dwarven Supplies", slot, "") for slot in (0, 2)]
     ballots = [BonusKey("BallotBonusRepo", "7", None, "a"), BonusKey("BallotBonusRepo", "8", None, "b")]
-    drawn = {one: {"base": "Dwarven Supplies"} for one in box}
-    drawn.update({one: {"base": "Bonus Ballot"} for one in ballots})
-    feeds = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
-    names = _distinct(drawn, feeds, set(), set())
+    bases = dict.fromkeys(box, "Dwarven Supplies") | dict.fromkeys(ballots, "Bonus Ballot")
+    fed: dict[BonusKey, list[str]] = {box[0]: [], box[1]: [], ballots[0]: ["Mining Efficiency"], ballots[1]: []}
+    names = bonus_names(bases, Feeds(fed, set(), set()))
     assert [names[one] for one in box] == ["Dwarven Supplies (Bonus 1)", "Dwarven Supplies (Bonus 3)"]
-    assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot (8)"]
+    assert [names[one] for one in ballots] == ["Bonus Ballot (Mining Efficiency)", "Bonus Ballot"]
 
 
-def test_a_system_told_apart_by_text_takes_its_words_before_a_slot() -> None:
-    # Daily Gifts' set bonuses share the set's key; each slot's words are the stat it names.
-    plushies = [BonusKey("DailyGiftSetRepo", "0", slot, text)
-                for slot, text in ((0, "Mining Efficiency"), (1, "Mining EXP Gain"))]
-    names = _distinct({one: {"base": "Plushies"} for one in plushies}, {one: [] for one in plushies}, set(), set())
-    assert [names[one] for one in plushies] == ["Plushies (Mining Efficiency)", "Plushies (Mining EXP Gain)"]
+def test_a_name_is_never_told_apart_by_a_key() -> None:
+    # A trophy and its replica say the same: one bonus, one name. Two rings of one name that say
+    # different things take their item types where those differ, else a number in order.
+    trophy, replica = (BonusKey("ItemRepo", key, None, "") for key in ("Trophy1", "TrophyReplica1"))
+    rings = [BonusKey("ItemRepo", key, None, "") for key in ("Ring1", "Ring2", "Belt1")]
+    bases = {trophy: "King of Food", replica: "King of Food"} | dict.fromkeys(rings, "Stopwatch")
+    words = {trophy: ("+10 STR",), replica: ("+10 STR",), rings[0]: ("+1 STR",), rings[1]: ("+2 STR",),
+             rings[2]: ("+3 STR",)}
+    apart = {trophy: ("Trophy",), replica: ("Replica Trophy",), rings[0]: ("Ring",), rings[1]: ("Ring",),
+             rings[2]: ("Belt",)}
+    fed: dict[BonusKey, list[str]] = dict.fromkeys(bases, [])
+    names = bonus_names(bases, Feeds(fed, set(), set()), words, apart)
+    assert names[trophy] == names[replica] == "King of Food"
+    assert [names[one] for one in rings] == ["Stopwatch (Ring, 1)", "Stopwatch (Ring, 2)", "Stopwatch (Belt)"]
 
 
-def test_a_curve_is_a_scaling_or_a_number_a_level() -> None:
-    bubble = System("AlchemyBubbleRepo", "Alchemy Bubbles", curve="scaling")
-    card = System("CardRepo", "Cards", curve="bonus", counter="tier")
-    bubbled, carded = row_curve(bubble, {"scaling": {"func": "decay", "x1": 50, "x2": 100}}, None), row_curve(card, {"bonus": 5}, None)
-    assert bubbled is not None and bubbled.published() == {"kind": "decay", "x1": 50, "x2": 100}
-    assert carded is not None and carded.published() == {"kind": "add", "per": 5, "counter": "tier"}
+def test_a_curve_grows_with_its_counter_and_a_constant_is_no_curve() -> None:
+    tiered = counted(LevelCurve.per_level(5), "tier")
+    assert tiered is not None and tiered.counter == "tier" and tiered.curve.per == 5
+    assert counted(LevelCurve(kind="constant", base=3)) is None
+    assert counted(None) is None
+
+
+def test_display_marks_are_dropped_and_a_save_readout_cut() -> None:
+    assert without_marks("Gain *{&more* drops", "*{&") == "Gain more drops"
+    assert cut_from("+{% AFK Gains @ AFK Time to next Lv: 3h", "AFK Time to next Lv") == "+{% AFK Gains"
+    assert cut_from("+{% AFK Gains", "AFK Time to next Lv") == "+{% AFK Gains"
 
 
 def test_every_system_names_a_repository_once() -> None:
-    systems, types = bonus_systems()
-    assert systems and types
-    assert all(one.system for one in systems.values())
+    systems = [one.repository for one in override_file(BonusSystemsFile).system]
+    assert systems and len(systems) == len(set(systems))
+    assert set(systems) <= {one.__name__ for one in all_repositories()}
 
 
 def test_every_family_is_one_the_module_groups_by() -> None:
@@ -88,9 +100,8 @@ def test_every_family_is_one_the_module_groups_by() -> None:
     listed = re.search(r"local FAMILIES = \{([^}]*)\}", lua)
     assert listed
     families = set(re.findall(r"'([^']+)'", listed.group(1)))
-    systems, _ = bonus_systems()
     # A system whose rows carry their own family (`{family}`) is checked by its rows'.
-    fixed = {one.family for one in systems.values() if one.family and "{" not in one.family}
+    fixed = {one.family for one in override_file(BonusSystemsFile).system if one.family and "{" not in one.family}
     per_row = {one["family"] for one in load("named_bonuses")["bonus"]}
     assert fixed | per_row <= families
 
@@ -100,51 +111,14 @@ def page(cut: Callable[..., Version]) -> dict[str, Any]:
     version = cut()
     try:
         PictureIndex.for_version(version)
-        loaded: dict[str, Any] = _payload(Source.for_version(version), version.version)
+        loaded: dict[str, Any] = Bonuses(Source.for_version(version), version.version).payload()
     except MissingIndex:
         # The picture index is built from the wiki (`wiki-pictures`); without one the
         # lists are drawn bare, and every other test here still reads them.
         with pytest.MonkeyPatch.context() as patch:
             patch.setattr(PictureIndex, "for_version", classmethod(lambda cls, version: cls({})))
-            loaded = _payload(Source.for_version(version), version.version)
+            loaded = Bonuses(Source.for_version(version), version.version).payload()
     return loaded
-
-
-def _rows_of(page: Mapping[str, object]) -> list[Mapping[str, JsonLike]]:
-    """The page's bonus rows, typed."""
-    held = page.get("bonuses")
-    return [one for one in held.values() if is_entry(one)] if is_entry(held) else []
-
-
-#: The rows not yet written, per system and kind (`bonus_text_cases.toml`); each count only falls.
-UNWRITTEN: dict[str, dict[str, int]] = tomllib.loads((Path(__file__).parent / "bonus_text_cases.toml").read_text(encoding="utf-8"))
-
-
-def test_a_row_with_no_text_or_an_unfilled_mark_is_listed(newest: Callable[[], Version]) -> None:
-    version = newest()
-    try:
-        rows = _rows_of(_payload(Source.for_version(version), version.version))
-    except MissingIndex:
-        pytest.skip("the newest build has no picture index (`wiki-pictures`)")
-    found = unwritten_by_system(rows)
-    over = [f"{system}: {kind} {count} (listed {UNWRITTEN.get(system, {}).get(kind, 0)})"
-            for system, kinds in found.items() for kind, count in kinds.items()
-            if count != UNWRITTEN.get(system, {}).get(kind, 0)]
-    loose = [f"{system}: {kind} listed, none found" for system, kinds in UNWRITTEN.items() for kind in kinds
-             if not found.get(system, Counter()).get(kind)]
-    assert not over + loose, "write these rows, or lower the listed counts:\n" + "\n".join(over + loose)
-    # Each [[wording]] entry names one row of the newest build.
-    assert sum(1 for one in rows if one.get("wording") == "bot") == len(wordings())
-
-
-def test_a_mark_is_filled_by_its_field_and_the_wikis_words_say_so() -> None:
-    assert unwritten({"text": ""}) == "no text"
-    assert unwritten({"text": "+{% Damage"}) == "unfilled"
-    assert unwritten({"text": "+{% Damage", "curve": {"kind": "add", "per": 1}}) is None
-    assert unwritten({"text": "}x Luck", "fixed": 2}) is None
-    assert worded("MsaBonusFacts", {"index": 0}, "", None, "bonusCurve") == ("+{% Damage", None, {"wording": "bot"})
-    assert worded("GamingSuperbit", {}, "x1.03 Bits per Achievement (}). Total bonus: x{", None, "",
-                  "(}) | Total Bonus")[0] == "x1.03 Bits per Achievement"
 
 
 def test_the_maintainers_example_list_is_three_game_rows(page: dict[str, Any]) -> None:
@@ -230,13 +204,6 @@ def test_a_dungeon_table_holds_the_dungeons_own_passives_and_rng_items(page: dic
     assert paw["curve"] == {"kind": "add", "per": 0.2, "base": 5, "offset": -1}
 
 
-def test_a_text_pattern_takes_the_slots_entry_and_writes_the_games_blank_as_nothing() -> None:
-    row = {"passives": [{"effect": "Max HP", "unit": "_"}, {"effect": "Crit Chance", "unit": "%"}]}
-    pattern = "+{#a}{passives[].unit} {passives[].effect}"
-    assert _filled(pattern, row, 0, 0) == "+{ Max HP"
-    assert _filled(pattern, row, 0, 1) == "+{% Crit Chance"
-
-
 def test_a_place_carries_its_kind_and_a_single_worlds_icon(page: dict[str, Any]) -> None:
     worlds = {one["label"]: one for one in page["stats"]["Kill Per Kill"]["places"]}
     assert worlds["Frostbite Tundra"]["kind"] == "maps" and worlds["Frostbite Tundra"]["icon"] == "Quest Icon World3"
@@ -264,9 +231,9 @@ def test_a_row_is_found_at_its_place_in_the_game_s_table(page: dict[str, Any]) -
     assert {"Silk Veil", "Rosaries", "Gold Beads", "Starite", "The Charms got Rizz"} <= set(stealth)
     # A charm counts its own level, not gems as a gemstone does.
     assert page["bonuses"]["Silk Veil"]["curve"] == {"kind": "charm", "x1": 20, "x2": 1000}
-    # LampBonuses(2, 1) is wish 4 + 2 * 2, World 6 Majigers, its `}` 35 per level.
+    # LampBonuses(2, 1) is wish 4 + 2 * 2, World 6 Majigers, its `}` the game's formula, 35 per level.
     assert "World 6 Majigers (Bonus 2)" in stealth
-    assert page["bonuses"]["World 6 Majigers (Bonus 2)"]["marks"]["}"] == {"kind": "add", "per": 35}
+    assert page["bonuses"]["World 6 Majigers (Bonus 2)"]["marks"]["}"] == "35 * L"
 
 
 def test_a_skill_s_afk_gains_read_the_total_every_skill_shares(page: dict[str, Any]) -> None:
@@ -297,16 +264,6 @@ def test_a_talent_fills_its_braces_from_its_two_scalings(page: dict[str, Any]) -
     assert any("secondCurve" in one for one in talents)
     # intervalAdd is x1 + floor(level / x2) in the game, and drawn as such.
     assert any(one.get("curve", {}).get("kind") == "intervalAdd" for one in talents)
-
-
-def test_a_fixed_amount_and_display_marks(page: dict[str, Any]) -> None:
-    rows = _rows_of(page)
-    sushi = [one for one in rows if one.get("system") == "Sushi Station" and "fixed" in one]
-    assert sushi and all("curve" not in one for one in sushi)
-    jewels = [one for one in rows if one.get("system") == "Lab Jewels"]
-    assert jewels and all(one.get("fixedRaw") for one in jewels if "fixed" in one)
-    achievements = [one for one in rows if one.get("system") == "Achievements"]
-    assert achievements and not any(mark in str(one.get("text", "")) for one in achievements for mark in "*{&")
 
 
 def test_tiers_gemstones_and_gods(page: dict[str, Any]) -> None:
@@ -351,10 +308,9 @@ def test_a_name_an_article_uses_stays_with_the_bonus_the_formula_reads() -> None
     read = BonusKey("ItemRepo", "EquipmentHats61", None, "15% XP From Monsters")
     worn = BonusKey("ItemRepo", "EquipmentHats61", None, "")
     alone = BonusKey("ItemRepo", "EquipmentHats1", None, "")
-    drawn = {one: {"base": "Hat"} for one in (read, worn)}
-    drawn[alone] = {"base": "Cap"}
-    feeds = {read: ["Class EXP"], worn: ["STR"], alone: ["STR"]}
-    names = _distinct(drawn, feeds, {worn, alone}, {worn, alone})
+    bases = {read: "Hat", worn: "Hat", alone: "Cap"}
+    fed = {read: ["Class EXP"], worn: ["STR"], alone: ["STR"]}
+    names = bonus_names(bases, Feeds(fed, {worn, alone}, {worn, alone}))
     assert (names[read], names[worn], names[alone]) == ("Hat", "Hat (Stats)", "Cap")
 
 

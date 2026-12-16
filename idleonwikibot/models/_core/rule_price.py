@@ -21,6 +21,11 @@ class RulePrice(Model):
     arguments: list[float | str]
     #: The page's input the formula is written in (``L``, ``gambitPoints``).
     input: str
+    #: The name the formula writes that input as, where it is not its own: a row's own count the rule reads at
+    #: a second slot (Infinite Resources' ``Holes[21][7]``) is still the row's ``L``.
+    named: str | None = None
+    #: The rule's other page inputs, at their values for this row (a Tome line's account level, at its unlock).
+    page: dict[str, float] = {}
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} in {self.input}"
@@ -55,6 +60,9 @@ class RulePick(Model):
     row: str
     picked: str
 
+    class Meta:
+        hide = ("row",)
+
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {self.picked}"
 
@@ -71,15 +79,51 @@ class RuleStep(Model):
     #: The save slot a step sets: its attribute, and the numbers into it (a path names every slot under it).
     slot_attribute: str
     slot_path: list[int]
+    #: The page input a step sets instead of a save slot (a count the game keeps outside the save).
+    input: str | None = None
     #: How the screen draws the figure: the game's own ``Math`` call, by name.
     shown: str | None = None
 
     class Meta:
         #: Where the step goes, not what the game gives a player.
-        hide = ("slot_attribute", "slot_path")
+        hide = ("slot_attribute", "slot_path", "input")
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule}{tuple(self.arguments)} by {self.slot_attribute}{self.slot_path}"
+
+
+class RuleTotal(Model):
+    """A row's rule summed over its page input, from 0 up to a bound the row holds (a cost to max)."""
+
+    total: float
+
+    def render(self) -> str:
+        return f"{self.total:g}"
+
+
+class RuleTested(Model):
+    """A rule at one value its code tests its page input equal to (``101 == ArcadeUpg[t]``), or at a
+    level a row holds."""
+
+    #: The value tested, moved by the declaration's offset (the level a price buys is one past it).
+    level: int
+    value: float
+
+    class Meta:
+        match_on = "level"
+
+    def render(self) -> str:
+        return f"{self.level}: {self.value:g}"
+
+
+class RuleAnswers(Model):
+    """A rule's answers that move with one row's save slot (``Answered``), each written in the page input that
+    moves it: a Lamp wish's bonuses."""
+
+    answers: list[RulePrice]
+
+    def render(self) -> str:
+        return ", ".join(one.render() for one in self.answers)
 
 
 class RuleTest(Model):
@@ -92,6 +136,9 @@ class RuleTest(Model):
     rule: str
     row: str
     holds: bool
+
+    class Meta:
+        hide = ("row",)
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {'yes' if self.holds else 'no'}"
@@ -107,6 +154,9 @@ class RuleValue(Model):
     rule: str
     row: str
     value: float
+
+    class Meta:
+        hide = ("row",)
 
     def render(self) -> str:
         return f"{self.fact}.{self.rule} on {self.row}: {self.value:g}"

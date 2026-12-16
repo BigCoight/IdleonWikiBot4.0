@@ -37,15 +37,18 @@ from idleonwikibot.core.wiki.drops import talent_index
 from idleonwikibot.core.wiki.values import reading
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.component import Component
+from idleonwikibot.models._core.common.counted_curve import CountedCurve
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.common.scaling import Scaling
 from idleonwikibot.models._core.component_kind import ComponentKind
 from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models._core.formula import DECAY_KNEE, describe, is_known
+from idleonwikibot.models.account.friends.friend_bonuses_record import FriendCurve
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollRange
 from idleonwikibot.models.enemies.drop import Drop
 from idleonwikibot.models.enemies.numbers import positional as number
 from idleonwikibot.models.enemies.tempest_drops import DustRange
+from idleonwikibot.models.enemies.tempest_gear import StatRange
 from idleonwikibot.models.talents.classes.class_drops import TypeRange
 from idleonwikibot.models.world_6.sneaking.sneaking_mastery_scaling import (
     SneakingMasteryScaling,
@@ -289,6 +292,27 @@ def level_curve_said(curve: LevelCurve, names: Names) -> Subject:
     return Subject(said=said)
 
 
+
+def counted_curve_said(counted: CountedCurve, names: Names) -> Subject:
+    """A curve over its counter: ``{2 per level}`` over ``tier``, from ``tier + 1`` where offset by 1."""
+    counter = f"{counted.counter} + {counted.offset}" if counted.offset else counted.counter
+    said = level_curve_said(counted.curve, names).said
+    return Subject(said=said if counter == "level" else f"{said}, over {counter}")
+
+
+def friend_curve_said(curve: FriendCurve, names: Names) -> Subject:
+    """The friend bonus curve: ``min(cap, floor + scale × L ÷ (L + half))``, ``L`` held to its cap."""
+    return Subject(said=(
+        f"min({reading(curve.cap)}, {reading(curve.floor)} + {reading(curve.scale)} × L ÷ (L + {reading(curve.half)})),"
+        f" L from 0 to {reading(curve.level_cap)}"
+    ))
+
+
+def stat_range_said(stats: StatRange, names: Names) -> Subject:
+    """A stat's least and most: ``3 to 7``."""
+    return Subject(said=f"{reading(stats.least)} to {reading(stats.most)}")
+
+
 def mastery_scaling_said(scaling: SneakingMasteryScaling, names: Names) -> Subject:
     """A Sneak Mastery rank's rule for one per-floor figure."""
     figure = scaling.figure or f"NinjaInfo[{scaling.entry}]"
@@ -332,6 +356,9 @@ SAID: dict[type[Any], Callable[[Any, Names], Subject]] = {
     Component: component_said,
     Scaling: scaling_said,
     LevelCurve: level_curve_said,
+    CountedCurve: counted_curve_said,
+    FriendCurve: friend_curve_said,
+    StatRange: stat_range_said,
     SneakingMasteryScaling: mastery_scaling_said,
     MenagerieCostGrowth: cost_growth_said,
     RollRange: roll_range_said,

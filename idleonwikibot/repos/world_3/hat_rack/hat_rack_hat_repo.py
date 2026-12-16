@@ -14,7 +14,4 @@ class HatRackHatRepo(StandItemRepo):
     place = Place("Hat Rack")
 
     def stand(self) -> Stand | None:
-        rules = self.fact(HAT_RACK_RULES)
-        if rules is None:
-            return None
-        return Stand(kind=rules.kind, uncraftable=rules.uncraftable, stats=rules.stats, item_type=rules.item_type)
+        return self.fact(HAT_RACK_RULES)

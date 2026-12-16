@@ -42,13 +42,15 @@ class ForgeUpgradeRepo(Repository[ForgeUpgrade]):
             self.version.problem(
                 f"the forge screen pushes {len(words)} upgrade texts for {len(levels)} max levels"
             )
+        told = iter(words)
         for index, value in enumerate(levels):
+            text = next(told, None)
             try:
                 upgrade = ForgeUpgrade(
                     index=index,
                     max_level=whole_of(value),
-                    name=words[index].name if index < len(words) else "",
-                    description=words[index].description if index < len(words) else "",
+                    name=text.name if text is not None else "",
+                    description=text.description if text is not None else "",
                 )
             except ValueError as error:
                 self.version.problem(f"RANDOlist {MAX_LEVELS} {index}: {error}")

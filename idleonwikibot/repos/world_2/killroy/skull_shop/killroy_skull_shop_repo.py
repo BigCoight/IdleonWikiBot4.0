@@ -43,9 +43,9 @@ from idleonwikibot.models.world_2.killroy.skull_shop.killroy_skull_shop_offer im
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import readable
+from idleonwikibot.repos._core.section import Section
 
 DESCRIPTION = section_column(0)
 PRICE = section_column(1)

@@ -153,9 +153,6 @@
  "test_jelly_operator": [
   "1.22"
  ],
- "test_justice_rules": [
-  "1.22"
- ],
  "test_killroy_and_lore_rules": [
   "1.22"
  ],
@@ -179,9 +176,6 @@
  ],
  "test_max_levels": [
   "1.23"
- ],
- "test_measurement_rules": [
-  "1.22"
  ],
  "test_menagerie": [
   "1.23"

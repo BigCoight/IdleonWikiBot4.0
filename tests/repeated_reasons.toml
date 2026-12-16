@@ -1,4 +1,4 @@
 [repeated]
-"a bound, step or probe of the bot's own search, not a value of the game" = 52
-"an argument or range the bot chooses when it runs the game's rule or samples a table" = 34
+"a bound, step or probe of the bot's own search, not a value of the game" = 46
+"an argument or range the bot chooses when it runs the game's rule or samples a table" = 31
 "decimal places the bot rounds a fitted value to" = 2

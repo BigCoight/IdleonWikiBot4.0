@@ -4,12 +4,19 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
+from idleonwikibot.models._core.term_row import WordsInDesc
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    Numeric,
+    ShippedName,
+)
 
 
-class SaltLick(BonusCurved):
+class SaltLick(BonusCurved, WordsInDesc):
     """One SaltLick row."""
 
     item: DisplayText = column(0)
@@ -31,3 +38,7 @@ class SaltLick(BonusCurved):
 
     #: ``level × SaltLicks[e][3]`` (``SaltLick``).
     level_times: ClassVar[str] = "base_bonus"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A salt lick by its name as the game shows it."""
+        return BonusFace(name=self.display_name, text=text, curve=counted(self.bonus_curve))

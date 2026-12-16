@@ -1,1 +1,1 @@
-"""Subjects: Cards / Card Packs."""
+"""Subjects: Cards."""

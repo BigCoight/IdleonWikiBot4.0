@@ -7,8 +7,10 @@ from typing import Any
 
 from idleonwikibot.core.bonuses import marks
 from idleonwikibot.core.wiki.curves import whole
+from idleonwikibot.core.wiki.readouts import says
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.facts.world_7.spelunking.spelunking_shop.spelunking_cost_rule import (
     SPELUNKING_COST,
 )
@@ -17,7 +19,6 @@ from idleonwikibot.repos.plumbing.text.text_mark_readout_repo import TextMarkRea
 from idleonwikibot.repos.world_7.spelunking.spelunking_shop.spelunking_upgrade_repo import (
     SpelunkingUpgradeRepo,
 )
-from idleonwikibot.subjects._core.shared import name_key, says
 
 #: Which column of ``SpelunkUpg`` holds an upgrade's sentence. Named, because
 #: `readouts.toml` addresses a reading by column and the two have to agree.

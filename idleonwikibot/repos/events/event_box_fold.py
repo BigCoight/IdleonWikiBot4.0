@@ -31,7 +31,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from idleonwikibot.core.wiki.numbers import whole_or_float
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.models.events.event_box_outcome import EventBoxOutcome
 from idleonwikibot.models.events.event_box_table import (
     BoxAmount,

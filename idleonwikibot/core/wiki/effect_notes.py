@@ -7,7 +7,7 @@ is written from data, never by hand, so it follows the game from build to build.
 
 from __future__ import annotations
 
-from collections.abc import Iterable, Mapping, Sequence
+from collections.abc import Mapping, Sequence
 from typing import Any, Self
 
 from pydantic import BaseModel
@@ -26,9 +26,6 @@ from idleonwikibot.core.bonuses.text_effect import (
     Mismatch,
     armory_reads,
     judgements,
-    mismatches,
-    term_names,
-    vault_reads,
 )
 from idleonwikibot.core.wiki.cost_formula import at
 from idleonwikibot.core.wiki.numbers import figure
@@ -37,14 +34,15 @@ from idleonwikibot.core.wiki.rule_pricing import CHECKED_INPUTS
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.words import listed
 from idleonwikibot.models._core.last_only import LastOnlyStats
-from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, VaultUpgrade
+from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models._core.types import spaced
-from idleonwikibot.models.plumbing.bonus_index.stat_bonus import StatBonus
+from idleonwikibot.models.plumbing.bonus_index.mismatch_row import MismatchRow
 from idleonwikibot.models.world_4.breeding.kill_time import KillTime
 from idleonwikibot.repos._core.overrides import load
+from idleonwikibot.views.plumbing.bonus_index.bonus_notes import LastOnly
 
 
-def mismatch_note(found: Mismatch) -> str:
+def mismatch_note(found: Mismatch | MismatchRow) -> str:
     """The note for a row :mod:`core.bonuses.text_effect` reports."""
     if found.kind == MULTIPLIER:
         return ("The game shows this value as a multiplier, but its code applies it as a percentage: "
@@ -131,17 +129,6 @@ def kill_time_notes(fact: KillTime, texts: Mapping[int, str]) -> dict[int, str]:
     return notes
 
 
-def panel_note(code: float, listed: float | None) -> str:
-    """The note for an Arcade reward whose bucket panel's chance is not what the bucket's code draws.
-
-    Both are fractions; ``listed`` is None where the panel does not list the reward.
-    """
-    draws = f"its code draws it at {code * 100:g}%"
-    if listed is None:
-        return f"The game's bucket panel does not list this reward; {draws}."
-    return f"The game's bucket panel shows {listed * 100:g}%; {draws}."
-
-
 def last_only_note(stats: Sequence[str]) -> str:
     """The note for a store whose code sets each entry's ``stats`` in turn where the game's text adds them."""
     return (f"The game's code counts only the last one's {listed(spaced(stat) for stat in stats)}: each sets "
@@ -154,10 +141,10 @@ class LastOnlyNote(Shown):
     last_only_note: str | None = None
 
     @classmethod
-    def of(cls, one: BaseModel, source: Source) -> Self:
+    def of(cls, one: BaseModel, source: Source, **given: object) -> Self:
         if not isinstance(one, LastOnlyStats):
             raise TypeError(f"LastOnlyNote reads a LastOnlyStats row, not {type(one).__name__}")
-        return cls(last_only_note=last_only_note(one.last_only)) if one.last_only else cls()
+        return super().of(one, source, last_only_note=last_only_note(one.last_only) if one.last_only else None)
 
 
 def readout_note(shows: str) -> str:
@@ -183,29 +170,26 @@ def noted(row: dict[str, Any], fill: Any) -> dict[str, Any]:
     return {**row, "dollarNote": note} if note else row
 
 
-def vault_notes(upgrades: Sequence[object], stats: Iterable[StatBonus]) -> list[str | None]:
-    """Each vault upgrade's generated note, in the vault's order: what its text says against where the
-    code reads it (:func:`core.bonuses.text_effect.vault_reads`); None where they agree, or where the
-    build has no record of the reads, or where a person judged the text to agree
-    (``overrides/names/text_effect.toml``). ``stats`` is the bonus flow, which names the bonuses a read is
-    summed with."""
-    notes: list[list[str]] = [[] for _ in upgrades]
-    vault = {at: one for at, one in enumerate(upgrades) if isinstance(one, VaultUpgrade)}
-    agreed = [one for one in judgements() if one.kind == "agrees"]
-    for found in vault_reads(vault, term_names(stats)):
-        if any(one.covers(found) for one in agreed):
-            continue
-        notes[int(found.key)].append(mismatch_note(found))
-    return [" ".join(held) or None for held in notes]
+def vault_note(found: Sequence[MismatchRow]) -> str | None:
+    """A vault upgrade's generated note: what its text says against where the code reads it, from its mismatches
+    (:func:`core.bonuses.text_effect.vault_mismatches`); None where there are none."""
+    return " ".join(mismatch_note(one) for one in found) or None
 
 
-def summed_notes(stats: Iterable[StatBonus]) -> dict[tuple[str, str], str]:
-    """The generated note of each bonus row whose text shows its own multiplier where the code adds it
-    to one percentage sum, by repository and key; none where a person judged the text to agree
-    (``overrides/names/text_effect.toml``). ``stats`` is the bonus flow."""
-    agreed = [one for one in judgements() if one.kind == "agrees"]
-    return {(found.repository, found.key): mismatch_note(found) for found in mismatches(stats)
-            if found.kind == SUMMED and not any(one.covers(found) for one in agreed)}
+def summed_note(found: Mismatch | None) -> str | None:
+    """A listed bonus's note where its text shows its own multiplier and the code adds it to one percentage
+    sum (`BonusNote.summed`); None where it has none."""
+    return mismatch_note(found) if found is not None else None
+
+
+def total_note(multiplies: str | None, last_only: LastOnly | None) -> str | None:
+    """A listed bonus's note on the worn total it is summed into (`BonusNote`): that the game counts only
+    the last row of a total it sets anew, else what the factor read through it multiplies alone; None where
+    neither holds."""
+    if last_only is not None:
+        return (f"The game's code counts only the last one deposited: it sets {listed(spaced(one) for one in last_only.stats)} "
+                f"to the {last_only.starts_from}'s total plus that one's own, rather than adding them up.")
+    return f"Multiplies only what {multiplies} add to a stat, not the whole stat." if multiplies else None
 
 
 def armory_notes(upgrades: Sequence[object]) -> list[str | None]:

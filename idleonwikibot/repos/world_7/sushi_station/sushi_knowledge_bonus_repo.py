@@ -11,9 +11,9 @@ from idleonwikibot.models.world_7.sushi_station.sushi_knowledge_bonus import (
     SushiKnowledgeBonus,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.sushi_station.sushi_repo import CATEGORY, SushiRepo
 
 RULE = "KnowledgeBonusSpecific"

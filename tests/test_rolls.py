@@ -10,6 +10,7 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.extract.account_tests import card_tests
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rolls.reader import RollReader
 from idleonwikibot.core.extract.rolls.tested import (
@@ -184,6 +185,14 @@ def test_a_count_test_is_read_with_the_slot_on_the_left() -> None:
     assert tests["N"] == [{"slot": 25, "comparison": ">=", "value": 400}]
     # The failed test is negated: `!(400<=slot)` is `slot < 400`.
     assert tests["G"] == [{"slot": 25, "comparison": "<", "value": 400}]
+
+
+#: A card's level read the way the packs read a boss card's.
+CARD_LEVEL = 'x._customBlock_RunCodeOfTypeXforThingY("CardLv","wolfC")'
+
+
+def test_a_card_level_test_is_read_with_the_card_on_the_left() -> None:
+    assert card_tests([f"4>{CARD_LEVEL}", f"!(4>{CARD_LEVEL})", "3!=s"]) == [("wolfC", "<", 4), ("wolfC", ">=", 4)]
 
 
 def test_a_test_of_any_other_shape_stays_text_only() -> None:

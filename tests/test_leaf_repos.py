@@ -20,6 +20,10 @@ from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRep
 from idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo import WeeklyBossRepo
 from idleonwikibot.repos.world_5.divinity.divinity_god_repo import DivinityGodRepo
 from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
+from idleonwikibot.repos.world_5.the_caverns.schematics import (
+    SchematicRepo,
+    SchematicSlotRepo,
+)
 
 BuildVersion = Callable[..., Version]
 
@@ -106,10 +110,9 @@ class TestTheGamesBlank:
             ],
             HolesInfo=[[]] * 40 + [["0"]],
         )
-        buildings = HoleBuildingRepo.load(version)
-        assert len(buildings.by_key) == 2
-        assert buildings.require("Second").position is None
-        assert any("no position" in problem for problem in version.warnings)
+        assert len(HoleBuildingRepo.load(version).by_key) == 2
+        assert [one.name for one in SchematicRepo.load(version).as_list] == ["First"]
+        assert any("'Second' is named by no SchematicSlotRepo row" in problem for problem in version.warnings)
 
     def test_the_order_lists_rows_by_position(self, tmp_build: BuildVersion) -> None:
         # `BuildCost(t)` reads `HolesBuildings[HolesInfo[40][t]]`: entry t is
@@ -123,8 +126,8 @@ class TestTheGamesBlank:
             ],
             HolesInfo=[[]] * 40 + [["2", "0", "1"]],
         )
-        buildings = HoleBuildingRepo.load(version)
-        assert [buildings.require(name).position for name in ("First", "Second", "Third")] == [1, 2, 0]
+        slots = SchematicSlotRepo.load(version)
+        assert [(one.position, one.building) for one in slots.as_list] == [(0, 2), (1, 0), (2, 1)]
 
 
 class TestFishPools:

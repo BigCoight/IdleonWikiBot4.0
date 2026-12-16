@@ -8,8 +8,8 @@ from idleonwikibot.models._core.plain_values import Texts, maybe_number_of, numb
 from idleonwikibot.models.account.tasks.task import Task
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The five columns before the run of thresholds.
@@ -28,7 +28,7 @@ FULL_WIDTH = section_column(15)
 #: The tasks whose target at each level is a `RANDOlist` entry, by group and
 #: position, and the entry by its name in `overrides/tables/randolist.toml`.
 #: `TaskProgress(3, 2)` compares the pet bred against `RANDOlist[62]` at the
-#: task's level, and `TaskProgress(3, 1)` the meal against `RANDOlist[63]`.
+#: level of the task, and `TaskProgress(3, 1)` the meal against `RANDOlist[63]`.
 TARGETS = {(3, 2): "pets_for_task_w4_i_d2", (3, 1): "meals_for_task_w4_i_d0"}
 
 LEADING_NUMBER = re.compile(r"^-?\d+(?:\.\d+)?")
@@ -41,15 +41,17 @@ class TaskRepo(Repository[Task]):
     grouping is the only thing that says which set of tasks a row belongs to.
     """
 
-    task_groups = GroupedSection(Texts, "TaskDescriptions")
+    task_groups = Section(Texts, "TaskDescriptions", grouped=True)
     place = Place("Tasks")
 
     def build(self) -> None:
         for held in self.task_groups:
             group = held.position
             for position, texts in held.rows.items():
+                listing = TARGETS.get((group, position))
+                targets = self._targets(listing) if listing is not None else None
                 try:
-                    entry = self._read(group, position, texts.values)
+                    entry = self._read(group, position, texts.values, targets)
                 except ValueError as error:
                     self.version.problem(
                         f"TaskDescriptions[{group}] row {position}: {error}"
@@ -57,28 +59,25 @@ class TaskRepo(Repository[Task]):
                     continue
                 if entry is None:
                     continue
-                update: dict[str, object] = {"position": position}
-                listing = TARGETS.get((group, position))
-                if listing is not None:
-                    update["targets"] = self._targets(listing)
-                entry = entry.model_copy(update=update)
                 self.add(str(entry.name), entry)
 
     def _targets(self, listing: str) -> list[str] | None:
         """A task's targets per level, or ``None`` with a problem recorded."""
         return listed(self, listing)
 
-    def _read(self, group: int, position: int, row: list[str]) -> Task | None:
+    def _read(self, group: int, position: int, row: list[str], targets: list[str] | None) -> Task | None:
         """One row, with the short row reported rather than silently shifted."""
         if len(row) == FULL_WIDTH:
             return Task(
                 group=group,
+                position=position,
                 name=row[NAME],
                 description=row[DESCRIPTION],
                 level_text=row[LEVEL_TEXT],
                 points_base=number_of(row[POINTS_BASE]),
                 second_line=row[SECOND_LINE],
                 thresholds=_thresholds(row[SECOND_LINE + 1 :]),
+                targets=targets,
             )
         if len(row) == FULL_WIDTH - 1:
             # `Achievement_Hunter` has no third column, and the task board reads
@@ -95,12 +94,14 @@ class TaskRepo(Repository[Task]):
             leading = LEADING_NUMBER.match(row[POINTS_BASE])
             return Task(
                 group=group,
+                position=position,
                 name=row[NAME],
                 description=row[DESCRIPTION],
                 level_text="",
                 points_base=float(leading.group(0)) if leading else 0,
                 second_line=row[POINTS_BASE],
                 thresholds=_thresholds(row[SECOND_LINE + 1 :]),
+                targets=targets,
             )
         self.version.problem(
             f"TaskDescriptions[{group}] row {position} is {len(row)} wide; "

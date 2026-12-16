@@ -74,11 +74,11 @@ class TournamentDay(Model):
     and seasons were kept has none of them."""
 
     #: The shop day.
-    day: int
+    shop_day: int = Field(alias="day")
     #: When the day was read, UTC.
-    at: str
+    taken: str = Field(alias="at")
     #: When the server says the document last changed.
-    upd: str | None = None
+    updated: str | None = Field(default=None, alias="upd")
     #: The shop's offers, ``[companion, base price, price]`` each.
     shop: list[list[int]] = []
     #: The companion level-ups, ``[companion, base price, price]`` each.

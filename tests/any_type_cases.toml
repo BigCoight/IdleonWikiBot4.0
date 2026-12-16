@@ -111,15 +111,11 @@
 "misc" = 8
 
 ["idleonwikibot/core/bonuses/resolve.py"]
-"explicit-any" = 13
-"misc" = 122
+"explicit-any" = 2
+"misc" = 19
 
 ["idleonwikibot/core/bonuses/stacking.py"]
 "misc" = 1
-
-["idleonwikibot/core/bonuses/terms.py"]
-"explicit-any" = 5
-"misc" = 25
 
 ["idleonwikibot/core/bonuses/text_effect.py"]
 "misc" = 8
@@ -1128,7 +1124,7 @@
 "misc" = 43
 
 ["idleonwikibot/core/wiki/changelog_page/held.py"]
-"misc" = 7
+"misc" = 3
 
 ["idleonwikibot/core/wiki/changelog_page/marking.py"]
 "call-overload" = 4
@@ -1152,7 +1148,7 @@
 "misc" = 29
 
 ["idleonwikibot/core/wiki/changes.py"]
-"misc" = 13
+"misc" = 11
 
 ["idleonwikibot/core/wiki/client.py"]
 "explicit-any" = 4
@@ -1263,7 +1259,7 @@
 "explicit-any" = 2
 "misc" = 39
 
-["idleonwikibot/core/wiki/picture_index.py"]
+["idleonwikibot/views/picture_index.py"]
 "explicit-any" = 6
 "misc" = 46
 
@@ -1298,22 +1294,12 @@
 ["idleonwikibot/core/wiki/row.py"]
 "misc" = 1
 
-["idleonwikibot/core/wiki/row_patterns.py"]
-"explicit-any" = 2
-"misc" = 10
-
 ["idleonwikibot/core/wiki/rule_formula.py"]
 "explicit-any" = 5
 "misc" = 32
 
 ["idleonwikibot/core/wiki/rule_pricing.py"]
-"misc" = 4
-
-["idleonwikibot/core/wiki/rule_terms.py"]
-"misc" = 9
-
-["idleonwikibot/core/wiki/sampled.py"]
-"explicit-any" = 2
+"misc" = 1
 
 ["idleonwikibot/core/wiki/sandbox.py"]
 "explicit-any" = 5
@@ -1852,43 +1838,8 @@
 ["idleonwikibot/facts/world_5/sailing/sailing_chest_tiers.py"]
 "explicit-any" = 2
 
-["idleonwikibot/facts/world_5/the_caverns/fountain/fountain_fills.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/jar_collectibles/jar_collectible_pages.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/measurements/measurement_rules.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/monuments/bravery_overflow_name.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/monuments/justice_endings.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/facts/world_5/the_caverns/monuments/justice_rules.py"]
-"explicit-any" = 1
 "misc" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/monuments/monument_reward_waves.py"]
-"explicit-any" = 2
-"misc" = 4
-
-["idleonwikibot/facts/world_5/the_caverns/the_bell/bell_actions.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/the_bell/bell_method_odds.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/the_den/amp_debuffs.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/the_harp/harp_rules.py"]
-"explicit-any" = 1
-
-["idleonwikibot/facts/world_5/the_caverns/the_lamp/lamp_wish_costs.py"]
-"explicit-any" = 2
 
 ["idleonwikibot/facts/world_6/compass/compass_fills.py"]
 "explicit-any" = 1
@@ -2031,9 +1982,6 @@
 "explicit-any" = 8
 
 ["idleonwikibot/models/_core/owl_upgrade.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/_core/rule_price.py"]
 "explicit-any" = 2
 
 ["idleonwikibot/models/_core/text_marks.py"]
@@ -2229,9 +2177,6 @@
 ["idleonwikibot/models/events/event_minigame_prize.py"]
 "explicit-any" = 2
 
-["idleonwikibot/models/events/event_pet_era.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/events/event_shop/event_shop_upgrade.py"]
 "explicit-any" = 1
 
@@ -2361,7 +2306,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/items/keychain_item.py"]
-"explicit-any" = 1
 "misc" = 3
 
 ["idleonwikibot/models/items/obol_item.py"]
@@ -2585,33 +2529,6 @@
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_2/alchemy/sigils/alchemy_sigil.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_bonus.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_bonus_cost.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_bucket_draw.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_grant.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/world_2/arcade/arcade_level_step.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_odds.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_reward.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/arcade_rotation.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_2/arcade/omega_ball_drop.py"]
 "explicit-any" = 1
 
 ["idleonwikibot/models/world_2/bonus_ballot/ballot_bonus.py"]
@@ -2960,106 +2877,6 @@
 ["idleonwikibot/models/world_5/sailing/sailing_slot_cost.py"]
 "explicit-any" = 1
 
-["idleonwikibot/models/world_5/the_caverns/bolaia_studies/bolaia_study.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/building.py"]
-"explicit-any" = 2
-"misc" = 3
-
-["idleonwikibot/models/world_5/the_caverns/camp_row.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/cosmo_upgrades/cosmo_upgrade.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/cove/cove_upgrade.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/fountain/fountain_upgrade_fill.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/gambit/gambit_bonus.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/hole_rules.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_collectible.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_collectible_page.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/jar_collectibles/jar_type.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/measurements/hole_measurement.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/bravery_enemy.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/bravery_line.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/bravery_overflow_name.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/justice_case.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/justice_ending.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/justice_rule.py"]
-"explicit-any" = 5
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument_reward.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument_reward_wave.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/monuments/monument_unlock.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/occurrence.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_bell/bell.py"]
-"explicit-any" = 2
-
-["idleonwikibot/models/world_5/the_caverns/the_bell/bell_method.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_den/amp_debuff.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_den/den_amplifier.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_harp/harp.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_harp/harp_string.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_lamp/lamp_wish.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_lamp/lamp_wish_cost.py"]
-"explicit-any" = 1
-
-["idleonwikibot/models/world_5/the_caverns/the_well/well_sediment.py"]
-"explicit-any" = 1
-
 ["idleonwikibot/models/world_5/the_slab/slab_item.py"]
 "explicit-any" = 1
 
@@ -3376,13 +3193,6 @@
 ["idleonwikibot/repos/_core/declared.py"]
 "misc" = 6
 
-["idleonwikibot/repos/_core/earlier_values.py"]
-"misc" = 7
-
-["idleonwikibot/repos/_core/history_runs.py"]
-"explicit-any" = 4
-"misc" = 36
-
 ["idleonwikibot/repos/_core/misc/upgrades/base.py"]
 "explicit-any" = 2
 "misc" = 2
@@ -3407,10 +3217,6 @@
 
 ["idleonwikibot/repos/_core/overrides/names.py"]
 "misc" = 47
-
-["idleonwikibot/repos/_core/overrides/rows.py"]
-"explicit-any" = 2
-"misc" = 10
 
 ["idleonwikibot/repos/_core/overrides/saves.py"]
 "explicit-any" = 1
@@ -3447,16 +3253,9 @@
 "explicit-any" = 3
 "misc" = 17
 
-["idleonwikibot/repos/account/friends/friend_bonus_history_repo.py"]
-"misc" = 6
-
 ["idleonwikibot/repos/account/gem_shop/gem_shop_item_repo.py"]
 "misc" = 7
 "var-annotated" = 1
-
-["idleonwikibot/repos/account/gem_shop/limited_specials_history_repo.py"]
-"explicit-any" = 2
-"misc" = 21
 
 ["idleonwikibot/repos/account/merit_shops/task_shop_upgrade_repo.py"]
 "misc" = 4
@@ -3469,13 +3268,7 @@
 "misc" = 6
 "var-annotated" = 1
 
-["idleonwikibot/repos/account/pets/companion_repo.py"]
-"misc" = 3
-
 ["idleonwikibot/repos/account/tasks/task_repo.py"]
-"misc" = 1
-
-["idleonwikibot/repos/account/tome/tome_rules_facts.py"]
 "misc" = 1
 
 ["idleonwikibot/repos/account/upgrade_vault/vault_upgrade_repo.py"]
@@ -3484,10 +3277,6 @@
 ["idleonwikibot/repos/cards/card_drop_chance_repo.py"]
 "explicit-any" = 1
 "misc" = 3
-
-["idleonwikibot/repos/cards/card_packs/card_pack_card_repo.py"]
-"explicit-any" = 1
-"misc" = 5
 
 ["idleonwikibot/repos/enemies/drop_count_facts.py"]
 "explicit-any" = 1
@@ -3515,10 +3304,6 @@
 ["idleonwikibot/repos/events/event_minigame_prize_facts.py"]
 "explicit-any" = 1
 "misc" = 12
-
-["idleonwikibot/repos/events/event_pet_history_repo.py"]
-"explicit-any" = 1
-"misc" = 26
 
 ["idleonwikibot/repos/events/event_shop_history_repo.py"]
 "explicit-any" = 4
@@ -3582,16 +3367,6 @@
 ["idleonwikibot/repos/plumbing/assets/asset_naming.py"]
 "explicit-any" = 2
 "misc" = 16
-
-["idleonwikibot/repos/plumbing/bonus_index/named_bonus_repo.py"]
-"misc" = 8
-
-["idleonwikibot/repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"explicit-any" = 2
-"misc" = 36
-
-["idleonwikibot/repos/plumbing/bonus_index/stat_lists.py"]
-"misc" = 21
 
 ["idleonwikibot/repos/plumbing/rules/cost_rule_repo.py"]
 "explicit-any" = 1
@@ -3668,21 +3443,6 @@
 
 ["idleonwikibot/repos/world_2/alchemy/alchemy_rules_facts.py"]
 "misc" = 2
-
-["idleonwikibot/repos/world_2/arcade/arcade_bucket_draw_repo.py"]
-"misc" = 3
-
-["idleonwikibot/repos/world_2/arcade/arcade_level_step_repo.py"]
-"explicit-any" = 1
-"misc" = 13
-
-["idleonwikibot/repos/world_2/arcade/arcade_odds_repo.py"]
-"explicit-any" = 1
-"misc" = 19
-
-["idleonwikibot/repos/world_2/arcade/arcade_page_views.py"]
-"explicit-any" = 8
-"misc" = 3
 
 ["idleonwikibot/repos/world_2/island_expeditions/shimmer_challenge_facts.py"]
 "explicit-any" = 1
@@ -3778,22 +3538,6 @@
 
 ["idleonwikibot/repos/world_5/sailing/sailing_island_repo.py"]
 "misc" = 2
-
-["idleonwikibot/repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
-"explicit-any" = 3
-"misc" = 18
-
-["idleonwikibot/repos/world_5/the_caverns/jar_collectibles/jar_collectible_repo.py"]
-"misc" = 8
-
-["idleonwikibot/repos/world_5/the_caverns/monuments/bravery_line_repo.py"]
-"misc" = 11
-
-["idleonwikibot/repos/world_5/the_caverns/the_den/den_amplifier_repo.py"]
-"misc" = 11
-
-["idleonwikibot/repos/world_5/the_caverns/the_harp/harp_note_repo.py"]
-"misc" = 3
 
 ["idleonwikibot/repos/world_5/the_slab/slab_rules_repo.py"]
 "misc" = 2
@@ -3927,18 +3671,6 @@
 "explicit-any" = 6
 "misc" = 32
 
-["idleonwikibot/subjects/_core/bonus_curves.py"]
-"explicit-any" = 6
-"misc" = 32
-
-["idleonwikibot/subjects/_core/bonus_entries.py"]
-"explicit-any" = 11
-"misc" = 106
-
-["idleonwikibot/subjects/_core/bonus_systems.py"]
-"explicit-any" = 1
-"misc" = 32
-
 ["idleonwikibot/subjects/_core/boxes.py"]
 "explicit-any" = 7
 "misc" = 46
@@ -3947,119 +3679,9 @@
 "explicit-any" = 10
 "misc" = 90
 
-["idleonwikibot/subjects/_core/shared.py"]
-"explicit-any" = 4
-"misc" = 22
-
 ["idleonwikibot/subjects/_core/uses.py"]
 "explicit-any" = 3
 "misc" = 14
-
-["idleonwikibot/subjects/account/character_slots/mechanics.py"]
-"explicit-any" = 7
-"misc" = 56
-
-["idleonwikibot/subjects/account/friends/friend_bonuses.py"]
-"explicit-any" = 6
-"misc" = 31
-
-["idleonwikibot/subjects/account/gem_shop/gemshop.py"]
-"explicit-any" = 5
-"misc" = 21
-
-["idleonwikibot/subjects/account/gem_shop/limited_specials.py"]
-"attr-defined" = 1
-"explicit-any" = 5
-"misc" = 61
-
-["idleonwikibot/subjects/account/guild_bonuses/guilds.py"]
-"explicit-any" = 10
-"misc" = 53
-
-["idleonwikibot/subjects/account/minigames/minigames.py"]
-"explicit-any" = 6
-"misc" = 41
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule.py"]
-"explicit-any" = 6
-"misc" = 17
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule_hard.py"]
-"misc" = 3
-
-["idleonwikibot/subjects/account/pack_mule/pack_mule_search.py"]
-"misc" = 3
-
-["idleonwikibot/subjects/account/pet_mart/pet_mart.py"]
-"explicit-any" = 13
-"misc" = 30
-
-["idleonwikibot/subjects/account/pets/companion.py"]
-"explicit-any" = 5
-"misc" = 20
-
-["idleonwikibot/subjects/account/pets/event_pets.py"]
-"explicit-any" = 3
-"misc" = 15
-
-["idleonwikibot/subjects/account/tasks/tasks.py"]
-"explicit-any" = 15
-"misc" = 195
-
-["idleonwikibot/subjects/account/tome/tome.py"]
-"explicit-any" = 8
-"misc" = 21
-
-["idleonwikibot/subjects/account/tournament/leaderboards.py"]
-"explicit-any" = 13
-"misc" = 31
-
-["idleonwikibot/subjects/account/tournament/tournament.py"]
-"explicit-any" = 14
-"misc" = 58
-
-["idleonwikibot/subjects/account/upgrade_vault/upgrade_vault.py"]
-"explicit-any" = 9
-"misc" = 70
-
-["idleonwikibot/subjects/all_systems/bonus_list.py"]
-"explicit-any" = 7
-"misc" = 77
-
-["idleonwikibot/subjects/all_systems/bonuses.py"]
-"explicit-any" = 3
-"misc" = 39
-
-["idleonwikibot/subjects/all_systems/royal_guardian.py"]
-"explicit-any" = 9
-"misc" = 86
-
-["idleonwikibot/subjects/cards/card_packs/card_pack.py"]
-"explicit-any" = 10
-"misc" = 193
-
-["idleonwikibot/subjects/enemies/bosses/boss.py"]
-"explicit-any" = 11
-"misc" = 52
-
-["idleonwikibot/subjects/enemies/enemy.py"]
-"explicit-any" = 3
-"misc" = 47
-
-["idleonwikibot/subjects/enemies/enemy_drops.py"]
-"explicit-any" = 10
-"misc" = 28
-
-["idleonwikibot/subjects/enemies/enemy_places.py"]
-"misc" = 12
-
-["idleonwikibot/subjects/enemies/enemy_stats.py"]
-"explicit-any" = 2
-"misc" = 3
-
-["idleonwikibot/subjects/enemies/masterclass_drops.py"]
-"explicit-any" = 6
-"misc" = 34
 
 ["idleonwikibot/subjects/events/birthday_card.py"]
 "explicit-any" = 4
@@ -4093,10 +3715,6 @@
 "explicit-any" = 11
 "misc" = 30
 
-["idleonwikibot/subjects/items/equipment_sets/set_bonuses.py"]
-"explicit-any" = 4
-"misc" = 33
-
 ["idleonwikibot/subjects/items/item.py"]
 "explicit-any" = 2
 "misc" = 13
@@ -4109,18 +3727,6 @@
 "explicit-any" = 8
 "misc" = 72
 
-["idleonwikibot/subjects/items/item_uses.py"]
-"explicit-any" = 2
-"misc" = 8
-
-["idleonwikibot/subjects/items/skeleton_key.py"]
-"explicit-any" = 2
-"misc" = 25
-
-["idleonwikibot/subjects/items/vendors/vendors.py"]
-"explicit-any" = 1
-"misc" = 3
-
 ["idleonwikibot/subjects/npcs/npc.py"]
 "explicit-any" = 4
 "misc" = 34
@@ -4128,10 +3734,6 @@
 ["idleonwikibot/subjects/npcs/npc_dialogue.py"]
 "explicit-any" = 4
 "misc" = 18
-
-["idleonwikibot/subjects/plumbing/text/glyphs.py"]
-"explicit-any" = 4
-"misc" = 17
 
 ["idleonwikibot/subjects/talents/classes/classes.py"]
 "explicit-any" = 8
@@ -4193,11 +3795,7 @@
 "explicit-any" = 19
 "misc" = 111
 
-["idleonwikibot/subjects/world_2/arcade/arcade.py"]
-"explicit-any" = 8
-"misc" = 4
-
-["idleonwikibot/subjects/world_2/bonus_ballot/bonus_ballot.py"]
+["idleonwikibot/subjects/world_2/bonus_ballot.py"]
 "explicit-any" = 1
 "misc" = 3
 
@@ -4227,7 +3825,7 @@
 
 ["idleonwikibot/subjects/world_3/atom_collider/atom_collider.py"]
 "explicit-any" = 7
-"misc" = 38
+"misc" = 37
 
 ["idleonwikibot/subjects/world_3/bubba/bubba.py"]
 "explicit-any" = 7
@@ -4308,47 +3906,15 @@
 "explicit-any" = 22
 "misc" = 139
 
-["idleonwikibot/subjects/world_5/the_caverns/buff_caverns.py"]
-"explicit-any" = 10
-"misc" = 38
-
-["idleonwikibot/subjects/world_5/the_caverns/camp.py"]
-"explicit-any" = 4
-"misc" = 13
-
-["idleonwikibot/subjects/world_5/the_caverns/layers.py"]
-"explicit-any" = 1
-"misc" = 5
-
-["idleonwikibot/subjects/world_5/the_caverns/monuments.py"]
-"explicit-any" = 15
-"misc" = 85
-
-["idleonwikibot/subjects/world_5/the_caverns/page.py"]
-"explicit-any" = 20
-"misc" = 105
-
-["idleonwikibot/subjects/world_5/the_caverns/scaling.py"]
-"explicit-any" = 1
-"misc" = 6
-
-["idleonwikibot/subjects/world_5/the_caverns/villagers.py"]
-"explicit-any" = 1
-"misc" = 14
-
-["idleonwikibot/subjects/world_5/the_caverns/workshop.py"]
-"explicit-any" = 7
-"misc" = 24
-
 ["idleonwikibot/subjects/world_6/compass/windwalker.py"]
 "explicit-any" = 20
-"misc" = 125
+"misc" = 121
 
 ["idleonwikibot/subjects/world_6/farming/farming.py"]
 "explicit-any" = 15
 "misc" = 74
 
-["idleonwikibot/subjects/world_6/grimoire/grimoire.py"]
+["idleonwikibot/subjects/world_6/grimoire.py"]
 "explicit-any" = 2
 "misc" = 30
 
@@ -4372,7 +3938,7 @@
 "explicit-any" = 9
 "misc" = 26
 
-["idleonwikibot/subjects/world_6/tesseract/tesseract.py"]
+["idleonwikibot/subjects/world_6/tesseract.py"]
 "explicit-any" = 3
 "misc" = 42
 
@@ -4387,7 +3953,7 @@
 ["idleonwikibot/subjects/world_7/gallery/gallery.py"]
 "explicit-any" = 2
 
-["idleonwikibot/subjects/world_7/jelly_operation/jelly_operator.py"]
+["idleonwikibot/subjects/world_7/jelly_operator.py"]
 "explicit-any" = 17
 "misc" = 138
 
@@ -4399,7 +3965,7 @@
 "explicit-any" = 2
 "misc" = 4
 
-["idleonwikibot/subjects/world_7/meritocracy/multi_meritocracy.py"]
+["idleonwikibot/subjects/world_7/multi_meritocracy.py"]
 "explicit-any" = 1
 "misc" = 3
 
@@ -4407,7 +3973,7 @@
 "explicit-any" = 5
 "misc" = 55
 
-["idleonwikibot/subjects/world_7/research/research.py"]
+["idleonwikibot/subjects/world_7/research.py"]
 "explicit-any" = 7
 "misc" = 41
 "var-annotated" = 1
@@ -4432,7 +3998,7 @@
 "explicit-any" = 6
 "misc" = 14
 
-["idleonwikibot/subjects/world_7/sushi_station/sushi_station.py"]
+["idleonwikibot/subjects/world_7/sushi_station.py"]
 "explicit-any" = 9
 "misc" = 46
 
@@ -4523,7 +4089,6 @@
 
 ["tests/test_arcade_rotations.py"]
 "explicit-any" = 1
-"misc" = 20
 
 ["tests/test_archive.py"]
 "misc" = 1
@@ -4586,13 +4151,9 @@
 "explicit-any" = 6
 "misc" = 155
 
-["tests/test_card_pack_card_repo.py"]
-"explicit-any" = 3
-"misc" = 13
-
 ["tests/test_caverns_tables.py"]
 "explicit-any" = 6
-"misc" = 44
+"misc" = 25
 
 ["tests/test_changelog_hiding.py"]
 "explicit-any" = 14
@@ -4647,7 +4208,7 @@
 
 ["tests/test_combined.py"]
 "explicit-any" = 1
-"misc" = 18
+"misc" = 9
 
 ["tests/test_companions.py"]
 "explicit-any" = 2
@@ -4879,10 +4440,6 @@
 ["tests/test_jelly_upgrade_repo.py"]
 "misc" = 1
 
-["tests/test_justice_rules.py"]
-"explicit-any" = 2
-"misc" = 26
-
 ["tests/test_kill_time.py"]
 "misc" = 1
 
@@ -4966,10 +4523,6 @@
 "explicit-any" = 2
 "misc" = 42
 
-["tests/test_measurement_rules.py"]
-"explicit-any" = 1
-"misc" = 10
-
 ["tests/test_menagerie.py"]
 "explicit-any" = 3
 "misc" = 28
@@ -4984,9 +4537,6 @@
 ["tests/test_monster_sheets.py"]
 "explicit-any" = 1
 "misc" = 8
-
-["tests/test_name_rules.py"]
-"misc" = 1
 
 ["tests/test_named_bonuses.py"]
 "explicit-any" = 4
@@ -5062,17 +4612,12 @@
 "misc" = 13
 "var-annotated" = 1
 
-["tests/test_pack_mule.py"]
-"explicit-any" = 4
-"misc" = 62
-
 ["tests/test_paired_index.py"]
 "misc" = 2
 
 ["tests/test_parallel_list_tables.py"]
-"attr-defined" = 7
 "explicit-any" = 1
-"misc" = 50
+"misc" = 43
 "operator" = 2
 
 ["tests/test_parent_repositories.py"]
@@ -5084,7 +4629,7 @@
 
 ["tests/test_pet_mart.py"]
 "explicit-any" = 1
-"misc" = 21
+"misc" = 1
 
 ["tests/test_picture_index.py"]
 "misc" = 8
@@ -5161,7 +4706,7 @@
 
 ["tests/test_rule_formula.py"]
 "explicit-any" = 3
-"misc" = 87
+"misc" = 78
 
 ["tests/test_run_statements.py"]
 "explicit-any" = 2
@@ -5191,7 +4736,7 @@
 
 ["tests/test_screen_fills.py"]
 "explicit-any" = 8
-"misc" = 77
+"misc" = 44
 
 ["tests/test_screen_formulas.py"]
 "explicit-any" = 3
@@ -5349,9 +4894,6 @@
 "list-item" = 6
 "misc" = 8
 
-["tests/test_tome_level.py"]
-"misc" = 17
-
 ["tests/test_tome_nametag_reset.py"]
 "explicit-any" = 1
 "misc" = 2
@@ -5361,13 +4903,11 @@
 "misc" = 5
 
 ["tests/test_tournament_level_up_history.py"]
-"misc" = 6
-"union-attr" = 4
+"misc" = 1
 
 ["tests/test_tournament_raids.py"]
 "explicit-any" = 2
-"misc" = 36
-"union-attr" = 7
+"misc" = 7
 
 ["tests/test_transposed_sections.py"]
 "explicit-any" = 7
@@ -5435,10 +4975,8 @@
 "var-annotated" = 1
 
 ["tests/test_wiki_account_upgrades.py"]
-"attr-defined" = 2
-"comparison-overlap" = 1
-"explicit-any" = 12
-"misc" = 127
+"explicit-any" = 1
+"misc" = 97
 
 ["tests/test_wiki_alchemy.py"]
 "explicit-any" = 3
@@ -5470,7 +5008,7 @@
 
 ["tests/test_wiki_boss.py"]
 "explicit-any" = 10
-"misc" = 65
+"misc" = 64
 
 ["tests/test_wiki_card_pack.py"]
 "attr-defined" = 3
@@ -5478,8 +5016,8 @@
 "misc" = 51
 
 ["tests/test_wiki_caverns.py"]
-"explicit-any" = 12
-"misc" = 62
+"explicit-any" = 2
+"misc" = 1
 
 ["tests/test_wiki_changed_only.py"]
 "explicit-any" = 3

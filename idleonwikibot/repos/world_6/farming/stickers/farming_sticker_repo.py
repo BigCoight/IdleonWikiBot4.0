@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_6.farming.stickers.farming_sticker import FarmingSticker
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_6.farming.farming_seed_repo import FarmingSeedRepo
 
 #: The `Research` entries holding the stickers, one field each, by position.
@@ -28,7 +28,7 @@ class FarmingStickerRepo(Repository[FarmingSticker]):
     no plot can grow it. That is every `Nonexistent_Sticker` row today.
     """
 
-    sticker_lists = Entries(Texts, "Research", NAMES, DESCRIPTIONS, VALUES)
+    sticker_lists = Section(Texts, "Research", entries=(NAMES, DESCRIPTIONS, VALUES))
     place = Place("Farming", "Stickers")
 
     seeds: FarmingSeedRepo

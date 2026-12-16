@@ -11,9 +11,9 @@ from idleonwikibot.models.world_2.post_office.post_office_order import (
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_2.post_office import PART_WIDTH
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Each box's group holds its orders first, then its rewards.
 ORDERS = section_column(0)
@@ -36,7 +36,7 @@ class PostOfficeOrderRepo(Repository[PostOfficeOrder]):
     that is not three wide.
     """
 
-    boxes = GroupedSection(TextRows, "PostOfficePossibleOrders")
+    boxes = Section(TextRows, "PostOfficePossibleOrders", grouped=True)
     place = Place("Post Office", plumbing=True)
 
     def build(self) -> None:

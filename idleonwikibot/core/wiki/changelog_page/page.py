@@ -33,9 +33,9 @@ from idleonwikibot.core.wiki.changelog_page.titles import (
     unit_text,
     unit_title,
 )
-from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.repos._core import places
 from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.views.picture_index import PictureIndex
 
 
 @cache

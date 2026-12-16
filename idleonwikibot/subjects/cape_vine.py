@@ -41,10 +41,11 @@ class CapeVineMultipliers(Shown[CapeVinePageRules]):
     other_words: str
 
     @classmethod
-    def of(cls, one: CapeVinePageRules, source: Source) -> Self:
+    def of(cls, one: CapeVinePageRules, source: Source, **given: object) -> Self:
         words = {"cvCompanion": one.companion_name}
         golden, other = ({GOLDEN: owned} for owned in (True, False))
-        return cls(
+        return super().of(
+            one, source,
             last_only_note=LastOnlyNote.of(one, source).last_only_note,
             golden=written_formula(one.multiplier, source, golden),
             other=written_formula(one.multiplier, source, other),

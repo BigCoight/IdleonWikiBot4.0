@@ -5,10 +5,11 @@ from __future__ import annotations
 from typing import ClassVar
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class DancingCoralUpgrade(BonusCurved):
+class DancingCoralUpgrade(BonusCurved, WordsInBonus, KeyedByIndex):
     """A Dancing Coral upgrade: its cost, and the shrine bonus it adds.
 
     Three entries of the composite ``Spelunky`` list hold the cost, the bonus

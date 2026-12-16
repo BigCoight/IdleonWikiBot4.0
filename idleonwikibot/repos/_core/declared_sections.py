@@ -13,7 +13,7 @@ attribute reads the section once per repository: a row that does not fit its mod
 (``<Section> row <i>: <error>``) and is left out, as a malformed row always was; a section that is
 not the shape declared (a map where rows are declared) refuses loudly.
 
-- :class:`Section`: rows by position (``dict[int, M]``), each a list (:meth:`Model.from_row`) or a
+- :class:`SectionRows` (`Section`, :mod:`~idleonwikibot.repos._core.section`): rows by position (``dict[int, M]``), each a list (:meth:`Model.from_row`) or a
   map (:meth:`Model.from_entry`).
 - :class:`GroupedSection`: a list of groups of rows (``list[Group[M]]``), read row by row; a row that
   does not fit is ``<Section>[<group>] row <i>: <error>`` and its group stays.
@@ -23,7 +23,7 @@ not the shape declared (a map where rows are declared) refuses loudly.
 counted from ``start``; ``group="tier"`` puts a grouped row's group position into that field.
 - :class:`Entries`: several entries of a ragged section, in the order named, or ``None`` where the
   section stops short of one.
-- :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`Section` reads them;
+- :func:`rows_of`: a section's rows for a helper several repositories share, read as :class:`SectionRows` reads them;
   :func:`keyed_rows_of` the same for a map section; :func:`value_of` a section whole, by a name held in data; :func:`entry_of` one entry, for a base class;
   :func:`groups_of` a grouped section's groups.
 - :class:`Value` (:class:`OptionalValue` for a section a later patch added): the whole section, or one
@@ -83,7 +83,7 @@ class RowSection(Protocol):
     def rows_for(self, reads: Reads) -> Mapping[int, Model] | Mapping[str, Model]: ...
 
 
-class _Declared[M: Model]:
+class DeclaredSection[M: Model]:
     """What every declared section holds: its model, the section's name and the entry the rows sit in."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
@@ -99,7 +99,7 @@ class _Declared[M: Model]:
     def __set_name__(self, owner: type, attribute: str) -> None:
         self.attribute = attribute
         _DECLARED.setdefault(owner, []).append((self.name, self.optional))
-        if isinstance(self, (Section, KeyedSection, GroupedSection)):
+        if isinstance(self, (PositionalSection, KeyedSection, GroupedSection)):
             _ROW_SECTIONS.setdefault(owner, []).append(self)
 
     @property
@@ -137,13 +137,8 @@ def _one[M: Model](model: type[M], raw: Json, where: str, extra: dict[str, Json]
     return model.from_row(listed(raw, where), **(extra or {}))
 
 
-class Section[M: Model](_Declared[M]):
-    """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out.
-
-    Fits a list of rows, each a list (``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]``)
-    or a map (``_assets``: ``[{"id": ..., "kind": ..., ...}, ...]``); with ``entry=``, the list one entry of a
-    ragged section or a map's payload holds. :mod:`~idleonwikibot.repos._core.section_kinds` says which fits.
-    """
+class PositionalSection[M: Model](DeclaredSection[M]):
+    """A declared section of rows by position, read once per repository: a kind says how in ``_rows``."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
                  position: str | None = None, start: int = 0) -> None:
@@ -158,26 +153,37 @@ class Section[M: Model](_Declared[M]):
         if instance is None:
             return self
         held = self._read.get(instance)
-        if held is not None:
-            return held
-        version = instance.version
-        model = self.model
-        found: dict[int, M] = {}
-        if not self.absent(version):
-            for index, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
-                try:
-                    found[index] = _one(model, raw, f"{self.where} row {index}", self.placed(index))
-                except ValueError as error:
-                    version.problem(f"{self.where} row {index}: {error}")
-        self._read[instance] = found
-        return found
+        if held is None:
+            held = self._read[instance] = {} if self.absent(instance.version) else self._rows(instance.version)
+        return held
 
     def rows_for(self, reads: Reads) -> Mapping[int, M]:
         """This section's rows as ``reads`` reads them."""
         return self.__get__(reads, type(reads))
 
+    def _rows(self, version: Version) -> dict[int, M]:
+        raise NotImplementedError
 
-class KeyedSection[M: Model](_Declared[M]):
+
+class SectionRows[M: Model](PositionalSection[M]):
+    """A section's rows by position, each read into ``M``; a row that does not fit is reported and left out.
+
+    Fits a list of rows, each a list (``AtomInfo``: ``[["Hydrogen_-_Stamp_Decreaser", "1", "1.35", ...], ...]``)
+    or a map (``_assets``: ``[{"id": ..., "kind": ..., ...}, ...]``); with ``entry=``, the list one entry of a
+    ragged section or a map's payload holds. :mod:`~idleonwikibot.repos._core.section_kinds` says which fits.
+    """
+
+    def _rows(self, version: Version) -> dict[int, M]:
+        found: dict[int, M] = {}
+        for index, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
+            try:
+                found[index] = _one(self.model, raw, f"{self.where} row {index}", self.placed(index))
+            except ValueError as error:
+                version.problem(f"{self.where} row {index}: {error}")
+        return found
+
+
+class KeyedSection[M: Model](DeclaredSection[M]):
     """A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out.
 
     Fits a map of rows, each a list or a map (``AccountWideQuests``: ``{"Obol_Altar1": ["Obol_Altar", "1", "0"],
@@ -220,7 +226,7 @@ class KeyedSection[M: Model](_Declared[M]):
         return self.__get__(reads, type(reads))
 
 
-class GroupedSection[M: Model](_Declared[M]):
+class GroupedSection[M: Model](DeclaredSection[M]):
     """A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left
     out, and its group stays.
 
@@ -229,9 +235,12 @@ class GroupedSection[M: Model](_Declared[M]):
     """
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None, optional: bool = False,
-                 position: str | None = None, start: int = 0, group: str | None = None) -> None:
+                 position: str | None = None, start: int = 0, group: str | None = None,
+                 joined: Mapping[str, Joined] | None = None) -> None:
         super().__init__(model, name, entry, optional, position, start)
         self.group = group
+        #: Fields each row takes from elsewhere, by field, looked up by the row's ``<group>:<position>``.
+        self.joined = dict(joined or {})
         self._read: weakref.WeakKeyDictionary[Reads, list[Group[M]]] = weakref.WeakKeyDictionary()
 
     @overload
@@ -247,30 +256,32 @@ class GroupedSection[M: Model](_Declared[M]):
         version = instance.version
         found: list[Group[M]] = []
         if not self.absent(version):
+            readers = {field: join(instance) for field, join in self.joined.items()}
             for at, raw in enumerate(listed(self.value(version), f"{version.version} section {self.where}")):
-                found.append(Group(at, self._rows(version, at, listed(raw, f"{self.where}[{at}]"))))
+                found.append(Group(at, self._rows(version, at, listed(raw, f"{self.where}[{at}]"), readers)))
         self._read[instance] = found
         return found
 
-    def _rows(self, version: Version, at: int, raws: list[Json]) -> dict[int, M]:
-        """Group ``at``'s rows, each with its position and the group's where declared."""
+    def rows_for(self, reads: Reads) -> Mapping[str, M]:
+        """Every group's rows in order, each under ``<group>:<position in it>``: a row key's pattern names the
+        group by its declared field."""
+        return {f"{group.position}:{index}": row for group in self.__get__(reads, type(reads)) for index, row in group.rows.items()}
+
+    def _rows(self, version: Version, at: int, raws: list[Json], readers: Mapping[str, PerKey]) -> dict[int, M]:
+        """Group ``at``'s rows, each with its position, the group's and its joined fields where declared."""
         rows: dict[int, M] = {}
         for index, raw in enumerate(raws):
             where = f"{self.where}[{at}] row {index}"
-            extra = self.placed(index) | ({} if self.group is None else {self.group: at})
+            extra = (self.placed(index) | ({} if self.group is None else {self.group: at})
+                     | {field: reader.value_of(f"{at}:{index}") for field, reader in readers.items()})
             try:
                 rows[index] = _one(self.model, raw, where, extra)
             except ValueError as error:
                 version.problem(f"{where}: {error}")
         return rows
 
-    def rows_for(self, reads: Reads) -> Mapping[str, M]:
-        """Every group's rows as ``reads`` reads them, each keyed ``group:position``."""
-        return {f"{group.position}{KEY_PARTS}{index}": row
-                for group in self.__get__(reads, type(reads)) for index, row in group.rows.items()}
 
-
-class Value[M: Model](_Declared[M]):
+class Value[M: Model](DeclaredSection[M]):
     """The whole section, or its entry, as one ``M``.
 
     Fits a list of plain values (``ClassNames``: ``["0", "BEGINNER", ...]``, as ``Texts``), a map of them
@@ -298,7 +309,7 @@ class Value[M: Model](_Declared[M]):
         return held
 
 
-class OptionalValue[M: Model](_Declared[M]):
+class OptionalValue[M: Model](DeclaredSection[M]):
     """As :class:`Value`, for a section or an entry a later patch added: ``None`` on a build without it."""
 
     def __init__(self, model: type[M], name: str, entry: int | str | None = None) -> None:
@@ -319,7 +330,7 @@ class OptionalValue[M: Model](_Declared[M]):
         return self._read[instance]
 
 
-class Entries[M: Model](_Declared[M]):
+class Entries[M: Model](DeclaredSection[M]):
     """Several entries of a ragged section, in the order named, each one ``M``: ``None`` on a build whose
     section stops short of one (the repository reports it in its own words).
 
@@ -355,9 +366,9 @@ class _Build:
 
 
 def rows_of[M: Model](version: Version, model: type[M], name: str) -> dict[int, M]:
-    """``name``'s rows read into ``model``, as a declared :class:`Section` reads them, for a helper several
+    """``name``'s rows read into ``model``, as a declared :class:`SectionRows` reads them, for a helper several
     repositories share (each still lists the section it reads)."""
-    return Section(model, name).__get__(_Build(version), _Build)
+    return SectionRows(model, name).__get__(_Build(version), _Build)
 
 
 def groups_of[M: Model](version: Version, model: type[M], name: str) -> list[Group[M]]:
@@ -387,6 +398,12 @@ def entry_of[M: Model](version: Version, model: type[M], name: str, entry: int) 
 def declared_sections(owner: type) -> list[tuple[str, bool]]:
     """Every section ``owner`` declares, its ancestors' first: each name, and whether it is optional."""
     return [one for klass in reversed(owner.__mro__) for one in _DECLARED.get(klass, [])]
+
+
+def declare_rows(owner: type, section: RowSection) -> None:
+    """Name ``section`` as one of ``owner``'s declared sections of rows, for the default build: a
+    declaration that is not a game section (a fact's rows) joins the list this way."""
+    _ROW_SECTIONS.setdefault(owner, []).append(section)
 
 
 def row_sections(owner: type) -> list[RowSection]:

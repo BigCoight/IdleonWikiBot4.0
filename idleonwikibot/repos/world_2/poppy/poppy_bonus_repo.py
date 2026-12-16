@@ -7,8 +7,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_2.poppy.poppy_bonus import PoppyBonus
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_1.orion.orion_bonus_repo import PANEL
 
 #: The `Owlz` rows holding Poppy's bonuses. The panel draws rows 9 to 16: row 9

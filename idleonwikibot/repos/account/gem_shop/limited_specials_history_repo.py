@@ -2,9 +2,8 @@
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, ClassVar
+from typing import ClassVar
 
 from idleonwikibot.core.store import generated_files, history
 from idleonwikibot.core.store.archive import Archive
@@ -18,14 +17,12 @@ from idleonwikibot.models.account.gem_shop.limited_specials_period import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
+from idleonwikibot.repos._core.history_runs import Stored, stored_rows
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: An offer's identity within a lineup: its slot and the item it hands over.
 type Offer = tuple[int, str]
-
-#: One build of the history: its label, when it was published, and its lineup.
-type Build = tuple[str, datetime | None, list[LineupSlot]]
 
 
 class LimitedSpecialsHistoryRepo(Repository[LimitedSpecialsPeriod]):
@@ -43,77 +40,45 @@ class LimitedSpecialsHistoryRepo(Repository[LimitedSpecialsPeriod]):
     before the capture's manifest was known.
     """
 
-    grid = Value(GemShopGrid, SECTION)
+    grid = Section(GemShopGrid, SECTION, one=True)
     place = Place("Gem Shop")
 
     #: Where the history files are. The project's; a test points it elsewhere.
     history_root: ClassVar[Path | None] = None
 
     def build(self) -> None:
-        runs: list[tuple[list[tuple[str, datetime | None]], list[LineupSlot]]] = []
-        for label, when, record in self._builds():
-            if runs and _same_period(runs[-1][1], record):
-                runs[-1][0].append((label, when))
-                runs[-1] = (runs[-1][0], record)
-                continue
-            runs.append(([(label, when)], record))
-        days = [_day(builds[0][1]) for builds, _ in runs]
-        for position, (builds, record) in enumerate(runs):
+        root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
+        builds = stored_rows(self, history.LIMITED_SPECIALS, root, lineup(self.grid.values) or [], LineupSlot,
+                             undated=registered_day)
+        runs: list[list[Stored[list[LineupSlot]]]] = []
+        for one in builds:
+            if runs and same_period(runs[-1][-1].value or [], one.value or []):
+                runs[-1].append(one)
+            else:
+                runs.append([one])
+        for position, run in enumerate(runs):
+            record = run[-1].value or []
             if not record:
                 continue
-            first = builds[0][0]
+            following = runs[position + 1][0].day if position + 1 < len(runs) else None
             try:
                 period = LimitedSpecialsPeriod(
-                    first=first,
-                    last=builds[-1][0],
-                    started=days[position],
-                    ended=days[position + 1] if position + 1 < len(days) else None,
-                    builds=[label for label, _ in builds],
-                    offers=[_offer(one) for one in offers(record)],
-                )
+                    first=run[0].build, last=run[-1].build, started=run[0].day, ended=following,
+                    builds=[one.build for one in run],
+                    offers=[LimitedSpecialsOffer.from_record(one, name=one.shop_name) for one in offers(record)])
             except ValueError as error:
-                self.version.problem(f"limited specials {first}: {error}")
+                self.version.problem(f"limited specials {run[0].build}: {error}")
                 continue
-            self.add(first, period)
-
-    def _builds(self) -> list[Build]:
-        """(label, published, lineup) per build, oldest first, this build's last."""
-        sha256 = str(self.version.manifest().get("sha256") or "")
-        root = self.history_root or generated_files.place(history.folder(EXPORTED_ROOT))
-        found: list[Build] = []
-        own: datetime | None = None
-        for one in history.read(root / history.LIMITED_SPECIALS[0]):
-            when = _when(one)
-            if one["sha256"] == sha256:
-                own = when
-                break
-            found.append(
-                (str(one["build"]), when, [LineupSlot.from_entry(slot) for slot in one[history.LIMITED_SPECIALS[1]]])
-            )
-        found.append(
-            (
-                self.version.version,
-                own or _registered(sha256),
-                lineup(self.grid.values) or [],
-            )
-        )
-        return found
+            self.add(run[0].build, period)
 
 
-def _when(record: dict[str, Any]) -> datetime | None:
-    stamp = record.get("published")
-    if stamp:
-        return datetime.strptime(str(stamp), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
-    return _registered(str(record["sha256"]))
-
-
-def _registered(sha256: str) -> datetime | None:
-    """The publication of a capture the register now names a manifest for."""
+def registered_day(sha256: str) -> str | None:
+    """The day (US Pacific time) a capture the register now names a manifest for was published."""
     entry = Archive().find(sha256) if sha256 else None
-    return published(entry) if entry is not None else None
+    return pacific_day(published(entry)) if entry is not None else None
 
 
-def _same_period(before: list[LineupSlot], after: list[LineupSlot]) -> bool:
+def same_period(before: list[LineupSlot], after: list[LineupSlot]) -> bool:
     """Whether ``after`` continues ``before``'s period: every offer of it still sold.
 
     A run of builds selling nothing is one stretch, and a build selling nothing
@@ -121,26 +86,9 @@ def _same_period(before: list[LineupSlot], after: list[LineupSlot]) -> bool:
     """
     if not before or not after:
         return not before and not after
-    return _offered(before) <= _offered(after)
+    return offered(before) <= offered(after)
 
 
-def _offered(record: list[LineupSlot]) -> set[Offer]:
+def offered(record: list[LineupSlot]) -> set[Offer]:
+    """Each offer of a lineup: its slot and the item it hands over."""
     return {(one.slot, one.row[0]) for one in record}
-
-
-def _day(when: datetime | None) -> str | None:
-    """The day a period starts, as players in US Pacific time saw it."""
-    return pacific_day(when)
-
-
-def _offer(item: Any) -> LimitedSpecialsOffer:
-    return LimitedSpecialsOffer(
-        slot=item.slot,
-        item=str(item.item),
-        name=str(item.shop_name),
-        description=str(item.description),
-        cost=item.cost,
-        cost_increment=item.cost_increment,
-        max_purchases=item.max_purchases,
-        quantity=item.quantity,
-    )

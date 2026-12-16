@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.types import Count, DisplayText
 
@@ -28,3 +29,7 @@ class DungeonFlurboShop(Model):
 
     def render(self) -> str:
         return str(self.int_id)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """The row by its name as the game shows it."""
+        return BonusFace(name=self.display_name, text=text)

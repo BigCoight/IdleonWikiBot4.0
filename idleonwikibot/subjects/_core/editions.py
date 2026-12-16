@@ -6,8 +6,8 @@ from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
 
-from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.overrides.constants import pending
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos.events.event_minigame_prize_facts import EventMinigamePrizeFacts
@@ -18,7 +18,7 @@ from idleonwikibot.repos.events.event_shop_lineup_repo import EventShopLineupRep
 from idleonwikibot.repos.events.running_event_facts import RunningEventFacts
 from idleonwikibot.subjects._core.boxes import box_table
 from idleonwikibot.subjects._core.uses import use_table
-from idleonwikibot.subjects.npcs.quests.quest import quest_rows
+from idleonwikibot.subjects.npcs.quest import quest_rows
 
 #: Upgrades to a page of the event shop: a page opens once the one before it is
 #: bought out.

@@ -9,7 +9,8 @@ from pydantic import Field
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.definition import ItemDefinition
 from idleonwikibot.models._core.type_gen import TypeGen
-from idleonwikibot.models._core.types import Count, DisplayText, TitleText
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric, TitleText
+from idleonwikibot.models.items.worn_stat import WornStat
 
 
 class BaseItem(Model):
@@ -91,6 +92,23 @@ class BaseItem(Model):
                 "craft_category": detail.craft_category,
             }
         )
+
+    def column(self, stat: WornStat) -> Count:
+        """The item's value in the column ``TotalStats`` sums for ``stat``, which only an item with
+        equipment stats has (`StatItem`).
+
+        Raises:
+            TypeError: For an item with no equipment stats, which no slot ``TotalStats`` sums can hold.
+        """
+        raise TypeError(f"{self.internal_name} ({self.type_gen}) has no {stat} column: it has no equipment stats")
+
+    def second_bonus(self) -> tuple[str, bool]:
+        """The item's second bonus, and whether the game rolls it: none on an item with no equipment stats."""
+        return "", False
+
+    def first_bonus_value(self) -> Numeric | None:
+        """The number in the item's first bonus: none on an item with no equipment stats."""
+        return None
 
     def render(self) -> str:
         return self.display_name

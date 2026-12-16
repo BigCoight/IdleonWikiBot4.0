@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 
 #: The shop's own name on a slot it draws nothing in.
@@ -13,8 +15,17 @@ EMPTY_SLOT = "NAME_OF_ITEM"
 #: and on two that carry a name and a price but nothing to hand over.
 NO_ITEM = "Blank"
 
+#: Id prefixes the shop gives its own services (gem bundles, daily resets): they resolve in the item
+#: data to a placeholder name shared across the block, not to an item.
+SERVICE_IDS = ("GemP", "GemQ", "Pdaily")
 
-class GemShopItem(Model):
+
+def is_service(item: str) -> bool:
+    """Whether the shop's id is one of its own services, or names no item (``Blank``)."""
+    return item.startswith(SERVICE_IDS) or item == NO_ITEM
+
+
+class GemShopItem(Model, WordsInDescription):
     """A purchasable, and which section of the shop sells it.
 
     The section is not on the row: `MTXinfo` is a grid of groups and lists, and
@@ -74,3 +85,11 @@ class GemShopItem(Model):
 
     def render(self) -> str:
         return f"{self.shop_name} ({self.cost})"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """The row by its name as the game shows it."""
+        return BonusFace(name=self.shop_name, text=text)
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``purchase_index``."""
+        return [] if self.purchase_index is None else [(self.purchase_index, None)]

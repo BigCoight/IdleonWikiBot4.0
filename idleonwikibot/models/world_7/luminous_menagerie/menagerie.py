@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
+from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.term_row import WordsInText
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -56,7 +59,7 @@ class MenagerieUnlock(Model):
         return str(self.text)
 
 
-class MenagerieBoost(Model):
+class MenagerieBoost(Model, WordsInText):
     """An upgradable bonus, in the game's order (``Research[57]``, ``[58]``).
 
     ``{`` is ``per_level`` times the level; ``}`` is ``1 + that / 100``.
@@ -80,6 +83,10 @@ class MenagerieBoost(Model):
 
     def render(self) -> str:
         return str(self.text)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A boost by its place, from 1, and its bonus a level."""
+        return BonusFace(name=str(self.position + 1), text=text, curve=counted(LevelCurve.per_level(self.per_level)))
 
 
 class MenagerieRank(Model):
@@ -163,3 +170,8 @@ class MenagerieJellyPanel(Model):
 
     def render(self) -> str:
         return f"{self.jelly}: {self.name}"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A purchase by its jellyfish and name, its bonus a level where it has one."""
+        curve = counted(LevelCurve.per_level(self.per_level)) if self.per_level is not None else None
+        return BonusFace(name=f"{self.jelly} Jellyfish: {self.name}", text=text, curve=curve)

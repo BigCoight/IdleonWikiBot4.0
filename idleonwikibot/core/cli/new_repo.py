@@ -88,7 +88,7 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     )
     new.add_argument("--over", help="With --rule: the repository whose rows it runs on, <module>:<Class>.")
     new.add_argument("--stepped", action="store_true",
-                     help="With --rule: a rule at each step of a save slot (Stepped), not a price (Priced).")
+                     help="With --rule: a rule at each step of a save slot (Mode.STEPPED), not a price (Mode.PRICED).")
     new.add_argument(
         "--section",
         help="Which extracted section it reads, e.g. JadeUpg. Its shape names the declaration that fits "

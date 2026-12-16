@@ -16,7 +16,7 @@ RULE = "DropOdds"
 
 #: The drop's chances the table holds: the coin chance of most monsters, and
 #: of the rest but a few (``MonsterDrops``' ``COIN`` rows).
-CHANCES = bot_parameter((0.5, 1.0), why="a bound, step or probe of the bot's own search, not a value of the game")
+HALF, WHOLE = bot_parameter((0.5, 1.0), why="a bound, step or probe of the bot's own search, not a value of the game")
 
 #: The drop rates the table holds. Up to 5 the counts are irregular, and each
 #: rate either column changes at is here: just above 2 a 100% drop gives two,
@@ -35,7 +35,7 @@ SCAN = bot_parameter(1000, why="a bound, step or probe of the bot's own search, 
 
 
 class DropCountFacts(Repository[DropCount]):
-    """One row per chance and drop rate, keyed ``chance:drop rate``.
+    """One row per drop rate, keyed by it, with the average at each chance.
 
     The rule draws ``c.randomFloat()`` into ``ItemDropFloat`` and compares it
     with thresholds of the chance and rate; the average is the outcome of each
@@ -48,15 +48,14 @@ class DropCountFacts(Repository[DropCount]):
         rules = self.rules(COIN_DROP)
         if rules is None:
             return
-        for chance in CHANCES:
-            for rate in DROP_RATES:
-                try:
-                    expected = _average(rules[RULE], chance, rate)
-                except RuleRefused as error:
-                    self.refused(f"{COIN_DROP.name}", error)
-                    return
-                row = DropCount(chance=chance, drop_rate=rate, expected=expected)
-                self.add(f"{chance:g}:{rate:g}", row)
+        rule = rules[RULE]
+        for rate in DROP_RATES:
+            try:
+                row = DropCount(drop_rate=rate, half=_average(rule, HALF, rate), whole=_average(rule, WHOLE, rate))
+            except RuleRefused as error:
+                self.refused(f"{COIN_DROP.name}", error)
+                return
+            self.add(f"{rate:g}", row)
 
 
 def _count(rule: GameRule, chance: float, rate: float, draw: float) -> float:

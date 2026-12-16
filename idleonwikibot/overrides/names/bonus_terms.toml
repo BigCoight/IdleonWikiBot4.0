@@ -74,15 +74,14 @@
 # ## Working terms
 #
 #   [[working]]
-#   call / table / save, dispatch, key, reason   # key: the second index
-#   rule = "GamingStatType.SproutValueTOTAL"      # only where this rule reads it
+#   call / table / save, dispatch, reason
 #
 # A term that is not a bonus: arithmetic (`getLOG`), the player's progress, a
 # value the formula computes for itself. Listed so the report can tell "nobody
-# has written this source down" from "this is not a source". A save read that
-# is the level of an upgrade the game lists is a `save` source (`Gaming[2]`, the
-# Sprout Speed fertilizer upgrade); one that is the player's own state is a
-# `working` entry. A save read with neither is listed as unresolved ("save read").
+# has written this source down" from "this is not a source". A save read is
+# the player's own state and needs no entry, unless the slot is the level of an
+# upgrade the game lists: then it is a `save` source (`Gaming[2]`, the Sprout
+# Speed fertilizer upgrade).
 #
 # WRITTEN BY CODE: no. A person writes each entry; a regeneration cannot touch it.
 
@@ -94,8 +93,6 @@ key = 1
 slot = 0
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "GetTalentNumber(1, 142): the second argument indexes TalentIconNames (logic_ids); the first is which of the talent's two bonuses, 1 or 2."
 
 [[source]]
@@ -103,20 +100,7 @@ call = "TalentCalc"
 key = 0
 effect = 0
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "TalentCalc(146): the argument indexes TalentIconNames (logic_ids); TalentCalc(t) computes TalentDescriptions[t][1][0..2] at the talent's level, its first bonus."
-
-[[source]]
-save = "CustomLists"
-dispatch = "TalentDescriptions"
-key = 1
-slot = 3
-slot_per = 3
-repository = "TalentRepo"
-match = "id"
-text = "detail.description"
-evidence = "WorkbenchStuff(\"PlayerBuildSpd\") multiplies by 1 + ArbitraryCode5Inputs(TalentDescriptions[131][1][2], [131][1][0], [131][1][1], SkillLevels[131]) * (AtomBonuses(1) + getLOG(Refinery1)) / 100: TalentDescriptions[n][1] is talent n's scaling, read at the player's level of it (131 is Redox Rates): entries 0 to 2 are its first bonus (as GetTalentNumber(1, n) reads them), 3 to 5 its second."
 
 [[source]]
 call = "getbonus2"
@@ -124,8 +108,6 @@ key = 1
 slot = 0
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209] in GoldFoodBonuses: the second argument is the talent whose computed value it scales."
 
 [[source]]
@@ -134,27 +116,22 @@ key = 0
 slot = 1
 slot_from = 1
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "GetBuffBonuses(40, 2) beside AddBuffType(40, ...): the first argument is the active talent's number, the second which of its bonuses."
 
 [[source]]
 call = "StampBonusOfTypeX"
 key = 0
 repository = "ItemRepo"
-match = "specific.stampData.effect"
-text = "specific.bonus"
+reading = "stamp"
 evidence = "StampBonusOfTypeX(\"BaseMinEff\") totals the stamps whose StampDetails effect key is the argument; Pickaxe Stamp and Cool Diggy Tool Stamp carry BaseMinEff."
 
 [[source]]
 call = "EtcBonuses"
 key = 0
 repository = "ItemRepo"
-match = "specific.misc1|specific.misc2"
+reading = "misc"
 text = "#match"
 via_repository = "EtcBonusRepo"
-via_match = "id"
-via_value = "bonus"
 normalise = "misc"
 evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; TotalStats(\"calcEtcBonuses\") fills that map from each equipped item's misc text (TotalStatsDT2) and its UQ value."
 
@@ -162,11 +139,8 @@ evidence = "EtcBonuses(e) returns DNSM.TotalStatsETCmap[IDforETCbonus[e]]; Total
 call = "EtcBonuses"
 key = 0
 repository = "DungeonKeychainBonusRepo"
-match = "bonuses[].bonus"
 text = "#match"
 via_repository = "EtcBonusRepo"
-via_match = "id"
-via_value = "bonus"
 normalise = "misc"
 evidence = "A keychain's definition holds no misc text of its own (UQ1txt \"0\"): calcEtcBonuses reads the equipped copy's rolled UQ1txt/UQ2txt instead, drawn from the DungKEYCHAINS rows of its tier (DungeonKeychainBonusRepo). EtcBonuses(\"52\") (AGI) counts Dumbphone Chain's \"Agi\"."
 
@@ -198,27 +172,20 @@ evidence = "calcEtcBonuses adds DNSM.CapeVineBonTOT into TotalStatsETCmap once G
 call = "CardBonusREAL"
 key = 0
 repository = "CardRepo"
-match = "effect"
-text = "effect"
+reading = "bonus"
 via_repository = "CardBonusRepo"
-via_match = "id"
-via_value = "bonus"
 evidence = "CardBonusREAL(e) returns DNSM.CardBonusS[IDforCardBonus[e]]: the card bonus keyed by the card's effect text."
 
 [[source]]
 call = "MealBonus"
 key = 0
 repository = "CookingMealRepo"
-match = "bonusKey"
-text = "bonusText"
 evidence = "MealBonus(\"Seff\") totals the meals whose bonus key (Meals column 3) is the argument."
 
 [[source]]
 call = "chipBonuses"
 key = 0
 repository = "LabChipRepo"
-match = "stat"
-text = "bonus"
 evidence = "chipBonuses(\"eff\") totals the equipped chips whose ChipDesc stat key is the argument."
 
 [[source]]
@@ -226,24 +193,19 @@ call = "GetSetBonus"
 key = 0
 repository = "EquipmentSetRepo"
 match = "#key"
-text = "description"
 evidence = "GetSetBonus(\"COPPER_SET\", \"Bonus\", 0, 0) reads EquipmentSets by the set's name."
 
 [[source]]
 call = "prayersReal"
-key = 0
 slot = 1
 repository = "WorshipPrayerRepo"
 match = "#position"
-text = "bonus,curse"
 evidence = "prayersReal(e, t) reads CustomLists.PrayerInfo[e][3+t]: prayer e, its bonus (t=0) or curse (t=1)."
 
 [[source]]
 call = "GuildBonuses"
-key = 0
 repository = "GuildBonus"
 match = "#position"
-text = "bonus"
 evidence = "GuildBonuses(6) indexes the GuildBonuses section's rows (logic_ids)."
 
 [[source]]
@@ -251,31 +213,24 @@ call = "Companions"
 key = 0
 repository = "CompanionRepo"
 match = "#position"
-text = "desc"
 evidence = "Companions(5) indexes CompanionDB's rows (logic_ids)."
 
 [[source]]
 call = "AchieveStatus"
 key = 0
 repository = "AchievementRepo"
-match = "index"
-text = "rewards"
 evidence = "AchieveStatus(37) indexes RegAchieves' rows (logic_ids); filler rows repeat a name, so the row is matched by its index."
 
 [[source]]
 call = "ArcadeBonus"
-key = 0
 repository = "ArcadeBonus"
 match = "#position"
-text = "effect"
 evidence = "ArcadeBonus(19) indexes ArcadeShopInfo's rows (logic_ids)."
 
 [[source]]
 call = "GetBribeBonus"
-key = 0
 repository = "BribeRepo"
 match = "#position"
-text = "desc"
 evidence = "GetBribeBonus(\"36\") indexes BribeDescriptions' rows (logic_ids)."
 
 [[source]]
@@ -283,24 +238,19 @@ call = "Shrine"
 key = 0
 repository = "ConstructionShrineRepo"
 match = "#position"
-text = "desc"
 evidence = "Shrine(6) indexes ShrineInfo's rows (logic_ids)."
 
 [[source]]
 call = "SaltLick"
-key = 0
 repository = "SaltLickRepo"
 match = "#position"
-text = "desc"
 evidence = "SaltLick(2) indexes SaltLicks' rows (logic_ids)."
 
 [[source]]
 call = "FlurboShop"
 key = 0
 repository = "DungeonPassiveRepo"
-match = "passives[].position"
-where = "source=Flurbo"
-text = "passives[].effect"
+reading = "Flurbo"
 evidence = "FlurboShop(k) returns DNSM.FlurboStats[k], filled with DungPassiveStats2[k]'s scaling at level DungUpg[5][k]: the Flurbo shop's passive k (7 is AFK Gains)."
 
 [[source]]
@@ -308,7 +258,6 @@ call = "CardSetBonuses"
 key = 1
 repository = "CardSetBonusRepo"
 match = "#position"
-text = "bonus"
 evidence = "CardSetBonuses(0, \"1\") indexes IDforCardSETbonus by the second argument (logic_ids)."
 
 [[source]]
@@ -316,8 +265,7 @@ call = "RunCodeOfTypeXforThingY"
 dispatch = "CardLv"
 key = 1
 repository = "CardRepo"
-match = "monster"
-text = "effect"
+reading = "level"
 evidence = "RunCodeOfTypeXforThingY(\"CardLv\", \"Crystal4\") is the level of the card of the monster named by the second argument."
 
 [[source]]
@@ -325,7 +273,6 @@ call = "ArbitraryCode"
 prefix = "StatueBonusGiven"
 repository = "Statue"
 match = "#position"
-text = "effect"
 evidence = "ArbitraryCode(\"StatueBonusGiven2\") is statue 2's bonus; Mining Power reads it, and statue 2 is the Mining Statue."
 
 # --- DNSM tables --------------------------------------------------------------
@@ -333,54 +280,41 @@ evidence = "ArbitraryCode(\"StatueBonusGiven2\") is statue 2's bonus; Mining Pow
 [[source]]
 table = "AlchBubbles"
 repository = "AlchemyBubbleRepo"
-match = "bonusKey"
-text = "description"
-where = "cauldron!=Vials"
+reading = "bubbles"
 evidence = "DNSM.AlchBubbles[\"MinEff\"] is the total of the bubbles whose key (AlchemyDescription column 9) is the field; the vials are AlchemyDescription's fifth list and their own table."
 
 [[source]]
 table = "AlchVials"
 repository = "AlchemyBubbleRepo"
-match = "bonusKey"
-text = "description"
-where = "cauldron=Vials"
+reading = "vials"
 evidence = "DNSM.AlchVials[\"MinEff\"] is the vial whose key (AlchemyDescription's vial list, column 9) is the field: Void Vial carries MinEff."
 
 [[source]]
 table = "BoxRewards"
 repository = "PostOfficeBox"
-match = "bonuses[].bonusKey"
-text = "bonuses[].bonus"
 evidence = "DNSM.BoxRewards[\"MinEffPct\"] is the post office bonus whose key is the field; a box holds three, and the list index is the bonus."
 
 [[source]]
 table = "MealBonusesS"
 repository = "CookingMealRepo"
-match = "bonusKey"
-text = "bonusText"
 evidence = "DNSM.MealBonusesS[\"ResearchXP\"] holds MealBonus(key)'s totals by the meal's bonus key."
 
 [[source]]
 table = "CalcTalentMAP"
 effect = 0
 repository = "TalentRepo"
-match = "id"
-text = "detail.description"
 evidence = "getbonus2(1,209,-1)*DNSM.CalcTalentMAP.h[209]: the map holds TalentCalc(t), talent t's first bonus, by its number; a second index ([42][0]) picks a skill, not a bonus."
 
 [[source]]
 table = "StarSigns"
 repository = "StarSignRepo"
-match = "keys[]|index"
-text = "bonuses[]"
 evidence = "DNSM.StarSigns[\"MiningEff\"]: each sign's block (if StarSignsDL contains \"4\") adds to its keys, read by the star_sign_keys fact; a numeric field (StarSigns.h[69] in GoldFoodBonuses) is the sign's index."
 
 [[source]]
 call = "GoldFoodBonuses"
 key = 0
 repository = "ItemRepo"
-match = "specific.goldenFoodData.key"
-text = "specific.goldenFoodData.effect"
+reading = "golden food"
 evidence = "GoldFoodBonuses(\"MiningEff\") totals the equipped golden foods whose consumable Effect is the argument; Golden Peanut (PeanutG) has Effect=\"MiningEff\"."
 
 # --- Dispatches, row by the second argument -----------------------------------
@@ -388,46 +322,35 @@ evidence = "GoldFoodBonuses(\"MiningEff\") totals the equipped golden foods whos
 [[source]]
 call = "Windwalker"
 dispatch = "CompassBonus"
-key = 1
 repository = "CompassUpgrade"
 match = "#position"
-text = "description"
 evidence = "Windwalker(\"CompassBonus\", t): Compass[0][t]*CustomLists.CompassUpg[t][5]."
 
 [[source]]
 call = "Summoning"
 dispatch = "VaultUpgBonus"
-key = 1
 repository = "VaultUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Summoning(\"VaultUpgBonus\", t): UpgVault[t]*CustomLists.UpgradeVault[t][5]."
 
 [[source]]
 call = "Summoning"
 dispatch = "SummUpgBonus"
-key = 1
 repository = "SummoningUpgradeRepo"
 match = "#position"
-text = "bonus"
 evidence = "Summoning(\"SummUpgBonus\", t) reads CustomLists.SummonUPG[t]."
 
 [[source]]
 call = "Summoning"
 dispatch = "GrimoireUpgBonus"
-key = 1
 repository = "GrimoireUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Summoning(\"GrimoireUpgBonus\", t) reads Grimoire[t] and CustomLists.GrimoireUpg[t]."
 
 [[source]]
 call = "Summoning"
 dispatch = "VotingBonusz"
-key = 1
 repository = "BallotBonusRepo"
-match = "index"
-text = "description"
 evidence = "Summoning(\"VotingBonusz\", 7, 0) in Mining Efficiency; ballot 7 is \"Boosts all Mining EXP gain and Mining Efficiency\"."
 
 [[source]]
@@ -435,8 +358,6 @@ call = "Summoning"
 dispatch = "WinBonus"
 key = 1
 repository = "SummoningWinBonusRepo"
-match = "index"
-text = "description"
 evidence = "Summoning(\"WinBonus\", 14, 0) in All Efficiencies; the argument is the winner's bonus row."
 
 [[source]]
@@ -444,81 +365,61 @@ call = "Summoning"
 dispatch = "EventShopOwned"
 key = 1
 repository = "EventShopUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "Summoning(\"EventShopOwned\", t) reads the event shop purchase t (Number2Letter)."
 
 [[source]]
 call = "Spelunk"
 dispatch = "ShopUpgBonus"
-key = 1
 repository = "SpelunkingUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Spelunk(\"ShopUpgBonus\", t): CustomLists.SpelunkUpg[t][4]*Spelunk[5][t]."
 
 [[source]]
 call = "Spelunk"
 dispatch = "ChapterBonus"
-key = 1
 slot = 2
 repository = "SpelunkingChapterRepo"
-match = "index"
-text = "bonuses[].name"
 evidence = "Spelunk(\"ChapterBonus\", t, i) reads CustomLists.SpelunkChapters[t]: chapter t, line i."
 
 [[source]]
 call = "RoyalG"
 dispatch = "ArmoryUpgBonus"
-key = 1
 repository = "ArmoryUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "RoyalG(\"ArmoryUpgBonus\", t) reads CustomLists.ArmoryUpg[t]."
 
 [[source]]
 call = "ResearchStuff"
 dispatch = "Grid_Bonus"
-key = 1
 repository = "ResearchGridBonusRepo"
-match = "square"
-text = "bonus"
 evidence = "ResearchStuff(\"Grid_Bonus\", t, i) reads Research[0][t] and CustomLists.ResGridSquares[t]: square t. i chooses what is returned (1 the level, 2 the bonus), not one of the square's effects."
 
 [[source]]
 call = "ArcaneType"
 dispatch = "ArcaneUpgBonus"
-key = 1
 repository = "TesseractUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "ArcaneType(\"ArcaneUpgBonus\", t) reads Arcane[t] and CustomLists.ArcaneUpg[t]."
 
 [[source]]
 call = "JellyOperation"
 dispatch = "UpgradeQTY"
-key = 1
 repository = "JellyUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "JellyOperation(\"UpgradeQTY\", t) reads CustomLists.JellyUPG[t]."
 
 [[source]]
 call = "SushiStuff"
 dispatch = "UpgradeQTY"
-key = 1
 repository = "SushiStationUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "SushiStuff(\"UpgradeQTY\", t) reads CustomLists.SushiUPG[t]."
 
 [[source]]
 call = "Thingies"
 dispatch = "LegendPTS_bonus"
-key = 1
 repository = "LegendTalentRepo"
 match = "#position"
-text = "description"
 evidence = "Thingies(\"LegendPTS_bonus\", t) reads CustomLists.LegendTalents[t]."
 
 [[source]]
@@ -527,34 +428,27 @@ dispatch = "LoreEpiBon"
 key = 1
 repository = "TomeEpilogueBonusRepo"
 match = "#position"
-text = "bonus"
 evidence = "Thingies(\"LoreEpiBon\", t) returns DNSM.LoreEpiBon[max(0, t)], filled from CustomLists.Spelunky[20] and [21] at position t: the Tome's epilogue bonus t."
 
 [[source]]
 call = "Thingies"
 dispatch = "OrbletMarketBonus"
-key = 1
 repository = "OrbletMarketUpgrade"
 match = "#position"
-text = "description"
 evidence = "Thingies(\"OrbletMarketBonus\", t) reads CustomLists.OrbletMarket[t]."
 
 [[source]]
 call = "Thingies"
 dispatch = "ZenithMarketBonus"
-key = 1
 repository = "ZenithMarketUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Thingies(\"ZenithMarketBonus\", t) reads CustomLists.ZenithMarket[t]."
 
 [[source]]
 call = "MenagerieStuff"
 dispatch = "BoostQTY"
-key = 1
 repository = "MenagerieBoostRepo"
 match = "#position"
-text = "text"
 evidence = "MenagerieStuff(\"BoostQTY\", t) = CustomLists.Research[58][t] * Menagerie[3][t]: boost t's bonus a level times its level."
 
 [[source]]
@@ -563,7 +457,6 @@ dispatch = "Have_ban_k"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "Thingies(\"Have_ban_k\") is whether the Gem Shop bundle ban_k is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -572,7 +465,6 @@ dispatch = "Have_ban_l"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "Thingies(\"Have_ban_l\") is whether the Gem Shop bundle ban_l is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -581,8 +473,15 @@ dispatch = "Have_ban_m"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "Thingies(\"Have_ban_m\") is whether the Gem Shop bundle ban_m is owned; named in named_bonuses.toml."
+
+[[source]]
+call = "Thingies"
+dispatch = "Have_bon_f"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "Thingies(\"Have_bon_f\") is whether the Gem Shop bundle bon_f is owned; named in named_bonuses.toml."
 
 [[source]]
 save = "BundlesReceived"
@@ -590,7 +489,6 @@ dispatch = "bun_v"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "BundlesReceived.bun_v is whether the Gem Shop bundle bun_v is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -599,7 +497,6 @@ dispatch = "ban_f"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "BundlesReceived.ban_f is whether the Gem Shop bundle ban_f is owned; named in named_bonuses.toml."
 
 [[source]]
@@ -608,15 +505,77 @@ dispatch = "ban_a"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "BundlesReceived.ban_a is whether the Gem Shop bundle ban_a is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "bun_p"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "BundlesReceived.bun_p is whether the Gem Shop bundle bun_p is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "BundlesReceived"
+dispatch = "bun_u"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "BundlesReceived.bun_u is whether the Gem Shop bundle bun_u is owned; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar1"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar1 is whether Omar Da Ogar's quest 1 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar2"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar2 is whether Omar Da Ogar's quest 2 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar3"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar3 is whether Omar Da Ogar's quest 3 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar4"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar4 is whether Omar Da Ogar's quest 4 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar5"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar5 is whether Omar Da Ogar's quest 5 is done; named in named_bonuses.toml."
+
+[[source]]
+save = "QuestComplete"
+dispatch = "Omar_Da_Ogar6"
+key = 0
+repository = "NamedBonusRepo"
+match = "#key"
+evidence = "QuestComplete.Omar_Da_Ogar6 is whether Omar Da Ogar's quest 6 is done; named in named_bonuses.toml."
 
 [[source]]
 table = "ArcMultBon"
 repository = "NamedBonusRepo"
 match = "#all"
 where = "key=ArcMultBon"
-text = "text"
 evidence = "DNSM.ArcMultBon[t] is the current map's Arcane Crystal multiplier for its bonus t, the slot computed from the stat; named in named_bonuses.toml."
 
 [[source]]
@@ -625,7 +584,6 @@ dispatch = "PinkJellyBonus"
 key = 0
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "MenagerieStuff(\"PinkJellyBonus\") is Menagerie[0][4], the Pink Jellies bought; named in named_bonuses.toml."
 
 [[source]]
@@ -637,61 +595,49 @@ key_max = 4
 key_prefix = "ConstBuildBONUSES:"
 repository = "NamedBonusRepo"
 match = "#key"
-text = "text"
 evidence = "MenagerieStuff(\"ConstBuildBONUSES\", 3) is the fourth Menagerie build's bonus; named in named_bonuses.toml."
 
 [[source]]
 call = "Sailing"
 dispatch = "ArtifactBonus"
-key = 1
 repository = "SailingArtifactRepo"
 match = "#position"
-text = "bonus"
 evidence = "Sailing(\"ArtifactBonus\", t) reads CustomLists.ArtifactInfo[t]."
 
 [[source]]
 call = "Bubbastuff"
 dispatch = "TotUpgBonus"
-key = 1
 repository = "BubbaUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Bubbastuff(\"TotUpgBonus\", t) reads CustomLists.BubbaUpg[t]."
 
 [[source]]
 call = "Ninja"
 dispatch = "NLbonuses"
-key = 1
 repository = "SneakingUpgradeRepo"
 match = "#position"
-text = "bonus"
 evidence = "Ninja(\"NLbonuses\", t) reads CustomLists.NinjaUpg[t]."
 
 [[source]]
 call = "Minehead"
 dispatch = "UpgradeQTY"
-key = 1
 repository = "MineheadUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Minehead(\"UpgradeQTY\", t) reads CustomLists.MineheadUPG[t]."
 
 [[source]]
 call = "AtomCollider"
 dispatch = "AtomBonuses"
-key = 1
 repository = "AtomColliderRepo"
 match = "#position"
-text = "desc"
 evidence = "AtomCollider(\"AtomBonuses\", t) reads Atoms[t] and CustomLists.AtomInfo[t]."
 
 [[source]]
 call = "Divinity"
 dispatch = "BlesssBonus"
-key = 1
 repository = "DivinityGodRepo"
+reading = "blessing"
 match = "#position"
-text = "blessingBonus"
 evidence = "Divinity(\"BlesssBonus\", t) reads CustomLists.GodsInfo[t]."
 
 [[source]]
@@ -699,8 +645,7 @@ call = "Divinity"
 dispatch = "Bonus_Minor"
 key = 2
 repository = "DivinityGodRepo"
-match = "bonusIndex"
-text = "grantedPassive"
+reading = "passive"
 evidence = "Divinity(\"Bonus_Minor\", t, i): the god whose GodsInfo[...][13] minor-bonus kind is i."
 
 [[source]]
@@ -708,8 +653,7 @@ call = "Divinity"
 dispatch = "Bonus_MAJOR"
 key = 2
 repository = "DivinityGodRepo"
-match = "bonusIndex"
-text = "grantedMajor"
+reading = "major"
 evidence = "Divinity(\"Bonus_MAJOR\", t, i): 1 where the linked god's GodsInfo[g][13] is i; the major bonus of row i."
 
 [[source]]
@@ -718,7 +662,6 @@ dispatch = "MonumentROGbonuses"
 key = [1, 2]
 repository = "MonumentRewardRepo"
 match = "#key"
-text = "description"
 evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0 (Bravery), reward 0, \"+{% Mining Efficiency\"."
 
 # --- Dungeons --------------------------------------------------------------------
@@ -726,16 +669,12 @@ evidence = "Holes(\"MonumentROGbonuses\", 0, 0) in Mining Efficiency: monument 0
 [[source]]
 table = "DungeonStats"
 repository = "DungeonPassiveRepo"
-match = "passives[].statKey"
-text = "passives[].effect"
-where = "source=Dungeon"
+reading = "Dungeon"
 evidence = "DungeonCalc(\"BonusCalcs\",0) writes DungeonStatsA[DungPassiveStats[e][5]] for the 8 passives at level DungUpg[1][e], and BonusCalcs sets DungeonStats[k] = DungeonStatsA[k]+DungeonStatsB[k]+DungeonStatsC[k]. Column 5 is the key the formula reads (maxHp, critChance, DropRarity); the export names it statKey."
 
 [[source]]
 table = "DungeonStats"
 repository = "DungeonItemRepo"
-match = "bonus"
-text = "description"
 evidence = "DungeonCalc(\"BonusCalcs\",1) adds to DungeonStatsB[CustomMaps.DungItems[i][1]] (DungItems[6]+DungItems[2]*DungUpg[0][i]) times the count owned, for every RNG item i; DungeonStats[k] sums A, B and C."
 
 # --- Caverns ------------------------------------------------------------------
@@ -746,79 +685,55 @@ dispatch = "B_UPG"
 key = 1
 repository = "HoleBuildingRepo"
 match = "#position"
-text = "description"
 evidence = "Holes(\"B_UPG\", t): 0 unless Holes[13][t], the building t is built; HoleBuildingRepo adds HolesBuildings' rows in section order."
 
 [[source]]
 call = "Holes"
 dispatch = "CosmoBonusQTY"
-key = [1, 2]
 repository = "CosmoUpgradeRepo"
 match = "#key"
-text = "description"
 evidence = "Holes(\"CosmoBonusQTY\", t, i): CustomLists.CosmoUpgrades[t][i][0]*Holes[4+t][i], upgrade i of group t."
 
 [[source]]
 call = "Holes"
 dispatch = "MeasurementBonusTOTAL"
-key = 1
 repository = "HoleMeasurementRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"MeasurementBonusTOTAL\", t): MeasurementBaseBonus(t) times the multiplier of CustomLists.HolesInfo[52][t]."
 
 [[source]]
 call = "Holes"
 dispatch = "BellBonuss"
-key = 1
 repository = "BellBonusRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"BellBonuss\", t): Holes[17][t]*CustomLists.HolesInfo[59][2t+1]."
 
 [[source]]
 call = "Holes"
 dispatch = "HarpStringLVbonus"
-key = 1
 repository = "HarpStringRepo"
-match = "index"
-text = "levelBonus"
 evidence = "Holes(\"HarpStringLVbonus\", t): CustomLists.HolesInfo[47][t]*Holes[19][2t]."
 
 [[source]]
 call = "Holes"
 dispatch = "BellMethodsQTY"
-key = 1
 repository = "BellMethodRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"BellMethodsQTY\", t): 2*Holes[16][t] times CustomLists.HolesInfo[61][t]."
 
 [[source]]
 call = "Holes"
 dispatch = "JarCollectibleBonus"
-key = 1
 repository = "JarCollectible"
-match = "index"
-text = "description"
 evidence = "Holes(\"JarCollectibleBonus\", t): collectible t's bonus."
 
 [[source]]
 call = "Holes"
 dispatch = "StudyBolaiaBonuses"
-key = 1
 repository = "BolaiaStudyRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"StudyBolaiaBonuses\", t): Bolaia study t's bonus."
 
 [[source]]
 call = "Holes"
 dispatch = "GambitBonuses"
-key = 1
 repository = "GambitBonusRepo"
-match = "index"
-text = "description"
 evidence = "Holes(\"GambitBonuses\", t): gambit bonus t."
 
 [[source]]
@@ -831,7 +746,6 @@ key_offset = -4
 slot = 2
 repository = "LampWishRepo"
 match = "#position"
-text = "desc"
 evidence = "Holes(\"LampBonuses\", t, i): group t's i-th value from \"25,10,8;15,40,10;...\" times Holes[21][4 + 2t], the level of wish 4 + 2t."
 
 [[source]]
@@ -840,16 +754,12 @@ dispatch = "Fountain_BonTOT"
 key = [1, 2]
 repository = "FountainUpgradeRepo"
 match = "#key"
-text = "description"
 evidence = "Holes2(\"Fountain_BonTOT\", t, i) totals CustomLists.HoleFountUPG: water t, upgrade i."
 
 [[source]]
 call = "Holes2"
 dispatch = "Cglunko_upgBon"
-key = 1
 repository = "CoveUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "Holes2(\"Cglunko_upgBon\", t): OptionsListAccount[630+t]*CustomLists.RandoListo2[13][t], the Cove upgrade t."
 
 # --- World 7 and the research screen's systems ---------------------------------
@@ -857,19 +767,13 @@ evidence = "Holes2(\"Cglunko_upgBon\", t): OptionsListAccount[630+t]*CustomLists
 [[source]]
 call = "SushiStuff"
 dispatch = "RoG_BonusQTY"
-key = 1
 repository = "Sushi"
-match = "index"
-text = "unlockDescription"
 evidence = "SushiStuff(\"RoG_BonusQTY\", t): CustomLists.Research[37][t] once UniqueSushi exceeds t, sushi t's unlock bonus."
 
 [[source]]
 call = "Minehead"
 dispatch = "BonusQTY"
-key = 1
 repository = "MineheadOpponent"
-match = "position"
-text = "bonus"
 evidence = "Minehead(\"BonusQTY\", t): CustomLists.Research[20][t] once Research[7][4], opponents beaten, exceeds t."
 
 [[source]]
@@ -878,16 +782,12 @@ dispatch = "BigFishBonuses"
 key = 1
 repository = "BigFishBonusRepo"
 match = "#position"
-text = "description"
 evidence = "Spelunk(\"BigFishBonuses\", t): DNSM.BigFishBon[t], filled for each row of CustomLists.Spelunky[18]."
 
 [[source]]
 call = "Spelunk"
 dispatch = "ElixirEffectQTY"
-key = 1
 repository = "SpelunkingElixirRepo"
-match = "position"
-text = "description"
 evidence = "Spelunk(\"ElixirEffectQTY\", t): CustomLists.Spelunky[17][t]."
 
 [[source]]
@@ -990,17 +890,12 @@ call = "Thingies"
 dispatch = "EmperorBon"
 key = 1
 repository = "EmperorBonusRepo"
-match = "id"
-text = "bonus"
 evidence = "Thingies(\"EmperorBon\", t): DNSM.EmperorBon[t], filled from CustomLists.EmperorBon by bonus."
 
 [[source]]
 call = "Thingies"
 dispatch = "DancingCoralBonus"
-key = 1
 repository = "DancingCoralUpgradeRepo"
-match = "index"
-text = "bonus"
 evidence = "Thingies(\"DancingCoralBonus\", t): CustomLists.Spelunky[24][t] times TowerInfo[18+t] past 200."
 
 [[source]]
@@ -1008,8 +903,6 @@ call = "Thingies"
 dispatch = "CoralKidUpgBonus"
 key = 1
 repository = "CoralKidUpgradeRepo"
-match = "index"
-text = "description"
 evidence = "Thingies(\"CoralKidUpgBonus\", t) by OptionsListAccount[427+t], the Coral Kid upgrade t."
 
 # --- Gaming, Farming, Sneaking, Summoning -----------------------------------------
@@ -1020,7 +913,6 @@ dispatch = "SuperBitType"
 key = 1
 repository = "GamingSuperbit"
 match = "#position"
-text = "description"
 evidence = "GamingStatType(\"SuperBitType\", t): Gaming[12] holds the letter Number2Letter[t], superbit t is owned."
 
 [[source]]
@@ -1029,7 +921,6 @@ dispatch = "PaletteBonus"
 key = 1
 repository = "GamingPalette"
 match = "#position"
-text = "bonus"
 evidence = "GamingStatType(\"PaletteBonus\", t) totals CustomLists.GamingPalette[t] by Spelunk[9][t]."
 
 [[source]]
@@ -1040,7 +931,6 @@ key_max = 4
 key_offset = 1
 repository = "GamingUpgradeRepo"
 match = "#position"
-text = "desc"
 evidence = "GamingStatType(\"FertilizerUpgCosts\", t) prices Gaming[1 + t], and SproutCapacity reads Gaming[3]: Gaming[1..3] are the levels of CustomLists.GamingUpgrade[0..2] (Sprout Value, Speed, Capacity)."
 
 [[source]]
@@ -1048,9 +938,7 @@ call = "GamingStatType"
 dispatch = "ImportItemBonus"
 key = 1
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=import"
-text = "text"
+reading = "import"
 evidence = "GamingStatType(\"ImportItemBonus\", t) reads GamingSprout[25 + t][0], import t's level; ImportItemCOST prices it from CustomLists.GamingBoxes[t]."
 
 [[source]]
@@ -1058,9 +946,7 @@ call = "GamingStatType"
 dispatch = "AcornShopBonus"
 key = 1
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=acorn"
-text = "text"
+reading = "acorn"
 evidence = "GamingStatType(\"AcornShopBonus\", t): the Acorn Shop's upgrade t, its level in GamingSprout[27][2 + t] (OptionsListAccount[415] for t 2)."
 
 [[source]]
@@ -1068,9 +954,7 @@ call = "GamingStatType"
 dispatch = "RatShopBonuses"
 key = 1
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=rat"
-text = "text"
+reading = "rat"
 evidence = "GamingStatType(\"RatShopBonuses\", t): King Rat's upgrade t, its level in GamingSprout[33][t + 1]."
 
 [[source]]
@@ -1080,9 +964,7 @@ key_min = 7
 key_max = 8
 key_offset = 7
 repository = "GamingShopUpgradeRepo"
-match = "index"
-where = "shop=mutate"
-text = "text"
+reading = "mutate"
 evidence = "MutateUpgCosts prices Gaming[7] and the Mutation screen draws it as the upgrade's level (\"LV.\" + Gaming[7]); SproutGrowthCHANCEperMUT reads it."
 
 [[source]]
@@ -1090,9 +972,255 @@ call = "GamingStatType"
 dispatch = "MSA_Bonus"
 key = 1
 repository = "MsaBonusFacts"
-match = "index"
-text = "text"
 evidence = "GamingStatType(\"MSA_Bonus\", t): bonus t, gated on its superbit (bonus 0 on superbit 7)."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "ExoticBonusQTY"
+key = 1
+repository = "ExoticMarketUpgradeRepo"
+match = "#position"
+evidence = "FarmingStuffs(\"ExoticBonusQTY\", t) totals FarmUpg[20+t] by CustomLists.MarketExoticInfo[t]."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "LankRankUpgBonus"
+repository = "FarmingLandRankUpgradeRepo"
+evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]*FarmRank[2][t]."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "BasketUpgQTY,0"
+repository = "FarmingMarketUpgradeRepo"
+match = "#position"
+evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "CropSCbonus"
+key = 1
+repository = "FarmingCropScientistRepo"
+evidence = "FarmingStuffs(\"CropSCbonus\", t): the crop scientist's bonus t, by crops found."
+
+[[source]]
+call = "FarmingStuffs"
+dispatch = "StickerBonus"
+repository = "FarmingStickerRepo"
+evidence = "FarmingStuffs(\"StickerBonus\", t): Research[9][t]*CustomLists.Research[25][t], sticker t."
+
+[[source]]
+call = "Summoning2"
+dispatch = "BonusAmountcook"
+repository = "CookingMasteryRepo"
+evidence = "Summoning2(\"BonusAmountcook\", t, 99) is Cooking Mastery flavour t's bonus: ExpRateCook multiplies flavours 0, 1, 2, 4 and 5, the daily ribbons add floor(min(3, flavour 3 / 100 + random)) ranks."
+
+[[source]]
+call = "Summoning2"
+dispatch = "MeritocBonusz"
+repository = "MeritocracyBonusRepo"
+evidence = "Summoning2(\"MeritocBonusz\", t): CustomLists.NinjaInfo[41][1+3t] when t is the voted bonus."
+
+[[source]]
+call = "Summoning"
+dispatch = "RooBonuses"
+key = 1
+repository = "PoppyBonusRepo"
+evidence = "Summoning(\"RooBonuses\", t): Poppy's bonus t, DNSM.RooBonus[t]."
+
+[[source]]
+call = "Summoning"
+dispatch = "OwlBonuses"
+key = 1
+repository = "OrionBonusRepo"
+evidence = "Summoning(\"OwlBonuses\", t): Orion's bonus t."
+
+[[source]]
+call = "Summoning"
+dispatch = "TomeBonus"
+key = 1
+repository = "TomeBonusRepo"
+evidence = "Summoning(\"TomeBonus\", t): the Tome's bonus t by Tome score; 0 is \"+{% DMG\"."
+
+[[source]]
+call = "Ninja"
+dispatch = "EmporiumBonus"
+key = 1
+repository = "JadeEmporiumUpgrade"
+match = "#position"
+evidence = "Ninja(\"EmporiumBonus\", t): Ninja[102][9] holds the letter Number2Letter[t], emporium upgrade t is bought."
+
+[[source]]
+call = "Ninja"
+dispatch = "NinjaBonus"
+key = 2
+key_min = 0
+repository = "SneakingItemRepo"
+reading = "charm"
+descends = true
+evidence = "Ninja(\"NinjaBonus\", t, k): the charms ninja t has equipped whose NjEQ[item][1] is k (Silk Veil is NjTr4, k = 4), each ItemStat times the gemstone and symbol multipliers."
+
+[[source]]
+call = "Ninja"
+dispatch = "NinjaBonus"
+key = 1
+key_min = 0
+repository = "SneakingItemRepo"
+reading = "charm"
+descends = true
+evidence = "Ninja(\"NinjaBonus\", k, -1): the best charm k held in the inventory (NJbonusPerms), as Gold Beads (NjTr20) gives every ninja its bonus."
+
+[[source]]
+call = "Ninja"
+dispatch = "PristineBon"
+key = 1
+key_prefix = "NjTrP"
+repository = "SneakingItemRepo"
+match = "#key"
+evidence = "Ninja(\"PristineBon\", t): CustomMaps.NjEQ[\"NjTrP\"+t][3] once Ninja[107][t], pristine charm t is found."
+
+[[source]]
+call = "Ninja"
+dispatch = "GemstoneBonus"
+key = 1
+key_prefix = "NjGem"
+repository = "SneakingItemRepo"
+match = "#key"
+evidence = "Ninja(\"GemstoneBonus\", t): CustomMaps.NjEQ[\"NjGem\"+t][3] by OptionsListAccount[233+t]."
+
+[[source]]
+call = "RiftStuff"
+prefix = "RiftSkillBonus,"
+key = [-1, 1]
+repository = "RiftSkillMasteryFacts"
+match = "#key"
+evidence = "RiftStuff(\"RiftSkillBonus,0\", 1) in Mining Efficiency: skill 0 (Mining), line 1, \"+10% MINING EFFICIENCY\"."
+
+# --- Packed and indirect keys ----------------------------------------------------
+
+[[source]]
+table = "FamBonusQTYs"
+key_divisor = 2
+repository = "GameClassRepo"
+evidence = "CalcTalent fills DNSM.FamBonusQTYs[2*class+I], I the family bonus's first or second scaling: [14] is Warrior's +{ TOTAL STR (in STR), [42] Hunter's efficiency (in All Efficiencies)."
+
+[[source]]
+call = "CompLV2"
+key = 0
+repository = "CompanionRepo"
+match = "#position"
+evidence = "CompLV2(e): 1 when DNSM.CompanionLVz[e] is at least 1, companion e is owned; Companions(e) indexes the same CompanionDB rows."
+
+
+# --- Lab, sigils, breeding, foods, talents read without the tome ------------------
+
+[[source]]
+call = "MainframeBonus"
+key_max = 100
+repository = "LabBonusRepo"
+evidence = "MainframeBonus(e) below 100 reads CustomLists.LabMainBonus[e]: the lab board's bonus e."
+
+[[source]]
+call = "MainframeBonus"
+key_min = 100
+key_offset = 100
+repository = "LabJewelRepo"
+match = "#position"
+evidence = "MainframeBonus(e) from 100 is DNSM.LabMFbonuses[e], the jewels, jewel e-100 (MainframeBonus(112) in Base Skill Efficiency is the 13th jewel)."
+
+[[source]]
+call = "GetTalentNumberNoTalentTome"
+key = 1
+slot = 0
+slot_from = 1
+repository = "TalentRepo"
+evidence = "GetTalentNumberNoTalentTome(1, n) reads talent n as GetTalentNumber does, without the Tome's bonus (logic_ids: TalentIconNames)."
+
+[[source]]
+call = "TotalFoodBonuses"
+key = 0
+repository = "ItemRepo"
+reading = "food"
+evidence = "TotalFoodBonuses(e) totals Amount times its effect bonus for each equipped food whose ItemDefinitions Effect is e."
+
+[[source]]
+call = "Labb"
+dispatch = "SigilBonus"
+repository = "AlchemySigilRepo"
+match = "#position"
+evidence = "Labb(\"SigilBonus\", \"Blank\", i): CustomLists.SigilDesc[i][3], by the sigil's level CauldronP2W[4][1+2i]."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetUpgBONUS"
+key = 2
+repository = "BreedingUpgradeRepo"
+match = "#position"
+evidence = "Breeding(\"PetUpgBONUS\", \"0\", i): breeding upgrade i by its level Breeding[2][i]."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaBonus"
+key = 2
+repository = "BreedingArenaBonusRepo"
+reading = "arena"
+evidence = "Breeding(\"PetArenaBonus\", \"0\", i): 1 once the arena's best wave (CalcTalentMAP.arena) passes i, the arena bonus i."
+
+[[source]]
+call = "Breeding"
+dispatch = "PetArenaCrucBonus"
+key = 2
+# The Crucible's bonuses follow the Arena's in the list, so bonus i is rank i + the Arena's count
+# (the first Crucible rank, which a test checks against the repository).
+key_offset = -16
+repository = "BreedingArenaBonusRepo"
+reading = "crucible"
+evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", i): 1 once the Crucible's best wave (CalcTalentMAP.arenaCruc) passes i, the Crucible bonus i."
+
+
+# --- Statues, clouds, jelly, shiny pets --------------------------------------------
+
+[[source]]
+call = "RoyalG"
+dispatch = "StatueBon"
+repository = "RoyalStatueRepo"
+evidence = "RoyalG(\"StatueBon\", t): CustomLists.Research[41][t] plus Research[42][t] a level past the first, by RoyalG[0][t]; RoyalStatueRepo row 0's base bonus is Research[41][0], 200."
+
+[[source]]
+call = "Dreamstuff"
+dispatch = "CloudBonus"
+key = 1
+repository = "EquinoxChallengeRepo"
+match = "#key"
+evidence = "Dreamstuff(\"CloudBonus\", t): 1 once WeeklyBoss[\"d_\"+t] is -1, cloud t is done; Drop Rate reads cloud 69, \"1.05x Drop Rate multi\"."
+
+[[source]]
+call = "JellyOperation"
+dispatch = "RoG_BonusQTY"
+repository = "JellyObstructionRepo"
+match = "#position"
+evidence = "JellyOperation(\"RoG_BonusQTY\", t): CustomLists.Research[47][t] once Research[7][9] passes t; JellyObstructionRepo row 0's bonus amount is Research[47][0], 50."
+
+[[source]]
+call = "Breeding"
+dispatch = "ShinyBonusS"
+key = 2
+repository = "BreedingPetRepo"
+evidence = "Breeding(\"ShinyBonusS\", \"Nah\", n): DNSM.ShinyBonusS[n], the total over every pet whose PetStats shiny bonus is type n."
+
+# --- Working terms --------------------------------------------------------------
+
+
+[[source]]
+save = "CustomLists"
+dispatch = "TalentDescriptions"
+key = 1
+slot = 3
+slot_per = 3
+repository = "TalentRepo"
+match = "id"
+text = "detail.description"
+evidence = "WorkbenchStuff(\"PlayerBuildSpd\") multiplies by 1 + ArbitraryCode5Inputs(TalentDescriptions[131][1][2], [131][1][0], [131][1][1], SkillLevels[131]) * (AtomBonuses(1) + getLOG(Refinery1)) / 100: TalentDescriptions[n][1] is talent n's scaling, read at the player's level of it (131 is Redox Rates): entries 0 to 2 are its first bonus (as GetTalentNumber(1, n) reads them), 3 to 5 its second."
+
 
 [[source]]
 call = "GamingStatType"
@@ -1102,6 +1230,7 @@ match = "#all"
 where = "shop=log"
 text = "text"
 evidence = "GamingStatType(\"LogGameMulti\") is max(1, 1.2^(OptionsListAccount[497] - 1)), the Bog Log's multiplier by its highest round."
+
 
 [[source]]
 call = "GamingStatType"
@@ -1113,6 +1242,7 @@ where = "shop=snail"
 text = "text"
 evidence = "GamingStatType(\"SnailStuff\", t) is the snail's success chance (0), reset chance (1) and bits multiplier (2) by its level GamingSprout[32][1]."
 
+
 [[source]]
 call = "GamingStatType"
 dispatch = "RatBitMulti"
@@ -1122,6 +1252,7 @@ where = "shop=crowns"
 text = "text"
 evidence = "GamingStatType(\"RatBitMulti\") reads the length of Research[11], the crowns King Rat of Olde has been given."
 
+
 [[source]]
 call = "GamingStatType"
 dispatch = "GamingPOINGmulti"
@@ -1130,6 +1261,7 @@ match = "#all"
 where = "shop=poing"
 text = "text"
 evidence = "GamingStatType(\"GamingPOINGmulti\") is 1 + Gaming[10]^0.5 / 100, Gaming[10] being the POiNG high score."
+
 
 [[source]]
 save = "Gaming"
@@ -1141,6 +1273,7 @@ where = "shop=nugget"
 text = "text"
 evidence = "SproutValueNonPlantMulti multiplies by max(1, Gaming[8]); Gaming[8] is the biggest gold nugget (save_indexes/Gaming.toml)."
 
+
 [[source]]
 save = "OptionsListAccount"
 dispatch = "411"
@@ -1150,6 +1283,7 @@ match = "#all"
 where = "shop=palette"
 text = "text"
 evidence = "SproutValueNonPlantMulti multiplies by 1 + 99 * OptionsListAccount[411]; the Gaming screen's palette toggle writes 1 or 0 to it."
+
 
 [[source]]
 save = "PixelHelperActor"
@@ -1161,63 +1295,6 @@ where = "shop=logbook"
 text = "text"
 evidence = "SproutValueNonPlantMulti reads ActorEvents_577._GenINFO[73] of PixelHelperActor[23]; that actor sets it to LogBookBitBonus of the species discovered (the sum of Gaming[11]'s letters)."
 
-[[working]]
-save = "GamingSprout"
-dispatch = "28"
-key = "2"
-rule = "GamingStatType.SproutValueNonPlantMulti"
-reason = "the shell rank: the Gaming screen adds 1 when the shells reach ShellRankREQ of the next rank; SproutValueNonPlantMulti multiplies it by ImportItemBonus 3, the source"
-
-[[working]]
-save = "Lv0"
-dispatch = "15"
-rule = "GamingStatType.SproutValueNonPlantMulti"
-reason = "the character's Gaming level (skill 15), which SproutValueNonPlantMulti multiplies by talent 177's bonus (getbonus2(1, 177), the source); a progress count"
-
-[[working]]
-save = "GamingSprout"
-dispatch = "29"
-key = "1"
-rule = "GamingStatType.SproutValueTOTAL"
-reason = "the player's toggle of the import that speeds sprouts up: the Gaming screen flips it between 0 and 1 on a click, and SproutValueTOTAL divides a sprout's Bits by 1 + 2 * it while SproutGrowthTime grows it faster"
-
-[[working]]
-save = "GamingSprout"
-rule = "GamingStatType.SproutValueTOTAL"
-reason = "the sprout's own slot, GamingSprout[t]: its type picks the Bits roll (SproutzVal) and its evolution the power of SproutzEvo; the sprout's state, not a bonus"
-
-[[working]]
-save = "PixelHelperActor"
-dispatch = "23"
-rule = "GamingStatType.SproutValueTOTAL"
-reason = "ActorEvents_577._GenINFO: its length guards the read and its slot 131 counts the achievements unlocked, the progress the Bits Per Achievement superbit (SuperBitType 1, a source) raises to 1.03 per achievement"
-
-[[source]]
-call = "FarmingStuffs"
-dispatch = "ExoticBonusQTY"
-key = 1
-repository = "ExoticMarketUpgradeRepo"
-match = "#position"
-text = "bonus"
-evidence = "FarmingStuffs(\"ExoticBonusQTY\", t) totals FarmUpg[20+t] by CustomLists.MarketExoticInfo[t]."
-
-[[source]]
-call = "FarmingStuffs"
-dispatch = "LankRankUpgBonus"
-key = 1
-repository = "FarmingLandRankUpgradeRepo"
-match = "index"
-text = "description"
-evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]*FarmRank[2][t]."
-
-[[source]]
-call = "FarmingStuffs"
-dispatch = "BasketUpgQTY,0"
-key = 2
-repository = "FarmingMarketUpgradeRepo"
-match = "#position"
-text = "bonus"
-evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."
 
 [[source]]
 call = "FarmingStuffs"
@@ -1229,419 +1306,136 @@ match = "#position"
 text = "bonus"
 evidence = "FarmingStuffs(\"BasketUpgQTY\", t, i) for t 1 or 99: FarmUpg[2+i+8]*CustomLists.MarketInfo[i+8][8], the market's second page (the GMOs; 99 times the crops counted), upgrade i+8."
 
-[[source]]
-call = "FarmingStuffs"
-dispatch = "CropSCbonus"
-key = 1
-repository = "FarmingCropScientistRepo"
-match = "index"
-text = "description"
-evidence = "FarmingStuffs(\"CropSCbonus\", t): the crop scientist's bonus t, by crops found."
 
 [[source]]
-call = "FarmingStuffs"
-dispatch = "StickerBonus"
+call = "WorkbenchStuff"
+dispatch = "ConstMasteryBonus"
 key = 1
-repository = "FarmingStickerRepo"
-match = "index"
-text = "description"
-evidence = "FarmingStuffs(\"StickerBonus\", t): Research[9][t]*CustomLists.Research[25][t], sticker t."
+key_max = 3
+key_times = 2
+repository = "RiftConstructMasteryFacts"
+match = "#position"
+text = "bonus"
+evidence = "WorkbenchStuff(\"ConstMasteryBonus\", t) is 0 below Rift[0] 40; t 0 gives floor(GenINFO[111] / 10) against line 0's level, t 1 and 2 count over GenINFO[112][2] and [112][4], lines 2 and 4 of RiftConstructMasteryFacts (+1% Refinery Spd, +2% Dmg, +5% Build Spd per 10 total levels). t 3 to 6 read lines 1, 3, 5 and 6 out of order and are left out."
+
 
 [[source]]
-call = "Summoning2"
-dispatch = "BonusAmountcook"
-key = 1
-repository = "CookingMasteryRepo"
+save = "Tasks"
+dispatch = "1"
+key = [1, 2]
+repository = "TaskRepo"
+match = "group:position"
+text = "description"
+evidence = "TrappingStuffs(\"TotalRareChance\") multiplies by 1 + (StampBonusOfTypeX(\"ShinyChance\") + 2 * Tasks[1][2][5]) / 100; Tasks[1][group][position] is the level of TaskDescriptions[group][position] (2:5 is Come 'ere Critters!, +2% shiny chance each time)."
+
+
+[[source]]
+save = "FurnaceLevels"
+key = 0
+repository = "ForgeUpgradeRepo"
 match = "index"
+text = "name"
+evidence = "ForgeStats(1) is 20 + ArbitraryCode5Inputs(\"add\", 10, 10, FurnaceLevels[1]) times its multipliers; FurnaceLevels[n] is forge upgrade n's level, clamped to RANDOlist[42][n] (1 is ORE_CAPACITY_BOOST)."
+
+
+[[source]]
+call = "DailyGifts"
+dispatch = "BonusQtyTOTAL"
+key = 1
+slot = 2
+repository = "DailyGiftSetRepo"
+match = "#key"
+text = "bonus0.stat,bonus1.stat,bonus2.stat,bonus3.stat"
+evidence = "DailyGifts(\"BonusQtyTOTAL\", t, i): DailyGifts[0][4t+i] plus BonusQtyBase(t, i), set t's bonus i (GiftsSets[t][9+i])."
+
+
+[[source]]
+call = "OreMunch"
+dispatch = "UpgBonus"
+key = [1, 2]
+repository = "OreMunchFoodRepo"
+match = "#key"
+text = "effect"
+evidence = "OreMunch(\"UpgBonus\", t, i): CustomLists.OreMunch[t][i][3] times Research[20][5t+i], Ore Muncher t's food i."
+
+
+[[source]]
+call = "Stuff2"
+dispatch = "ResFund_BonTOT"
+key = [1, 2]
+repository = "ResourceFundBonusLineRepo"
+match = "#key"
 text = "text"
-evidence = "Summoning2(\"BonusAmountcook\", t, 99) is Cooking Mastery flavour t's bonus: ExpRateCook multiplies flavours 0, 1, 2, 4 and 5, the daily ribbons add floor(min(3, flavour 3 / 100 + random)) ranks."
+evidence = "Stuff2(\"ResFund_BonTOT\", t, i) totals ResourceFund[t][n][4] over the bought investments whose ResourceFund[t][n][3] is i: fund t's bonus line i (ResourceFundInfo[t][i])."
 
 [[source]]
-call = "Summoning2"
-dispatch = "MeritocBonusz"
+save = "Menagerie"
+dispatch = "0,9"
+repository = "MenagerieJellyPanelRepo"
+match = "#all"
+where = "jelly=Silver&position=0"
+text = "text"
+evidence = "MenagerieStuff(\"ObolMISCmulti\") is 1 + Menagerie[0][9] / 100: Menagerie[0][9] is the level of the Silver Jellyfish's first upgrade (Obol MISC), the multiplier on the obols' totals."
+
+
+[[source]]
+save = "Lab"
+dispatch = "14"
 key = 1
-repository = "MeritocracyBonusRepo"
-match = "index"
-text = "description"
-evidence = "Summoning2(\"MeritocBonusz\", t): CustomLists.NinjaInfo[41][1+3t] when t is the voted bonus."
-
-[[source]]
-call = "Summoning"
-dispatch = "RooBonuses"
-key = 1
-repository = "PoppyBonusRepo"
-match = "index"
-text = "bonus"
-evidence = "Summoning(\"RooBonuses\", t): Poppy's bonus t, DNSM.RooBonus[t]."
-
-[[source]]
-call = "Summoning"
-dispatch = "OwlBonuses"
-key = 1
-repository = "OrionBonusRepo"
-match = "index"
-text = "bonus"
-evidence = "Summoning(\"OwlBonuses\", t): Orion's bonus t."
-
-[[source]]
-call = "Summoning"
-dispatch = "TomeBonus"
-key = 1
-repository = "TomeBonusRepo"
-match = "index"
-text = "bonus"
-evidence = "Summoning(\"TomeBonus\", t): the Tome's bonus t by Tome score; 0 is \"+{% DMG\"."
-
-[[source]]
-call = "Ninja"
-dispatch = "EmporiumBonus"
-key = 1
-repository = "JadeEmporiumUpgrade"
-match = "#position"
-text = "bonus"
-evidence = "Ninja(\"EmporiumBonus\", t): Ninja[102][9] holds the letter Number2Letter[t], emporium upgrade t is bought."
-
-[[source]]
-call = "Ninja"
-dispatch = "NinjaBonus"
-key = 2
-key_min = 0
-repository = "SneakingItemRepo"
-descends = true
-match = "charmNumber"
-where = "kind=charm"
-text = "bonus"
-evidence = "Ninja(\"NinjaBonus\", t, k): the charms ninja t has equipped whose NjEQ[item][1] is k (Silk Veil is NjTr4, k = 4), each ItemStat times the gemstone and symbol multipliers."
-
-[[source]]
-call = "Ninja"
-dispatch = "NinjaBonus"
-key = 1
-key_min = 0
-repository = "SneakingItemRepo"
-descends = true
-match = "charmNumber"
-where = "kind=charm"
-text = "bonus"
-evidence = "Ninja(\"NinjaBonus\", k, -1): the best charm k held in the inventory (NJbonusPerms), as Gold Beads (NjTr20) gives every ninja its bonus."
-
-[[source]]
-call = "Ninja"
-dispatch = "PristineBon"
-key = 1
-key_prefix = "NjTrP"
-repository = "SneakingItemRepo"
-match = "#key"
-text = "bonus"
-evidence = "Ninja(\"PristineBon\", t): CustomMaps.NjEQ[\"NjTrP\"+t][3] once Ninja[107][t], pristine charm t is found."
-
-[[source]]
-call = "Ninja"
-dispatch = "GemstoneBonus"
-key = 1
-key_prefix = "NjGem"
-repository = "SneakingItemRepo"
-match = "#key"
-text = "bonus"
-evidence = "Ninja(\"GemstoneBonus\", t): CustomMaps.NjEQ[\"NjGem\"+t][3] by OptionsListAccount[233+t]."
-
-[[source]]
-call = "RiftStuff"
-prefix = "RiftSkillBonus,"
-key = [-1, 1]
-repository = "RiftSkillMasteryFacts"
-match = "#key"
-text = "bonus"
-evidence = "RiftStuff(\"RiftSkillBonus,0\", 1) in Mining Efficiency: skill 0 (Mining), line 1, \"+10% MINING EFFICIENCY\"."
-
-# --- Packed and indirect keys ----------------------------------------------------
-
-[[source]]
-table = "FamBonusQTYs"
-key_divisor = 2
-repository = "GameClassRepo"
-match = "index"
-text = "familyBonus"
-evidence = "CalcTalent fills DNSM.FamBonusQTYs[2*class+I], I the family bonus's first or second scaling: [14] is Warrior's +{ TOTAL STR (in STR), [42] Hunter's efficiency (in All Efficiencies)."
-
-[[source]]
-call = "CompLV2"
-key = 0
-repository = "CompanionRepo"
-match = "#position"
-text = "desc"
-evidence = "CompLV2(e): 1 when DNSM.CompanionLVz[e] is at least 1, companion e is owned; Companions(e) indexes the same CompanionDB rows."
-
-
-# --- Lab, sigils, breeding, foods, talents read without the tome ------------------
-
-[[source]]
-call = "MainframeBonus"
-key = 0
-key_max = 100
-repository = "LabBonusRepo"
-match = "number"
-text = "description"
-evidence = "MainframeBonus(e) below 100 reads CustomLists.LabMainBonus[e]: the lab board's bonus e."
-
-[[source]]
-call = "MainframeBonus"
-key = 0
-key_min = 100
-key_offset = 100
 repository = "LabJewelRepo"
 match = "#position"
 text = "effect"
-evidence = "MainframeBonus(e) from 100 is DNSM.LabMFbonuses[e], the jewels, jewel e-100 (MainframeBonus(112) in Base Skill Efficiency is the 13th jewel)."
+evidence = "Labb(\"Dist\") multiplies the player's base line width by 1.25 where Lab[14][5] is 1 and the player stands within 150 px of JewelDesc[5]: Lab[14][j] says whether jewel j is active (Sapphire Rhombol is jewel 5, its aura the +25% Line Width)."
 
 [[source]]
-call = "GetTalentNumberNoTalentTome"
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
 key = 1
-slot = 0
-slot_from = 1
-repository = "TalentRepo"
-match = "id"
-text = "detail.description"
-evidence = "GetTalentNumberNoTalentTome(1, n) reads talent n as GetTalentNumber does, without the Tome's bonus (logic_ids: TalentIconNames)."
-
-[[source]]
-call = "TotalFoodBonuses"
-key = 0
-repository = "ItemRepo"
-match = "specific.key"
-text = "specific.description"
-evidence = "TotalFoodBonuses(e) totals Amount times its effect bonus for each equipped food whose ItemDefinitions Effect is e."
-
-[[source]]
-call = "Labb"
-dispatch = "SigilBonus"
-key = 2
-repository = "AlchemySigilRepo"
-match = "#position"
-text = "desc"
-evidence = "Labb(\"SigilBonus\", \"Blank\", i): CustomLists.SigilDesc[i][3], by the sigil's level CauldronP2W[4][1+2i]."
-
-[[source]]
-call = "Breeding"
-dispatch = "PetUpgBONUS"
-key = 2
-repository = "BreedingUpgradeRepo"
-match = "#position"
-text = "description"
-evidence = "Breeding(\"PetUpgBONUS\", \"0\", i): breeding upgrade i by its level Breeding[2][i]."
-
-[[source]]
-call = "Breeding"
-dispatch = "PetArenaBonus"
-key = 2
-repository = "BreedingArenaBonusRepo"
-match = "rank"
-where = "crucible=False"
-text = "description"
-evidence = "Breeding(\"PetArenaBonus\", \"0\", i): 1 once the arena's best wave (CalcTalentMAP.arena) passes i, the arena bonus i."
-
-[[source]]
-call = "Breeding"
-dispatch = "PetArenaCrucBonus"
-key = 2
-# The Crucible's bonuses follow the Arena's in the list, so bonus i is rank i + the Arena's count
-# (the first Crucible rank, which a test checks against the repository).
-key_offset = -16
-repository = "BreedingArenaBonusRepo"
-match = "rank"
-where = "crucible=True"
-text = "description"
-evidence = "Breeding(\"PetArenaCrucBonus\", \"0\", i): 1 once the Crucible's best wave (CalcTalentMAP.arenaCruc) passes i, the Crucible bonus i."
-
-
-# --- Statues, clouds, jelly, shiny pets --------------------------------------------
-
-[[source]]
-call = "RoyalG"
-dispatch = "StatueBon"
-key = 1
-repository = "RoyalStatueRepo"
-match = "index"
-text = "description"
-evidence = "RoyalG(\"StatueBon\", t): CustomLists.Research[41][t] plus Research[42][t] a level past the first, by RoyalG[0][t]; RoyalStatueRepo row 0's base bonus is Research[41][0], 200."
-
-[[source]]
-call = "Dreamstuff"
-dispatch = "CloudBonus"
-key = 1
-repository = "EquinoxChallengeRepo"
+key_min = 0
+key_max = 1
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
 match = "#key"
-text = "reward"
-evidence = "Dreamstuff(\"CloudBonus\", t): 1 once WeeklyBoss[\"d_\"+t] is -1, cloud t is done; Drop Rate reads cloud 69, \"1.05x Drop Rate multi\"."
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 0) is the Celestial Skulls' Class EXP bonus; named in named_bonuses.toml."
+
 
 [[source]]
-call = "JellyOperation"
-dispatch = "RoG_BonusQTY"
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
 key = 1
-repository = "JellyObstructionRepo"
-match = "#position"
-text = "bonus"
-evidence = "JellyOperation(\"RoG_BonusQTY\", t): CustomLists.Research[47][t] once Research[7][9] passes t; JellyObstructionRepo row 0's bonus amount is Research[47][0], 50."
+key_min = 1
+key_max = 2
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 1) is the Celestial Skulls' Drop Rarity bonus; named in named_bonuses.toml."
+
 
 [[source]]
-call = "Breeding"
-dispatch = "ShinyBonusS"
-key = 2
-repository = "BreedingPetRepo"
-match = "shinyBonus.index"
-text = "shinyBonus.description"
-evidence = "Breeding(\"ShinyBonusS\", \"Nah\", n): DNSM.ShinyBonusS[n], the total over every pet whose PetStats shiny bonus is type n."
-
-# --- Working terms --------------------------------------------------------------
-
-[[working]]
-save = "Menagerie"
-dispatch = "0"
-key = "2"
-reason = "the Lumi Rank: LumiGainRate is 0 below rank 1, ShellEXPreq and the Menagerie unlocks count it (the Tiny Cog unlock reads Lumi Rank 37)"
-
-[[working]]
-save = "Lv0"
-reason = "the player's skill levels: Lv0[n] is skill n's level (12 Laboratory), a level the formula scales by, not a bonus"
-
-[[working]]
-call = "getLOG"
-reason = "the base-10 logarithm of a value the formula computes"
-
-[[working]]
-call = "Log2"
-reason = "the base-2 logarithm of a value the formula computes"
-
-[[working]]
-call = "Dungon"
-reason = "which dungeon the player is in, -1 outside one"
-
-[[working]]
-call = "ArbitraryCode5Inputs"
-reason = "an arithmetic helper over its inputs (decay curves)"
-
-[[working]]
-call = "DistanceEqn"
-reason = "the distance between two points"
-
-[[working]]
-call = "ReturnClasses"
-reason = "the class chain of a character's class"
-
-[[working]]
-call = "Language"
-reason = "a translated string"
-
-[[working]]
-call = "AddBuffType"
-reason = "applies an active talent's buff; its bonus is read by GetBuffBonuses"
-
-[[working]]
-call = "Teleport"
-reason = "moves the player"
-
-[[working]]
-call = "CreateMonster"
-reason = "spawns a monster"
-
-[[working]]
-call = "AddStatusToMonster"
-reason = "applies a status to a monster"
-
-[[working]]
-call = "CastAttack2"
-reason = "performs an attack"
-
-[[working]]
-call = "Hitscanning"
-reason = "finds what an attack hits"
-
-[[working]]
-call = "Player"
-reason = "the player's actor"
-
-[[working]]
-call = "ProgressStarsign"
-reason = "advances a star sign's unlock"
-
-[[working]]
-call = "UnlockHint"
-reason = "shows a hint"
-
-[[working]]
-call = "ActionBlock"
-reason = "performs an action"
-
-[[working]]
-call = "TaskProgress"
-reason = "advances a task"
-
-[[working]]
-call = "Reg_ach_add_status"
-reason = "advances an achievement"
-
-[[working]]
-call = "GenerateMonsterDrops"
-reason = "rolls a monster's drops"
-
-[[working]]
-call = "StampDetails"
-reason = "a stamp's cost and level details, not its bonus"
-
-[[working]]
-call = "AFKcode"
-reason = "runs an away-time computation; its rate is a stat of its own"
-
-[[working]]
-call = "AFKfoodsTimeRedux"
-reason = "the away-time food reduction, a stat of its own"
-
-[[working]]
-table = "TotStatSkMAP"
-reason = "the game's cache of the skill stat being computed"
-
-[[working]]
-table = "TotStatMAP"
-reason = "the game's cache of the total stat being computed"
-
-[[working]]
-table = "TotalStatsDN"
-reason = "a running total TotalStats builds from equipment and the gallery"
-
-[[working]]
-table = "SkillStatsDN"
-reason = "a running total SkillStats builds before applying it"
-
-[[working]]
-table = "AFKgainzzALL"
-reason = "the all-skills away gain, computed by AFKgainrates"
-
-[[working]]
-table = "AFKgainzzALLmulti"
-reason = "the all-skills away multiplier, computed by AFKgainrates"
-
-[[working]]
-table = "WaitTimeSPD"
-reason = "a running total of action speed"
-
-[[working]]
-table = "DungDMGlist"
-reason = "the dungeon damage list being built"
-
-[[working]]
-table = "ItemzzSellPricesz"
-reason = "item sell prices"
-
-[[working]]
-table = "BminorDivQdl"
-reason = "the gods' minor-bonus kinds, a lookup list"
-
-[[working]]
-table = "blokcritretDUNG"
-reason = "a dungeon combat roll"
+call = "Stuff2"
+dispatch = "CelestialSkullBonus"
+key = 1
+key_min = 2
+key_max = 3
+key_prefix = "CelestialSkullBonus:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "Stuff2(\"CelestialSkullBonus\", 2) is the Celestial Skulls' Research EXP bonus; named in named_bonuses.toml."
 
 
-# --- Caverns -------------------------------------------------------------------
+[[source]]
+save = "OptionsListAccount"
+dispatch = "670"
+rule = "RunCodeOfTypeXforThingY.MaxOverkillTierz"
+key = 0
+key_prefix = "CelestialSkulls:"
+repository = "NamedBonusRepo"
+match = "#key"
+text = "text"
+evidence = "MaxOverkillTierz is round(49 + OptionsListAccount[670]), the Celestial Skulls collected; named in named_bonuses.toml."
 
 [[cavern]]
 index = 17
@@ -1660,7 +1454,6 @@ key_times = 0
 key_offset = -7
 repository = "LampWishRepo"
 match = "#position"
-text = "desc"
 evidence = "Holes(\"LampBonuses\", 99) is 25 * Holes[21][7] (times the Zenith Market's bonus): the level of wish 7, Infinite Resources, read by the Well's Bucket Fill Rate."
 
 [[source]]
@@ -1671,7 +1464,6 @@ key_max = 16
 key_offset = 2
 repository = "EquinoxUpgradeRepo"
 match = "#position"
-text = "upgrade"
 evidence = "Dream[2 + t] is Equinox upgrade t's level: a full bar raises Dream[2 + RoyalG[3][6]] by one while below Dreamstuff(\"UpgMaxLV\", t). Laboratory Connection Range adds Dream[8], upgrade 6, Laboratory Fuse."
 
 [[source]]
@@ -1682,7 +1474,6 @@ key_max = 61
 key_offset = 28
 repository = "JadeEmporiumUpgrade"
 match = "#position"
-text = "bonus"
 evidence = "NONdummies[60] counts the first 30 captains whose type (Captains[r][0]) is 6; CaptainPedastalTypeGen rolls type 6 only while Ninja(\"EmporiumBonus\", 32) is bought, Jade Emporium upgrade 32, The Endercaptain. Sailing(\"LootMulti\") and Sailing(\"BoatArtiMulti\") add 25 * min(30, NONdummies[60])."
 
 [[source]]
@@ -1691,15 +1482,14 @@ key = 0
 key_max = 27
 repository = "ConstructionBuildingRepo"
 match = "#position"
-text = "bonus"
 evidence = "TowerInfo[b] is building b's level for the 27 buildings: Library Checkout Speed adds 5 * TowerInfo[1], the Talent Book Library's +{% Checkout Refresh Speed, its bonusIncrement 5."
 
 [[source]]
 save = "Atoms"
 key = 0
 repository = "AtomColliderRepo"
+reading = "level"
 match = "#position"
-text = "description"
 evidence = "Atoms[a] is atom a's level: WorkbenchStuff(\"TotalGildedSlots\") adds min(Atoms[6], 1), a trimmed slot once Nitrogen (atom 6) is levelled."
 
 [[source]]
@@ -1708,7 +1498,6 @@ dispatch = "2"
 key = 1
 repository = "BreedingUpgradeRepo"
 match = "#position"
-text = "description"
 evidence = "Breeding[2][u] is breeding upgrade u's level: Breeding EXP adds 2 * Breeding[2][0], upgrade 0, No Upgrade Selected, whose text says it boosts breeding exp."
 
 [[source]]
@@ -1716,19 +1505,7 @@ call = "CaptBonusCalc"
 key = 0
 repository = "SailingCaptainBonusRepo"
 match = "#position"
-text = "bonus"
 evidence = "CaptBonusCalc(e, t) totals the bonus of captain t whose first or second bonus type (Captains[t][1] or [2]) is e: Artifact Chance reads type 3, CaptainBonuses row 3, +{% Artifact Find Chance."
-
-[[source]]
-call = "WorkbenchStuff"
-dispatch = "ConstMasteryBonus"
-key = 1
-key_max = 3
-key_times = 2
-repository = "RiftConstructMasteryFacts"
-match = "#position"
-text = "bonus"
-evidence = "WorkbenchStuff(\"ConstMasteryBonus\", t) is 0 below Rift[0] 40; t 0 gives floor(GenINFO[111] / 10) against line 0's level, t 1 and 2 count over GenINFO[112][2] and [112][4], lines 2 and 4 of RiftConstructMasteryFacts (+1% Refinery Spd, +2% Dmg, +5% Build Spd per 10 total levels). t 3 to 6 read lines 1, 3, 5 and 6 out of order and are left out."
 
 [[source]]
 save = "Tasks"
@@ -1736,32 +1513,12 @@ dispatch = "2"
 key = [1, 2]
 repository = "TaskShopUpgradeRepo"
 match = "#key"
-text = "description1+description2"
 evidence = "WorkbenchStuff(\"SampleSizeBONUS\") adds min(5, .5 * Tasks[2][2][4]); Tasks[2][shop][item] is the merit shop item's purchases, TaskShopUpgradeRepo's key shop:item (2:4 is +0.5% Printer Sample Size per purchase)."
-
-[[source]]
-save = "Tasks"
-dispatch = "1"
-key = [1, 2]
-repository = "TaskRepo"
-match = "group:position"
-text = "description"
-evidence = "TrappingStuffs(\"TotalRareChance\") multiplies by 1 + (StampBonusOfTypeX(\"ShinyChance\") + 2 * Tasks[1][2][5]) / 100; Tasks[1][group][position] is the level of TaskDescriptions[group][position] (2:5 is Come 'ere Critters!, +2% shiny chance each time)."
-
-[[source]]
-save = "FurnaceLevels"
-key = 0
-repository = "ForgeUpgradeRepo"
-match = "index"
-text = "name"
-evidence = "ForgeStats(1) is 20 + ArbitraryCode5Inputs(\"add\", 10, 10, FurnaceLevels[1]) times its multipliers; FurnaceLevels[n] is forge upgrade n's level, clamped to RANDOlist[42][n] (1 is ORE_CAPACITY_BOOST)."
 
 [[source]]
 save = "GemItemsPurchased"
 key = 0
 repository = "GemShopItemRepo"
-match = "purchaseIndex"
-text = "description"
 evidence = "CookingR(\"CookingSPEED\") makes kitchen t a Richelin Kitchen while GemItemsPurchased[120] > t; GemItemsPurchased[n] counts the Gem Shop item whose purchase index is n (GemQ11, Richelin Kitchen, is 120)."
 
 # --- Bonuses only an inline rule reads ---------------------------------------
@@ -1771,8 +1528,6 @@ call = "Thingies"
 dispatch = "ClamWorkBonus"
 key = 1
 repository = "ClamworksPromotionRepo"
-match = "index"
-text = "bonus"
 evidence = "Thingies(\"ClamWorkBonus\", t) is 1 while OptionsListAccount[464] > t, the Clamworks promotion reached; ReefDayGains adds 20 * ClamWorkBonus(5), promotion 5's +20% extra Daily Coral."
 
 [[source]]
@@ -1785,7 +1540,6 @@ key_max = 2
 repository = "RiftSkillMasteryFacts"
 match = "line"
 where = "skill!=18"
-text = "bonus"
 evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
 
 [[source]]
@@ -1798,7 +1552,6 @@ key_max = 5
 repository = "RiftSkillMasteryFacts"
 match = "line"
 where = "skill!=18"
-text = "bonus"
 evidence = "RiftStuff('RiftSkillETC', t) sums RiftStuff('RiftSkillBonus,s', t + 2) over skills s = 0 to 17 (Spelunking, 18, is not counted): line 3 (+10% All Skill EXP) at t = 1, line 5 (+1% Printer Output) at t = 3, line 6 (+25% All Skill EXP) at t = 4"
 
 [[source]]
@@ -1811,7 +1564,6 @@ key_max = 3
 repository = "RiftSkillMasteryFacts"
 match = "line"
 where = "skill!=0|2|3|5|6|8|18"
-text = "bonus"
 evidence = "RiftStuff('RiftSkillETC', 2) sums line 4 (+5% All Skill Efficiency) over the skills 0 to 17 the code does not skip: 0, 2, 3, 5, 6 and 8 are left out"
 
 [[source]]
@@ -1819,8 +1571,6 @@ call = "RandomEvent"
 dispatch = "KillroyBonuses"
 key = 1
 repository = "KillroySkullShopRepo"
-match = "bonus.index"
-text = "description"
 evidence = "RandomEvent(\"KillroyBonuses\", t) is base + gain * L / (half + L), L the purchases in OptionsListAccount[228 + t] (467 + t - 3 from t = 3); the Skull Shop offer whose bonus index is t sells them (t = 0: Artifact Find Chance, OptionsListAccount[228])."
 
 [[source]]
@@ -1828,8 +1578,6 @@ call = "RandomEvent"
 dispatch = "FractalIslandBonus"
 key = 1
 repository = "FractalIslandBonusFacts"
-match = "index"
-text = "text"
 evidence = "RandomEvent(\"FractalIslandBonus\", t) is DNSM.FracIsBn[t], which the island's screen fills with 1 for each bonus whose hours OptionsListAccount[184] has reached (fractal_island)."
 
 # --- The forge's oil barrels ------------------------------------------------
@@ -1839,8 +1587,8 @@ call = "FoodBonuses"
 rule = "ForgeSpeeed.ForgeSpeeed"
 match = "#all"
 repository = "ItemRepo"
+reading = "food"
 where = "specific.key=SpeedForge"
-text = "specific.description"
 evidence = "ForgeSpeeed: if (ItemDefinitionsGET[ForgeItemOrder[3e+1]].Effect == 'SpeedForge') speed *= 1 + Amount * FoodBonuses(Effect + 'EffectBonus') / 100, and FoodBonuses returns 1 for any key containing 'ForgeEffectBonus'. The slot's item is any item whose effect key is SpeedForge (the oil barrels)."
 
 [[source]]
@@ -1848,567 +1596,6 @@ call = "FoodBonuses"
 rule = "ForgeEtcDetails.BarsMade"
 match = "#all"
 repository = "ItemRepo"
+reading = "food"
 where = "specific.key=DoubleBarsForge"
-text = "specific.description"
 evidence = "ForgeEtcDetails('BarsMade'): if (ItemDefinitionsGET[ForgeItemOrder[3t+1]].Effect == 'DoubleBarsForge') chance *= 1 + Amount * FoodBonuses(Effect + 'EffectBonus') / 100, and FoodBonuses returns 1 for any key containing 'ForgeEffectBonus'. The slot's item is any item whose effect key is DoubleBarsForge (the oil barrels)."
-
-# --- The equipment total ------------------------------------------------------
-#
-# ## A total
-#
-#   [[total]]
-#   rule       = "TotalStats.STR"      # the rule that reads the total back
-#   repository = "ItemRepo"
-#   field      = "specific.strength"   # the field the loop adds, as the export writes it
-#   label      = "STR"                 # the stat in the row's words
-#   where      = "specific.kind=Equip&specific.Type!=Carry Bag|Storage"
-#                                      # which rows count: `&` joins conditions
-#   total      = "TotalStatsDN2"       # the DNSM field it is kept in (TotalStatsDN if left out)
-#   factor     = "save.Menagerie[0, 9]"  # a term multiplying this total alone, not the stat
-#   into       = "TotalStatsDN"        # the total the rule adds this one into, whose stacking it takes
-#   evidence   = "..."
-#
-# `TotalStats` sums a field of each item the character wears into
-# `TotalStatsDN` before the stat's rule runs, so the rule names no item. Every
-# row carrying the field is one bonus to the stat, with its amount.
-
-[[total]]
-rule = "TotalStats.STR"
-repository = "ItemRepo"
-field = "specific.strength"
-label = "STR"
-where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
-evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['STR'] (the stat's name is the item's field), and STR reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
-
-[[total]]
-rule = "TotalStats.AGI"
-repository = "ItemRepo"
-field = "specific.agility"
-label = "AGI"
-where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
-evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['AGI'] (the stat's name is the item's field), and AGI reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
-
-[[total]]
-rule = "TotalStats.WIS"
-repository = "ItemRepo"
-field = "specific.wisdom"
-label = "WIS"
-where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
-evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['WIS'] (the stat's name is the item's field), and WIS reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
-
-[[total]]
-rule = "TotalStats.LUK"
-repository = "ItemRepo"
-field = "specific.luck"
-label = "LUK"
-where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
-evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['LUK'] (the stat's name is the item's field), and LUK reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
-
-[[total]]
-rule = "TotalStats.Defence"
-repository = "ItemRepo"
-field = "specific.defence"
-label = "Defence"
-where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
-evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['Defence'] (the stat's name is the item's field), and Defence reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
-
-[[total]]
-rule = "TotalStats.Weapon_Power"
-repository = "ItemRepo"
-field = "specific.weaponPower"
-label = "Weapon Power"
-where = "specific.kind=Equip&specific.Type!=Carry Bag|Storage|Inventory|Inventory G|Error|Anvil Recipe|Talent Book|Dna Splicer|Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol|Replica Nametag|Replica Trophy"
-evidence = "TotalStats: for each slot of EquipmentOrder rows 0 and 1, TotalStatsDN += ItemDefinitionsGET[EquipmentOrder[row][slot]].h['Weapon_Power'] (the stat's name is the item's field), and Weapon_Power reads TotalStatsDN. The types excluded are not worn: bags, storage, recipes, books, splicers, the obols (their own list) and the gallery replicas."
-
-# --- The 1.26 systems: Daily Gifts, the Resource Fund and Ore Munch ----------
-
-[[source]]
-call = "DailyGifts"
-dispatch = "BonusQtyTOTAL"
-key = 1
-slot = 2
-repository = "DailyGiftSetRepo"
-match = "#key"
-text = "bonus0.stat,bonus1.stat,bonus2.stat,bonus3.stat"
-evidence = "DailyGifts(\"BonusQtyTOTAL\", t, i): DailyGifts[0][4t+i] plus BonusQtyBase(t, i), set t's bonus i (GiftsSets[t][9+i])."
-
-[[source]]
-call = "OreMunch"
-dispatch = "UpgBonus"
-key = [1, 2]
-repository = "OreMunchFoodRepo"
-match = "#key"
-text = "effect"
-evidence = "OreMunch(\"UpgBonus\", t, i): CustomLists.OreMunch[t][i][3] times Research[20][5t+i], Ore Muncher t's food i."
-
-[[source]]
-call = "Stuff2"
-dispatch = "ResFund_BonTOT"
-key = [1, 2]
-repository = "ResourceFundBonusLineRepo"
-match = "#key"
-text = "text"
-evidence = "Stuff2(\"ResFund_BonTOT\", t, i) totals ResourceFund[t][n][4] over the bought investments whose ResourceFund[t][n][3] is i: fund t's bonus line i (ResourceFundInfo[t][i])."
-
-# --- The skill power totals ------------------------------------------------------
-#
-# A stat named `<Skill>_Power` sums the skill power of what is worn into
-# `TotalStatsDN` (armour whose name ends in the skill, and the tool in the
-# skill's slot), and the obols' totals into `TotalStatsDN2`, which the Silver
-# Jellyfish multiplier scales before it joins the stat.
-
-[[total]]
-rule = "TotalStats.Mining_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Mining Power"
-where = "specific.kind=Equip&specific.skill=Mining&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Mining_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Mining), in row 1 the tool in slot PowerSuffixes.indexOf(\"Mining\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Mining."
-
-[[total]]
-rule = "TotalStats.Mining_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Mining Power"
-total = "TotalStatsDN2"
-factor = "save.Menagerie[0, 9]"
-where = "specific.kind=Equip&specific.skill=Mining&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Mining_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Mining_Power where its name holds Mining."
-
-[[total]]
-rule = "TotalStats.Choppin_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Choppin Power"
-where = "specific.kind=Equip&specific.skill=Choppin&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Choppin_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Choppin), in row 1 the tool in slot PowerSuffixes.indexOf(\"Choppin\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Choppin."
-
-[[total]]
-rule = "TotalStats.Choppin_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Choppin Power"
-total = "TotalStatsDN2"
-factor = "save.Menagerie[0, 9]"
-where = "specific.kind=Equip&specific.skill=Choppin&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Choppin_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Choppin_Power where its name holds Choppin."
-
-[[total]]
-rule = "TotalStats.Fishing_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Fishing Power"
-where = "specific.kind=Equip&specific.skill=Fishing&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Fishing_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Fishing), in row 1 the tool in slot PowerSuffixes.indexOf(\"Fishing\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Fishing."
-
-[[total]]
-rule = "TotalStats.Fishing_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Fishing Power"
-total = "TotalStatsDN2"
-factor = "save.Menagerie[0, 9]"
-where = "specific.kind=Equip&specific.skill=Fishing&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Fishing_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Fishing_Power where its name holds Fishing."
-
-[[total]]
-rule = "TotalStats.Catching_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Catching Power"
-where = "specific.kind=Equip&specific.skill=Catching&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Catching_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Catching), in row 1 the tool in slot PowerSuffixes.indexOf(\"Catching\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Catching."
-
-[[total]]
-rule = "TotalStats.Catching_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Catching Power"
-total = "TotalStatsDN2"
-factor = "save.Menagerie[0, 9]"
-where = "specific.kind=Equip&specific.skill=Catching&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Catching_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Catching_Power where its name holds Catching."
-
-[[total]]
-rule = "TotalStats.Trapping_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Trapping Power"
-where = "specific.kind=Equip&specific.skill=Trapping&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Trapping_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Trapping), in row 1 the tool in slot PowerSuffixes.indexOf(\"Trapping\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Trapping."
-
-[[total]]
-rule = "TotalStats.Trapping_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Trapping Power"
-total = "TotalStatsDN2"
-factor = "save.Menagerie[0, 9]"
-where = "specific.kind=Equip&specific.skill=Trapping&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Trapping_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Trapping_Power where its name holds Trapping."
-
-[[total]]
-rule = "TotalStats.Worship_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Worship Power"
-where = "specific.kind=Equip&specific.skill=Worship&specific.Type!=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Worship_Power\"): a stat whose name holds Power sums Weapon_Power over EquipmentOrder: in row 0 the items whose name holds a PowerSuffixes entry equal to the stat's first word (Worship), in row 1 the tool in slot PowerSuffixes.indexOf(\"Worship\"). ItemRepo keeps that Weapon_Power as skillPower on the rows whose skill is Worship."
-
-[[total]]
-rule = "TotalStats.Worship_Power"
-repository = "ItemRepo"
-field = "specific.skillPower"
-label = "Worship Power"
-total = "TotalStatsDN2"
-factor = "save.Menagerie[0, 9]"
-where = "specific.kind=Equip&specific.skill=Worship&specific.Type=Circle Obol|Square Obol|Hexagon Obol|Sparkle Obol"
-evidence = "TotalStats(\"Worship_Power\") adds _ScrollCircleINFO[43][i][3] where [43][i][0] is the stat into TotalStatsDN2, times MenagerieStuff(\"ObolMISCmulti\"); the obol screen builds [43] by stat, naming an obol's Weapon_Power Worship_Power where its name holds Worship."
-
-[[source]]
-save = "Menagerie"
-dispatch = "0,9"
-repository = "MenagerieJellyPanelRepo"
-match = "#all"
-where = "jelly=Silver&position=0"
-text = "text"
-evidence = "MenagerieStuff(\"ObolMISCmulti\") is 1 + Menagerie[0][9] / 100: Menagerie[0][9] is the level of the Silver Jellyfish's first upgrade (Obol MISC), the multiplier on the obols' totals."
-
-[[source]]
-save = "Lab"
-dispatch = "14"
-key = 1
-repository = "LabJewelRepo"
-match = "#position"
-text = "effect"
-evidence = "Labb(\"Dist\") multiplies the player's base line width by 1.25 where Lab[14][5] is 1 and the player stands within 150 px of JewelDesc[5]: Lab[14][j] says whether jewel j is active (Sapphire Rhombol is jewel 5, its aura the +25% Line Width)."
-
-# --- Gallery totals: trophies, nametags, the hat rack and the cape vine -----------
-# Each is a DNSM total the gallery fills before TotalStats runs, and TotalStats adds its
-# entry for the stat into TotalStatsDN: each row carrying the field is one bonus.
-
-[[total]]
-rule = "TotalStats.STR"
-repository = "ItemRepo"
-field = "specific.strength"
-label = "STR"
-total = "GalleryTrophyBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Trophy"
-evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.AGI"
-repository = "ItemRepo"
-field = "specific.agility"
-label = "AGI"
-total = "GalleryTrophyBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Trophy"
-evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.WIS"
-repository = "ItemRepo"
-field = "specific.wisdom"
-label = "WIS"
-total = "GalleryTrophyBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Trophy"
-evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.LUK"
-repository = "ItemRepo"
-field = "specific.luck"
-label = "LUK"
-total = "GalleryTrophyBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Trophy"
-evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Defence"
-repository = "ItemRepo"
-field = "specific.defence"
-label = "Defence"
-total = "GalleryTrophyBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Trophy"
-evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Weapon_Power"
-repository = "ItemRepo"
-field = "specific.weaponPower"
-label = "Weapon Power"
-total = "GalleryTrophyBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Trophy"
-evidence = "Gallery(\"InitializeTrophyBonuses\") adds, for each trophy on a podium (Spelunk[16]), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the podium's multiplier (GalleryDN2) into DNSM.GalleryTrophyBonTOT; TotalStats adds GalleryTrophyBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.STR"
-repository = "ItemRepo"
-field = "specific.strength"
-label = "STR"
-total = "GalleryNametagBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Nametag"
-evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.AGI"
-repository = "ItemRepo"
-field = "specific.agility"
-label = "AGI"
-total = "GalleryNametagBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Nametag"
-evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.WIS"
-repository = "ItemRepo"
-field = "specific.wisdom"
-label = "WIS"
-total = "GalleryNametagBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Nametag"
-evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.LUK"
-repository = "ItemRepo"
-field = "specific.luck"
-label = "LUK"
-total = "GalleryNametagBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Nametag"
-evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Defence"
-repository = "ItemRepo"
-field = "specific.defence"
-label = "Defence"
-total = "GalleryNametagBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Nametag"
-evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Weapon_Power"
-repository = "ItemRepo"
-field = "specific.weaponPower"
-label = "Weapon Power"
-total = "GalleryNametagBonTOT"
-into = "TotalStatsDN"
-where = "specific.Type=Nametag"
-evidence = "Gallery(\"InitializeNametagBonuses\") adds, for each nametag deposited (Spelunk[17], EquipmentNametag<n>, 6 read as 6b), its item's Weapon_Power, STR, AGI, WIS, LUK and Defence times the deposit multiplier (GalleryDN2) into DNSM.GalleryNametagBonTOT; TotalStats adds GalleryNametagBonTOT[stat] into TotalStatsDN once Gallery(\"GalleryBonusSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.STR"
-repository = "HatRackHatRepo"
-field = "strength"
-label = "STR"
-total = "PremHatBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.AGI"
-repository = "HatRackHatRepo"
-field = "agility"
-label = "AGI"
-total = "PremHatBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.WIS"
-repository = "HatRackHatRepo"
-field = "wisdom"
-label = "WIS"
-total = "PremHatBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.LUK"
-repository = "HatRackHatRepo"
-field = "luck"
-label = "LUK"
-total = "PremHatBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Defence"
-repository = "HatRackHatRepo"
-field = "defence"
-label = "Defence"
-total = "PremHatBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Weapon_Power"
-repository = "HatRackHatRepo"
-field = "weaponPower"
-label = "Weapon Power"
-total = "PremHatBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializePremHatBonuses\") adds each hat on the rack's Weapon_Power, STR, AGI, WIS, LUK and Defence, times Gallery(\"HatrackBonusMulti\"), into DNSM.PremHatBonTOT; TotalStats adds PremHatBonTOT[stat] into TotalStatsDN once Gallery(\"PremHatBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.STR"
-repository = "CapeVineCapeRepo"
-field = "strength"
-label = "STR"
-total = "CapeVineBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.AGI"
-repository = "CapeVineCapeRepo"
-field = "agility"
-label = "AGI"
-total = "CapeVineBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.WIS"
-repository = "CapeVineCapeRepo"
-field = "wisdom"
-label = "WIS"
-total = "CapeVineBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.LUK"
-repository = "CapeVineCapeRepo"
-field = "luck"
-label = "LUK"
-total = "CapeVineBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Defence"
-repository = "CapeVineCapeRepo"
-field = "defence"
-label = "Defence"
-total = "CapeVineBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
-
-[[total]]
-rule = "TotalStats.Weapon_Power"
-repository = "CapeVineCapeRepo"
-field = "weaponPower"
-label = "Weapon Power"
-total = "CapeVineBonTOT"
-into = "TotalStatsDN"
-evidence = "Gallery(\"InitializeCapeBonuses\") adds each cape on the vine's Weapon_Power, STR, AGI, WIS, LUK and Defence, times CapevineBonusMulti(slot), into CapeVineBonTOT[stat] (where cape_vine_rules records another stat_start, each cape sets the stat anew from that total and only the last counts; the bonus entries then note it); TotalStats adds CapeVineBonTOT[stat] into TotalStatsDN once Gallery(\"CapevineBonusesSystemON\") is on."
-
-[[working]]
-table = "CapeVineBonTOT"
-reason = "a total the cape vine fills before TotalStats runs; its rows are the cape vine [[total]] entries"
-
-[[working]]
-table = "GalleryTrophyBonTOT"
-reason = "a total the gallery fills before TotalStats runs; its rows are the trophy [[total]] entries"
-
-[[working]]
-table = "GalleryNametagBonTOT"
-reason = "a total the gallery fills before TotalStats runs; its rows are the nametag [[total]] entries"
-
-[[working]]
-table = "PremHatBonTOT"
-reason = "a total the hat rack fills before TotalStats runs; its rows are the hat rack [[total]] entries"
-
-# --- 1.26: Celestial Skulls and the working terms it added ------------------------
-
-[[source]]
-call = "Stuff2"
-dispatch = "CelestialSkullBonus"
-key = 1
-key_min = 0
-key_max = 1
-key_prefix = "CelestialSkullBonus:"
-repository = "NamedBonusRepo"
-match = "#key"
-text = "text"
-evidence = "Stuff2(\"CelestialSkullBonus\", 0) is the Celestial Skulls' Class EXP bonus; named in named_bonuses.toml."
-
-[[source]]
-call = "Stuff2"
-dispatch = "CelestialSkullBonus"
-key = 1
-key_min = 1
-key_max = 2
-key_prefix = "CelestialSkullBonus:"
-repository = "NamedBonusRepo"
-match = "#key"
-text = "text"
-evidence = "Stuff2(\"CelestialSkullBonus\", 1) is the Celestial Skulls' Drop Rarity bonus; named in named_bonuses.toml."
-
-[[source]]
-call = "Stuff2"
-dispatch = "CelestialSkullBonus"
-key = 1
-key_min = 2
-key_max = 3
-key_prefix = "CelestialSkullBonus:"
-repository = "NamedBonusRepo"
-match = "#key"
-text = "text"
-evidence = "Stuff2(\"CelestialSkullBonus\", 2) is the Celestial Skulls' Research EXP bonus; named in named_bonuses.toml."
-
-[[source]]
-save = "OptionsListAccount"
-dispatch = "670"
-rule = "RunCodeOfTypeXforThingY.MaxOverkillTierz"
-key = 0
-key_prefix = "CelestialSkulls:"
-repository = "NamedBonusRepo"
-match = "#key"
-text = "text"
-evidence = "MaxOverkillTierz is round(49 + OptionsListAccount[670]), the Celestial Skulls collected; named in named_bonuses.toml."
-
-[[working]]
-call = "Stuff2"
-dispatch = "AFK_Hardmode"
-reason = "a curve AFKgainrates applies to the Mining AFK rate on maps 3, 25, 33, 34, 35, 44 and 45 when it passes 1: 1 + (rate - 1)^0.2; arithmetic on the rate, not a bonus"
-
-[[working]]
-save = "CurrentMap"
-reason = "the map the character stands on: Mining's AFK rate, prowess, ore multiplier and speed test it for the maps a rule singles out; a place, not a bonus"
-
-[[working]]
-save = "Spelunk"
-dispatch = "49"
-rule = "GamingStatType.BlackStarsLEFT"
-reason = "the black stars placed on each of the 37 palette slots: BlackStarsLEFT is BlackStarsOwned less their sum; stars spent, not a bonus"
-
-[[working]]
-save = "Menagerie"
-dispatch = "0,10"
-rule = "MenagerieStuff.SilverJellyCosts"
-reason = "the Silver Jelly's second purchase count, which its price scales by: (25 + 10n + n^2) * 1.056^n; a cost's level, not a bonus"
-
-[[working]]
-save = "OptionsListAccount"
-dispatch = "75"
-rule = "Screen.GoldBallGain"
-reason = "the Gold Balls held, the Arcade's currency: the pachinko and the Skeleton Key add to it and Arcade upgrades spend it; a balance, not a bonus"
-
-[[working]]
-call = "EtcBonuses"
-dispatch = "111"
-rule = "AFKgainrates.Mining"
-reason = "% Mining AFK Gain (EtcBonusRepo 111): no item, card or other row carries it on this build, so the read reaches nothing yet; drop this entry when one does"

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class TomeEpilogueBonus(Model):
+class TomeEpilogueBonus(Model, WordsInBonus):
     """An epilogue bonus: what it boosts, its ceiling, and the score it starts at.
 
     ``Spelunky[20]`` holds the text and ``Spelunky[21]`` two numbers joined by
@@ -35,3 +37,7 @@ class TomeEpilogueBonus(Model):
 
     def render(self) -> str:
         return str(self.bonus)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An epilogue bonus by its number, from 1."""
+        return BonusFace(name=str(self.index + 1), text=text)

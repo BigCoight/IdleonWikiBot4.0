@@ -9,9 +9,9 @@ from idleonwikibot.models.world_7.coral_reef.coral_kid.coral_kid_upgrade import 
     CoralKidUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which entry of `Spelunky` holds the upgrades' text.
 SPELUNKY_ROW = section_index("Spelunky", "CoralKidUpgradeSpelunkyRow")

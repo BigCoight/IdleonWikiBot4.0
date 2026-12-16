@@ -12,10 +12,11 @@ from idleonwikibot.facts.world_7.spelunking.spelunking_shop.spelunking_shop_read
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade, TieredUpgrade
-from idleonwikibot.repos._core.declared_sections import OptionalValue, Section
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.repos._core.misc.upgrades.base import TieredUpgradeRepo
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entry of `Research` holding the order the Armory's shelves draw
 #: upgrades in. The developer's notes: `/43 - Royal Armory order of upgrades/`.
@@ -33,7 +34,7 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
 
     armory_rows = Section(Texts, "ArmoryUpg")
     shop_upgrades = Section(Texts, "SpelunkUpg")
-    shelf_order = OptionalValue(Texts, "Research", entry=SHELF_ORDER)
+    shelf_order = Section(Texts, "Research", entry=SHELF_ORDER, one=True, optional=True)
     sections = ("ArmoryUpg", "Research", "SpelunkUpg")
     facts_optional = True
     columns_from = "ArmoryUpg"
@@ -60,16 +61,16 @@ class ArmoryUpgradeRepo(TieredUpgradeRepo):
         for low, high in fills.ranges:
             if low == fills.rank_exp_rows.first:
                 for at in range(low, high + 1):
-                    made[at] = LevelCurve.per_level(per[at] / 100, 1)
+                    made[at] = LevelCurve.per_level(Percent.to_fraction(per[at]), 1)
         # The rows the screen fills by a rule of their own, which comes before a range.
         made.update(
             {
                 # Purified maps: one plus the purify base and the level's bonus, in hundredths.
-                1: LevelCurve.per_level(per[1] / 100, 1 + float(fills.purify_base) / 100),
+                1: LevelCurve.per_level(Percent.to_fraction(per[1]), Percent.to_factor(float(fills.purify_base))),
                 19: LevelCurve.per_level(per[19], float(fills.worker_base)),
                 21: LevelCurve.per_level(per[21], float(fills.guard_base)),
                 23: LevelCurve.per_level(
-                    float(fills.militia_base) * per[23] / 100, float(fills.militia_base)
+                    Percent.to_fraction(float(fills.militia_base) * per[23]), float(fills.militia_base)
                 ),
                 39: LevelCurve.per_level(per[39]),
                 40: LevelCurve.per_level(per[40]),

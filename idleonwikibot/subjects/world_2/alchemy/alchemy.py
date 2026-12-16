@@ -32,7 +32,6 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
-from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -62,6 +61,7 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_vial_level_repo import (
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world_2.alchemy.sigils.alchemy_sigil_repo import AlchemySigilRepo
+from idleonwikibot.views.picture_index import PictureIndex
 
 #: A gift band's own keys; the rest are its named conditions.
 BAND_KEYS = {"below", "items", "pick", "per", "bands", "otherwise", "below_then"}

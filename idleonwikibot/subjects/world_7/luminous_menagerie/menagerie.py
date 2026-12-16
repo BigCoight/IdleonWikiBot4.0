@@ -77,12 +77,13 @@ class MissionRow(Shown[MenagerieMission]):
     bits_requirement: PerLevel | None = None
 
     @classmethod
-    def of(cls, one: MenagerieMission, source: Source) -> Self:
-        requirement = curve("add", per=float(one.step), base=float(one.base), counter="claim")
+    def of(cls, one: MenagerieMission, source: Source, **given: object) -> Self:
+        step, base = float(one.step), float(one.base)
+        requirement = curve("add", per=step, base=base, counter="claim")
         if "$" not in one.text or BITS not in one.unit.split():
             return cls(slot=one.position + 1, number=one.position + 1, text=one.text, requirement=requirement)
         return cls(slot=one.position + 1, number=one.position + 1, text=one.text, requirement=requirement,
-                   bits_requirement=power_of_ten(float(one.step), float(one.base), "claim"))
+                   bits_requirement=power_of_ten(step, base, "claim"))
 
 
 class Menagerie(Subject):

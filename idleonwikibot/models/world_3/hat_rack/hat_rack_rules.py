@@ -31,3 +31,5 @@ class HatRackRules(Model):
     item_type: TitleText
     kind: str
     uncraftable: int
+    #: None: the rack takes every hat it finds on its own.
+    auto_skipped: str | None = None

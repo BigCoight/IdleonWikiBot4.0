@@ -8,9 +8,9 @@ from idleonwikibot.facts.world_7.legend_talents.legend_talent_names import (
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_7.legend_talents.legend_talent import LegendTalent
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue, Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.legend_talents.legend_talent_fill_repo import (
     LegendTalentFillRepo,
 )
@@ -33,7 +33,7 @@ class LegendTalentRepo(Repository[LegendTalent]):
     """
 
     talent_rows = Section(Texts, "LegendTalents")
-    order_values = OptionalValue(Texts, "Spelunky", entry=ORDER)
+    order_values = Section(Texts, "Spelunky", entry=ORDER, one=True, optional=True)
     #: The talents are `LegendTalents` rows; `Spelunky` gives only their positions.
     columns_from = "LegendTalents"
     place = Place("Legend Talents")

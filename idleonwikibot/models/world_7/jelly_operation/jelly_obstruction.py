@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import GivesItsAmount
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class JellyObstruction(Model):
+class JellyObstruction(GivesItsAmount, Model, WordsInBonus):
     """An obstruction, in the order they are operated on, and what removing it gives.
 
     ``Research[45]``, ``[46]`` and ``[47]`` run one entry per obstruction,
@@ -34,3 +36,4 @@ class JellyObstruction(Model):
 
     def render(self) -> str:
         return str(self.name)
+

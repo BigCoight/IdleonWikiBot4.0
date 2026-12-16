@@ -26,6 +26,9 @@ class StatRange(Model):
     least: float
     most: float
 
+    class Meta:
+        whole = True
+
 
 class TempestMap(Model):
     """A map a Tempest drop falls on: its number, the name a player sees and its world."""

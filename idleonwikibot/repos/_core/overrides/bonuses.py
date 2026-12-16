@@ -101,7 +101,7 @@ def bonus_fields() -> dict[tuple[str, str], BonusField]:
     for entry in load("bonus_fields").get("field", []):
         field = _bonus_field(entry)
         found[field.repository, field.path] = field
-    from idleonwikibot.repos._core.combined import combined_repositories
+    from idleonwikibot.repos._core.combined_captures import combined_repositories
 
     # A combined repository's fields are its sources', judged once there.
     for combined in combined_repositories():

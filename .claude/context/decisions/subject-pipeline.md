@@ -6,7 +6,7 @@ The maintainer's rulings, current only. How they were reached: [subject-pipeline
 
 | Layer | Holds | Exported |
 | --- | --- | --- |
-| **Repositories** (`repos/<area>/<system>/`, rows in `models/<area>/<system>/`) | Game data: what the build holds, and game data joined with its own rules or parameters (a Combined repository named for the thing: a measurement with its cost, a jar with its price, a foe with the name its rule gives it). A rule's step bindings (`Stepped`) and its calculator formula are declared here. | Yes |
+| **Repositories** (`repos/<area>/<system>/`, rows in `models/<area>/<system>/`, a Combined's row beside it as `<Combined>Row`) | Game data: what the build holds, and game data joined with its own rules or parameters (a Combined repository named for the thing: a measurement with its cost, a jar with its price, a foe with the name its rule gives it). A rule's step bindings (`Stepped`) and its calculator formula are declared here. | Yes |
 | **Subjects** (`subjects/<area>/<system>/<subject>.py`) | One page: declarations over repositories, and nothing else. | No |
 
 **No folder for one module** (the maintainer, 2026-10-31): a place's folder holding a single module (beside `__init__.py`, with no sub-folders) is folded into its parent, in every layer (`models/`, `repos/`, `subjects/`, `facts/`). `move-places` and the module-at-its-place check apply the rule, so a place's folder exists only when it holds two modules or more.

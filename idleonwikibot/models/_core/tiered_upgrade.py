@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 #: The game appends this to a name whose tile shows a tooltip. It is a marker,
@@ -13,7 +14,7 @@ from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 TOOLTIP_MARKER = "製"
 
 
-class TieredUpgrade(BonusCurved):
+class TieredUpgrade(BonusCurved, WordsInDescription):
     """One upgrade: what it costs, how far it goes, and what it gives.
 
     `GrimoireUpg`, `ArcaneUpg`, `ArmoryUpg` and `UpgradeVault` are the same ten

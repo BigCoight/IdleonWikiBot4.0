@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.facts.general.maps.portal_animation import PORTAL_ANIMATION
-from idleonwikibot.repos._core.declared import Picked, PickedRepo
+from idleonwikibot.repos._core.picked import Picked, PickedRepo
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.general.maps.map_exit_repo import MapExitRepo
 

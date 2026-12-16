@@ -11,9 +11,13 @@ from, as every rules fact stores its branches
 (:mod:`core.extract.rule_expressions`).
 
 **The blocks are the ones where two or more bonus sources meet**, measured on
-1.22: 72 blocks holding the 379 rules that combine terms which index game rows.
-A block added to the game later is not read until it is added to
-:data:`STAT_BLOCKS`; the patch report's new-block list is where it shows.
+1.22: 72 blocks holding the 379 rules that combine terms which index game rows
+(:data:`STAT_BLOCKS`), **and every block those call, to the last one called**:
+a term's call (``ArcadeBonus(3)``, ``RiftStuff("RiftSkillBonus", 2)``) is read
+in the code it runs. A block that hands every key it has no branch for to
+another block with its own arguments (``Holes`` ends ``: Holes2(e, t, i)``) is
+kept in ``hands_on``, so ``Holes("GambitBonuses")`` is read as ``Holes2``'s
+branch (:func:`rule_of`).
 
 **One branch that cannot be read does not refuse the others.** A stat block
 holds dozens of branches and a few are guarded by more than their key; those
@@ -26,6 +30,8 @@ refuses only when nothing at all could be read.
 
 from __future__ import annotations
 
+from collections.abc import Container, Mapping
+
 from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
@@ -33,7 +39,7 @@ from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
-from idleonwikibot.core.extract.rule_expressions import rule_of_branch
+from idleonwikibot.core.extract.rule_expressions import function_body, rule_of_branch
 from idleonwikibot.core.extract.shared_statements import shared_for, shared_statements
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.shapes.rules import function_rule
@@ -100,6 +106,28 @@ _FUNCTIONS = (
 )
 #: What a block's name starts with.
 BLOCK = "_customBlock_"
+#: A call of a block by its name, ``m._customBlock_Holes2(e, t, i)``.
+_CALLS = ("((call_expression function: (member_expression property: (property_identifier) @name)"
+          " arguments: (arguments) @arguments))")
+
+
+def called_blocks(body: Node, source: bytes) -> dict[str, list[tuple[str, ...]]]:
+    """Each block the body calls, without the prefix, with the arguments of each call as written."""
+    found: dict[str, list[tuple[str, ...]]] = {}
+    for one in matches(body, _CALLS):
+        named = text_of(one["name"], source)
+        if named.startswith(BLOCK):
+            said = tuple(text_of(argument, source) for argument in one["arguments"].named_children)
+            found.setdefault(named.removeprefix(BLOCK), []).append(said)
+    return found
+
+
+def hands_on(body: Node, source: bytes, block: str, called: dict[str, list[tuple[str, ...]]]) -> str | None:
+    """The one other block this block calls with exactly its own parameters, in order: the block every key
+    without a branch here goes on to. None where there is no such block, or several."""
+    parameters = _definition(body, source).parameters
+    found = {name for name, calls in called.items() if name != block and parameters and parameters in calls}
+    return found.pop() if len(found) == 1 else None
 
 
 def function_bodies(root: Node, source: bytes) -> dict[str, Node]:
@@ -280,20 +308,44 @@ def _setting_rule(branch: Branch, source: bytes) -> dict[str, Json]:
     return {"inputs": list(branch.params), "statements": statements, "expression": None}
 
 
+def rule_of(rules: Container[str], handed: Mapping[str, str], block: str, key: str) -> str | None:
+    """The rule (``<block>.<key>``, one of ``rules``) a call of ``block`` with ``key`` runs, following ``handed``
+    (`hands_on`) where the block has no such branch: ``Holes.GambitBonuses`` is ``Holes2.GambitBonuses``."""
+    seen: set[str] = set()
+    while block not in seen:
+        seen.add(block)
+        if f"{block}.{key}" in rules:
+            return f"{block}.{key}"
+        if block not in handed:
+            return None
+        block = handed[block]
+    return None
+
+
 def _read(root: Node, source: bytes) -> Record:
     blocks: dict[str, dict[str, Json]] = {}
     refused: dict[str, str] = {}
+    handed: dict[str, str] = {}
     bodies = function_bodies(root, source)
     for block in STAT_BLOCKS:
-        body = bodies.get(block)
-        if body is None:
+        if block not in bodies:
             refused[block] = f"_customBlock_{block} is not defined as a function"
+    waiting = [block for block in STAT_BLOCKS if block in bodies]
+    while waiting:
+        block = waiting.pop(0)
+        if block in blocks:
             continue
+        body = bodies[block]
         blocks[block], skipped = block_rules(body, source, block)
         refused.update(skipped)
+        called = called_blocks(body, source)
+        target = hands_on(body, source, block, called)
+        if target is not None and target in bodies:
+            handed[block] = target
+        waiting += sorted(name for name in called if name in bodies and name not in blocks)
     if not blocks:
         raise FactNotFound("none of the stat blocks is defined")
-    return {"blocks": dict(blocks), "refused": dict(refused)}
+    return {"blocks": dict(blocks), "refused": dict(refused), "hands_on": dict(handed)}
 
 
 class StatRule(Model):
@@ -303,12 +355,29 @@ class StatRule(Model):
     statements: list[str]
     expression: str | None
 
+    @property
+    def code(self) -> str:
+        """The rule's statements and expression, joined as the bundle runs them."""
+        return function_body(self.statements, self.expression)
+
 
 class StatFormulasRecord(Model):
     """The ``stat_formulas`` record."""
 
     blocks: dict[str, dict[str, StatRule]]
     refused: dict[str, str]
+    #: Each block that hands a key it has no branch for on to another block, by its name.
+    hands_on: dict[str, str] = {}
+
+    def rule(self, block: str, key: str) -> StatRule | None:
+        """The branch a call of ``block`` with ``key`` runs (:func:`rule_of`), or None."""
+        found = rule_of({f"{name}.{one}" for name, held in self.blocks.items() for one in held},
+                        self.hands_on, block, key)
+        if found is None:
+            return None
+        name, _, one = found.partition(".")
+        return self.blocks[name][one]
+
 
     def inputs(self) -> dict[str, list[str]]:
         """Each rule's inputs, by ``<block>.<key>``."""

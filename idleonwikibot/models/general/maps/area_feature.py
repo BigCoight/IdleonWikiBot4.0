@@ -39,6 +39,9 @@ class AreaFeature(Model):
     #: Whether a portal leads into a side room rather than another world.
     side_room: bool = False
 
+    class Meta:
+        hide = ("id",)
+
     @classmethod
     def on(cls, place: Map, kind: FeatureKind, name: str = "", id: str = "", skill: str = "", drop: str | None = None,
            exit: int | None = None, side_room: bool = False) -> Self:

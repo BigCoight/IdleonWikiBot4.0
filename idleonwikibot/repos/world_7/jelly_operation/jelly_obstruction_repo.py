@@ -7,9 +7,9 @@ from idleonwikibot.models.world_7.jelly_operation.jelly_obstruction import (
     JellyObstruction,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `Research` describing the obstructions, one value each,
 #: indexed by the place in the fight order.

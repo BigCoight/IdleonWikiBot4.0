@@ -9,8 +9,8 @@ from idleonwikibot.models.world_3.construction.construction_cog_boost_area impor
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: An offset is `[dx, dy]`.
 PAIR = section_column(2)

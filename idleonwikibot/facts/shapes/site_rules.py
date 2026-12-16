@@ -70,7 +70,7 @@ class SiteRulesRead:
             found = rule_reads.rule_reads(node, ())
             rule: dict[str, Json] = {"inputs": [], "statements": [], "expression": text_of(node, source).strip(),
                                      "reads": found.record()}
-            checked_inputs(key, self.page_inputs, found, rule)
+            checked_inputs(key, as_written(self.page_inputs, found), found, rule)
             rules[key] = rule
         return {"block": "", "rules": rules}
 
@@ -81,3 +81,28 @@ class SiteRulesRead:
             FactNotFound: If a site matches no code, or more than one.
         """
         return [(key, site.node(root, source)) for key, site in self.sites]
+
+
+def as_written(declared: tuple[tuple[str, str, str], ...], found: rule_reads.Reads) -> tuple[tuple[str, str, str], ...]:
+    """``declared`` with each term on a local of the site's scope written as this build writes it.
+
+    A site reads the locals of the code around it, which the minifier names afresh in each build
+    (``l[1]`` in one, ``d[1]`` in the next). A declared term the site does not read is matched to the
+    one term it reads on a local (:attr:`~core.extract.rule_reads.Reads.unknown`) that differs only
+    in that local's name; with none or several, it stays as declared, and the check refuses it.
+    """
+    return tuple((key, name, _on_local(term, found)) for key, name, term in declared)
+
+
+def _on_local(term: str, found: rule_reads.Reads) -> str:
+    if term in found.terms:
+        return term
+    rest = term[len(_head(term)):]
+    alike = [one for one in found.terms if _head(one) in found.unknown and one[len(_head(one)):] == rest]
+    return alike[0] if len(alike) == 1 else term
+
+
+def _head(term: str) -> str:
+    """The name a term starts with: ``l`` of ``l[1]``."""
+    end = next((at for at, one in enumerate(term) if not (one.isalnum() or one in "_$")), len(term))
+    return term[:end]

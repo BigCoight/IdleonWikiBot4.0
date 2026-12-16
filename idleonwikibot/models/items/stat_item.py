@@ -2,13 +2,21 @@
 
 from __future__ import annotations
 
-from typing import Any, Self
+from typing import Any, Protocol, Self, runtime_checkable
 
 from idleonwikibot.models._core.bag_type import BagType
 from idleonwikibot.models._core.class_type import ClassType
 from idleonwikibot.models._core.definition import ItemDefinition
 from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.items.base_item import BaseItem
+from idleonwikibot.models.items.worn_stat import WornStat
+
+
+@runtime_checkable
+class SplitsPower(Protocol):
+    """An item whose ``Weapon_Power`` column is split, the skill's share kept apart (`skill_split`)."""
+
+    skill_power: Count
 
 
 class StatItem(BaseItem):
@@ -44,6 +52,23 @@ class StatItem(BaseItem):
     @classmethod
     def from_definition(cls, definition: ItemDefinition) -> Self:
         return cls(**cls.stats(definition))
+
+    def second_bonus(self) -> tuple[str, bool]:
+        return self.misc_2, False
+
+    def first_bonus_value(self) -> Numeric | None:
+        """``UQ1val`` where the item has a first bonus; an item whose ``UQ1txt`` is ``0`` has none."""
+        return self.misc_1_value if self.misc_1 else None
+
+    def column(self, stat: WornStat) -> Count:
+        """The item's value in the ``ItemDefinitions`` column ``TotalStats`` sums for ``stat``: a power stat's
+        is ``Weapon_Power`` whole, skill power counted back in. No item has an ``Accuracy`` column:
+        `EquipBlock` refuses a key it does not declare."""
+        if stat.power is not None:
+            return self.weapon_power + (self.skill_power if isinstance(self, SplitsPower) else 0)
+        columns = {WornStat.STR: self.strength, WornStat.AGI: self.agility, WornStat.WIS: self.wisdom,
+                   WornStat.LUK: self.luck, WornStat.DEFENCE: self.defence}
+        return columns.get(stat, 0)
 
     @classmethod
     def stats(cls, definition: ItemDefinition) -> dict[str, Any]:

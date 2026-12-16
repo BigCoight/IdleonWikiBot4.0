@@ -20,10 +20,10 @@ from idleonwikibot.models.plumbing.server.pet_mart_gem_day import (
 from idleonwikibot.models.plumbing.server.server_documents import TournamentDay
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_runs import environment
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HISTORY
 
@@ -59,22 +59,22 @@ class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
         if rule is None or not recorded or current is None:
             return
         anchor, now = recorded[-1], current.number()
-        if anchor.upd is None or now is None:
-            self.version.problem(f"PetMartGemHistoryRepo: day {anchor.day} has no rollover, or {MULTIPLIER} no number")
+        if anchor.updated is None or now is None:
+            self.version.problem(f"PetMartGemHistoryRepo: day {anchor.shop_day} has no rollover, or {MULTIPLIER} no number")
             return
         periods = self._periods(recorded)
-        start, built = datetime.fromisoformat(anchor.upd), environment(self)
+        start, built = datetime.fromisoformat(anchor.updated), environment(self)
         if start.hour < PACIFIC_BEHIND:
-            self.version.problem(f"PetMartGemHistoryRepo: the rollover {anchor.upd} falls on another date in Pacific Time")
+            self.version.problem(f"PetMartGemHistoryRepo: the rollover {anchor.updated} falls on another date in Pacific Time")
             return
-        for day in range(FIRST_DAY, anchor.day + 1):
+        for day in range(FIRST_DAY, anchor.shop_day + 1):
             multiplier, said = _multiplier(day, recorded, periods, now)
             try:
                 gems = gems_on(rule, built, day, multiplier)
             except RuleRefused as error:
                 self.refused(f"day {day}", error)
                 return
-            opens = start - (anchor.day - day) * DAY
+            opens = start - (anchor.shop_day - day) * DAY
             self.add(str(day), PetMartGemDay(shop_day=day, date=opens.date().isoformat(), gems=gems,
                                              multiplier=multiplier, multiplier_from=said))
 
@@ -84,7 +84,7 @@ class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
         for period in sorted(override_file(PetMartGemMultipliersFile).period, key=_first):
             said = f"pet_mart_gem_multipliers: days {period.first} to {period.last}"
             held = {line.gem_pm for line in recorded
-                    if period.first <= line.day <= period.last and line.gem_pm is not None}
+                    if period.first <= line.shop_day <= period.last and line.gem_pm is not None}
             if period.first > period.last or period.first < FIRST_DAY:
                 self.version.problem(f"{said} is not a run of shop days")
             elif kept and period.first <= kept[-1].last:
@@ -99,7 +99,7 @@ class PetMartGemHistoryRepo(Repository[PetMartGemDay]):
 def _multiplier(
     day: int, recorded: list[TournamentDay], periods: list[PetMartGemPeriod], current: float
 ) -> tuple[float, MultiplierFrom]:
-    line = next((one for one in recorded if one.day == day), None)
+    line = next((one for one in recorded if one.shop_day == day), None)
     if line is not None and line.gem_pm is not None:
         return line.gem_pm, MultiplierFrom.RECORDED
     for period in periods:
@@ -109,7 +109,7 @@ def _multiplier(
 
 
 def _day(line: TournamentDay) -> int:
-    return line.day
+    return line.shop_day
 
 
 def _first(period: PetMartGemPeriod) -> int:

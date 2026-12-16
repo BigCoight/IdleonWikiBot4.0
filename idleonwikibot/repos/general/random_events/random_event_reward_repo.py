@@ -7,8 +7,8 @@ from idleonwikibot.models.general.random_events.random_event_reward import (
     RandomEventReward,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
@@ -32,7 +32,7 @@ class RandomEventRewardRepo(Repository[RandomEventReward]):
 
     randolist: RandoListRepo
     drops: MonsterDropRepo
-    odds_of = Value(FiguresByKey, "RandoMap")
+    odds_of = Section(FiguresByKey, "RandoMap", one=True)
     place = Place("Random Events")
 
     def currencies(self, boss: str, credit: str, flurbo: str) -> dict[str, float]:

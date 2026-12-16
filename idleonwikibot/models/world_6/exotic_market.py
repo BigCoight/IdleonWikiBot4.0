@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class ExoticMarketUpgrade(BonusCurved):
+class ExoticMarketUpgrade(BonusCurved, WordsInBonus):
     """An exotic seed upgrade.
 
     Six columns beside the Night Market's nine, so a model of its own rather

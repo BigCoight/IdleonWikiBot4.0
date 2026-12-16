@@ -96,8 +96,9 @@ class TempestGearRepo(Repository[TempestGear]):
             gain = slots * stone.effects.get(stat, 0.0)
             return StatRange(least=found.least + gain, most=found.most + gain)
 
-        self.add(item.internal_name, TempestGear(
-            item=item.internal_name, name=item.display_name, kind=kind, misc=item.misc_1, maps=maps, slots=slots,
+        key = item.internal_name
+        self.add(key, TempestGear(
+            item=key, name=item.display_name, kind=kind, misc=item.misc_1, maps=maps, slots=slots,
             weapon_power=power, misc_bonus=misc, stone=stone.internal_name,
             stoned_weapon_power=filled(power, WEAPON_POWER), stoned_misc_bonus=filled(misc, MISC_STONE),
             power_roll=rolls.get(WEAPON_POWER), misc_roll=rolls.get(MISC_ROLL),

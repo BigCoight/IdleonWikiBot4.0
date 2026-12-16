@@ -7,6 +7,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.repos._core.overrides import placeholder_names
 from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
     SpelunkingDiscoveryRepo,
@@ -14,7 +15,6 @@ from idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo import (
 from idleonwikibot.repos.world_7.spelunking.spelunking_tunnel_repo import (
     SpelunkingTunnelRepo,
 )
-from idleonwikibot.subjects._core.shared import name_key
 
 
 def spelunking_rows(source: Source) -> list[dict[str, Any]]:

@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 from idleonwikibot.models.account.daily_gifts.daily_gift_set import DailyGiftSet
-from idleonwikibot.repos._core.declared import ValuedRepo
+from idleonwikibot.repos._core.bound_rules import ValuedRepo
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.daily_gifts.daily_gift_set_repo import DailyGiftSetRepo

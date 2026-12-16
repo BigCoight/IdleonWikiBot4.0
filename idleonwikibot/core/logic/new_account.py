@@ -19,7 +19,7 @@ that means a new account binds the terms it reads explicitly, with
 from __future__ import annotations
 
 import copy
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from contextlib import contextmanager
 from contextvars import ContextVar
 
@@ -49,6 +49,8 @@ NEW_ACCOUNT: dict[str, Evaluated] = {
     "MenagerieStuff(...)": _zero,
     # A fresh account owns no companion.
     "Companions(...)": _zero,
+    # A fresh account holds no stamp, so no stamp bonus of any type.
+    "StampBonusOfTypeX(...)": _zero,
     "GamingStatType(...)": _zero,
     "Dreamstuff(...)": _zero,
     "Ninja(...)": _zero,
@@ -113,3 +115,20 @@ NEW_ACCOUNT_READ = "as a new account's value"
 def filled_problem(repository: str, term: str) -> str:
     """The problem line a repository reports for a term filled from the table."""
     return f"{repository}: read {term} {NEW_ACCOUNT_READ}"
+
+
+#: The attribute the one-time save updates count in; a load runs every update.
+AFTER_LOAD = "DoOnceREAL"
+
+#: The engine's current scene as a rule names it; what a tutorial scene's name holds (the profile has done it).
+SCENE, TUTORIAL = "engine.getCurrentSceneName()", "Tutorial"
+
+
+def build_profile(after_load: float | None, scenes: Sequence[str]) -> dict[str, Evaluated]:
+    """The fresh-account values a build holds: ``DoOnceREAL`` once a load has run every one-time
+    update (the ``one_time_updates`` fact), and the build's first scene outside the tutorial."""
+    profile: dict[str, Evaluated] = {} if after_load is None else {AFTER_LOAD: after_load}
+    played = [scene for scene in scenes if TUTORIAL not in scene]
+    if played:
+        profile[SCENE] = played[0]
+    return profile

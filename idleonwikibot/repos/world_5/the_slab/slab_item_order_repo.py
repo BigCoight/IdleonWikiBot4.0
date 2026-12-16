@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_5.the_slab.slab_item import SlabItem
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class SlabItemOrderRepo(Repository[SlabItem]):
@@ -23,7 +23,7 @@ class SlabItemOrderRepo(Repository[SlabItem]):
     `C` has been seen. The list has no repeats to guard against anyway.
     """
 
-    order = Value(Texts, "SlabItemSort")
+    order = Section(Texts, "SlabItemSort", one=True)
     place = Place("The Slab")
     names_from = NameSource.ITEM
 

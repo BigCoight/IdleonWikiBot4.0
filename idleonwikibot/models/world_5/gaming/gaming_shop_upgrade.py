@@ -2,9 +2,21 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count
+
+
+class GamingShopReading(StrEnum):
+    """Which of Gaming's shops a stat formula's term reads, by the shop the game files an upgrade under."""
+
+    IMPORT = "import"
+    ACORN = "acorn"
+    RAT = "rat"
+    MUTATE = "mutate"
 
 
 class GamingShopUpgrade(BonusCurved, Model):
@@ -41,3 +53,9 @@ class GamingShopUpgrade(BonusCurved, Model):
 
     def render(self) -> str:
         return f"{self.name}: {self.bonus_formula}"
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The upgrade by its index, where it is the named shop's."""
+        if self.shop != GamingShopReading(reading).value:
+            return None
+        return TermRead(keys=[(self.index, None)], words=[str(self.text)])

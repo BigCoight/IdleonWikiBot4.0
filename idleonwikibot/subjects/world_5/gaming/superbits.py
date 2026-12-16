@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
+from idleonwikibot.core.wiki.readouts import without_phrases
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.types import spaced
 from idleonwikibot.overrides.constants.world_5.gaming import UNBUYABLE
@@ -13,7 +14,6 @@ from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit import 
 from idleonwikibot.repos.world_5.gaming.gaming_superbits.gaming_superbit_place_repo import (
     GamingSuperbitPlaceRepo,
 )
-from idleonwikibot.subjects._core.shared import without_phrases
 
 #: The power of ten from which a Superbit is a placeholder nobody can buy.
 

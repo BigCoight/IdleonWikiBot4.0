@@ -12,8 +12,8 @@ from idleonwikibot.models.world_2.weekly_battles.weekly_shop_section import (
     WeeklyShopSection,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The section's two groups, in order.
 SECTIONS_IN_ORDER = (WeeklyShopSection.UI, WeeklyShopSection.Items)
@@ -30,8 +30,8 @@ class WeeklyBossShopRepo(Repository[WeeklyBossShop]):
     ``TalentOrder`` at the book's slot, as the game reads every book.
     """
 
-    halves = GroupedSection(Texts, "WeeklySHOP")
-    talent_order = Value(Figures, "TalentOrder")
+    halves = Section(Texts, "WeeklySHOP", grouped=True)
+    talent_order = Section(Figures, "TalentOrder", one=True)
     place = Place("Weekly Battles")
 
     def build(self) -> None:

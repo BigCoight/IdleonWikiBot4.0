@@ -15,21 +15,13 @@ from idleonwikibot.core.wiki.subject_values import expanded
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_3.equinox.equinox_upgrade_repo import EquinoxUpgradeRepo
 from idleonwikibot.subjects.account.guild_bonuses.guilds import Guilds
-from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import UpgradeVault
-from idleonwikibot.subjects.world_2.bonus_ballot.bonus_ballot import BonusBallot
+from idleonwikibot.subjects.account.upgrade_vault import UpgradeVault
+from idleonwikibot.subjects.world_2.bonus_ballot import BonusBallot
 from idleonwikibot.subjects.world_2.weekly_battles.weekly_battles import WeeklyBattles
 from idleonwikibot.subjects.world_3.equinox.equinox import Equinox
-from idleonwikibot.subjects.world_6.grimoire.grimoire import Grimoire
-from idleonwikibot.subjects.world_6.tesseract.tesseract import Tesseract
-from idleonwikibot.subjects.world_7.meritocracy.multi_meritocracy import MultiMeritocracy
-
-BUILDERS: list[Callable[[Source, str], object]] = [
-]
-
-
-@pytest.mark.parametrize("builder", BUILDERS, ids=lambda b: b.__name__)
-def test_each_page_is_listed_once(builder: Callable[..., Any]) -> None:
-    assert data_pages.BUILDERS.count(builder) == 1
+from idleonwikibot.subjects.world_6.grimoire import Grimoire
+from idleonwikibot.subjects.world_6.tesseract import Tesseract
+from idleonwikibot.subjects.world_7.multi_meritocracy import MultiMeritocracy
 
 
 @pytest.mark.parametrize("subject", [BonusBallot, MultiMeritocracy, Equinox, Tesseract, UpgradeVault, Grimoire, WeeklyBattles, Guilds], ids=lambda s: s.__name__)

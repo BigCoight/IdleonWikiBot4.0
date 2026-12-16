@@ -9,12 +9,7 @@ from idleonwikibot.repos._core.places import Place
 
 
 class BellActionRepo(Repository[BellAction]):
-    """The bell's four actions, keyed by title, from the ``bell_actions`` code fact.
-
-    The title and text are the bell screen's own. The text's ``{`` is written as
-    the levels a ring gives, as the screen writes it; its ``}``, the clean's
-    chance, moves with the methods unlocked and is left out, its ``%`` kept.
-    """
+    """The bell's four actions, keyed by title, from the ``bell_actions`` code fact, as the screen writes them."""
 
     place = Place("The Caverns", "The Bell")
 
@@ -23,5 +18,4 @@ class BellActionRepo(Repository[BellAction]):
         if found is None:
             return
         for index, (title, text) in enumerate(zip(found.titles, found.texts, strict=True)):
-            self.add(title, BellAction(index=index, name=title,
-                                       description=text.replace("{", found.ring).replace("}", "")))
+            self.add(title, BellAction.screened(index, title, text, found.ring))

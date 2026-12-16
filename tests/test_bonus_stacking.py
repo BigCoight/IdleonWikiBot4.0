@@ -65,13 +65,15 @@ def test_a_factor_kept_and_summed_again_joins_that_group() -> None:
 
 
 def test_monument_cards_say_how_each_reward_stacks(cut: Callable[..., Version]) -> None:
-    from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.world_5.the_caverns.monuments import monument_rows
+    from idleonwikibot.repos.world_5.the_caverns.monuments.made_monument_repo import (
+        MadeMonumentRepo,
+    )
+    from idleonwikibot.views.plumbing.bonus_index.bonus_display import stacking_words
 
-    bravery = monument_rows(Source.for_version(cut()))[0]["rewards"]
-    assert bravery[9]["stacks"].startswith("Additive")
-    assert bravery[5]["stacks"] == "Multiplicative"
-    assert bravery[0]["stacks"] == "Additive (Mining Efficiency)"
+    bravery = [stacking_words(one) for one in Loader(cut()).get(MadeMonumentRepo).as_list[0].rewards]
+    assert bravery[9].startswith("Additive")
+    assert bravery[5] == "Multiplicative"
+    assert bravery[0] == "Additive (Mining Efficiency)"
 
 
 DNSM = 'a.engine.getGameAttribute("DNSM")'

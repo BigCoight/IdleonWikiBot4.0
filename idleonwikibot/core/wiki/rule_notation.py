@@ -132,7 +132,7 @@ class RuleNotation(Shown):
     formula: str
 
     @classmethod
-    def of(cls, one: BaseModel, source: Source) -> Self:
+    def of(cls, one: BaseModel, source: Source, **given: object) -> Self:
         if not isinstance(one, RuleFormula):
             raise TypeError(f"RuleNotation writes a RuleFormula row's rule, not {type(one).__name__}")
-        return cls(formula=written_rule(one, source))
+        return super().of(one, source, formula=written_rule(one, source))

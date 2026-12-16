@@ -1,138 +1,63 @@
-"""``Module:Item/data.json``: every item, the spine the other item tables join to."""
+"""``Module:Item/data.json``: every item (`ItemEntryRepo`), the spine the other item tables join to, as the
+wiki titles and pictures it.
+
+``Type`` is the item's type under the name the Cargo store holds it by. ``name`` is the wiki's title, which a
+page shares with every other page naming the item (``Goldfish (Dungeon)`` for the dungeon copy the game also
+calls ``Goldfish``); ``nameKey`` is it with apostrophes removed, which a Cargo query matches on, since Cargo
+cannot escape one. ``picture`` is the wiki file the picture index found for the item, written only where it is
+a ``.png`` not named ``<name>.png`` and the name is the item's alone: a name several items hold, or an id
+standing for a name, belongs to no page. ``misc2`` links the table a keychain's second bonus is rolled from.
+"""
 
 from __future__ import annotations
 
-import json
-from collections import Counter
-from typing import Any
+from pydantic import Field
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
-from idleonwikibot.core.wiki.item import misc_2_shown
-from idleonwikibot.core.wiki.picture_index import PictureIndex
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.item import ROLLED_MISC_2
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.items.item_repo import ItemRepo
-from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
-from idleonwikibot.subjects._core.shared import item_field, name_key
+from idleonwikibot.core.wiki.words import name_key
+from idleonwikibot.models._core.types import Numeric
+from idleonwikibot.repos.items import index as items
+from idleonwikibot.views.picture_index import RowPictures
 
-#: The place this page is filed under: ``places.toml``'s system.
-PLACE = Place("Items")
-
-#: The scalar fields an item's kind-specific block can hold, in the order the
-#: declaration lists them. **Only scalars**: Cargo has no nesting, so the seven
-#: blocks that are objects -- `cardData`, `stampData`, `statueData`,
-#: `fishingToolkit`, `goldenFoodData`, `trapBox`, and the set on the item itself
-#: -- become tables of their own rather than forty more mostly-empty columns.
-#:
-#: `dropChance`, `itemId` and `bonus` are absent for the same reason one level
-#: down: each is carried by kinds that have a table, so each belongs to that
-#: table. `bonus` is the one that shows why -- it is on stamps and statues and
-#: nothing else, so a column here would hold two different quantities under one
-#: name.
-ITEM_FIELDS: tuple[str, ...] = (
-    "Type",
-    "typeGen",
-    "kind",
-    "craftCategory",
-    "description",
-    "sellPrice",
-    "itemClass",
-    "level",
-    "levelReqToCraft",
-    "levelReqToEquip",
-    "weaponPower",
-    "defence",
-    "strength",
-    "agility",
-    "wisdom",
-    "luck",
-    "speed",
-    "reach",
-    "upgradeSlotsLeft",
-    "maxCharge",
-    "skill",
-    "skillPower",
-    "family",
-    "rarity",
-    "tier",
-    "order",
-    "misc1",
-    "misc2",
-)
+#: The only picture kind the item box draws.
+DRAWN = ".png"
 
 
-#: What an item named from a Spelunking haul keeps of the item table's filler row: not
-#: its type or description, which are the template's ("Sail Treasure"), not the item's.
-FILLER_ROW_FIELDS = frozenset({"Type", "description"})
+class ItemShown(d.Shown[items.ItemEntry]):
+    """An item's type, title, query key and picture, and its second bonus as the page writes it."""
 
-def item_data(source: Source, version: str) -> DataPage:
-    """Every item the game defines, as the spine the other item tables join to.
+    item_type: str = Field(default="", alias="Type")
+    name: str
+    name_key: str
+    picture: str = ""
+    #: The first bonus's number, left out where the item has no first bonus.
+    misc_1_value: Numeric | None = Field(default=None, alias="misc1Value")
+    misc_2: str = Field(default="", alias="misc2")
+    description: str = ""
 
-    **`name` is asked of the renderer, not read off the row.** What the wiki
-    calls a thing is the renderer's answer -- `Goldfish (Dungeon)` for the
-    dungeon copy where the game says `Goldfish` for both -- and a page taking
-    the repository's instead would print the game's name beside another page
-    printing the wiki's.
+    @classmethod
+    def of(cls, one: items.ItemEntry, source: Source, **given: object) -> ItemShown:
+        name = source.item_name(one.internal_name)
+        found = source.repo(RowPictures).get(f"{items.SpecificItemRepo.__name__}|{one.internal_name}")
+        file = found.file if found is not None and found.file else ""
+        alone = name != one.internal_name and source.item_name_holders(name) == 1
+        second, rolled = one.specific.second_bonus()
+        # An item named from a Spelunking haul keeps neither type nor description of the item table's filler
+        # row: they are the template's ("Sail Treasure"), not the item's.
+        hauled = source.named_by_its_haul(one.internal_name)
+        return super().of(one, source, item_type="" if hauled else one.specific.type, name=name,
+                          name_key=name_key(name),
+                          picture=file if alone and file.endswith(DRAWN) and file != name + DRAWN else "",
+                          misc_1_value=one.specific.first_bonus_value(),
+                          misc_2=ROLLED_MISC_2 if rolled and not second else second,
+                          description="" if hauled else one.description)
 
-    **`nameKey` is the title with apostrophes removed**, and it is what a query
-    matches on. 24 item names carry one, and an apostrophe in a Cargo query is
-    not a mismatch but a failure: Cargo strips backslashes before building SQL,
-    so it cannot be escaped and it ends the string. Checked across all 2,461
-    items, no two names share a key.
 
-    **`picture` is the wiki file the picture index found for the item's sprite**,
-    written only where it is not `<name>.png`: a page title that differs from
-    its picture's name (`Halloween Pumpkin (Premium Helmet)`, the `(Dungeon)`
-    copies) still draws its picture, and every other row leaves it out. A name
-    held by several items (`Strung Jewels` on 23 ids, `Marvelous Obol Stack` on 6)
-    or an item the game gives no name (its name is its id) is a placeholder: the
-    sprite match for such a row belongs to no page, so it carries no picture.
-    Only a `.png` is published: the item box draws pictures as `.png`, and the
-    one item matched to a `.gif` (`Coins`) has no page.
+class Item(d.Subject):
+    """Every item, for the Cargo store ``ItemData``."""
 
-    **Empty fields are left out of the row.** Every item carries the seven
-    fields its kind shares with every other, and beyond that the blocks differ
-    -- a helmet has fourteen more, a description item one. Writing all of them
-    on every row costs about 290 KB of a 2 MB page limit for nothing, since a
-    missing field and an empty one say the same thing to the module.
-    """
-    items = source.repo(ItemRepo)
-    pictures = PictureIndex.for_version(source.version)
-    names = {key: source.item_name(key) for key, _ in items.items()}
-    uses = Counter(names.values())
-    rows: list[dict[str, Any]] = []
-    for key, one in items.items():
-        name = names[key]
-        row: dict[str, Any] = {
-            "internalName": key,
-            "name": name,
-            "nameKey": name_key(name),
-        }
-        picture = pictures.of(SpecificItemRepo.__name__, key).file
-        if picture.endswith(".png") and picture != f"{name}.png" and uses[name] == 1 and name != key:
-            row["picture"] = picture
-        if one.slab_order is not None:
-            row["slabOrder"] = int(one.slab_order)
-        held = one.specific.model_dump(by_alias=True) if one.specific else {}
-        if "misc2" in held:
-            held["misc2"] = misc_2_shown(held["misc2"], held.get("secondBonusRolled"))
-        for field in ITEM_FIELDS:
-            if field in FILLER_ROW_FIELDS and source.named_by_its_haul(key):
-                continue
-            row.update(item_field(field, held.get(field)))
-        rows.append(row)
-    payload = {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "items": len(rows),
-        },
-        "items": rows,
-    }
-    return DataPage(
-        title="Module:Item/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="Item-data.json",
-    )
+    place = d.Place("Items")
+
+    items = d.Listed(items.ItemEntryRepo, row=ItemShown, counts={"items": None})

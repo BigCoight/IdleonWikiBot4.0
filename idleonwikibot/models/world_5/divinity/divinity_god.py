@@ -2,11 +2,23 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+
+
+class GodReading(StrEnum):
+    """What of a god a stat formula's term reads: its blessing (by its place), or the passive or major
+    bonus it grants (by its bonus index)."""
+
+    BLESSING = "blessing"
+    PASSIVE = "passive"
+    MAJOR = "major"
 
 
 class DivinityGod(BonusCurved):
@@ -85,3 +97,20 @@ class DivinityGod(BonusCurved):
         return {
             "blessing_curve": LevelCurve.per_level(self.blessing_per_level),
         }
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A god's passive or blessing, by the words the term reads."""
+        held = {str(self.granted_passive): self.passive_curve, str(self.blessing_bonus): self.blessing_curve}
+        return BonusFace(name=str(self.name), text=text, curve=counted(held.get(text)))
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The god's words for the named bonus, found by its bonus index (a blessing is found by its place)."""
+        words: str | None
+        match GodReading(reading):
+            case GodReading.BLESSING:
+                words = self.blessing_bonus
+            case GodReading.PASSIVE:
+                words = self.granted_passive
+            case GodReading.MAJOR:
+                words = self.granted_major
+        return TermRead(keys=[(self.bonus_index, None)], words=["" if words is None else str(words)])

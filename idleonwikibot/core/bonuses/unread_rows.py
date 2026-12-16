@@ -24,10 +24,13 @@ from collections import defaultdict
 from collections.abc import Iterator
 from dataclasses import dataclass
 
-from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
+from idleonwikibot.core.bonuses.code_keys import keyed_from_code
+from idleonwikibot.core.bonuses.resolve import Source, bonus_terms
 from idleonwikibot.core.bonuses.terms import Argument, Term
+from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import STAT_FORMULAS
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.repos.plumbing.bonus_index.bonus_term_repo import list_readers
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
 #: A custom block's call in the bundle, up to its opening bracket.
@@ -154,13 +157,16 @@ def calls(code: bytes, names: set[str]) -> Iterator[Term]:
 def unread_rows(code: bytes, version: Version) -> Finding:
     """The rows of each literal-read system that no call in ``code`` names."""
     sources, working = bonus_terms()
+    record = StatBonusRepo(version).fact(STAT_FORMULAS)
+    if record is not None:
+        # The stat index reports what this leaves out.
+        sources, _ = keyed_from_code(sources, record, list_readers())
     # A repository is judged where calls by number are the only way it is read:
     # a table, a save list, a prefixed dispatch or a second repository reaches rows no number names.
     other = {one.repository for one in sources
              if not one.call or one.prefix or one.via_repository or one.rule}
     judged = [one for one in sources if one.call and one.repository and one.repository not in other]
-    resolver = Resolver(StatBonusRepo(version)._repositories({one.repository for one in judged}),
-                        sources, working)
+    resolver = StatBonusRepo(version).resolver({one.repository for one in judged}, sources, working)
     reached: dict[str, set[str]] = defaultdict(set)
     computed: set[str] = set()
     for term in calls(code, {one.call for one in judged}):

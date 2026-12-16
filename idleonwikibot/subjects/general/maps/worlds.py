@@ -44,9 +44,9 @@ class WorldsFeature(Shown[AreaFeature]):
     leads_to: str = ""
 
     @classmethod
-    def of(cls, one: AreaFeature, source: Source) -> Self:
+    def of(cls, one: AreaFeature, source: Source, **given: object) -> Self:
         into = one.kind == "portal" and not one.side_room
-        return cls(row=one.key, section=world_section(one.world), leads_to=world_section(one.name) if into else "")
+        return super().of(one, source, row=one.key, section=world_section(one.world), leads_to=world_section(one.name) if into else "")
 
 
 class Worlds(Subject):

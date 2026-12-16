@@ -10,23 +10,25 @@ from __future__ import annotations
 from idleonwikibot.core.text import file_stem
 from idleonwikibot.facts.world_7.ore_muncher.ore_munch_rules import ORE_MUNCH_RULES
 from idleonwikibot.models._core.rule_price import RuleFormula
+from idleonwikibot.models._core.types import ShippedName
 from idleonwikibot.models.overrides.names.ore_muncher_names import (
     OreMuncherNamesFile,
     OreMuncherNamesMuncher,
 )
 from idleonwikibot.models.plumbing.assets.asset_records import AssetRecord
-from idleonwikibot.models.world_7.ore_muncher.ore_muncher import (
+from idleonwikibot.models.world_7.ore_muncher import (
     OreMuncher,
     OreMuncherExpFormula,
     OreMuncherName,
-    OreMuncherNamed,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos._core.declared import Stepped, SteppedRepo
-from idleonwikibot.repos._core.declared_sections import Section
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.declared import SteppedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.monster_repo import MonsterRepo
 from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
 
@@ -81,14 +83,21 @@ class OreMuncherListRepo(Repository[OreMuncher]):
             self.add(str(muncher), OreMuncher(muncher=muncher))
 
 
-class OreMuncherRepo(Combined[OreMuncherNamed]):
+class OreMuncherRepoRow(OreMuncher):
+    """A muncher with the name its picture spells (``overrides/names/ore_muncher_names``); no name where
+    the build contradicts that file."""
+
+    name: ShippedName = None
+
+
+class OreMuncherRepo(Combined[OreMuncherRepoRow]):
     """Each Ore Muncher with the name its picture spells, where the build agrees with the entry."""
 
     primary = OreMuncherListRepo
     joins = (Join(OreMuncherNameRepo, drop=("muncher",)),)
 
 
-class OreMuncherFirstRepo(Repository[OreMuncherNamed]):
+class OreMuncherFirstRepo(Repository[OreMuncherRepoRow]):
     """The first Ore Muncher alone: the one whose rank `FIRST_RANK` names, for the EXP table."""
 
     munchers: OreMuncherRepo
@@ -104,7 +113,8 @@ class OreMuncherExpRepo(SteppedRepo):
     """`ExpReq` with the muncher's rank at each step: the EXP it needs there to reach the next."""
 
     place = Place("Ore Muncher")
-    stepped = Stepped(ORE_MUNCH_RULES, "ExpReq", over=OreMuncherFirstRepo, args=("muncher", "muncher"), slot=FIRST_RANK)
+    declared = Rule(ORE_MUNCH_RULES, "ExpReq", over=OreMuncherFirstRepo, args=("muncher", "muncher"), field=FIRST_RANK,
+                    mode=Mode.STEPPED)
 
 
 class OreMuncherExpCalculatorRepo(Repository[OreMuncherExpFormula]):

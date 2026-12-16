@@ -12,9 +12,9 @@ from idleonwikibot.models.talents.talent_detail import (
     TalentDetail,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class TalentDetailRepo(Repository[TalentDetail]):
@@ -40,7 +40,7 @@ class TalentDetailRepo(Repository[TalentDetail]):
     every Barbarian talent it agrees **63 of 63**.
     """
 
-    icon_names = Value(Texts, "TalentIconNames")
+    icon_names = Section(Texts, "TalentIconNames", one=True)
     descriptions = Section(TextRows, "TalentDescriptions")
     place = Place("Talents")
 

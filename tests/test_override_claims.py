@@ -11,10 +11,12 @@ from idleonwikibot.models._core.override_row import OverrideFile
 from idleonwikibot.models.overrides.sprites.sprite_groups import SpriteGroupsFile
 from idleonwikibot.models.overrides.tables.drop_inserts import DropInsertsFile
 from idleonwikibot.models.overrides.tables.enemy_pages import EnemyPagesFile
+from idleonwikibot.models.overrides.tables.hole_tables import HoleTablesFile
 from idleonwikibot.repos._core import overrides
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.cards.card_sets import card_set_repo
+from idleonwikibot.repos.cards import card_repo
+from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.cards.card_sets.card_set_repo import CardSetRepo
 from idleonwikibot.repos.general.maps import map_repo
 from idleonwikibot.repos.general.maps.map_repo import MapRepo
@@ -44,14 +46,31 @@ def test_contradicts_no_claim(cut: Callable[..., Version]) -> None:
     assert not [one for one in _problems(version, "SailingIslandRepo") if "sailing_islands" in one]
 
 
-def test_a_set_with_a_bonus_past_the_names_is_reported(
+def test_a_set_with_a_bonus_past_the_card_groups_is_reported(
     cut: Callable[..., Version], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    names = overrides.card_sets()
-    monkeypatch.setattr(card_set_repo, "card_sets", lambda: names[:-1])
+    built = CardRepo.build
+
+    def one_group_short(self: CardRepo) -> None:
+        built(self)
+        self.group_names = self.group_names[:-1]
+
+    monkeypatch.setattr(CardRepo, "build", one_group_short)
     version = cut()
     Source.for_version(version).repo(CardSetRepo)
     assert any("carries a bonus" in one for one in _problems(version, "CardSetRepo"))
+
+
+def test_a_group_whose_first_card_is_not_named_is_reported_and_shifts_no_other(
+    cut: Callable[[], Version], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    names = {first: name for first, name in overrides.card_sets().items() if name != "Bosses"}
+    monkeypatch.setattr(card_repo, "card_sets", lambda: names)
+    version = cut()
+    cards = Source.for_version(version).repo(CardRepo)
+    assert any("does not name" in one for one in _problems(version, "CardRepo"))
+    assert "Bosses" not in cards.group_names and None in cards.group_names
+    assert cards.group_names[cards.group_names.index(None) + 1] == "Event"
 
 
 def test_an_island_past_the_names_is_reported(
@@ -78,8 +97,9 @@ def test_harp_names_past_the_pictures_are_reported(
 ) -> None:
     from idleonwikibot.repos.world_5.the_caverns.the_harp import harp_note_repo
 
-    held = overrides.load("hole_tables")
-    monkeypatch.setattr(harp_note_repo, "load", lambda name: {"harp_notes": [*held["harp_notes"], "Extra Note"]})
+    held = override_file(HoleTablesFile)
+    extra = HoleTablesFile(harp_notes=[*held.harp_notes, "Extra Note"])
+    monkeypatch.setattr(harp_note_repo, "override_file", lambda model: extra)
     version = cut()
     Source.for_version(version).repo(HarpNoteRepo)
     assert any("harp notes" in one for one in _problems(version, "HarpNoteRepo"))

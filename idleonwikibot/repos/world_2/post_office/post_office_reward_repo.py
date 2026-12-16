@@ -20,8 +20,8 @@ from idleonwikibot.models.world_2.post_office.post_office_reward import PostOffi
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_2.post_office.post_office_order_repo import (
     REWARDS,
     PostOfficeOrderRepo,
@@ -50,7 +50,7 @@ class PostOfficeRewardRepo(Repository[PostOfficeReward]):
     ``PostOfficeInfo[1][box][0]``; nothing else the loop reads is the player's.
     """
 
-    box_rows = GroupedSection(TextRows, SECTION)
+    box_rows = Section(TextRows, SECTION, grouped=True)
     place = Place("Post Office")
 
     orders: PostOfficeOrderRepo

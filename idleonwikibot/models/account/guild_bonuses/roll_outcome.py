@@ -41,6 +41,18 @@ class AccountTest(Model):
         hide = ("slot",)
 
 
+class CardTest(Model):
+    """A state test on a card's level: ``level <comparison> level``, read as :class:`AccountTest` is.
+
+    A new account holds no card, so its level of every card is 0.
+    """
+
+    #: The card's id, as ``CardStuff`` names it (``wolfC``).
+    card: str
+    comparison: SlotComparison
+    level: Numeric
+
+
 class AccountSetting(Model):
     """An account slot the outcome's path sets to a literal."""
 
@@ -98,6 +110,8 @@ class RollOutcome(Model):
     #: The ``states`` that compare an account slot with a number, as fields.
     #: A state of any other shape has no entry here.
     account_tests: list[AccountTest] = []
+    #: The ``states`` that compare a card's level with a number, as fields.
+    card_tests: list[CardTest] = []
     #: Account slots the path sets to a literal.
     account_settings: list[AccountSetting] = []
 

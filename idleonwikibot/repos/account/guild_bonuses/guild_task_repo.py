@@ -4,8 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models.account.guild_bonuses.guild_task import GuildTask
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class GuildTaskRepo(Repository[GuildTask]):

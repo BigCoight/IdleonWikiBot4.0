@@ -6,10 +6,16 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
-from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric, Numeric
+from idleonwikibot.models._core.term_row import WordsInBonus
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    MaybeNumeric,
+    Numeric,
+)
 
 
-class SneakingUpgrade(BonusCurved):
+class SneakingUpgrade(BonusCurved, WordsInBonus):
     """One ninja knowledge upgrade.
 
     Source row, twelve columns. The first four are its box on screen::

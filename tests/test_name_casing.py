@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.wiki.row_patterns import ABBREVIATIONS, cased
+from idleonwikibot.repos._core.row_paths import ABBREVIATIONS, cased
 
 
 def test_a_name_keeps_the_abbreviations_and_cases_every_other_word() -> None:

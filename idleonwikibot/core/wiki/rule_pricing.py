@@ -4,7 +4,8 @@ Every term the rule reads is worked out from the build, the fresh-account profil
 calls, as the runner reads it; the page's input the fact declares (``L``, ``gambitPoints``) is
 written by its name. A rule the formula calls with the input is written out as its own text
 (``Log2(points)`` is ``log(max(points, 1)) / 0.6931471805599453``), so the gadget needs no function
-of the game's. Nothing is bound by the caller.
+of the game's; so is a rule whose own code, or a rule it calls, reads the input (``TomePTS`` calls
+``TomePCT``, which reads the line's quantity). Nothing is bound by the caller.
 """
 
 from __future__ import annotations
@@ -16,6 +17,8 @@ from tree_sitter import Node
 
 from idleonwikibot.core.extract import nodes
 from idleonwikibot.core.extract.errors import ExtractionError
+from idleonwikibot.core.extract.rule_reads import rule_reads
+from idleonwikibot.core.logic.page_inputs import held_inputs, own_terms, passed_on
 from idleonwikibot.core.logic.rule_environment import (
     SERVER,
     Environment,
@@ -53,15 +56,52 @@ SAME = bot_parameter(1e-9, why="the formula's and the rule's rounding may differ
 class PricedWriter(RuleWriter):
     """One row's rule, written with the page's input as ``variable``."""
 
-    def __init__(self, rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> None:
-        if variable not in rule.page_inputs:
-            raise RuleRefused(f"{rule.name} declares no page input {variable!r}")
+    def __init__(self, rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L",
+                 named: str | None = None, page: Mapping[str, float] | None = None) -> None:
+        if unknown := sorted({variable, *(page or {})} - set(rule.page_inputs)):
+            raise RuleRefused(f"{rule.name} declares no page input {', '.join(unknown)}")
         super().__init__(rule, arguments, as_code(rule.page_inputs[variable]), {})
         self.environment = environment
-        self.runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), self.environment)
+        #: The rule's other page inputs, by the term each sets, passed on to the rules it calls.
+        own: dict[str, GameValue] = {rule.page_inputs[name]: value for name, value in (page or {}).items()}
+        self.inputs: dict[str, GameValue] = passed_on(own, rule.expression, rule.statements, rule.inputs)
+        self.runner = EnvironmentRunner(dict(zip(rule.inputs, arguments, strict=False)), self.environment, own, self.inputs)
         #: The game's scratch maps, shared with the rules this one calls.
         self.scratch: dict[str, GameValue] = self.runner.scratch
-        self.variable = variable
+        held_inputs(self.scratch, {rule.page_inputs[variable]: None}, environment.build.scratch)
+        self.variable = named or variable
+        #: The input's term where only the rules it calls read it (empty where it reads it itself), and the stored
+        #: rules found to read it.
+        self.term = "" if rule.page_inputs[variable] in own_terms(rule.expression, rule.statements, rule.inputs) else rule.page_inputs[variable]
+        self.reaching: dict[str, bool] = {}
+
+    def depends(self, node: Node) -> bool:
+        return super().depends(node) or (node.type == "call_expression" and self._reaches(self._called(node)))
+
+    def _called(self, node: Node) -> str:
+        """The stored rule a block call names (``Summoning.TomePCT``), or empty for any other call."""
+        callee = node.child_by_field_name("function")
+        if callee is None or callee.type != "member_expression":
+            return ""
+        method = nodes.own_text(callee.child_by_field_name("property") or callee)
+        arguments = node.child_by_field_name("arguments")
+        first = arguments.named_children[0] if arguments is not None and arguments.named_children else None
+        if not method.startswith(BLOCK):
+            return ""
+        key = nodes.own_text(first)[1:-1] if first is not None and first.type == "string" else None
+        return method[len(BLOCK):] if key is None else f"{method[len(BLOCK):]}.{key}"
+
+    def _reaches(self, name: str) -> bool:
+        """Whether the stored rule ``name``, or one it calls, reads the page's input term."""
+        if name not in self.reaching:
+            self.reaching[name] = False
+            branch = self.environment.calls.get(name)
+            if branch is not None:
+                _tree, code = parsed_expression(branch.expression)
+                prelude: tuple[Node, ...] = (parsed_statements(tuple(branch.statements))[1],) if branch.statements else ()
+                reads = rule_reads(code, tuple(branch.inputs), prelude)
+                self.reaching[name] = self.term in reads.terms or any(self._reaches(call) for call in reads.calls)
+        return self.reaching[name]
 
     def call(self, node: Node) -> str:
         callee = self._field(node, "function")
@@ -70,7 +110,7 @@ class PricedWriter(RuleWriter):
             return super().call(node)
         arguments = self._field(node, "arguments").named_children
         key = nodes.own_text(arguments[0])[1:-1] if arguments and arguments[0].type == "string" else None
-        name = method[len(BLOCK):] if key is None else f"{method[len(BLOCK):]}.{key}"
+        name = self._called(node)
         branch = self.environment.calls.get(name)
         if branch is None:
             raise self.refuse(node, "a call on the page's input to a rule the fact does not store")
@@ -82,9 +122,10 @@ class PricedWriter(RuleWriter):
         inner = PricedWriter.__new__(PricedWriter)
         inner.rule = GameRule(name=name, inputs=tuple(inputs), statements=tuple(statements), expression=expression)
         scope = {one: self.runner.evaluate(argument) for one, argument in zip(inputs, passed, strict=False) if not self.depends(argument)}
-        inner.runner = EnvironmentRunner(scope, self.environment, self.scratch)
+        inner.runner = EnvironmentRunner(scope, self.environment, self.scratch, self.inputs)
         inner.scratch = self.scratch
         inner.environment, inner.variable, inner.level = self.environment, self.variable, self.level
+        inner.term, inner.reaching, inner.inputs = self.term, self.reaching, self.inputs
         inner.symbols = {one: self.write(argument) for one, argument in zip(inputs, passed, strict=False) if self.depends(argument)}
         inner.aliases, inner.steps, inner._indices = {}, {}, {}
         if statements:
@@ -114,9 +155,10 @@ def written(price: RulePrice, source: Source) -> str:
     rule = needs(reader.rule(fact, price.rule), f"the {price.fact} {price.rule} rule")
     built = environment(reader)
     try:
-        cost = priced(rule, price.arguments, built, price.input)
-        wrong = [level for level in CHECKED_LEVELS if price.input == LEVEL and level not in cost.steps
-                 and not math.isclose(at(cost.formula, level), rule.at(built, *price.arguments, L=level), rel_tol=SAME)]
+        cost = priced(rule, price.arguments, built, price.input, price.named, price.page)
+        wrong = [level for level in CHECKED_LEVELS if (price.named or price.input) == LEVEL and level not in cost.steps
+                 and not math.isclose(at(cost.formula, level), rule.at(built, *price.arguments, **{price.input: level}, **price.page),
+                                      rel_tol=SAME)]
     except RuleRefused as error:
         raise FactMissing(f"{price.fact} {price.rule}{tuple(price.arguments)}: {error}") from error
     if wrong:
@@ -131,14 +173,16 @@ def as_code(term: str) -> str:
     return f"m.{BLOCK}{term}" if "(" in term and head.isidentifier() else term
 
 
-def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L") -> RuleCost:
-    """``rule``'s formula for one row in ``environment``, its page input ``variable`` written by name.
+def priced(rule: GameRule, arguments: Sequence[GameValue], environment: Environment, variable: str = "L",
+           named: str | None = None, page: Mapping[str, float] | None = None) -> RuleCost:
+    """``rule``'s formula for one row in ``environment``, its page input ``variable`` written by name (``named``
+    where it differs), its other page inputs at ``page``'s values.
 
     Raises:
         RuleRefused: A term no kind answers, or a part the gadget cannot write.
     """
     try:
-        return PricedWriter(rule, arguments, environment, variable).cost()
+        return PricedWriter(rule, arguments, environment, variable, named, page).cost()
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError, ValueError) as error:
         if isinstance(error, RuleRefused):
             raise

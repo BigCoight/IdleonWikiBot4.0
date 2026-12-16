@@ -46,11 +46,13 @@ from pathlib import Path
 from typing import Any
 
 from idleonwikibot.core.extract.errors import Carried
+from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import ASKED_KEY
 from idleonwikibot.repos._core.base import AnyRepository
 from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.declared_sections import declared_sections
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: A field whose name says only where it sits. `x` for a column of a row, `i` for
@@ -259,16 +261,8 @@ def field_sites() -> list[FieldSite]:
             for name in names:
                 if name not in model.columns:
                     raise UnaddressableColumn(model.__name__, name)
-                sites.append(
-                    FieldSite(
-                        repo=repo.__name__,
-                        model=model.__name__,
-                        name=name,
-                        section=section_of(repo),
-                        column=model.columns[name],
-                        row_path=repo.row_path,
-                    )
-                )
+                sites.append(FieldSite(repo=repo.__name__, model=model.__name__, name=name, section=section_of(repo),
+                                       column=model.columns[name], row_path=repo.row_path))
     return sites
 
 
@@ -303,21 +297,22 @@ def section_of(repo: type[AnyRepository]) -> str:
         ValueError: If the repository reads several sections without saying which
             its columns are in, or names one it does not read.
     """
+    sections = _row_sections(repo)
     if repo.columns_from is not None:
-        if repo.columns_from not in repo.sections:
-            raise ValueError(
-                f"{repo.__name__} says its columns are in "
-                f"{repo.columns_from!r}, which is not one of the sections it "
-                f"reads ({', '.join(repo.sections)})."
-            )
+        if repo.columns_from not in sections:
+            raise ValueError(f"{repo.__name__} says its columns are in {repo.columns_from!r}, which is not one of the "
+                             f"sections it reads ({', '.join(sections)}).")
         return repo.columns_from
-    if len(repo.sections) != 1:
-        raise ValueError(
-            f"{repo.__name__} reads {len(repo.sections)} sections, so which one "
-            f"its unnamed columns belong to is not stated. Set `columns_from` "
-            f"before asking about them."
-        )
-    return repo.sections[0]
+    if len(sections) != 1:
+        raise ValueError(f"{repo.__name__} reads {len(sections)} sections, so which one its unnamed columns belong "
+                         "to is not stated. Set `columns_from` before asking about them.")
+    return sections[0]
+
+
+def _row_sections(repo: type[AnyRepository]) -> tuple[str, ...]:
+    """Its required sections but the code facts (no rows); with none, those it declares optional."""
+    required = tuple(name for name in repo.sections if name != FACTS_SECTION)
+    return required or tuple(sorted({name for name, optional in declared_sections(repo) if optional}))
 
 
 def _rows_of(data: Any, row_path: tuple[int, str] | None) -> list[list[str]] | None:

@@ -3,7 +3,7 @@
 The rule's base and its sources, each with the number it is multiplied by, are
 the ``max_level_rules`` code fact. Each source's name, system, page and the
 game's text are the bonus flow's (`StatBonusRepo` through
-:func:`subjects.bonuses.grant_entries`, named by ``bonus_systems.toml``); what
+:class:`StatFeeds`, named by `BonusRows`); what
 it adds is its own row's: a flat amount, or an amount a level up to the row's
 most levels; an artifact's at its last tier. A source whose row has no most (Coral Kid's upgrades) raises the
 max without a top, and then so does the rule: ``most`` is None and a
@@ -23,10 +23,11 @@ from __future__ import annotations
 from collections.abc import Mapping
 from typing import Any, NamedTuple, Protocol, TypedDict, runtime_checkable
 
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.wiki.row import published
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import needs
 from idleonwikibot.repos._core.registry import all_repositories
-from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.rules.max_level_rules_facts import MaxLevelRulesFacts
 from idleonwikibot.repos.world_4.cooking.cooking_meal_level_cost_repo import (
     top_tier_times,
@@ -43,6 +44,8 @@ from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules imp
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts import (
     MenagerieMaxLevelsFacts,
 )
+from idleonwikibot.subjects._core.bonus_shown import FeedShown
+from idleonwikibot.views.plumbing.bonus_index import index as bonus_views
 from idleonwikibot.views.upgrade_caps import TERM, doubled_most, doubling
 
 #: The fields a row holds its most levels in, as the export writes them.
@@ -138,15 +141,11 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
     named by the bonus flow's ``rule`` stat where it lists the call, by :data:`UNNAMED` where
     the game names it nowhere; and the calls whose row the build's data does not hold."""
     # A rule with one owned-or-not source is no stat the bonus flow keeps; its source is named below.
-    stat = source.repo(StatBonusRepo).get(rule)
-    # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
-    from idleonwikibot.subjects._core.bonus_entries import grant_entries
-
     by_call: dict[tuple[str, str, int], dict[str, Any]] = {}
-    for term, entry in (grant_entries(source, stat) if stat is not None else {}).items():
-        found = TERM.match(term)
+    for feed in source.repo(bonus_views.StatFeeds).of_stat(rule):
+        found = TERM.match(feed.term)
         if found:
-            by_call[(found.group(1), found.group(2), int(found.group(3)))] = entry
+            by_call[(found.group(1), found.group(2), int(found.group(3)))] = drawn_feed(source, feed)
     sources, unread = [], []
     for one in calls:
         block, bonus, number = _get(one, "block"), _get(one, "bonus"), _get(one, "number")
@@ -169,6 +168,13 @@ def drawn_calls(source: Source, rule: str, calls: list[Any]) -> tuple[list[dict[
             drawn["most"] = cap if drawn["most"] is None else min(cap, drawn["most"])
         sources.append(drawn)
     return sources, unread
+
+
+def drawn_feed(source: Source, feed: bonus_views.StatFeed) -> dict[str, Json]:
+    """A feed as a max level reads it: its bonus's row through the writer (its curve, its fixed amount),
+    its words (`FeedShown`), and the row it is."""
+    return (published(feed.bonus, None, source) | FeedShown.of(feed.bonus, source, name=feed.name, item=feed.item).published(source.item_name)
+            | {"repository": feed.bonus.repository, "key": feed.bonus.key})
 
 
 def _get(one: Any, name: str) -> Any:
@@ -226,14 +232,12 @@ class Counted(NamedTuple):
 
 
 def grant_names(source: Source, rule: str, drawn_by: Mapping[str, str]) -> dict[str, Mapping[str, object]]:
-    """Each source's bonus flow entry for ``rule``, by the key a subject counts it under, matched
-    by the repository the flow draws it from (``drawn_by``: key to repository)."""
-    # Imported here: the bonuses subject imports the wiki helpers this module sits beside.
-    from idleonwikibot.subjects._core.bonus_entries import grant_entries
-
-    stat = needs(source.repo(StatBonusRepo).get(rule), f"the bonus flow's {rule}")
+    """Each source's bonus as the bonus pages list it for ``rule``, by the key a subject counts it under,
+    matched by the repository the stat's formula reads it from (``drawn_by``: key to repository)."""
     by_repository: dict[str, Mapping[str, object]] = {
-        str(one.get("repository")): one for one in grant_entries(source, stat).values()}
+        feed.bonus.repository: {"name": feed.name, "system": feed.bonus.system, "page": feed.bonus.page,
+                                "text": feed.bonus.text, "picture": feed.bonus.picture}
+        for feed in source.repo(bonus_views.StatFeeds).of_stat(rule)}
     return {key: needs(by_repository.get(repository), f"{rule}'s grant from {repository}")
             for key, repository in drawn_by.items()}
 

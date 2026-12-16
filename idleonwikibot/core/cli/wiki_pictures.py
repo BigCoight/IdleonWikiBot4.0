@@ -2,7 +2,7 @@
 
 Reads each repository's rows, the build's images export and the wiki's file list with
 SHA-1 (read-only), and writes ``exported/<v>/pictures.json``, which the changelog and the
-bonus lists read (:mod:`idleonwikibot.core.wiki.picture_index`). Sends nothing. Run it
+bonus lists read (:mod:`idleonwikibot.views.picture_index`). Sends nothing. Run it
 after ``images --version <v>`` and again after pictures are uploaded.
 """
 
@@ -21,15 +21,15 @@ from idleonwikibot.core.cli.common import (
     fail,
 )
 from idleonwikibot.core.cli.resolve import NotExtracted, add_version, sections_for
-from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
-from idleonwikibot.core.wiki import picture_index, shared_names
+from idleonwikibot.core.wiki import asset_files, shared_names
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
+from idleonwikibot.core.wiki.wiki_file_list import wiki_files
 from idleonwikibot.repos._core.registry import all_repositories
 from idleonwikibot.repos._core.version import Version
+from idleonwikibot.views import picture_index_build
 
 
 def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
@@ -62,17 +62,17 @@ def rows_of(source: Source, problems: list[str]) -> dict[str, dict[str, dict[str
 def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
-        game = picture_index.game_hashes(generated_files.place(args.exported_root / resolved.label / "images"))
-        wiki = WikiFiles.from_wiki(Wiki(api_for(args.api)))
+        game = asset_files.game_hashes(resolved.label, args.exported_root)
+        wiki = wiki_files(Wiki(api_for(args.api)))
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
     unbuilt: list[str] = []
     source = Source.for_version(Version(resolved.label, args.sections_root))
     rows = rows_of(source, unbuilt)
     unbuilt += shared_names.problems(source)
-    built = picture_index.build(rows, game, wiki, titles=source.titles())
+    built = picture_index_build.build(rows, game, wiki, titles=source.titles())
     built.problems[:0] = unbuilt
-    path = picture_index.write(built, resolved.label, args.exported_root)
+    path = picture_index_build.write(built, resolved.label, args.exported_root)
     kinds: Counter[str] = Counter()
     for entries in built.rows.values():
         for entry in entries.values():

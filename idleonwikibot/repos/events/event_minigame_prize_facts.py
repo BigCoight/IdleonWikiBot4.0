@@ -9,6 +9,7 @@ from idleonwikibot.facts.events.event_minigames import (
     TURN,
     EventScreenRecord,
 )
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.events.event_minigame_prize import (
     EventMinigamePrize,
     EventMinigamePrizeItem,
@@ -125,4 +126,4 @@ def _fraction(shown: str | None) -> float | None:
     """``"1.318%"`` as 0.01318; `None` for no odds."""
     if shown is None:
         return None
-    return float(shown.strip().rstrip("%")) / 100
+    return Percent.to_fraction(float(shown.strip().rstrip("%")))

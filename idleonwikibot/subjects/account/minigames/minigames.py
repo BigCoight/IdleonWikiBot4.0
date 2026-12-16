@@ -1,156 +1,126 @@
 """``Module:Minigames/data.json``: the Hoops and Darts minigames' upgrades, and how Darts runs.
 
-`MinigameUpgradeFacts` holds each minigame's upgrades in the game's order, as
-its upgrade screen lists them: the game's text, marks and all. The screen fills
-``{`` with the upgrade's level, and Darts' ``}`` with ``1 + level ÷ 100``.
+`HoopsShop` and `DartsShop` hold each minigame's upgrades in the game's order, as its upgrade screen
+lists them: the game's text, marks and all. The screen fills ``{`` with the upgrade's level, and Darts'
+``}`` with ``1 + level ÷ 100``. Each upgrade's cost is a formula on ``L`` in the calculator gadget's
+language (``cost_formula``): the game's ``HoopsUpgCost`` and ``DartsUpgCost``. The names the wiki gives
+the upgrades (DMG, COIN, ...) are not the game's and live on ``Data:Minigames Notes``.
 
-Each upgrade's cost is a formula on ``L`` in the calculator gadget's language
-(``costFormula``): the game's ``HoopsUpgCost`` and ``DartsUpgCost``, a whole
-number of points that grows by one every so many levels. The names the wiki
-gives the upgrades (DMG, COIN, ...) are not the game's and live on
-``Data:Minigames Notes``.
-
-Throwy Darts' play, from its code: ``wind``, the speeds and directions a wind
-can have once a game has so many scoring hits (`DartsWindFacts`), at the counts
-:data:`WIND_ROWS` names; ``rings``, each ring's points and the hits after which
-it stops scoring (`DartsRingFacts`); ``streaks``, what bullseyes in a row pay
-(`DartsStreakFacts`). The rings' colours are the wiki's words, on the notes page.
-
-The wind table is introduced by how often the wind changes; the rings table is
-followed by what bullseyes in a row pay.
+Throwy Darts' play, from its code: ``wind``, the speeds and directions a wind can have once a game has
+so many scoring hits (`DartsWindFacts`), introduced by how often the wind changes (`DartsPlayRepo`);
+``rings``, each ring's points and the hits after which it stops scoring (`DartsRingFacts`), followed by
+what bullseyes in a row pay. The rings' colours are the wiki's words, on the notes page.
 """
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.wiki.numbers import figure
-from idleonwikibot.core.wiki.rule_formula import CostRead
-from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.core.wiki.words import listed
-from idleonwikibot.facts.account.minigames.minigame_cost_rules import MINIGAME_COSTS
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.account.minigames.darts_ring_facts import DartsRingFacts
-from idleonwikibot.repos.account.minigames.darts_streak_facts import DartsStreakFacts
-from idleonwikibot.repos.account.minigames.darts_wind_facts import DartsWindFacts
-from idleonwikibot.repos.account.minigames.minigame_upgrade_facts import (
-    MinigameUpgradeFacts,
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.darts_words import (
+    ring_name,
+    straight_or_angle,
+    streak_lines,
+    wind_intro,
 )
+from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.core.wiki.words import after_or_never, off_straight
+from idleonwikibot.models._core.types import spaced
+from idleonwikibot.models.account.minigames.minigame_shop_row import MinigameShopRow
+from idleonwikibot.overrides.constants import bot_parameter
+from idleonwikibot.repos.account.minigames import index as minigames
 
-#: Each minigame's upgrade price, read with an upgrade's level as ``L``.
-COSTS = {
-    "Hoops": CostRead(MINIGAME_COSTS, "HoopsUpgCost", "OptionsListAccount[Math.round(419+t)]"),
-    "Darts": CostRead(MINIGAME_COSTS, "DartsUpgCost", "OptionsListAccount[Math.round(435+t)]"),
-}
+#: What one level adds to an upgrade's ``{``: the level itself.
+PER_LEVEL = bot_parameter(1, why="the page's per-level notation for a text the screen fills with the level")
 
+#: The wind's direction straight at the board, in the code's degrees.
+STRAIGHT = bot_parameter(360, why="the code's angle for a wind straight at the board, by which the page words it")
 
-def cost_formula(source: Source, minigame: str, index: int) -> str:
-    """The cost of upgrade ``index``'s next level at level ``L``: the game's ``HoopsUpgCost`` or ``DartsUpgCost``."""
-    return COSTS[minigame].price(source, [index, 0]).formula
+#: When a ring stops scoring.
+STOPS = "A miss after the {nth} scoring hit"
 
+#: The fields of the play's row neither table publishes.
+PLAY_FIELDS = ("every", "new_wind_chance", "streaks")
 
-#: The scoring hits the wind table shows: each change to 60, then wider steps
-#: as the wind nears its limit.
-WIND_ROWS = (*range(6, 61, 6), 90, 120, 180, 240, 300)
-
-
-def _darts(source: Source) -> dict[str, Any]:
-    wind = source.repo(DartsWindFacts).by_key
-    rows = [wind[str(hits)] for hits in WIND_ROWS if str(hits) in wind]
-    return {
-        "wind": [
-            {"hits": one.hits, "low": one.speed_low, "high": one.speed_high,
-             "fromDegrees": one.direction_low, "toDegrees": one.direction_high}
-            for one in rows
-        ],
-        "windEvery": rows[0].every if rows else None,
-        "newWindChance": rows[0].new_wind_chance if rows else None,
-        "rings": [
-            {"ring": one.ring + 1, "points": one.points, "missesAfterHits": one.misses_after_hits}
-            for one in source.repo(DartsRingFacts).as_list
-        ],
-        "streaks": [
-            {"every": one.every, "lives": one.lives, "points": one.points,
-             "items": [source.item_name(item) for item in one.items]}
-            for one in source.repo(DartsStreakFacts).as_list
-        ],
-    }
+#: An upgrade table's keys on the page, and the fields it leaves out.
+UPGRADE_NAMES = {"cost": "cost_formula", "per_level": "per_level"}
+UPGRADE_HIDDEN = ("minigame", "index", "level_slot")
 
 
-def ordinal(n: int) -> str:
-    """An ordinal: 1st, 2nd, 3rd, 9th, 26th."""
-    suffix = "th" if 11 <= n % 100 <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
-    return f"{n}{suffix}"
+class UpgradeShown(d.Shown[MinigameShopRow]):
+    """An upgrade numbered from 1, its text as the screen writes it."""
+
+    number: int
+    text: str
+    per_level: int
+
+    @classmethod
+    def of(cls, one: MinigameShopRow, source: Source, **given: object) -> UpgradeShown:
+        return super().of(one, source, number=one.index + 1, text=spaced(one.text), per_level=PER_LEVEL)
 
 
-class Minigames(Subject):
+class RingShown(d.Shown[minigames.DartsRing]):
+    """A ring numbered from the edge, named, and when it stops scoring."""
+
+    ring: int
+    ring_name: str
+    stops: str
+
+    @classmethod
+    def of(cls, one: minigames.DartsRing, source: Source, **given: object) -> RingShown:
+        return super().of(one, source, ring=one.ring + 1, ring_name=ring_name(one.ring + 1, one.place),
+                          stops=after_or_never(one.misses_after_hits, STOPS))
+
+
+class WindShown(d.Shown[minigames.DartsWind]):
+    """A wind's directions as their size off straight and which way."""
+
+    from_off: float | None
+    from_way: str
+    to_off: float | None
+    to_way: str
+    to_kind: str
+
+    @classmethod
+    def of(cls, one: minigames.DartsWind, source: Source, **given: object) -> WindShown:
+        from_off, from_way = off_straight(one.direction_low, STRAIGHT)
+        to_off, to_way = off_straight(one.direction_high, STRAIGHT)
+        return super().of(one, source, from_off=from_off, from_way=from_way, to_off=to_off, to_way=to_way,
+                          to_kind=straight_or_angle(to_off))
+
+
+class FooterShown(d.Shown[minigames.DartsPlay]):
+    """What bullseyes in a row pay, under the rings."""
+
+    footer: str
+
+    @classmethod
+    def of(cls, one: minigames.DartsPlay, source: Source, **given: object) -> FooterShown:
+        return super().of(one, source, footer=streak_lines(one.streaks, source.item_name))
+
+
+class IntroShown(d.Shown[minigames.DartsPlay]):
+    """How the wind changes, over the wind table."""
+
+    intro: str
+
+    @classmethod
+    def of(cls, one: minigames.DartsPlay, source: Source, **given: object) -> IntroShown:
+        return super().of(one, source, intro=wind_intro(one.every, one.new_wind_chance))
+
+
+class Minigames(d.Subject):
     """The Hoops and Darts minigames' upgrades, and how Darts plays."""
 
-    place = Place("Minigames")
+    place = d.Place("Minigames")
 
     # The screen fills { with the upgrade's level and } with 1 + level / 100.
-    hoops = Table("hoops_rows", key="number")
-    darts = Table("darts_rows", key="number")
+    hoops = d.Table(minigames.HoopsShop, key="number", row=UpgradeShown, names=UPGRADE_NAMES, hidden=UPGRADE_HIDDEN)
+    darts = d.Table(minigames.DartsShop, key="number", row=UpgradeShown, names=UPGRADE_NAMES, hidden=UPGRADE_HIDDEN)
     # The rings' colours are the wiki's: a note's name= on the notes page.
-    rings = Table("ring_rows", key="ring", values={"footer": "streak_lines"})
-    wind = Table("wind_rows", key="hits", notes=False, values={"intro": "wind_intro"})
-
-    def _upgrades(self, minigame: str) -> list[dict[str, Any]]:
-        return [
-            {"number": int(one.index) + 1, "text": str(one.text).replace("_", " "), "per_level": 1,
-             "cost_formula": cost_formula(self.source, minigame, int(one.index))}
-            for _key, one in self.source.repo(MinigameUpgradeFacts).items()
-            if one.minigame == minigame
-        ]
-
-    def hoops_rows(self) -> list[dict[str, Any]]:
-        return self._upgrades("Hoops")
-
-    def darts_rows(self) -> list[dict[str, Any]]:
-        return self._upgrades("Darts")
-
-    def ring_rows(self) -> list[dict[str, Any]]:
-        rings = _darts(self.source)["rings"]
-        out = []
-        for one in rings:
-            where = " (outermost)" if one["ring"] == 1 else " (bullseye)" if one["ring"] == len(rings) else ""
-            misses = one["missesAfterHits"]
-            out.append({
-                "ring": one["ring"], "ring_name": f"Ring {one['ring']}{where}", "points": one["points"],
-                "stops": f"A miss after the {ordinal(int(misses))} scoring hit" if misses else "Never",
-            })
-        return out
-
-    def streak_lines(self, _rows: object) -> str:
-        """What a run of bullseyes pays, from the code: every streak count a reward
-        divides is paid, so one run can pay two."""
-        lines = []
-        for one in _darts(self.source)["streaks"]:
-            lives = float(one["lives"])
-            paid = [f"+{figure(lives)} {'life' if lives == 1 else 'lives'}", f"+{figure(float(one['points']))} points"]
-            paid += [f"the {{{{ItemDisplay|{item}}}}} trophy" for item in one["items"]]
-            lines.append(f"* Every {ordinal(int(one['every']))} bullseye in a row: {listed(paid)}.")
-        return "\n".join(lines) + "\n* A run that is a multiple of more than one of these is paid each."
-
-    def wind_rows(self) -> list[dict[str, Any]]:
-        def heading(degrees: float) -> tuple[float | None, str]:
-            off = degrees - 360
-            return (None, "") if off == 0 else (abs(off), "° " + ("up" if off < 0 else "down"))
-
-        out = []
-        for one in _darts(self.source)["wind"]:
-            from_off, from_way = heading(float(one["fromDegrees"]))
-            to_off, to_way = heading(float(one["toDegrees"]))
-            out.append({
-                "hits": one["hits"], "low": one["low"], "high": one["high"],
-                "from_off": from_off, "from_way": from_way, "to_off": to_off, "to_way": to_way,
-                "to_kind": "angle" if to_off is not None else "straight",
-            })
-        return out
-
-    def wind_intro(self, _rows: object) -> str:
-        play = _darts(self.source)
-        return (f"The wind changes after every {ordinal(int(play['windEvery']))} scoring hit. While it blows, a change "
-                f"brings new wind {figure(float(play['newWindChance']) * 100)}% of the time and calm otherwise; "
-                "a calm always gives way to new wind.")
+    rings = d.Table(minigames.DartsRingFacts, key="ring", row=RingShown, names={"ring_name": "ring_name"},
+                    hidden=("misses_after_hits", "place"))
+    footer = d.Values(minigames.DartsPlayRepo, table="rings", one=True, under="", row=FooterShown, hidden=PLAY_FIELDS)
+    wind = d.Table(minigames.DartsWindFacts, key="hits", row=WindShown, notes=False,
+                   names={"speed_low": "low", "speed_high": "high", "from_off": "from_off", "from_way": "from_way",
+                          "to_off": "to_off", "to_way": "to_way", "to_kind": "to_kind"},
+                   hidden=("every", "new_wind_chance", "direction_low", "direction_high"))
+    intro = d.Values(minigames.DartsPlayRepo, table="wind", one=True, under="", row=IntroShown, hidden=PLAY_FIELDS)

@@ -10,9 +10,9 @@ from idleonwikibot.models.world_1.anvil.recipe import (
     Recipe,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 
@@ -27,8 +27,8 @@ class AnvilRecipeRepo(Repository[Recipe]):
     """
 
     names = Section(Texts, "ItemToCraftNAME")
-    costs = GroupedSection(TextRows, "ItemToCraftCostTYPE")
-    levels = GroupedSection(Texts, "ItemToCraftEXP")
+    costs = Section(TextRows, "ItemToCraftCostTYPE", grouped=True)
+    levels = Section(Texts, "ItemToCraftEXP", grouped=True)
     place = Place("Anvil")
     ts_keyed = True
     names_from = NameSource.ITEM

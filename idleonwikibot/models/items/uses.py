@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+from pydantic import Field
+
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Numeric, ShippedName
+from idleonwikibot.models._core.types import Count, Numeric, QuestKey, ShippedName
 from idleonwikibot.models.items.use_kind import UseKind
 
 
@@ -50,3 +52,19 @@ class ItemUses(Model):
 
     def render(self) -> str:
         return f"{self.display_name or self.item}: {len(self.uses)} uses"
+
+
+class ItemUseEntry(Model):
+    """One use of an item, at its place in the item's list (from 1): a row of the uses every item has,
+    the use's fields after the item's (``key`` a quest's `QuestKey`)."""
+
+    item: str
+    ordering: Count
+    use: ItemUsage = Field(exclude=True)
+
+    def derived(self) -> dict[str, object]:
+        """The use's kind, key, repository and quantity, a quest's key a `QuestKey`; no quantity where it has none."""
+        use = self.use
+        key = QuestKey(use.key) if use.kind == UseKind.Quest else use.key
+        held: dict[str, object] = {"kind": use.kind, "key": key, "repository": use.repository}
+        return held | ({"quantity": use.quantity} if use.quantity is not None else {})

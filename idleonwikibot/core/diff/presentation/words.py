@@ -35,12 +35,15 @@ def internal(name: str) -> bool:
 
 
 def unconfirmed(model: type[Model]) -> list[str]:
-    """The model's own fields :func:`internal` names that it neither hides nor shows."""
+    """The model's own written fields :func:`internal` names that it neither hides nor shows.
+
+    A field excluded from the dump never reaches a changelog, so it needs no decision.
+    """
     decided = model.declared("hide") | model.declared("show")
     own = model.__dict__.get("__annotations__", {})
     return sorted(
-        name for name in own
-        if name in model.model_fields and internal(name) and name not in decided
+        name for name, field in model.model_fields.items()
+        if name in own and not field.exclude and internal(name) and name not in decided
     )
 
 

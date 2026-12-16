@@ -83,7 +83,9 @@ def test_a_season_starts_at_the_previous_season_s_end(tmp_path: Path) -> None:
 
 
 def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster(tmp_path: Path) -> None:
-    from idleonwikibot.subjects.account.tournament.tournament import raid_seasons
+    from idleonwikibot.repos.account.tournament.tournament_season_listing_repo import (
+        raid_seasons,
+    )
 
     def day(number: int, season: str, loot: list[str]) -> dict[str, Any]:
         return {"day": number, "at": "2026-10-14T06:47:34Z", "season": season, "eos": 1792353600 + int(season),
@@ -100,26 +102,30 @@ def test_a_raid_is_listed_under_each_season_that_held_its_newest_loot_and_roster
 
 
 def test_the_leaderboards_count_each_player_s_days_and_places() -> None:
+    from idleonwikibot.core.wiki.words import with_score
+    from idleonwikibot.models.account.tournament.leaderboard_board import LeaderboardBoard
     from idleonwikibot.models.plumbing.server.leaderboard_history import (
         LeaderboardHistory,
     )
-    from idleonwikibot.subjects.account.tournament.leaderboards import Leaderboards
+    from idleonwikibot.repos.account.tournament.leaderboard_board_repo import (
+        days,
+        players,
+    )
 
     def place(day: int, number: int, name: str, score: float) -> LeaderboardHistory:
         return LeaderboardHistory(board="T0", kind="tournament", index=0, day=day, place=number, name=name,
                                   score=score, taken="2026-10-14T06:00:00Z")
 
-    board = Leaderboards.__new__(Leaderboards)
-    board.__dict__["_rows"] = [place(1, 1, "Ann", 10), place(1, 2, "Bo", 9), place(2, 1, "Bo", 12), place(2, 2, "Ann", 11)]
-    board.__dict__["_names"] = {"T0": "Bronze"}
-    players = {row["name"]: row for row in board.player_rows()}
-    assert (players["Ann"]["placed"], players["Ann"]["best"], players["Ann"]["firsts"], players["Ann"]["top_score"]) == (2, 1, 1, 11)
-    assert players["Bo"]["firsts"] == 1
-    assert [row["first"] for row in board.history_rows()] == ["Bo (12)", "Ann (10)"]
+    rows = [place(1, 1, "Ann", 10), place(1, 2, "Bo", 9), place(2, 1, "Bo", 12), place(2, 2, "Ann", 11)]
+    board = LeaderboardBoard(board="T0", board_name="Bronze")
+    found = {one.name: one for one in players(rows, board)}
+    assert (found["Ann"].placed, found["Ann"].best, found["Ann"].firsts, found["Ann"].top_score) == (2, 1, 1, 11)
+    assert found["Bo"].firsts == 1
+    assert [with_score(one.first) for one in days(rows, board)] == ["Bo (12)", "Ann (10)"]
 
 
 def test_a_duel_is_won_by_power_over_combined_power() -> None:
-    from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
+    from idleonwikibot.repos.account.tournament.raid_odds import win_chance
 
     assert win_chance(150, 1, [50]) == 0.75
     assert win_chance(100, 1, [100]) == 0.5
@@ -130,7 +136,7 @@ def test_a_duel_is_won_by_power_over_combined_power() -> None:
 
 
 def test_a_win_is_surer_with_more_power_and_a_longer_roster_is_harder() -> None:
-    from idleonwikibot.subjects.account.tournament.raid_odds import win_chance
+    from idleonwikibot.repos.account.tournament.raid_odds import win_chance
 
     assert win_chance(4000, 20, [130.0] * 12) < win_chance(8000, 20, [130.0] * 12)
     assert win_chance(4000, 20, [130.0] * 24) < win_chance(4000, 20, [130.0] * 12)

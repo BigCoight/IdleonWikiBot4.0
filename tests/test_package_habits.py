@@ -12,6 +12,7 @@ from collections import Counter
 import pytest
 
 from idleonwikibot.core.tools.checks import habits
+from idleonwikibot.paths import PACKAGE_ROOT
 
 pytestmark = pytest.mark.guard
 
@@ -87,10 +88,8 @@ PRIVATE_IMPORTS: dict[str, int] = {
     "subjects/talents/talent_book_library/talent_book_library.py": 1,
 }
 LAYER_BREAKS: dict[str, int] = {
-    "models/account/friends/friend_bonus_era.py -> facts": 1,
     "models/events/event_pet_era.py -> facts": 1,
     "models/items/tables.py -> repos": 1,
-    "repos/events/event_box_fold.py -> core.wiki": 1,
     "repos/world_7/luminous_menagerie/menagerie_boost_repo.py -> core.wiki": 1,
     "repos/world_7/luminous_menagerie/menagerie_jelly_repo.py -> core.wiki": 1,
 }
@@ -133,7 +132,7 @@ RAW_WIKI_CALLS: dict[str, int] = {
     "core/wiki/help_check.py": 2,
     "core/wiki/help_index.py": 1,
     "core/wiki/maintenance.py": 1,
-    "core/wiki/read_client.py": 5,
+    "core/wiki/read_client.py": 4,
     "core/wiki/render_client.py": 4,
     "core/wiki/sandbox.py": 4,
     "core/wiki/sandbox_client.py": 3,
@@ -205,3 +204,16 @@ def test_no_new_broad_except() -> None:
 def test_broad_except_rows_are_not_loose() -> None:
     stale = _stale(habits.broad_excepts(), BROAD_EXCEPTS)
     assert not stale, f"fewer than listed (listed, found): lower or remove the rows: {stale}"
+
+
+def test_every_folder_of_modules_is_a_package() -> None:
+    # Discovery walks packages: a folder without ``__init__.py`` is skipped
+    # whole, and its subjects build no page without a word of warning.
+    package = PACKAGE_ROOT
+    bare = sorted(
+        folder.relative_to(package).as_posix()
+        for folder in [package, *package.rglob("*")]
+        if folder.is_dir() and folder.name != "__pycache__"
+        and any(folder.glob("*.py")) and not (folder / "__init__.py").exists()
+    )
+    assert bare == []

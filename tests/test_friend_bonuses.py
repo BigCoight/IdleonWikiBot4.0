@@ -11,9 +11,12 @@ import pytest
 from idleonwikibot.core.extract.facts import FactNotFound, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES, FriendCurve
+from idleonwikibot.facts._core.registry import fact_named
+from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
+from idleonwikibot.models.account.friends.friend_bonuses_record import FriendCurve
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.account.friends.friend_bonuses import FriendBonuses, worth
+from idleonwikibot.repos.account.friends.friend_bonus_offer_repo import Reading, listing
+from idleonwikibot.subjects.account.friends.friend_bonuses import FriendBonuses
 
 ARM = "{n}==t?{base}*Math.min(1.5,.25+Math.min(3e4,Math.max(0,i))/(Math.min(3e4,Math.max(0,i))+12e3)*1.5)"
 NAMES = '"{%_Total_Damage,{%_Class_EXP_gain,{%_filler"'
@@ -29,7 +32,7 @@ def code(offered: str = 'u.getServerVarLoadString("A_friendBons")', second: str 
 
 
 def read(raw: bytes) -> Any:
-    records, refused = read_facts(parse(raw), raw, (FRIEND_BONUSES,))
+    records, refused = read_facts(parse(raw), raw, (fact_named(FRIEND_BONUSES.name),))
     if refused:
         raise FactNotFound(refused[FRIEND_BONUSES.name])
     return records[FRIEND_BONUSES.name]
@@ -54,10 +57,10 @@ def test_arms_on_two_curves_are_refused() -> None:
 def test_a_bonus_is_worth_what_the_game_computes() -> None:
     curve = FriendCurve(cap=1.5, floor=0.25, scale=1.5, level_cap=30000, half=12000)
     # FriendBonusQTY(0, L) on 1.22, at three levels.
-    assert [round(worth(curve, 100, level), 4) for level in (100, 5000, 30000)] == [
+    assert [round(curve.worth(100, level), 4) for level in (100, 5000, 30000)] == [
         round(100 * min(1.5, 0.25 + 100 / 12100 * 1.5), 4), round(100 * (0.25 + 5000 / 17000 * 1.5), 4),
         round(100 * (0.25 + 30000 / 42000 * 1.5), 4)]
-    assert worth(curve, 100, 90000) == worth(curve, 100, 30000)
+    assert curve.worth(100, 90000) == curve.worth(100, 30000)
 
 
 def test_each_bonus_is_dated_by_the_builds_that_offered_it(cut: Callable[..., Version]) -> None:
@@ -75,9 +78,8 @@ def test_each_bonus_is_dated_by_the_builds_that_offered_it(cut: Callable[..., Ve
 
 
 def test_a_listing_names_the_last_reading_that_held_a_bonus_and_the_first_after_it_that_did_not() -> None:
-    from idleonwikibot.subjects.account.friends.friend_bonuses import _listing
-
-    readings = [("2026-09-28", {0, 6}), ("2026-10-14", {0, 5}), ("2026-10-16", {0, 5})]
-    assert _listing(readings, 6) == ("2026-09-28", "2026-10-14")
-    assert _listing(readings, 5) == ("2026-10-16", None)
-    assert _listing(readings, 3) == (None, None)
+    readings = [Reading("2026-09-28", frozenset({0, 6})), Reading("2026-10-14", frozenset({0, 5})),
+                Reading("2026-10-16", frozenset({0, 5}))]
+    assert listing(readings, 6) == ("2026-09-28", "2026-10-14")
+    assert listing(readings, 5) == ("2026-10-16", None)
+    assert listing(readings, 3) == (None, None)

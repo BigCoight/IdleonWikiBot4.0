@@ -293,6 +293,18 @@ rule = "ArbitraryCode.KillPerKill"
 name = "Kill Per Kill"
 
 [[stat]]
+rule = "Stuff2.ActiveKillPerKill"
+name = "Active Kill Per Kill"
+
+[[stat]]
+rule = "ActionBlock.anyBasicAttack"
+name = "Dungeon Attack Mana Regen"
+
+[[stat]]
+rule = "GenerateMonsterDrops.GenerateMonsterDrops"
+name = "Drop Table Item Chance"
+
+[[stat]]
 rule = "ArbitraryCode.CrystalSpawn"
 name = "Crystal Spawn Chance"
 
@@ -571,6 +583,10 @@ rule = "WorkbenchStuff.maxBookLv"
 name = "Max Book Level"
 
 [[stat]]
+rule = "Dreamstuff.BarFillRate"
+name = "Equinox Fill Rate"
+
+[[stat]]
 rule = "WorkbenchStuff.CogBuildSpdBonus"
 name = "Cog Build Speed"
 
@@ -633,10 +649,6 @@ name = "Fountain Currency"
 [[stat]]
 rule = "Holes2.FountainBar_Speed"
 name = "Fountain Fill Rate"
-
-[[stat]]
-rule = "Dreamstuff.BarFillRate"
-name = "Equinox Fill Rate"
 
 [[stat]]
 rule = "Gallery.GalleryBonusMulti"

@@ -8,8 +8,8 @@ from idleonwikibot.models.talents.talent_book_library.talent_library_vip import 
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry holding each book's membership threshold, by its name
@@ -28,8 +28,8 @@ class TalentLibraryVipRepo(Repository[TalentLibraryVip]):
     """`RANDOlist[57]` with `TalentOrder[641 + i]`, keyed by the talent's name."""
 
     randolist: RandoListRepo
-    talent_order = Value(Figures, "TalentOrder")
-    icon_names = Value(Texts, "TalentIconNames")
+    talent_order = Section(Figures, "TalentOrder", one=True)
+    icon_names = Section(Texts, "TalentIconNames", one=True)
     columns_from = "TalentOrder"
     place = Place("Talent Book Library")
 

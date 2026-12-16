@@ -153,7 +153,7 @@ class ReadCalls(WikiCalls):
         asked = {"list": "embeddedin", "eititle": title, "eilimit": "500"}
         if namespace is not None:
             asked["einamespace"] = namespace
-        return [one["title"] for one in self._listed(asked)]
+        return [str(one["title"]) for one in self._listed(asked)]
 
     def search_text(self, word: str, namespaces: str) -> list[str]:
         """Titles whose text holds a word, in the given namespaces (``10|828``)."""
@@ -178,24 +178,13 @@ class ReadCalls(WikiCalls):
 
     def file_list(self) -> list[tuple[str, str]]:
         """Every file the wiki holds, as (name, SHA-1), the name as its title writes it."""
-        return [(spaced(one["name"]), one["sha1"])
+        return [(spaced(str(one["name"])), str(one["sha1"]))
                 for one in self._listed({"list": "allimages", "ailimit": "500", "aiprop": "sha1"})]
 
     def file_redirects(self) -> list[str]:
         """Every ``File:`` redirect, by name without the namespace."""
-        return [one["title"].partition(":")[2] for one in self._listed(
+        return [str(one["title"]).partition(":")[2] for one in self._listed(
             {"list": "allpages", "apnamespace": "6", "apfilterredir": "redirects", "aplimit": "500"})]
-
-    def _listed(self, params: dict[str, str]) -> list[dict[str, str]]:
-        """Every row of a ``list=`` query, its continuations followed; each value as text."""
-        found: list[dict[str, str]] = []
-        params = {"action": "query", **params}
-        while True:
-            body = self._call(params)
-            found += [{key: str(value) for key, value in one.items()} for one in body["query"][params["list"]]]
-            if "continue" not in body:
-                return found
-            params = {**params, **{key: str(value) for key, value in body["continue"].items()}}
 
 
 #: Sent on every call. A wiki asks bots to say who they are and where to

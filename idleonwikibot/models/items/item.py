@@ -2,14 +2,40 @@
 
 from __future__ import annotations
 
+from collections.abc import Iterable, Iterator
+from enum import StrEnum
+
 from pydantic import SerializeAsAny
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
+from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count, ShippedName
 from idleonwikibot.models.items.base_item import BaseItem
 from idleonwikibot.models.items.equipment_sets.item_set import ItemSet
+from idleonwikibot.models.items.food_item import FoodItem
+from idleonwikibot.models.items.golden_food_item import GoldenFoodItem
 from idleonwikibot.models.items.item_source import ItemSource
+from idleonwikibot.models.items.stamp_item import StampItem
+from idleonwikibot.models.items.stat_item import StatItem
 from idleonwikibot.models.world_1.anvil.recipe import Recipe
+
+
+def of_kind[B: BaseItem](items: Iterable[tuple[str, Item]], kind: type[B]) -> Iterator[tuple[str, B]]:
+    """Each item whose block is of ``kind``, with its block typed so."""
+    for key, one in items:
+        if isinstance(one.specific, kind):
+            yield key, one.specific
+
+
+class ItemReading(StrEnum):
+    """How a stat formula's term reads an item, by its kind: a stamp, a stat item's misc stats, a golden
+    food or a food."""
+
+    STAMP = "stamp"
+    MISC = "misc"
+    GOLDEN_FOOD = "golden food"
+    FOOD = "food"
 
 
 class Item(Model):
@@ -76,3 +102,25 @@ class Item(Model):
 
     def render(self) -> str:
         return str(self.display_name or self.internal_name)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An item by its name; a stamp's curve, a golden food's amount."""
+        specific = self.specific
+        curve = specific.stamp_data.bonus_curve if isinstance(specific, StampItem) else None
+        amount = specific.golden_food_data.amount if isinstance(specific, GoldenFoodItem) else None
+        return BonusFace(name=self.display_name, text=text, curve=counted(curve), amount=amount)
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The item by what its kind's block keys it by, and the words for that bonus: a stamp by its effect,
+        a stat item by its misc stats, a golden food by its key, a food by its key; any other kind does not
+        count."""
+        held, named = self.specific, ItemReading(reading)
+        if named is ItemReading.STAMP and isinstance(held, StampItem):
+            return TermRead(keys=[(str(held.stamp_data.effect), None)], words=[str(held.bonus)])
+        if named is ItemReading.MISC and isinstance(held, StatItem):
+            return TermRead(keys=[(str(held.misc_1), None), (str(held.misc_2), None)], words=[""])
+        if named is ItemReading.GOLDEN_FOOD and isinstance(held, GoldenFoodItem):
+            return TermRead(keys=[(str(held.golden_food_data.key), None)], words=[str(held.golden_food_data.effect)])
+        if named is ItemReading.FOOD and isinstance(held, FoodItem):
+            return TermRead(keys=[(str(held.key), None)], words=[str(held.description)])
+        return None

@@ -37,6 +37,8 @@ import ast
 import math
 from collections.abc import Callable, Collection, Mapping
 
+from idleonwikibot.core.wiki.numbers import exact
+
 
 def _less(a: float, b: float) -> bool:
     """``ifless``'s test: below, and not equal within the last bit."""
@@ -328,3 +330,26 @@ def _written(node: ast.expr, binding: int, named: Mapping[str, str], counter: st
         text = f"{again(node.left, strength)} {sign} {again(node.right, strength if grouped else strength + 1)}"
         return f"({text})" if strength < binding else text
     raise ValueError(f"no words for {ast.unparse(node)}")
+
+
+def gem_cost_formula(cost: float, step: float) -> str | None:
+    """The price of the next purchase with ``L`` bought: the game's ``GemCost``, ``round(L × step + cost)``, in
+    the calculator gadget's language; None where the price does not climb."""
+    return check(f"jsround(L * {number(step)} + {number(cost)})") if step else None
+
+
+#: Bold, in wikitext.
+BOLD = "'" * 3
+
+
+def price_lines(cost: int, increment: int, final: int | None, total: int | None) -> str:
+    """A purchase's price as lines: its base, the increment and the last purchase's price where the price
+    climbs, and the price of every purchase where the count is limited."""
+    out = [f"{BOLD}Base:{BOLD} {exact(cost)}"]
+    if increment > 0:
+        out.append(f"{BOLD}Increment:{BOLD} {exact(increment)}")
+        if final:
+            out.append(f"{BOLD}Final:{BOLD} {exact(final)}")
+    if total:
+        out.append(f"{BOLD}Total:{BOLD} {exact(total)}")
+    return "<br/>".join(out)

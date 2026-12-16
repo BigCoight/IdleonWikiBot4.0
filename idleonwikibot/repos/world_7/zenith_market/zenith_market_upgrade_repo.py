@@ -6,8 +6,8 @@ from idleonwikibot.models.world_7.zenith_market.zenith_market_upgrade import (
     ZenithMarketUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ZenithMarketUpgradeRepo(Repository[ZenithMarketUpgrade]):

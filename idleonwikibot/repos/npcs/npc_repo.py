@@ -28,8 +28,8 @@ from idleonwikibot.models.npcs.npc_place import NpcPlace, PlacementEvidence
 from idleonwikibot.models.npcs.quests.quest_name import QuestName
 from idleonwikibot.overrides.constants.npcs import REQUIREMENT_WIDTH
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection, OptionalValue
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.npcs.npc_head_repo import NpcHeadRepo
@@ -58,13 +58,13 @@ class NpcRepo(Repository[Npc]):
     appears in both files.
     """
 
-    first_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions")
-    second_lines = KeyedSection(DialogueDefinitions, "scripts.DialogueDefinitions2", optional=True)
+    first_lines = Section(DialogueDefinitions, "scripts.DialogueDefinitions", keyed=True)
+    second_lines = Section(DialogueDefinitions, "scripts.DialogueDefinitions2", keyed=True, optional=True)
     place = Place("NPCs")
     #: The decoded map files, read here rather than through `MapLayoutRepo`, which cannot be built for a
     #: capture extracted before the map reader existed: an NPC's dialogue must not stop arriving because a
     #: section a later patch added is missing.
-    map_files = OptionalValue(MapFiles, "_maps")
+    map_files = Section(MapFiles, "_maps", one=True, optional=True)
 
     heads: NpcHeadRepo
     account_wide: AccountWideQuestRepo

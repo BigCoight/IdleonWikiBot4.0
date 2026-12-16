@@ -29,10 +29,10 @@ class HatRackMultiplierWords(Shown[HatRackPageRules]):
     multiplier_words: str
 
     @classmethod
-    def of(cls, one: HatRackPageRules, source: Source) -> Self:
+    def of(cls, one: HatRackPageRules, source: Source, **given: object) -> Self:
         words = {"hrCompanion": one.companion_name, "hrEvent": one.event_upgrade_name,
                  "hrOpponent": one.opponent_name, "hrSushi": one.sushi_name}
-        return cls(multiplier_words=rule_in_words(one.multiplier, source, words, "Hats deposited"))
+        return super().of(one, source, multiplier_words=rule_in_words(one.multiplier, source, words, "Hats deposited"))
 
 
 class HatRack(Subject):

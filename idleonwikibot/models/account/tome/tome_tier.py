@@ -13,9 +13,3 @@ class TomeTier(Model):
 
     def render(self) -> str:
         return f"tier {self.tier}: Top {self.name}" if self.name else f"tier {self.tier}"
-
-
-class TomeTierWish(TomeTier):
-    """A tier with the Glimmerwick Candle's chance to come true there."""
-
-    chance: float | None = None

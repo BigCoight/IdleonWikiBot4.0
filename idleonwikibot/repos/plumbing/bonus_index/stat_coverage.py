@@ -25,8 +25,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from idleonwikibot.core.bonuses.resolve import bonus_terms
-from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS
-from idleonwikibot.core.bonuses.working import Working
+from idleonwikibot.core.bonuses.vocabulary import GUARD_CALLS, Working
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.plumbing.bonus_index.stat_lists import stat_names
 

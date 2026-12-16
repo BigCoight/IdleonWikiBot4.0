@@ -6,8 +6,6 @@ from __future__ import annotations
 from idleonwikibot.facts.account.daily_gifts.daily_gift_misc_reward import (
     DAILY_GIFT_MISC_REWARD,
 )
-from idleonwikibot.models._core.currency import Currency
-from idleonwikibot.models._core.types import ItemId
 from idleonwikibot.models.account.daily_gifts.daily_gift_rows import DailyGiftMiscDraw
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -31,7 +29,4 @@ class DailyGiftMiscRewardRepo(Repository[DailyGiftMiscDraw]):
             self.version.problem(f"arcade_currencies names no counter {drawn.second_counter}, which the Misc reward's"
                                  f" {drawn.second} adds to")
             return
-        self.add(MISC, DailyGiftMiscDraw(
-            chance=drawn.chance, first=Currency(item=ItemId(drawn.first)), first_least=drawn.first_least,
-            first_most=drawn.first_most, second=second.currency, second_least=drawn.second_least,
-            second_most=drawn.second_most))
+        self.add(MISC, drawn.drawn(second.currency))

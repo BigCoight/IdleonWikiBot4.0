@@ -14,7 +14,4 @@ class CapeVineCapeRepo(StandItemRepo):
     place = Place("Cape Vine")
 
     def stand(self) -> Stand | None:
-        rules = self.fact(CAPE_VINE_RULES)
-        if rules is None:
-            return None
-        return Stand(kind=rules.kind, uncraftable=rules.uncraftable, stats=rules.stats, auto_skipped=rules.auto_skipped)
+        return self.fact(CAPE_VINE_RULES)

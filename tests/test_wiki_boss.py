@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 from collections.abc import Callable
 from typing import Any
 
@@ -9,36 +10,27 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.enemies.bosses.boss import _labels, _payload, _reward
-
-
-def test_the_difficulty_labels_are_what_the_game_s_names_add() -> None:
-    assert _labels(["Amarok", "Chaotic Amarok", "Radiant Amarok"]) == ["Normal", "Chaotic", "Radiant"]
-    # The Troll's first name carries a word the others do not.
-    assert _labels(["Massive Troll", "Chaotic Troll", "Blitzkrieg Troll"]) == ["Normal", "Chaotic", "Blitzkrieg"]
-    assert _labels(["Emperor"]) == ["Normal"]
-
-
-def test_a_reward_is_filled_as_the_game_s_screen_fills_it() -> None:
-    assert _reward("}x Ninja Stealth", 30) == "1.30x Ninja Stealth"
-    assert _reward("$% cheaper Farming Upgrades", 20) == "20% cheaper Farming Upgrades"
-    assert _reward("+{ Opals", 1) == "+1 Opals"
+from idleonwikibot.repos.enemies.bosses.boss_entry_repo import (
+    BossEntryRepo,
+    ShowdownsRepo,
+)
+from idleonwikibot.subjects.enemies.boss import Bosses, BossShown, ShowdownsShown
 
 
 @pytest.fixture(scope="module")
 def data(cut: Callable[..., Version]) -> dict[str, Any]:
-    built: dict[str, Any] = _payload(Source.for_version(build := cut()), build.version)
-    return built
+    page = Bosses(Source.for_version(build := cut()), build.version).page()
+    return dict(json.loads(page.text)["_tables"])
 
 
 def boss(data: dict[str, Any], page: str) -> dict[str, Any]:
-    return next(one for one in data["bosses"] if one["page"] == page)
+    return next(one for one in data["bosses"]["rows"] if one["page"] == page)
 
 
 def test_draws_six_bosses_and_four_world_bosses(data: dict[str, Any]) -> None:
-    assert [one["page"] for one in data["bosses"]] == [
+    assert [one["page"] for one in data["bosses"]["rows"]] == [
         "Amarok", "Efaunt", "Chizoar", "Massive Troll", "Kattlekruk", "Emperor"]
-    assert sorted(one["name"] for one in data["worldBosses"]) == [
+    assert sorted(one["name"] for one in data["worldBosses"]["rows"]) == [
         "Demented Spiritlord", "Dilapidated Slush", "Domeo Magmus", "Mutated Mush"]
 
 
@@ -73,12 +65,12 @@ def test_the_troll_s_hit_ends_the_round(data: dict[str, Any]) -> None:
 
 
 def test_the_slush_schedule_matches_the_wiki_s_typed_days(data: dict[str, Any]) -> None:
-    slush = next(one for one in data["worldBosses"] if one["id"] == "mini3a")
+    slush = next(one for one in data["worldBosses"]["rows"] if one["id"] == "mini3a")
     assert [one["days"] for one in slush["schedule"]] == [4, 7, 11, 16, 22, 29, 38, 47, 58, 69]
 
 
 def test_the_showdowns_cover_two_reward_cycles(data: dict[str, Any]) -> None:
-    showdowns = data["showdowns"]
+    showdowns = data["values"]["values"]["showdowns"]
     assert (showdowns["cycle"], len(showdowns["rows"])) == (48, 96)
     first, second = showdowns["rows"][:2]
     assert (first["health"], first["reward"]) == (135e12, "1.30x Ninja Stealth")
@@ -87,5 +79,19 @@ def test_the_showdowns_cover_two_reward_cycles(data: dict[str, Any]) -> None:
     # Each reward once, by times awarded: every showdown of a cycle awards one.
     bonuses = showdowns["bonuses"]
     assert sum(one["perCycle"] for one in bonuses) == 48
-    assert {**bonuses[0], "curve": bonuses[0]["curve"].published()} == {
+    assert bonuses[0] == {
         "text": "}x Ninja Stealth", "perCycle": 9, "curve": {"kind": "add", "per": 30, "counter": "award"}}
+
+
+def test_labels_and_rewards_are_the_game_s_words(cut: Callable[..., Version]) -> None:
+    source = Source.for_version(cut())
+    troll, emperor = (source.repo(BossEntryRepo).get(prefix) for prefix in ("Boss4", "Boss6"))
+    assert troll is not None and emperor is not None
+    # Labelled with what the game's names add to the boss's; the first is the wiki's.
+    assert [one.label for one in BossShown.of(troll, source).difficulties] == ["Normal", "Chaotic", "Blitzkrieg"]
+    assert [one.label for one in BossShown.of(emperor, source).difficulties] == ["Normal"]
+    # A reward is filled as the game's screen fills it: ``}`` the multiplier, ``$`` and ``{`` the value.
+    showdowns = source.repo(ShowdownsRepo).get("showdowns")
+    assert showdowns is not None
+    rewards = set(ShowdownsShown.of(showdowns, source).rewards)
+    assert {"1.30x Ninja Stealth", "20% cheaper Farming Upgrades", "+1 Opals"} <= rewards

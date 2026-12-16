@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_6.emperor.emperor_bonus import EmperorBonus
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The three parallel lists the section holds, in order.
 TEXT, VALUE, ORDER = section_indexes(

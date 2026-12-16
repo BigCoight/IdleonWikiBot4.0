@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.account.friends.friend_bonuses import FriendBonusesRecord
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models.account.friends.friend_bonuses_record import FriendBonusesRecord
 
 
 class FriendBonusEra(Model):

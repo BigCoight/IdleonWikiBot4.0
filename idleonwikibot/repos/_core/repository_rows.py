@@ -5,6 +5,7 @@ from __future__ import annotations
 import typing
 from abc import ABC, abstractmethod
 from collections.abc import Mapping, Sequence
+from string import Formatter
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.field_reads import field_value
@@ -51,7 +52,8 @@ class _Rows[T: Model]:
     version: Version
     names_from: typing.ClassVar[NameSource | None]
     never_shown: typing.ClassVar[tuple[NeverShown, ...]]
-    #: The field the default build keys the declared section's rows by; their position or key where none.
+    #: The field the default build keys the declared section's rows by, or a pattern over the row's fields
+    #: and its ``position`` (``"{tier}:{id}"``, ``"Bonus {position}"``); their position or key where none.
     row_key: str | None = None
     _items: list[T]
     _by_key: dict[str, T]
@@ -87,9 +89,10 @@ class _Rows[T: Model]:
         self._items.append(value)
 
     def add_rows(self, rows: Mapping[int, T] | Mapping[str, T], key: str | None = None) -> None:
-        """Record a declared section's rows, each under its field ``key``, or under its position where none is named."""
+        """Record a declared section's rows, each under its field ``key`` or the pattern ``key`` makes of its
+        fields and position, or under its position where none is named."""
         for index, row in rows.items():
-            self.add(str(index) if key is None else str(field_value(row, key)), row)
+            self.add(row_key(key, index, row), row)
 
     def append(self, value: T) -> None:
         """Record a model that has no meaningful key."""
@@ -189,3 +192,15 @@ class _Rows[T: Model]:
 
     def items(self) -> list[tuple[str, T]]:
         return list(self._by_key.items())
+
+
+def row_key(key: str | None, position: int | str, row: Model) -> str:
+    """A declared row's key: its position where ``key`` is None, its field ``key``, or the pattern ``key``
+    filled with the row's fields and its ``position`` (``"{tier}:{id}"`` -> ``"3:a19"``)."""
+    if key is None:
+        return str(position)
+    if "{" not in key:
+        return str(field_value(row, key))
+    names = {name for _, name, _, _ in Formatter().parse(key) if name}
+    values: dict[str, object] = {name: position if name == "position" else field_value(row, name) for name in names}
+    return key.format_map(values)

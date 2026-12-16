@@ -11,10 +11,10 @@ branches the rule calls. :class:`Environment` answers each kind:
 - **scratch**: an attribute the game recomputes (``DNSM``) is a map each run starts empty, shared with
   the rules it calls, as the game shares it;
 - **call**: another rule runs its stored branch with the call's arguments;
-- **engine**: the profile's value (the scene a finished tutorial leaves the player in); the seeded
-  generator, ``makeRandom(seed)`` then ``getRandom()``, runs with the build's own constants
-  (:attr:`Build.rng`);
-- **input**: a term the fact declares a page input reads the value the page passes.
+- **engine**: the profile's value (the scene a finished tutorial leaves the player in); the seeded generator,
+  ``makeRandom(seed)`` then ``getRandom()``, runs with the build's own constants (:attr:`Build.rng`);
+- **input**: a term the fact declares a page input reads the value the page passes, in the rule and in every
+  rule it calls; a term under a scratch map (``DNSM.h.TomeQTY[t]``) is an entry that map holds.
 
 Anything else is refused by name (:class:`RuleRefused`).
 """
@@ -32,12 +32,13 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.evaluate_body import NO_RETURN, Unreturned
 from idleonwikibot.core.extract.evaluate_values import js_truthy
 from idleonwikibot.core.extract.evaluated import Evaluated, HostValue
-from idleonwikibot.core.logic import new_account
+from idleonwikibot.core.logic import new_account, page_inputs
 from idleonwikibot.core.logic.run_rule import (
     ATTRIBUTE_CALLS,
     BLOCK,
     CONTAINS,
     MODULE_ALIAS,
+    PlayerState,
     RuleRefused,
     RuleRunner,
     parsed_expression,
@@ -60,9 +61,6 @@ type GameValue = Evaluated
 
 #: A logic block answering every call of it (``MenagerieStuff(...)``), as the new-account table holds one.
 
-#: The attribute the one-time save updates count in; a load runs every update.
-AFTER_LOAD = "DoOnceREAL"
-
 #: The most steps a rule's loop may run before the runner refuses it.
 LOOP_LIMIT = bot_parameter(100_000, why="a guard against a loop that never ends; no rule walks a table this long")
 
@@ -72,25 +70,8 @@ QUOTED = bot_parameter(80, why="enough of the code to find it, short enough for 
 #: The engine's seeded generator: the call that seeds it and the call that draws from it.
 SEED, DRAW = "makeRandom", "getRandom"
 
-#: The engine's current scene, as a rule names it.
-SCENE = "engine.getCurrentSceneName()"
-
-#: What a tutorial scene's name holds; the profile's account has finished it.
-TUTORIAL = "Tutorial"
-
-
 #: What the rule runner puts before a server variable's name (``server.Dungeon_CredMulti``).
 SERVER = "server."
-
-
-def build_profile(after_load: float | None, scenes: Sequence[str]) -> dict[str, GameValue]:
-    """The fresh-account values a build holds: ``DoOnceREAL`` once a load has run every one-time
-    update (the ``one_time_updates`` fact), and the build's first scene outside the tutorial."""
-    profile: dict[str, GameValue] = {} if after_load is None else {AFTER_LOAD: after_load}
-    played = [scene for scene in scenes if TUTORIAL not in scene]
-    if played:
-        profile[SCENE] = played[0]
-    return profile
 
 
 class Branch(Protocol):
@@ -119,8 +100,7 @@ class Build:
     profile: Mapping[str, GameValue] = field(default_factory=dict)
     #: The seeded generator's constants (the ``seeded_random`` fact); None refuses a seeded draw.
     rng: RandConstants | None = None
-    #: The server's variables by name, as the server pass recorded them for this build
-    #: (``getServerVarLoad``); a name it did not record refuses the rule.
+    #: The server's variables by name as the build's server pass recorded them; a name it did not record refuses.
     server: Mapping[str, GameValue] = field(default_factory=dict)
 
 
@@ -146,6 +126,32 @@ class Environment:
     calls: Mapping[str, Branch] = field(default_factory=dict)
     #: Save slots a page sets, by attribute and path; a path names every slot under it.
     slots: Mapping[tuple[str, Path], GameValue] = field(default_factory=dict)
+    #: The player's own state, with what the screen shows there: a call by the name it uses, a save slot
+    #: by its attribute and path (past the slots a page sets; a path names every slot under it), or
+    #: ``this``. Reading one raises ``ReadsSave``.
+    states: Mapping[str | tuple[str, Path], PlayerState] = field(default_factory=dict)
+    #: Blocks that hand their first argument back: the screen's number formatting around a value.
+    passes: frozenset[str] = frozenset()
+    #: Calls answered at a new account's value (the new-account table's block), not by their stored
+    #: branch, by the name each call uses: a state a new account has not reached, whose stored rule reads
+    #: the player's actors (``RunCodeOfTypeXforThingY.CardLv``: no card held, every level 0).
+    fresh: frozenset[str] = frozenset()
+
+    def with_states(self, states: Mapping[str | tuple[str, Path], PlayerState]) -> Environment:
+        """This environment with ``states`` declared as the player's own."""
+        return replace(self, states={**self.states, **states})
+
+    def with_passes(self, blocks: frozenset[str]) -> Environment:
+        """This environment with ``blocks`` handing their first argument back (``CommaNotation``)."""
+        return replace(self, passes=self.passes | blocks)
+
+    def with_fresh(self, calls: frozenset[str]) -> Environment:
+        """This environment with ``calls`` answered at a new account's value (:attr:`fresh`)."""
+        return replace(self, fresh=self.fresh | calls)
+
+    def with_calls(self, calls: Mapping[str, Branch]) -> Environment:
+        """This environment with ``calls`` answerable as well (the branches of a rules fact a screen calls)."""
+        return replace(self, calls={**self.calls, **calls})
 
     def with_slots(self, slots: Mapping[tuple[str, Path], GameValue]) -> Environment:
         """This environment with ``slots`` set as well (a page's step, a row's own level)."""
@@ -162,31 +168,34 @@ class Environment:
         for (attribute, path), value in self.slots.items():
             if attribute == slot.attribute and slot.path[: len(path)] == path:
                 return value
+        for (attribute, path), state in ((key, one) for key, one in self.states.items() if isinstance(key, tuple)):
+            if attribute == slot.attribute and slot.path[: len(path)] == path:
+                raise state.refuse(f"{slot.attribute}{list(slot.path)}")
         found, held = self.profile(slot.attribute)
         if not found:
             return 0
         for step in slot.path:
-            if not isinstance(held, list | dict) or (isinstance(held, list) and not 0 <= int(step) < len(held)):
+            if isinstance(held, list) and 0 <= int(step) < len(held):
+                held = held[int(step)]
+            elif isinstance(held, Mapping):
+                held = _keyed(held, step)
+            else:
                 return 0
-            held = held[int(step)] if isinstance(held, list) else _entry(held, str(step))
         return held
 
-
-def _entry(held: Mapping[str, GameValue] | Mapping[int, GameValue], key: str) -> GameValue:
-    """The value a save map holds under ``key``, its keys read as text, else 0."""
-    for one, value in held.items():
-        if str(one) == key:
-            return value
-    return 0
 
 class EnvironmentRunner(RuleRunner):
     """The rule runner reading its terms from an :class:`Environment`."""
 
-    def __init__(self, scope: Mapping[str, GameValue], environment: Environment, scratch: dict[str, GameValue] | None = None) -> None:
-        super().__init__(scope)
+    def __init__(self, scope: Mapping[str, GameValue], environment: Environment, scratch: dict[str, GameValue] | None = None,
+                 inputs: Mapping[str, GameValue] | None = None, passed: Mapping[str, GameValue] | None = None) -> None:
+        super().__init__({**(inputs or {}), **scope})
         self.environment = environment
+        #: The page's inputs by term this run passes on to the rules it calls (`page_inputs.passed_on`).
+        self.inputs = dict(inputs or {} if passed is None else passed)
         #: The game's scratch maps, shared with every rule this run calls.
         self.scratch = scratch if scratch is not None else {}
+        page_inputs.held_inputs(self.scratch, self.inputs, environment.build.scratch)
         #: The generator ``makeRandom`` seeded in this run.
         self.rng: SeededRandom | None = None
 
@@ -225,6 +234,12 @@ class EnvironmentRunner(RuleRunner):
         else:
             self._exec_expression(node)
 
+    def _eval_this(self, node: Node) -> Evaluated:
+        """``this``, the screen's actor: its declared state where the environment holds one."""
+        if "this" in self.environment.states:
+            raise self.environment.states["this"].refuse("this")
+        return super()._eval_this(node)
+
     def attribute(self, name: str, node: Node) -> GameValue:
         """A game attribute as the build and the profile give it."""
         if name == LISTS:
@@ -235,11 +250,7 @@ class EnvironmentRunner(RuleRunner):
 
     def _ended(self, value: GameValue, node: Node) -> GameValue:
         """``value``, answered by the profile where ``node`` is not read further."""
-        holder = node.parent
-        while holder is not None and holder.type == "parenthesized_expression":
-            node, holder = holder, holder.parent
-        read_further = holder is not None and holder.type in {"subscript_expression", "member_expression"} and holder.child_by_field_name("object") == node
-        return value if read_further or not isinstance(value, Fresh) else self.environment.value(value)
+        return value if nodes.read_into(node) or not isinstance(value, Fresh) else self.environment.value(value)
 
     def _member(self, node: Node, target: GameValue, key: GameValue) -> GameValue:
         if isinstance(target, Fresh):
@@ -333,14 +344,27 @@ class EnvironmentRunner(RuleRunner):
         arguments = [self.evaluate(one) for one in self._field(node, "arguments").named_children]
         keyed = bool(arguments) and isinstance(arguments[0], str)
         name = f"{block}.{arguments[0]}" if keyed else block
-        branch = self.environment.calls.get(name)
+        if block in self.environment.passes and arguments:
+            passed: GameValue = arguments[0]
+            return passed
+        if name in self.environment.states:
+            raise self.environment.states[name].refuse(term_name(node) or name)
+        branch = None if name in self.environment.fresh else self.environment.calls.get(name)
         if branch is None:
             found, family = new_account.value(f"{block}(...)")
             if found and callable(family):
                 answer: GameValue = family(*arguments)
                 return answer
             raise RuleRefused(f"`{term_name(node) or name}` calls a rule the fact does not store")
-        return run_branch(branch, arguments[1:] if keyed else arguments, self.environment, self.scratch)
+        return run_branch(branch, arguments[1:] if keyed else arguments, self.environment, self.scratch, self.inputs)
+
+
+def _keyed(held: Mapping[str, GameValue] | Mapping[int, GameValue], step: int | str) -> GameValue:
+    """A save map's entry ``step``, keyed as text or as a number; 0 where it holds none."""
+    for key, value in held.items():
+        if str(key) == str(step):
+            return value
+    return 0
 
 
 def _held(value: GameValue) -> GameValue:
@@ -385,10 +409,10 @@ def run_branch(
     Raises:
         RuleRefused: If the rule reads a term no kind answers, or a construct the evaluator does not run.
     """
-    scope: dict[str, GameValue] = dict(inputs or {})
-    scope.update(zip(branch.inputs, arguments, strict=False))
+    scope = dict(zip(branch.inputs, arguments, strict=False))
     try:
-        runner = EnvironmentRunner(scope, environment, scratch)
+        passed = page_inputs.passed_on(inputs or {}, branch.expression, branch.statements, branch.inputs)
+        runner = EnvironmentRunner(scope, environment, scratch, inputs, passed)
         if branch.statements:
             _tree, block = parsed_statements(tuple(branch.statements))
             runner.run_body(block)
@@ -397,3 +421,4 @@ def run_branch(
         return value
     except (ExtractionError, KeyError, IndexError, TypeError, ZeroDivisionError) as error:
         raise RuleRefused(f"{type(error).__name__}: {error}") from error
+

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count
 from idleonwikibot.models.world_5.gaming.gaming_palette.gaming_palette import (
     GamingPalette as GamingPaletteModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_5.gaming.gaming_palette.gaming_palette_place_repo import (
     GamingPalettePlaceRepo,
 )
@@ -18,7 +20,7 @@ from idleonwikibot.repos.world_5.gaming.gaming_palette.palette_effect_repo impor
 )
 
 
-class GamingPaletteRow(GamingPaletteModel):
+class GamingPaletteRow(GamingPaletteModel, WordsInBonus):
     """A palette colour with its place on the board."""
 
     page: Count | None = None

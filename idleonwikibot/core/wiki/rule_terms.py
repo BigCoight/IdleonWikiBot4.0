@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 from typing import TYPE_CHECKING
 
 from tree_sitter import Node
@@ -167,8 +168,10 @@ class _Terms:
         named = self.name(value)
         if local is not None and named is not None and named.isidentifier() \
                 and nodes.unwrapped(value).type == "call_expression" and named not in self.runner.bindings:
-            # `e = getGameAttribute("DNSM")`: the local stands for the attribute.
+            # `e = getGameAttribute("DNSM")`: the local stands for the attribute, and holds it where the runner reads one.
             self.aliases[local] = named
+            with contextlib.suppress(RuleRefused):
+                self.runner.bindings[local] = self.runner.evaluate(value)
             return
         if local is None:
             # A scratch value on a game map (`DNSM.h.Cost = ...`): kept as text, read back by name.
@@ -179,7 +182,8 @@ class _Terms:
                 self.symbols[key] = self.write(value)
             else:
                 self.symbols.pop(key, None)
-                held = self.value(value)
+                # Held as the game holds it (a number, or a table's text the rule splits), read back by name.
+                held = self.runner.evaluate(value)
                 self.runner.bindings[key] = held
                 plain = term_name(target)
                 if plain is not None:

@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class DungeonItem(BonusCurved):
+class DungeonItem(BonusCurved, WordsInDescription):
     """One RNG item, picked up inside a dungeon and levelled as you go."""
 
     name: DisplayText
@@ -33,3 +35,11 @@ class DungeonItem(BonusCurved):
     def own_curve(self) -> LevelCurve | None:
         """``DungItems[6] + DungItems[2] × level`` (``DungeonCalc("BonusCalcs", 1)``)."""
         return LevelCurve.per_level(self.increment, self.base_value)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An RNG item shows a level one past its upgrades."""
+        return BonusFace(name=str(self.name), text=text, curve=counted(self.bonus_curve, offset=-1))
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``bonus``."""
+        return [(str(self.bonus), None)]

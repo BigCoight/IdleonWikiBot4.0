@@ -11,6 +11,7 @@ from __future__ import annotations
 from collections.abc import Callable
 
 import pytest
+from pydantic import BaseModel
 from tree_sitter import Node, Tree
 
 from idleonwikibot.core.extract.game_values import Json
@@ -108,7 +109,7 @@ class TestFactsHeldInLogic:
         def refuses(body: Node, source: bytes) -> Json:
             raise FactNotFound("the constants moved")
 
-        fact = Fact(name="made_up", about="-", at=Block("NoSuchBlock"), read=refuses, gives=CompanionOddsRecord, place=Place("Rules"))
+        fact: Fact[BaseModel] = Fact(name="made_up", about="-", at=Block("NoSuchBlock"), read=refuses, gives=CompanionOddsRecord, place=Place("Rules"))
         records, refused = read_facts(_tree(), b"", (fact,))
         assert records == {}
         assert "made_up" in refused
@@ -118,7 +119,6 @@ class TestFactsHeldInLogic:
         # shape shifts an index instead of failing.
         from idleonwikibot.core.extract.facts import Block
         from idleonwikibot.facts.account.pets.companion_odds import COMPANION_ODDS
-        from idleonwikibot.repos._core.overrides import load  # noqa: F401
 
         assert COMPANION_ODDS.name == "companion_odds"
         assert COMPANION_ODDS.at == Block("RunCodeOfTypeXforThingY")
@@ -135,7 +135,7 @@ class TestThePagesThisProjectOwns:
         # 81 of the 175 rows carry the developer's own sentence saying they are
         # not in the game. Publishing those would put companions on the wiki
         # that nobody can obtain, and the wiki lists none of them either.
-        from idleonwikibot.subjects.account.pets.companion import SHELVED
+        from idleonwikibot.models.account.pets.companion import SHELVED
 
         assert SHELVED == "Not officially in the game and may never be"
 
@@ -254,15 +254,24 @@ class TestOnlyDataIsSent:
             )
 
 
+def _rows(version: Version) -> list[dict[str, Json]]:
+    """The Companion page's rows."""
+    tables = companion.Companion(Source.for_version(version), version.version).payload()["_tables"]
+    assert isinstance(tables, dict)
+    table = tables["companions"]
+    assert isinstance(table, dict) and isinstance(table["rows"], list)
+    return [one for one in table["rows"] if isinstance(one, dict)]
+
+
 def test_a_repeated_name_publishes_the_later_row(cut: Callable[..., Version]) -> None:
     """`slimeB` is row 96, shelved, and row 160, Glunko The Massive: the later one is published."""
-    rows = companion.companion_rows(Source.for_version(cut(0)))
+    rows = _rows(cut(0))
     glunko = [row for row in rows if row["internalName"] == "slimeB"]
     assert [(row["name"], row["order"]) for row in glunko] == [("Glunko The Massive", 160)]
 
 
 def test_an_upgrade_that_repeats_the_effect_keeps_it(cut: Callable[..., Version]) -> None:
-    rows = {one["name"]: one for one in companion.companion_rows(Source.for_version(cut(1)))}
+    rows = {str(one["name"]): one for one in _rows(cut(1))}
     # Sheepie sells an upgrade (1,500) whose text is its own again: both are the game's.
     sheepie = rows["Sheepie"]
     assert sheepie["effectUpgraded"] == sheepie["effect"] == "All big bubbles in Alchemy count as equipped"

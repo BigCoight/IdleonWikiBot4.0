@@ -4,7 +4,13 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column as at
-from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric, Numeric
+from idleonwikibot.models._core.types import (
+    Count,
+    DisplayText,
+    MaybeNumeric,
+    Numeric,
+    spaced,
+)
 
 
 class Task(Model):
@@ -44,7 +50,13 @@ class Task(Model):
     targets: list[str] | None = None
 
     class Meta:
+        hide = ("position",)
         match_on = "name"
+
+    @property
+    def shown_description(self) -> str:
+        """The description as the board writes it, its edge spaces kept."""
+        return spaced(self.description)
 
     def render(self) -> str:
         return str(self.name)

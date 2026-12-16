@@ -37,12 +37,17 @@ from __future__ import annotations
 
 import math
 import re
+from collections.abc import Sequence
 from dataclasses import dataclass
 from decimal import Decimal
 from enum import StrEnum
+from fractions import Fraction
 from functools import cache
+from typing import Protocol, overload
 
+from idleonwikibot.core.extract.evaluate_values import js_round
 from idleonwikibot.core.wiki import template
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.overrides import load
 
 #: Where a field's path is joined in a changelog label, the same separator
@@ -188,11 +193,43 @@ def figure(value: object, digits: int = 10) -> str:
     return f"{Decimal(text):f}" if "e" in text else text
 
 
-def whole_or_float(value: object) -> int | float:
-    """A number as an int where it is whole, else as the float it is."""
-    number = float(value)  # type: ignore[arg-type]
-    return int(number) if number.is_integer() else number
 
+@overload
+def to_places(value: float, places: int) -> float: ...
+@overload
+def to_places(value: None, places: int) -> None: ...
+@overload
+def to_places(value: float | None, places: int) -> float | None: ...
+def to_places(value: float | None, places: int) -> float | None:
+    """A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's
+    rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None."""
+    return None if value is None else round(value, places)
+
+
+def nonzero(value: int) -> int | None:
+    """A count, or None where it is 0: a cell left empty where nothing is needed."""
+    return value if value else None
+
+
+def places_then_commas(value: float, places: int, whole_from: float) -> str:
+    """A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there:
+    ``2.01``, ``2,000,000``."""
+    return f"{value:.{places}f}" if value < whole_from else f"{value:,.0f}"
+
+
+class Labelled(Protocol):
+    """An amount with the label a page writes after it (``5`` ``STR``)."""
+
+    @property
+    def label(self) -> str: ...
+
+    @property
+    def amount(self) -> float: ...
+
+
+def signed_amounts(amounts: Sequence[Labelled]) -> str:
+    """Amounts with their labels, each signed: ``+5 STR, -1 AGI``."""
+    return ", ".join(f"{'+' if one.amount > 0 else ''}{whole_or_float(one.amount)} {one.label}" for one in amounts)
 
 def wrapped(repository: str, label: str, text: str) -> str:
     """One side of a changelog line, through the template its field takes.
@@ -277,6 +314,50 @@ def _ceiled(digits: str, dropped: int) -> Decimal:
 def exact(value: float) -> str:
     """An exact figure in full, with separators: a price the reader pays."""
     return f"{int(value):,}" if float(value).is_integer() else f"{value:,}"
+
+
+def price(value: Fraction) -> str:
+    """A price as a string a page formats exactly.
+
+    Whole above a hundred, two decimals below it. Kept as a string, as the spelunking shop's are: the largest is
+    past 1e60, which no float holds to the unit.
+    """
+    if value >= 100:  # noqa: PLR2004 -- a hundred: whole from here
+        return str(math.floor(value + Fraction(1, 2)))
+    cents = math.floor(value * 100 + Fraction(1, 2))
+    units, part = divmod(cents, 100)
+    return str(units) if part == 0 else f"{units}.{part:02d}"
+
+
+
+def multiplier(value: float) -> str:
+    """A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it.
+
+    Two decimals always, rounded half up as the game's ``Math.round`` is, a value past a million in ``M``: 2 is
+    ``2.00``, 1.3 is ``1.30``. The game's trailing ``#`` is dropped, as its screens drop it.
+    """
+    if value > 1e6:  # noqa: PLR2004 -- a million: written in M from here, as the game writes it
+        return f"{js_round(value / 1e6 * 100) / 100:.2f}M"
+    return f"{js_round(value * 100) / 100:.2f}"
+
+
+#: A figure in scientific notation, split into its lead digit, the rest and the exponent.
+_SCIENTIFIC = re.compile(r"^(?P<lead>\d)\.(?P<rest>\d+)e(?P<exponent>[-+]\d+)$")
+
+
+def chance_text(value: float | None) -> str:
+    """A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none."""
+    if value is None or value <= 0:
+        return "&mdash;"
+    found = _SCIENTIFIC.match(f"{value:.14e}")
+    if found is None:
+        raise ValueError(f"{value!r} is no figure")
+    lead, rest, exponent = found["lead"], found["rest"], int(found["exponent"])
+    if exponent >= 0:
+        text = re.sub(r"\.$", "", f"{value:.15f}".rstrip("0"))
+    else:
+        text = ("0." + "0" * (-exponent - 1) + lead + rest).rstrip("0")
+    return "{{Chancedisplay|" + text + "}}"
 
 
 def colour_code(red: int, green: int, blue: int) -> str:

@@ -74,7 +74,7 @@ class JellySlotSourceView(View[JellySlotSource]):
             talent = next((row for row in self.talents.as_list if row.position == at), None)
             if talent is None:
                 return None
-            return JellySlotSource(kind=one.kind, title=str(talent.name), how="levels", per=one.per, cap=one.cap)
+            return one.by_level(str(talent.name))
         if one.kind == "event shop":
             upgrade_bought = next((row for row in self.shop.as_list if row.index == at), None)
             if upgrade_bought is None:

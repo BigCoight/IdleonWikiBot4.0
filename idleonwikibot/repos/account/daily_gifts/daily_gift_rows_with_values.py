@@ -5,11 +5,12 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.rule_price import RULE_NAMED
 from idleonwikibot.models.account.daily_gifts.daily_gift_rows import (
-    DailyGiftBoxQuantity,
-    DailyGiftPlushieLevelCopies,
-    DailyGiftRewardChance,
+    DailyGiftBox,
+    DailyGiftPlushieLevel,
+    DailyGiftReward,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.account.daily_gifts.daily_gift_row_repos import (
     DailyGiftBoxRepo,
     DailyGiftPlushieLevelRepo,
@@ -25,7 +26,17 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
 )
 
 
-class DailyGiftRewardChances(Combined[DailyGiftRewardChance]):
+class DailyGiftRewardChancesRow(DailyGiftReward):
+    """A set's reward with its chance in a gift box, on a fresh account, and once the set's hat, cape
+    or nametag (at the copies the rule asks for) is owned."""
+
+    chance: float | None = None
+    chance_hat_owned: float | None = None
+    chance_cape_owned: float | None = None
+    chance_nametag_owned: float | None = None
+
+
+class DailyGiftRewardChances(Combined[DailyGiftRewardChancesRow]):
     """Each set's rewards with their chances."""
 
     primary = DailyGiftRewardRepo
@@ -35,14 +46,26 @@ class DailyGiftRewardChances(Combined[DailyGiftRewardChance]):
              Join(DailyGiftOddsNametagOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_nametag_owned"}))
 
 
-class DailyGiftBoxQuantities(Combined[DailyGiftBoxQuantity]):
+class DailyGiftBoxQuantitiesRow(DailyGiftBox):
+    """A box type with how many rewards it gives."""
+
+    quantity: float | None = None
+
+
+class DailyGiftBoxQuantities(Combined[DailyGiftBoxQuantitiesRow]):
     """Each box type with how many rewards it gives."""
 
     primary = DailyGiftBoxRepo
     joins = (Join(DailyGiftQuantityRepo, drop=RULE_NAMED, rename={"value": "quantity"}),)
 
 
-class DailyGiftPlushieLevelsCopies(Combined[DailyGiftPlushieLevelCopies]):
+class DailyGiftPlushieLevelsCopiesRow(DailyGiftPlushieLevel):
+    """A plushie level with the copies it needs."""
+
+    copies: float | None = None
+
+
+class DailyGiftPlushieLevelsCopies(Combined[DailyGiftPlushieLevelsCopiesRow]):
     """Each plushie level with the copies it needs."""
 
     primary = DailyGiftPlushieLevelRepo

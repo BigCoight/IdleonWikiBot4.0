@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
 from idleonwikibot.models._core.types import DisplayText, Numeric
@@ -51,3 +52,7 @@ class CoralReefUpgrade(Model):
 
     class Meta:
         width = 14
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A coral's text, each mark filled from the curve its screen fills it with."""
+        return BonusFace(text=text, marks=dict(self.mark_curves))

@@ -4,10 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_3.construction.salt_lick.salt_lick import SaltLick
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 
 

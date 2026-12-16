@@ -9,9 +9,11 @@ from typing import Any
 from idleonwikibot.core.wiki.curves import whole
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.effect_notes import armory_notes
+from idleonwikibot.core.wiki.numbers import price
 from idleonwikibot.core.wiki.rule_formula import CostRead, RuleCost
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.words import name_key
 from idleonwikibot.facts.world_6.royal_armory.armory_cost_rule import ARMORY_COST
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.models.world_6.royal_armory.armory_fills import ArmoryFills
@@ -30,7 +32,6 @@ from idleonwikibot.repos.world_6.royal_armory.outpost_command_rank_facts import 
     OutpostCommandRankFacts,
 )
 from idleonwikibot.repos.world_6.royal_armory.royal_armory_rules import RoyalArmoryRules
-from idleonwikibot.subjects._core.shared import name_key, price
 from idleonwikibot.subjects.world_6.royal_armory.fills import Shelves, filled
 
 #: The smallest max level the levelled-upgrade tables write for "no limit". The

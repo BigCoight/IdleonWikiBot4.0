@@ -6,8 +6,8 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.dungeons.dungeon_room import DungeonRoom
 from idleonwikibot.overrides.constants import pending, section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Positions of a `DungPlatforms` row the repository reads itself; the model
 #: binds the rest.

@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
+from idleonwikibot.models._core.term_row import KeyedById
 from idleonwikibot.models._core.types import DisplayText
 from idleonwikibot.models.talents.active_talent import ActiveTalent
 from idleonwikibot.models.talents.talent_detail import TalentDetail
 
 
-class Talent(Model):
+class Talent(Model, KeyedById):
     """A talent: its own row, its attack move, and its enhancement.
 
     **Three tables describe a talent and they key it three different ways** --
@@ -66,3 +68,13 @@ class Talent(Model):
 
     def render(self) -> str:
         return self.name
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A talent's curve, and the second its `}` reads."""
+        return BonusFace(name=str(self.name), text=text, curve=counted(self.detail.bonus_curve),
+                         second_curve=counted(self.detail.second_curve))
+
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the talent: its description."""
+        return str(self.detail.description)

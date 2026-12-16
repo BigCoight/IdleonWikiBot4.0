@@ -6,8 +6,8 @@ from idleonwikibot.models.world_3.construction.shrines.construction_shrine impor
     ConstructionShrine,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ConstructionShrineRepo(Repository[ConstructionShrine]):

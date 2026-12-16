@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class BellMethod(Model):
+class BellMethod(Model, WordsInDescription, KeyedByIndex):
     """A Bell improvement method: what it raises, and what it costs.
 
     Three `HolesInfo` entries by position: the text (`[60]`), the base cost

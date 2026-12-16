@@ -6,7 +6,7 @@ import hashlib
 from pathlib import Path
 
 from idleonwikibot.core.text import words
-from idleonwikibot.core.wiki.picture_index import game_hashes
+from idleonwikibot.core.wiki.asset_files import game_hashes
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models.general.maps.map_station import MapStation
 from idleonwikibot.repos.general.maps.map_station_repo import MapStationRepo
@@ -39,7 +39,9 @@ def test_a_mouse_tested_picture_is_a_station(cut_source: Source) -> None:
 
 
 def test_scenery_animations_are_game_pictures_by_name(tmp_path: Path) -> None:
-    (tmp_path / "Scenery" / "Sprites" / "Scenery3").mkdir(parents=True)
-    (tmp_path / "Scenery" / "Sprites" / "Scenery3" / "Hatrack.gif").write_bytes(b"rack")
-    (tmp_path / "_index.json").write_text('{"written": {}}', encoding="utf-8")
-    assert game_hashes(tmp_path) == {"scenery/Hatrack": hashlib.sha1(b"rack").hexdigest()}
+    images = tmp_path / "1.00" / "images"
+    (images / "Scenery" / "Sprites" / "Scenery3").mkdir(parents=True)
+    (images / "Scenery" / "Sprites" / "Scenery3" / "Hatrack.gif").write_bytes(b"rack")
+    (images / "_index.json").write_text('{"written": {}}', encoding="utf-8")
+    rack = hashlib.sha1(b"rack").hexdigest()
+    assert game_hashes("1.00", tmp_path) == {"scenery/Hatrack": rack, "scenery/Scenery3/Hatrack": rack}

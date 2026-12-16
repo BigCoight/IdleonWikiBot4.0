@@ -8,9 +8,9 @@ from idleonwikibot.models.world_7.coral_reef.dancing_coral.dancing_coral_upgrade
 )
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `Spelunky` holding the upgrades, in step. The game's own
 #: logic annotates the first `DancingCoralCOST` and the third

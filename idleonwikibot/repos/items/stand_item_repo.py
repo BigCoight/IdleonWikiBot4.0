@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from abc import abstractmethod
-from dataclasses import dataclass
+from typing import Protocol
 
 from idleonwikibot.models._core.definition import (
     NO_BONUS,
@@ -24,17 +24,21 @@ STATS = {"Weapon_Power": "weapon_power", "STR": "strength", "AGI": "agility",
          "WIS": "wisdom", "LUK": "luck", "Defence": "defence"}
 
 
-@dataclass(frozen=True, slots=True)
-class Stand:
-    """What a stand's code says it takes: an item of ``kind`` (``typeGen``), of ``item_type`` (``Type``)
-    (as the item table names it) where the code asks one, whose craft level is not ``uncraftable``; ``stats`` are what each gives,
-    and ``auto_skipped`` the item it does not take on its own from the found list."""
+class Stand(Protocol):
+    """What a stand's code says it takes (its rules record): an item of ``kind`` (``typeGen``), of ``item_type``
+    (``Type``, as the item table names it) where the code asks one, whose craft level is not ``uncraftable``;
+    ``stats`` are what each gives, and ``auto_skipped`` the item it does not take on its own from the found list."""
 
-    kind: str
-    uncraftable: int
-    stats: list[str]
-    item_type: str | None = None
-    auto_skipped: str | None = None
+    @property
+    def kind(self) -> str: ...
+    @property
+    def uncraftable(self) -> int: ...
+    @property
+    def stats(self) -> list[str]: ...
+    @property
+    def item_type(self) -> str | None: ...
+    @property
+    def auto_skipped(self) -> str | None: ...
 
 
 class StandItemRepo(Repository[StandItem]):
@@ -68,15 +72,6 @@ class StandItemRepo(Repository[StandItem]):
 
 
 def _item(name: str, equip: EquipBlock, *, auto: bool) -> StandItem:
-    first, second = equip.uq1_text != NO_BONUS, equip.uq2_text != NO_BONUS
-    slots = [StandBonus(bonus=equip.uq1_text, value=equip.uq1_value, words=bonus_words(equip.uq1_text))] if first else []
-    if second:
-        slots.append(StandBonus(bonus=equip.uq2_text, value=equip.uq2_value, words=bonus_words(equip.uq2_text)))
-    return StandItem(
-        item=ItemId(name),
-        weapon_power=equip.weapon_power, strength=equip.strength, agility=equip.agility,
-        wisdom=equip.wisdom, luck=equip.luck, defence=equip.defence,
-        bonus1_value=slots[0].value if first else None, bonus1_words=slots[0].words if first else None,
-        bonus2_value=slots[-1].value if second else None, bonus2_words=slots[-1].words if second else None,
-        bonuses=slots, auto_deposit=auto,
-    )
+    bonuses = [StandBonus(bonus=text, value=value, words=bonus_words(text))
+               for text, value in ((equip.uq1_text, equip.uq1_value), (equip.uq2_text, equip.uq2_value)) if text != NO_BONUS]
+    return StandItem(item=ItemId(name), equip=equip, bonuses=bonuses, auto_deposit=auto)

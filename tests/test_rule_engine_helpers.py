@@ -9,11 +9,11 @@ from pydantic import BaseModel
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.core.logic.new_account import build_profile
 from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
     GameValue,
-    build_profile,
 )
 from idleonwikibot.facts._core.rules import RuleCalls, Rules
 from idleonwikibot.facts.plumbing.rules.rule_calls import CalledRules

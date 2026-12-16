@@ -8,9 +8,9 @@ from idleonwikibot.models._core.plain_values import Figures, TextRows
 from idleonwikibot.models.cards.card_drop_chance import CardDropChance
 from idleonwikibot.overrides.constants import bot_parameter, section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.cards.card_repo import CardRepo
 from idleonwikibot.repos.enemies.monster_drop_repo import MonsterDropRepo
 
@@ -45,8 +45,8 @@ class CardDropChanceRepo(Repository[CardDropChance]):
     for the source rows that draw a dungeon.
     """
 
-    pools = KeyedSection(TextRows, "FishPools")
-    mobs = KeyedSection(Figures, "DungMobs")
+    pools = Section(TextRows, "FishPools", keyed=True)
+    mobs = Section(Figures, "DungMobs", keyed=True)
     place = Place("Cards")
     ts_keyed = True
     names_from = NameSource.ITEM

@@ -4,10 +4,11 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.term_row import WordsInBonus
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
-class SailingCaptainBonus(Model):
+class SailingCaptainBonus(Model, WordsInBonus):
     """One CaptainBonus row."""
 
     min: Count = column(0)

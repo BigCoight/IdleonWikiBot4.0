@@ -19,8 +19,8 @@ from idleonwikibot.models.world_7.spelunking.spelunking_lore.chapter import (
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.overrides.constants.world_7.spelunking import PAGES_COLUMN
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.items.item_detail_repo import ItemDetailRepo
 
 #: The column :attr:`SpelunkingChapterBonus.required_pages` reads, which the
