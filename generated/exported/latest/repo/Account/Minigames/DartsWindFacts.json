@@ -89,42 +89,6 @@
     "directionLow": 300,
     "directionHigh": 402
   },
-  "66": {
-    "hits": 66,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 12,
-    "speedHigh": 19,
-    "directionLow": 300,
-    "directionHigh": 400
-  },
-  "72": {
-    "hits": 72,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 12,
-    "speedHigh": 20,
-    "directionLow": 300,
-    "directionHigh": 398
-  },
-  "78": {
-    "hits": 78,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 12,
-    "speedHigh": 20,
-    "directionLow": 300,
-    "directionHigh": 397
-  },
-  "84": {
-    "hits": 84,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 13,
-    "speedHigh": 21,
-    "directionLow": 300,
-    "directionHigh": 395
-  },
   "90": {
     "hits": 90,
     "every": 6,
@@ -133,42 +97,6 @@
     "speedHigh": 21,
     "directionLow": 300,
     "directionHigh": 394
-  },
-  "96": {
-    "hits": 96,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 13,
-    "speedHigh": 22,
-    "directionLow": 300,
-    "directionHigh": 393
-  },
-  "102": {
-    "hits": 102,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 13,
-    "speedHigh": 22,
-    "directionLow": 300,
-    "directionHigh": 392
-  },
-  "108": {
-    "hits": 108,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 14,
-    "speedHigh": 22,
-    "directionLow": 300,
-    "directionHigh": 391
-  },
-  "114": {
-    "hits": 114,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 14,
-    "speedHigh": 23,
-    "directionLow": 300,
-    "directionHigh": 390
   },
   "120": {
     "hits": 120,
@@ -179,87 +107,6 @@
     "directionLow": 300,
     "directionHigh": 390
   },
-  "126": {
-    "hits": 126,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 14,
-    "speedHigh": 23,
-    "directionLow": 300,
-    "directionHigh": 389
-  },
-  "132": {
-    "hits": 132,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 14,
-    "speedHigh": 24,
-    "directionLow": 300,
-    "directionHigh": 388
-  },
-  "138": {
-    "hits": 138,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 14,
-    "speedHigh": 24,
-    "directionLow": 300,
-    "directionHigh": 387
-  },
-  "144": {
-    "hits": 144,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 24,
-    "directionLow": 300,
-    "directionHigh": 387
-  },
-  "150": {
-    "hits": 150,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 24,
-    "directionLow": 300,
-    "directionHigh": 386
-  },
-  "156": {
-    "hits": 156,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 24,
-    "directionLow": 300,
-    "directionHigh": 386
-  },
-  "162": {
-    "hits": 162,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 25,
-    "directionLow": 300,
-    "directionHigh": 385
-  },
-  "168": {
-    "hits": 168,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 25,
-    "directionLow": 300,
-    "directionHigh": 385
-  },
-  "174": {
-    "hits": 174,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 25,
-    "directionLow": 300,
-    "directionHigh": 384
-  },
   "180": {
     "hits": 180,
     "every": 6,
@@ -269,87 +116,6 @@
     "directionLow": 300,
     "directionHigh": 384
   },
-  "186": {
-    "hits": 186,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 25,
-    "directionLow": 300,
-    "directionHigh": 384
-  },
-  "192": {
-    "hits": 192,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 25,
-    "directionLow": 300,
-    "directionHigh": 383
-  },
-  "198": {
-    "hits": 198,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 15,
-    "speedHigh": 25,
-    "directionLow": 300,
-    "directionHigh": 383
-  },
-  "204": {
-    "hits": 204,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 383
-  },
-  "210": {
-    "hits": 210,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 382
-  },
-  "216": {
-    "hits": 216,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 382
-  },
-  "222": {
-    "hits": 222,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 382
-  },
-  "228": {
-    "hits": 228,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 381
-  },
-  "234": {
-    "hits": 234,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 381
-  },
   "240": {
     "hits": 240,
     "every": 6,
@@ -358,87 +124,6 @@
     "speedHigh": 26,
     "directionLow": 300,
     "directionHigh": 381
-  },
-  "246": {
-    "hits": 246,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 381
-  },
-  "252": {
-    "hits": 252,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 380
-  },
-  "258": {
-    "hits": 258,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 26,
-    "directionLow": 300,
-    "directionHigh": 380
-  },
-  "264": {
-    "hits": 264,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 27,
-    "directionLow": 300,
-    "directionHigh": 380
-  },
-  "270": {
-    "hits": 270,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 27,
-    "directionLow": 300,
-    "directionHigh": 380
-  },
-  "276": {
-    "hits": 276,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 27,
-    "directionLow": 300,
-    "directionHigh": 380
-  },
-  "282": {
-    "hits": 282,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 27,
-    "directionLow": 300,
-    "directionHigh": 379
-  },
-  "288": {
-    "hits": 288,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 27,
-    "directionLow": 300,
-    "directionHigh": 379
-  },
-  "294": {
-    "hits": 294,
-    "every": 6,
-    "newWindChance": 0.6,
-    "speedLow": 16,
-    "speedHigh": 27,
-    "directionLow": 300,
-    "directionHigh": 379
   },
   "300": {
     "hits": 300,

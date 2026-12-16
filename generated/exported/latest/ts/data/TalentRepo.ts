@@ -1334,7 +1334,7 @@ export const initTalentRepo = () => {
                 "secondCurve": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Lucky Charms also gives you Skill EXP equal to the Class EXP that LUK gives you, which is }%"),
+            "enhancement": new GameText("Lucky_Charms_also_gives_you_Skill_EXP_equal_to_the_Class_EXP_that_LUK_gives_you,_which_is_}%"),
             "libraryBook": true,
             "usableInDungeons": undefined
         }),
@@ -1609,7 +1609,7 @@ export const initTalentRepo = () => {
                 "secondCurve": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Left Hand of Learning also applies for you, and gives double its bonus to you specifically."),
+            "enhancement": new GameText("Left_Hand_of_Learning_also_applies_for_you,_and_gives_double_its_bonus_to_you_specifically."),
             "libraryBook": true,
             "usableInDungeons": undefined
         }),
@@ -1641,7 +1641,7 @@ export const initTalentRepo = () => {
                 "secondCurve": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Right Hand of Action also applies for you, and gives double its bonus to you specifically."),
+            "enhancement": new GameText("Right_Hand_of_Action_also_applies_for_you,_and_gives_double_its_bonus_to_you_specifically."),
             "libraryBook": true,
             "usableInDungeons": undefined
         }),
@@ -2726,7 +2726,7 @@ export const initTalentRepo = () => {
                 "secondCurve": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Sleepin on the Job also counts for Skilling AFK Gains rate, as opposed to just Fighting AFK Gains."),
+            "enhancement": new GameText("Sleepin_on_the_Job_also_counts_for_Skilling_AFK_Gains_rate,_as_opposed_to_just_Fighting_AFK_Gains."),
             "libraryBook": false,
             "usableInDungeons": undefined
         }),
@@ -5246,7 +5246,7 @@ export const initTalentRepo = () => {
                 }
             },
             "active": undefined,
-            "enhancement": new GameText("Apocalypse Chow now has 'Super Chows' at 100M Blood Berserker kills. Each one gives 1.1x cooking spd on all characters. {"),
+            "enhancement": new GameText("Apocalypse_Chow_now_has_'Super_Chows'_at_100M_Blood_Berserker_kills._Each_one_gives_1.1x_cooking_spd_on_all_characters._{"),
             "libraryBook": true,
             "usableInDungeons": undefined
         }),
@@ -5671,7 +5671,7 @@ export const initTalentRepo = () => {
                 "afkType": "line",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("Knightly Disciple lasts 20 sec longer than normal."),
+            "enhancement": new GameText("Knightly_Disciple_lasts_20_sec_longer_than_normal."),
             "libraryBook": true,
             "usableInDungeons": true
         }),
@@ -10335,7 +10335,7 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("Plunderous mobs spawn twice as often. Also, if your flag has more than 100 coins, you get a guaranteed Plunder Mob at the cost of 25 coins."),
+            "enhancement": new GameText("Plunderous_mobs_spawn_twice_as_often._Also,_if_your_flag_has_more_than_100_coins,_you_get_a_guaranteed_Plunder_Mob_at_the_cost_of_25_coins."),
             "libraryBook": true,
             "usableInDungeons": false
         }),
@@ -11350,7 +11350,7 @@ export const initTalentRepo = () => {
                 "afkType": "buff",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("+25 Max to whale summons, and +500px range. Also, all Beast Master kills have a 50% chance to reduce incubator time by 3 sec."),
+            "enhancement": new GameText("+25_Max_to_whale_summons,_and_+500px_range._Also,_all_Beast_Master_kills_have_a_50%_chance_to_reduce_incubator_time_by_3_sec."),
             "libraryBook": true,
             "usableInDungeons": true
         }),
@@ -15491,7 +15491,7 @@ export const initTalentRepo = () => {
                 "afkType": "auto",
                 "afkActivity": 0
             },
-            "enhancement": new GameText("Radiant Chainbolt loses less dmg every bounce. More specifically, it does 15% less dmg per bounce instead of 25% less per bounce."),
+            "enhancement": new GameText("Radiant_Chainbolt_loses_less_dmg_every_bounce._More_specifically,_it_does_15%_less_dmg_per_bounce_instead_of_25%_less_per_bounce."),
             "libraryBook": true,
             "usableInDungeons": true
         }),
@@ -16591,7 +16591,7 @@ export const initTalentRepo = () => {
                 "secondCurve": undefined
             },
             "active": undefined,
-            "enhancement": new GameText("Green Tube now boosts 'All Skill Exp' instead of just Lab Exp for all players to the left."),
+            "enhancement": new GameText("Green_Tube_now_boosts_'All_Skill_Exp'_instead_of_just_Lab_Exp_for_all_players_to_the_left."),
             "libraryBook": true,
             "usableInDungeons": undefined
         }),

@@ -2,6 +2,7 @@ import { SlotComparisonEnum } from '../enum/slotComparisonEnum';
 import { AccountSettingModel } from '../model/accountSettingModel';
 import { AccountTestModel } from '../model/accountTestModel';
 import { CardPackOutcomeModel } from '../model/cardPackOutcomeModel';
+import { CardTestModel } from '../model/cardTestModel';
 import { RollRangeModel } from '../model/rollRangeModel';
 
 export class CardPackOutcomeBase { constructor(public index: number, public data: CardPackOutcomeModel) { } }
@@ -49,6 +50,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -92,6 +94,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -135,6 +138,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -180,6 +184,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -225,6 +230,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -270,6 +276,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -312,6 +319,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -354,6 +362,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -396,6 +405,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -438,6 +448,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -480,6 +491,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -522,6 +534,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -564,6 +577,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -606,6 +620,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -648,6 +663,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -694,6 +710,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -740,6 +773,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -786,6 +836,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -832,6 +899,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -878,6 +962,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -924,6 +1025,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -970,6 +1088,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1016,6 +1151,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1062,6 +1214,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1108,6 +1277,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1154,6 +1340,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1200,6 +1403,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "wolfB",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1245,6 +1465,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1290,6 +1522,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1335,6 +1579,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1380,6 +1636,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1425,6 +1693,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1470,6 +1750,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1515,6 +1807,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1560,6 +1864,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1605,6 +1921,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "wolfA",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1649,6 +1977,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1693,6 +2028,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1737,6 +2079,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1781,6 +2130,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1825,6 +2181,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1869,6 +2232,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1913,6 +2283,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -1957,6 +2334,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -2001,6 +2385,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "wolfC",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack1",
             "passes": 3
@@ -2043,6 +2434,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2085,6 +2477,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2127,6 +2520,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2169,6 +2563,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2213,6 +2608,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2257,6 +2653,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2301,6 +2698,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2345,6 +2743,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2391,6 +2790,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2437,6 +2837,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2483,6 +2884,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2529,6 +2931,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2573,6 +2976,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2617,6 +3021,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2661,6 +3066,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2705,6 +3111,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2752,6 +3159,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2799,6 +3207,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2846,6 +3255,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2893,6 +3303,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2935,6 +3346,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -2977,6 +3389,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3019,6 +3432,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3061,6 +3475,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3103,6 +3518,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3145,6 +3561,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3187,6 +3604,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3229,6 +3647,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3275,6 +3694,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3321,6 +3757,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3367,6 +3820,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3413,6 +3883,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3459,6 +3946,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3505,6 +4009,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3551,6 +4072,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3597,6 +4135,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3643,6 +4198,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3689,6 +4261,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3735,6 +4324,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3781,6 +4387,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3827,6 +4450,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3873,6 +4513,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3919,6 +4576,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -3965,6 +4639,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4011,6 +4702,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4057,6 +4765,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4103,6 +4828,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4149,6 +4891,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4195,6 +4954,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4241,6 +5017,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4287,6 +5080,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4333,6 +5143,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4380,6 +5207,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4427,6 +5271,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4474,6 +5335,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4521,6 +5399,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4568,6 +5463,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4615,6 +5527,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4662,6 +5591,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4709,6 +5655,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4756,6 +5719,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4803,6 +5783,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4850,6 +5847,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4897,6 +5911,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4944,6 +5975,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -4991,6 +6039,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5038,6 +6103,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5085,6 +6167,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss2B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5130,6 +6229,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5175,6 +6286,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5220,6 +6343,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5265,6 +6400,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5310,6 +6457,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5355,6 +6514,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5400,6 +6571,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5445,6 +6628,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5490,6 +6685,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5535,6 +6742,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5580,6 +6799,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5625,6 +6856,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5670,6 +6913,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5715,6 +6970,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5760,6 +7027,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5805,6 +7084,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5850,6 +7141,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5895,6 +7198,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5940,6 +7255,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -5985,6 +7312,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6031,6 +7370,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6077,6 +7428,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6123,6 +7486,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6169,6 +7544,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6215,6 +7602,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6261,6 +7660,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6307,6 +7718,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6353,6 +7776,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6399,6 +7834,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6445,6 +7892,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6491,6 +7950,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6537,6 +8008,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6583,6 +8066,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6629,6 +8124,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6675,6 +8182,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6721,6 +8240,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss2A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6765,6 +8296,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6809,6 +8347,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6853,6 +8398,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6897,6 +8449,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6941,6 +8500,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -6985,6 +8551,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7029,6 +8602,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7073,6 +8653,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7117,6 +8704,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7161,6 +8755,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7205,6 +8806,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7249,6 +8857,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7293,6 +8908,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7337,6 +8959,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7381,6 +9010,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7425,6 +9061,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7469,6 +9112,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7513,6 +9163,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7557,6 +9214,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7601,6 +9265,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7646,6 +9317,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7691,6 +9369,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7736,6 +9421,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7781,6 +9473,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7826,6 +9525,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7871,6 +9577,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7916,6 +9629,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -7961,6 +9681,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8006,6 +9733,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8051,6 +9785,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8096,6 +9837,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8141,6 +9889,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8186,6 +9941,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8231,6 +9993,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8276,6 +10045,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8321,6 +10097,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss2C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack2",
             "passes": 4
@@ -8365,6 +10148,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8409,6 +10193,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8453,6 +10238,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8497,6 +10283,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8541,6 +10328,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8585,6 +10373,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8629,6 +10418,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8673,6 +10463,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8717,6 +10508,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8762,6 +10554,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8807,6 +10600,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8852,6 +10646,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8897,6 +10692,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8942,6 +10738,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -8987,6 +10784,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9031,6 +10829,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9075,6 +10874,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9119,6 +10919,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9166,6 +10967,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9213,6 +11031,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9260,6 +11095,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9307,6 +11159,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9354,6 +11223,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9401,6 +11287,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9448,6 +11351,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9495,6 +11415,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9542,6 +11479,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9589,6 +11543,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9636,6 +11607,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9683,6 +11671,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9730,6 +11735,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9777,6 +11799,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9824,6 +11863,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9871,6 +11927,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9918,6 +11991,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -9965,6 +12055,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10012,6 +12119,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10059,6 +12183,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10106,6 +12247,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10153,6 +12311,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10200,6 +12375,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10247,6 +12439,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10294,6 +12503,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10341,6 +12567,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10388,6 +12631,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10435,6 +12695,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10482,6 +12759,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10529,6 +12823,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10576,6 +12887,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10623,6 +12951,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10670,6 +13015,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10717,6 +13079,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10764,6 +13143,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10811,6 +13207,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10858,6 +13271,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10905,6 +13335,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10952,6 +13399,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -10999,6 +13463,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11046,6 +13527,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11093,6 +13591,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11140,6 +13655,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11187,6 +13719,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11234,6 +13783,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11281,6 +13847,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11328,6 +13911,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11375,6 +13975,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11422,6 +14039,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11469,6 +14103,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11516,6 +14167,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11562,6 +14230,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11608,6 +14288,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11654,6 +14346,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11700,6 +14404,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11746,6 +14462,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11792,6 +14520,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11838,6 +14578,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11884,6 +14636,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11930,6 +14694,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -11976,6 +14752,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12022,6 +14810,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12068,6 +14868,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12114,6 +14926,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12160,6 +14984,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12206,6 +15042,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12252,6 +15100,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12298,6 +15158,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12344,6 +15216,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12390,6 +15274,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12436,6 +15332,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12482,6 +15390,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12528,6 +15448,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12574,6 +15506,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12620,6 +15564,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12666,6 +15622,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12712,6 +15680,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12758,6 +15738,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12804,6 +15796,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12850,6 +15854,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12896,6 +15912,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12942,6 +15970,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -12988,6 +16028,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13034,6 +16086,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13080,6 +16144,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13126,6 +16202,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13172,6 +16260,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13218,6 +16318,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13264,6 +16376,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13310,6 +16434,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13356,6 +16492,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13402,6 +16550,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13448,6 +16608,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13494,6 +16666,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13540,6 +16724,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13586,6 +16782,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13632,6 +16840,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13678,6 +16898,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13724,6 +16956,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13769,6 +17013,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13814,6 +17065,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13859,6 +17117,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13904,6 +17169,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13949,6 +17221,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -13994,6 +17273,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14039,6 +17325,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14084,6 +17377,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14129,6 +17429,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14174,6 +17481,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14219,6 +17533,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14264,6 +17585,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14309,6 +17637,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14354,6 +17689,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14399,6 +17741,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14444,6 +17793,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14489,6 +17845,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14534,6 +17897,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14579,6 +17949,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14624,6 +18001,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14669,6 +18053,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14714,6 +18105,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14759,6 +18157,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14804,6 +18209,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14849,6 +18261,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14894,6 +18313,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14939,6 +18365,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -14984,6 +18417,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15029,6 +18469,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15074,6 +18521,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15119,6 +18573,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15164,6 +18625,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15209,6 +18677,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15254,6 +18729,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15299,6 +18781,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15344,6 +18833,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15389,6 +18885,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15434,6 +18937,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15479,6 +18989,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15524,6 +19041,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15569,6 +19093,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15614,6 +19145,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15659,6 +19197,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15704,6 +19249,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15749,6 +19301,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15794,6 +19353,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15839,6 +19405,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15884,6 +19457,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15926,6 +19506,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -15968,6 +19549,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16010,6 +19592,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16056,6 +19639,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16102,6 +19702,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16148,6 +19765,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16194,6 +19828,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16240,6 +19891,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16286,6 +19954,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16332,6 +20017,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16378,6 +20080,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16424,6 +20143,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16470,6 +20206,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16516,6 +20269,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16562,6 +20332,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16608,6 +20395,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16654,6 +20458,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16700,6 +20521,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16746,6 +20584,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16792,6 +20647,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16838,6 +20710,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16884,6 +20773,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16930,6 +20836,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -16976,6 +20899,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17022,6 +20962,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17068,6 +21025,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17114,6 +21088,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17160,6 +21151,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17206,6 +21214,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17252,6 +21277,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17298,6 +21340,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17344,6 +21403,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17390,6 +21466,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17436,6 +21529,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17482,6 +21592,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17528,6 +21655,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17574,6 +21718,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17620,6 +21781,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17666,6 +21844,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17712,6 +21907,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17758,6 +21970,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17804,6 +22033,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17850,6 +22096,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17896,6 +22159,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17942,6 +22222,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -17988,6 +22285,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18034,6 +22348,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18080,6 +22411,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18126,6 +22474,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18172,6 +22537,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18218,6 +22600,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18264,6 +22663,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18310,6 +22726,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18356,6 +22789,23 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.Above,
+                    "level": 2
+                },
+                {
+                    "card": "Boss3B",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18401,6 +22851,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18446,6 +22908,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18491,6 +22965,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18536,6 +23022,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18581,6 +23079,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18626,6 +23136,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18671,6 +23193,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18716,6 +23250,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18761,6 +23307,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18806,6 +23364,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18851,6 +23421,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18896,6 +23478,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18941,6 +23535,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -18986,6 +23592,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19031,6 +23649,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19076,6 +23706,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19121,6 +23763,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19166,6 +23820,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19211,6 +23877,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19256,6 +23934,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19301,6 +23991,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19346,6 +24048,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19391,6 +24105,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19436,6 +24162,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19481,6 +24219,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19526,6 +24276,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19571,6 +24333,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19616,6 +24390,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19661,6 +24447,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19706,6 +24504,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19751,6 +24561,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19796,6 +24618,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19841,6 +24675,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19886,6 +24732,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19931,6 +24789,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -19976,6 +24846,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20021,6 +24903,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20066,6 +24960,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20111,6 +25017,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20156,6 +25074,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20201,6 +25131,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20246,6 +25188,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20291,6 +25245,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20336,6 +25302,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20381,6 +25359,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20426,6 +25416,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20471,6 +25473,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20516,6 +25530,18 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 4
+                },
+                {
+                    "card": "Boss3A",
+                    "comparison": SlotComparisonEnum.AtMost,
+                    "level": 2
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20560,6 +25586,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20604,6 +25637,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20648,6 +25688,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20692,6 +25739,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20736,6 +25790,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20780,6 +25841,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20824,6 +25892,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20868,6 +25943,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20912,6 +25994,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -20956,6 +26045,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21000,6 +26096,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21044,6 +26147,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21088,6 +26198,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21132,6 +26249,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21176,6 +26300,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21220,6 +26351,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21264,6 +26402,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21308,6 +26453,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21352,6 +26504,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21396,6 +26555,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21440,6 +26606,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21484,6 +26657,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21528,6 +26708,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21572,6 +26759,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21616,6 +26810,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21660,6 +26861,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21704,6 +26912,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21748,6 +26963,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21792,6 +27014,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21836,6 +27065,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21880,6 +27116,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21924,6 +27167,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -21968,6 +27218,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22012,6 +27269,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22056,6 +27320,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22100,6 +27371,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22144,6 +27422,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22188,6 +27473,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22232,6 +27524,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22276,6 +27575,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22320,6 +27626,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22364,6 +27677,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22408,6 +27728,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22452,6 +27779,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22496,6 +27830,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22540,6 +27881,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22584,6 +27932,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22628,6 +27983,13 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [
+                {
+                    "card": "Boss3C",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 4
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack3",
             "passes": 4
@@ -22673,6 +28035,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22718,6 +28081,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22763,6 +28127,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22808,6 +28173,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22853,6 +28219,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22898,6 +28265,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22943,6 +28311,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -22988,6 +28357,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23033,6 +28403,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23078,6 +28449,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23123,6 +28495,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23168,6 +28541,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23213,6 +28587,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23258,6 +28633,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23303,6 +28679,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23348,6 +28725,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23393,6 +28771,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23438,6 +28817,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23483,6 +28863,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23528,6 +28909,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23573,6 +28955,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23618,6 +29001,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23663,6 +29047,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23708,6 +29093,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23760,6 +29146,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -23816,6 +29209,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23868,6 +29268,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -23924,6 +29331,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -23976,6 +29390,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24032,6 +29453,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24084,6 +29512,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24140,6 +29575,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24192,6 +29634,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24248,6 +29697,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24300,6 +29756,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24356,6 +29819,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24408,6 +29878,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24464,6 +29941,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24516,6 +30000,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24572,6 +30063,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24624,6 +30122,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24680,6 +30185,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24732,6 +30244,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -24788,6 +30307,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGR4",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24841,6 +30367,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24894,6 +30421,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -24947,6 +30475,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25000,6 +30529,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25053,6 +30583,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25106,6 +30637,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25159,6 +30691,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25212,6 +30745,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25265,6 +30799,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25318,6 +30853,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25371,6 +30907,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25424,6 +30961,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25477,6 +31015,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25530,6 +31069,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25583,6 +31123,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25636,6 +31177,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25682,6 +31224,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25728,6 +31271,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25774,6 +31318,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25820,6 +31365,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25866,6 +31412,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25912,6 +31459,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -25958,6 +31506,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26004,6 +31553,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26050,6 +31600,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26096,6 +31647,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26142,6 +31694,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26188,6 +31741,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26234,6 +31788,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26280,6 +31835,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26326,6 +31882,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26372,6 +31929,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26416,6 +31974,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26460,6 +32019,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26504,6 +32064,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26548,6 +32109,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26592,6 +32154,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26636,6 +32199,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26680,6 +32244,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26724,6 +32289,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26768,6 +32334,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26812,6 +32379,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26856,6 +32424,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26900,6 +32469,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26944,6 +32514,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -26988,6 +32559,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27032,6 +32604,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27076,6 +32649,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27120,6 +32694,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27164,6 +32739,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27208,6 +32784,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27252,6 +32829,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27296,6 +32874,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27340,6 +32919,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27384,6 +32964,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27428,6 +33009,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27479,6 +33061,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -27534,6 +33123,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27585,6 +33181,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -27640,6 +33243,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27691,6 +33301,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -27746,6 +33363,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27797,6 +33421,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -27852,6 +33483,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -27903,6 +33541,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -27958,6 +33603,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28009,6 +33661,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28064,6 +33723,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28115,6 +33781,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28170,6 +33843,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28221,6 +33901,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28276,6 +33963,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28327,6 +34021,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28382,6 +34083,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28433,6 +34141,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28488,6 +34203,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28539,6 +34261,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28594,6 +34323,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28645,6 +34381,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28700,6 +34443,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28751,6 +34501,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28806,6 +34563,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28857,6 +34621,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -28912,6 +34683,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -28963,6 +34741,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -29018,6 +34803,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29069,6 +34861,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -29124,6 +34923,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29176,6 +34982,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29228,6 +35035,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29280,6 +35088,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29332,6 +35141,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29384,6 +35194,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29436,6 +35247,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29488,6 +35300,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29540,6 +35353,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29592,6 +35406,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29644,6 +35459,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29696,6 +35512,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29748,6 +35565,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29800,6 +35618,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29852,6 +35671,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29904,6 +35724,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -29956,6 +35777,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30008,6 +35830,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30060,6 +35883,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30112,6 +35936,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30164,6 +35989,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30216,6 +36042,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30268,6 +36095,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30320,6 +36148,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30372,6 +36201,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30424,6 +36254,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30476,6 +36307,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30528,6 +36360,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30580,6 +36413,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30625,6 +36459,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30670,6 +36505,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30715,6 +36551,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30760,6 +36597,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30805,6 +36643,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30850,6 +36689,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30895,6 +36735,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30940,6 +36781,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -30985,6 +36827,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31030,6 +36873,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31075,6 +36919,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31120,6 +36965,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31165,6 +37011,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31210,6 +37057,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31255,6 +37103,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31300,6 +37149,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31345,6 +37195,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31390,6 +37241,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31435,6 +37287,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31480,6 +37333,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31525,6 +37379,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31570,6 +37425,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31615,6 +37471,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31660,6 +37517,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31705,6 +37563,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31750,6 +37609,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31795,6 +37655,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31840,6 +37701,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31882,6 +37744,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31924,6 +37787,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -31966,6 +37830,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32008,6 +37873,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32050,6 +37916,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32092,6 +37959,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32134,6 +38002,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32176,6 +38045,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32218,6 +38088,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32260,6 +38131,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32302,6 +38174,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32344,6 +38217,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32386,6 +38260,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32428,6 +38303,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32470,6 +38346,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32512,6 +38389,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32554,6 +38432,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32596,6 +38475,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32638,6 +38518,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32680,6 +38561,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32722,6 +38604,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32764,6 +38647,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32806,6 +38690,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32848,6 +38733,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -32898,6 +38784,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -32952,6 +38845,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33002,6 +38902,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33056,6 +38963,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.Below,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33106,6 +39020,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33160,6 +39081,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33210,6 +39138,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33264,6 +39199,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33314,6 +39256,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33368,6 +39317,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33418,6 +39374,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33472,6 +39435,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33522,6 +39492,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33576,6 +39553,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33626,6 +39610,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33680,6 +39671,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33730,6 +39728,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33784,6 +39789,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33834,6 +39846,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33888,6 +39907,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -33938,6 +39964,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -33992,6 +40025,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34042,6 +40082,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -34096,6 +40143,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34146,6 +40200,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -34200,6 +40261,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34250,6 +40318,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -34304,6 +40379,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34354,6 +40436,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -34408,6 +40497,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34458,6 +40554,13 @@ export const initCardPackFacts = () => {
                     "slot": 71,
                     "comparison": SlotComparisonEnum.Above,
                     "value": 10000
+                }
+            ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
                 }
             ],
             "accountSettings": [],
@@ -34512,6 +40615,13 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [
+                {
+                    "card": "frogGG",
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "level": 3
+                }
+            ],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34563,6 +40673,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34614,6 +40725,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34665,6 +40777,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34716,6 +40829,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34767,6 +40881,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34818,6 +40933,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34869,6 +40985,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34920,6 +41037,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -34971,6 +41089,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35022,6 +41141,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35073,6 +41193,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35124,6 +41245,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35175,6 +41297,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35226,6 +41349,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35277,6 +41401,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35328,6 +41453,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35379,6 +41505,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35430,6 +41557,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35481,6 +41609,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35532,6 +41661,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35583,6 +41713,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35634,6 +41765,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35685,6 +41817,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35736,6 +41869,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35787,6 +41921,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35838,6 +41973,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35889,6 +42025,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35940,6 +42077,7 @@ export const initCardPackFacts = () => {
                     "value": 10000
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -35983,6 +42121,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36026,6 +42165,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36069,6 +42209,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36112,6 +42253,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36155,6 +42297,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36198,6 +42341,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36241,6 +42385,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36284,6 +42429,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36327,6 +42473,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36370,6 +42517,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36413,6 +42561,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36456,6 +42605,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36499,6 +42649,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36542,6 +42693,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36585,6 +42737,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36628,6 +42781,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36671,6 +42825,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36714,6 +42869,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36757,6 +42913,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36800,6 +42957,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36843,6 +43001,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36886,6 +43045,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36929,6 +43089,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -36972,6 +43133,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -37015,6 +43177,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -37058,6 +43221,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -37101,6 +43265,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -37144,6 +43309,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack4",
             "passes": 3
@@ -37188,6 +43354,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37232,6 +43399,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37276,6 +43444,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37320,6 +43489,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37364,6 +43534,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37408,6 +43579,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37452,6 +43624,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37496,6 +43669,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37540,6 +43714,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37585,6 +43760,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37630,6 +43806,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37675,6 +43852,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37721,6 +43899,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37767,6 +43946,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37813,6 +43993,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37859,6 +44040,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37905,6 +44087,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37951,6 +44134,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -37995,6 +44179,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38039,6 +44224,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38083,6 +44269,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38127,6 +44314,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38171,6 +44359,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38215,6 +44404,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38259,6 +44449,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38303,6 +44494,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38347,6 +44539,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38391,6 +44584,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38435,6 +44629,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38479,6 +44674,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38523,6 +44719,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38567,6 +44764,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38611,6 +44809,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38655,6 +44854,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38699,6 +44899,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38743,6 +44944,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38787,6 +44989,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38831,6 +45034,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38875,6 +45079,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38919,6 +45124,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -38963,6 +45169,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39007,6 +45214,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39051,6 +45259,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39095,6 +45304,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39139,6 +45349,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39183,6 +45394,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39227,6 +45439,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39271,6 +45484,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39315,6 +45529,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39359,6 +45574,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39403,6 +45619,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39447,6 +45664,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39491,6 +45709,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39535,6 +45754,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39579,6 +45799,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39623,6 +45844,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39667,6 +45889,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39711,6 +45934,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39755,6 +45979,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39799,6 +46024,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39843,6 +46069,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39887,6 +46114,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39931,6 +46159,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -39975,6 +46204,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40019,6 +46249,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40063,6 +46294,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40107,6 +46339,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40151,6 +46384,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40195,6 +46429,7 @@ export const initCardPackFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40237,6 +46472,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40279,6 +46515,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40321,6 +46558,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40363,6 +46601,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40405,6 +46644,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40447,6 +46687,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40489,6 +46730,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40531,6 +46773,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40573,6 +46816,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40615,6 +46859,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40657,6 +46902,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40699,6 +46945,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40741,6 +46988,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40783,6 +47031,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40825,6 +47074,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40867,6 +47117,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40909,6 +47160,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40951,6 +47203,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -40993,6 +47246,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41035,6 +47289,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41077,6 +47332,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41119,6 +47375,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41161,6 +47418,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41203,6 +47461,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41245,6 +47504,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41287,6 +47547,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41329,6 +47590,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41371,6 +47633,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41413,6 +47676,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41455,6 +47719,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41497,6 +47762,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41539,6 +47805,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41581,6 +47848,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41623,6 +47891,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41665,6 +47934,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41707,6 +47977,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41749,6 +48020,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41791,6 +48063,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41833,6 +48106,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41875,6 +48149,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41917,6 +48192,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -41959,6 +48235,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42001,6 +48278,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42043,6 +48321,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42085,6 +48364,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42127,6 +48407,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42169,6 +48450,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42211,6 +48493,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42253,6 +48536,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42295,6 +48579,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4
@@ -42337,6 +48622,7 @@ export const initCardPackFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "pack": "CardPack5",
             "passes": 4

@@ -1,18 +1,14 @@
 [
   {
     "bar": 1,
-    "water": 1,
-    "index": 10,
-    "name": "Marble Filling",
+    "upgrade": "1:10",
     "sources": [],
     "needs": 36000,
     "perSecond": 1
   },
   {
     "bar": 2,
-    "water": 2,
-    "index": 12,
-    "name": "Rubber Ducky",
+    "upgrade": "2:12",
     "sources": [],
     "needs": 90000,
     "perSecond": 1

@@ -15,5 +15,6 @@ export interface CapeVineRulesModel {
     levelStep: number,
     autoSkipped: string,
     kind: string,
+    itemType?: string,
     uncraftable: number
 }

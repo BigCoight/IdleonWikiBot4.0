@@ -20,14 +20,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Base Damage"),
+            "effect": new GameText("+{_Base_Damage"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ Dmg"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Dmg"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -42,14 +42,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Base Defence"),
+            "effect": new GameText("+{_Base_Defence"),
             "scaling": {
                 "func": "add",
                 "x1": 0.2,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ Def"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Def"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -64,14 +64,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Total Accuracy"),
+            "effect": new GameText("+{%_Total_Accuracy"),
             "scaling": {
                 "func": "decay",
                 "x1": 60,
                 "x2": 100
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{% Acc"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{%_Acc"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -86,14 +86,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Mining EXP gain"),
+            "effect": new GameText("+{%_Mining_EXP_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 60,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Min EXP"),
+            "lvlUpText": new GameText("+{%_Min_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -108,14 +108,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Fishing EXP gain"),
+            "effect": new GameText("+{%_Fishing_EXP_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 60,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Fish EXP"),
+            "lvlUpText": new GameText("+{%_Fish_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -130,14 +130,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Sample Size"),
+            "effect": new GameText("+{%_Sample_Size"),
             "scaling": {
                 "func": "decay",
                 "x1": 4,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Size"),
+            "lvlUpText": new GameText("+{%_Size"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -152,14 +152,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% AFK Gains Rate"),
+            "effect": new GameText("+{%_AFK_Gains_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 4,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Rate"),
+            "lvlUpText": new GameText("+{%_Rate"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -174,14 +174,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Cap for all Liquids"),
+            "effect": new GameText("+{_Cap_for_all_Liquids"),
             "scaling": {
                 "func": "decay",
                 "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{ Cap"),
+            "lvlUpText": new GameText("+{_Cap"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -196,14 +196,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Multikill per Tier"),
+            "effect": new GameText("+{%_Multikill_per_Tier"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Multikill"),
+            "lvlUpText": new GameText("+{%_Multikill"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -218,14 +218,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Catching EXP gain"),
+            "effect": new GameText("+{%_Catching_EXP_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Catch EXP"),
+            "lvlUpText": new GameText("+{%_Catch_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -240,14 +240,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Cash from Mobs"),
+            "effect": new GameText("+{%_Cash_from_Mobs"),
             "scaling": {
                 "func": "decay",
                 "x1": 20,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Cash"),
+            "lvlUpText": new GameText("+{%_Cash"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -262,14 +262,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Cash from Mobs"),
+            "effect": new GameText("+{%_Cash_from_Mobs"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Cash"),
+            "lvlUpText": new GameText("+{%_Cash"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -284,14 +284,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Class EXP gain"),
+            "effect": new GameText("+{%_Class_EXP_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 20,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% EXP"),
+            "lvlUpText": new GameText("+{%_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -306,14 +306,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Shiny Chance"),
+            "effect": new GameText("+{%_Shiny_Chance"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Chance"),
+            "lvlUpText": new GameText("+{%_Chance"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -328,14 +328,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Trapping EXP"),
+            "effect": new GameText("+{%_Trapping_EXP"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Trap EXP"),
+            "lvlUpText": new GameText("+{%_Trap_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -350,14 +350,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Starting TD Pts"),
+            "effect": new GameText("+{_Starting_TD_Pts"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ Worship Pts"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Worship_Pts"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -372,14 +372,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Tab 1 Talent Pt"),
+            "effect": new GameText("+{_Tab_1_Talent_Pt"),
             "scaling": {
                 "func": "intervalAdd",
                 "x1": 1,
                 "x2": 10
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+1 Pt per 10 LVs"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+1_Pt_per_10_LVs"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -394,14 +394,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Weapon Power"),
+            "effect": new GameText("+{_Weapon_Power"),
             "scaling": {
                 "func": "add",
                 "x1": 0.07,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ Wep POW"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_Wep_POW"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -416,14 +416,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Skill EXP gain"),
+            "effect": new GameText("+{%_Skill_EXP_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 20,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% EXP"),
+            "lvlUpText": new GameText("+{%_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -438,14 +438,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Base STR"),
+            "effect": new GameText("+{_Base_STR"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ STR"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_STR"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -460,14 +460,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Base AGI"),
+            "effect": new GameText("+{_Base_AGI"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ AGI"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_AGI"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -482,14 +482,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Base WIS"),
+            "effect": new GameText("+{_Base_WIS"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ WIS"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_WIS"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -504,14 +504,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{ Base LUK"),
+            "effect": new GameText("+{_Base_LUK"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
-            "type": new GameText(""),
-            "lvlUpText": new GameText("+{ LUK"),
+            "type": new GameText("_"),
+            "lvlUpText": new GameText("+{_LUK"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -526,14 +526,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Trapping Critters"),
+            "effect": new GameText("}x_Trapping_Critters"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Critters"),
+            "lvlUpText": new GameText("}x_Critters"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -548,14 +548,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Worship Souls"),
+            "effect": new GameText("}x_Worship_Souls"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Souls"),
+            "lvlUpText": new GameText("}x_Souls"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -570,14 +570,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Refinery Speed"),
+            "effect": new GameText("+{%_Refinery_Speed"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Speed"),
+            "lvlUpText": new GameText("+{%_Speed"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -592,14 +592,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Forge Capacity"),
+            "effect": new GameText("+{%_Forge_Capacity"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Cap"),
+            "lvlUpText": new GameText("+{%_Cap"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -614,14 +614,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Drop Rate"),
+            "effect": new GameText("+{%_Drop_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Drop"),
+            "lvlUpText": new GameText("+{%_Drop"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -636,14 +636,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Cooking Speed"),
+            "effect": new GameText("}x_Cooking_Speed"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Cook SPD"),
+            "lvlUpText": new GameText("}x_Cook_SPD"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -658,14 +658,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Lab EXP gain"),
+            "effect": new GameText("+{%_Lab_EXP_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% EXP"),
+            "lvlUpText": new GameText("+{%_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -680,14 +680,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Breed Mob DMG"),
+            "effect": new GameText("+{%_Breed_Mob_DMG"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% DMG"),
+            "lvlUpText": new GameText("+{%_DMG"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -702,14 +702,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Nugget Regen"),
+            "effect": new GameText("+{%_Nugget_Regen"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Regen"),
+            "lvlUpText": new GameText("+{%_Regen"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -724,14 +724,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Artifact Find"),
+            "effect": new GameText("+{%_Artifact_Find"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Chance"),
+            "lvlUpText": new GameText("+{%_Chance"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -746,14 +746,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Sailing Loot"),
+            "effect": new GameText("+{%_Sailing_Loot"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Loot"),
+            "lvlUpText": new GameText("+{%_Loot"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -768,14 +768,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% W Ess gain"),
+            "effect": new GameText("+{%_W_Ess_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% W Ess"),
+            "lvlUpText": new GameText("+{%_W_Ess"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -790,14 +790,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Jade gain"),
+            "effect": new GameText("+{%_Jade_gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Jade"),
+            "lvlUpText": new GameText("+{%_Jade"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -812,14 +812,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Farming EXP"),
+            "effect": new GameText("+{%_Farming_EXP"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% EXP"),
+            "lvlUpText": new GameText("+{%_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -834,14 +834,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Divinity EXP"),
+            "effect": new GameText("+{%_Divinity_EXP"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% EXP"),
+            "lvlUpText": new GameText("+{%_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -856,14 +856,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Villager XP multi"),
+            "effect": new GameText("}x_Villager_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x XP multi"),
+            "lvlUpText": new GameText("}x_XP_multi"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -878,14 +878,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Gold Ball Gain"),
+            "effect": new GameText("+{%_Gold_Ball_Gain"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Balls"),
+            "lvlUpText": new GameText("+{%_Balls"),
             "costToMax": 15350,
             "costToMaxReduced": 9210
         }),
@@ -900,14 +900,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Deathbringer Bones"),
+            "effect": new GameText("+{%_Deathbringer_Bones"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Bones"),
+            "lvlUpText": new GameText("+{%_Bones"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -922,14 +922,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Equinox Fill Rate"),
+            "effect": new GameText("+{%_Equinox_Fill_Rate"),
             "scaling": {
                 "func": "add",
                 "x1": 0.75,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Fill Rate"),
+            "lvlUpText": new GameText("+{%_Fill_Rate"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -944,14 +944,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Monument AFK"),
+            "effect": new GameText("+{%_Monument_AFK"),
             "scaling": {
                 "func": "add",
                 "x1": 0.5,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% AFK"),
+            "lvlUpText": new GameText("+{%_AFK"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -966,14 +966,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Sigil EXP gains"),
+            "effect": new GameText("}x_Sigil_EXP_gains"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Sigil EXP"),
+            "lvlUpText": new GameText("}x_Sigil_EXP"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -988,14 +988,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Construction Build"),
+            "effect": new GameText("+{%_Construction_Build"),
             "scaling": {
                 "func": "add",
                 "x1": 2,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Build Rate"),
+            "lvlUpText": new GameText("+{%_Build_Rate"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1010,14 +1010,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Burger"),
+            "effect": new GameText("+{%_Burger"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Burger"),
+            "lvlUpText": new GameText("+{%_Burger"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1032,14 +1032,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Total Damage"),
+            "effect": new GameText("+{%_Total_Damage"),
             "scaling": {
                 "func": "add",
                 "x1": 2,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Damage"),
+            "lvlUpText": new GameText("+{%_Damage"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1054,14 +1054,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Windwalker Dust"),
+            "effect": new GameText("+{%_Windwalker_Dust"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Dust"),
+            "lvlUpText": new GameText("+{%_Dust"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1076,14 +1076,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Medallion Chance"),
+            "effect": new GameText("}x_Medallion_Chance"),
             "scaling": {
                 "func": "add",
                 "x1": 0.5,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Chance"),
+            "lvlUpText": new GameText("}x_Chance"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1098,14 +1098,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Breedability Rate"),
+            "effect": new GameText("}x_Breedability_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Breed Rate"),
+            "lvlUpText": new GameText("}x_Breed_Rate"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1120,14 +1120,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Arcane Tachyons"),
+            "effect": new GameText("+{%_Arcane_Tachyons"),
             "scaling": {
                 "func": "add",
                 "x1": 1,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Tachyons"),
+            "lvlUpText": new GameText("+{%_Tachyons"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1142,14 +1142,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Emperor Bonuses"),
+            "effect": new GameText("+{%_Emperor_Bonuses"),
             "scaling": {
                 "func": "add",
                 "x1": 0.2,
                 "x2": 0
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Bonus"),
+            "lvlUpText": new GameText("+{%_Bonus"),
             "costToMax": 55201,
             "costToMaxReduced": 33121
         }),
@@ -1164,14 +1164,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Sneaking XP multi"),
+            "effect": new GameText("+{%_Sneaking_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% XP multi"),
+            "lvlUpText": new GameText("+{%_XP_multi"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1186,14 +1186,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Summon XP multi"),
+            "effect": new GameText("}x_Summon_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x XP multi"),
+            "lvlUpText": new GameText("}x_XP_multi"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1208,14 +1208,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Prisma Bonuses"),
+            "effect": new GameText("+{%_Prisma_Bonuses"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Bonus"),
+            "lvlUpText": new GameText("+{%_Bonus"),
             "costToMax": 55201,
             "costToMaxReduced": 33121
         }),
@@ -1230,14 +1230,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Spelunking Amber"),
+            "effect": new GameText("}x_Spelunking_Amber"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Amber"),
+            "lvlUpText": new GameText("}x_Amber"),
             "costToMax": 210735,
             "costToMaxReduced": 126443
         }),
@@ -1252,14 +1252,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Spelunk XP multi"),
+            "effect": new GameText("+{%_Spelunk_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% XP multi"),
+            "lvlUpText": new GameText("+{%_XP_multi"),
             "costToMax": 210735,
             "costToMaxReduced": 126443
         }),
@@ -1274,14 +1274,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Daily Coral"),
+            "effect": new GameText("+{%_Daily_Coral"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Coral"),
+            "lvlUpText": new GameText("+{%_Coral"),
             "costToMax": 210735,
             "costToMaxReduced": 126443
         }),
@@ -1296,14 +1296,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Palette Luck"),
+            "effect": new GameText("+{%_Palette_Luck"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Luck"),
+            "lvlUpText": new GameText("+{%_Luck"),
             "costToMax": 210735,
             "costToMaxReduced": 126443
         }),
@@ -1318,14 +1318,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Meritocracy Bonus"),
+            "effect": new GameText("+{%_Meritocracy_Bonus"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Bonus"),
+            "lvlUpText": new GameText("+{%_Bonus"),
             "costToMax": 210735,
             "costToMaxReduced": 126443
         }),
@@ -1340,14 +1340,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Class XP multi"),
+            "effect": new GameText("+{%_Class_XP_multi"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% XP multi"),
+            "lvlUpText": new GameText("+{%_XP_multi"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1362,14 +1362,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Kruk Bubble LVs"),
+            "effect": new GameText("+{%_Kruk_Bubble_LVs"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Bubble LV"),
+            "lvlUpText": new GameText("+{%_Bubble_LV"),
             "costToMax": 32457,
             "costToMaxReduced": 19472
         }),
@@ -1384,14 +1384,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Minehead Currency"),
+            "effect": new GameText("}x_Minehead_Currency"),
             "scaling": {
                 "func": "decay",
                 "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Currency"),
+            "lvlUpText": new GameText("}x_Currency"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1406,14 +1406,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Research XP"),
+            "effect": new GameText("}x_Research_XP"),
             "scaling": {
                 "func": "decay",
                 "x1": 20,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x XP"),
+            "lvlUpText": new GameText("}x_XP"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1428,14 +1428,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Megacrop Chance"),
+            "effect": new GameText("+{%_Megacrop_Chance"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Chance"),
+            "lvlUpText": new GameText("+{%_Chance"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1450,14 +1450,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% New Crown Chance"),
+            "effect": new GameText("+{%_New_Crown_Chance"),
             "scaling": {
                 "func": "decay",
                 "x1": 15,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Chance"),
+            "lvlUpText": new GameText("+{%_Chance"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1472,14 +1472,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Artifact Find"),
+            "effect": new GameText("+{%_Artifact_Find"),
             "scaling": {
                 "func": "decay",
                 "x1": 60,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Chance"),
+            "lvlUpText": new GameText("+{%_Chance"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1494,14 +1494,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Sushi Bucks"),
+            "effect": new GameText("}x_Sushi_Bucks"),
             "scaling": {
                 "func": "decay",
                 "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Bucks"),
+            "lvlUpText": new GameText("}x_Bucks"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1516,14 +1516,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Fountain Speed"),
+            "effect": new GameText("}x_Fountain_Speed"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Fill Spd"),
+            "lvlUpText": new GameText("}x_Fill_Spd"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1538,14 +1538,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Cook Mastery EXP"),
+            "effect": new GameText("+{%_Cook_Mastery_EXP"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% EXP"),
+            "lvlUpText": new GameText("+{%_EXP"),
             "costToMax": 139478,
             "costToMaxReduced": 83683
         }),
@@ -1560,14 +1560,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Kingdom Resources"),
+            "effect": new GameText("+{%_Kingdom_Resources"),
             "scaling": {
                 "func": "decay",
                 "x1": 6,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Resources"),
+            "lvlUpText": new GameText("+{%_Resources"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         }),
@@ -1582,14 +1582,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("+{% Marble Drop Rate"),
+            "effect": new GameText("+{%_Marble_Drop_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 3,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("+{% Marble DR"),
+            "lvlUpText": new GameText("+{%_Marble_DR"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         }),
@@ -1604,14 +1604,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Jelly Bloodcells"),
+            "effect": new GameText("}x_Jelly_Bloodcells"),
             "scaling": {
                 "func": "decay",
                 "x1": 5,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Bloodcells"),
+            "lvlUpText": new GameText("}x_Bloodcells"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         }),
@@ -1626,14 +1626,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x hourly Lumi Gain"),
+            "effect": new GameText("}x_hourly_Lumi_Gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Lumi Gains"),
+            "lvlUpText": new GameText("}x_Lumi_Gains"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         }),
@@ -1648,14 +1648,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Mining EXP Gain"),
+            "effect": new GameText("}x_Mining_EXP_Gain"),
             "scaling": {
                 "func": "decay",
                 "x1": 50,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Mining EXP"),
+            "lvlUpText": new GameText("}x_Mining_EXP"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         }),
@@ -1670,14 +1670,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Mining Efficiency"),
+            "effect": new GameText("}x_Mining_Efficiency"),
             "scaling": {
                 "func": "decay",
                 "x1": 100,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Mining Eff"),
+            "lvlUpText": new GameText("}x_Mining_Eff"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         }),
@@ -1692,14 +1692,14 @@ export const initArcadeBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "effect": new GameText("}x Ore Muncher EXP"),
+            "effect": new GameText("}x_Ore_Muncher_EXP"),
             "scaling": {
                 "func": "decay",
                 "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),
-            "lvlUpText": new GameText("}x Muncher XP"),
+            "lvlUpText": new GameText("}x_Muncher_XP"),
             "costToMax": 284977,
             "costToMaxReduced": 170991
         })    

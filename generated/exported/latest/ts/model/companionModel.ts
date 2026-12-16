@@ -19,5 +19,6 @@ export interface CompanionModel {
     band?: number,
     bundle?: string,
     chances?: number[],
+    released?: boolean,
     displayName?: string
 }

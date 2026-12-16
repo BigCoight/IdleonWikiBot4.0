@@ -1,0 +1,30 @@
+{
+  "0": {
+    "index": 0,
+    "efficiency": "Mining_Efficency_needed:",
+    "drop": "Motherlode",
+    "layer": "LAYER_",
+    "shownEfficiency": 0.25
+  },
+  "1": {
+    "index": 1,
+    "efficiency": "Catching_Efficency_needed:",
+    "drop": "Bug14",
+    "layer": "HIVE_",
+    "shownEfficiency": 0.25
+  },
+  "2": {
+    "index": 2,
+    "efficiency": "Choppin'_Efficency_needed:",
+    "drop": "MotherlodeTREE",
+    "layer": "TRUNK_",
+    "shownEfficiency": 0.25
+  },
+  "3": {
+    "index": 3,
+    "efficiency": "Fishing_Efficency_needed:",
+    "drop": "MotherlodeFISH",
+    "layer": "DEPTH_",
+    "shownEfficiency": 0.25
+  }
+}

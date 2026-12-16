@@ -18,6 +18,7 @@
     "band": 0,
     "bundle": "",
     "chances": [0.28, 0.35, 0.45, 0.57, 0.85],
+    "released": true,
     "displayName": "King Doot"
   },
   {
@@ -39,6 +40,7 @@
     "band": 1,
     "bundle": "",
     "chances": [1, 1.25, 1.6, 2, 3],
+    "released": true,
     "displayName": "Rift Slug"
   },
   {
@@ -60,6 +62,7 @@
     "band": 2,
     "bundle": "",
     "chances": [2.5, 3.12, 4, 5, 7.5],
+    "released": true,
     "displayName": "Dedotated Ram"
   },
   {
@@ -81,6 +84,7 @@
     "band": 2,
     "bundle": "",
     "chances": [2.5, 3.12, 4, 5, 7.5],
+    "released": true,
     "displayName": "Crystal Custard"
   },
   {
@@ -102,6 +106,7 @@
     "band": 3,
     "bundle": "",
     "chances": [11.11, 13.88, 17.77, 22.22, 27.04],
+    "released": true,
     "displayName": "Sheepie"
   },
   {
@@ -123,6 +128,7 @@
     "band": 3,
     "bundle": "",
     "chances": [11.11, 13.88, 17.77, 22.22, 27.04],
+    "released": true,
     "displayName": "Molti"
   },
   {
@@ -144,6 +150,7 @@
     "band": 3,
     "bundle": "",
     "chances": [11.11, 13.88, 17.77, 22.22, 27.04],
+    "released": true,
     "displayName": "Bored Bean"
   },
   {
@@ -165,6 +172,7 @@
     "band": 4,
     "bundle": "",
     "chances": [15.09, 12.61, 9.15, 5.19, 0],
+    "released": true,
     "displayName": "Slime"
   },
   {
@@ -186,6 +194,7 @@
     "band": 4,
     "bundle": "",
     "chances": [15.09, 12.61, 9.15, 5.19, 0],
+    "released": true,
     "displayName": "Sandy Pot"
   },
   {
@@ -207,6 +216,7 @@
     "band": 4,
     "bundle": "",
     "chances": [15.09, 12.61, 9.15, 5.19, 0],
+    "released": true,
     "displayName": "Bloque"
   },
   {
@@ -228,6 +238,7 @@
     "band": 4,
     "bundle": "",
     "chances": [15.09, 12.61, 9.15, 5.19, 0],
+    "released": true,
     "displayName": "Frog"
   },
   {
@@ -249,6 +260,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Glunko Supreme"
   },
   {
@@ -270,6 +282,7 @@
     "band": 0,
     "bundle": "",
     "chances": [0.2, 0.6, 1.4, 3],
+    "released": true,
     "displayName": "Ancient Golem"
   },
   {
@@ -291,6 +304,7 @@
     "band": 1,
     "bundle": "",
     "chances": [0.4, 0.7, 1.25, 2.25],
+    "released": true,
     "displayName": "Samurai Guardian"
   },
   {
@@ -312,6 +326,7 @@
     "band": 1,
     "bundle": "",
     "chances": [0.4, 0.7, 1.25, 2.25],
+    "released": true,
     "displayName": "Rift Jocund"
   },
   {
@@ -333,6 +348,7 @@
     "band": 2,
     "bundle": "",
     "chances": [1.33, 2.66, 6, 8],
+    "released": true,
     "displayName": "Leek Spirit"
   },
   {
@@ -354,6 +370,7 @@
     "band": 2,
     "bundle": "",
     "chances": [1.33, 2.66, 6, 8],
+    "released": true,
     "displayName": "Crystal Capybara"
   },
   {
@@ -375,6 +392,7 @@
     "band": 2,
     "bundle": "",
     "chances": [1.33, 2.66, 6, 8],
+    "released": true,
     "displayName": "Biggole Mole"
   },
   {
@@ -396,6 +414,7 @@
     "band": 3,
     "bundle": "",
     "chances": [5, 8.33, 13.36, 18.83],
+    "released": true,
     "displayName": "Gigafrog"
   },
   {
@@ -417,6 +436,7 @@
     "band": 3,
     "bundle": "",
     "chances": [5, 8.33, 13.36, 18.83],
+    "released": true,
     "displayName": "Mashed Potato"
   },
   {
@@ -438,6 +458,7 @@
     "band": 3,
     "bundle": "",
     "chances": [5, 8.33, 13.36, 18.83],
+    "released": true,
     "displayName": "Flying Worm"
   },
   {
@@ -459,6 +480,7 @@
     "band": 4,
     "bundle": "",
     "chances": [26.66, 21.66, 12.66, 4],
+    "released": true,
     "displayName": "Poisonic Frog"
   },
   {
@@ -480,6 +502,7 @@
     "band": 4,
     "bundle": "",
     "chances": [26.66, 21.66, 12.66, 4],
+    "released": true,
     "displayName": "Quenchie"
   },
   {
@@ -501,6 +524,7 @@
     "band": 4,
     "bundle": "",
     "chances": [26.66, 21.66, 12.66, 4],
+    "released": true,
     "displayName": "Green Mushroom"
   },
   {
@@ -522,6 +546,7 @@
     "band": null,
     "bundle": "bon_c",
     "chances": [],
+    "released": true,
     "displayName": "Cool Bird"
   },
   {
@@ -543,6 +568,7 @@
     "band": null,
     "bundle": "bon_d",
     "chances": [],
+    "released": true,
     "displayName": "Axolotl"
   },
   {
@@ -564,6 +590,7 @@
     "band": null,
     "bundle": "bon_e",
     "chances": [],
+    "released": true,
     "displayName": "Mallay"
   },
   {
@@ -585,6 +612,7 @@
     "band": null,
     "bundle": "bon_f",
     "chances": [],
+    "released": true,
     "displayName": "Spirit Reindeer"
   },
   {
@@ -606,6 +634,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "RIP Tide"
   },
   {
@@ -627,6 +656,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Squirrel"
   },
   {
@@ -648,6 +678,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Mr Pig"
   },
   {
@@ -669,6 +700,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Wild Boar"
   },
   {
@@ -690,6 +722,7 @@
     "band": null,
     "bundle": "bon_i",
     "chances": [],
+    "released": true,
     "displayName": "Whale"
   },
   {
@@ -711,6 +744,7 @@
     "band": null,
     "bundle": "bon_k",
     "chances": [],
+    "released": true,
     "displayName": "Chippy"
   },
   {
@@ -732,6 +766,7 @@
     "band": null,
     "bundle": "bon_m",
     "chances": [],
+    "released": true,
     "displayName": "Bunny"
   },
   {
@@ -753,6 +788,7 @@
     "band": null,
     "bundle": "bon_o",
     "chances": [],
+    "released": true,
     "displayName": "Panda"
   },
   {
@@ -774,6 +810,7 @@
     "band": null,
     "bundle": "bon_n",
     "chances": [],
+    "released": true,
     "displayName": "Hedgehog"
   },
   {
@@ -795,6 +832,7 @@
     "band": 0,
     "bundle": "",
     "chances": [0.2, 0.6, 1.4, 3],
+    "released": true,
     "displayName": "Whallamus"
   },
   {
@@ -816,6 +854,7 @@
     "band": 1,
     "bundle": "",
     "chances": [0.4, 0.7, 1.25, 2.25],
+    "released": true,
     "displayName": "Balloonfish"
   },
   {
@@ -837,6 +876,7 @@
     "band": 1,
     "bundle": "",
     "chances": [0.4, 0.7, 1.25, 2.25],
+    "released": true,
     "displayName": "Pufferblob"
   },
   {
@@ -858,6 +898,7 @@
     "band": 2,
     "bundle": "",
     "chances": [1.33, 2.66, 6, 8],
+    "released": true,
     "displayName": "Shellslug"
   },
   {
@@ -879,6 +920,7 @@
     "band": 2,
     "bundle": "",
     "chances": [1.33, 2.66, 6, 8],
+    "released": true,
     "displayName": "Crystal Cuttlefish"
   },
   {
@@ -900,6 +942,7 @@
     "band": 2,
     "bundle": "",
     "chances": [1.33, 2.66, 6, 8],
+    "released": true,
     "displayName": "Eamsy Earl"
   },
   {
@@ -921,6 +964,7 @@
     "band": 3,
     "bundle": "",
     "chances": [5, 8.33, 13.36, 18.83],
+    "released": true,
     "displayName": "Litterfish"
   },
   {
@@ -942,6 +986,7 @@
     "band": 3,
     "bundle": "",
     "chances": [5, 8.33, 13.36, 18.83],
+    "released": true,
     "displayName": "Spearfish"
   },
   {
@@ -963,6 +1008,7 @@
     "band": 3,
     "bundle": "",
     "chances": [5, 8.33, 13.36, 18.83],
+    "released": true,
     "displayName": "Equinox Broadbass"
   },
   {
@@ -984,6 +1030,7 @@
     "band": 4,
     "bundle": "",
     "chances": [26.66, 21.66, 12.66, 4],
+    "released": true,
     "displayName": "Mafioso"
   },
   {
@@ -1005,6 +1052,7 @@
     "band": 4,
     "bundle": "",
     "chances": [26.66, 21.66, 12.66, 4],
+    "released": true,
     "displayName": "Baby Boa"
   },
   {
@@ -1026,6 +1074,7 @@
     "band": 4,
     "bundle": "",
     "chances": [26.66, 21.66, 12.66, 4],
+    "released": true,
     "displayName": "Purp Mushroom"
   },
   {
@@ -1047,6 +1096,7 @@
     "band": null,
     "bundle": "bon_l",
     "chances": [],
+    "released": true,
     "displayName": "Bubba the Seal"
   },
   {
@@ -1068,6 +1118,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Santa Snake"
   },
   {
@@ -1089,6 +1140,7 @@
     "band": null,
     "bundle": "bon_p",
     "chances": [],
+    "released": true,
     "displayName": "Santas Little Helper"
   },
   {
@@ -1110,6 +1162,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Jellofish"
   },
   {
@@ -1131,6 +1184,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Koi Fish"
   },
   {
@@ -1152,6 +1206,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Neonscale"
   },
   {
@@ -1173,6 +1228,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Pirate Deckhand"
   },
   {
@@ -1194,6 +1250,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Magni Pufferfin"
   },
   {
@@ -1215,6 +1272,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Dreadnaught Captain"
   },
   {
@@ -1236,6 +1294,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Bubba Supreme"
   },
   {
@@ -1257,6 +1316,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Nutto"
   },
   {
@@ -1278,6 +1338,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Biggie Hours"
   },
   {
@@ -1299,6 +1360,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Baba Yaga"
   },
   {
@@ -1320,6 +1382,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Walking Stick"
   },
   {
@@ -1341,6 +1404,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Carrotman"
   },
   {
@@ -1362,6 +1426,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Demon Hound"
   },
   {
@@ -1383,6 +1448,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Gloomie Mushroom"
   },
   {
@@ -1404,6 +1470,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crabcake"
   },
   {
@@ -1425,6 +1492,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Mr Blueberry"
   },
   {
@@ -1446,6 +1514,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crystal Carrot"
   },
   {
@@ -1467,6 +1536,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crystal Crabal"
   },
   {
@@ -1488,6 +1558,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crystal Cattle"
   },
   {
@@ -1509,6 +1580,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crystal Candalight"
   },
   {
@@ -1530,6 +1602,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Demon Genie"
   },
   {
@@ -1551,6 +1624,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Eldritch Croaker"
   },
   {
@@ -1572,6 +1646,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Lava Slimer"
   },
   {
@@ -1593,6 +1668,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "King Frog"
   },
   {
@@ -1614,6 +1690,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Ghost"
   },
   {
@@ -1635,6 +1712,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Glublin"
   },
   {
@@ -1656,6 +1734,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Mamooth"
   },
   {
@@ -1677,6 +1756,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Mimic"
   },
   {
@@ -1698,6 +1778,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Moonmoon"
   },
   {
@@ -1719,6 +1800,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Red Mushroom"
   },
   {
@@ -1740,6 +1822,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Wood Mushroom"
   },
   {
@@ -1761,6 +1844,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Pincermin"
   },
   {
@@ -1782,6 +1866,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Wode Board"
   },
   {
@@ -1803,6 +1888,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crescent Spud"
   },
   {
@@ -1824,6 +1910,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Rat"
   },
   {
@@ -1845,6 +1932,7 @@
     "band": null,
     "bundle": "ban_d",
     "chances": [],
+    "released": true,
     "displayName": "Rift Spooker"
   },
   {
@@ -1866,6 +1954,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Rift Hivemind"
   },
   {
@@ -1887,6 +1976,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Floofie"
   },
   {
@@ -1908,6 +1998,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Sand Castle"
   },
   {
@@ -1929,6 +2020,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Sand Giant"
   },
   {
@@ -1950,6 +2042,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Dig Doug"
   },
   {
@@ -1971,6 +2064,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": null
   },
   {
@@ -1992,6 +2086,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Xylobone"
   },
   {
@@ -2013,6 +2108,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Bloodbone"
   },
   {
@@ -2034,6 +2130,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Glunko The Massive"
   },
   {
@@ -2055,6 +2152,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": null
   },
   {
@@ -2076,6 +2174,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Snelbie"
   },
   {
@@ -2097,6 +2196,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Cryosnake"
   },
   {
@@ -2118,6 +2218,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Shell Snake"
   },
   {
@@ -2139,6 +2240,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Snowman"
   },
   {
@@ -2160,6 +2262,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Bop Box"
   },
   {
@@ -2181,6 +2284,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Tyson"
   },
   {
@@ -2202,6 +2306,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Beefie"
   },
   {
@@ -2223,6 +2328,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Catherine"
   },
   {
@@ -2244,6 +2350,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "TV"
   },
   {
@@ -2265,6 +2372,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Donut"
   },
   {
@@ -2286,6 +2394,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Soda Can"
   },
   {
@@ -2307,6 +2416,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Gelatinous Cuboid"
   },
   {
@@ -2328,6 +2438,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Choccie"
   },
   {
@@ -2349,6 +2460,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Clammie"
   },
   {
@@ -2370,6 +2482,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Octodar"
   },
   {
@@ -2391,6 +2504,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Flombeige"
   },
   {
@@ -2412,6 +2526,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Stilted Seeker"
   },
   {
@@ -2433,6 +2548,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Suggma"
   },
   {
@@ -2454,6 +2570,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Maccie"
   },
   {
@@ -2475,6 +2592,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Mister Brightside"
   },
   {
@@ -2496,6 +2614,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Cheese Nub"
   },
   {
@@ -2517,6 +2636,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Stiltmole"
   },
   {
@@ -2538,6 +2658,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Citringe"
   },
   {
@@ -2559,6 +2680,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Lampar"
   },
   {
@@ -2580,6 +2702,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Fire Spirit"
   },
   {
@@ -2601,6 +2724,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Crawler"
   },
   {
@@ -2622,6 +2746,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Tremor Wurm"
   },
   {
@@ -2643,6 +2768,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Sprout Spirit"
   },
   {
@@ -2664,6 +2790,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Ricecake"
   },
   {
@@ -2685,6 +2812,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "River Spirit"
   },
   {
@@ -2706,6 +2834,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Baby Troll"
   },
   {
@@ -2727,6 +2856,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Woodlin Spirit"
   },
   {
@@ -2748,6 +2878,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Bamboo Spirit"
   },
   {
@@ -2769,6 +2900,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Lantern Spirit"
   },
   {
@@ -2790,6 +2922,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Mama Troll"
   },
   {
@@ -2811,6 +2944,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Ceramic Spirit"
   },
   {
@@ -2832,6 +2966,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Skydoggie Spirit"
   },
   {
@@ -2853,6 +2988,7 @@
     "band": null,
     "bundle": "ban_c",
     "chances": [],
+    "released": true,
     "displayName": "Royal Egg"
   },
   {
@@ -2874,6 +3010,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Minichief Spirit"
   },
   {
@@ -2895,6 +3032,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Doodlefish"
   },
   {
@@ -2916,6 +3054,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Noble Clam"
   },
   {
@@ -2937,6 +3076,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Demonblub"
   },
   {
@@ -2958,6 +3098,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Coralcave Crab"
   },
   {
@@ -2979,6 +3120,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Coralcave Guardian"
   },
   {
@@ -3000,6 +3142,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Trench Fish"
   },
   {
@@ -3021,6 +3164,7 @@
     "band": null,
     "bundle": "bon_s",
     "chances": [],
+    "released": true,
     "displayName": "Boomy Mine"
   },
   {
@@ -3042,6 +3186,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Pirate Underling"
   },
   {
@@ -3063,6 +3208,7 @@
     "band": null,
     "bundle": "bon_v",
     "chances": [],
+    "released": true,
     "displayName": "Eggroll"
   },
   {
@@ -3084,6 +3230,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": false,
     "displayName": "Kelpfish"
   },
   {
@@ -3105,6 +3252,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Mantaray"
   },
   {
@@ -3126,6 +3274,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Glowfish"
   },
   {
@@ -3147,6 +3296,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Ancientfish"
   },
   {
@@ -3168,6 +3318,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Bronze Champion Ram"
   },
   {
@@ -3189,6 +3340,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Silver Champion Ram"
   },
   {
@@ -3210,6 +3362,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Gold Champion Ram"
   },
   {
@@ -3231,6 +3384,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Rift Stalker"
   },
   {
@@ -3252,6 +3406,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Glimbo"
   },
   {
@@ -3273,6 +3428,7 @@
     "band": null,
     "bundle": "bon_t",
     "chances": [],
+    "released": true,
     "displayName": "Vanillie"
   },
   {
@@ -3294,6 +3450,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Valenslime"
   },
   {
@@ -3315,6 +3472,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Mechanical Mouse"
   },
   {
@@ -3336,6 +3494,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Lucky Slug"
   },
   {
@@ -3357,6 +3516,7 @@
     "band": null,
     "bundle": "bon_u",
     "chances": [],
+    "released": true,
     "displayName": "Potluck"
   },
   {
@@ -3378,6 +3538,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Glunko The Massive"
   },
   {
@@ -3399,6 +3560,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Poppy"
   },
   {
@@ -3420,6 +3582,7 @@
     "band": null,
     "bundle": "ban_a",
     "chances": [],
+    "released": true,
     "displayName": "Wickerlight Spirit"
   },
   {
@@ -3441,6 +3604,7 @@
     "band": null,
     "bundle": "ban_b",
     "chances": [],
+    "released": true,
     "displayName": "Smoke Devil"
   },
   {
@@ -3462,6 +3626,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Bronze Champion Troll"
   },
   {
@@ -3483,6 +3648,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Silver Champion Troll"
   },
   {
@@ -3504,6 +3670,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Gold Champion Troll"
   },
   {
@@ -3525,6 +3692,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Abacus Frog"
   },
   {
@@ -3546,6 +3714,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Crystal Glunko"
   },
   {
@@ -3567,6 +3736,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Bin Goosey"
   },
   {
@@ -3588,6 +3758,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Magician Grub"
   },
   {
@@ -3609,6 +3780,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Armadillo"
   },
   {
@@ -3630,6 +3802,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Imperial Ogre"
   },
   {
@@ -3651,6 +3824,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Pipsqueak"
   },
   {
@@ -3672,6 +3846,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Verminous"
   },
   {
@@ -3693,6 +3868,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Bronze Champion Earl"
   },
   {
@@ -3714,6 +3890,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Silver Champion Earl"
   },
   {
@@ -3735,6 +3912,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Gold Champion Earl"
   },
   {
@@ -3756,6 +3934,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Guppy"
   },
   {
@@ -3777,6 +3956,7 @@
     "band": null,
     "bundle": "",
     "chances": [],
+    "released": true,
     "displayName": "Ore Muncher"
   }
 ]

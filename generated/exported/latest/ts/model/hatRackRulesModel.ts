@@ -10,5 +10,6 @@ export interface HatRackRulesModel {
     stats: string[],
     itemType: string,
     kind: string,
-    uncraftable: number
+    uncraftable: number,
+    autoSkipped?: string
 }

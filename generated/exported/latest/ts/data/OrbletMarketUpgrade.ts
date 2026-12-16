@@ -25,7 +25,7 @@ export const initOrbletMarketUpgrade = () => {
             "maxLevel": 5,
             "bonusPerLevel": 1,
             "filler": 1,
-            "description": new GameText("{% chance to get 1M statues worth of Statue EXP when a Zenith Cluster is formed!"),
+            "description": new GameText("{%_chance_to_get_1M_statues_worth_of_Statue_EXP_when_a_Zenith_Cluster_is_formed!"),
             "position": 0,
             "prices": [
                 2,
@@ -52,7 +52,7 @@ export const initOrbletMarketUpgrade = () => {
             "maxLevel": 200,
             "bonusPerLevel": 5,
             "filler": 1,
-            "description": new GameText("+{% Resource Collection for all Outposts"),
+            "description": new GameText("+{%_Resource_Collection_for_all_Outposts"),
             "position": 1,
             "prices": [
                 3,
@@ -274,7 +274,7 @@ export const initOrbletMarketUpgrade = () => {
             "maxLevel": 100,
             "bonusPerLevel": 1,
             "filler": 1,
-            "description": new GameText("+{ Talent Points for Royal Guardians"),
+            "description": new GameText("+{_Talent_Points_for_Royal_Guardians"),
             "position": 2,
             "prices": [
                 5,
@@ -390,13 +390,13 @@ export const initOrbletMarketUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("FULL CLEAR"),
+            "name": new GameText("FULL_CLEAR"),
             "baseCost": 10,
             "costScaling": 1.25,
             "maxLevel": 50,
             "bonusPerLevel": 1,
             "filler": 4,
-            "description": new GameText("+{% extra kills for Clearing Mobs in order to build new outposts!"),
+            "description": new GameText("+{%_extra_kills_for_Clearing_Mobs_in_order_to_build_new_outposts!"),
             "position": 3,
             "prices": [
                 10,
@@ -540,7 +540,7 @@ export const initOrbletMarketUpgrade = () => {
             "maxLevel": 100,
             "bonusPerLevel": 1,
             "filler": 1,
-            "description": new GameText("}x higher chance for Regal Intervention to trigger!"),
+            "description": new GameText("}x_higher_chance_for_Regal_Intervention_to_trigger!"),
             "position": 5,
             "prices": [
                 20,
@@ -656,13 +656,13 @@ export const initOrbletMarketUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("STRONK RANK"),
+            "name": new GameText("STRONK_RANK"),
             "baseCost": 50,
             "costScaling": 1.2,
             "maxLevel": 50,
             "bonusPerLevel": 5,
             "filler": 1,
-            "description": new GameText("All kingdom units generate Rank EXP +{% faster"),
+            "description": new GameText("All_kingdom_units_generate_Rank_EXP_+{%_faster"),
             "position": 6,
             "prices": [
                 50,
@@ -734,7 +734,7 @@ export const initOrbletMarketUpgrade = () => {
             "maxLevel": 25,
             "bonusPerLevel": 10,
             "filler": 1,
-            "description": new GameText("All Masterclass upgrades cost +{% less than before"),
+            "description": new GameText("All_Masterclass_upgrades_cost_+{%_less_than_before"),
             "position": 7,
             "prices": [
                 100,
@@ -775,13 +775,13 @@ export const initOrbletMarketUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("LONG RANGE"),
+            "name": new GameText("LONG_RANGE"),
             "baseCost": 200,
             "costScaling": 1.105,
             "maxLevel": 20,
             "bonusPerLevel": 1,
             "filler": 1,
-            "description": new GameText("All Outposts get +{px longer connection range"),
+            "description": new GameText("All_Outposts_get_+{px_longer_connection_range"),
             "position": 8,
             "prices": [
                 200,
@@ -823,7 +823,7 @@ export const initOrbletMarketUpgrade = () => {
             "maxLevel": 100,
             "bonusPerLevel": 1,
             "filler": 1,
-            "description": new GameText("+{% Parchment of Enchantment Drop Rate from Verminous Rats"),
+            "description": new GameText("+{%_Parchment_of_Enchantment_Drop_Rate_from_Verminous_Rats"),
             "position": 9,
             "prices": [
                 500,

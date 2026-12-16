@@ -16,7 +16,9 @@
       "fact": "bravery_study",
       "rule": "StudyBolaiaBonuses",
       "arguments": [3, 0],
-      "input": "L"
+      "input": "L",
+      "named": null,
+      "page": {}
     },
     "story": {"index": 24, "name": "The Story Changes Over Time...", "bonus": 1},
     "reroll": {"index": 40, "name": "Reroll Keeper", "bonus": 10}

@@ -1,0 +1,38 @@
+{
+  "0": {"rupie": 0, "jar": 0, "needs": null},
+  "1": {
+    "rupie": 1,
+    "jar": 0,
+    "needs": [0, 100]
+  },
+  "2": {
+    "rupie": 2,
+    "jar": 0,
+    "needs": [1, 1000]
+  },
+  "3": {"rupie": 3, "jar": 3, "needs": null},
+  "4": {
+    "rupie": 4,
+    "jar": 3,
+    "needs": [3, 10000]
+  },
+  "5": {
+    "rupie": 5,
+    "jar": 3,
+    "needs": [4, 500000]
+  },
+  "6": {"rupie": 6, "jar": 6, "needs": null},
+  "7": {
+    "rupie": 7,
+    "jar": 6,
+    "needs": [6, 6000000]
+  },
+  "8": {
+    "rupie": 8,
+    "jar": 6,
+    "needs": [7, 50000000]
+  },
+  "10": {"rupie": 10, "jar": 5, "needs": null},
+  "11": {"rupie": 11, "jar": 8, "needs": null},
+  "9": {"rupie": 9, "jar": 9, "needs": null}
+}

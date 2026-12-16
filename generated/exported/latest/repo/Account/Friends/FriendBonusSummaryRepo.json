@@ -1,0 +1,10 @@
+{
+  "friends": {
+    "levelCap": 30000,
+    "offeredBy": "A_friendBons",
+    "shares": [
+      {"companion": "Pet1", "percent": 100, "plus": false},
+      {"companion": "w7a10", "percent": 25, "plus": true}
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "JarNewJar_Cost": {
+    "fact": "buff_cavern_rules",
+    "rule": "JarNewJar_Cost",
+    "arguments": [],
+    "slotAttribute": "Holes",
+    "slotPath": [11, 37],
+    "input": null,
+    "shown": "round"
+  }
+}

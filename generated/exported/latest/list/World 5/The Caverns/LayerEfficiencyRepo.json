@@ -1,0 +1,38 @@
+[
+  {
+    "fact": "cavern_rules",
+    "rule": "MotherlodeEffBase",
+    "arguments": [0],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": null
+  },
+  {
+    "fact": "cavern_rules",
+    "rule": "MotherlodeEffBase",
+    "arguments": [1],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": null
+  },
+  {
+    "fact": "cavern_rules",
+    "rule": "MotherlodeEffBase",
+    "arguments": [2],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": null
+  },
+  {
+    "fact": "cavern_rules",
+    "rule": "MotherlodeEffBase",
+    "arguments": [3],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": null
+  }
+]

@@ -1,0 +1,216 @@
+{
+  "1": {"position": 1, "map": "Spore Meadows", "world": "Blunder Hills", "kills": 156.39405897989235},
+  "2": {"position": 2, "map": "Froggy Fields", "world": "Blunder Hills", "kills": 188.29877301257415},
+  "3": {"position": 3, "map": "Firespark Gulch", "world": "Blunder Hills", "kills": 471.1456284666359},
+  "4": {"position": 4, "map": "Tunnels Entrance", "world": "Blunder Hills", "kills": 8000},
+  "5": {"position": 5, "map": "Freefall Caverns", "world": "Blunder Hills", "kills": 15000},
+  "6": {"position": 6, "map": "The Ol' Straightaway", "world": "Blunder Hills", "kills": 25000},
+  "7": {"position": 7, "map": "Echoing Egress", "world": "Blunder Hills", "kills": 60000},
+  "8": {"position": 8, "map": "Slip Slidy Ledges", "world": "Blunder Hills", "kills": 250000},
+  "9": {"position": 9, "map": "The Base Of The Bark", "world": "Blunder Hills", "kills": 75000},
+  "10": {"position": 10, "map": "Valley Of The Beans", "world": "Blunder Hills", "kills": 500},
+  "11": {"position": 11, "map": "Rats Nest", "world": "Blunder Hills", "kills": 230985},
+  "12": {"position": 12, "map": "Jungle Perimeter", "world": "Blunder Hills", "kills": 1000},
+  "13": {"position": 13, "map": "Birch Enclave", "world": "Blunder Hills", "kills": 5000},
+  "14": {"position": 14, "map": "Hollowed Trunk", "world": "Blunder Hills", "kills": 200000},
+  "15": {"position": 15, "map": "Winding Willows", "world": "Blunder Hills", "kills": 2000},
+  "16": {"position": 16, "map": "Vegetable Patch", "world": "Blunder Hills", "kills": 7500},
+  "17": {
+    "position": 17,
+    "map": "Astronomer Passageway",
+    "world": "Blunder Hills",
+    "kills": 2677.7580000000003
+  },
+  "18": {"position": 18, "map": "Forest Outskirts", "world": "Blunder Hills", "kills": 20000},
+  "19": {"position": 19, "map": "Encroaching Forest Villas", "world": "Blunder Hills", "kills": 60000},
+  "20": {"position": 20, "map": "Tucked Away", "world": "Blunder Hills", "kills": 100000},
+  "21": {"position": 21, "map": "The Roots", "world": "Blunder Hills", "kills": 125000},
+  "22": {"position": 22, "map": "Where the Branches End", "world": "Blunder Hills", "kills": 500000},
+  "23": {"position": 23, "map": "Motherlode Pit", "world": "Blunder Hills", "kills": 750000},
+  "24": {
+    "position": 24,
+    "map": "Dwarven Upper Village",
+    "world": "Blunder Hills",
+    "kills": 6502.195079276952
+  },
+  "25": {
+    "position": 25,
+    "map": "Dwarven Lower Village",
+    "world": "Blunder Hills",
+    "kills": 9516.122675141522
+  },
+  "26": {
+    "position": 26,
+    "map": "Crimsondrop Cave",
+    "world": "Blunder Hills",
+    "kills": 14718.416325000004
+  },
+  "27": {"position": 27, "map": "Grand Owl Perch", "world": "Blunder Hills", "kills": 60000},
+  "28": {
+    "position": 28,
+    "map": "Glistening Gallows",
+    "world": "Blunder Hills",
+    "kills": 30922.19464197835
+  },
+  "29": {
+    "position": 29,
+    "map": "Blunder Mountain Core",
+    "world": "Blunder Hills",
+    "kills": 48470.247178500016
+  },
+  "30": {"position": 30, "map": "Jar Bridge", "world": "Yum-Yum Desert", "kills": 38720.91344224774},
+  "31": {"position": 31, "map": "The Mimic Hole", "world": "Yum-Yum Desert", "kills": 48687.12010730218},
+  "32": {"position": 32, "map": "Dessert Dunes", "world": "Yum-Yum Desert", "kills": 63784.041720274705},
+  "33": {"position": 33, "map": "Salty Shores", "world": "Yum-Yum Desert", "kills": 250000},
+  "34": {"position": 34, "map": "Faraway Piers", "world": "Yum-Yum Desert", "kills": 800000},
+  "35": {
+    "position": 35,
+    "map": "The Grandioso Canyon",
+    "world": "Yum-Yum Desert",
+    "kills": 103769.05823069968
+  },
+  "36": {
+    "position": 36,
+    "map": "Shifty Sandbox",
+    "world": "Yum-Yum Desert",
+    "kills": 136210.18969859064
+  },
+  "37": {
+    "position": 37,
+    "map": "Pincer Plateau",
+    "world": "Yum-Yum Desert",
+    "kills": 171758.96475738438
+  },
+  "38": {
+    "position": 38,
+    "map": "Slamabam Straightaway",
+    "world": "Yum-Yum Desert",
+    "kills": 300513.00000000006
+  },
+  "39": {"position": 39, "map": "Deepwater Docks", "world": "Yum-Yum Desert", "kills": 1500000},
+  "40": {"position": 40, "map": "The Ring", "world": "Yum-Yum Desert", "kills": 664316.9255880131},
+  "41": {
+    "position": 41,
+    "map": "Up Up Down Down",
+    "world": "Yum-Yum Desert",
+    "kills": 1396956.7576894553
+  },
+  "42": {"position": 42, "map": "Sands of Time", "world": "Yum-Yum Desert", "kills": 2204341.645370259},
+  "43": {"position": 43, "map": "Djonnuttown", "world": "Yum-Yum Desert", "kills": 3000000},
+  "44": {"position": 44, "map": "Bandit Bob's Hideout", "world": "Yum-Yum Desert", "kills": 125000},
+  "45": {"position": 45, "map": "The Oasis", "world": "Yum-Yum Desert", "kills": 250000},
+  "46": {
+    "position": 46,
+    "map": "Steep Sheep Ledge",
+    "world": "Frostbite Tundra",
+    "kills": 1514470.0153365699
+  },
+  "47": {
+    "position": 47,
+    "map": "Trappers Folley",
+    "world": "Frostbite Tundra",
+    "kills": 6359399.280013278
+  },
+  "48": {
+    "position": 48,
+    "map": "Snowfield Outskirts",
+    "world": "Frostbite Tundra",
+    "kills": 3341404.690226821
+  },
+  "49": {
+    "position": 49,
+    "map": "The Stache Split",
+    "world": "Frostbite Tundra",
+    "kills": 5264857.409761662
+  },
+  "50": {"position": 50, "map": "Refrigeration Station", "world": "Frostbite Tundra", "kills": 7374450},
+  "51": {
+    "position": 51,
+    "map": "Mamooooth Mountain",
+    "world": "Frostbite Tundra",
+    "kills": 11620583.517784858
+  },
+  "52": {
+    "position": 52,
+    "map": "Rollin' Tundra",
+    "world": "Frostbite Tundra",
+    "kills": 16277633.35683399
+  },
+  "53": {
+    "position": 53,
+    "map": "Signature Slopes",
+    "world": "Frostbite Tundra",
+    "kills": 23513779.21919682
+  },
+  "54": {
+    "position": 54,
+    "map": "Thermonuclear Climb",
+    "world": "Frostbite Tundra",
+    "kills": 33686333.42247464
+  },
+  "55": {"position": 55, "map": "Waterlogged Entrance", "world": "Frostbite Tundra", "kills": 42469053},
+  "56": {
+    "position": 56,
+    "map": "Cryo Catacombs",
+    "world": "Frostbite Tundra",
+    "kills": 54533197.5768036
+  },
+  "57": {"position": 57, "map": "Overpass of Sound", "world": "Frostbite Tundra", "kills": 80000000},
+  "58": {"position": 58, "map": "Crystal Basecamp", "world": "Frostbite Tundra", "kills": 120000000},
+  "59": {"position": 59, "map": "Wam Wonderland", "world": "Frostbite Tundra", "kills": 40000000},
+  "60": {"position": 60, "map": "Hell Hath Frozen Over", "world": "Frostbite Tundra", "kills": 75000000},
+  "61": {
+    "position": 61,
+    "map": "Spaceway Raceway",
+    "world": "Hyperion Nebula",
+    "kills": 30212514.367711663
+  },
+  "62": {"position": 62, "map": "TV Outpost", "world": "Hyperion Nebula", "kills": 76056907.94396187},
+  "63": {
+    "position": 63,
+    "map": "Donut Drive-In",
+    "world": "Hyperion Nebula",
+    "kills": 119670146.34872115
+  },
+  "64": {
+    "position": 64,
+    "map": "Outskirts of Fallstar Isle",
+    "world": "Hyperion Nebula",
+    "kills": 174345767.99050865
+  },
+  "65": {"position": 65, "map": "Mountainous Deugh", "world": "Hyperion Nebula", "kills": 292610400},
+  "66": {"position": 66, "map": "Wurm Highway", "world": "Hyperion Nebula", "kills": 460405472.3639257},
+  "67": {
+    "position": 67,
+    "map": "Jelly Cube Bridge",
+    "world": "Hyperion Nebula",
+    "kills": 724422046.7912369
+  },
+  "68": {"position": 68, "map": "Cocoa Tunnel", "world": "Hyperion Nebula", "kills": 1013189618.0858392},
+  "69": {
+    "position": 69,
+    "map": "Standstill Plains",
+    "world": "Hyperion Nebula",
+    "kills": 1328499038.3876758
+  },
+  "70": {"position": 70, "map": "Shelled Shores", "world": "Hyperion Nebula", "kills": 1765160235},
+  "71": {
+    "position": 71,
+    "map": "The Untraveled Octopath",
+    "world": "Hyperion Nebula",
+    "kills": 2436302001.8841066
+  },
+  "72": {
+    "position": 72,
+    "map": "Flamboyant Bayou",
+    "world": "Hyperion Nebula",
+    "kills": 3066712216.0829034
+  },
+  "73": {
+    "position": 73,
+    "map": "Enclave of Eyes",
+    "world": "Hyperion Nebula",
+    "kills": 3753016673.638796
+  },
+  "74": {"position": 74, "map": "The Rift", "world": "Hyperion Nebula", "kills": 4000000000}
+}

@@ -2,6 +2,7 @@ import { AccountSettingModel } from './accountSettingModel';
 import { AccountTestModel } from './accountTestModel';
 import { BoxCounterModel } from './boxCounterModel';
 import { BoxRarePrizeModel } from './boxRarePrizeModel';
+import { CardTestModel } from './cardTestModel';
 import { RollRangeModel } from './rollRangeModel';
 import { SpawnedStatModel } from './spawnedStatModel';
 
@@ -26,6 +27,7 @@ export interface EventBoxOutcomeModel {
     states?: string[],
     grants?: string[],
     accountTests?: AccountTestModel[],
+    cardTests?: CardTestModel[],
     accountSettings?: AccountSettingModel[],
     box: string,
     trigger: string,

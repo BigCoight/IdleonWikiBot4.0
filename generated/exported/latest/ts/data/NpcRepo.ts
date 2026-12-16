@@ -54,7 +54,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Roll of Anger")
+                    "name": new GameText("Roll_of_Anger")
                 },
                 {
                     "index": 3,
@@ -84,7 +84,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("The Rats are to Blame!")
+                    "name": new GameText("The_Rats_are_to_Blame!")
                 },
                 {
                     "index": 6,
@@ -134,7 +134,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Fired for BS Reasons!")
+                    "name": new GameText("Fired_for_BS_Reasons!")
                 },
                 {
                     "index": 11,
@@ -191,7 +191,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "TP_Pete1",
-                    "name": new GameText("Roll of Anger"),
+                    "name": new GameText("Roll_of_Anger"),
                     "difficulty": 4,
                     "text": new GameText("That's_it,_I've_had_it_with_this_place!_I_want_retribution,_and_I_want_it_NOW!_@_QUEST:Go_defeat_40_poops_in_200_seconds."),
                     "consumeItems": false,
@@ -237,7 +237,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "TP_Pete2",
-                    "name": new GameText("The Rats are to Blame!"),
+                    "name": new GameText("The_Rats_are_to_Blame!"),
                     "difficulty": 3,
                     "text": new GameText("You_know_what,_I_bet_one_of_these_darn_rats_stole_it!_They_came_in_from_the_surface_one_day,_and_have_been_hogging_up_all_the_jobs_ever_since!_@_QUEST:_Defeat_rats_for_employment_research!"),
                     "consumeItems": true,
@@ -271,7 +271,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "TP_Pete3",
-                    "name": new GameText("Fired for BS Reasons!"),
+                    "name": new GameText("Fired_for_BS_Reasons!"),
                     "difficulty": 5,
                     "text": new GameText("My_boss_is_a_total_piece_of...._well,_you'll_see_when_you_meet_him!_His_office_is_to_the_left._@_QUEST:Reinstate_Pete_as_Comissioner."),
                     "consumeItems": true,
@@ -351,7 +351,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("The Few, the Proud")
+                    "name": new GameText("The_Few,_the_Proud")
                 },
                 {
                     "index": 3,
@@ -388,7 +388,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Secretkeeper1",
-                    "name": new GameText("The Few, the Proud"),
+                    "name": new GameText("The_Few,_the_Proud"),
                     "difficulty": 1,
                     "text": new GameText("'..._but_here's_the_thing._There_are_TWO_parts_to_this_secret!_Bring_me_a_Secretstone_to_prove_to_me_that_you're_truely_a_high_IQ_gamer!'_@_QUEST:Find_the_Secretstone"),
                     "consumeItems": true,
@@ -630,7 +630,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Sticks and Stone Something Something Bones...")
+                    "name": new GameText("Sticks_and_Stone_Something_Something_Bones...")
                 },
                 {
                     "index": 4,
@@ -660,7 +660,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Justice Wears No Clothes")
+                    "name": new GameText("Justice_Wears_No_Clothes")
                 },
                 {
                     "index": 7,
@@ -690,7 +690,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Shoe Shopping with Sprout")
+                    "name": new GameText("Shoe_Shopping_with_Sprout")
                 },
                 {
                     "index": 10,
@@ -720,7 +720,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Frisbee Fanatic")
+                    "name": new GameText("Frisbee_Fanatic")
                 },
                 {
                     "index": 13,
@@ -757,7 +757,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Sprout1",
-                    "name": new GameText("Sticks and Stone Something Something Bones..."),
+                    "name": new GameText("Sticks_and_Stone_Something_Something_Bones..."),
                     "difficulty": 5,
                     "text": new GameText("But,_mommy_said_sticks_and_stones_CAN_hurt_me!_But_if_I_had_all_the_sticks_and_stones,_I'd_be_invincible!_QUEST:Collect_all_the_sticks_and_stones_so_Sprout_won't_ever_break_his_bones."),
                     "consumeItems": true,
@@ -801,7 +801,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Sprout2",
-                    "name": new GameText("Justice Wears No Clothes"),
+                    "name": new GameText("Justice_Wears_No_Clothes"),
                     "difficulty": 4,
                     "text": new GameText("If_you_can_beat_them_up_in_your_underwear,_they'll_be_too_embarassed_to_make_fun_of_anyone!_QUEST:_Defeat_stick_monsters_with_no_clothes_equipped,_just_a_weapon."),
                     "consumeItems": false,
@@ -841,7 +841,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Sprout3",
-                    "name": new GameText("Shoe Shopping with Sprout"),
+                    "name": new GameText("Shoe_Shopping_with_Sprout"),
                     "difficulty": 3,
                     "text": new GameText("Well,_daddy_once_told_me_that_sometimes_bodies_grow_because_of_what's_around_them._Maybe_if_I_put_shoes_on,_my_body_would_grow_legs_and_feet_to_fill_them?_@_QUEST:Get_a_bunch_of_shoes_for_Sprout_to_try_on."),
                     "consumeItems": true,
@@ -885,7 +885,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Sprout4",
-                    "name": new GameText("Frisbee Fanatic"),
+                    "name": new GameText("Frisbee_Fanatic"),
                     "difficulty": 7,
                     "text": new GameText("Hi!_Are_you_ok?_@_Oh_right!_The_frisbee..._can_you_get_me_my_frisbee_by_yourself?_Pretty_please?_@_QUEST:Get_the_frisbee_back_from_the_top_of_this_tree."),
                     "consumeItems": true,
@@ -975,7 +975,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Visualizing the Sculpture Within...")
+                    "name": new GameText("Visualizing_the_Sculpture_Within...")
                 },
                 {
                     "index": 3,
@@ -992,7 +992,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Town_Marble1",
-                    "name": new GameText("Visualizing the Sculpture Within..."),
+                    "name": new GameText("Visualizing_the_Sculpture_Within..."),
                     "difficulty": 3,
                     "text": new GameText("Could_thou_be_the_one_to_craft_me_into_the_formation_I_was_destined_to_asssume?_@_QUEST:Buy_the_Sculpting_Tools_from_the_Town_Shop!"),
                     "consumeItems": true,
@@ -1057,7 +1057,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Bad Kitty, get off that altar!")
+                    "name": new GameText("Bad_Kitty,_get_off_that_altar!")
                 },
                 {
                     "index": 2,
@@ -1074,7 +1074,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Obol_Altar1",
-                    "name": new GameText("Bad Kitty, get off that altar!"),
+                    "name": new GameText("Bad_Kitty,_get_off_that_altar!"),
                     "difficulty": 6,
                     "text": new GameText("..._meow..._Zzz..._@_QUEST:Find_something_to_scare_the_cat_off_the_Obol_Altar._Maybe_from_the_Town_Shop?"),
                     "consumeItems": true,
@@ -1149,7 +1149,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("A noob's first swing")
+                    "name": new GameText("A_noob's_first_swing")
                 },
                 {
                     "index": 3,
@@ -1179,7 +1179,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("A noob's 2nd first swing")
+                    "name": new GameText("A_noob's_2nd_first_swing")
                 },
                 {
                     "index": 6,
@@ -1209,7 +1209,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("It's Just a Plank, Bro!")
+                    "name": new GameText("It's_Just_a_Plank,_Bro!")
                 },
                 {
                     "index": 9,
@@ -1249,7 +1249,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Exotic Pranks... I mean Logs!")
+                    "name": new GameText("Exotic_Pranks..._I_mean_Logs!")
                 },
                 {
                     "index": 13,
@@ -1276,7 +1276,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Woodsman1",
-                    "name": new GameText("A noob's first swing"),
+                    "name": new GameText("A_noob's_first_swing"),
                     "difficulty": 1,
                     "text": new GameText("Care_to_give_it_a_try?_I'd_do_it_myself_but_I_wouldn't_want_to_embarass_a_beginner_like_you!_@_QUEST:Collect_3_Oak_Logs!"),
                     "consumeItems": true,
@@ -1315,7 +1315,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Woodsman2",
-                    "name": new GameText("A noob's 2nd first swing"),
+                    "name": new GameText("A_noob's_2nd_first_swing"),
                     "difficulty": 2,
                     "text": new GameText("See_how_your_tree_over_there_is_a_tree,_and_mine_here_is..._well,_not_a_tree_anymore?_Please_make_yours_a_bit_more_like_mine._@_QUEST:Collect_30_Oak_Logs."),
                     "consumeItems": false,
@@ -1349,7 +1349,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Woodsman3",
-                    "name": new GameText("It's Just a Plank, Bro!"),
+                    "name": new GameText("It's_Just_a_Plank,_Bro!"),
                     "difficulty": 3,
                     "text": new GameText("Hit_tree_with_sharp_hammer._Make_gravity_in_tree_go_brrrr._@_QUEST:Bring_1000_logs._You'll_need_a_large_Log_Carry_Cap."),
                     "consumeItems": false,
@@ -1383,7 +1383,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Woodsman4",
-                    "name": new GameText("Exotic Pranks... I mean Logs!"),
+                    "name": new GameText("Exotic_Pranks..._I_mean_Logs!"),
                     "difficulty": 5,
                     "text": new GameText("Actually,_before_you_take_off,_can_ya_get_me_some_exotic_logs?_There's_a_1_in_a_billion_chance_of_getting_one_from_this_tree!_@_QUEST:_I_think_he_might_be_trolling,_the_log_he_wants_is_found_somewhere_else..."),
                     "consumeItems": false,
@@ -1483,7 +1483,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": undefined,
-                    "name": new GameText("The Journey Begins!")
+                    "name": new GameText("The_Journey_Begins!")
                 },
                 {
                     "index": 5,
@@ -1503,7 +1503,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Hardcore Gamer Status, Here I Come!")
+                    "name": new GameText("Hardcore_Gamer_Status,_Here_I_Come!")
                 },
                 {
                     "index": 7,
@@ -1533,7 +1533,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Gear Up, Gamer!")
+                    "name": new GameText("Gear_Up,_Gamer!")
                 },
                 {
                     "index": 10,
@@ -1573,7 +1573,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("Mr. Worldwide")
+                    "name": new GameText("Mr._Worldwide")
                 },
                 {
                     "index": 14,
@@ -1613,7 +1613,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("The Choice is Yours!")
+                    "name": new GameText("The_Choice_is_Yours!")
                 },
                 {
                     "index": 18,
@@ -1643,7 +1643,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 20,
-                    "name": new GameText("Certified Swinger, of Pickaxes of course!")
+                    "name": new GameText("Certified_Swinger,_of_Pickaxes_of_course!")
                 },
                 {
                     "index": 21,
@@ -1673,7 +1673,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 23,
-                    "name": new GameText("The Smithing Grind")
+                    "name": new GameText("The_Smithing_Grind")
                 },
                 {
                     "index": 24,
@@ -1693,7 +1693,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 25,
-                    "name": new GameText("Warrior, Archer or Mage?")
+                    "name": new GameText("Warrior,_Archer_or_Mage?")
                 },
                 {
                     "index": 26,
@@ -1773,7 +1773,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 33,
-                    "name": new GameText("Stiltzcho, the Leaf Scout")
+                    "name": new GameText("Stiltzcho,_the_Leaf_Scout")
                 },
                 {
                     "index": 34,
@@ -1833,7 +1833,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 39,
-                    "name": new GameText("What Lies at the Heart of the Forest")
+                    "name": new GameText("What_Lies_at_the_Heart_of_the_Forest")
                 },
                 {
                     "index": 40,
@@ -1863,7 +1863,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 42,
-                    "name": new GameText("The Bigger they are, the Bigger they Fall!")
+                    "name": new GameText("The_Bigger_they_are,_the_Bigger_they_Fall!")
                 },
                 {
                     "index": 43,
@@ -1913,7 +1913,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 47,
-                    "name": new GameText("Champion of the Grasslands")
+                    "name": new GameText("Champion_of_the_Grasslands")
                 },
                 {
                     "index": 48,
@@ -1963,7 +1963,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 52,
-                    "name": new GameText("Can't somebody else do it?")
+                    "name": new GameText("Can't_somebody_else_do_it?")
                 },
                 {
                     "index": 53,
@@ -2000,7 +2000,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Scripticus2",
-                    "name": new GameText("Hardcore Gamer Status, Here I Come!"),
+                    "name": new GameText("Hardcore_Gamer_Status,_Here_I_Come!"),
                     "difficulty": 2,
                     "text": new GameText("Here's_your_first_quest!_@_MAIN_QUEST:Go_to_the_right_and_defeat_5_green_spores."),
                     "consumeItems": false,
@@ -2040,7 +2040,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Scripticus3",
-                    "name": new GameText("Gear Up, Gamer!"),
+                    "name": new GameText("Gear_Up,_Gamer!"),
                     "difficulty": 1,
                     "text": new GameText("Let's_craft_a_weapon,_those_bare_fists_can_only_slap_so_hard!__@_MAIN_QUEST:Buy_some_Tape_from_the_Shop_and_then_make_some_gloves_at_the_Anvil"),
                     "consumeItems": false,
@@ -2081,7 +2081,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Scripticus4",
-                    "name": new GameText("Mr. Worldwide"),
+                    "name": new GameText("Mr._Worldwide"),
                     "difficulty": 3,
                     "text": new GameText("Now_lets_find_you_some_tougher_monsters!_@_MAIN_QUEST:Defeat_Green_Mushrooms_and_reach_the_next_map!_Teleport_back_here_using_the_MAP_button_after!"),
                     "consumeItems": false,
@@ -2128,7 +2128,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Scripticus5",
-                    "name": new GameText("The Choice is Yours!"),
+                    "name": new GameText("The_Choice_is_Yours!"),
                     "difficulty": 1,
                     "text": new GameText("You_get_3_talent_points_every_time_you_level_up..._Now_go_spend_those_points!_@_MAIN_QUEST:Spend_5_Talent_Points"),
                     "consumeItems": false,
@@ -2163,7 +2163,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 20,
                     "internalName": "Scripticus6",
-                    "name": new GameText("Certified Swinger, of Pickaxes of course!"),
+                    "name": new GameText("Certified_Swinger,_of_Pickaxes_of_course!"),
                     "difficulty": 3,
                     "text": new GameText("You_need_more_DEFENCE,_which_you_can_get_from_crafting_armor_with_ores!__@_MAIN_QUEST:Go_to_the_Left_portal_to_start_mining,_and_do_Glumlee's_3_quests!"),
                     "consumeItems": true,
@@ -2202,7 +2202,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 23,
                     "internalName": "Scripticus7",
-                    "name": new GameText("The Smithing Grind"),
+                    "name": new GameText("The_Smithing_Grind"),
                     "difficulty": 2,
                     "text": new GameText("Now_use_those_ores_to_craft_better_equipment!_You'll_also_need_some_logs_from_the_tree_in_the_Mushroom_map..._@_MAIN_QUEST:Craft_Farmer_Brim_and_Orange_Tee"),
                     "consumeItems": false,
@@ -2248,7 +2248,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 25,
                     "internalName": "Scripticus8",
-                    "name": new GameText("Warrior, Archer or Mage?"),
+                    "name": new GameText("Warrior,_Archer_or_Mage?"),
                     "difficulty": 4,
                     "text": new GameText("Wait..._you're_still_a_BEGINNER???_@_MAIN_QUEST:Select_a_new_class_from_Promotheus._He's_in_the_Bean_map,_after_Frogs!"),
                     "consumeItems": false,
@@ -2300,7 +2300,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 33,
                     "internalName": "Scripticus9",
-                    "name": new GameText("Stiltzcho, the Leaf Scout"),
+                    "name": new GameText("Stiltzcho,_the_Leaf_Scout"),
                     "difficulty": 5,
                     "text": new GameText("Maybe_he_knows_who_stole_the_Town's_Crystal?_@_QUEST:Complete_Stiltzcho's_Quests._Or,_just_ignore_him_and_keep_going_to_the_boss_room!"),
                     "consumeItems": true,
@@ -2334,7 +2334,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 39,
                     "internalName": "Scripticus10",
-                    "name": new GameText("What Lies at the Heart of the Forest"),
+                    "name": new GameText("What_Lies_at_the_Heart_of_the_Forest"),
                     "difficulty": 2,
                     "text": new GameText("You've_come_a_long_way_since_that_epic_fall_from_grace._I_think_it's_time_you_FIGHT_THE_WORLD_BOSS!_MAIN_QUEST:Reach_the_Boss_Room._It's_a_long_way_from_home..."),
                     "consumeItems": false,
@@ -2380,7 +2380,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 42,
                     "internalName": "Scripticus11",
-                    "name": new GameText("The Bigger they are, the Bigger they Fall!"),
+                    "name": new GameText("The_Bigger_they_are,_the_Bigger_they_Fall!"),
                     "difficulty": 3,
                     "text": new GameText("Well,_it's_all_up_to_you_now!_Go_defeat_that_thief_and_take_back_our_Town_Crystal!_@_MAIN_QUEST:_Defeat_Amarok,_the_boss_of_World_1._You'll_need_to_do_the_Quest_from_Dog_Bone_the_tiki_ghost_to_get_Boss_Keys..."),
                     "consumeItems": false,
@@ -2426,7 +2426,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 47,
                     "internalName": "Scripticus12",
-                    "name": new GameText("Champion of the Grasslands"),
+                    "name": new GameText("Champion_of_the_Grasslands"),
                     "difficulty": 9,
                     "text": new GameText("Go_make_me_the_3_Blunderhill_Tokens_of_Completion,_and_you_can_have_my_Blunder_Hero_Trophy!_Here's_the_token_recipes._You'll_find_all_their_ingredients_just_from_doing_everything_that_this_World_has_to_offer!_@_QUEST:_Get_the_tokens_and_get_given_the_Trophy!"),
                     "consumeItems": true,
@@ -2465,7 +2465,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 52,
                     "internalName": "Scripticus13",
-                    "name": new GameText("Can't somebody else do it?"),
+                    "name": new GameText("Can't_somebody_else_do_it?"),
                     "difficulty": 2,
                     "text": new GameText("No_real_gamer_does_everything_themself!_@_QUEST:Reach_Lv_8,_then_create_a_2nd_character!_They_gather_resources_WHILE_you_play_on_your_1st_character!!"),
                     "consumeItems": false,
@@ -2547,7 +2547,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("A Plot to be Perfect")
+                    "name": new GameText("A_Plot_to_be_Perfect")
                 },
                 {
                     "index": 2,
@@ -2577,7 +2577,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("The Scientific Method, According to a Rock")
+                    "name": new GameText("The_Scientific_Method,_According_to_a_Rock")
                 },
                 {
                     "index": 5,
@@ -2617,7 +2617,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("King of the Cavern")
+                    "name": new GameText("King_of_the_Cavern")
                 },
                 {
                     "index": 9,
@@ -2694,7 +2694,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Krunk1",
-                    "name": new GameText("A Plot to be Perfect"),
+                    "name": new GameText("A_Plot_to_be_Perfect"),
                     "difficulty": 2,
                     "text": new GameText("If_only_I_could_achieve_such_form._Hey_human,_could_you_get_me_some_ingredients?_I've_got_an_idea._@_QUEST:Get_Krunk_some_things_that_will_probably_not_explode_when_mixed."),
                     "consumeItems": true,
@@ -2738,7 +2738,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Krunk2",
-                    "name": new GameText("The Scientific Method, According to a Rock"),
+                    "name": new GameText("The_Scientific_Method,_According_to_a_Rock"),
                     "difficulty": 4,
                     "text": new GameText("If_I_am_to_achieve_total_substantiative_infusion,_I'll_have_to_use_more_sophisticated_words_so_I_seem_smart_enough_to_bend_reality_to_do_my_bidding!_Fetcheth_unto_me_thine_most_precious_of_materials!_@_QUEST:He_want's_shiny_things."),
                     "consumeItems": true,
@@ -2787,7 +2787,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Krunk3",
-                    "name": new GameText("King of the Cavern"),
+                    "name": new GameText("King_of_the_Cavern"),
                     "difficulty": 5,
                     "text": new GameText("Well_Bobby,_today_sure_is_a_fine_day_for_some_construction_work,_I_tell_you_hwat!_Nothing_beats_the_satisfaction_of_creating_something_with_your_own_two_hands,_'specially_something_that_also_serves_a_useful_purpose!_@_QUEST:Gather_some_construction_materials_for_Hank..._I_mean_Krunk."),
                     "consumeItems": true,
@@ -2887,7 +2887,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Learning to Swing")
+                    "name": new GameText("Learning_to_Swing")
                 },
                 {
                     "index": 4,
@@ -2917,7 +2917,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Learning to Smelt")
+                    "name": new GameText("Learning_to_Smelt")
                 },
                 {
                     "index": 7,
@@ -2947,7 +2947,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Literally Burning your Money")
+                    "name": new GameText("Literally_Burning_your_Money")
                 },
                 {
                     "index": 10,
@@ -3027,7 +3027,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("The Impossible Task")
+                    "name": new GameText("The_Impossible_Task")
                 },
                 {
                     "index": 18,
@@ -3097,7 +3097,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 24,
-                    "name": new GameText("He's Havin' a Bad Day")
+                    "name": new GameText("He's_Havin'_a_Bad_Day")
                 },
                 {
                     "index": 25,
@@ -3124,7 +3124,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Glumlee1",
-                    "name": new GameText("Learning to Swing"),
+                    "name": new GameText("Learning_to_Swing"),
                     "difficulty": 1,
                     "text": new GameText("Go_mine_some_ores,_and_repeat_after_me._Mining_Efficiency_is_boosted_by_STR,_and_also_Mining_Power_from_pickaxes._@_QUEST:Mine_2_Copper_Ore."),
                     "consumeItems": false,
@@ -3158,7 +3158,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Glumlee2",
-                    "name": new GameText("Learning to Smelt"),
+                    "name": new GameText("Learning_to_Smelt"),
                     "difficulty": 2,
                     "text": new GameText("Now_go_to_that_forge,_and_drag_the_ores_into_the_1st_slot._Also,_drag_the_Oil_Barrel_I_gave_you_into_the_2nd_slot._It'll_speed_things_up._QUEST:Smelt_a_Copper_Bar_at_the_Forge"),
                     "consumeItems": false,
@@ -3192,7 +3192,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Glumlee3",
-                    "name": new GameText("Literally Burning your Money"),
+                    "name": new GameText("Literally_Burning_your_Money"),
                     "difficulty": 1,
                     "text": new GameText("Final_task_now._Go_to_the_forge,_and_buy_some_permanent_upgrades_using_your_coins!__@_QUEST:_Go_to_the_Forge,_and_buy_2_upgrades"),
                     "consumeItems": false,
@@ -3232,7 +3232,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Glumlee4",
-                    "name": new GameText("The Impossible Task"),
+                    "name": new GameText("The_Impossible_Task"),
                     "difficulty": 7,
                     "text": new GameText("..._that_would've_gone_better_on_grass._Can_you_get_that_for_me?_I've_kinda_got_my_hands_full._@_QUEST:_Pick_up_the_microphone._Good_luck,_you'll_need_it..."),
                     "consumeItems": true,
@@ -3266,7 +3266,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 24,
                     "internalName": "Glumlee5",
-                    "name": new GameText("He's Havin' a Bad Day"),
+                    "name": new GameText("He's_Havin'_a_Bad_Day"),
                     "difficulty": 2,
                     "text": new GameText("..._@_QUEST:Yea,_he_dropped_it_again..._you_know_what_to_do."),
                     "consumeItems": true,
@@ -3376,7 +3376,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("The Hungry Stowaway")
+                    "name": new GameText("The_Hungry_Stowaway")
                 },
                 {
                     "index": 6,
@@ -3406,7 +3406,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Beating Up Frogs for some Sauce")
+                    "name": new GameText("Beating_Up_Frogs_for_some_Sauce")
                 },
                 {
                     "index": 9,
@@ -3446,7 +3446,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Live-Action Entertainment")
+                    "name": new GameText("Live-Action_Entertainment")
                 },
                 {
                     "index": 13,
@@ -3536,7 +3536,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 21,
-                    "name": new GameText("The Most Important Meal of the Day")
+                    "name": new GameText("The_Most_Important_Meal_of_the_Day")
                 },
                 {
                     "index": 22,
@@ -3566,7 +3566,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 24,
-                    "name": new GameText("Brunchin' with the Blobs")
+                    "name": new GameText("Brunchin'_with_the_Blobs")
                 },
                 {
                     "index": 25,
@@ -3596,7 +3596,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 27,
-                    "name": new GameText("Luncheon with the Inlaws")
+                    "name": new GameText("Luncheon_with_the_Inlaws")
                 },
                 {
                     "index": 28,
@@ -3626,7 +3626,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 30,
-                    "name": new GameText("Afternoon Tea in a Jiffy")
+                    "name": new GameText("Afternoon_Tea_in_a_Jiffy")
                 },
                 {
                     "index": 31,
@@ -3656,7 +3656,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 33,
-                    "name": new GameText("Early Evening Eating Endeavor")
+                    "name": new GameText("Early_Evening_Eating_Endeavor")
                 },
                 {
                     "index": 34,
@@ -3696,7 +3696,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 37,
-                    "name": new GameText("The Last Supper, at Least for Today!")
+                    "name": new GameText("The_Last_Supper,_at_Least_for_Today!")
                 },
                 {
                     "index": 38,
@@ -3726,7 +3726,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 40,
-                    "name": new GameText("Don't Desert the Dessert")
+                    "name": new GameText("Don't_Desert_the_Dessert")
                 },
                 {
                     "index": 41,
@@ -3766,7 +3766,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 44,
-                    "name": new GameText("A Midnight Snack")
+                    "name": new GameText("A_Midnight_Snack")
                 },
                 {
                     "index": 45,
@@ -3796,7 +3796,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 47,
-                    "name": new GameText("King of Food")
+                    "name": new GameText("King_of_Food")
                 },
                 {
                     "index": 48,
@@ -3823,7 +3823,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Picnic_Stowaway1",
-                    "name": new GameText("The Hungry Stowaway"),
+                    "name": new GameText("The_Hungry_Stowaway"),
                     "difficulty": 2,
                     "text": new GameText("Besides,_you_don't_even_have_any_clothes..._weirdo..._@_QUEST:Craft_the_Orange_Shirt_at_the_Anvil,_and_bring_it_here_unequipped._You_can_equip_it_after"),
                     "consumeItems": false,
@@ -3862,7 +3862,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Picnic_Stowaway2",
-                    "name": new GameText("Beating Up Frogs for some Sauce"),
+                    "name": new GameText("Beating_Up_Frogs_for_some_Sauce"),
                     "difficulty": 3,
                     "text": new GameText("Why_don't_you_go_'ask'_the_frogs_around_here_if_they've_seen_my_condiments._@_QUEST:Kill_frogs_for_condiments!"),
                     "consumeItems": true,
@@ -3901,7 +3901,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Picnic_Stowaway3",
-                    "name": new GameText("Live-Action Entertainment"),
+                    "name": new GameText("Live-Action_Entertainment"),
                     "difficulty": 3,
                     "text": new GameText("One..._two..._THREE!!!_@_QUEST:Kill_the_mushrooms!_If_you_fail,_forfeit_the_quest_using_the_Codex_and_retry!"),
                     "consumeItems": false,
@@ -3936,7 +3936,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 21,
                     "internalName": "Picnic_Stowaway4",
-                    "name": new GameText("The Most Important Meal of the Day"),
+                    "name": new GameText("The_Most_Important_Meal_of_the_Day"),
                     "difficulty": 2,
                     "text": new GameText("Have_you_heard_the_story_of_Green_Legs_and_Ham?_The_kid_in_the_story_didn't_like_green_legs_and_ham,_but_I_wanna_judge_it_for_myself._@_QUEST:Get_frog_legs_and_bean_slices"),
                     "consumeItems": true,
@@ -3975,7 +3975,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 24,
                     "internalName": "Picnic_Stowaway5",
-                    "name": new GameText("Brunchin' with the Blobs"),
+                    "name": new GameText("Brunchin'_with_the_Blobs"),
                     "difficulty": 3,
                     "text": new GameText("My_blobulyte_buddies_are_coming_over_in_a_bit,_I_need_some_food_for_us_to_eat_and_decor_for_them_to_hide_behind!_@_QUEST:Get_some_peanuts_and_foliage."),
                     "consumeItems": true,
@@ -4024,7 +4024,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 27,
                     "internalName": "Picnic_Stowaway6",
-                    "name": new GameText("Luncheon with the Inlaws"),
+                    "name": new GameText("Luncheon_with_the_Inlaws"),
                     "difficulty": 4,
                     "text": new GameText("I_just_wish_I_hadn't_told_my_in-laws_about_that,_then_maybe_they_wouldn't_be_joinin'_me_for_lunch_today._But_I've_got_a_plan_to_dip_out_hehehe..._@_QUEST:Help_gather_fake_blobulyte_materials"),
                     "consumeItems": true,
@@ -4073,7 +4073,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 30,
                     "internalName": "Picnic_Stowaway7",
-                    "name": new GameText("Afternoon Tea in a Jiffy"),
+                    "name": new GameText("Afternoon_Tea_in_a_Jiffy"),
                     "difficulty": 4,
                     "text": new GameText("I_could_really_go_for_a_spot_of_tea,_but_some_jar_of_sand_fell_in_love_with_my_teacup,_the_stupid_thing!_He_took_it_and_ran_deep_into_the_Jungle._@_QUEST:Get_the_tea_back_before_it_gets_cold!"),
                     "consumeItems": true,
@@ -4125,7 +4125,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 33,
                     "internalName": "Picnic_Stowaway8",
-                    "name": new GameText("Early Evening Eating Endeavor"),
+                    "name": new GameText("Early_Evening_Eating_Endeavor"),
                     "difficulty": 5,
                     "text": new GameText("I'm_feelin'_hungry_again,_why_dont_you_go_get_some_desert_Kebabs?_And_get_me_a_bowl_too,_I_can't_eat_them_off_the_stick._@_QUEST:Get_baby_here_a_little_baby_bowl_because_he_can't_eat_kebabs_like_a_big_boy."),
                     "consumeItems": true,
@@ -4164,7 +4164,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 37,
                     "internalName": "Picnic_Stowaway9",
-                    "name": new GameText("The Last Supper, at Least for Today!"),
+                    "name": new GameText("The_Last_Supper,_at_Least_for_Today!"),
                     "difficulty": 5,
                     "text": new GameText("But_I_love_baloney,_so_go_get_it_for_me!_He_also_said_something_about_it_being_a_pretty_rare_drop?_I_dunno,_he's_a_bit_of_a_rambler_that_one._@_QUEST:Hope_you_read_the_previous_dialogue!"),
                     "consumeItems": true,
@@ -4203,7 +4203,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 40,
                     "internalName": "Picnic_Stowaway10",
-                    "name": new GameText("Don't Desert the Dessert"),
+                    "name": new GameText("Don't_Desert_the_Dessert"),
                     "difficulty": 5,
                     "text": new GameText("It's_getting_kinda_late,_eh?_Gotta_have_me_some_dessert_before_I_lose_my_appetite!_I've_heard_of_a_fabled_chocolate_cake,_that_for_some_reason_drops_from_crabs_holding_vanilla_cakes!_@_QUEST:_Mmmmm,_nuget_caaaaaakee...."),
                     "consumeItems": true,
@@ -4242,7 +4242,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 44,
                     "internalName": "Picnic_Stowaway11",
-                    "name": new GameText("A Midnight Snack"),
+                    "name": new GameText("A_Midnight_Snack"),
                     "difficulty": 6,
                     "text": new GameText("Actually,_I_might_need_a_snack_if_I_wake_during_the_night._I've_seen_some_monsters_in_the_Twilight_Desert_snackin'_on_some_cookies,_so_a_few_of_those_would_be_batchin'._@_QUEST:_Get_rare_cookie_drops_from_Twilight_Desert_mobs."),
                     "consumeItems": true,
@@ -4276,7 +4276,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 47,
                     "internalName": "Picnic_Stowaway12",
-                    "name": new GameText("King of Food"),
+                    "name": new GameText("King_of_Food"),
                     "difficulty": 8,
                     "text": new GameText("But_lets_be_real,_tokens_are_for_suckers._If_you_want_a_big_boy_prize_to_show_off_to_the_world,_help_me_out_for_a_whole_month._@_QUEST:Collect_30_Picnic_tokens,_and_you'll_get_a_trophy!"),
                     "consumeItems": true,
@@ -4351,7 +4351,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("The Hamazing Plot Twist")
+                    "name": new GameText("The_Hamazing_Plot_Twist")
                 },
                 {
                     "index": 3,
@@ -4391,7 +4391,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Should We Tell Him?")
+                    "name": new GameText("Should_We_Tell_Him?")
                 },
                 {
                     "index": 7,
@@ -4431,7 +4431,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Slime for Storage")
+                    "name": new GameText("Slime_for_Storage")
                 },
                 {
                     "index": 11,
@@ -4468,7 +4468,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Hamish1",
-                    "name": new GameText("The Hamazing Plot Twist"),
+                    "name": new GameText("The_Hamazing_Plot_Twist"),
                     "difficulty": 2,
                     "text": new GameText("I_guess_the_stamp_is_kinda_cool,_but_I'd_rather_have_a_real_Hatchet!_The_one_I_have_now_is_plastic._@_QUEST:Find_an_axe_to_trade_for_the_stamp!"),
                     "consumeItems": true,
@@ -4502,7 +4502,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Hamish2",
-                    "name": new GameText("Should We Tell Him?"),
+                    "name": new GameText("Should_We_Tell_Him?"),
                     "difficulty": 2,
                     "text": new GameText("I_heard_WIS_increases_choppin_efficiency._I_have_this_recipe_for_a_WIS_hat,_but_I_don't_specialize_in_smithing_so_I_can't_make_it!_Make_it_for_me,_and_I'll_give_you_another_stamp!_@_QUEST:Use_the_recipe_and_craft_the_helmet."),
                     "consumeItems": true,
@@ -4541,7 +4541,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Hamish3",
-                    "name": new GameText("Slime for Storage"),
+                    "name": new GameText("Slime_for_Storage"),
                     "difficulty": 4,
                     "text": new GameText("I'll_give_you_my_storage_chest_for..._exactly_1_billion_slime_sludge,_and_not_a_single_one_less!_@_QUEST:Get_them_50_slime_sludge._They're_like_lv._3,_they'll_accept."),
                     "consumeItems": true,
@@ -4733,7 +4733,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("A Pig and his Stamps")
+                    "name": new GameText("A_Pig_and_his_Stamps")
                 },
                 {
                     "index": 6,
@@ -4800,7 +4800,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Mr_Pigibank1",
-                    "name": new GameText("A Pig and his Stamps"),
+                    "name": new GameText("A_Pig_and_his_Stamps"),
                     "difficulty": 2,
                     "text": new GameText("Find_who_stole_my_Stamps,_and_I_can_do_business_with_you!_@_QUEST:Buy_a_stamp_from_the_town_shop"),
                     "consumeItems": false,
@@ -4876,7 +4876,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("I'm Ready, Promotion!")
+                    "name": new GameText("I'm_Ready,_Promotion!")
                 },
                 {
                     "index": 3,
@@ -4956,7 +4956,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Three Right Answers")
+                    "name": new GameText("Three_Right_Answers")
                 },
                 {
                     "index": 11,
@@ -5026,7 +5026,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("Slovakian Scare")
+                    "name": new GameText("Slovakian_Scare")
                 },
                 {
                     "index": 18,
@@ -5056,7 +5056,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 20,
-                    "name": new GameText("The Witcher, but not Really")
+                    "name": new GameText("The_Witcher,_but_not_Really")
                 },
                 {
                     "index": 21,
@@ -5103,7 +5103,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Promotheus1",
-                    "name": new GameText("I'm Ready, Promotion!"),
+                    "name": new GameText("I'm_Ready,_Promotion!"),
                     "difficulty": 2,
                     "text": new GameText("Hang_on,_are_you_actually_ready_for_a_promotion?_Come_talk_to_me_once_you're_level_10."),
                     "consumeItems": false,
@@ -5138,7 +5138,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Promotheus2",
-                    "name": new GameText("Three Right Answers"),
+                    "name": new GameText("Three_Right_Answers"),
                     "difficulty": 1,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -5178,7 +5178,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Promotheus3",
-                    "name": new GameText("Slovakian Scare"),
+                    "name": new GameText("Slovakian_Scare"),
                     "difficulty": 5,
                     "text": new GameText("It_was_a_giant_house,_with..._legs,_or_something._I_think_it_only_shows_up_at_the_birch_grove_below_the_Owl..._@_QUEST:Find_the_house_monster_in_the_Birch_Grove."),
                     "consumeItems": false,
@@ -5218,7 +5218,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 20,
                     "internalName": "Promotheus4",
-                    "name": new GameText("The Witcher, but not Really"),
+                    "name": new GameText("The_Witcher,_but_not_Really"),
                     "difficulty": 5,
                     "text": new GameText("What_did_you_say_it_was_again,_a_Baby_Yogurt?_..._a_Baboon_Yolo?_@_Ohhh,_a_Baba_Yaga_of_course!_Yea,_I've_never_heard_of_that_in_my_life._I_wonder_what_it_drops?_@_QUEST:Me_too,_go_kill_it_and_see_what_loot_you_get!"),
                     "consumeItems": false,
@@ -5289,7 +5289,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("A Peanut for your Thoughts")
+                    "name": new GameText("A_Peanut_for_your_Thoughts")
                 },
                 {
                     "index": 2,
@@ -5319,7 +5319,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Honk if you Love Peanuts!")
+                    "name": new GameText("Honk_if_you_Love_Peanuts!")
                 },
                 {
                     "index": 5,
@@ -5349,7 +5349,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("A Peanut Saved is a Peanut not Eaten!")
+                    "name": new GameText("A_Peanut_Saved_is_a_Peanut_not_Eaten!")
                 },
                 {
                     "index": 8,
@@ -5426,7 +5426,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Bushlyte1",
-                    "name": new GameText("A Peanut for your Thoughts"),
+                    "name": new GameText("A_Peanut_for_your_Thoughts"),
                     "difficulty": 1,
                     "text": new GameText("PLEZ,_I_WANT_MOAR_PEANUT!"),
                     "consumeItems": true,
@@ -5460,7 +5460,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Bushlyte2",
-                    "name": new GameText("Honk if you Love Peanuts!"),
+                    "name": new GameText("Honk_if_you_Love_Peanuts!"),
                     "difficulty": 2,
                     "text": new GameText("MOAR_PEANUT_MOAR_PEANUT!!"),
                     "consumeItems": true,
@@ -5494,7 +5494,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Bushlyte3",
-                    "name": new GameText("A Peanut Saved is a Peanut not Eaten!"),
+                    "name": new GameText("A_Peanut_Saved_is_a_Peanut_not_Eaten!"),
                     "difficulty": 3,
                     "text": new GameText("MOOOOOAAAAAARRRRR!!!"),
                     "consumeItems": true,
@@ -5579,7 +5579,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("How It's Made, Episode 7. The Super Peanut")
+                    "name": new GameText("How_It's_Made,_Episode_7._The_Super_Peanut")
                 },
                 {
                     "index": 3,
@@ -5609,7 +5609,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("If Life Gives you Peanuts, make Shiny Peanuts!")
+                    "name": new GameText("If_Life_Gives_you_Peanuts,_make_Shiny_Peanuts!")
                 },
                 {
                     "index": 6,
@@ -5639,7 +5639,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Becoming the Best Beginner")
+                    "name": new GameText("Becoming_the_Best_Beginner")
                 },
                 {
                     "index": 9,
@@ -5666,7 +5666,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Rocklyte1",
-                    "name": new GameText("How It's Made, Episode 7. The Super Peanut"),
+                    "name": new GameText("How_It's_Made,_Episode_7._The_Super_Peanut"),
                     "difficulty": 3,
                     "text": new GameText("U_NEVER_MAKE_SHINY_PEANUT?_BRING_ME_500_PEANUT_AND_I_SHOW_U_HOW."),
                     "consumeItems": true,
@@ -5700,7 +5700,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Rocklyte2",
-                    "name": new GameText("If Life Gives you Peanuts, make Shiny Peanuts!"),
+                    "name": new GameText("If_Life_Gives_you_Peanuts,_make_Shiny_Peanuts!"),
                     "difficulty": 4,
                     "text": new GameText("GO_MAKE_ME_A_MILLION_BILLION_SHINY_PEANUTS_AND_I_WILL_HELP!_..._THAT_TOO_MANY?_OKEY,_JUST_MAKE_5!"),
                     "consumeItems": true,
@@ -5734,7 +5734,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Rocklyte3",
-                    "name": new GameText("Becoming the Best Beginner"),
+                    "name": new GameText("Becoming_the_Best_Beginner"),
                     "difficulty": 1,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -5845,7 +5845,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Super Skillage")
+                    "name": new GameText("Super_Skillage")
                 },
                 {
                     "index": 6,
@@ -5875,7 +5875,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Top Skillage")
+                    "name": new GameText("Top_Skillage")
                 },
                 {
                     "index": 9,
@@ -5905,7 +5905,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Peanut De-Aging")
+                    "name": new GameText("Peanut_De-Aging")
                 },
                 {
                     "index": 12,
@@ -5945,7 +5945,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("Maestro! The Stro! Mman!")
+                    "name": new GameText("Maestro!_The_Stro!_Mman!")
                 },
                 {
                     "index": 16,
@@ -5972,7 +5972,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Cactolyte1",
-                    "name": new GameText("Super Skillage"),
+                    "name": new GameText("Super_Skillage"),
                     "difficulty": 4,
                     "text": new GameText("ROCK_BUSTING,_HAMMER_HITTING,_AND_THE_TREE_THINGY!_THEY_ARE_SOME_SKILLS_YOU_NEED!_@_QUEST:Get_the_required_skill_levels_in_Mining,_Smithing,_and_Choppin_to_impress_Cactolyte_club_member!"),
                     "consumeItems": false,
@@ -6019,7 +6019,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Cactolyte2",
-                    "name": new GameText("Top Skillage"),
+                    "name": new GameText("Top_Skillage"),
                     "difficulty": 6,
                     "text": new GameText("OCEAN_MURDER,_WATER_STIRRING,_AND_THE_BUGGY_ONE!_THEY_ARE_THE_OTHER_SKILLS_YOU_NEED!_@_QUEST:Get_the_required_skill_levels_in_Fishing,_Alchemy,_and_Catching_to_impress_Cactolyte_club_member!"),
                     "consumeItems": false,
@@ -6061,7 +6061,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Cactolyte3",
-                    "name": new GameText("Peanut De-Aging"),
+                    "name": new GameText("Peanut_De-Aging"),
                     "difficulty": 5,
                     "text": new GameText("I_HAVE_A_PEANUT,_IT_IS_VERY_OLD._IT_WAS_MY_FIRST_PEANUT..._IT_IS_MY_BEST_FRIEND!!_IT_WILL_DECAY_TO_DUST_SOON,_PLEASE_MAKE_IT_BETTER!_@_QUEST:Defeat_Biggie_Hours_with_this_peanut_in_your_inventory._Don't_drop_it,_or_it'll_decay_to_dust_in_5_seconds_flat!"),
                     "consumeItems": true,
@@ -6100,7 +6100,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Cactolyte4",
-                    "name": new GameText("Maestro! The Stro! Mman!"),
+                    "name": new GameText("Maestro!_The_Stro!_Mman!"),
                     "difficulty": 1,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -6206,7 +6206,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Outta the Way Slimes")
+                    "name": new GameText("Outta_the_Way_Slimes")
                 },
                 {
                     "index": 6,
@@ -6256,7 +6256,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("No Stone Unturned")
+                    "name": new GameText("No_Stone_Unturned")
                 },
                 {
                     "index": 11,
@@ -6316,7 +6316,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("Investigator by Day, Prankster by Night")
+                    "name": new GameText("Investigator_by_Day,_Prankster_by_Night")
                 },
                 {
                     "index": 17,
@@ -6386,7 +6386,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 23,
-                    "name": new GameText("Time Crime Episode 1")
+                    "name": new GameText("Time_Crime_Episode_1")
                 },
                 {
                     "index": 24,
@@ -6416,7 +6416,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 26,
-                    "name": new GameText("Time Crime Episode 2")
+                    "name": new GameText("Time_Crime_Episode_2")
                 },
                 {
                     "index": 27,
@@ -6446,7 +6446,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 29,
-                    "name": new GameText("Time Crime Season Finale")
+                    "name": new GameText("Time_Crime_Season_Finale")
                 },
                 {
                     "index": 30,
@@ -6513,7 +6513,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Stiltzcho1",
-                    "name": new GameText("Outta the Way Slimes"),
+                    "name": new GameText("Outta_the_Way_Slimes"),
                     "difficulty": 3,
                     "text": new GameText("Thay_do_respawn_very_quick,_so_you_must_do_it_fast!_Remember_to_Forfeit_the_Quest_using_the_Codex_if_you_run_out_of_time!_@_QUEST:Kill_10_Slimes_before_time_runs_out"),
                     "consumeItems": false,
@@ -6559,7 +6559,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Stiltzcho2",
-                    "name": new GameText("No Stone Unturned"),
+                    "name": new GameText("No_Stone_Unturned"),
                     "difficulty": 3,
                     "text": new GameText("There_must_be_some_sort_of_clue_there._I'll_wait_here_while_you_go_searching,_that_way_I_can_be_well_rested_to_investigate_your_find!_@_QUEST:Kill_Baby_Boa_Snakes_until_you_find_remnanets_of_the_gem_thief._Baby_Boas_are_on_the_next_map."),
                     "consumeItems": true,
@@ -6598,7 +6598,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Stiltzcho3",
-                    "name": new GameText("Investigator by Day, Prankster by Night"),
+                    "name": new GameText("Investigator_by_Day,_Prankster_by_Night"),
                     "difficulty": 4,
                     "text": new GameText("Go_get_me_some_carrots_and_logs_so_I_can_make_a_little_carrot_mannequin_for_you_to_prank_him_with!_@_QUEST:Gather_carrots_from_the_next_map_after_this_one,_as_well_as_some_logs_from_the_Beans_map."),
                     "consumeItems": true,
@@ -6642,7 +6642,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 23,
                     "internalName": "Stiltzcho4",
-                    "name": new GameText("Time Crime Episode 1"),
+                    "name": new GameText("Time_Crime_Episode_1"),
                     "difficulty": 2,
                     "text": new GameText("I_remember_being_a_baby_leaf,_and_felt_time_just_flew_by_as_I_would_be_spending_of_days_watch_the_Spores..._maybe_they_are_stealing_it?_@_QUEST:Investigate_Green_Spores_near_town_to_see_which_one_is_stealing_Stiltzcho's_time."),
                     "consumeItems": false,
@@ -6677,7 +6677,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 26,
                     "internalName": "Stiltzcho5",
-                    "name": new GameText("Time Crime Episode 2"),
+                    "name": new GameText("Time_Crime_Episode_2"),
                     "difficulty": 2,
                     "text": new GameText("Well,_no_matter,_because_the_thief_followed_me_after_I_moved_out_to_the_Froggy_Fields!_Go_look_there,_and_be_careful_you_do_not_get_your_time_taken_from_you!_@_QUEST:Investigate_Frogs_to_see_which_one_is_has_been_hoppin'_away_with_Stiltzcho's_time!"),
                     "consumeItems": false,
@@ -6712,7 +6712,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 29,
                     "internalName": "Stiltzcho6",
-                    "name": new GameText("Time Crime Season Finale"),
+                    "name": new GameText("Time_Crime_Season_Finale"),
                     "difficulty": 3,
                     "text": new GameText("The_thief_must_be_in_this_very_map!!_We've_got_them_now!!_@_QUEST:Investigate_Slimes_to_see_which__of_these_slimeballs_is_the_real_thief_of_with_Stiltzcho's_time!!"),
                     "consumeItems": false,
@@ -6798,7 +6798,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Mushroom Munchies")
+                    "name": new GameText("Mushroom_Munchies")
                 },
                 {
                     "index": 3,
@@ -6838,7 +6838,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Videogame Highscores are COOL!")
+                    "name": new GameText("Videogame_Highscores_are_COOL!")
                 },
                 {
                     "index": 7,
@@ -6898,7 +6898,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Party Crashin'")
+                    "name": new GameText("Party_Crashin'")
                 },
                 {
                     "index": 13,
@@ -6918,7 +6918,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Wicked Party Cleanup")
+                    "name": new GameText("Wicked_Party_Cleanup")
                 },
                 {
                     "index": 15,
@@ -6945,7 +6945,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Funguy1",
-                    "name": new GameText("Mushroom Munchies"),
+                    "name": new GameText("Mushroom_Munchies"),
                     "difficulty": 3,
                     "text": new GameText("Get_the_good_stuff,_and_I'll_increase_your_food_carry_capacity!_QUEST:Get_15_Snake_Skin,_5_Slime_Sludge,_and_5_Bean_Slices!"),
                     "consumeItems": true,
@@ -6994,7 +6994,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Funguy2",
-                    "name": new GameText("Videogame Highscores are COOL!"),
+                    "name": new GameText("Videogame_Highscores_are_COOL!"),
                     "difficulty": 3,
                     "text": new GameText("You_ever_played_that_choppin'_minigame..?_@_QUEST:Get_a_score_of_20_in_the_Choppin_Minigame._Play_it_by_going_to_any_tree_in_the_game,_like_the_Oak_Tree_way_back_at_the_1st_map_with_the_mushroom_monsters!"),
                     "consumeItems": false,
@@ -7068,7 +7068,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Funguy4",
-                    "name": new GameText("Party Crashin'"),
+                    "name": new GameText("Party_Crashin'"),
                     "difficulty": 4,
                     "text": new GameText("PARTY!!!_WOOOOOO!_YO_CRAB_BOY,_TOSS_ME_ANOTHER_SLICE_BRO!_YEA!!!_ALRIIIIIIGHT!_EVERYBODY_GET_LOOSE,_DO_IT_UUUUUUUUUUP!_@_QUEST:Go_on_then,_party!"),
                     "consumeItems": false,
@@ -7114,7 +7114,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Funguy5",
-                    "name": new GameText("Wicked Party Cleanup"),
+                    "name": new GameText("Wicked_Party_Cleanup"),
                     "difficulty": 5,
                     "text": new GameText("What,_you_thought_you_were_killing_them?_Hahaha,_bro,_chill._They're_monsters,_they'll_just_respawn_back_home_no_biiiiggie!_Yo_but_could_you_help_clean_up_before_headin'_out?_@_QUEST:Get_toilet_paper_to_help_clean."),
                     "consumeItems": true,
@@ -7224,7 +7224,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Brochure Building")
+                    "name": new GameText("Brochure_Building")
                 },
                 {
                     "index": 6,
@@ -7254,7 +7254,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Three Strikes, you're Out!")
+                    "name": new GameText("Three_Strikes,_you're_Out!")
                 },
                 {
                     "index": 9,
@@ -7284,7 +7284,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Blame it on the Glublins")
+                    "name": new GameText("Blame_it_on_the_Glublins")
                 },
                 {
                     "index": 12,
@@ -7314,7 +7314,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Hotel? Tikivago. Sorry, couldn't Help It!")
+                    "name": new GameText("Hotel?_Tikivago._Sorry,_couldn't_Help_It!")
                 },
                 {
                     "index": 15,
@@ -7351,7 +7351,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Tiki_Chief1",
-                    "name": new GameText("Brochure Building"),
+                    "name": new GameText("Brochure_Building"),
                     "difficulty": 3,
                     "text": new GameText("Or_hey,_why_not_help_me_get_the_word_out_about_this_place?_I'm_bogged_down_with_chief_stuff,_but_if_you_get_me_some_ingredients_I_could_make_some_flyers_for_you_to_pass_out!"),
                     "consumeItems": true,
@@ -7390,7 +7390,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Tiki_Chief2",
-                    "name": new GameText("Three Strikes, you're Out!"),
+                    "name": new GameText("Three_Strikes,_you're_Out!"),
                     "difficulty": 3,
                     "text": new GameText("Invite_someone_rich_to_help_with_business,_someone_whose_totally_chillin'_to_serve_as_a_party_starter,_and_someone_tough_as_a_rock_to_sit_at_the_front_desk_and_not_get_triggered_by_entitled_moms!_@_QUEST:Hand_out_flyers_by_dropping_them_on_the_right_NPCs"),
                     "consumeItems": false,
@@ -7437,7 +7437,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Tiki_Chief3",
-                    "name": new GameText("Blame it on the Glublins"),
+                    "name": new GameText("Blame_it_on_the_Glublins"),
                     "difficulty": 4,
                     "text": new GameText("Go_defeat_some_goblins,_and_then_go_re-invite_everyone_from_before!_I_bet_they'll_be_more_than_happy_to_come_visit_without_those_goblins_in_the_way!_@_QUEST:Clear_out_some_Goblins,_and_totally_invite_everyone_again!"),
                     "consumeItems": false,
@@ -7478,7 +7478,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Tiki_Chief4",
-                    "name": new GameText("Hotel? Tikivago. Sorry, couldn't Help It!"),
+                    "name": new GameText("Hotel?_Tikivago._Sorry,_couldn't_Help_It!"),
                     "difficulty": 4,
                     "text": new GameText("Well_at_least_we've_got_you,_soon_to_be_Valued_Customer!_Wink_Wink!_Sorry_I_had_to_say_that_out,_but_I_am_wearing_a_mask_here._@_QUEST:Defeat_the_boss_5_times,_and_1_time_in_under_30_seconds."),
                     "consumeItems": false,
@@ -7585,7 +7585,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Why he Die???")
+                    "name": new GameText("Why_he_Die???")
                 },
                 {
                     "index": 4,
@@ -7695,7 +7695,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Bow Wow going Dow..n!")
+                    "name": new GameText("Bow_Wow_going_Dow..n!")
                 },
                 {
                     "index": 15,
@@ -7732,7 +7732,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Dog_Bone1",
-                    "name": new GameText("Why he Die???"),
+                    "name": new GameText("Why_he_Die???"),
                     "difficulty": 2,
                     "text": new GameText("DoOoo_this_and_I_will_give_yOooo_a_boOOooss_Key!!_@_QUEST:Defeat_Wooden_Boards_below_and_collect_3_Bones,_then_return_here!"),
                     "consumeItems": true,
@@ -7761,7 +7761,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Dog_Bone2",
-                    "name": new GameText("Bow Wow going Dow..n!"),
+                    "name": new GameText("Bow_Wow_going_Dow..n!"),
                     "difficulty": 3,
                     "text": new GameText("I_know_they're_just_a_pile_of_rocks_somehow_bound_together_by_mystic_world_8_energy,_but..._could_you_just_rough_'em_up_a_bit?_@_QUEST:Bring_back_25_amarok_stones_from_defeating_amarok."),
                     "consumeItems": false,
@@ -7831,7 +7831,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Restoring Power to the Portal")
+                    "name": new GameText("Restoring_Power_to_the_Portal")
                 },
                 {
                     "index": 2,
@@ -7848,7 +7848,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Builder_Bird1",
-                    "name": new GameText("Restoring Power to the Portal"),
+                    "name": new GameText("Restoring_Power_to_the_Portal"),
                     "difficulty": 4,
                     "text": new GameText("Kacaw!_@_QUEST:Defeat_the_Boss_at_the_end_of_World_1_to_retrieve_the_gem_and_open_the_portal_to_WORLD_2!!"),
                     "consumeItems": true,
@@ -7933,7 +7933,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Restoring Power to another Portal")
+                    "name": new GameText("Restoring_Power_to_another_Portal")
                 },
                 {
                     "index": 3,
@@ -7950,7 +7950,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Constructor_Crow1",
-                    "name": new GameText("Restoring Power to another Portal"),
+                    "name": new GameText("Restoring_Power_to_another_Portal"),
                     "difficulty": 7,
                     "text": new GameText("Kacaw!_@_'The_bird_awaits_the_return_of_the_town_gem._They're_ready_to_restore_the_gem_to_the_portal,_allowing_travel_to_World_3._They_look_very_cool_in_their_matching_blue_hat_and_scarf.'"),
                     "consumeItems": true,
@@ -8040,7 +8040,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Oinko Boinko")
+                    "name": new GameText("Oinko_Boinko")
                 },
                 {
                     "index": 4,
@@ -8080,7 +8080,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Crystal Crime Stopper")
+                    "name": new GameText("Crystal_Crime_Stopper")
                 },
                 {
                     "index": 8,
@@ -8110,7 +8110,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Stamp Collecting")
+                    "name": new GameText("Stamp_Collecting")
                 },
                 {
                     "index": 11,
@@ -8140,7 +8140,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("This Little Piggy Felt Remorse")
+                    "name": new GameText("This_Little_Piggy_Felt_Remorse")
                 },
                 {
                     "index": 14,
@@ -8167,7 +8167,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Papua_Piggea1",
-                    "name": new GameText("Oinko Boinko"),
+                    "name": new GameText("Oinko_Boinko"),
                     "difficulty": 3,
                     "text": new GameText("Bloinko_wuuugu_flarga_thieiff,_raaure_drup!_'The_pig_sighs_over_the_apparent_loss_of_something_the_frogs_stole_from_him'_@_QUEST:Retrieve_the_stolen_item!"),
                     "consumeItems": false,
@@ -8201,7 +8201,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Papua_Piggea2",
-                    "name": new GameText("Crystal Crime Stopper"),
+                    "name": new GameText("Crystal_Crime_Stopper"),
                     "difficulty": 4,
                     "text": new GameText("'........_@_..._whoops_sorry,_I_was_on_the_phone._I_think_the_pig_said_one_of_those_crystal_carrots_is_the_real_thief?_@_QUEST:Retrieve_the_stolen_item!"),
                     "consumeItems": false,
@@ -8240,7 +8240,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Papua_Piggea3",
-                    "name": new GameText("Stamp Collecting"),
+                    "name": new GameText("Stamp_Collecting"),
                     "difficulty": 6,
                     "text": new GameText("Awioe_yeita,_faulli_slam_bam_winea_cinnacan!_'The_pig_wants_more_stamps,_he_is_not_happy_being_a_lower_class_stampholder'_@_QUEST:Bring_more_stamps,_but_not_so_many_that_the_pig_would_have_to_pay_Stampcome_Tax"),
                     "consumeItems": true,
@@ -8289,7 +8289,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Papua_Piggea4",
-                    "name": new GameText("This Little Piggy Felt Remorse"),
+                    "name": new GameText("This_Little_Piggy_Felt_Remorse"),
                     "difficulty": 5,
                     "text": new GameText("Oinko..._boinko,_shama_lama_loinko..._'The_pig_realizes_that_hoarding_stamps_brings_him_no_real_joy,_and_he_yearns_for_more_meaningful_stampage._@_QUEST:Upgrade_your_stamps_a_bunch_to_cheer_them_up"),
                     "consumeItems": false,
@@ -8365,7 +8365,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": undefined,
-                    "name": new GameText("More Tasks Pls")
+                    "name": new GameText("More_Tasks_Pls")
                 },
                 {
                     "index": 2,
@@ -8395,7 +8395,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("U Cool?")
+                    "name": new GameText("U_Cool?")
                 },
                 {
                     "index": 5,
@@ -8422,7 +8422,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Desert_Davey2",
-                    "name": new GameText("U Cool?"),
+                    "name": new GameText("U_Cool?"),
                     "difficulty": 4,
                     "text": new GameText("Gary,_over_in_them_Blunderhills,_hes_got_some_cool_recipes._Bring_me_some_proof_that_you_chose_the_cool_ones._@_QUEST:_Bring_cool_proof._And_dont_worry,_you'll_get_to_keep_the_items!"),
                     "consumeItems": false,
@@ -8527,7 +8527,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Beatboxing Starterpack")
+                    "name": new GameText("Beatboxing_Starterpack")
                 },
                 {
                     "index": 4,
@@ -8557,7 +8557,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Clout Chasin'")
+                    "name": new GameText("Clout_Chasin'")
                 },
                 {
                     "index": 7,
@@ -8587,7 +8587,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Cross Platform Promotion")
+                    "name": new GameText("Cross_Platform_Promotion")
                 },
                 {
                     "index": 10,
@@ -8617,7 +8617,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("7 Figure Followers")
+                    "name": new GameText("7_Figure_Followers")
                 },
                 {
                     "index": 13,
@@ -8654,7 +8654,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Mutton1",
-                    "name": new GameText("Beatboxing Starterpack"),
+                    "name": new GameText("Beatboxing_Starterpack"),
                     "difficulty": 4,
                     "text": new GameText("Yo_but_catch_this,_I_ain't_gon'_be_changin'_the_game_lookin'_like_a_fool_..._if_I'm_not_totally_decked_out_in_swag,_ain't_no-one_gonna_take_lil'_Mutt_seriously!_@_QUEST:Find_the_right_clothes_for_an_aspiring_fool_who_doesn't_realize_his_beatboxing_sucks."),
                     "consumeItems": true,
@@ -8703,7 +8703,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Mutton2",
-                    "name": new GameText("Clout Chasin'"),
+                    "name": new GameText("Clout_Chasin'"),
                     "difficulty": 3,
                     "text": new GameText("Maaaan,_you_aren't_even_gonna_believe_this._I_was_totally_in_the_zone,_rhyming_like_a_genius_without_a_loan,_and_I_didn't_go_viral!_Gimme_some_exposure,_yea?_@_QUEST:Beat_up_the_trashiest_monsters_until_Mutt_becomes_famous"),
                     "consumeItems": true,
@@ -8737,7 +8737,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Mutton3",
-                    "name": new GameText("Cross Platform Promotion"),
+                    "name": new GameText("Cross_Platform_Promotion"),
                     "difficulty": 5,
                     "text": new GameText("I_just..._cmon_chief,_you_know_I'm_good_enough!_I_know_Lil'_Mutt's_a_name_that'll_stay_in_the_game!_@_QUEST:Find_some_more_followers,_probably_from_the_Sewers_again_since_his_beatboxing_still_sucks."),
                     "consumeItems": true,
@@ -8776,7 +8776,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Mutton4",
-                    "name": new GameText("7 Figure Followers"),
+                    "name": new GameText("7_Figure_Followers"),
                     "difficulty": 8,
                     "text": new GameText("But_we_can't_rest_just_yet,_we_gotta_go_full_on_while_we've_got_momentum!_@_QUEST:Get_a_million_followers."),
                     "consumeItems": true,
@@ -8856,7 +8856,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("More like 'Sleepius' lmao")
+                    "name": new GameText("More_like_'Sleepius'_lmao")
                 },
                 {
                     "index": 2,
@@ -8926,7 +8926,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Specialization Station")
+                    "name": new GameText("Specialization_Station")
                 },
                 {
                     "index": 9,
@@ -9023,7 +9023,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Speccius1",
-                    "name": new GameText("More like 'Sleepius' lmao"),
+                    "name": new GameText("More_like_'Sleepius'_lmao"),
                     "difficulty": 3,
                     "text": new GameText("mmm..._Kebaaaabs,_crabby_cakes..._@_mmmmmmm..._yummmmmmy..._@_zzzzZZzzzzZZZZzz..._@_QUEST:Bring_100_kebabs_from_the_Town_Shop,_and_50_Crabby_Cakey_from_defeating_crabcakes."),
                     "consumeItems": false,
@@ -9067,7 +9067,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Speccius2",
-                    "name": new GameText("Specialization Station"),
+                    "name": new GameText("Specialization_Station"),
                     "difficulty": 1,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -9153,7 +9153,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("'Accidental' Exploit")
+                    "name": new GameText("'Accidental'_Exploit")
                 },
                 {
                     "index": 4,
@@ -9203,7 +9203,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Can you do the Can Can?")
+                    "name": new GameText("Can_you_do_the_Can_Can?")
                 },
                 {
                     "index": 9,
@@ -9240,7 +9240,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Fishpaste971",
-                    "name": new GameText("'Accidental' Exploit"),
+                    "name": new GameText("'Accidental'_Exploit"),
                     "difficulty": 3,
                     "text": new GameText("You_haven't_gotten_past_this_map_yet_either?_Oh..._Anyway,_can_you_get_me_some_Butterflies_while_I'm_training?_I_haven't_made_a_Bowman_yet_so_I_cant_catch_much._@_QUEST:Catch_some_Butterflies."),
                     "consumeItems": true,
@@ -9274,7 +9274,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Fishpaste972",
-                    "name": new GameText("Can you do the Can Can?"),
+                    "name": new GameText("Can_you_do_the_Can_Can?"),
                     "difficulty": 4,
                     "text": new GameText("Cmon,_it's_not_weird,_try_it_yourself!_@_QUEST:Catch_3_Hermit_Cans_in_a_row,_manually."),
                     "consumeItems": false,
@@ -9360,7 +9360,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Don't Step to Me, Bro!")
+                    "name": new GameText("Don't_Step_to_Me,_Bro!")
                 },
                 {
                     "index": 3,
@@ -9390,7 +9390,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Uncovering the Deep Sea State!!!")
+                    "name": new GameText("Uncovering_the_Deep_Sea_State!!!")
                 },
                 {
                     "index": 6,
@@ -9450,7 +9450,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("A Normal Quest.")
+                    "name": new GameText("A_Normal_Quest.")
                 },
                 {
                     "index": 12,
@@ -9487,7 +9487,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Scubidew1",
-                    "name": new GameText("Don't Step to Me, Bro!"),
+                    "name": new GameText("Don't_Step_to_Me,_Bro!"),
                     "difficulty": 2,
                     "text": new GameText("Look,_you_wanna_help??_Show_me_there_ain't_no_monsters_down_there._This_mask_helps_me_breath,_sure,_but_it_ain't_no_binoculars!_@_QUEST:Show_him_there_are_no_water_monters."),
                     "consumeItems": true,
@@ -9536,7 +9536,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Scubidew2",
-                    "name": new GameText("Uncovering the Deep Sea State!!!"),
+                    "name": new GameText("Uncovering_the_Deep_Sea_State!!!"),
                     "difficulty": 3,
                     "text": new GameText("If_you_actually_went_fishin'_yourself,_youd'_have_been_pulled_in_by_a_giant_squid,_guarantee_it!_Go_on,_prove_me_wrong,_betcha_cant!_@_QUEST:Catch_5_fish_in_2_minutes,_right_here,_right_now."),
                     "consumeItems": false,
@@ -9577,7 +9577,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Scubidew3",
-                    "name": new GameText("A Normal Quest."),
+                    "name": new GameText("A_Normal_Quest."),
                     "difficulty": 1,
                     "text": new GameText("You_would?_Great!_I_have_just_the_quest_for_you,_please_get_me_1_goldfish!_@_QUEST:He's_much_better_this_way._I_can't_have_too_many_free_thinkers,_not_in_this_world,_not_in_its_current_state._Get_him_a_fish."),
                     "consumeItems": true,
@@ -9647,7 +9647,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Mopey Dick")
+                    "name": new GameText("Mopey_Dick")
                 },
                 {
                     "index": 2,
@@ -9677,7 +9677,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("The Whaley Hard Minigame")
+                    "name": new GameText("The_Whaley_Hard_Minigame")
                 },
                 {
                     "index": 5,
@@ -9707,7 +9707,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Bobbin' Bobbers")
+                    "name": new GameText("Bobbin'_Bobbers")
                 },
                 {
                     "index": 8,
@@ -9737,7 +9737,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("The Biggest Fish in the Sea...?")
+                    "name": new GameText("The_Biggest_Fish_in_the_Sea...?")
                 },
                 {
                     "index": 11,
@@ -9764,7 +9764,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Whattso1",
-                    "name": new GameText("Mopey Dick"),
+                    "name": new GameText("Mopey_Dick"),
                     "difficulty": 1,
                     "text": new GameText("O.O_@_QUEST:What_are_they_looking_at?"),
                     "consumeItems": true,
@@ -9803,7 +9803,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Whattso2",
-                    "name": new GameText("The Whaley Hard Minigame"),
+                    "name": new GameText("The_Whaley_Hard_Minigame"),
                     "difficulty": 3,
                     "text": new GameText("`-`_@_QUEST:They_look_even_sadder_now,_try_doing_something_else..."),
                     "consumeItems": false,
@@ -9843,7 +9843,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Whattso3",
-                    "name": new GameText("Bobbin' Bobbers"),
+                    "name": new GameText("Bobbin'_Bobbers"),
                     "difficulty": 4,
                     "text": new GameText("O:_@_QUEST:Thats_a_good_face,_I_think!_Do_whatever_you_just_did_some_more!"),
                     "consumeItems": false,
@@ -9883,7 +9883,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Whattso4",
-                    "name": new GameText("The Biggest Fish in the Sea...?"),
+                    "name": new GameText("The_Biggest_Fish_in_the_Sea...?"),
                     "difficulty": 6,
                     "text": new GameText("C:_@_QUEST:The_whale_stares_at_you._He's_too_happy._You_know_what_must_be_done."),
                     "consumeItems": false,
@@ -9969,7 +9969,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Signed, Sealed and Lost in the Post")
+                    "name": new GameText("Signed,_Sealed_and_Lost_in_the_Post")
                 },
                 {
                     "index": 3,
@@ -10026,7 +10026,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Postboy_Pablob1",
-                    "name": new GameText("Signed, Sealed and Lost in the Post"),
+                    "name": new GameText("Signed,_Sealed_and_Lost_in_the_Post"),
                     "difficulty": 6,
                     "text": new GameText("Hmm,_I_do_have_an_opening_for_a_new_Order_Manager,_but_that's_a_very_demanding_job!_Prove_to_me_that_you'd_be_up_to_the_task,_and_I'll_hire_you._@_QUEST:Craft_5_Empty_Boxes_from_Anvil_Tab_2"),
                     "consumeItems": true,
@@ -10161,7 +10161,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Bullets for Bandit Bob!")
+                    "name": new GameText("Bullets_for_Bandit_Bob!")
                 },
                 {
                     "index": 8,
@@ -10191,7 +10191,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Bob's Brand New Bandana")
+                    "name": new GameText("Bob's_Brand_New_Bandana")
                 },
                 {
                     "index": 11,
@@ -10231,7 +10231,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Bringing Bob's Boxes")
+                    "name": new GameText("Bringing_Bob's_Boxes")
                 },
                 {
                     "index": 15,
@@ -10281,7 +10281,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("The Desert Dungeon Prequest")
+                    "name": new GameText("The_Desert_Dungeon_Prequest")
                 },
                 {
                     "index": 20,
@@ -10328,7 +10328,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Bandit_Bob1",
-                    "name": new GameText("Bullets for Bandit Bob!"),
+                    "name": new GameText("Bullets_for_Bandit_Bob!"),
                     "difficulty": 3,
                     "text": new GameText("Tell_you_hwat,_I'll_come_out_of_retirement_and_sign_that_fan_letter,_so_long_as_you_get_me_some_bullets!_I_done_used_the_last_of_mine_on_ya,_hah!_@_QUEST:Get_ya_boy_Bob_some_bullets!"),
                     "consumeItems": true,
@@ -10367,7 +10367,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Bandit_Bob2",
-                    "name": new GameText("Bob's Brand New Bandana"),
+                    "name": new GameText("Bob's_Brand_New_Bandana"),
                     "difficulty": 2,
                     "text": new GameText("But_you_gotta_do_more_than_just_that_to_earn_my_signature._Hrmmm..._what_do_I_need..._how_'bout_a_new_bandana?_Maybe_I'd_look_better_in_yellow._@_QUEST:Get_Bob_a_yellow_bandana,_even_though_it_would_ruin_his_style."),
                     "consumeItems": true,
@@ -10401,7 +10401,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Bandit_Bob3",
-                    "name": new GameText("Bringing Bob's Boxes"),
+                    "name": new GameText("Bringing_Bob's_Boxes"),
                     "difficulty": 3,
                     "text": new GameText("You_reckon_you_could_go_fill_those_orders_for_me?_Oh,_and_bring_them_completed_order_forms_too,_would_ya?_@_QUEST:Make_some_deliveries_for_Plan-It_Experess_over_at_the_post_office."),
                     "consumeItems": false,
@@ -10436,7 +10436,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Bandit_Bob4",
-                    "name": new GameText("The Desert Dungeon Prequest"),
+                    "name": new GameText("The_Desert_Dungeon_Prequest"),
                     "difficulty": 2,
                     "text": new GameText("You_can_enter_the_dungeon_with_one_of_them_magic_Sesame_Seeds!_They're_a_1_in_100_drop_from_the_mimics_outside,_but_only_if_you're_actively_farming!_@_QUEST:Go_get_a_Sesame_Seed,_a_rare_drop_from_actively_fighting_Mimics."),
                     "consumeItems": false,
@@ -10541,7 +10541,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Darn Lazy Gamers!")
+                    "name": new GameText("Darn_Lazy_Gamers!")
                 },
                 {
                     "index": 6,
@@ -10581,7 +10581,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Old Timey Craftin'")
+                    "name": new GameText("Old_Timey_Craftin'")
                 },
                 {
                     "index": 10,
@@ -10621,7 +10621,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("Be like Buster!")
+                    "name": new GameText("Be_like_Buster!")
                 },
                 {
                     "index": 14,
@@ -10661,7 +10661,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("Helping 100 times over")
+                    "name": new GameText("Helping_100_times_over")
                 },
                 {
                     "index": 18,
@@ -10688,7 +10688,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Carpetiem1",
-                    "name": new GameText("Darn Lazy Gamers!"),
+                    "name": new GameText("Darn_Lazy_Gamers!"),
                     "difficulty": 3,
                     "text": new GameText("Hows_about_you_set_a_good_example?_You_gotta_show_'em_how_to_earn_things_the_RIGHT_way!_Just_like_I_done_did_myslf_when_I_was_a_lad._@_QUEST:Kill_750_Potatos._Idle_kills_don't_count."),
                     "consumeItems": false,
@@ -10728,7 +10728,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Carpetiem2",
-                    "name": new GameText("Old Timey Craftin'"),
+                    "name": new GameText("Old_Timey_Craftin'"),
                     "difficulty": 4,
                     "text": new GameText("It's_such_a_travesty_what_loser_Lava'Lame'2_has_done_over_the_years._He's_made_smithin'_way_too_easy,_such_a_weak_move!_Show_'em_how_it's_meant_to_be_done!_@_Craft_225_bullets_without_opening_up_the_Storage_Chest."),
                     "consumeItems": false,
@@ -10774,7 +10774,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Carpetiem3",
-                    "name": new GameText("Be like Buster!"),
+                    "name": new GameText("Be_like_Buster!"),
                     "difficulty": 3,
                     "text": new GameText("Kids_admire_the_worst_people!_Ninjas,_Streams,_and_even_the_letter_Q_for_some_dang_reason!_Hows_about_you_show_em_what_a_real_role_model_is?_@_QUEST:Defeat_the_former_Heavyweight_Champ_with_Red_Boxing_Gloves_equipped."),
                     "consumeItems": false,
@@ -10809,7 +10809,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Carpetiem4",
-                    "name": new GameText("Helping 100 times over"),
+                    "name": new GameText("Helping_100_times_over"),
                     "difficulty": 2,
                     "text": new GameText("Looky_here,_I'm_gettin'_pretty_old..._and_I'm_startin'_to_regret_spending_so_much_time_bitter_toward_that_darn_younger_generation!_Can_ya_tell_help_bridge_the_gap_between_us?_@_QUEST:Say_'The_boomer_aint_so_bad'_to_30_different_players."),
                     "consumeItems": false,
@@ -10895,7 +10895,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Genie Dieting")
+                    "name": new GameText("Genie_Dieting")
                 },
                 {
                     "index": 3,
@@ -10925,7 +10925,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("I'm Blue Dabadedada")
+                    "name": new GameText("I'm_Blue_Dabadedada")
                 },
                 {
                     "index": 6,
@@ -11005,7 +11005,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("The Blue New World")
+                    "name": new GameText("The_Blue_New_World")
                 },
                 {
                     "index": 14,
@@ -11052,7 +11052,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Djonnut1",
-                    "name": new GameText("Genie Dieting"),
+                    "name": new GameText("Genie_Dieting"),
                     "difficulty": 4,
                     "text": new GameText("I_give_you_boss_keys,_if_you_do_this_first!_@_QUEST:Gather_10_Shrapshell_by_defeating_the_Snelbies_on_this_map!!_Also_bring_some_food_from_the_Town_Store!"),
                     "consumeItems": true,
@@ -11091,7 +11091,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Djonnut2",
-                    "name": new GameText("I'm Blue Dabadedada"),
+                    "name": new GameText("I'm_Blue_Dabadedada"),
                     "difficulty": 4,
                     "text": new GameText("Do_this_for_me_and_I_will_giv_you_keys_EVERY_DAY!_@_QUEST:Defeat_4000_Moonmen_and_get_one_of_their_rare_ghost_drop!_It's_a_1_in_2000_chance_per_kill!"),
                     "consumeItems": false,
@@ -11127,7 +11127,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Djonnut3",
-                    "name": new GameText("The Blue New World"),
+                    "name": new GameText("The_Blue_New_World"),
                     "difficulty": 4,
                     "text": new GameText("How_I_would_love_to_see_this_blue_world._I_would_of_be_so_happy,_but_no_I_must_remain_here._Please_player,_please_help_me_see_the_blue_world!_@_QUEST:He's_blue,_get_him_blue_stuff_from_world_3,_nuff_said."),
                     "consumeItems": true,
@@ -11237,7 +11237,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Trickle Down Economics")
+                    "name": new GameText("Trickle_Down_Economics")
                 },
                 {
                     "index": 5,
@@ -11307,7 +11307,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Only Winners have Portraits")
+                    "name": new GameText("Only_Winners_have_Portraits")
                 },
                 {
                     "index": 12,
@@ -11337,7 +11337,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Criminal Code of Conduct")
+                    "name": new GameText("Criminal_Code_of_Conduct")
                 },
                 {
                     "index": 15,
@@ -11367,7 +11367,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("Dress to Impress")
+                    "name": new GameText("Dress_to_Impress")
                 },
                 {
                     "index": 18,
@@ -11437,7 +11437,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 24,
-                    "name": new GameText("Dont lay a finger on my Sheepies!!!")
+                    "name": new GameText("Dont_lay_a_finger_on_my_Sheepies!!!")
                 },
                 {
                     "index": 25,
@@ -11464,7 +11464,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Goldric1",
-                    "name": new GameText("Trickle Down Economics"),
+                    "name": new GameText("Trickle_Down_Economics"),
                     "difficulty": 2,
                     "text": new GameText("Money_this,_money_that._I'll_toss_you_some_coins_like_you're_a_laundromat!_If_you_pick_them_up,_we'll_continue_to_chat!_@_QUEST:Collect_copper_coins_by_running_over_them."),
                     "consumeItems": false,
@@ -11545,7 +11545,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Goldric3",
-                    "name": new GameText("Only Winners have Portraits"),
+                    "name": new GameText("Only_Winners_have_Portraits"),
                     "difficulty": 3,
                     "text": new GameText("Before_you_crime_me_up,_hows_about_we_solidify_my_image_as_a_nobleman_first?_It'll_make_you_all_the_more_infamous_when_you_steal_from_me!_@_QUEST:Find_various_goldric_paintings_from_Desert_Monsters."),
                     "consumeItems": true,
@@ -11589,7 +11589,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Goldric4",
-                    "name": new GameText("Criminal Code of Conduct"),
+                    "name": new GameText("Criminal_Code_of_Conduct"),
                     "difficulty": 5,
                     "text": new GameText("..._ah,_right!_The_crime_and_all_that..._@_Well?_Don't_be_daft!_You_can't_just_commit_a_crime_without_first_giving_me_a_gift!_We_live_in_a_society!!_@_QUEST:Find_the_perfect_gift_for_an_animated_gold_bar_monarch._You_may_have_to_sift_through_a_lot_of_crap_to_find_it!"),
                     "consumeItems": true,
@@ -11623,7 +11623,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Goldric5",
-                    "name": new GameText("Dress to Impress"),
+                    "name": new GameText("Dress_to_Impress"),
                     "difficulty": 4,
                     "text": new GameText("..._pardon_me,_we_have_more_important_matters_to_attend_to._It's_Crime_Time!!_@_Say,_you're_not_really_going_to_commit_a_crime_looking_like_that,_are_you?_@_QUEST:_Equip_a_golden_helmet,_platebody,_platelegs,_and_any_golden_tool."),
                     "consumeItems": false,
@@ -11663,7 +11663,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 24,
                     "internalName": "Goldric6",
-                    "name": new GameText("Dont lay a finger on my Sheepies!!!"),
+                    "name": new GameText("Dont_lay_a_finger_on_my_Sheepies!!!"),
                     "difficulty": 4,
                     "text": new GameText("You_mustn't_harm_my_precious_sheepies!_They_are_very,_VERY_expensive!_Now_then,_dispose_of_those_sandcastles!_@_QUEST:Defeat_all_sandcastle_monsters_without_hurting_the_sheepies."),
                     "consumeItems": false,
@@ -11750,7 +11750,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Helping Omar")
+                    "name": new GameText("Helping_Omar")
                 },
                 {
                     "index": 3,
@@ -11780,7 +11780,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Helping Omar Again")
+                    "name": new GameText("Helping_Omar_Again")
                 },
                 {
                     "index": 6,
@@ -11810,7 +11810,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Helping Omar A 3rd Time")
+                    "name": new GameText("Helping_Omar_A_3rd_Time")
                 },
                 {
                     "index": 9,
@@ -11840,7 +11840,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Helping Omar Some More")
+                    "name": new GameText("Helping_Omar_Some_More")
                 },
                 {
                     "index": 12,
@@ -11870,7 +11870,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Helping Omar Yet Again Deja Vu")
+                    "name": new GameText("Helping_Omar_Yet_Again_Deja_Vu")
                 },
                 {
                     "index": 15,
@@ -11900,7 +11900,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("Helping Omar For the Final Time")
+                    "name": new GameText("Helping_Omar_For_the_Final_Time")
                 },
                 {
                     "index": 18,
@@ -11927,7 +11927,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Omar_Da_Ogar1",
-                    "name": new GameText("Helping Omar"),
+                    "name": new GameText("Helping_Omar"),
                     "difficulty": 2,
                     "text": new GameText("If_you_help_me,_I_think_more_bottles_will_show_up!_10%_More_to_be_exact!_But_what_me_need_help_with..._@_QUEST:Bring_Omar_some_thread_to_help_him_fix_his_Anchor_Rope."),
                     "consumeItems": true,
@@ -11961,7 +11961,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Omar_Da_Ogar2",
-                    "name": new GameText("Helping Omar Again"),
+                    "name": new GameText("Helping_Omar_Again"),
                     "difficulty": 3,
                     "text": new GameText("If_you_help_me,_I_think_more_bottles_will_show_up!_20%_More_to_be_exact!_But_what_me_need_help_with..._@_QUEST:Bring_Omar_some_time_candy_so_he_can_get_some_fishing_gains!"),
                     "consumeItems": true,
@@ -12005,7 +12005,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Omar_Da_Ogar3",
-                    "name": new GameText("Helping Omar A 3rd Time"),
+                    "name": new GameText("Helping_Omar_A_3rd_Time"),
                     "difficulty": 4,
                     "text": new GameText("If_you_help_me,_I_think_more_bottles_will_show_up!_30%_More_to_be_exact!_But_what_me_need_help_with..._@_QUEST:Bring_Omar_some_Sharks_and_a_bobjoepickle_so_he_can_use_them_as_bait_to_catch_legendary_fish_on_Saltwater_Island!"),
                     "consumeItems": true,
@@ -12044,7 +12044,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Omar_Da_Ogar4",
-                    "name": new GameText("Helping Omar Some More"),
+                    "name": new GameText("Helping_Omar_Some_More"),
                     "difficulty": 5,
                     "text": new GameText("If_you_help_me,_I_think_more_bottles_will_show_up!_40%_More_to_be_exact!_But_what_me_need_help_with..._@_QUEST:Bring_Omar_some_Kraken_and_some_bobjoepickles_so_he_can_use_them_as_bait_to_catch_more_legendary_fish_on_Saltwater_Island!"),
                     "consumeItems": true,
@@ -12083,7 +12083,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Omar_Da_Ogar5",
-                    "name": new GameText("Helping Omar Yet Again Deja Vu"),
+                    "name": new GameText("Helping_Omar_Yet_Again_Deja_Vu"),
                     "difficulty": 6,
                     "text": new GameText("If_you_help_me,_I_think_more_bottles_will_show_up!_50%_More_to_be_exact!_But_what_me_need_help_with..._@_QUEST:Bring_Omar_some_new_bait,_I_think_he_wants_bugs...?_Oh_and_some_more_bobjoepickles_of_course!"),
                     "consumeItems": true,
@@ -12132,7 +12132,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Omar_Da_Ogar6",
-                    "name": new GameText("Helping Omar For the Final Time"),
+                    "name": new GameText("Helping_Omar_For_the_Final_Time"),
                     "difficulty": 7,
                     "text": new GameText("If_you_help_me,_I_think_more_bottles_will_show_up!_60%_More_to_be_exact!_But_what_me_need_help_with..._@_QUEST:Bring_Omar_some_of_the_legendary_fish,_turns_out_he_couldn't_actually_catch_any..."),
                     "consumeItems": true,
@@ -12222,7 +12222,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Spooky Scary Skelepoops")
+                    "name": new GameText("Spooky_Scary_Skelepoops")
                 },
                 {
                     "index": 4,
@@ -12252,7 +12252,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Waitin' for the Cards to Drop")
+                    "name": new GameText("Waitin'_for_the_Cards_to_Drop")
                 },
                 {
                     "index": 7,
@@ -12279,7 +12279,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Meel1",
-                    "name": new GameText("Spooky Scary Skelepoops"),
+                    "name": new GameText("Spooky_Scary_Skelepoops"),
                     "difficulty": 3,
                     "text": new GameText("You_deserve_Gems!_And_one_two_three_four,_and_one_two_three_four!_Go_dab_on_those_bone_poops!_They_only_come_'round_once_per_day,_unlike_my_hips!_@_QUEST:Defeat_the_Boops!"),
                     "consumeItems": false,
@@ -12309,7 +12309,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Meel2",
-                    "name": new GameText("Waitin' for the Cards to Drop"),
+                    "name": new GameText("Waitin'_for_the_Cards_to_Drop"),
                     "difficulty": 7,
                     "text": new GameText("Remember,_those_Boops_take_24_hours_to_respawn._Pop_shove_it,_boo_yah!!!_While_you're_grinding_for_their_card,_why_not_gather_me_some_bones?_@_QUEST:Collect_Bonemeal_for_Meel!_This_will_take_a_while..."),
                     "consumeItems": true,
@@ -12461,7 +12461,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Lookin' Like a Snack")
+                    "name": new GameText("Lookin'_Like_a_Snack")
                 },
                 {
                     "index": 4,
@@ -12491,7 +12491,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Red Stuff Bad!")
+                    "name": new GameText("Red_Stuff_Bad!")
                 },
                 {
                     "index": 7,
@@ -12521,7 +12521,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("PSA. You Are Being Eaten!")
+                    "name": new GameText("PSA._You_Are_Being_Eaten!")
                 },
                 {
                     "index": 10,
@@ -12591,7 +12591,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("A Noob, served Medium Rare!")
+                    "name": new GameText("A_Noob,_served_Medium_Rare!")
                 },
                 {
                     "index": 17,
@@ -12618,7 +12618,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Snake_Jar1",
-                    "name": new GameText("Lookin' Like a Snack"),
+                    "name": new GameText("Lookin'_Like_a_Snack"),
                     "difficulty": 3,
                     "text": new GameText("Ssssssurprise!_I_wasss_lying,_I_am_indeed_going_to_give_you_a_quesssst!_But_I_ssstill_indend_to_eat_you_alive,_sssso_get_me_some_teeth!_@_QUEST:_Get_some_teeth_so_you_can_be_eaten!_Mmm,_yummy!"),
                     "consumeItems": true,
@@ -12652,7 +12652,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Snake_Jar2",
-                    "name": new GameText("Red Stuff Bad!"),
+                    "name": new GameText("Red_Stuff_Bad!"),
                     "difficulty": 3,
                     "text": new GameText("Ssssso,_heres_the_thing..._I_can't_actually_bite_you,_because_your_blood_would_violate_this_game's_E-10_rating._Get_me_sssome_red_liquid,_so_we_can_pretend_I'm_eating_you!_@_QUEST:_BLOOD_FOR_THE_BLOOD_GODS!!!_Err..._I_mean,_get_HP_pots!"),
                     "consumeItems": true,
@@ -12686,7 +12686,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Snake_Jar3",
-                    "name": new GameText("PSA. You Are Being Eaten!"),
+                    "name": new GameText("PSA._You_Are_Being_Eaten!"),
                     "difficulty": 4,
                     "text": new GameText("Now_come_over_here,_or_no_one_will_believe_that_it_was_me_who_brought_you_to_your_end!_@_QUEST:_Wait,_why_do_they_want_to_pretend_to_have_eaten_you_again?_Uh_oh,_I_don't_like_the_look_of_that_Quest_Helper..."),
                     "consumeItems": false,
@@ -12732,7 +12732,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Snake_Jar4",
-                    "name": new GameText("A Noob, served Medium Rare!"),
+                    "name": new GameText("A_Noob,_served_Medium_Rare!"),
                     "difficulty": 2,
                     "text": new GameText("Go_get_me_ssssomeone_else_to_eat,_and_make_ssssure_they're_a_total_noob_ssso_I_can_ssswallow_them_whole!_@_QUEST:Lure_another_player_to_Snakejar's_platform,_and_have_them_say_'Hi'."),
                     "consumeItems": false,
@@ -12828,7 +12828,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Rhyming is Key!")
+                    "name": new GameText("Rhyming_is_Key!")
                 },
                 {
                     "index": 4,
@@ -12858,7 +12858,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Uh, Something About Vials?")
+                    "name": new GameText("Uh,_Something_About_Vials?")
                 },
                 {
                     "index": 7,
@@ -12898,7 +12898,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Journey to the Center of the Blundermines")
+                    "name": new GameText("Journey_to_the_Center_of_the_Blundermines")
                 },
                 {
                     "index": 11,
@@ -12948,7 +12948,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("The Mummy of Mystery")
+                    "name": new GameText("The_Mummy_of_Mystery")
                 },
                 {
                     "index": 16,
@@ -12975,7 +12975,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Loominadi1",
-                    "name": new GameText("Rhyming is Key!"),
+                    "name": new GameText("Rhyming_is_Key!"),
                     "difficulty": 4,
                     "text": new GameText("Moonmen_steal_key,_they're_meant_for_me!_Get_them_back,_rare_as_they_may_be!_@_QUEST:Kill_moonmen_until_they_drop_all_the_keys_you_need."),
                     "consumeItems": true,
@@ -13014,7 +13014,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Loominadi2",
-                    "name": new GameText("Uh, Something About Vials?"),
+                    "name": new GameText("Uh,_Something_About_Vials?"),
                     "difficulty": 5,
                     "text": new GameText("But_no,_you_have_forgot!_Those_vials_are_vital,_are_they_not?_With_no_other_spot_in_the_plot,_they_deserve_a_shot!_@_QUEST:Upgrade_13_Vials_up_to_light-blue_rarity_or_higher"),
                     "consumeItems": false,
@@ -13054,7 +13054,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Loominadi3",
-                    "name": new GameText("Journey to the Center of the Blundermines"),
+                    "name": new GameText("Journey_to_the_Center_of_the_Blundermines"),
                     "difficulty": 5,
                     "text": new GameText("So_go_go_go,_what_do_you_wait_for?_There's_no_more_in_store_up_here_anymore,_go_explore_the_world's_core!_@_QUEST:Reach_the_Ol'_Straightaway_mining_area,_with_Plat_and_Dementia_ore."),
                     "consumeItems": false,
@@ -13094,7 +13094,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Loominadi4",
-                    "name": new GameText("The Mummy of Mystery"),
+                    "name": new GameText("The_Mummy_of_Mystery"),
                     "difficulty": 7,
                     "text": new GameText("It_must_be_found_out._My_status_as_the_most_secret_is_in_doubt..._a_status_I_cannot_live_without!_@_QUEST:Find_the_biggest_secret_in_all_of_YumYum_Desert,_and_defeat_it."),
                     "consumeItems": false,
@@ -13190,7 +13190,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Platforms in Disguise, Platsformers!")
+                    "name": new GameText("Platforms_in_Disguise,_Platsformers!")
                 },
                 {
                     "index": 4,
@@ -13220,7 +13220,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Findin' Fingerprints")
+                    "name": new GameText("Findin'_Fingerprints")
                 },
                 {
                     "index": 7,
@@ -13260,7 +13260,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("You Can't Run, but you Can Hide")
+                    "name": new GameText("You_Can't_Run,_but_you_Can_Hide")
                 },
                 {
                     "index": 11,
@@ -13310,7 +13310,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("Puzzles and Math, a Winning Combination!")
+                    "name": new GameText("Puzzles_and_Math,_a_Winning_Combination!")
                 },
                 {
                     "index": 16,
@@ -13337,7 +13337,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Wellington1",
-                    "name": new GameText("Platforms in Disguise, Platsformers!"),
+                    "name": new GameText("Platforms_in_Disguise,_Platsformers!"),
                     "difficulty": 4,
                     "text": new GameText("Next_to_the_1st_mark_I_see_frogs,_the_2nd_mark_I_believe_is_located_in_a_Doctors_office,_and_the_3rd_is_somewhere_between_the_Grandioso_Canyon_and_here._@_QUEST:Find_the_3_invisible_platforms_hidden_throughout_the_game."),
                     "consumeItems": false,
@@ -13384,7 +13384,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Wellington2",
-                    "name": new GameText("Findin' Fingerprints"),
+                    "name": new GameText("Findin'_Fingerprints"),
                     "difficulty": 4,
                     "text": new GameText("You_see,_I_seek_the_whereabouts_of_the_Maestro_Blobulyte..._it's_a_Journeyman_thing._Anywho,_I_am_about_ready_to_Job_Advance_and_I_am_certain_Lavaflame2_put_in_a_secret_subclass_NPC_somewhere!_@_QUEST:Collect_materials,_maybe_the_blobulyte_left_some_fingerprints_on_one?"),
                     "consumeItems": true,
@@ -13433,7 +13433,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Wellington3",
-                    "name": new GameText("You Can't Run, but you Can Hide"),
+                    "name": new GameText("You_Can't_Run,_but_you_Can_Hide"),
                     "difficulty": 1,
                     "text": new GameText("A_quick_search_on_the_Wiki_revealed_that_the_Blobulyte_is_hiding_behind_the_only_flowering_cactus_in_the_game._Beyond_that,_I'm_stumped..._@_QUEST:Give_up_on_your_search_for_the_Maestro_Blobulyte_by_saying_'Darn_you,_Blobulyte!_Why_must_you_hide_like_a_coward'"),
                     "consumeItems": false,
@@ -13468,7 +13468,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Wellington4",
-                    "name": new GameText("Puzzles and Math, a Winning Combination!"),
+                    "name": new GameText("Puzzles_and_Math,_a_Winning_Combination!"),
                     "difficulty": 5,
                     "text": new GameText("Right-o!_Here's_the_puzzle:_@_Square_the_number_of_letters_in_your_character's_name._For_example,_'Koala2'_would_be_6x6=__36._Kill_sand_giants_until_there_are_exactly_'that'_many_items_on_the_ground,_and_talk_to_me!_If_you_get_it_wrong,_I'll_remove_ALL_items_in_the_map!_@_QUEST:Do_the_puzzle!"),
                     "consumeItems": false,
@@ -13564,7 +13564,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Dressing like a Dork")
+                    "name": new GameText("Dressing_like_a_Dork")
                 },
                 {
                     "index": 4,
@@ -13624,7 +13624,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Literally Physics")
+                    "name": new GameText("Literally_Physics")
                 },
                 {
                     "index": 10,
@@ -13651,7 +13651,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Dazey1",
-                    "name": new GameText("Dressing like a Dork"),
+                    "name": new GameText("Dressing_like_a_Dork"),
                     "difficulty": 5,
                     "text": new GameText("I_need_some_fibres_from_the_forest,_petals_from_Baba_Yaga,_aaand..._oh_right,_a_tiny_little_stupid_pea_brain_to_really_tie_it_all_together_hahaha!_@_QUEST:Help_Dazey_build_a_Sprout_costume._You_don't_actually_need_a_pea_brain,_that_was_just_her_being_a_jerk."),
                     "consumeItems": false,
@@ -13685,7 +13685,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Dazey2",
-                    "name": new GameText("Literally Physics"),
+                    "name": new GameText("Literally_Physics"),
                     "difficulty": 4,
                     "text": new GameText("So_if_you_put_the_other_materials_on_top_of_the_two_balls,_and_drop_everything,_the_materials_will_bounce_up_to_me!!!_@_QUEST:Get_some_woodular_circles_from_branches,_and_do_something_with_them?_I_don't_go_to_Dazey's_school_either,_I'm_as_confused_as_you_are."),
                     "consumeItems": true,
@@ -13765,7 +13765,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("The Grind Begins...?")
+                    "name": new GameText("The_Grind_Begins...?")
                 },
                 {
                     "index": 2,
@@ -13795,7 +13795,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("The Hatless Howerhouse!")
+                    "name": new GameText("The_Hatless_Howerhouse!")
                 },
                 {
                     "index": 5,
@@ -13825,7 +13825,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("No Country for One Character")
+                    "name": new GameText("No_Country_for_One_Character")
                 },
                 {
                     "index": 8,
@@ -13875,7 +13875,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Say Goodbye to your Dubloon!")
+                    "name": new GameText("Say_Goodbye_to_your_Dubloon!")
                 },
                 {
                     "index": 13,
@@ -13945,7 +13945,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("Alchemial Apprentice")
+                    "name": new GameText("Alchemial_Apprentice")
                 },
                 {
                     "index": 20,
@@ -13975,7 +13975,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 22,
-                    "name": new GameText("Three Vials? Those are Rookie Numbers!")
+                    "name": new GameText("Three_Vials?_Those_are_Rookie_Numbers!")
                 },
                 {
                     "index": 23,
@@ -13995,7 +13995,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 24,
-                    "name": new GameText("The Notorious B.O.B")
+                    "name": new GameText("The_Notorious_B.O.B")
                 },
                 {
                     "index": 25,
@@ -14025,7 +14025,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 27,
-                    "name": new GameText("Bake Him Away, Toys")
+                    "name": new GameText("Bake_Him_Away,_Toys")
                 },
                 {
                     "index": 28,
@@ -14085,7 +14085,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 33,
-                    "name": new GameText("A Hat in Crime")
+                    "name": new GameText("A_Hat_in_Crime")
                 },
                 {
                     "index": 34,
@@ -14135,7 +14135,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 38,
-                    "name": new GameText("Commence Criminal Crimes!")
+                    "name": new GameText("Commence_Criminal_Crimes!")
                 },
                 {
                     "index": 39,
@@ -14195,7 +14195,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 44,
-                    "name": new GameText("The Worst Trade Deal in History")
+                    "name": new GameText("The_Worst_Trade_Deal_in_History")
                 },
                 {
                     "index": 45,
@@ -14225,7 +14225,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 47,
-                    "name": new GameText("Children? What'd they ever do for Me...")
+                    "name": new GameText("Children?_What'd_they_ever_do_for_Me...")
                 },
                 {
                     "index": 48,
@@ -14255,7 +14255,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 50,
-                    "name": new GameText("Oh No, not the Elderly!")
+                    "name": new GameText("Oh_No,_not_the_Elderly!")
                 },
                 {
                     "index": 51,
@@ -14295,7 +14295,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 54,
-                    "name": new GameText("Tomb Raid")
+                    "name": new GameText("Tomb_Raid")
                 },
                 {
                     "index": 55,
@@ -14345,7 +14345,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 59,
-                    "name": new GameText("The New Sheriff")
+                    "name": new GameText("The_New_Sheriff")
                 },
                 {
                     "index": 60,
@@ -14372,7 +14372,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Cowbo_Jones1",
-                    "name": new GameText("The Grind Begins...?"),
+                    "name": new GameText("The_Grind_Begins...?"),
                     "difficulty": 1,
                     "text": new GameText("That_is,_unless_yer_willin'_to_prove_yerself._Go_on,_show_me_whatcha_can_do!_@_QUEST:Kill_99,999_Sandy_Pots"),
                     "consumeItems": false,
@@ -14407,7 +14407,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Cowbo_Jones2",
-                    "name": new GameText("The Hatless Howerhouse!"),
+                    "name": new GameText("The_Hatless_Howerhouse!"),
                     "difficulty": 3,
                     "text": new GameText("Anyways_hows_about_we_getcha_a_real_challenge,_somethin'_yall_grasslickers_over_in_them_thar_Blunderhills_aint_never_done_before..._@_QUEST:Kill_20_Sandy_Pots,_without_your_precious_hat_equipped."),
                     "consumeItems": false,
@@ -14447,7 +14447,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Cowbo_Jones3",
-                    "name": new GameText("No Country for One Character"),
+                    "name": new GameText("No_Country_for_One_Character"),
                     "difficulty": 4,
                     "text": new GameText("Uh..._er.._well,_tell_ya_what,_it's_actually_TOO_big_fer_the_two_of_us._Go_get_some_more_of_them_characters,_would_ya?_@_QUEST:Create_at_least_3_new_players_for_your_Account."),
                     "consumeItems": false,
@@ -14482,7 +14482,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Cowbo_Jones4",
-                    "name": new GameText("Say Goodbye to your Dubloon!"),
+                    "name": new GameText("Say_Goodbye_to_your_Dubloon!"),
                     "difficulty": 2,
                     "text": new GameText("...whatever,_so_ya_can't_talk,_but_don't_yall_worry_yerself,_cause_I_sure_know_one_thing_that_talks_round_'ere:cold_hard_cash!_Bring_me_round_sum'_that_and_we_can_git_into_some_real_business._@_QUEST:Buy_a_Gold_Dubloon_to_prove_your_worth."),
                     "consumeItems": true,
@@ -14521,7 +14521,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Cowbo_Jones5",
-                    "name": new GameText("Alchemial Apprentice"),
+                    "name": new GameText("Alchemial_Apprentice"),
                     "difficulty": 3,
                     "text": new GameText("..._you_get_all_that,_pardner?_Ya_better_'ave,_cause_I'm_boutta_test_ya!_Go_unlock_a_bubble,_and_buy_some_pure_water_from_the_Liquid_Shop!"),
                     "consumeItems": false,
@@ -14567,7 +14567,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 22,
                     "internalName": "Cowbo_Jones6",
-                    "name": new GameText("Three Vials? Those are Rookie Numbers!"),
+                    "name": new GameText("Three_Vials?_Those_are_Rookie_Numbers!"),
                     "difficulty": 2,
                     "text": new GameText("You_can_unlock_vials_by_dropping_specific_resources_at_the_cauldron,_in_person._Not_all_resources_have_their_own_vial,_so_ya_gotta_try_'em_all!_@_QUEST:Unlock_2_Vials._Stand_infront_of_the_Cauldron,_then_drag_an_item,_like_Copper,_out_of_your_inventory"),
                     "consumeItems": false,
@@ -14597,7 +14597,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 24,
                     "internalName": "Cowbo_Jones7",
-                    "name": new GameText("The Notorious B.O.B"),
+                    "name": new GameText("The_Notorious_B.O.B"),
                     "difficulty": 4,
                     "text": new GameText("Me_bein'_an_immobile_cactus,_I'm_still_stuck_tryna_catch_the_first_criminal._He_goes_by_Notorious_B.O.B,_but_ya_best_believe_that_aint_his_real_name._He_should_be_'round_here_somewhere..._@_QUEST:Find_the_criminal!"),
                     "consumeItems": false,
@@ -14637,7 +14637,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 27,
                     "internalName": "Cowbo_Jones8",
-                    "name": new GameText("Bake Him Away, Toys"),
+                    "name": new GameText("Bake_Him_Away,_Toys"),
                     "difficulty": 5,
                     "text": new GameText("Now_then,_just_get_him_to_sign_this_Arrest_Warrant,_and_we'll_have_his_bounty_as_easy_as_ya_can_say_'Easy',_which_is_gosh_darn_easy_I_tell_ya_hwat!"),
                     "consumeItems": true,
@@ -14671,7 +14671,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 33,
                     "internalName": "Cowbo_Jones9",
-                    "name": new GameText("A Hat in Crime"),
+                    "name": new GameText("A_Hat_in_Crime"),
                     "difficulty": 4,
                     "text": new GameText("Before_we_start_our_crime_spree,_we_gotta_look_the_part._Go_get_some_materials_from_the_Anvil_so_I_can_make_ya_a_hat_like_mine._@_QUEST:Yes,_Bandit_Bob_set_you_up,_and_yes,_Cacto_Jones_does_seem_possessed_by_an_evil_power!"),
                     "consumeItems": true,
@@ -14710,7 +14710,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 38,
                     "internalName": "Cowbo_Jones10",
-                    "name": new GameText("Commence Criminal Crimes!"),
+                    "name": new GameText("Commence_Criminal_Crimes!"),
                     "difficulty": 6,
                     "text": new GameText("Let's_start_by_finding_some'n_in_the_Desert_to_crime_on!_And_not_that_big_bag_guy,_he_looks_kinda_tough..._we'll_get_'im_another_day._@_QUEST:Commit_a_crime_on_whoever_the_quest_helper_says_to_lol"),
                     "consumeItems": false,
@@ -14745,7 +14745,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 44,
                     "internalName": "Cowbo_Jones11",
-                    "name": new GameText("The Worst Trade Deal in History"),
+                    "name": new GameText("The_Worst_Trade_Deal_in_History"),
                     "difficulty": 3,
                     "text": new GameText("While_you_progress_to_Efaunt's_tomb_at_the_end_of_the_Desert,_let's_do_some_good_deeds_to_ward_off_his_evil..._how_about_helping_the_Shop_owner_with_his_money_woes?_@_QUEST:Buy_and_sell_a_total_of_10_Golden_Dubloons."),
                     "consumeItems": false,
@@ -14780,7 +14780,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 47,
                     "internalName": "Cowbo_Jones12",
-                    "name": new GameText("Children? What'd they ever do for Me..."),
+                    "name": new GameText("Children?_What'd_they_ever_do_for_Me..."),
                     "difficulty": 4,
                     "text": new GameText("I_feel_like_we_best_move_on_and_get_to_some_who_Efaunt_hasn't_corrupted_with_evil_yet._The_orphans!_Maybe_we_can_help_them!_@_QUEST:Donate_to_the_Starving_Orphan_Monsters_foundation_in_the_Cauldron."),
                     "consumeItems": false,
@@ -14815,7 +14815,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 50,
                     "internalName": "Cowbo_Jones13",
-                    "name": new GameText("Oh No, not the Elderly!"),
+                    "name": new GameText("Oh_No,_not_the_Elderly!"),
                     "difficulty": 6,
                     "text": new GameText("Well_shucks,_Efaunt_done_corrupted_the_orphans_too!_There's_only_one_person_left_to_help._@_We_gotta_help_the_elderly..._@_QUEST:Find_some_old_coot_to_assist._Some_old_rag,_a_real_carpet_of_a_fella,_you_know_what_I_mean."),
                     "consumeItems": false,
@@ -14845,7 +14845,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 54,
                     "internalName": "Cowbo_Jones14",
-                    "name": new GameText("Tomb Raid"),
+                    "name": new GameText("Tomb_Raid"),
                     "difficulty": 5,
                     "text": new GameText("Go_now_gamer,_go_defeat_that_darned_Efaunt._His_tomb_is_at_the_very_end_of_the_Twilight_desert,_past_the_Tysons_and_Sand_Giants._His_evil_reign_ends_now..._@_QUEST:Raid_Efaunt's_tomb,_defeat_him,_and_steal_his_crystal."),
                     "consumeItems": false,
@@ -14891,7 +14891,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 59,
                     "internalName": "Cowbo_Jones15",
-                    "name": new GameText("The New Sheriff"),
+                    "name": new GameText("The_New_Sheriff"),
                     "difficulty": 9,
                     "text": new GameText("Go_make_the_3_Yumyum_Desert_Tokens_of_Completion,_and_you_can_have_my_Yumyum_Sherrif_Trophy!_Here's_the_token_recipes."),
                     "consumeItems": true,
@@ -14976,7 +14976,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Surprise Attack!")
+                    "name": new GameText("Surprise_Attack!")
                 },
                 {
                     "index": 3,
@@ -15013,7 +15013,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Typhoon1",
-                    "name": new GameText("Surprise Attack!"),
+                    "name": new GameText("Surprise_Attack!"),
                     "difficulty": 2,
                     "text": new GameText("BAM!_Element_of_surprise!_Any_fighter_worthy_of_the_colosseum_has_to_be_ready_for_monsters_appearing_out_of_nowhere!_Defeat_these_frogs,_and_I'll_let_you_in!_@_QUEST:Kill_froggies._Forfeit_the_quest_by_clicking_the_Codex_if_you_fail!"),
                     "consumeItems": false,
@@ -15094,7 +15094,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Down The Mimic Hole!")
+                    "name": new GameText("Down_The_Mimic_Hole!")
                 },
                 {
                     "index": 3,
@@ -15144,7 +15144,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Which one of yous is the Mafia?")
+                    "name": new GameText("Which_one_of_yous_is_the_Mafia?")
                 },
                 {
                     "index": 8,
@@ -15184,7 +15184,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("High Scorer")
+                    "name": new GameText("High_Scorer")
                 },
                 {
                     "index": 12,
@@ -15224,7 +15224,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("Colosseum Champ!")
+                    "name": new GameText("Colosseum_Champ!")
                 },
                 {
                     "index": 16,
@@ -15264,7 +15264,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("Colosseum GDQ")
+                    "name": new GameText("Colosseum_GDQ")
                 },
                 {
                     "index": 20,
@@ -15324,7 +15324,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 25,
-                    "name": new GameText("Centurio Rank")
+                    "name": new GameText("Centurio_Rank")
                 },
                 {
                     "index": 26,
@@ -15354,7 +15354,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 28,
-                    "name": new GameText("Legatus Rank")
+                    "name": new GameText("Legatus_Rank")
                 },
                 {
                     "index": 29,
@@ -15384,7 +15384,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 31,
-                    "name": new GameText("Glorious Gladiator")
+                    "name": new GameText("Glorious_Gladiator")
                 },
                 {
                     "index": 32,
@@ -15411,7 +15411,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Centurion1",
-                    "name": new GameText("Down The Mimic Hole!"),
+                    "name": new GameText("Down_The_Mimic_Hole!"),
                     "difficulty": 3,
                     "text": new GameText("I_haven't_got_all_day,_get_a_move_on!_If_I_don't_see_you_before_vesperna_begins,_don't_bother_coming_back!_@_QUEST:Defeat_all_mimics_before_the_time_runs_out."),
                     "consumeItems": false,
@@ -15452,7 +15452,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Centurion2",
-                    "name": new GameText("Which one of yous is the Mafia?"),
+                    "name": new GameText("Which_one_of_yous_is_the_Mafia?"),
                     "difficulty": 3,
                     "text": new GameText("I_hadn't_anticipated_for_you_to_be_more_than_a_Tiro,_but_if_you_can_complete_the_task_I_gave_to_my_missing_soldier,_I'll_transfer_his_rank_to_you._@_QUEST:_Defeat_Mafiosos_and_bring_proof."),
                     "consumeItems": true,
@@ -15491,7 +15491,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Centurion3",
-                    "name": new GameText("High Scorer"),
+                    "name": new GameText("High_Scorer"),
                     "difficulty": 4,
                     "text": new GameText("Before_you_join_the_ranks_of_my_Decurios,_I_need_to_see_you_fight_with_valor_in_my_colosseum._QUEST:_Get_a_200K+_colosseum_score._Remember_to_skip_rounds_to_grow_your_score_multiplier!"),
                     "consumeItems": false,
@@ -15526,7 +15526,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Centurion4",
-                    "name": new GameText("Colosseum Champ!"),
+                    "name": new GameText("Colosseum_Champ!"),
                     "difficulty": 5,
                     "text": new GameText("Alright_Dodecahedron..._er,_Decurio,_if_you_can_slay_my_colosseum_boss,_and_bring_in_a_colosseum_hiscore,_I'll_let_you_become_my_new_Tesserarius._QUEST:Complete_all_15_waves_with_a_final_score_of_350K+"),
                     "consumeItems": false,
@@ -15572,7 +15572,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Centurion5",
-                    "name": new GameText("Colosseum GDQ"),
+                    "name": new GameText("Colosseum_GDQ"),
                     "difficulty": 6,
                     "text": new GameText("The_rank_of_Optio_is_not_one_I_give_out_flippantly,_you'll_need_a_full_set_of_talents_and_strategic_wits_to_pass_this_test._@_QUEST:Complete_the_three_colosseums_with_lots_of_Time_Remaining_after_beating_all_waves."),
                     "consumeItems": false,
@@ -15624,7 +15624,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 25,
                     "internalName": "Centurion6",
-                    "name": new GameText("Centurio Rank"),
+                    "name": new GameText("Centurio_Rank"),
                     "difficulty": 6,
                     "text": new GameText("The_rank_of_Centurio_is_granted_to_those_who_enter_the_Colosseum_of_the_stars_and_exit_victorious._@_QUEST:Complete_the_Astro_Colosseum_within_World_4"),
                     "consumeItems": false,
@@ -15659,7 +15659,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 28,
                     "internalName": "Centurion7",
-                    "name": new GameText("Legatus Rank"),
+                    "name": new GameText("Legatus_Rank"),
                     "difficulty": 7,
                     "text": new GameText("The_rank_of_Legatus_is_granted_to_anyone_powerful_enough_to_best_the_magma_mobs_of_the_Smoldering_Plateau_colosseum_and_live._@_QUEST:Complete_the_Molten_Colosseum_within_World_5"),
                     "consumeItems": false,
@@ -15699,7 +15699,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 31,
                     "internalName": "Centurion8",
-                    "name": new GameText("Glorious Gladiator"),
+                    "name": new GameText("Glorious_Gladiator"),
                     "difficulty": 9,
                     "text": new GameText("The_rank_of_Glorious_Gladiator_belongs_only_to_those_brave_enough_to_challenge_every_colosseum,_and_strong_enough_to_conquer_them_all._QUEST:Complete_the_Whimsical_Colosseum_within_World_6"),
                     "consumeItems": false,
@@ -15785,7 +15785,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Peak Gaming")
+                    "name": new GameText("Peak_Gaming")
                 },
                 {
                     "index": 4,
@@ -15815,7 +15815,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Wait No, I meant Pathetic Gaming")
+                    "name": new GameText("Wait_No,_I_meant_Pathetic_Gaming")
                 },
                 {
                     "index": 7,
@@ -15865,7 +15865,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Ok, NOW it's Peak Gaming!")
+                    "name": new GameText("Ok,_NOW_it's_Peak_Gaming!")
                 },
                 {
                     "index": 12,
@@ -15902,7 +15902,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "XxX_Cattleprod_XxX1",
-                    "name": new GameText("Peak Gaming"),
+                    "name": new GameText("Peak_Gaming"),
                     "difficulty": 3,
                     "text": new GameText("Smh..._look_I'll_PROVE_it_to_you!!_Go_kill_all_the_other_mobs,_and_I_bet_one_will_spawn_right_here!_But_you_gotta_do_it_quick,_or_they'll_just_keep_respawning_up_there!_@_QUEST:Kill_all_the_Mafioso's_before_they_respawn."),
                     "consumeItems": false,
@@ -15943,7 +15943,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "XxX_Cattleprod_XxX2",
-                    "name": new GameText("Wait No, I meant Pathetic Gaming"),
+                    "name": new GameText("Wait_No,_I_meant_Pathetic_Gaming"),
                     "difficulty": 5,
                     "text": new GameText("Wait_no_I_remember!!_You_need_to_also_kill_all_the_sand_castles,_cuz_like_the_maps_have_connected_spawn_timers...?_My_friend_told_me_and_he's_way_smarter_than_you_so_go_do_it!_@_QUEST:Defeat_Mafiosos_and_Sand_Castles_super_fast"),
                     "consumeItems": false,
@@ -15990,7 +15990,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "XxX_Cattleprod_XxX3",
-                    "name": new GameText("Ok, NOW it's Peak Gaming!"),
+                    "name": new GameText("Ok,_NOW_it's_Peak_Gaming!"),
                     "difficulty": 5,
                     "text": new GameText("Well,_guess_Ima_go_leave_a_1_star_rating_and_dip_out..._YO_WAIT!!_Go_get_me_a_BUNCH_of_1_star_Ratings,_mwahaha!!_@_QUEST:Collect_ratings_from_mobs_and_ask_other_players_whose_names_start_with_P_or_S_to_say_'1_star,_game_sucks!'_to_collect_more_ratings."),
                     "consumeItems": true,
@@ -16100,7 +16100,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Boo, Headshot!")
+                    "name": new GameText("Boo,_Headshot!")
                 },
                 {
                     "index": 5,
@@ -16130,7 +16130,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("You Shouldn't Have! No, really.")
+                    "name": new GameText("You_Shouldn't_Have!_No,_really.")
                 },
                 {
                     "index": 8,
@@ -16170,7 +16170,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Giftmas Time!")
+                    "name": new GameText("Giftmas_Time!")
                 },
                 {
                     "index": 12,
@@ -16197,7 +16197,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Giftmas_Blobulyte1",
-                    "name": new GameText("Boo, Headshot!"),
+                    "name": new GameText("Boo,_Headshot!"),
                     "difficulty": 2,
                     "text": new GameText("Bring_me_the_gift_of_Immortality!_I_bet_if_u_noscope_those_spooky_Ghosts,_my_body_will_never_die_for_fear_of_having_to_fight_you,_so_I'll_live_forever!_@_QUEST:Defeat_Giftmas_Ghosts,_which_have_a_rare_chance_to_spawn_from_defeating_normal_monsters."),
                     "consumeItems": false,
@@ -16237,7 +16237,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Giftmas_Blobulyte2",
-                    "name": new GameText("You Shouldn't Have! No, really."),
+                    "name": new GameText("You_Shouldn't_Have!_No,_really."),
                     "difficulty": 2,
                     "text": new GameText("Bring_me_the_gift_of_tacky_thoughtlessness!_I_want_things_that_are_expensive,_rare,_and_of_absolutely_no_use_to_me!_@_QUEST:Ah,_they_mean_cash_and_jewelry!_Go_get_a_dubloon_and_some_shiny_glass_from_Sandy_Pots,_both_from_the_Desert!"),
                     "consumeItems": true,
@@ -16276,7 +16276,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Giftmas_Blobulyte3",
-                    "name": new GameText("Giftmas Time!"),
+                    "name": new GameText("Giftmas_Time!"),
                     "difficulty": 2,
                     "text": new GameText("Last_year_was_such_a_hassle,_so_many_different_gifts!_This_year,_I'm_keepin'_it_simple!_@_QUEST:Defeat_100_monsters."),
                     "consumeItems": false,
@@ -16366,7 +16366,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("I'm Seeing Stars!")
+                    "name": new GameText("I'm_Seeing_Stars!")
                 },
                 {
                     "index": 5,
@@ -16393,7 +16393,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Telescope1",
-                    "name": new GameText("I'm Seeing Stars!"),
+                    "name": new GameText("I'm_Seeing_Stars!"),
                     "difficulty": 2,
                     "text": new GameText("'Go_complete_Constellation_A-2._It's_right_there_on_the_bottom_right_branch,_then_the_telescope_will_be_usable!'_@_QUEST:Follow_the_engraving's_advice,_and_press_the_little_constellation_on_the_bottom_right_branch."),
                     "consumeItems": false,
@@ -16479,7 +16479,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Heart Hogger")
+                    "name": new GameText("Heart_Hogger")
                 },
                 {
                     "index": 3,
@@ -16546,7 +16546,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Loveulyte1",
-                    "name": new GameText("Heart Hogger"),
+                    "name": new GameText("Heart_Hogger"),
                     "difficulty": 2,
                     "text": new GameText("All_through_the_land_the_monsters_are_happy,_go_steal_their_joy_and_make_their_day_crappy!_@_QUEST:Defeat_monsters_and_collect_their_old_Love_Letters_for_this_joy-hogging_blobulyte."),
                     "consumeItems": true,
@@ -16665,7 +16665,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Egg Shaped Lootboxes!")
+                    "name": new GameText("Egg_Shaped_Lootboxes!")
                 },
                 {
                     "index": 4,
@@ -16705,7 +16705,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("I've Got a Golden Tickegg!")
+                    "name": new GameText("I've_Got_a_Golden_Tickegg!")
                 },
                 {
                     "index": 8,
@@ -16732,7 +16732,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Egggulyte1",
-                    "name": new GameText("Egg Shaped Lootboxes!"),
+                    "name": new GameText("Egg_Shaped_Lootboxes!"),
                     "difficulty": 2,
                     "text": new GameText("Dang_it_eggy!_You're,_@_._@_messing_up_our_Dialogue!_@_QUEST:Defeat_monsters_and_find_some_egg_capsules!_Open_them_for_rewards!"),
                     "consumeItems": false,
@@ -16772,7 +16772,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Egggulyte2",
-                    "name": new GameText("I've Got a Golden Tickegg!"),
+                    "name": new GameText("I've_Got_a_Golden_Tickegg!"),
                     "difficulty": 4,
                     "text": new GameText("Whatever._Anyway,_@_._@_we_also_hid_a_golden,_@_._@_oh_I_know_this_one!!!_A_golden_egg_in_one_of_the_capsules!_We_want_you_to_find_it_and_open_it!_@_QUEST:Open_Egg_Capsules_until_you_find_a_Golden_Egg!_Previously_found_ones_don't_count!"),
                     "consumeItems": false,
@@ -16852,7 +16852,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Crikey, it's cold out!")
+                    "name": new GameText("Crikey,_it's_cold_out!")
                 },
                 {
                     "index": 3,
@@ -16879,7 +16879,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Iceland_Irwin1",
-                    "name": new GameText("Crikey, it's cold out!"),
+                    "name": new GameText("Crikey,_it's_cold_out!"),
                     "difficulty": 4,
                     "text": new GameText("If_ya_really_wanna_take_on_my_tasks,_ya_gotta_bring_me_back_some_frosty_flake_melty_cubes!_@_QUEST:Go_defeat_Frost_Flakes,_past_the_Sheepies,_and_collect_their_cool_shapes!"),
                     "consumeItems": true,
@@ -16974,7 +16974,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Turn ON for what???")
+                    "name": new GameText("Turn_ON_for_what???")
                 },
                 {
                     "index": 4,
@@ -17014,7 +17014,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Trapping with the Lord")
+                    "name": new GameText("Trapping_with_the_Lord")
                 },
                 {
                     "index": 8,
@@ -17044,7 +17044,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Constructing a Tower")
+                    "name": new GameText("Constructing_a_Tower")
                 },
                 {
                     "index": 11,
@@ -17094,7 +17094,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("Monke Tower Time!")
+                    "name": new GameText("Monke_Tower_Time!")
                 },
                 {
                     "index": 16,
@@ -17134,7 +17134,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("Taking Samples")
+                    "name": new GameText("Taking_Samples")
                 },
                 {
                     "index": 20,
@@ -17194,7 +17194,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 25,
-                    "name": new GameText("Voter Recognition")
+                    "name": new GameText("Voter_Recognition")
                 },
                 {
                     "index": 26,
@@ -17224,7 +17224,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 28,
-                    "name": new GameText("Voter Appeasement")
+                    "name": new GameText("Voter_Appeasement")
                 },
                 {
                     "index": 29,
@@ -17254,7 +17254,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 31,
-                    "name": new GameText("Voter Apathy")
+                    "name": new GameText("Voter_Apathy")
                 },
                 {
                     "index": 32,
@@ -17304,7 +17304,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 36,
-                    "name": new GameText("Chizoar No More")
+                    "name": new GameText("Chizoar_No_More")
                 },
                 {
                     "index": 37,
@@ -17334,7 +17334,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 39,
-                    "name": new GameText("The Fresh Prince of the Tundra")
+                    "name": new GameText("The_Fresh_Prince_of_the_Tundra")
                 },
                 {
                     "index": 40,
@@ -17361,7 +17361,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Hoggindaz1",
-                    "name": new GameText("Turn ON for what???"),
+                    "name": new GameText("Turn_ON_for_what???"),
                     "difficulty": 1,
                     "text": new GameText("First_up,_the_Refinery!_See_that_smoke_machine_up_there?_Go_turn_it_on,_and_collect_the_fuel_it_needs_into_your_Storage_Chest!_@_QUEST:Turn_on_Redox_Combustion_in_the_refinery,_and_collect_Mushroom_Caps_and_Copper_Ore_until_you_have_24_hours_of_fuel."),
                     "consumeItems": false,
@@ -17397,7 +17397,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Hoggindaz2",
-                    "name": new GameText("Trapping with the Lord"),
+                    "name": new GameText("Trapping_with_the_Lord"),
                     "difficulty": 4,
                     "text": new GameText("Go_to_the_woods_map,_over_to_the_left,_and_talk_to_the_Lord_of_the_Hunt._He_will_explain_Trapping_better_than_I_ever_could!_@_QUEST:Go_to_the_map_to_the_left,_and_learn_about_the_Trapping_Skill."),
                     "consumeItems": false,
@@ -17438,7 +17438,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Hoggindaz3",
-                    "name": new GameText("Constructing a Tower"),
+                    "name": new GameText("Constructing_a_Tower"),
                     "difficulty": 3,
                     "text": new GameText("See_that_Workbench?_Try_building_the_first_two_buildings!_GO_TO_THE_'COG'_TAB_TO_GET_BUILD_SPEED!!_Sorry_to_yell,_hehehe,_I_just_really_like_cogs_is_all!_@_QUEST:Build_the_Red_and_Orange_Signposts,_and_also_make_some_Cogs_by_going_to_the_'Cog'_Tab_and_opening_the_Cog_Shelf_and_dragging_in_some_players."),
                     "consumeItems": false,
@@ -17485,7 +17485,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Hoggindaz4",
-                    "name": new GameText("Monke Tower Time!"),
+                    "name": new GameText("Monke_Tower_Time!"),
                     "difficulty": 2,
                     "text": new GameText("Go_to_the_totem_in_the_Glublin_Forest._You_probably_know_it_as_'that_totem_thing_that_I_don't_know_what_it_is'._@_QUEST:Start_a_round_of_Tower_Defence,_by_going_to_the_Goblin_Map_in_World_1._Also,_equip_that_wax_skull!"),
                     "consumeItems": false,
@@ -17526,7 +17526,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Hoggindaz5",
-                    "name": new GameText("Taking Samples"),
+                    "name": new GameText("Taking_Samples"),
                     "difficulty": 1,
                     "text": new GameText("Use_the_Star_Book,_and_level_up_the_talent_once._Then_drag_it_into_your_Attack_bar,_and_use_it_in_any_map!_@_Take_samples_using_your_new_Star_Talent!_Just_don't_do_it_in_Town..._@_QUEST:Use_the_Star_Book,_then_add_the_talent_to_your_attack_bar_and_take_samples!"),
                     "consumeItems": false,
@@ -17561,7 +17561,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 25,
                     "internalName": "Hoggindaz6",
-                    "name": new GameText("Voter Recognition"),
+                    "name": new GameText("Voter_Recognition"),
                     "difficulty": 3,
                     "text": new GameText("Hmm,_which_voter_should_we_target_first?_How_about_Shuvelle?_She's_out_in_the_Mamooth_map._She's_a_hardline_ICE_Party_member_and_will_surely_declare_her_vote!_@_QUEST:Get_Shuvelle's_Vote_for_Hoggi."),
                     "consumeItems": true,
@@ -17590,7 +17590,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 28,
                     "internalName": "Hoggindaz7",
-                    "name": new GameText("Voter Appeasement"),
+                    "name": new GameText("Voter_Appeasement"),
                     "difficulty": 5,
                     "text": new GameText("Now_then,_lets_shift_our_focus_to_the_'65_and_over'_demographic,_that's_where_all_the_donations_come_from!_I_bet_Yondergreen_would_fit_right_in,_he_was_a_contract_lawyer_after_all!_@_QUEST:Get_Yondergreen's_Vote_for_Hoggi."),
                     "consumeItems": true,
@@ -17619,7 +17619,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 31,
                     "internalName": "Hoggindaz8",
-                    "name": new GameText("Voter Apathy"),
+                    "name": new GameText("Voter_Apathy"),
                     "difficulty": 6,
                     "text": new GameText("So_who_is_even_left..._uh_oh._There's_gotta_be_someone_other_than_Bill,_right?_No?_Ugh,_I_don't_think_that_guy's_ever_voted_for_ANYONE,_but_he's_our_only_shot,_so_lets_get_to_it!_@_QUEST:_Get_Bill_Brr's_Vote_for_Hoggi."),
                     "consumeItems": true,
@@ -17648,7 +17648,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 36,
                     "internalName": "Hoggindaz9",
-                    "name": new GameText("Chizoar No More"),
+                    "name": new GameText("Chizoar_No_More"),
                     "difficulty": 5,
                     "text": new GameText("My_first_order_as_Mayor_is_for_you_to_go_defeat_that_world_boss_who_invaded_just_before_the_election!_Come_to_think_of_it,_why_didn't_I_do_that_back_then,_I_was_still_mayor..._QUEST:Defeat_Chizoar,_the_World_3_Boss."),
                     "consumeItems": false,
@@ -17688,7 +17688,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 39,
                     "internalName": "Hoggindaz10",
-                    "name": new GameText("The Fresh Prince of the Tundra"),
+                    "name": new GameText("The_Fresh_Prince_of_the_Tundra"),
                     "difficulty": 10,
                     "text": new GameText("How_would_you_like_to_be_my_prince?_Prince's_are_a_step_below_Mayors_in_this_world,_but_it's_still_a_step_up_from_whatever_title_you_have,_no_offence!_@_QUEST:Prove_your_worthiness_as_the_Tundra's_Frost_Prince."),
                     "consumeItems": true,
@@ -17773,7 +17773,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Fairly Odd Damage")
+                    "name": new GameText("Fairly_Odd_Damage")
                 },
                 {
                     "index": 3,
@@ -17803,7 +17803,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Laughin' Amphibian")
+                    "name": new GameText("Laughin'_Amphibian")
                 },
                 {
                     "index": 6,
@@ -17843,7 +17843,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("The Spores are a Bore")
+                    "name": new GameText("The_Spores_are_a_Bore")
                 },
                 {
                     "index": 10,
@@ -17873,7 +17873,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Coin Shenanigans")
+                    "name": new GameText("Coin_Shenanigans")
                 },
                 {
                     "index": 13,
@@ -17903,7 +17903,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("Have a Candy")
+                    "name": new GameText("Have_a_Candy")
                 },
                 {
                     "index": 16,
@@ -17933,7 +17933,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 18,
-                    "name": new GameText("Duckin' and Shatterin'")
+                    "name": new GameText("Duckin'_and_Shatterin'")
                 },
                 {
                     "index": 19,
@@ -17963,7 +17963,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 21,
-                    "name": new GameText("Hatin' on the Green One")
+                    "name": new GameText("Hatin'_on_the_Green_One")
                 },
                 {
                     "index": 22,
@@ -17990,7 +17990,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Bill_Brr1",
-                    "name": new GameText("Fairly Odd Damage"),
+                    "name": new GameText("Fairly_Odd_Damage"),
                     "difficulty": 4,
                     "text": new GameText("Look_buddy,_it's_not_all_about_you._How_about_you_do_somethin'_for_me_first,_yea?_Got_any_jokes,_anything_real_odd_that_might_lighten_my_morning?_@_QUEST:Deal_an_'odd'_amount_of_damage_8_times_in_a_row."),
                     "consumeItems": false,
@@ -18025,7 +18025,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Bill_Brr2",
-                    "name": new GameText("Laughin' Amphibian"),
+                    "name": new GameText("Laughin'_Amphibian"),
                     "difficulty": 2,
                     "text": new GameText("Maybe_you_need_a_bit_of_help?_Here,_I_hid_one_of_my_old_jokes_in_this_frog's_loot_table._Just_kill_it_and_read_me_the_joke_and_you_can_have_your_vote._@_QUEST:Defeat_the_Giga_Frog_with_Bill's_joke_in_it."),
                     "consumeItems": false,
@@ -18060,7 +18060,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Bill_Brr3",
-                    "name": new GameText("The Spores are a Bore"),
+                    "name": new GameText("The_Spores_are_a_Bore"),
                     "difficulty": 3,
                     "text": new GameText("I'm_gonna_spawn_a_bunch_of_mobs,_and_you_gotta_avoid_hurting_the_Spores,_but_kill_the_other_ones._@_QUEST:Do_the_thingy_for_this_annoying_ham_slice."),
                     "consumeItems": false,
@@ -18096,7 +18096,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Bill_Brr4",
-                    "name": new GameText("Coin Shenanigans"),
+                    "name": new GameText("Coin_Shenanigans"),
                     "difficulty": 3,
                     "text": new GameText("Pick_up_that_coin._Just_run_over_to_it,_easy_peasy!_@_QUEST:Pick_up_the_coin_by_running_over_it."),
                     "consumeItems": false,
@@ -18131,7 +18131,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Bill_Brr5",
-                    "name": new GameText("Have a Candy"),
+                    "name": new GameText("Have_a_Candy"),
                     "difficulty": 3,
                     "text": new GameText("Jeez_you're_still_here?_Can't_you_tell_I_don't_really_wanna_socialize_with_the_likes_of_you?_Eh_whatever..._got_any_candies_on_ya?_QUEST:Give_Bill_some_candy."),
                     "consumeItems": true,
@@ -18165,7 +18165,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 18,
                     "internalName": "Bill_Brr6",
-                    "name": new GameText("Duckin' and Shatterin'"),
+                    "name": new GameText("Duckin'_and_Shatterin'"),
                     "difficulty": 5,
                     "text": new GameText("You_know_what?_You're_an_alright_dude,_how_about_a_little_competition?_See_if_you_can_take_out_18_ice_orbs_while_fighting_Chizoar_without_getting_hit._@_QUEST:Do_what_he_just_said,_why_do_I_have_to_say_it_over_again?"),
                     "consumeItems": false,
@@ -18201,7 +18201,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 21,
                     "internalName": "Bill_Brr7",
-                    "name": new GameText("Hatin' on the Green One"),
+                    "name": new GameText("Hatin'_on_the_Green_One"),
                     "difficulty": 8,
                     "text": new GameText("Just_a_small_thing_really,_I_just_wanna_see_you_defeat_Chaotic_Chizoar._No_biggie,_right?_@_QUEST:Defeat_C._Chizoar."),
                     "consumeItems": false,
@@ -18272,7 +18272,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Poking Some Eyes Out")
+                    "name": new GameText("Poking_Some_Eyes_Out")
                 },
                 {
                     "index": 2,
@@ -18362,7 +18362,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Optometric Hoarder")
+                    "name": new GameText("Optometric_Hoarder")
                 },
                 {
                     "index": 11,
@@ -18389,7 +18389,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Bellows1",
-                    "name": new GameText("Poking Some Eyes Out"),
+                    "name": new GameText("Poking_Some_Eyes_Out"),
                     "difficulty": 2,
                     "text": new GameText("Hi..._please_go_kill..._@_all_those_eyeballs..._thanks..._@_QUEST:Kill_50_Neyeptunes_actively._No_AFKing"),
                     "consumeItems": false,
@@ -18479,7 +18479,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Bellows4",
-                    "name": new GameText("Optometric Hoarder"),
+                    "name": new GameText("Optometric_Hoarder"),
                     "difficulty": 6,
                     "text": new GameText("Last_thing..._I_want..._@_too_see..._a_BUNCH_of_items..._@_All_at_once..._@_QUEST:Have_a_bunch_of_lenses_in_your_inventory_at_once._They_wont_take_them,_they_just_wants_to_see_them."),
                     "consumeItems": false,
@@ -18599,7 +18599,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Melting the Snakes")
+                    "name": new GameText("Melting_the_Snakes")
                 },
                 {
                     "index": 7,
@@ -18629,7 +18629,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Sunrunning to Chizoar")
+                    "name": new GameText("Sunrunning_to_Chizoar")
                 },
                 {
                     "index": 10,
@@ -18659,7 +18659,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Global Warming")
+                    "name": new GameText("Global_Warming")
                 },
                 {
                     "index": 13,
@@ -18686,7 +18686,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Crystalswine4",
-                    "name": new GameText("Melting the Snakes"),
+                    "name": new GameText("Melting_the_Snakes"),
                     "difficulty": 4,
                     "text": new GameText("The_note_continues:_@_'You_can_have_my_Stamps_too_if_you_like,_just_prove_yourself_first.'_QUEST:Defeat_all_the_Cryosnakes_in_this_map_before_time_runs_out"),
                     "consumeItems": false,
@@ -18732,7 +18732,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Crystalswine5",
-                    "name": new GameText("Sunrunning to Chizoar"),
+                    "name": new GameText("Sunrunning_to_Chizoar"),
                     "difficulty": 6,
                     "text": new GameText("The_note_continues:_@_'That_was_cool,_but_not_cool_enough_for_another_stamp._You_can_have_my_token_instead_if_you_do_this...'_@_QUEST:Defeat_every_Cryosnake,_Bop_Box,_and_Neyeptune_before_time_runs_out."),
                     "consumeItems": false,
@@ -18778,7 +18778,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Crystalswine6",
-                    "name": new GameText("Global Warming"),
+                    "name": new GameText("Global_Warming"),
                     "difficulty": 7,
                     "text": new GameText("The_note_continues:_@_'Ok,_THAT_was_cool._If_you_take_out_all_the_monsters_on_every_map_from_here_to_rams,_you_can_have_my_final_stamp.'_@_Quest:Defeat_every_monster_inbetween_here_and_Dedotated_Rams."),
                     "consumeItems": false,
@@ -18880,7 +18880,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Infrastructure Plan")
+                    "name": new GameText("Infrastructure_Plan")
                 },
                 {
                     "index": 4,
@@ -18910,7 +18910,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Economic Policy")
+                    "name": new GameText("Economic_Policy")
                 },
                 {
                     "index": 7,
@@ -18940,7 +18940,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Stance on Big Tech")
+                    "name": new GameText("Stance_on_Big_Tech")
                 },
                 {
                     "index": 10,
@@ -18970,7 +18970,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Legislative Action")
+                    "name": new GameText("Legislative_Action")
                 },
                 {
                     "index": 13,
@@ -19010,7 +19010,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("No Snapping Contract")
+                    "name": new GameText("No_Snapping_Contract")
                 },
                 {
                     "index": 17,
@@ -19040,7 +19040,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("Keep Away Contract")
+                    "name": new GameText("Keep_Away_Contract")
                 },
                 {
                     "index": 20,
@@ -19070,7 +19070,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 22,
-                    "name": new GameText("Ad Solidarity Contract")
+                    "name": new GameText("Ad_Solidarity_Contract")
                 },
                 {
                     "index": 23,
@@ -19097,7 +19097,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Yondergreen1",
-                    "name": new GameText("Infrastructure Plan"),
+                    "name": new GameText("Infrastructure_Plan"),
                     "difficulty": 2,
                     "text": new GameText("First,_how_do_you_feel_about_the_importance_of_infrastructure_in_the_community??_@_QUEST:Place_Shrines_in_this_map."),
                     "consumeItems": false,
@@ -19127,7 +19127,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Yondergreen2",
-                    "name": new GameText("Economic Policy"),
+                    "name": new GameText("Economic_Policy"),
                     "difficulty": 3,
                     "text": new GameText("Well,_I'd_need_to_see_your_economic_policy_as_well._@_QUEST:Kill_penguins_until_there_are_75_coins_on_the_ground,_but_there_CANT_be_any_other_types_of_items_on_the_ground"),
                     "consumeItems": false,
@@ -19157,7 +19157,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Yondergreen3",
-                    "name": new GameText("Stance on Big Tech"),
+                    "name": new GameText("Stance_on_Big_Tech"),
                     "difficulty": 4,
                     "text": new GameText("So_how_about_big_tech_then?_@_QUEST:Take_a_printer_sample_of_at_least_20_pens"),
                     "consumeItems": false,
@@ -19187,7 +19187,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Yondergreen4",
-                    "name": new GameText("Legislative Action"),
+                    "name": new GameText("Legislative_Action"),
                     "difficulty": 5,
                     "text": new GameText("Alright,_as_a_contract_lawyer,_I_have_one_more_question._Do_you_have_the_guts_to_sign_legislature_into_action?_@_QUEST:Collect_contracts._They_only_drop_from_penguins_you_kill_actively,_not_while_you're_gone!"),
                     "consumeItems": true,
@@ -19221,7 +19221,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Yondergreen5",
-                    "name": new GameText("No Snapping Contract"),
+                    "name": new GameText("No_Snapping_Contract"),
                     "difficulty": 2,
                     "text": new GameText("Please_go_see_Snouts,_he_wants_his_rope_to_be_contractually_obligated_to_not_break_on_him..._yea,_not_the_smartest_pig_around._@_QUEST:Go_idle_at_Stache_map_for_exactly_4_hours_10_minutes._You_can_be_off_by_only_a_few_minutes."),
                     "consumeItems": false,
@@ -19256,7 +19256,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Yondergreen6",
-                    "name": new GameText("Keep Away Contract"),
+                    "name": new GameText("Keep_Away_Contract"),
                     "difficulty": 4,
                     "text": new GameText("Lonely_Hunter_needs_a_restraining_order_on..._well,_everyone._I_guess_it's_in_the_name,_right?_@_QUEST:Go_idle_at_Flakes_map_for_exactly_9_hours_33_minutes._You_can_be_off_by_only_a_few_minutes."),
                     "consumeItems": false,
@@ -19291,7 +19291,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 22,
                     "internalName": "Yondergreen7",
-                    "name": new GameText("Ad Solidarity Contract"),
+                    "name": new GameText("Ad_Solidarity_Contract"),
                     "difficulty": 7,
                     "text": new GameText("Bill_Brr_wants_some_stronger_advertiser_contracts,_so_they_can't_back_out_every_time_he_makes_an_edgy_joke._@_QUEST:Go_idle_at_Bop_Boxes_map_for_exactly_21_hours_51_minutes._You_can_be_off_by_only_a_few_minutes."),
                     "consumeItems": false,
@@ -19392,7 +19392,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Odd Jobs for Cold Hard Cash")
+                    "name": new GameText("Odd_Jobs_for_Cold_Hard_Cash")
                 },
                 {
                     "index": 5,
@@ -19422,7 +19422,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Can't Guard if you're Dead!")
+                    "name": new GameText("Can't_Guard_if_you're_Dead!")
                 },
                 {
                     "index": 8,
@@ -19449,7 +19449,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Worldo1",
-                    "name": new GameText("Odd Jobs for Cold Hard Cash"),
+                    "name": new GameText("Odd_Jobs_for_Cold_Hard_Cash"),
                     "difficulty": 3,
                     "text": new GameText("Enter_the_basement_through_that_cave_to_the_left,_and_try_to_make_something_of_yourself!_@_QUEST:Complete_15_jobs_in_the_Glacial_Basement_Dungeon._It's_the_task_shown_at_the_top."),
                     "consumeItems": false,
@@ -19484,7 +19484,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Worldo2",
-                    "name": new GameText("Can't Guard if you're Dead!"),
+                    "name": new GameText("Can't_Guard_if_you're_Dead!"),
                     "difficulty": 6,
                     "text": new GameText("But_you_gotta_stop_working_for_others,_and_take_them_head_one!_Fight_the_power!!_@_QUEST:Defeat_12_Ice_Guards_in_a_single_run."),
                     "consumeItems": false,
@@ -19580,7 +19580,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Mayoral Luck")
+                    "name": new GameText("Mayoral_Luck")
                 },
                 {
                     "index": 4,
@@ -19610,7 +19610,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Mayoral Skill")
+                    "name": new GameText("Mayoral_Skill")
                 },
                 {
                     "index": 7,
@@ -19640,7 +19640,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Mayoral Sack Size")
+                    "name": new GameText("Mayoral_Sack_Size")
                 },
                 {
                     "index": 10,
@@ -19670,7 +19670,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Mayoral Movie Taste")
+                    "name": new GameText("Mayoral_Movie_Taste")
                 },
                 {
                     "index": 13,
@@ -19700,7 +19700,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("Diggy Hole!")
+                    "name": new GameText("Diggy_Hole!")
                 },
                 {
                     "index": 16,
@@ -19730,7 +19730,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 18,
-                    "name": new GameText("Diggy Diggy Hole!")
+                    "name": new GameText("Diggy_Diggy_Hole!")
                 },
                 {
                     "index": 19,
@@ -19760,7 +19760,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 21,
-                    "name": new GameText("Dig Diggily Diggy Dig Dig Hole!")
+                    "name": new GameText("Dig_Diggily_Diggy_Dig_Dig_Hole!")
                 },
                 {
                     "index": 22,
@@ -19787,7 +19787,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Shuvelle1",
-                    "name": new GameText("Mayoral Luck"),
+                    "name": new GameText("Mayoral_Luck"),
                     "difficulty": 3,
                     "text": new GameText("So_first_off,_as_my_mom_always_told_me,_luck_is_the_most_important_thing_in_this_world._So,_are_you_lucky?_@_QUEST:_Kill_Mamooths_and_get_lucky_with_tusk_drops._If_you_fail,_you_need_to_FORFEIT_the_quest_in_the_codex."),
                     "consumeItems": false,
@@ -19828,7 +19828,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Shuvelle2",
-                    "name": new GameText("Mayoral Skill"),
+                    "name": new GameText("Mayoral_Skill"),
                     "difficulty": 4,
                     "text": new GameText("Of_course,_there's_more_to_leadership_than_just_luck._I'm_not_sure_you've_learned_the_Digging_Skill_yet,_but_how_about_Catching?_QUEST:_Bring_some_Mosquisnow_Bugs_to_Shuvelle."),
                     "consumeItems": true,
@@ -19867,7 +19867,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Shuvelle3",
-                    "name": new GameText("Mayoral Sack Size"),
+                    "name": new GameText("Mayoral_Sack_Size"),
                     "difficulty": 6,
                     "text": new GameText("Lucky,_skillfull..._how_about_resourceful?_No_no,_my_apologies,_I_meant_resource_full!_@_QUEST:Have_8000_Mamooth_tusks_in_your_inventory_at_once._She_won't_take_them_from_you,_don't_worry."),
                     "consumeItems": false,
@@ -19896,7 +19896,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Shuvelle4",
-                    "name": new GameText("Mayoral Movie Taste"),
+                    "name": new GameText("Mayoral_Movie_Taste"),
                     "difficulty": 5,
                     "text": new GameText("Can_you_get_me_a_DVD_of_that_one_movie,_the_'coming_of_age'_one?_I_think_I_saw_some_mamooths_with_a_copy_ages_ago..._@_QUEST:Get_a_DVD_from_mamooths,_which_is_a_super_rare_drop."),
                     "consumeItems": true,
@@ -19930,7 +19930,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Shuvelle5",
-                    "name": new GameText("Diggy Hole!"),
+                    "name": new GameText("Diggy_Hole!"),
                     "difficulty": 3,
                     "text": new GameText("I've_got_a_client_who_needs_some_holes_dug_in_various_places..._first_one_is_just_down_there,_on_the_top_left_mamooth_platform_under_the_rope._@_QUEST:Kill_mamooths_and_have_shovels_drop_into_the_place_right_under_the_rope."),
                     "consumeItems": false,
@@ -19965,7 +19965,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 18,
                     "internalName": "Shuvelle6",
-                    "name": new GameText("Diggy Diggy Hole!"),
+                    "name": new GameText("Diggy_Diggy_Hole!"),
                     "difficulty": 4,
                     "text": new GameText("The_second_hole_is_right_next_door_at_the_Snowman_man._Have_the_shovels_drop_right_above_the_Worship_Totem_@_QUEST:Kill_Snowman_and_have_shovels_drop_into_the_place_right_above_the_Totem."),
                     "consumeItems": false,
@@ -20000,7 +20000,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 21,
                     "internalName": "Shuvelle7",
-                    "name": new GameText("Dig Diggily Diggy Dig Dig Hole!"),
+                    "name": new GameText("Dig_Diggily_Diggy_Dig_Dig_Hole!"),
                     "difficulty": 5,
                     "text": new GameText("The_last_hole_they_needed_dug_is_on_the_edge_of_the_frozen_plane,_somewhere_around_the_Thermisters._QUEST:Kill_Thermisters,_and_have_shovels_drop_into_the_place_right_near_the,_uh..._hmm_idk,_but_you'll_figure_it_out!."),
                     "consumeItems": false,
@@ -20086,7 +20086,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Leaf Him Alone!")
+                    "name": new GameText("Leaf_Him_Alone!")
                 },
                 {
                     "index": 3,
@@ -20116,7 +20116,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Skeleton? Skelegone!")
+                    "name": new GameText("Skeleton?_Skelegone!")
                 },
                 {
                     "index": 6,
@@ -20146,7 +20146,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Opening Chests")
+                    "name": new GameText("Opening_Chests")
                 },
                 {
                     "index": 9,
@@ -20173,7 +20173,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Lonely_Hunter1",
-                    "name": new GameText("Leaf Him Alone!"),
+                    "name": new GameText("Leaf_Him_Alone!"),
                     "difficulty": 3,
                     "text": new GameText("Go_on,_leave_me_alone._@_QUEST:Well,_you_heard_him!"),
                     "consumeItems": true,
@@ -20212,7 +20212,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Lonely_Hunter2",
-                    "name": new GameText("Skeleton? Skelegone!"),
+                    "name": new GameText("Skeleton?_Skelegone!"),
                     "difficulty": 4,
                     "text": new GameText("I_guess_my_tickets_are_a_small_price_to_pay_to_get_rid_of_you._Defeat_the_Skeletons_in_the_Colosseum_and_they're_yours._@_QUEST:Summon_Skeletons_by_breaking_the_skull_rock_in_the_top_right_of_the_colosseum,_and_destroy_them!"),
                     "consumeItems": false,
@@ -20247,7 +20247,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Lonely_Hunter3",
-                    "name": new GameText("Opening Chests"),
+                    "name": new GameText("Opening_Chests"),
                     "difficulty": 4,
                     "text": new GameText("Ugh,_hang_on._I_forgot_about_the_token._Look,_just_break_open_some_chests_and_you_can_have_it._@_QUEST:Break_open_chests_in_this_colosseum."),
                     "consumeItems": false,
@@ -20330,7 +20330,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Restoring Power, once again, to a Portal")
+                    "name": new GameText("Restoring_Power,_once_again,_to_a_Portal")
                 },
                 {
                     "index": 2,
@@ -20357,7 +20357,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Carpenter_Cardinal1",
-                    "name": new GameText("Restoring Power, once again, to a Portal"),
+                    "name": new GameText("Restoring_Power,_once_again,_to_a_Portal"),
                     "difficulty": 8,
                     "text": new GameText("KAWKAWKAWKAW!_@_'The_bird_saw_in_the_patch_notes_that_world_4_is_finally_out,_and_REALLY_wants_to_rebuild_the_portal_to_world_4.'_@_QUEST:Retrieve_the_Galaxial_Amethyst_from_Chizoar,_the_World_3_boss."),
                     "consumeItems": true,
@@ -20447,7 +20447,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Pelt for the Pelt God")
+                    "name": new GameText("Pelt_for_the_Pelt_God")
                 },
                 {
                     "index": 4,
@@ -20487,7 +20487,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Frogecoin to the MOON!")
+                    "name": new GameText("Frogecoin_to_the_MOON!")
                 },
                 {
                     "index": 8,
@@ -20517,7 +20517,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Yet another Cartoon Reference")
+                    "name": new GameText("Yet_another_Cartoon_Reference")
                 },
                 {
                     "index": 11,
@@ -20547,7 +20547,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("Small Stingers, Big Owie")
+                    "name": new GameText("Small_Stingers,_Big_Owie")
                 },
                 {
                     "index": 14,
@@ -20577,7 +20577,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("The Mouse n the Molerat")
+                    "name": new GameText("The_Mouse_n_the_Molerat")
                 },
                 {
                     "index": 17,
@@ -20607,7 +20607,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("Happy Tree Friend")
+                    "name": new GameText("Happy_Tree_Friend")
                 },
                 {
                     "index": 20,
@@ -20637,7 +20637,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 22,
-                    "name": new GameText("Noot Noot!")
+                    "name": new GameText("Noot_Noot!")
                 },
                 {
                     "index": 23,
@@ -20667,7 +20667,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 25,
-                    "name": new GameText("Bunny you Should Say That!")
+                    "name": new GameText("Bunny_you_Should_Say_That!")
                 },
                 {
                     "index": 26,
@@ -20697,7 +20697,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 28,
-                    "name": new GameText("Rollin' Thunder!")
+                    "name": new GameText("Rollin'_Thunder!")
                 },
                 {
                     "index": 29,
@@ -20727,7 +20727,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 31,
-                    "name": new GameText("Untitled Quest")
+                    "name": new GameText("Untitled_Quest")
                 },
                 {
                     "index": 32,
@@ -20767,7 +20767,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 35,
-                    "name": new GameText("To Trap or not to Trap")
+                    "name": new GameText("To_Trap_or_not_to_Trap")
                 },
                 {
                     "index": 36,
@@ -20794,7 +20794,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Lord_of_the_Hunt1",
-                    "name": new GameText("Pelt for the Pelt God"),
+                    "name": new GameText("Pelt_for_the_Pelt_God"),
                     "difficulty": 2,
                     "text": new GameText("Go_get_me_the_materials_I_need_to_make_a_trap_@_QUEST:Collect_material_from_Snelbie_Snails,_and_Snakes._Also,_buy_a_trap_from_the_Town_Shop."),
                     "consumeItems": true,
@@ -20838,7 +20838,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Lord_of_the_Hunt2",
-                    "name": new GameText("Frogecoin to the MOON!"),
+                    "name": new GameText("Frogecoin_to_the_MOON!"),
                     "difficulty": 2,
                     "text": new GameText("I'll_activate_the_Froge_Hunting_Season_for_ya._Prove_your_worth_by_catching_the_SHINY_froge,_and_I'll_activate_the_next_Hunt._@_QUEST:Go_trap_Froge_Critters,_found_in_the_SLIME_map_in_Blunder_Hills."),
                     "consumeItems": true,
@@ -20877,7 +20877,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Lord_of_the_Hunt3",
-                    "name": new GameText("Yet another Cartoon Reference"),
+                    "name": new GameText("Yet_another_Cartoon_Reference"),
                     "difficulty": 3,
                     "text": new GameText("I've_activated_the_Crabbo_Hunting_Season,_they're_probably_at_the_beach._If_you_couldn't_guess,_I_need_you_to_trap_me_a_few_before_I_active_the_next_Hunting_Season._QUEST:Go_trap_Crabbo_Critters,_found_by_the_sea."),
                     "consumeItems": true,
@@ -20911,7 +20911,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Lord_of_the_Hunt4",
-                    "name": new GameText("Small Stingers, Big Owie"),
+                    "name": new GameText("Small_Stingers,_Big_Owie"),
                     "difficulty": 4,
                     "text": new GameText("Alright,_the_Scorpie_Hunting_Season_is_on,_you_know_what_to_do._QUEST:Go_trap_Scorpie_Critters._No_hint_where_they_are,_sorry..._I'm_still_stuck_on_the_Crabbo_quest_myself!"),
                     "consumeItems": true,
@@ -20950,7 +20950,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Lord_of_the_Hunt5",
-                    "name": new GameText("The Mouse n the Molerat"),
+                    "name": new GameText("The_Mouse_n_the_Molerat"),
                     "difficulty": 4,
                     "text": new GameText("Eh,_it's_nothing_compared_to_the_sting_of_being_an_NPC_instead_of_the_main_character._Anyway,_the_Mousey_Hunting_Season_is_on,_go_do_that_while_I_quicksell_this_scorpie_as_revenge_@_QUEST:Go_trap_some_Mousey_Critters."),
                     "consumeItems": true,
@@ -20984,7 +20984,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Lord_of_the_Hunt6",
-                    "name": new GameText("Happy Tree Friend"),
+                    "name": new GameText("Happy_Tree_Friend"),
                     "difficulty": 5,
                     "text": new GameText("Well,_I'll_count_it_anyway..._I'll_activate_the_Owlio_Hunting_Season._@_QUEST:Go_trap_Owlio_Critters."),
                     "consumeItems": true,
@@ -21018,7 +21018,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 22,
                     "internalName": "Lord_of_the_Hunt7",
-                    "name": new GameText("Noot Noot!"),
+                    "name": new GameText("Noot_Noot!"),
                     "difficulty": 6,
                     "text": new GameText("I'll_activate_the_Pingy_Hunting_Season_for_ya._These_little_guys_are_great,_I_still_remember_when_I_caught_my_first_Shiny_Pingy..._@_QUEST:Go_trap_some_Pingy_Critters."),
                     "consumeItems": true,
@@ -21057,7 +21057,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 25,
                     "internalName": "Lord_of_the_Hunt8",
-                    "name": new GameText("Bunny you Should Say That!"),
+                    "name": new GameText("Bunny_you_Should_Say_That!"),
                     "difficulty": 7,
                     "text": new GameText("Well,_I'm_in_too_deep_to_start_considering_the_moral_implications_of_Trapping_at_this_point._The_Bunny_Hunting_Season_is_up,_go_get_em._@_QUEST:Go_trap_Bunny_Critters."),
                     "consumeItems": true,
@@ -21091,7 +21091,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 28,
                     "internalName": "Lord_of_the_Hunt9",
-                    "name": new GameText("Rollin' Thunder!"),
+                    "name": new GameText("Rollin'_Thunder!"),
                     "difficulty": 7,
                     "text": new GameText("The_Dung_Beat_Hun..._haha,_'Dung_Beat',_I_just_got_that..._Hunting_Season_is_on._Go_for_it_lad._@_QUEST:Go_trap_Dung_Beat_Critters."),
                     "consumeItems": true,
@@ -21125,7 +21125,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 31,
                     "internalName": "Lord_of_the_Hunt10",
-                    "name": new GameText("Untitled Quest"),
+                    "name": new GameText("Untitled_Quest"),
                     "difficulty": 7,
                     "text": new GameText("Unless_I_missed_some_Patch_Notes,_I_believe_this_is_the_last_critter._The_Honker_Hunting_Season_is_on._HONK!_Ahem,_pardon._@_QUEST:Go_trap_Honker_Critters."),
                     "consumeItems": true,
@@ -21164,7 +21164,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 35,
                     "internalName": "Lord_of_the_Hunt11",
-                    "name": new GameText("To Trap or not to Trap"),
+                    "name": new GameText("To_Trap_or_not_to_Trap"),
                     "difficulty": 7,
                     "text": new GameText("If_you_can_catch_more_Shinies_than_I_have,_I'll_give_you_a_Trophy!_@_QUEST:Catch_a_TON_of_Shinies..._like,_a_TOOOOOON."),
                     "consumeItems": false,
@@ -21279,7 +21279,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("A Salty Fall")
+                    "name": new GameText("A_Salty_Fall")
                 },
                 {
                     "index": 6,
@@ -21309,7 +21309,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Gravity VS Salt")
+                    "name": new GameText("Gravity_VS_Salt")
                 },
                 {
                     "index": 9,
@@ -21349,7 +21349,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Big Ol Chonker")
+                    "name": new GameText("Big_Ol_Chonker")
                 },
                 {
                     "index": 13,
@@ -21389,7 +21389,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("Mana Plox")
+                    "name": new GameText("Mana_Plox")
                 },
                 {
                     "index": 17,
@@ -21416,7 +21416,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Snouts1",
-                    "name": new GameText("A Salty Fall"),
+                    "name": new GameText("A_Salty_Fall"),
                     "difficulty": 4,
                     "text": new GameText("Hmm..._that_snow_has_rocks_in_it,_that's_no_good._Can_you_go_get_me_something_to_land_on?_@_QUEST:Get_some_Refinery_Salts_to_make_into_a_pile_for_Snouts_to_fall_onto."),
                     "consumeItems": true,
@@ -21445,7 +21445,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Snouts2",
-                    "name": new GameText("Gravity VS Salt"),
+                    "name": new GameText("Gravity_VS_Salt"),
                     "difficulty": 5,
                     "text": new GameText("Do_you_have_anything_else_I_could_land_on?_@_QUEST:Get_some_Orange_Refinery_Salts,_hopefully_they_wont_react_with_the_snow."),
                     "consumeItems": true,
@@ -21479,7 +21479,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Snouts3",
-                    "name": new GameText("Big Ol Chonker"),
+                    "name": new GameText("Big_Ol_Chonker"),
                     "difficulty": 5,
                     "text": new GameText("Apparently_theres_a_Prayer_that_summons_GIANT_monsters._Maybe_if_you_manage_to_kill_one_on_this_map,_you_can_push_its_body_under_me_as_a_cushion!_@_QUEST:Defeat_a_giant_monster._You_need_a_Prayer_for_giants_to_spawn_at_all_remember."),
                     "consumeItems": false,
@@ -21514,7 +21514,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Snouts4",
-                    "name": new GameText("Mana Plox"),
+                    "name": new GameText("Mana_Plox"),
                     "difficulty": 5,
                     "text": new GameText("WAIT!_I_totally_forgot,_I_have_a_star_talent_that_can_shield_me!!_But_I_don't_have_enough_mana_to_cast_it..._please,_get_me_some_pots!!!_@_QUEST:Get_the_big_circular_mana_potions_for_Snouts!"),
                     "consumeItems": true,
@@ -21594,7 +21594,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Cooler than a Cooler!")
+                    "name": new GameText("Cooler_than_a_Cooler!")
                 },
                 {
                     "index": 3,
@@ -21624,7 +21624,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Vibe Check")
+                    "name": new GameText("Vibe_Check")
                 },
                 {
                     "index": 6,
@@ -21651,7 +21651,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Coastiolyte1",
-                    "name": new GameText("Cooler than a Cooler!"),
+                    "name": new GameText("Cooler_than_a_Cooler!"),
                     "difficulty": 2,
                     "text": new GameText("Cmon_bro_go_get_yourself_some_of_that_summer_action!!_I_wanna_see_you_opening_those_coolers_like_no_other!_@_QUEST:Crack_open_15_Coolers_with_the_lads!"),
                     "consumeItems": false,
@@ -21686,7 +21686,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Coastiolyte2",
-                    "name": new GameText("Vibe Check"),
+                    "name": new GameText("Vibe_Check"),
                     "difficulty": 2,
                     "text": new GameText("But_dang,_there_sure_are_a_lot_of_newbies_harshin'_the_vibe_this_year..._can_you_get_rid_of_them?_@_QUEST:_Clear_the_beach_of_all_these_'Out_of_Towner'_monsters,_namely_5_Plasti_Dougs_and_5_Mr_Blueberry's"),
                     "consumeItems": false,
@@ -21757,7 +21757,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Treasure Hunt 1")
+                    "name": new GameText("Treasure_Hunt_1")
                 },
                 {
                     "index": 2,
@@ -21787,7 +21787,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Treasure Hunt 2")
+                    "name": new GameText("Treasure_Hunt_2")
                 },
                 {
                     "index": 5,
@@ -21817,7 +21817,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Treasure Hunt 3")
+                    "name": new GameText("Treasure_Hunt_3")
                 },
                 {
                     "index": 8,
@@ -21847,7 +21847,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Treasure Hunt 4")
+                    "name": new GameText("Treasure_Hunt_4")
                 },
                 {
                     "index": 11,
@@ -21874,7 +21874,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Walupiggy1",
-                    "name": new GameText("Treasure Hunt 1"),
+                    "name": new GameText("Treasure_Hunt_1"),
                     "difficulty": 2,
                     "text": new GameText("WAHAHAHAHA!_@_QUEST:Complete_the_1st_Treasure_Hunt!_You_need_to_go_to_the_official_IdleOn_youtube_channel_to_find_the_clues_to_follow_to_complete_this!"),
                     "consumeItems": false,
@@ -21915,7 +21915,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Walupiggy2",
-                    "name": new GameText("Treasure Hunt 2"),
+                    "name": new GameText("Treasure_Hunt_2"),
                     "difficulty": 3,
                     "text": new GameText("WAHAHAHAHA!_@_QUEST:Complete_the_2nd_Treasure_Hunt!_Clues_are_at_the_official_IdleOn_youtube_channel_remember!"),
                     "consumeItems": false,
@@ -21961,7 +21961,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Walupiggy3",
-                    "name": new GameText("Treasure Hunt 3"),
+                    "name": new GameText("Treasure_Hunt_3"),
                     "difficulty": 4,
                     "text": new GameText("WAHAHAHAHA!_@_QUEST:Complete_the_3rd_Treasure_Hunt!_Clues_are_on_the_official_IdleOn_youtube_channel!"),
                     "consumeItems": false,
@@ -22007,7 +22007,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Walupiggy4",
-                    "name": new GameText("Treasure Hunt 4"),
+                    "name": new GameText("Treasure_Hunt_4"),
                     "difficulty": 5,
                     "text": new GameText("WAHAHAHAHA!_@_QUEST:Complete_the_4th_Treasure_Hunt!_Clues_are_on_the_Legends_of_Idleon_youtube_channel!"),
                     "consumeItems": false,
@@ -22119,7 +22119,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Creating a Party!")
+                    "name": new GameText("Creating_a_Party!")
                 },
                 {
                     "index": 5,
@@ -22149,7 +22149,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Bigger Party Better Party!")
+                    "name": new GameText("Bigger_Party_Better_Party!")
                 },
                 {
                     "index": 8,
@@ -22179,7 +22179,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Bother the Frogger!")
+                    "name": new GameText("Bother_the_Frogger!")
                 },
                 {
                     "index": 11,
@@ -22206,7 +22206,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Toadstall1",
-                    "name": new GameText("Creating a Party!"),
+                    "name": new GameText("Creating_a_Party!"),
                     "difficulty": 1,
                     "text": new GameText("First,_create_a_party!_Open_your_inventory,_and_press_the_red_button_up_top!_Then,_to_invite_someone_else,_double_click_on_them_and_press_the_red_party_button_in_the_popup!_Badabing,_it's_party_time!_@_QUEST:Do_as_the_toad_says."),
                     "consumeItems": false,
@@ -22242,7 +22242,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Toadstall2",
-                    "name": new GameText("Bigger Party Better Party!"),
+                    "name": new GameText("Bigger_Party_Better_Party!"),
                     "difficulty": 1,
                     "text": new GameText("Why_don't_you_invite_a_few_more_people_to_your_party?_Or,_join_someone_elses_party!_@_QUEST:Be_in_a_party_of_3._You_can_request_to_join_someone_elses_party_by_doing_what_you_do_to_invite_while_not_being_in_a_party_yourself!"),
                     "consumeItems": false,
@@ -22277,7 +22277,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Toadstall3",
-                    "name": new GameText("Bother the Frogger!"),
+                    "name": new GameText("Bother_the_Frogger!"),
                     "difficulty": 1,
                     "text": new GameText("Ignore_the_trespassing_signs,_the_frog_that_lives_there_is_just_cranky..._but_a_nice_soup_meal_will_cheer_him_up!_@_QUEST:Go_'serve'_Grandfrogger_some_Soup..."),
                     "consumeItems": false,
@@ -22368,7 +22368,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Plunderin Down Yonder")
+                    "name": new GameText("Plunderin_Down_Yonder")
                 },
                 {
                     "index": 3,
@@ -22398,7 +22398,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Perfect Progress Score")
+                    "name": new GameText("Perfect_Progress_Score")
                 },
                 {
                     "index": 6,
@@ -22448,7 +22448,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Sanke Revival Denial")
+                    "name": new GameText("Sanke_Revival_Denial")
                 },
                 {
                     "index": 11,
@@ -22475,7 +22475,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Gangster_Gus1",
-                    "name": new GameText("Plunderin Down Yonder"),
+                    "name": new GameText("Plunderin_Down_Yonder"),
                     "difficulty": 1,
                     "text": new GameText("Ya_see_that_there_crypt_down_yonder?_Got_mad_loot_in_there,_but_I_don't_have_a_walking_animation_so_I'm_stuck_here..._go_get_me_somma_that_good_stuff,_yea?_@_QUEST:Play_through_Snakenhotep's_dungeon!"),
                     "consumeItems": false,
@@ -22510,7 +22510,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Gangster_Gus2",
-                    "name": new GameText("Perfect Progress Score"),
+                    "name": new GameText("Perfect_Progress_Score"),
                     "difficulty": 3,
                     "text": new GameText("If_you_get_100%_Progress_by_passing_them_rooms,_you'll_awaken_the_boss..._and_you_KNOW_he_finna_have_that_loot_on_'im!_@_QUEST:Defeat_Snakenhotep,_who_will_come_out_of_hiding_if_you_get_100%_Progress."),
                     "consumeItems": false,
@@ -22545,7 +22545,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Gangster_Gus3",
-                    "name": new GameText("Sanke Revival Denial"),
+                    "name": new GameText("Sanke_Revival_Denial"),
                     "difficulty": 5,
                     "text": new GameText("Nah_man,_I_ain't_gon_let_this_slide._You_go_on_in_there_and_defeat_that_big_bad_for_real!_@_QUEST:_Defeat_Enraged_Snakenhotep._I'll_give_you_a_hint..._those_skull_rocks_must_be_destroyed_at_all_costs!"),
                     "consumeItems": false,
@@ -22641,7 +22641,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("The Spookyness")
+                    "name": new GameText("The_Spookyness")
                 },
                 {
                     "index": 4,
@@ -22671,7 +22671,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("The Scaryness")
+                    "name": new GameText("The_Scaryness")
                 },
                 {
                     "index": 7,
@@ -22701,7 +22701,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("The Horroriness")
+                    "name": new GameText("The_Horroriness")
                 },
                 {
                     "index": 10,
@@ -22731,7 +22731,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("The Booeyness")
+                    "name": new GameText("The_Booeyness")
                 },
                 {
                     "index": 13,
@@ -22761,7 +22761,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("The Afterparty")
+                    "name": new GameText("The_Afterparty")
                 },
                 {
                     "index": 16,
@@ -22788,7 +22788,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Falloween_Pumpkin1",
-                    "name": new GameText("The Spookyness"),
+                    "name": new GameText("The_Spookyness"),
                     "difficulty": 1,
                     "text": new GameText("Falloween_is_meant_to_be_scary,_and_what's_scarier_than_death,_right?_Go_kill_some_monsters!_@_QUEST:Defeat_monsters,_AFK_gains_don't_count."),
                     "consumeItems": false,
@@ -22823,7 +22823,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Falloween_Pumpkin2",
-                    "name": new GameText("The Scaryness"),
+                    "name": new GameText("The_Scaryness"),
                     "difficulty": 3,
                     "text": new GameText("Hmm,_that_may_have_scared_the_monsters_but_you_seem_unfazed..._how_about_you_go_play_a_party_dungeon?_I_heard_those_things_are_a_true_nightmare!_@_QUEST:Play_a_party_dungeon_with_a_party_of_4_or_more_people."),
                     "consumeItems": false,
@@ -22864,7 +22864,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Falloween_Pumpkin3",
-                    "name": new GameText("The Horroriness"),
+                    "name": new GameText("The_Horroriness"),
                     "difficulty": 5,
                     "text": new GameText("Hmm,_still_not_scared,_eh?_Well,_let's_see_if_you_can_stomach_the_sheer_terror_of_a_RECYCLED_QUEST!_@_QUEST:Defeat_monsters,_AFK_gains_don't_count."),
                     "consumeItems": false,
@@ -22899,7 +22899,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Falloween_Pumpkin4",
-                    "name": new GameText("The Booeyness"),
+                    "name": new GameText("The_Booeyness"),
                     "difficulty": 7,
                     "text": new GameText("Ok_ok,_you've_got_nerves_of_steel._Let's_get_back_to_scaring_others_then!_@_QUEST:Say_'boo'_to_200_different_people,_without_closing_the_Game._If_you_do,_your_counter_will_reset."),
                     "consumeItems": false,
@@ -22934,7 +22934,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Falloween_Pumpkin5",
-                    "name": new GameText("The Afterparty"),
+                    "name": new GameText("The_Afterparty"),
                     "difficulty": 7,
                     "text": new GameText("Well,_I've_got_one_last_trick_for_ya..._and_what_a_trick_it_is!_After_all,_what's_scarier_than_having_to_socialize_with_others??_@_QUEST:_Defeat_monsters_with_other_party_members_around_you."),
                     "consumeItems": false,
@@ -23009,7 +23009,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Right side wrong side!")
+                    "name": new GameText("Right_side_wrong_side!")
                 },
                 {
                     "index": 3,
@@ -23039,7 +23039,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("No room on the Dance Floor!")
+                    "name": new GameText("No_room_on_the_Dance_Floor!")
                 },
                 {
                     "index": 6,
@@ -23069,7 +23069,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Everybody move it move it!")
+                    "name": new GameText("Everybody_move_it_move_it!")
                 },
                 {
                     "index": 9,
@@ -23096,7 +23096,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Capital_P1",
-                    "name": new GameText("Right side wrong side!"),
+                    "name": new GameText("Right_side_wrong_side!"),
                     "difficulty": 3,
                     "text": new GameText("The_first_game_is_'Right_Side_Wrong_Side'._You_get_1_Party_Point_for_every_monster_on_the_left_side_of_the_platform,_and_-5_Point_for_every_monster_on_the_right._This_happens_every_second!_@_QUEST:Win_the_1st_party_game!"),
                     "consumeItems": false,
@@ -23131,7 +23131,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Capital_P2",
-                    "name": new GameText("No room on the Dance Floor!"),
+                    "name": new GameText("No_room_on_the_Dance_Floor!"),
                     "difficulty": 4,
                     "text": new GameText("The_2nd_game_is_'No_Room_on_the_Dancefloor'._If_all_monsters_are_dead,_you_get_25_points._If_even_a_single_monster_is_alive,_you_lose_5_points._This_happens_every_second!_QUEST:Win_the_2nd_party_game!"),
                     "consumeItems": false,
@@ -23166,7 +23166,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Capital_P3",
-                    "name": new GameText("Everybody move it move it!"),
+                    "name": new GameText("Everybody_move_it_move_it!"),
                     "difficulty": 6,
                     "text": new GameText("The_3rd_game_is_'Move_It_Move_It'._You_get_some_Party_Points_when_you_kill_a_moving_monster,_but_LOSE_points_if_you_kill_a_monster_that_is_NOT_moving!_@_QUEST:Win_the_3rd_party_game!"),
                     "consumeItems": false,
@@ -23252,7 +23252,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Filling the Menu")
+                    "name": new GameText("Filling_the_Menu")
                 },
                 {
                     "index": 3,
@@ -23282,7 +23282,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Diner Deliverer")
+                    "name": new GameText("Diner_Deliverer")
                 },
                 {
                     "index": 6,
@@ -23312,7 +23312,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Recipe for Fattening Pastry")
+                    "name": new GameText("Recipe_for_Fattening_Pastry")
                 },
                 {
                     "index": 9,
@@ -23339,7 +23339,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Oinkin1",
-                    "name": new GameText("Filling the Menu"),
+                    "name": new GameText("Filling_the_Menu"),
                     "difficulty": 1,
                     "text": new GameText("Well??_Don't_just_stand_there_you_knobhead,_get_cooking!_@_QUEST:Level_up_three_meals_to_Lv.2_by_delivering_them_to_the_Menu_Dinner_Table_in_town."),
                     "consumeItems": false,
@@ -23379,7 +23379,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Oinkin2",
-                    "name": new GameText("Diner Deliverer"),
+                    "name": new GameText("Diner_Deliverer"),
                     "difficulty": 1,
                     "text": new GameText("I've_been_getting_complaints_from_the_Egg_Nest_Station,_you_need_to_fill_those_orders!_@_QUEST:Upgrade_various_pet_upgrades_using_Grey_DNA_and_meals."),
                     "consumeItems": false,
@@ -23431,7 +23431,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Oinkin3",
-                    "name": new GameText("Recipe for Fattening Pastry"),
+                    "name": new GameText("Recipe_for_Fattening_Pastry"),
                     "difficulty": 1,
                     "text": new GameText("Look,_this_one's_important._I've_got_a_VIP_coming_in_tonight,_and_I_need_the_recipe_for_their_favorite_dish,_something_known_as_the_croissant..._@_QUEST:Discover_the_recipe_for_Croissants_in_cooking."),
                     "consumeItems": false,
@@ -23527,7 +23527,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Breeding in Outer Space")
+                    "name": new GameText("Breeding_in_Outer_Space")
                 },
                 {
                     "index": 4,
@@ -23557,7 +23557,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Intense Mob Fighting")
+                    "name": new GameText("Intense_Mob_Fighting")
                 },
                 {
                     "index": 7,
@@ -23587,7 +23587,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Squirrel Tactics")
+                    "name": new GameText("Squirrel_Tactics")
                 },
                 {
                     "index": 10,
@@ -23617,7 +23617,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Spicy Cooking")
+                    "name": new GameText("Spicy_Cooking")
                 },
                 {
                     "index": 13,
@@ -23657,7 +23657,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("Lab Experimentation, Ft. You")
+                    "name": new GameText("Lab_Experimentation,_Ft._You")
                 },
                 {
                     "index": 17,
@@ -23684,7 +23684,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Gobo1",
-                    "name": new GameText("Breeding in Outer Space"),
+                    "name": new GameText("Breeding_in_Outer_Space"),
                     "difficulty": 1,
                     "text": new GameText("Lets_uhmmm,_start_with_Breeding._Go_to_the_eggs,_and_breed_a_green_mushroom._@_QUEST:Breed_a_green_mushroom_in_the_Egg_Nest_station."),
                     "consumeItems": false,
@@ -23719,7 +23719,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Gobo2",
-                    "name": new GameText("Intense Mob Fighting"),
+                    "name": new GameText("Intense_Mob_Fighting"),
                     "difficulty": 1,
                     "text": new GameText("Well,_I_guess_you_need_to_do_a_Pet_Battle._@_QUEST:Back_at_the_Egg_Nest_station,_win_the_first_battle_in_the_grasslands."),
                     "consumeItems": false,
@@ -23754,7 +23754,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Gobo3",
-                    "name": new GameText("Squirrel Tactics"),
+                    "name": new GameText("Squirrel_Tactics"),
                     "difficulty": 1,
                     "text": new GameText("I'm_getting_tired_again,_go_forage_while_I_nap._You'll_need_a_squirrel..._QUEST:Unlock_squirrel_breeding_by_getting_lucky_while_breeding_the_mushroom,_and_place_it_in_your_newly_claimed_territory._Wait_a_bit,_then_claim_your_spice!"),
                     "consumeItems": false,
@@ -23800,7 +23800,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Gobo4",
-                    "name": new GameText("Spicy Cooking"),
+                    "name": new GameText("Spicy_Cooking"),
                     "difficulty": 1,
                     "text": new GameText("Time_to_cook...!_Ooo,_I_like_this_part,_meals_are_my_favorite,_other_than_sleeping..._@_QUEST:At_the_kitchen,_start_cooking_a_new_recipe_using_your_spice._Use_some_of_the_Ladles_Gobo_gave_you_to_finish_it_up_instantly!"),
                     "consumeItems": false,
@@ -23847,7 +23847,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Gobo5",
-                    "name": new GameText("Lab Experimentation, Ft. You"),
+                    "name": new GameText("Lab_Experimentation,_Ft._You"),
                     "difficulty": 1,
                     "text": new GameText("..huh-wha?_You_can't_go_in_the_portal..?_Uhhh,_have_you_tried_the_Lab_yet?_Go_try_that..._I'll_rest_my_eyes_while_you_do..._zzz..._@_QUEST:Upload_a_few _of_your_characters_to_the_Lab_Mainframe._You'll_need_more_than_1_player_uploaded_to_reach_the_1st_bonus!"),
                     "consumeItems": false,
@@ -23924,7 +23924,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("A Honker Took mah Baby!")
+                    "name": new GameText("A_Honker_Took_mah_Baby!")
                 },
                 {
                     "index": 2,
@@ -23954,7 +23954,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Glitter Critter")
+                    "name": new GameText("Glitter_Critter")
                 },
                 {
                     "index": 5,
@@ -23981,7 +23981,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Blobbo1",
-                    "name": new GameText("A Honker Took mah Baby!"),
+                    "name": new GameText("A_Honker_Took_mah_Baby!"),
                     "difficulty": 4,
                     "text": new GameText("Blububblblbluubl!_@_QUEST:My_Blobinese_is_a_bit_rusty,_but_I_think_she's_saying_her_children_went_running_after_some_Honker_Critters,_and_have_been_missing_ever_since._Maybe_get_some_honkers_and_they'll_come_back?"),
                     "consumeItems": true,
@@ -24015,7 +24015,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Blobbo2",
-                    "name": new GameText("Glitter Critter"),
+                    "name": new GameText("Glitter_Critter"),
                     "difficulty": 5,
                     "text": new GameText("BLU!_BLU!_Blubulelblbublbublble!!_@_QUEST:Ah_I_see,_she_actually_said_her_children_love_shiny_things,_and_chased_after_some_shiny_critters._Bring_as_many_shiny_critters_as_you_can,_I'm_sure_they'll_come_flopping_back!"),
                     "consumeItems": true,
@@ -24105,7 +24105,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Task Requirement Affirmative")
+                    "name": new GameText("Task_Requirement_Affirmative")
                 },
                 {
                     "index": 3,
@@ -24132,7 +24132,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Nebula_Neddy1",
-                    "name": new GameText("Task Requirement Affirmative"),
+                    "name": new GameText("Task_Requirement_Affirmative"),
                     "difficulty": 4,
                     "text": new GameText("Yes,_I_am_the_taskmaster._You_can_do_my_tasks_once_you_prove_you're_here_to_stay._@_QUEST:Gather_some_monster_parts_to_show_you're_ready_to_take_on_the_World_4_tasks!"),
                     "consumeItems": true,
@@ -24227,7 +24227,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("The Greenie Gucci Gang")
+                    "name": new GameText("The_Greenie_Gucci_Gang")
                 },
                 {
                     "index": 3,
@@ -24247,7 +24247,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Elite Class for the Elites in Class")
+                    "name": new GameText("Elite_Class_for_the_Elites_in_Class")
                 },
                 {
                     "index": 5,
@@ -24284,7 +24284,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Eliteus1",
-                    "name": new GameText("The Greenie Gucci Gang"),
+                    "name": new GameText("The_Greenie_Gucci_Gang"),
                     "difficulty": 5,
                     "text": new GameText("YO_it's_the_Greenie_Gang,_ice_them_fools_and_you've_got_one_of_them_classes_comin'_your_way_dog._@_QUEST:Defeat_all_the_Greenie_Genies_in_the_Greenie_Gang."),
                     "consumeItems": false,
@@ -24314,7 +24314,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Eliteus2",
-                    "name": new GameText("Elite Class for the Elites in Class"),
+                    "name": new GameText("Elite_Class_for_the_Elites_in_Class"),
                     "difficulty": 5,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -24390,7 +24390,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Mastering the Vibe Check")
+                    "name": new GameText("Mastering_the_Vibe_Check")
                 },
                 {
                     "index": 3,
@@ -24410,7 +24410,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Mastering the Class")
+                    "name": new GameText("Mastering_the_Class")
                 },
                 {
                     "index": 5,
@@ -24447,7 +24447,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Masterius1",
-                    "name": new GameText("Mastering the Vibe Check"),
+                    "name": new GameText("Mastering_the_Vibe_Check"),
                     "difficulty": 5,
                     "text": new GameText("You_seem_tense..._perhaps_not_yet_ready_for_Master_Class_responsibilities._@_QUEST:Prove_yourself_by_following_your_inner_voice."),
                     "consumeItems": false,
@@ -24477,7 +24477,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Masterius2",
-                    "name": new GameText("Mastering the Class"),
+                    "name": new GameText("Mastering_the_Class"),
                     "difficulty": 5,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -24563,7 +24563,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Shut up the Namecallers!")
+                    "name": new GameText("Shut_up_the_Namecallers!")
                 },
                 {
                     "index": 4,
@@ -24593,7 +24593,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Smack the meanies!")
+                    "name": new GameText("Smack_the_meanies!")
                 },
                 {
                     "index": 7,
@@ -24623,7 +24623,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Mess with the Misters!")
+                    "name": new GameText("Mess_with_the_Misters!")
                 },
                 {
                     "index": 10,
@@ -24653,7 +24653,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Assert Dominance over the Meek!")
+                    "name": new GameText("Assert_Dominance_over_the_Meek!")
                 },
                 {
                     "index": 13,
@@ -24690,7 +24690,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Slargon1",
-                    "name": new GameText("Shut up the Namecallers!"),
+                    "name": new GameText("Shut_up_the_Namecallers!"),
                     "difficulty": 2,
                     "text": new GameText("I_HATE_them_all_so_much._Oh_I_wish_I_wish_I_wish_everyone_would_just_be_nice_to_me..._blurblblurg..._@_QUEST:Beat_up_monsters_to_change_public_perception_of_Slargon."),
                     "consumeItems": false,
@@ -24720,7 +24720,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Slargon2",
-                    "name": new GameText("Smack the meanies!"),
+                    "name": new GameText("Smack_the_meanies!"),
                     "difficulty": 4,
                     "text": new GameText("You_know,_having_fwends_is_awesome!_I_just_wish_I_had_more,_cuz_those_maccies_down_the_road_are_super_meanie_heads_too..._@_QUEST:Beat_up_Maccies_to_further_change_public_perception_of_Slargon."),
                     "consumeItems": false,
@@ -24750,7 +24750,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Slargon3",
-                    "name": new GameText("Mess with the Misters!"),
+                    "name": new GameText("Mess_with_the_Misters!"),
                     "difficulty": 5,
                     "text": new GameText("You're_like..._so_super_cool!!!_Hey,_do_you_think_you_can_do_the_same_thing_for_those_tubey_looking_thingies_across_town??_@_QUEST:Beat_up_Mister_Brightsides_to_uh,_well,_to_make_Slargon_feel_good_I_guess."),
                     "consumeItems": false,
@@ -24785,7 +24785,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Slargon4",
-                    "name": new GameText("Assert Dominance over the Meek!"),
+                    "name": new GameText("Assert_Dominance_over_the_Meek!"),
                     "difficulty": 7,
                     "text": new GameText("Adventuwa,_I_need_you_to_do_this_again._Pwease!!!_Its_those_cheese_nubby_creatures._They're_so_icky_and_gross_looking,_completely_gross!!!_@_QUEST:Complete_the_cycle._Destroy_the_meek."),
                     "consumeItems": false,
@@ -24871,7 +24871,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Bring me the Booty")
+                    "name": new GameText("Bring_me_the_Booty")
                 },
                 {
                     "index": 3,
@@ -24901,7 +24901,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Sailing for some Sparks")
+                    "name": new GameText("Sailing_for_some_Sparks")
                 },
                 {
                     "index": 6,
@@ -24931,7 +24931,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Seeking Treasure Shrooms")
+                    "name": new GameText("Seeking_Treasure_Shrooms")
                 },
                 {
                     "index": 9,
@@ -24961,7 +24961,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Ye finest treasure at once!")
+                    "name": new GameText("Ye_finest_treasure_at_once!")
                 },
                 {
                     "index": 12,
@@ -24998,7 +24998,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Pirate_Porkchop1",
-                    "name": new GameText("Bring me the Booty"),
+                    "name": new GameText("Bring_me_the_Booty"),
                     "difficulty": 2,
                     "text": new GameText("I_be_out_here_lookin'_for_treasure,_but_I_haven't_found_any._I'm_not_even_sure_where_to_look,_I_didn't_read_the_Sailing_tutorial._@_QUEST:Get_Porkchop_some_gold_bars._He_wont_take_them,_don't_worry,_he_has_no_space_in_his_boat."),
                     "consumeItems": false,
@@ -25028,7 +25028,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Pirate_Porkchop2",
-                    "name": new GameText("Sailing for some Sparks"),
+                    "name": new GameText("Sailing_for_some_Sparks"),
                     "difficulty": 3,
                     "text": new GameText("I_must_say,_I_almost_enjoyed_looking_at_the_bars_more_than_having_them_for_meself..._hows_about_you_go_find_me_some_more_treasure?_@_QUEST:Find_Porkchop_some_lightning_treasure."),
                     "consumeItems": false,
@@ -25058,7 +25058,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Pirate_Porkchop3",
-                    "name": new GameText("Seeking Treasure Shrooms"),
+                    "name": new GameText("Seeking_Treasure_Shrooms"),
                     "difficulty": 6,
                     "text": new GameText("Hows_about_ye_find_me_some_more_exotic_treasures_then?_Set_sail_matey!_@_QUEST:Find_Porkchop_some_rare_multishroom_treasure."),
                     "consumeItems": false,
@@ -25088,7 +25088,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Pirate_Porkchop4",
-                    "name": new GameText("Ye finest treasure at once!"),
+                    "name": new GameText("Ye_finest_treasure_at_once!"),
                     "difficulty": 8,
                     "text": new GameText("I_bet_me_lucky_black_cap_there's_something_greater_to_be_found..._find_me_the_rarest_treasure_there_is,_I_must_see_it_with_me_own_eye!_@_QUEST:Find_Porkchop_the_rarest_treasure_there_is!"),
                     "consumeItems": false,
@@ -25154,7 +25154,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Think twice speak once")
+                    "name": new GameText("Think_twice_speak_once")
                 },
                 {
                     "index": 2,
@@ -25184,7 +25184,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Speak from the heart not the mind")
+                    "name": new GameText("Speak_from_the_heart_not_the_mind")
                 },
                 {
                     "index": 5,
@@ -25214,7 +25214,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Learn the Language of the Universe")
+                    "name": new GameText("Learn_the_Language_of_the_Universe")
                 },
                 {
                     "index": 8,
@@ -25241,7 +25241,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Poigu1",
-                    "name": new GameText("Think twice speak once"),
+                    "name": new GameText("Think_twice_speak_once"),
                     "difficulty": 3,
                     "text": new GameText("Speak_not_with_words,_but_with_belief._I_shall_listen_to_whatever_it_is_I_can_hear..._@_QUEST:I_speak_pretentious,_and_he's_saying_you_need_to_level_up_divinity_and_show_your_faith."),
                     "consumeItems": false,
@@ -25281,7 +25281,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Poigu2",
-                    "name": new GameText("Speak from the heart not the mind"),
+                    "name": new GameText("Speak_from_the_heart_not_the_mind"),
                     "difficulty": 5,
                     "text": new GameText("Mmm..._perhaps_a_greater_voice_from_you_will_suit_us_both_better..._QUEST:Wow_la_de_da_ya_friggin_piglet._He's_telling_you_to_level_up_divinity_more,_but_I'd_totally_understand_if_you_just_wanna_stop_talking_to_this_guy."),
                     "consumeItems": false,
@@ -25321,7 +25321,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Poigu3",
-                    "name": new GameText("Learn the Language of the Universe"),
+                    "name": new GameText("Learn_the_Language_of_the_Universe"),
                     "difficulty": 8,
                     "text": new GameText("Only_when_you_connect_with_your_true_beliefs,_will_we_finally_be_able_to_communicate_without_error..._@_QUEST:He's_just_being_a_pansy_because_his_divinity_is_all_he_has..._maybe_if_you_outlevel_him_he'll_stop_being_so_annoying."),
                     "consumeItems": false,
@@ -25407,7 +25407,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Wave after wave slowly Sailing")
+                    "name": new GameText("Wave_after_wave_slowly_Sailing")
                 },
                 {
                     "index": 3,
@@ -25447,7 +25447,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Rising up and Growing as a Gamer")
+                    "name": new GameText("Rising_up_and_Growing_as_a_Gamer")
                 },
                 {
                     "index": 7,
@@ -25487,7 +25487,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Learn the Language of the Universe")
+                    "name": new GameText("Learn_the_Language_of_the_Universe")
                 },
                 {
                     "index": 11,
@@ -25514,7 +25514,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Muhmuguh1",
-                    "name": new GameText("Wave after wave slowly Sailing"),
+                    "name": new GameText("Wave_after_wave_slowly_Sailing"),
                     "difficulty": 1,
                     "text": new GameText("Ok_so,_first_lets_learn_SAILING._Put_your_captain_in_the_boat_by_clicking_the_boat,_then_the_captain._Next,_go_to_the_map,_and_drag_the_boat_with_the_captain_to_the_safari_island!_@_QUEST:Do_the_sailing_things_that_Muhmuguh_says!"),
                     "consumeItems": false,
@@ -25549,7 +25549,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Muhmuguh2",
-                    "name": new GameText("Rising up and Growing as a Gamer"),
+                    "name": new GameText("Rising_up_and_Growing_as_a_Gamer"),
                     "difficulty": 1,
                     "text": new GameText("So_what_exactly_is_GAMING._Simply_put,_pick_sprouts_to_get_bits,_and_use_those_bits_to_upgrade_your_garden!_Over_time,_things_will_get_more..._gamey.._@_QUEST:Go_to_the_Underground_Computer_and_upgrade_the_Gaming_Garden_3_times!"),
                     "consumeItems": false,
@@ -25584,7 +25584,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Muhmuguh3",
-                    "name": new GameText("Learn the Language of the Universe"),
+                    "name": new GameText("Learn_the_Language_of_the_Universe"),
                     "difficulty": 2,
                     "text": new GameText("For_DIVINITY,_you_need_to_meditate_on_the_altar_to_get_Divinity_Points!_Spend_these_Points_on_offerings_to_unlock_new_divinities!_@_QUEST:Unlock_the_1st_divinity_by_meditating_at_the_Divinity_alter_on_characters_you_don't_play!"),
                     "consumeItems": false,
@@ -25665,7 +25665,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("W5 Task Req Check")
+                    "name": new GameText("W5_Task_Req_Check")
                 },
                 {
                     "index": 3,
@@ -25692,7 +25692,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Lava_Larry1",
-                    "name": new GameText("W5 Task Req Check"),
+                    "name": new GameText("W5_Task_Req_Check"),
                     "difficulty": 4,
                     "text": new GameText("So_yea,_I'm_the_taskmaster,_the_pastor_if_you_will._But_you_can't_step_to_me_until_you_kill_your_fill._@_QUEST:Kills_some_mobs_and_gather_monster_parts_to_show_you're_ready_for_the_World_5_tasks!"),
                     "consumeItems": true,
@@ -25782,7 +25782,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Mind, Body, Soul, Tasks")
+                    "name": new GameText("Mind,_Body,_Soul,_Tasks")
                 },
                 {
                     "index": 3,
@@ -25809,7 +25809,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Spirit_Sungmin1",
-                    "name": new GameText("Mind, Body, Soul, Tasks"),
+                    "name": new GameText("Mind,_Body,_Soul,_Tasks"),
                     "difficulty": 5,
                     "text": new GameText("Before_I_bestow_upon_you_my_tasks,_I_must_ensure_your_preparedness..._@_QUEST:Kills_some_mobs_and_gather_monster_parts_to_show_you're_ready_for_the_World_6_tasks!"),
                     "consumeItems": true,
@@ -25899,7 +25899,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Briny Tasks")
+                    "name": new GameText("Briny_Tasks")
                 },
                 {
                     "index": 3,
@@ -25926,7 +25926,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Wavey_Wayne1",
-                    "name": new GameText("Briny Tasks"),
+                    "name": new GameText("Briny_Tasks"),
                     "difficulty": 5,
                     "text": new GameText("Go_on_then,_gather_me_mob_drops_from_yonder_salty_shores!_@_QUEST:Gather_100_Equinox_Flesh,_Earl_Tails,_and_Scaled_Fragments_from_World_7_monsters_to_unlock_the_World_7_tasks!"),
                     "consumeItems": true,
@@ -26036,7 +26036,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Entering The Rift...")
+                    "name": new GameText("Entering_The_Rift...")
                 },
                 {
                     "index": 5,
@@ -26073,7 +26073,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Rift_Ripper1",
-                    "name": new GameText("Entering The Rift..."),
+                    "name": new GameText("Entering_The_Rift..."),
                     "difficulty": 3,
                     "text": new GameText("Go_get_me..._THESE_things..._look,_we_both_know_you_don't_know_or_care_about_what_I'm_gonna_do_with_these,_so_don't_worry_your_pretty_face_about_it!_@_QUEST:Get_these_random_items_to_gain_access_to_The_Rift."),
                     "consumeItems": true,
@@ -26178,7 +26178,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Species Slayer")
+                    "name": new GameText("Species_Slayer")
                 },
                 {
                     "index": 4,
@@ -26208,7 +26208,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Chizoar Slayer")
+                    "name": new GameText("Chizoar_Slayer")
                 },
                 {
                     "index": 7,
@@ -26238,7 +26238,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Oh Geez Lets Not Think About This One...")
+                    "name": new GameText("Oh_Geez_Lets_Not_Think_About_This_One...")
                 },
                 {
                     "index": 10,
@@ -26268,7 +26268,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("VMAN ACHIEVED!")
+                    "name": new GameText("VMAN_ACHIEVED!")
                 },
                 {
                     "index": 13,
@@ -26295,7 +26295,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Nebulyte1",
-                    "name": new GameText("Species Slayer"),
+                    "name": new GameText("Species_Slayer"),
                     "difficulty": 7,
                     "text": new GameText("FIRST,_YOU_MUST_BE_KILLER!_BIG_TIME!!_TRUST_TRUST_YOU_WILL_NEED_THIS..._@_QUEST:Get_1M_deathnote_kills_on_all_monsters_in_World_1,_2,_and_3._Remember,_Deathnote_Kills_are_account-wide,_this_is_NOT_kills_just_on_your_Maestro."),
                     "consumeItems": false,
@@ -26331,7 +26331,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Nebulyte2",
-                    "name": new GameText("Chizoar Slayer"),
+                    "name": new GameText("Chizoar_Slayer"),
                     "difficulty": 7,
                     "text": new GameText("NEXT,_CHAOTIC_CHIZOAR_MUST_DIE_BY_YOUR_HAND!_@_QUEST:Defeat_Chizoar_on_Chaotic_Difficulty."),
                     "consumeItems": false,
@@ -26366,7 +26366,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Nebulyte3",
-                    "name": new GameText("Oh Geez Lets Not Think About This One..."),
+                    "name": new GameText("Oh_Geez_Lets_Not_Think_About_This_One..."),
                     "difficulty": 7,
                     "text": new GameText("DEFEAT_12_MILLION_GREEN_MUSHROOMS...AHAHAH!_THIS_IS_IT_GO_GET_THEM!!_@_QUEST:Defeat_12_million_green_mushrooms_by_yourself._Check_Monster_Card_to_see_your_personal_killcount."),
                     "consumeItems": false,
@@ -26401,7 +26401,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Nebulyte4",
-                    "name": new GameText("VMAN ACHIEVED!"),
+                    "name": new GameText("VMAN_ACHIEVED!"),
                     "difficulty": 1,
                     "text": new GameText("_"),
                     "consumeItems": false,
@@ -26477,7 +26477,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Spring Splendor")
+                    "name": new GameText("Spring_Splendor")
                 },
                 {
                     "index": 3,
@@ -26504,7 +26504,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Bubbulyte1",
-                    "name": new GameText("Spring Splendor"),
+                    "name": new GameText("Spring_Splendor"),
                     "difficulty": 5,
                     "text": new GameText("Isn't_Spring_Season_just_the_BEST??_I_love_the_candy,_ooh_ooh_and_the_gems!!_Those_are_pog!!!_@_QUEST:Collect_and_open_500_baggies,_dropped_from_killing_any_monster._You'll_get_a_nametag_on_your_500th_baggie!"),
                     "consumeItems": false,
@@ -26579,7 +26579,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Establishing Order among Molekind")
+                    "name": new GameText("Establishing_Order_among_Molekind")
                 },
                 {
                     "index": 3,
@@ -26609,7 +26609,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Like taking Keys from a Crawler")
+                    "name": new GameText("Like_taking_Keys_from_a_Crawler")
                 },
                 {
                     "index": 6,
@@ -26639,7 +26639,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Divine Endeavor")
+                    "name": new GameText("Divine_Endeavor")
                 },
                 {
                     "index": 9,
@@ -26666,7 +26666,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Tired_Mole1",
-                    "name": new GameText("Establishing Order among Molekind"),
+                    "name": new GameText("Establishing_Order_among_Molekind"),
                     "difficulty": 3,
                     "text": new GameText("How_about_you_help_me?_I_need_to_get_back_in_to_the_boss's_volcano,_but_I_lost_the_keys._@_QUEST:Defeat_Biggole_Moles_to_acquire_Boss_Keys._AFK_kills_count."),
                     "consumeItems": false,
@@ -26701,7 +26701,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Tired_Mole2",
-                    "name": new GameText("Like taking Keys from a Crawler"),
+                    "name": new GameText("Like_taking_Keys_from_a_Crawler"),
                     "difficulty": 5,
                     "text": new GameText("Ok_so_I_got_some_of_my_keys_back,_but_I'm_still_missing_a_lot..._where_could_they_have_gone?_@_QUEST:Defeat_Crawlers_within_the_cave_to_get_more_Boss_Keys._AFK_kills_count."),
                     "consumeItems": false,
@@ -26736,7 +26736,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Tired_Mole3",
-                    "name": new GameText("Divine Endeavor"),
+                    "name": new GameText("Divine_Endeavor"),
                     "difficulty": 10,
                     "text": new GameText("I_honestly_don't_think_I_can_rest_easy_until_I_know_for_certain_the_boss_wont_be_breathing_down_my_neck_every_time_I_stop_working!_@_QUEST:Get_Kattlekruk_to_drop_his_cape_on_Nightmare_to_prove_your_capability_at_taking_down_the_Divine_Gods_themselves."),
                     "consumeItems": false,
@@ -26813,7 +26813,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("Surface Level Jealousy")
+                    "name": new GameText("Surface_Level_Jealousy")
                 },
                 {
                     "index": 2,
@@ -26843,7 +26843,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Onyx Statue Crafting")
+                    "name": new GameText("Onyx_Statue_Crafting")
                 },
                 {
                     "index": 5,
@@ -26873,7 +26873,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("A Lack of Modesty")
+                    "name": new GameText("A_Lack_of_Modesty")
                 },
                 {
                     "index": 8,
@@ -26900,7 +26900,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Monolith1",
-                    "name": new GameText("Surface Level Jealousy"),
+                    "name": new GameText("Surface_Level_Jealousy"),
                     "difficulty": 2,
                     "text": new GameText("..._what_do_you_mean_I_'remind_you_of_the_Statue_Man_from_Blunder_Hills'..??_Bah,_you're_bluffing..._@_QUEST:Prove_you_know_the_Statue_Man_by_leveling_up_Statues_to_Lv_250_total_and_bringing_17_different_statues"),
                     "consumeItems": false,
@@ -26941,7 +26941,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Monolith2",
-                    "name": new GameText("Onyx Statue Crafting"),
+                    "name": new GameText("Onyx_Statue_Crafting"),
                     "difficulty": 6,
                     "text": new GameText("NOTE:_DO_THIS_QUEST_ASAP!!_@_Before_you_cast_your_final_judgement_on_who_is_superior,_me_or_the_Statue_Man,_let_me_first_show_you_what_I_am_capable_of..._@_QUEST:Bring_some_statues_to_the_monolith,_and_youll_get_to_make_ONYX_STATUES!"),
                     "consumeItems": true,
@@ -26980,7 +26980,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Monolith3",
-                    "name": new GameText("A Lack of Modesty"),
+                    "name": new GameText("A_Lack_of_Modesty"),
                     "difficulty": 9,
                     "text": new GameText("Now_that_there_are_no_qualms_over_who_creates_the_superior_statue,_go_out_and_gather_as_many_as_you_can._My_victory_must_be_known_throughout_the_worlds!_@_QUEST:Manually_loot_statues_from_drops"),
                     "consumeItems": false,
@@ -27086,7 +27086,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Let the Tails Hit the Floor")
+                    "name": new GameText("Let_the_Tails_Hit_the_Floor")
                 },
                 {
                     "index": 5,
@@ -27116,7 +27116,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("Bothering Mutants")
+                    "name": new GameText("Bothering_Mutants")
                 },
                 {
                     "index": 8,
@@ -27146,7 +27146,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("Royal Score")
+                    "name": new GameText("Royal_Score")
                 },
                 {
                     "index": 11,
@@ -27176,7 +27176,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("Downfall of the Hammer Things")
+                    "name": new GameText("Downfall_of_the_Hammer_Things")
                 },
                 {
                     "index": 14,
@@ -27206,7 +27206,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 16,
-                    "name": new GameText("Kickin' the Can")
+                    "name": new GameText("Kickin'_the_Can")
                 },
                 {
                     "index": 17,
@@ -27236,7 +27236,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 19,
-                    "name": new GameText("A Royal Gift")
+                    "name": new GameText("A_Royal_Gift")
                 },
                 {
                     "index": 20,
@@ -27266,7 +27266,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 22,
-                    "name": new GameText("Bossin' the Boss")
+                    "name": new GameText("Bossin'_the_Boss")
                 },
                 {
                     "index": 23,
@@ -27326,7 +27326,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 28,
-                    "name": new GameText("Normie Bidding")
+                    "name": new GameText("Normie_Bidding")
                 },
                 {
                     "index": 29,
@@ -27366,7 +27366,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 32,
-                    "name": new GameText("Royal Bidding")
+                    "name": new GameText("Royal_Bidding")
                 },
                 {
                     "index": 33,
@@ -27393,7 +27393,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Royal_Worm1",
-                    "name": new GameText("Let the Tails Hit the Floor"),
+                    "name": new GameText("Let_the_Tails_Hit_the_Floor"),
                     "difficulty": 2,
                     "text": new GameText("You_will??_Aw_yea!_Ok_uh,_go_kill_all_those_peasant_worms_over_and_over,_fill_the_platforms_with_their_bodies!_Don't_worry,_they_respawn_hah_it's_just_a_royal_prank!_@_QUEST:Fill_all_3_platforms_with_worm_tails."),
                     "consumeItems": false,
@@ -27433,7 +27433,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Royal_Worm2",
-                    "name": new GameText("Bothering Mutants"),
+                    "name": new GameText("Bothering_Mutants"),
                     "difficulty": 4,
                     "text": new GameText("Ok_that_was_hilarious._Lets_do_it_again!_No_no,_lets_go_after_uh,_the_giant_mushroom!_You_know,_near_town?_@_QUEST:Spawn_and_defeat_5_Mutated_Mush_monsters_by_dropping toxic_sludge_oil_on_those_spores_near_town..."),
                     "consumeItems": false,
@@ -27468,7 +27468,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Royal_Worm3",
-                    "name": new GameText("Royal Score"),
+                    "name": new GameText("Royal_Score"),
                     "difficulty": 5,
                     "text": new GameText("Another_cracker_of_a_prank,_mutating_random_mushrooms_into_sentience_then_destroying_them_haha!_Ok_lets_go_to_the_arcade_@_QUEST:By_arcade,_he_means_colosseum..._get_a_score_of_48,500,000"),
                     "consumeItems": false,
@@ -27503,7 +27503,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Royal_Worm4",
-                    "name": new GameText("Downfall of the Hammer Things"),
+                    "name": new GameText("Downfall_of_the_Hammer_Things"),
                     "difficulty": 4,
                     "text": new GameText("Ok_ok,_I've_got_a_great_one._Those_hammer_eyeballs_near_the_boss_are_soo_weird_and_they_think_they're_soo_smart..._lets_put_a_stop_to_it!_@_QUEST:Defeat_all_Stilted_Seekers_before_they_respawn_with_Big_Brain_prayer_on."),
                     "consumeItems": false,
@@ -27544,7 +27544,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 16,
                     "internalName": "Royal_Worm5",
-                    "name": new GameText("Kickin' the Can"),
+                    "name": new GameText("Kickin'_the_Can"),
                     "difficulty": 6,
                     "text": new GameText("Oooh_the_wizard_game,_I've_been_meaning_to_get_someone_to_beat_that_for_me_for_ages,_go_do_that!_@_QUEST:Reach_Wave_55_in_Clash_of_Cans_Tower_Defence,_and_do_a_lot_of_personal_damage_by_yourself."),
                     "consumeItems": false,
@@ -27585,7 +27585,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 19,
                     "internalName": "Royal_Worm6",
-                    "name": new GameText("A Royal Gift"),
+                    "name": new GameText("A_Royal_Gift"),
                     "difficulty": 7,
                     "text": new GameText("I'm_bored._Get_me_something_you_think_I'd_like,_and_a_lot_of_it!_@_QUEST:_Bring_an_entire_10,000,000_greenstack_of_Worm_Tails"),
                     "consumeItems": true,
@@ -27619,7 +27619,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 22,
                     "internalName": "Royal_Worm7",
-                    "name": new GameText("Bossin' the Boss"),
+                    "name": new GameText("Bossin'_the_Boss"),
                     "difficulty": 8,
                     "text": new GameText("Anyway,_you've_been_fun_to_boss_around_but_I_think_we_are_done_h..._wait,_boss..._yea!_Go_BOSS_around_the_BOSS,_get_it?_@_QUEST:Defeat_the_Troll_boss_on_Nightmare_100_times."),
                     "consumeItems": false,
@@ -27654,7 +27654,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 28,
                     "internalName": "Royal_Worm8",
-                    "name": new GameText("Normie Bidding"),
+                    "name": new GameText("Normie_Bidding"),
                     "difficulty": 7,
                     "text": new GameText("But_fine,_if_you_do_EVERYONES_bidding,_I'll_maybe_think_about_considering_the_possibility_of_giving_you_a_trophy,_perhaps..._@_QUEST:Do_all_other_Quests_here_in_World_4."),
                     "consumeItems": false,
@@ -27689,7 +27689,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 32,
                     "internalName": "Royal_Worm9",
-                    "name": new GameText("Royal Bidding"),
+                    "name": new GameText("Royal_Bidding"),
                     "difficulty": 10,
                     "text": new GameText("Crystal_check._Go_on,_do_it._I_mean,_I_totally_could_myself,_EASILY,_but_I'm_already_royal_and_like_yea..._@_QUEST:Defeat_25,000_Crystal_Custards"),
                     "consumeItems": false,
@@ -27775,7 +27775,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Seed Planting")
+                    "name": new GameText("Seed_Planting")
                 },
                 {
                     "index": 3,
@@ -27805,7 +27805,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Visiting the Farmer's Market")
+                    "name": new GameText("Visiting_the_Farmer's_Market")
                 },
                 {
                     "index": 6,
@@ -27835,7 +27835,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Climbing the Ninja Hotel")
+                    "name": new GameText("Climbing_the_Ninja_Hotel")
                 },
                 {
                     "index": 9,
@@ -27865,7 +27865,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Emporium Investing")
+                    "name": new GameText("Emporium_Investing")
                 },
                 {
                     "index": 12,
@@ -27895,7 +27895,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Summoning Debut")
+                    "name": new GameText("Summoning_Debut")
                 },
                 {
                     "index": 15,
@@ -27925,7 +27925,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 17,
-                    "name": new GameText("Essence Juicing")
+                    "name": new GameText("Essence_Juicing")
                 },
                 {
                     "index": 18,
@@ -27952,7 +27952,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Lafu_Shi1",
-                    "name": new GameText("Seed Planting"),
+                    "name": new GameText("Seed_Planting"),
                     "difficulty": 1,
                     "text": new GameText("Lets_begin_with_farming!_Start_by_planting_a_seed._@_MAIN_QUEST:Go_to_the_compost_bag,_select_a_seed,_then_click_the_empty_land_plot."),
                     "consumeItems": false,
@@ -27982,7 +27982,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Lafu_Shi2",
-                    "name": new GameText("Visiting the Farmer's Market"),
+                    "name": new GameText("Visiting_the_Farmer's_Market"),
                     "difficulty": 1,
                     "text": new GameText("Wait_for_the_seed_to_grow,_or_use_the_Compost_I_just_gave_you,_and_then_collect_the_crops_that_grow_and_spend_them_at_the_market!_@_MAIN_QUEST:Grow_apples,_pick_apples,_spend_apples_to_buy_more_land!"),
                     "consumeItems": false,
@@ -28023,7 +28023,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Lafu_Shi3",
-                    "name": new GameText("Climbing the Ninja Hotel"),
+                    "name": new GameText("Climbing_the_Ninja_Hotel"),
                     "difficulty": 1,
                     "text": new GameText("We_do_a_bit_of_Sneaking,_at_the_abandoned_hotel,_go_check_it_out_to_the_right!_@_MAIN_QUEST:Embrace_Sneaking_culture,_and_Sneak_your_way_up_the_hotel!"),
                     "consumeItems": false,
@@ -28070,7 +28070,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Lafu_Shi4",
-                    "name": new GameText("Emporium Investing"),
+                    "name": new GameText("Emporium_Investing"),
                     "difficulty": 1,
                     "text": new GameText("Now_to_put_that_Jade_to_good_use!_MAIN_QUEST:Purchase_something_from_the_Jade_Emporium._These_bonuses_are_MAJOR_big_time_awesome!!"),
                     "consumeItems": false,
@@ -28105,7 +28105,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Lafu_Shi5",
-                    "name": new GameText("Summoning Debut"),
+                    "name": new GameText("Summoning_Debut"),
                     "difficulty": 1,
                     "text": new GameText("See_that_table_to_the_right?_Go_there_and_find_an_opponent!_@_MAIN_QUEST:Win_a_Summoning_Match._Your_slime_army_should_come_out_victorious_if_you_place_them_correctly!"),
                     "consumeItems": false,
@@ -28141,7 +28141,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 17,
                     "internalName": "Lafu_Shi6",
-                    "name": new GameText("Essence Juicing"),
+                    "name": new GameText("Essence_Juicing"),
                     "difficulty": 1,
                     "text": new GameText("Now,_the_final_task..._upgrading_your_Summoning_Slime_Army!_@_MAIN_QUEST:Click_the_white_Summoning_Stone_on_the_pillar_and_spend_your_essence."),
                     "consumeItems": false,
@@ -28233,7 +28233,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Sneak Dropout")
+                    "name": new GameText("Sneak_Dropout")
                 },
                 {
                     "index": 3,
@@ -28263,7 +28263,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Stealth Check 1 2 3")
+                    "name": new GameText("Stealth_Check_1_2_3")
                 },
                 {
                     "index": 6,
@@ -28293,7 +28293,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Sneak Registration")
+                    "name": new GameText("Sneak_Registration")
                 },
                 {
                     "index": 9,
@@ -28323,7 +28323,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Sneak Graduate")
+                    "name": new GameText("Sneak_Graduate")
                 },
                 {
                     "index": 12,
@@ -28370,7 +28370,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Hoov1",
-                    "name": new GameText("Sneak Dropout"),
+                    "name": new GameText("Sneak_Dropout"),
                     "difficulty": 1,
                     "text": new GameText("So_yeh_I'm_thinkin'_infiltratin'_that_old_abandoned_Ninja_Castle_in_town_is_the_play,_but_like_shiee_I_ain't_doin'_that_myself_ya_feel?_@_QUEST:Reach_Lv_10_in_your_Sneaking_Skill"),
                     "consumeItems": false,
@@ -28405,7 +28405,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Hoov2",
-                    "name": new GameText("Stealth Check 1 2 3"),
+                    "name": new GameText("Stealth_Check_1_2_3"),
                     "difficulty": 3,
                     "text": new GameText("Look_man_I'll_totally_join_you,_just_lemme_peep_those_stats_see_if_you_good_enough_for_my_caliber._@_QUEST:Have_a_total_Stealth_of_10,420_on_your_Ninja_Twin._Check_Skill_Info_to_see_your_ninja_twin's_Stealth_amount."),
                     "consumeItems": false,
@@ -28440,7 +28440,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Hoov3",
-                    "name": new GameText("Sneak Registration"),
+                    "name": new GameText("Sneak_Registration"),
                     "difficulty": 5,
                     "text": new GameText("Now_where'd_I_put_them_last_time_I_used_them..._while_I_look_for_my_charms,_how_'bout_you_go_level_a_bit,_yea?._@_QUEST:Reach_Sneaking_Lv_40"),
                     "consumeItems": false,
@@ -28475,7 +28475,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Hoov4",
-                    "name": new GameText("Sneak Graduate"),
+                    "name": new GameText("Sneak_Graduate"),
                     "difficulty": 8,
                     "text": new GameText("Lemme_just_finish_this_last_bite,_I'll_be_right_with_you._@_QUEST:He_won't_be_right_with_you,_he's_obviously_ducking._Just_go_reach_Sneaking_Lv_80,_continue_without_him_you_already_got_his_stamps_lmao"),
                     "consumeItems": false,
@@ -28556,7 +28556,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Portal Issues")
+                    "name": new GameText("Portal_Issues")
                 },
                 {
                     "index": 3,
@@ -28586,7 +28586,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Big Lock Picking")
+                    "name": new GameText("Big_Lock_Picking")
                 },
                 {
                     "index": 6,
@@ -28646,7 +28646,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 11,
-                    "name": new GameText("Hunned Fiddy")
+                    "name": new GameText("Hunned_Fiddy")
                 },
                 {
                     "index": 12,
@@ -28676,7 +28676,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 14,
-                    "name": new GameText("Triple Tre")
+                    "name": new GameText("Triple_Tre")
                 },
                 {
                     "index": 15,
@@ -28703,7 +28703,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Woodlin_Elder1",
-                    "name": new GameText("Portal Issues"),
+                    "name": new GameText("Portal_Issues"),
                     "difficulty": 2,
                     "text": new GameText("Go_ahead_and_try,_it_won't_matter._QUEST:Defeat_400,000_Woodlin_Spirits_to_open_the_portal,_business_as_usual,_forget_this_Elder_chump!"),
                     "consumeItems": false,
@@ -28733,7 +28733,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Woodlin_Elder2",
-                    "name": new GameText("Big Lock Picking"),
+                    "name": new GameText("Big_Lock_Picking"),
                     "difficulty": 3,
                     "text": new GameText("However._Do_this_again_and_your_worth_will_be_proven._@_QUEST:Defeat_400,000_Woodlin_Spirits_on_a_2nd_character,_that_must_be_what_the_big_lock_is_all_about!"),
                     "consumeItems": false,
@@ -28803,7 +28803,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 11,
                     "internalName": "Woodlin_Elder4",
-                    "name": new GameText("Hunned Fiddy"),
+                    "name": new GameText("Hunned_Fiddy"),
                     "difficulty": 4,
                     "text": new GameText("Let's_test_your_dedication_even_further._@_QUEST:Defeat_exactly_150_Woodlin_Spirits._Stand_on_the_top_right_platform_to_lock_in_your_killcount._Killcount_resets_if_incorrect."),
                     "consumeItems": false,
@@ -28833,7 +28833,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 14,
                     "internalName": "Woodlin_Elder5",
-                    "name": new GameText("Triple Tre"),
+                    "name": new GameText("Triple_Tre"),
                     "difficulty": 7,
                     "text": new GameText("One_final_test._Third_time's_the_charm._@_QUEST:Defeat_exactly_333_Woodlin_Spirits._Stand_on_the_top_right_platform_to_lock_in_your_killcount._Killcount_resets_if_incorrect."),
                     "consumeItems": false,
@@ -28991,7 +28991,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("Goofin' Around")
+                    "name": new GameText("Goofin'_Around")
                 },
                 {
                     "index": 4,
@@ -29021,7 +29021,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Messin' Around")
+                    "name": new GameText("Messin'_Around")
                 },
                 {
                     "index": 7,
@@ -29051,7 +29051,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Loiterin' Around")
+                    "name": new GameText("Loiterin'_Around")
                 },
                 {
                     "index": 10,
@@ -29078,7 +29078,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Sussy_Gene1",
-                    "name": new GameText("Goofin' Around"),
+                    "name": new GameText("Goofin'_Around"),
                     "difficulty": 3,
                     "text": new GameText("Three_things,_tough_stuff,_gonna_freak_you_out_maybe..._@_QUEST:Have_a_Summoning_Match_last_2_minutes_or_more,_Spawn_5_bloomies_in_a_single_match,_and_Spawn_1000_slimes_across_all_matches."),
                     "consumeItems": false,
@@ -29125,7 +29125,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Sussy_Gene2",
-                    "name": new GameText("Messin' Around"),
+                    "name": new GameText("Messin'_Around"),
                     "difficulty": 5,
                     "text": new GameText("Ok_like,_do_these_things_now._@_QUEST:Have_2500_mana_in_a_Summoning_Match_at_once,_get_you_and_your_opponent_down_to_just_1_hp_each,_and_spawn_8_Vrumbies_from_a_single_card."),
                     "consumeItems": false,
@@ -29172,7 +29172,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Sussy_Gene3",
-                    "name": new GameText("Loiterin' Around"),
+                    "name": new GameText("Loiterin'_Around"),
                     "difficulty": 8,
                     "text": new GameText("Last_things,_listen_up._@_QUEST:Have_a_Regalis_familiar_in_your_sanctuary,_play_7_special_units_in_a_row_(non_grey_slimes),_have_a_summoning_match_last_5_minutes_or_more."),
                     "consumeItems": false,
@@ -29322,7 +29322,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 3,
-                    "name": new GameText("First Showdown...")
+                    "name": new GameText("First_Showdown...")
                 },
                 {
                     "index": 4,
@@ -29352,7 +29352,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 6,
-                    "name": new GameText("Castle Cleanup")
+                    "name": new GameText("Castle_Cleanup")
                 },
                 {
                     "index": 7,
@@ -29382,7 +29382,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 9,
-                    "name": new GameText("Glory to the Crop Depot")
+                    "name": new GameText("Glory_to_the_Crop_Depot")
                 },
                 {
                     "index": 10,
@@ -29412,7 +29412,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 12,
-                    "name": new GameText("Star Master")
+                    "name": new GameText("Star_Master")
                 },
                 {
                     "index": 13,
@@ -29442,7 +29442,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 15,
-                    "name": new GameText("15 Time Champion")
+                    "name": new GameText("15_Time_Champion")
                 },
                 {
                     "index": 16,
@@ -29472,7 +29472,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 18,
-                    "name": new GameText("Armor of the Gods")
+                    "name": new GameText("Armor_of_the_Gods")
                 },
                 {
                     "index": 19,
@@ -29502,7 +29502,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 21,
-                    "name": new GameText("Spirit of the Hero")
+                    "name": new GameText("Spirit_of_the_Hero")
                 },
                 {
                     "index": 22,
@@ -29529,7 +29529,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 3,
                     "internalName": "Potti1",
-                    "name": new GameText("First Showdown..."),
+                    "name": new GameText("First_Showdown..."),
                     "difficulty": 5,
                     "text": new GameText("Pain_eminates_from_her_ceramic_skin._A_greater_power_presides_over_her_every_move._@_QUEST:Defeat_The_Emperor_boss,_found_at_the_end_of_World_6"),
                     "consumeItems": false,
@@ -29564,7 +29564,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 6,
                     "internalName": "Potti2",
-                    "name": new GameText("Castle Cleanup"),
+                    "name": new GameText("Castle_Cleanup"),
                     "difficulty": 6,
                     "text": new GameText("Her_hollow_eyes_have_seen_horrors._The_once_sacred_Ninja_Castle_has_been_overrun._@_QUEST:Make_your_way_up_to_the_Top_Floor_of_the_Ninja_Castle"),
                     "consumeItems": false,
@@ -29599,7 +29599,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 9,
                     "internalName": "Potti3",
-                    "name": new GameText("Glory to the Crop Depot"),
+                    "name": new GameText("Glory_to_the_Crop_Depot"),
                     "difficulty": 6,
                     "text": new GameText("Once_full_of_the_finest_goods_and_crops,_she_now_sits_empty._@_QUEST:Collect_180_different_Crops,_shown_by_the_Crop_Scientist"),
                     "consumeItems": false,
@@ -29634,7 +29634,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 12,
                     "internalName": "Potti4",
-                    "name": new GameText("Star Master"),
+                    "name": new GameText("Star_Master"),
                     "difficulty": 7,
                     "text": new GameText("Forced_to_forever_look_straight_forward,_she_no_longer_gazes_up_at_the_stars._@_QUEST:Complete_all_9_Constellations_found_in_World_6_maps."),
                     "consumeItems": false,
@@ -29669,7 +29669,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 15,
                     "internalName": "Potti5",
-                    "name": new GameText("15 Time Champion"),
+                    "name": new GameText("15_Time_Champion"),
                     "difficulty": 8,
                     "text": new GameText("How_could_she_sit_still,_with_those_terrible_Summoning_Bosses_looming_large?_@_QUEST:Defeat_Summoning_stone_Bosses_15_times."),
                     "consumeItems": false,
@@ -29704,7 +29704,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 18,
                     "internalName": "Potti6",
-                    "name": new GameText("Armor of the Gods"),
+                    "name": new GameText("Armor_of_the_Gods"),
                     "difficulty": 9,
                     "text": new GameText("You_feel_close_to_your_true_potential_as_the_true_hero_she_needs,_but_a_hero_must_look_the_part._@_QUEST:Complete_the_Godshard_set"),
                     "consumeItems": false,
@@ -29739,7 +29739,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 21,
                     "internalName": "Potti7",
-                    "name": new GameText("Spirit of the Hero"),
+                    "name": new GameText("Spirit_of_the_Hero"),
                     "difficulty": 8,
                     "text": new GameText("She_may_be_stuck_like_this,_but_you_can_still_inspire_and_lift_her_spirit._Don't_give_up_your_fight_against_The_Emperor!_@_QUEST:Defeat_The_Emperor_on_'Showdown_L',_which_is_the_50th_showdown."),
                     "consumeItems": false,
@@ -29919,7 +29919,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("Urie Wants to be a Millionaire")
+                    "name": new GameText("Urie_Wants_to_be_a_Millionaire")
                 },
                 {
                     "index": 5,
@@ -29946,7 +29946,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Sad_Urie1",
-                    "name": new GameText("Urie Wants to be a Millionaire"),
+                    "name": new GameText("Urie_Wants_to_be_a_Millionaire"),
                     "difficulty": 7,
                     "text": new GameText("Pfft,_prove_it._@_Get_me_a_MILLION_golden_food,_and_I'll_give_you_something_very_special_to_me..._@_QUEST:Bring_a_stack_of_1_million_of_any_golden_food,_and_you'll_unlock_a_new_Beanstalk_mechanic!"),
                     "consumeItems": false,
@@ -30022,7 +30022,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 2,
-                    "name": new GameText("Lost Possum")
+                    "name": new GameText("Lost_Possum")
                 },
                 {
                     "index": 3,
@@ -30052,7 +30052,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 5,
-                    "name": new GameText("Lost Amber")
+                    "name": new GameText("Lost_Amber")
                 },
                 {
                     "index": 6,
@@ -30082,7 +30082,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 8,
-                    "name": new GameText("Lost Doll")
+                    "name": new GameText("Lost_Doll")
                 },
                 {
                     "index": 9,
@@ -30109,7 +30109,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 2,
                     "internalName": "Snootie1",
-                    "name": new GameText("Lost Possum"),
+                    "name": new GameText("Lost_Possum"),
                     "difficulty": 2,
                     "text": new GameText("Do_u_think_u_could_you_find_my_pet_possum?_I_named_her_Pommsie,_she_got_lost_in_that_tunnel_back_in_Town._She's_just_little_baby_so_don't_hurt_her!_@_QUEST:Find_Pommsie_in_Pebble_Cove,_the_1st_Spelunking_Cave."),
                     "consumeItems": false,
@@ -30139,7 +30139,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 5,
                     "internalName": "Snootie2",
-                    "name": new GameText("Lost Amber"),
+                    "name": new GameText("Lost_Amber"),
                     "difficulty": 4,
                     "text": new GameText("Oh_ohhh_wait_can_u_find_my_lucky_amber_piece?_It_was_blue,_I_think_there's_like_only_one_of_them_in_the_whole_world!_@_QUEST:Find_a_blue_amber,_and_pretend_it's_one_of_a_kind_and_that_you_didn't_find_100s_of_them"),
                     "consumeItems": false,
@@ -30169,7 +30169,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 8,
                     "internalName": "Snootie3",
-                    "name": new GameText("Lost Doll"),
+                    "name": new GameText("Lost_Doll"),
                     "difficulty": 9,
                     "text": new GameText("You're_so_good_at_seeking..._so_good..._do_you_think_you_could_find_my_long_lost_doll?_It's_the_only_thing_my_mom_gave_me_growing_up..._@_QUEST:Find_Mister_Jazzie_in_Bizarro,_the_7th_Spelunking_Cave"),
                     "consumeItems": false,
@@ -30235,7 +30235,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("To Guide a Shypig")
+                    "name": new GameText("To_Guide_a_Shypig")
                 },
                 {
                     "index": 2,
@@ -30265,7 +30265,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("The Hero's Journey")
+                    "name": new GameText("The_Hero's_Journey")
                 },
                 {
                     "index": 5,
@@ -30292,7 +30292,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Bloo_Radley1",
-                    "name": new GameText("To Guide a Shypig"),
+                    "name": new GameText("To_Guide_a_Shypig"),
                     "difficulty": 2,
                     "text": new GameText("..._@_'The_pig_keeps_glancing_up,_as_if_he_wants_to_go_higher_but_is_too_scared...'_@_QUEST:Set_a_good_example_and_reach_the_map_above_this_one,_I'm_sure_our_friend_Bloo_will_follow_us!"),
                     "consumeItems": false,
@@ -30322,7 +30322,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Bloo_Radley2",
-                    "name": new GameText("The Hero's Journey"),
+                    "name": new GameText("The_Hero's_Journey"),
                     "difficulty": 4,
                     "text": new GameText("..._@_'The_pig_keeps_glancing_at_the_summit,_but_is_still_too_scared...'_@_QUEST:Clear_the_path_for_Bloo_by_defeating_all_the_Demonblubs_before_any_respawn,_I'm_sure_he_will_make_his_way_to_the_top!"),
                     "consumeItems": false,
@@ -30423,7 +30423,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 4,
-                    "name": new GameText("TUNNEL EXPLORING")
+                    "name": new GameText("TUNNEL_EXPLORING")
                 },
                 {
                     "index": 5,
@@ -30453,7 +30453,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 7,
-                    "name": new GameText("FEAR HOLE! FEAR HOLE!")
+                    "name": new GameText("FEAR_HOLE!_FEAR_HOLE!")
                 },
                 {
                     "index": 8,
@@ -30483,7 +30483,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 10,
-                    "name": new GameText("READING CHALLENGE")
+                    "name": new GameText("READING_CHALLENGE")
                 },
                 {
                     "index": 11,
@@ -30513,7 +30513,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 13,
-                    "name": new GameText("RESEARCH STUDIES")
+                    "name": new GameText("RESEARCH_STUDIES")
                 },
                 {
                     "index": 14,
@@ -30540,7 +30540,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 4,
                     "internalName": "Toobus_Goobus1",
-                    "name": new GameText("TUNNEL EXPLORING"),
+                    "name": new GameText("TUNNEL_EXPLORING"),
                     "difficulty": 2,
                     "text": new GameText("SO_UHH_FIRST_OF_ALL_WE_GOT_THAT_WACK_AHH_TUNNEL..._@_QUEST:Go_visit_the_Spelunker_Tunnel_on_the_left_side_of_town,_and_unlock_the_first_lore_bonus_by_defeating_the_boss_on_Depth_7"),
                     "consumeItems": false,
@@ -30576,7 +30576,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 7,
                     "internalName": "Toobus_Goobus2",
-                    "name": new GameText("FEAR HOLE! FEAR HOLE!"),
+                    "name": new GameText("FEAR_HOLE!_FEAR_HOLE!"),
                     "difficulty": 1,
                     "text": new GameText("DUUUDE,_YOU_CHECK_OUT_THE_FEAR_HOLE_YET?_@_QUEST:Go_finish_the_Spelunker_tutorial_by_AFKing_in_the_Fearful_Tunnel_until_you_level_up_your_Spelunking_Skill!"),
                     "consumeItems": false,
@@ -30606,7 +30606,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 10,
                     "internalName": "Toobus_Goobus3",
-                    "name": new GameText("READING CHALLENGE"),
+                    "name": new GameText("READING_CHALLENGE"),
                     "difficulty": 3,
                     "text": new GameText("YOU_READ_THOSE_PAGES??_LIKE_IDK_MAN_I_WISH_I_READ_MORE_BUT_LIKE_IT'S_SO_BORING_RIGHT?_@_QUEST:Collect_100_Pages_from_Spelunking,_and_hold_down_on_them_in_your_inventory_to_Level_Up_your_Lore_Chapter_bonuses!"),
                     "consumeItems": false,
@@ -30642,7 +30642,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 13,
                     "internalName": "Toobus_Goobus4",
-                    "name": new GameText("RESEARCH STUDIES"),
+                    "name": new GameText("RESEARCH_STUDIES"),
                     "difficulty": 1,
                     "text": new GameText("LAVA_AINT_MAKIN'_CONTENT_LIKE_HE_USED_TO_BROH,_HELP_HIM!_@_Quest:Complete_the_3_steps_to_learn_Research!_Full_details_are_over_at_that_desk_near_Spelunking_caves,_thats_where_lava_designs_his_updates!"),
                     "consumeItems": false,
@@ -30812,7 +30812,7 @@ export const initNpcRepo = () => {
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": 1,
-                    "name": new GameText("1 Million Statues")
+                    "name": new GameText("1_Million_Statues")
                 },
                 {
                     "index": 2,
@@ -30859,7 +30859,7 @@ export const initNpcRepo = () => {
                 {
                     "index": 1,
                     "internalName": "Zenelith1",
-                    "name": new GameText("1 Million Statues"),
+                    "name": new GameText("1_Million_Statues"),
                     "difficulty": 9,
                     "text": new GameText("...well,_I_suppose_we_haven't_gotten_there_JUST_yet._@_QUEST:Bring_1,000,000_Power_Statues,_and_youll_get_to_make_ZENITH_STATUES!"),
                     "consumeItems": true,

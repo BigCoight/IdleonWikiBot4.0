@@ -48,7 +48,7 @@ export const initFriendBonusHistoryRepo = () => {
                     "cap": 1,
                     "floor": 0.2,
                     "scale": 1,
-                    "levelCap": 12000,
+                    "level_cap": 12000,
                     "half": 3000
                 },
                 "offered": [
@@ -115,7 +115,7 @@ export const initFriendBonusHistoryRepo = () => {
                     "cap": 1.5,
                     "floor": 0.25,
                     "scale": 1.5,
-                    "levelCap": 30000,
+                    "level_cap": 30000,
                     "half": 12000
                 },
                 "offered": undefined,
@@ -175,7 +175,7 @@ export const initFriendBonusHistoryRepo = () => {
                     "cap": 1.5,
                     "floor": 0.25,
                     "scale": 1.5,
-                    "levelCap": 30000,
+                    "level_cap": 30000,
                     "half": 12000
                 },
                 "offered": undefined,

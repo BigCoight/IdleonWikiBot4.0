@@ -1,0 +1,302 @@
+{
+  "CardsZ14": {
+    "item": "CardsZ14",
+    "shares": [
+      {"chance": 0.09},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ0": {
+    "item": "CardsZ0",
+    "shares": [
+      {"chance": 0.3},
+      {"chance": 0.14999999999999997},
+      {"chance": 0.019801980198019802},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ1": {
+    "item": "CardsZ1",
+    "shares": [
+      {"chance": 0.35},
+      {"chance": 0.22000000000000003},
+      {"chance": 0.0297029702970297},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ2": {
+    "item": "CardsZ2",
+    "shares": [
+      {"chance": 0.26},
+      {"chance": 0.19000000000000003},
+      {"chance": 0.04950495049504951},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ15": {
+    "item": "CardsZ15",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.04},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.04950495049504951},
+      {"chance": null}
+    ]
+  },
+  "CardsA15": {
+    "item": "CardsA15",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.05},
+      {"chance": 0.019801980198019802},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.0099009900990099},
+      {"chance": 0.0099009900990099}
+    ]
+  },
+  "CardsZ4": {
+    "item": "CardsZ4",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.07},
+      {"chance": 0.08910891089108912},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ6": {
+    "item": "CardsZ6",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.04666666666666667},
+      {"chance": 0.18811881188118812},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.04950495049504951}
+    ]
+  },
+  "CardsZ5": {
+    "item": "CardsZ5",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.09333333333333335},
+      {"chance": 0.17821782178217824},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ7": {
+    "item": "CardsZ7",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.04666666666666667},
+      {"chance": 0.1188118811881188},
+      {"chance": null},
+      {"chance": 0.17142857142857143},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ3": {
+    "item": "CardsZ3",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.09333333333333335},
+      {"chance": 0.039603960396039604},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ16": {
+    "item": "CardsZ16",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.019801980198019802},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.04950495049504951},
+      {"chance": 0.04950495049504951}
+    ]
+  },
+  "CardsZ12": {
+    "item": "CardsZ12",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.06930693069306933},
+      {"chance": null},
+      {"chance": 0.1},
+      {"chance": null},
+      {"chance": 0.04950495049504951}
+    ]
+  },
+  "CardsZ8": {
+    "item": "CardsZ8",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.10891089108910892},
+      {"chance": null},
+      {"chance": 0.15714285714285714},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "CardsZ9": {
+    "item": "CardsZ9",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.06930693069306933},
+      {"chance": null},
+      {"chance": 0.14285714285714285},
+      {"chance": 0.04950495049504951},
+      {"chance": null}
+    ]
+  },
+  "CardsZ10": {
+    "item": "CardsZ10",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.22857142857142856},
+      {"chance": 0.0693069306930693},
+      {"chance": null}
+    ]
+  },
+  "CardsZ13": {
+    "item": "CardsZ13",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.07142857142857142},
+      {"chance": 0.0693069306930693},
+      {"chance": 0.0693069306930693}
+    ]
+  },
+  "CardsZ17": {
+    "item": "CardsZ17",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.05714285714285714},
+      {"chance": 0.09900990099009901},
+      {"chance": 0.12871287128712872}
+    ]
+  },
+  "CardsZ11": {
+    "item": "CardsZ11",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.07142857142857142},
+      {"chance": 0.12871287128712872},
+      {"chance": null}
+    ]
+  },
+  "CardsZ18": {
+    "item": "CardsZ18",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.22772277227722773},
+      {"chance": 0.09900990099009901}
+    ]
+  },
+  "CardsZ19": {
+    "item": "CardsZ19",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.1584158415841584},
+      {"chance": 0.0693069306930693}
+    ]
+  },
+  "CardsZ20": {
+    "item": "CardsZ20",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.0891089108910891},
+      {"chance": null}
+    ]
+  },
+  "CardsZ21": {
+    "item": "CardsZ21",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.22772277227722773}
+    ]
+  },
+  "CardsZ22": {
+    "item": "CardsZ22",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.1584158415841584}
+    ]
+  },
+  "CardsZ23": {
+    "item": "CardsZ23",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.0891089108910891}
+    ]
+  }
+}

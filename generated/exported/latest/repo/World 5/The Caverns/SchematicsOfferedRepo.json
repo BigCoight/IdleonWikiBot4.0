@@ -1,0 +1,11 @@
+{
+  "SchematicsAvailable": {
+    "fact": "workshop_rules",
+    "rule": "SchematicsAvailable",
+    "arguments": [0, 0],
+    "slotAttribute": "Holes",
+    "slotPath": [1, 1],
+    "input": null,
+    "shown": null
+  }
+}

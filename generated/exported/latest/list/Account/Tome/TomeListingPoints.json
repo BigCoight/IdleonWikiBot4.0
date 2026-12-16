@@ -1,0 +1,994 @@
+[
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [0],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 550}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [1],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 630}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [2],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 590}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [3],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 430}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [4],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 710}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [5],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 350}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [6],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 750}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [7],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 670}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [8],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 830}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [9],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 870}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [10],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 950}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [11],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 390}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [12],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1070}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [13],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1230}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [14],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1270}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [15],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1430}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [16],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1470}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [17],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1510}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [18],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1550}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [19],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1590}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [20],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5355}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [21],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1630}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [22],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 510}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [23],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1670}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [24],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1710}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [25],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1390}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [26],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1750}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [27],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1795}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [28],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1840}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [29],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1885}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [30],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2065}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [31],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2110}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [32],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2155}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [33],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2200}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [34],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2245}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [35],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2290}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [36],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2380}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [37],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2335}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [38],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2470}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [39],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2695}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [40],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2560}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [41],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2605}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [42],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2650}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [43],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5435}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [44],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2740}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [45],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3150}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [46],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2875}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [47],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2930}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [48],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2830}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [49],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2985}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [50],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2785}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [51],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3040}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [52],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3095}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [53],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 910}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [54],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2515}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [55],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3205}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [56],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3810}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [57],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3315}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [58],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3755}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [59],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3535}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [60],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3260}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [61],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3370}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [62],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3425}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [63],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3645}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [64],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3590}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [65],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 470}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [66],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3480}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [67],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4625}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [68],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4495}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [69],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4560}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [70],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5145}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [71],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5080}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [72],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4885}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [73],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5210}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [74],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4950}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [75],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1190}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [76],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2425}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [77],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4690}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [78],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4755}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [79],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1350}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [80],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1310}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [81],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 790}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [82],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4365}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [83],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3975}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [84],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3920}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [85],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1930}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [86],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1975}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [87],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4170}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [88],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4235}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [89],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4300}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [90],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5515}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [91],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4105}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [92],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4040}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [93],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3865}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [94],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4430}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [95],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5995}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [96],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5275}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [97],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6075}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [98],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6315}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [99],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5015}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [100],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5595}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [101],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5675}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [102],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6395}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [103],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6155}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [104],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6235}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [105],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6475}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [106],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1150}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [107],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 990}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [108],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 2020}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [109],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1030}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [110],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6555}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [111],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 3700}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [112],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 4820}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [113],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 1110}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [114],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6635}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [115],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6715}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [116],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6795}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [117],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6875}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [118],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5755}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [119],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5835}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [120],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 5915}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [121],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 6955}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [122],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 7035}
+  },
+  {
+    "fact": "tome_points_rules",
+    "rule": "TomePTS",
+    "arguments": [123],
+    "input": "L",
+    "named": null,
+    "page": {"accountLevel": 7115}
+  }
+]

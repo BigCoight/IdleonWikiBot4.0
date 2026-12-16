@@ -1,0 +1,22 @@
+[
+  {"name": "Defeat Monsters", "quantity": 300, "guildPoints": 10, "kind": "daily"},
+  {"name": "W1 Daily Task", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "W2 Daily Task", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "Defeat any Boss", "quantity": 20, "guildPoints": 30, "kind": "weekly"},
+  {"name": "Claim 5+ Hour AFK gain", "quantity": 35, "guildPoints": 30, "kind": "weekly"},
+  {"name": "Claim Guild Points", "quantity": 250, "guildPoints": 30, "kind": "weekly"},
+  {"name": "Choppin Minigame Score", "quantity": 20, "guildPoints": 10, "kind": "daily"},
+  {"name": "Pick up Item Drops", "quantity": 300, "guildPoints": 10, "kind": "daily"},
+  {"name": "Play W1 Colosseum", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "Play W2 Colosseum", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "Defeat a World Boss", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "Fishing Minigame Score", "quantity": 4, "guildPoints": 10, "kind": "daily"},
+  {"name": "Sign Post Office Order", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "Catching Minigame Score", "quantity": 11, "guildPoints": 10, "kind": "daily"},
+  {"name": "Mining Minigame Score", "quantity": 5, "guildPoints": 10, "kind": "daily"},
+  {"name": "Play Party Dungeon", "quantity": 1, "guildPoints": 10, "kind": "daily"},
+  {"name": "Collect Cards", "quantity": 25, "guildPoints": 30, "kind": "weekly"},
+  {"name": "Defeat Crystal Mobs", "quantity": 5, "guildPoints": 30, "kind": "weekly"},
+  {"name": "Defeat a Chaotic Boss", "quantity": 1, "guildPoints": 30, "kind": "weekly"},
+  {"name": "Play Party Dungeons", "quantity": 4, "guildPoints": 30, "kind": "weekly"}
+]

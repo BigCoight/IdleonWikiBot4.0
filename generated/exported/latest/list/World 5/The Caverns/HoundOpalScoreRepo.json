@@ -1,0 +1,11 @@
+[
+  {
+    "fact": "cavern_rules",
+    "rule": "HoundNextOpalScoreReq",
+    "arguments": [],
+    "slotAttribute": "Holes",
+    "slotPath": [7, 2],
+    "input": null,
+    "shown": "round"
+  }
+]

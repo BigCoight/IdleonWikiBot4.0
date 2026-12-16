@@ -1,0 +1,154 @@
+{
+  "World 4 Stuff": {
+    "answers": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [0, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [0, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [0, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "World 5 Things": {
+    "answers": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [1, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [1, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [1, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "World 6 Majigers": {
+    "answers": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [2, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [2, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [2, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "World 7 Watsinames": {
+    "answers": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [3, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [3, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [3, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "World 8 Stuff": {
+    "answers": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [4, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [4, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [4, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "Infinite Resources": {
+    "answers": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [99, 0],
+        "input": "infinite",
+        "named": "L",
+        "page": {}
+      }
+    ]
+  }
+}

@@ -1,6 +1,8 @@
 import { AccountSettingModel } from './accountSettingModel';
 import { AccountTestModel } from './accountTestModel';
+import { CardTestModel } from './cardTestModel';
 import { RollRangeModel } from './rollRangeModel';
+import { SteppedDrawModel } from './steppedDrawModel';
 
 export interface ItemUseOutcomeModel {
     index: number,
@@ -23,6 +25,7 @@ export interface ItemUseOutcomeModel {
     states?: string[],
     grants?: string[],
     accountTests?: AccountTestModel[],
+    cardTests?: CardTestModel[],
     accountSettings?: AccountSettingModel[],
     used: string,
     accountSlot?: number,
@@ -30,5 +33,6 @@ export interface ItemUseOutcomeModel {
     timesLow?: number,
     timesHigh?: number,
     timesComputed?: string,
+    quantityStepped?: SteppedDrawModel,
     itemPool?: string[]
 }

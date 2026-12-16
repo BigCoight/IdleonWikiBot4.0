@@ -1,0 +1,178 @@
+{
+  "0": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "1": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [1],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "2": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [2],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "3": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [3],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "4": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [4],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "5": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [5],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "6": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [6],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "7": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [7],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "8": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [8],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "9": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [9],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "10": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [10],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "11": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [11],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "12": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [12],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "13": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [13],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "14": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [14],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "15": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [15],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "16": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [16],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "17": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [17],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "18": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [18],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "19": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [19],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "20": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [20],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "21": {
+    "fact": "glimbo_cost_rule",
+    "rule": "Glimbo_Cost",
+    "arguments": [21],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+}

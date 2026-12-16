@@ -1,0 +1,74 @@
+{
+  "bravery": {
+    "foes": [
+      {"foe": "DIRTY NAPKIN", "line": "Eww gross who knows where that thing has been"},
+      {"foe": "LIL BABY SPIDER", "line": "AAAHH KILL IT KILL IT"},
+      {
+        "foe": "STRAW SCARECROW",
+        "line": "A truly intimidating and very much real enemy stood before me"
+      },
+      {"foe": "DIM NIGHTLIGHT", "line": "In darkness the monsters under the bed thrive"},
+      {"foe": "BEDTIME SHADOW", "line": "AAAAAAAAAHHHH MONSTER"},
+      {"foe": "THE 1[ OF GERMS", "line": "If the sanitizer couldn't get them what chance do I have"},
+      {"foe": "SLOW ESCORT NPC", "line": "WHY CANT YOU MOVE FASTER YOU FIEND"},
+      {"foe": "MONDAYS", "line": "You haven't stopped bothering me since first grade"},
+      {"foe": "BROCCOLINI", "line": "Terrible taste and pretentious name, I HATE YOU"},
+      {"foe": "POP SONG", "line": "I don't care how many people like it, it sucks!!!"},
+      {"foe": "DOLL TOY", "line": "The lamest of all toys, action figure gang for life!"},
+      {"foe": "INSIDE OUT SOCK", "line": "I nearly lost my mind fixing you every day"},
+      {"foe": "MILKLESS CEREAL", "line": "Truly a horrendous sight to behold on weekend morning"},
+      {"foe": "EXCESS CALORIES", "line": "Why must you take such a hideous form upon my body?"},
+      {
+        "foe": "SLIGHTLY SHORT LEG",
+        "line": "You FIEND, you ALWAYS make the chair wobble uncontrolably"
+      },
+      {"foe": "MUMBLE RAPPER", "line": "What are you even SAYING???"},
+      {"foe": "VENTRILAKWIST", "line": "Speaking without moving your mouth should be illegal"},
+      {"foe": "SPELLING TEST RESULT", "line": "An F? Noooooooo!"},
+      {"foe": "AIRPLANE BABY", "line": "SHUT UP SHUT UPPPPPP"},
+      {"foe": "SPECIFIC CROW", "line": "Grrr, the one that stole my food Sunday March 11th 2007..."},
+      {"foe": "CLOWN", "line": "Huh? I wasn't afraid of clowns, I loved clowns!"},
+      {"foe": "ABSENCE OF CLOWNS", "line": "NOOOOOOOOOOOOOOOOoooooo!"},
+      {"foe": "DISCORD CHAT FLEX", "line": "Terrible, just terrible..."},
+      {"foe": "VIDEO GAMES", "line": "The worst media form! You poison our youth!"},
+      {
+        "foe": ";] BORED GAMER 1",
+        "line": "It's been a while since the last update, they have formed an army"
+      }
+    ],
+    "defeat": [
+      "So you as well have an undying lust for battle, I wish you could've fought with me in my final hour...",
+      "Fighting to the bitter end, we really did make the best of this test known as life...",
+      "A weaker gamer would have run at some point, but I'm glad to know at least you would've stayed with me!",
+      "... and when the dust settled there were no bonuses kept, just an everlasting idea of bravery.",
+      "I always said I'd rather live by what I live by than die when I'm fine",
+      "So there you have it, that's the story! I tried so hard, and got so far, but, well you know how it ended...",
+      "Ah don't feel too bad for me! I'm a master mental gymnast, I already see the loss as a win!",
+      "I... lost? I guess I only thought about the good times, I forgot that's how it ended...",
+      "Wait no no, that's not how it went... I must have been thinking about a friend, I would never have lost like that!",
+      "Well, that's my story! Standing up against true evil with honor, bonuses be darned!"
+    ],
+    "fled": [
+      "Maybe when I was younger, before I came to understand the virtue of bravery...",
+      "You really think running was an option? To abandon the fight, all for a few bonuses?",
+      "Huh, well uh, I never actually considered running away... probably why I have a monument and you don't!",
+      "No no, that's not how MY story ended, but I suppose everyone has their own story to tell...",
+      "Well that's not how MY story ended, but I suppose everyone has their own story to tell...",
+      "No wonder I was left to fend for myself, everyone always thinks to run in the face of trouble...",
+      "Ah, you didn't think I'd want to risk it eh? Even just one more fight?",
+      "All the bonuses in the world wouldn't have convinced me of running!",
+      "The bonuses may be comforting now, but I wouldn't be able to live with a guilty conscience...",
+      "Run away? Bah, just the thought... maybe next time you'll stand by me 'till the end!",
+      "I would never run, but go ahead and keep your crummy bonuses... they're worthless compared to the glory of battle!",
+      "I'm not surprised your mind thinks to flee... you weren't the only one who left me to perish!",
+      "Ugh, It's always about bonuses these days... no one is in it for the glory like me!",
+      "No wonder I had to fight alone, all you gamers think about is running away!",
+      "I think I had one more fight in me, but that's a story for a different day...",
+      "I think I had one more fight in me, but that's a story for a different day...",
+      "I couldn't disagree more, but I know bonuses mean so much to so many...",
+      "You would rather I run than be brave? I mean yea, you get to keep all those bonuses forever... but still!",
+      "You would rather I run than be brave? I mean yea, you get to keep all those bonuses forever... but still!",
+      "You would rather I run than be brave? I mean yea, you get to keep all those bonuses forever... but still!"
+    ]
+  }
+}

@@ -1,0 +1,389 @@
+{
+  "0": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 45,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 0,
+    "description": "+{% VILLAGER EXP GAIN",
+    "statIndex": 3,
+    "costResource": 3,
+    "baseBonus": 45,
+    "approachesCap": true,
+    "stat": "TOME SCORE",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 1,
+    "description": "+{% BRAVERY SWORD MAX DMG",
+    "statIndex": 4,
+    "costResource": 10,
+    "baseBonus": 2,
+    "approachesCap": false,
+    "stat": "ALL SKILL LV",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [1],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 2,
+    "description": "+{% BELL RING 访 PING RATE",
+    "statIndex": 6,
+    "costResource": 4,
+    "baseBonus": 10,
+    "approachesCap": false,
+    "stat": "DEATHNOTE PTS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [2],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "3": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 3,
+    "description": "+{% HARP NOTE GAIN",
+    "statIndex": 8,
+    "costResource": 12,
+    "baseBonus": 6,
+    "approachesCap": false,
+    "stat": "SLAB ITEMS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [3],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "4": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 80,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 4,
+    "description": "+{% DAILY LAMP WISHES",
+    "statIndex": 1,
+    "costResource": 14,
+    "baseBonus": 80,
+    "approachesCap": true,
+    "stat": "CROPS FOUND",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [4],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "5": {
+    "bonusCurve": {"kind": "add", "per": 11, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 5,
+    "description": "+{% BUCKET FILL RATE",
+    "statIndex": 7,
+    "costResource": 5,
+    "baseBonus": 11,
+    "approachesCap": false,
+    "stat": "HIGHEST DMG",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [5],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "6": {
+    "bonusCurve": {"kind": "add", "per": 13, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 6,
+    "description": "+{% HARP STRING EXP",
+    "statIndex": 2,
+    "costResource": 16,
+    "baseBonus": 13,
+    "approachesCap": false,
+    "stat": "ACCOUNT LV",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [6],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "7": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 7,
+    "description": "+{% VILLAGER EXP GAIN",
+    "statIndex": 8,
+    "costResource": 6,
+    "baseBonus": 60,
+    "approachesCap": true,
+    "stat": "SLAB ITEMS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [7],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "8": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 8,
+    "description": "+{% HARP NOTE GAIN",
+    "statIndex": 3,
+    "costResource": 17,
+    "baseBonus": 30,
+    "approachesCap": false,
+    "stat": "TOME SCORE",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [8],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "9": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 9,
+    "description": "+{% MULTIKILL PER TIER",
+    "statIndex": 0,
+    "costResource": 7,
+    "baseBonus": 40,
+    "approachesCap": true,
+    "stat": "GLOOMIE KILLS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [9],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "10": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 10,
+    "description": "+{% RUPIE VALUE",
+    "statIndex": 9,
+    "costResource": 20,
+    "baseBonus": 10,
+    "approachesCap": false,
+    "stat": "STUDIES DONE",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [10],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "11": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 11,
+    "description": "+{% MONUMENT AFK RATE",
+    "statIndex": 4,
+    "costResource": 21,
+    "baseBonus": 5,
+    "approachesCap": true,
+    "stat": "ALL SKILL LV",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [11],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "12": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 12,
+    "description": "+{% JAR PRODUCE SPD",
+    "statIndex": 2,
+    "costResource": 23,
+    "baseBonus": 30,
+    "approachesCap": true,
+    "stat": "ACCOUNT LV",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [12],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "13": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 13,
+    "description": "+{% GAMBIT POINTS",
+    "statIndex": 6,
+    "costResource": 24,
+    "baseBonus": 10,
+    "approachesCap": true,
+    "stat": "DEATHNOTE PTS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [13],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "14": {
+    "bonusCurve": {"kind": "add", "per": 18, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 14,
+    "description": "+{% RUPIE VALUE",
+    "statIndex": 7,
+    "costResource": 26,
+    "baseBonus": 18,
+    "approachesCap": false,
+    "stat": "HIGHEST DMG",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [14],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "15": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 15,
+    "description": "+{% DROP RATE",
+    "statIndex": 10,
+    "costResource": 29,
+    "baseBonus": 50,
+    "approachesCap": true,
+    "stat": "GOLEM KILLS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [15],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "16": {
+    "bonusCurve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "index": 16,
+    "description": "+{% FOUNTAIN COINS VALUE",
+    "statIndex": 8,
+    "costResource": 30,
+    "baseBonus": 10,
+    "approachesCap": true,
+    "stat": "SLAB ITEMS",
+    "cost": {
+      "fact": "measurement_cost_rule",
+      "rule": "MeasurementCost",
+      "arguments": [16],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  }
+}

@@ -1,24 +1,33 @@
-import { ArcadeLevelStepModel } from '../model/arcadeLevelStepModel';
+import { ArcadeLevelStepRepoRowModel } from '../model/arcadeLevelStepRepoRowModel';
+import { CurrencyModel } from '../model/currencyModel';
 
-export class ArcadeLevelStepBase { constructor(public index: number, public data: ArcadeLevelStepModel) { } }
+export class ArcadeLevelStepRepoRowBase { constructor(public index: number, public data: ArcadeLevelStepRepoRowModel) { } }
 
 
 
 export const initArcadeLevelStepRepo = () => {
     return [    
-        new ArcadeLevelStepBase(0, <ArcadeLevelStepModel>{
+        new ArcadeLevelStepRepoRowBase(0, <ArcadeLevelStepRepoRowModel>{
             "level": 101,
+            "value": 202,
+            "withCompanion": 404,
             "price": 5,
-            "currency": 324,
-            "multiplier": 2,
-            "withCompanions": 4
+            "counter": 324,
+            "currency": {
+                "item": undefined,
+                "name": "Cosmic Ball"
+            }
         }),
-        new ArcadeLevelStepBase(1, <ArcadeLevelStepModel>{
+        new ArcadeLevelStepRepoRowBase(1, <ArcadeLevelStepRepoRowModel>{
             "level": 102,
+            "value": 612,
+            "withCompanion": 1224,
             "price": 2,
-            "currency": 625,
-            "multiplier": 6,
-            "withCompanions": 12
+            "counter": 625,
+            "currency": {
+                "item": "ArcBallOmega",
+                "name": undefined
+            }
         })    
 ]
 }

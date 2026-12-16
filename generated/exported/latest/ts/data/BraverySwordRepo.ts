@@ -36,16 +36,18 @@ export const initBraverySwordRepo = () => {
                     3,
                     0
                 ],
-                "input": "L"
+                "input": "L",
+                "named": undefined,
+                "page": {}
             },
             "story": {
                 "index": 24,
-                "name": new GameText("The Story Changes Over Time..."),
+                "name": new GameText("The_Story_Changes_Over_Time..."),
                 "bonus": 1
             },
             "reroll": {
                 "index": 40,
-                "name": new GameText("Reroll Keeper"),
+                "name": new GameText("Reroll_Keeper"),
                 "bonus": 10
             }
         })    

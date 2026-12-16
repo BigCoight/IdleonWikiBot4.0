@@ -1,0 +1,14 @@
+{
+  "1": {"position": 1, "quantity": 1, "chance": 0.22},
+  "2": {"position": 2, "quantity": 1, "chance": 0.12480000000000001},
+  "3": {"position": 3, "quantity": 125, "chance": 0.4163594499144469},
+  "4": {"position": 4, "quantity": 250, "chance": 0.06191196528974866},
+  "5": {"position": 5, "quantity": 500, "chance": 0.04040043355552835},
+  "6": {"position": 6, "quantity": 1000, "chance": 0.030717739127439456},
+  "7": {"position": 7, "quantity": 2000, "chance": 0.025073894989474158},
+  "8": {"position": 8, "quantity": 4000, "chance": 0.021334016576928263},
+  "9": {"position": 9, "quantity": 8000, "chance": 0.01865460230644611},
+  "10": {"position": 10, "quantity": 16000, "chance": 0.01663081409847167},
+  "11": {"position": 11, "quantity": 32000, "chance": 0.015042653649084829},
+  "12": {"position": 12, "quantity": 64000, "chance": 0.009074430492431602}
+}

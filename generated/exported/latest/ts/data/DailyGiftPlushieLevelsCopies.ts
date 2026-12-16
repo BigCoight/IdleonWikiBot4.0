@@ -1,14 +1,14 @@
-import { DailyGiftPlushieLevelCopiesModel } from '../model/dailyGiftPlushieLevelCopiesModel';
+import { DailyGiftPlushieLevelsCopiesRowModel } from '../model/dailyGiftPlushieLevelsCopiesRowModel';
 import { GameText } from '../model/gameText';
 import { PlushieLevelBonusModel } from '../model/plushieLevelBonusModel';
 
-export class DailyGiftPlushieLevelCopiesBase { constructor(public index: number, public data: DailyGiftPlushieLevelCopiesModel) { } }
+export class DailyGiftPlushieLevelsCopiesRowBase { constructor(public index: number, public data: DailyGiftPlushieLevelsCopiesRowModel) { } }
 
 
 
 export const initDailyGiftPlushieLevelsCopies = () => {
     return [    
-        new DailyGiftPlushieLevelCopiesBase(0, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(0, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 0,
             "level": 0,
             "bonus": {
@@ -18,7 +18,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 1
         }),
-        new DailyGiftPlushieLevelCopiesBase(1, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(1, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 0,
             "level": 1,
             "bonus": {
@@ -28,7 +28,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 2
         }),
-        new DailyGiftPlushieLevelCopiesBase(2, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(2, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 0,
             "level": 2,
             "bonus": {
@@ -38,7 +38,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 3
         }),
-        new DailyGiftPlushieLevelCopiesBase(3, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(3, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 1,
             "level": 0,
             "bonus": {
@@ -48,7 +48,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 1
         }),
-        new DailyGiftPlushieLevelCopiesBase(4, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(4, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 1,
             "level": 1,
             "bonus": {
@@ -58,7 +58,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 2
         }),
-        new DailyGiftPlushieLevelCopiesBase(5, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(5, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 1,
             "level": 2,
             "bonus": {
@@ -68,7 +68,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 3
         }),
-        new DailyGiftPlushieLevelCopiesBase(6, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(6, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 2,
             "level": 0,
             "bonus": {
@@ -78,7 +78,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 1
         }),
-        new DailyGiftPlushieLevelCopiesBase(7, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(7, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 2,
             "level": 1,
             "bonus": {
@@ -88,7 +88,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 2
         }),
-        new DailyGiftPlushieLevelCopiesBase(8, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(8, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 2,
             "level": 2,
             "bonus": {
@@ -98,7 +98,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 3
         }),
-        new DailyGiftPlushieLevelCopiesBase(9, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(9, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 3,
             "level": 0,
             "bonus": {
@@ -108,7 +108,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 1
         }),
-        new DailyGiftPlushieLevelCopiesBase(10, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(10, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 3,
             "level": 1,
             "bonus": {
@@ -118,7 +118,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 2
         }),
-        new DailyGiftPlushieLevelCopiesBase(11, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(11, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 3,
             "level": 2,
             "bonus": {
@@ -128,7 +128,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 3
         }),
-        new DailyGiftPlushieLevelCopiesBase(12, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(12, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 4,
             "level": 0,
             "bonus": {
@@ -138,7 +138,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 1
         }),
-        new DailyGiftPlushieLevelCopiesBase(13, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(13, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 4,
             "level": 1,
             "bonus": {
@@ -148,7 +148,7 @@ export const initDailyGiftPlushieLevelsCopies = () => {
             },
             "copies": 2
         }),
-        new DailyGiftPlushieLevelCopiesBase(14, <DailyGiftPlushieLevelCopiesModel>{
+        new DailyGiftPlushieLevelsCopiesRowBase(14, <DailyGiftPlushieLevelsCopiesRowModel>{
             "plushie": 4,
             "level": 2,
             "bonus": {

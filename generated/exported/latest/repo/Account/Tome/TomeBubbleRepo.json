@@ -1,0 +1,44 @@
+{
+  "TOME STRENGTH": {
+    "name": "TOME STRENGTH",
+    "cauldron": "Power Cauldron",
+    "number": 28,
+    "text": "+{% STR for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+    "scaling": {"func": "decay", "x1": 2.5, "x2": 60}
+  },
+  "TOME AGILITY": {
+    "name": "TOME AGILITY",
+    "cauldron": "Quicc Cauldron",
+    "number": 29,
+    "text": "+{% AGI for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+    "scaling": {"func": "decay", "x1": 2.5, "x2": 60}
+  },
+  "TOME WISDOM": {
+    "name": "TOME WISDOM",
+    "cauldron": "High-IQ Cauldron",
+    "number": 29,
+    "text": "+{% WIS for every 2000 Tome Completion Points over 5000. So you'd get one stack of this at 7000 pts, two at 9000, etc",
+    "scaling": {"func": "decay", "x1": 2.5, "x2": 60}
+  },
+  "CROP CHAPTER": {
+    "name": "CROP CHAPTER",
+    "cauldron": "Power Cauldron",
+    "number": 30,
+    "text": "+{% Crop Evolution chance for every 2000 Tome Completion Points above 5000.",
+    "scaling": {"func": "decay", "x1": 12, "x2": 50}
+  },
+  "STEALTH CHAPTER": {
+    "name": "STEALTH CHAPTER",
+    "cauldron": "Quicc Cauldron",
+    "number": 30,
+    "text": "+{% Stealth (the stat that lowers detection rate in Sneaking) for every 2000 Tome Completion Points above 5000.",
+    "scaling": {"func": "decay", "x1": 10, "x2": 50}
+  },
+  "ESSENCE CHAPTER": {
+    "name": "ESSENCE CHAPTER",
+    "cauldron": "High-IQ Cauldron",
+    "number": 30,
+    "text": "+{% All Essence Gain for every 2000 Tome Completion Points above 5000.",
+    "scaling": {"func": "decay", "x1": 15, "x2": 50}
+  }
+}

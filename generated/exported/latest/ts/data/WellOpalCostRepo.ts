@@ -15,6 +15,7 @@ export const initWellOpalCostRepo = () => {
                 11,
                 9
             ],
+            "input": undefined,
             "shown": "round"
         })    
 ]

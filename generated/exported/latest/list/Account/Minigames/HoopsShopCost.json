@@ -1,0 +1,34 @@
+[
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "HoopsUpgCost",
+    "arguments": [0, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "HoopsUpgCost",
+    "arguments": [1, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "HoopsUpgCost",
+    "arguments": [2, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "HoopsUpgCost",
+    "arguments": [3, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+]

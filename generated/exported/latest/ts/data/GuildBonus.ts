@@ -20,10 +20,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Guild Gifts"),
+            "name": new GameText("Guild_Gifts"),
             "xPos": 194,
             "yPos": 401,
-            "bonus": new GameText("+{% chance for an extra Guild Gift to be added to your..."),
+            "bonus": new GameText("+{%_chance_for_an_extra_Guild_Gift_to_be_added_to_your..."),
             "scaling": {
                 "func": "decay",
                 "x1": 700,
@@ -49,10 +49,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stat Runes"),
+            "name": new GameText("Stat_Runes"),
             "xPos": 110,
             "yPos": 395,
-            "bonus": new GameText("+{ Total All Stats"),
+            "bonus": new GameText("+{_Total_All_Stats"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
@@ -81,7 +81,7 @@ export const initGuildBonus = () => {
             "name": new GameText("Rucksack"),
             "xPos": 115,
             "yPos": 329,
-            "bonus": new GameText("+{% Total Carry Cap"),
+            "bonus": new GameText("+{%_Total_Carry_Cap"),
             "scaling": {
                 "func": "decay",
                 "x1": 70,
@@ -107,10 +107,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Power of Pow"),
+            "name": new GameText("Power_of_Pow"),
             "xPos": 90,
             "yPos": 265,
-            "bonus": new GameText("+{ Weapon Power"),
+            "bonus": new GameText("+{_Weapon_Power"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
@@ -136,10 +136,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("REM Fighting"),
+            "name": new GameText("REM_Fighting"),
             "xPos": 98,
             "yPos": 201,
-            "bonus": new GameText("+{% Fight AFK gain rate"),
+            "bonus": new GameText("+{%_Fight_AFK_gain_rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
@@ -165,10 +165,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Make or Break"),
+            "name": new GameText("Make_or_Break"),
             "xPos": 98,
             "yPos": 137,
-            "bonus": new GameText("+{% Production Rate in Town Skills"),
+            "bonus": new GameText("+{%_Production_Rate_in_Town_Skills"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
@@ -194,10 +194,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Multi Tool"),
+            "name": new GameText("Multi_Tool"),
             "xPos": 160,
             "yPos": 265,
-            "bonus": new GameText("+{% Total Skill Efficiency"),
+            "bonus": new GameText("+{%_Total_Skill_Efficiency"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
@@ -223,10 +223,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Sleepy Skiller"),
+            "name": new GameText("Sleepy_Skiller"),
             "xPos": 167,
             "yPos": 201,
-            "bonus": new GameText("+{% Skill AFK gain rate"),
+            "bonus": new GameText("+{%_Skill_AFK_gain_rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 10,
@@ -252,10 +252,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Coin Supercharger"),
+            "name": new GameText("Coin_Supercharger"),
             "xPos": 167,
             "yPos": 137,
-            "bonus": new GameText("+{% Cash for each world you've reached"),
+            "bonus": new GameText("+{%_Cash_for_each_world_you've_reached"),
             "scaling": {
                 "func": "decay",
                 "x1": 20,
@@ -281,10 +281,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Bonus GP for small guilds"),
+            "name": new GameText("Bonus_GP_for_small_guilds"),
             "xPos": 194,
             "yPos": 335,
-            "bonus": new GameText("+}% GP earned if your guild has ] members or less..."),
+            "bonus": new GameText("+}%_GP_earned_if_your_guild_has_]_members_or_less..."),
             "scaling": {
                 "func": "decay",
                 "x1": 200,
@@ -310,10 +310,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Gold Charm"),
+            "name": new GameText("Gold_Charm"),
             "xPos": 284,
             "yPos": 395,
-            "bonus": new GameText("+{% Total Drop Rate"),
+            "bonus": new GameText("+{%_Total_Drop_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 40,
@@ -339,10 +339,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Star Dazzle"),
+            "name": new GameText("Star_Dazzle"),
             "xPos": 270,
             "yPos": 329,
-            "bonus": new GameText("+{ Star Talent Points"),
+            "bonus": new GameText("+{_Star_Talent_Points"),
             "scaling": {
                 "func": "decay",
                 "x1": 120,
@@ -368,10 +368,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("C2 Card Spotter"),
+            "name": new GameText("C2_Card_Spotter"),
             "xPos": 238,
             "yPos": 265,
-            "bonus": new GameText("+{% Card Drop Rate"),
+            "bonus": new GameText("+{%_Card_Drop_Rate"),
             "scaling": {
                 "func": "decay",
                 "x1": 60,
@@ -400,7 +400,7 @@ export const initGuildBonus = () => {
             "name": new GameText("Bestone"),
             "xPos": 232,
             "yPos": 201,
-            "bonus": new GameText("+{% Stone Upgrade Success chance"),
+            "bonus": new GameText("+{%_Stone_Upgrade_Success_chance"),
             "scaling": {
                 "func": "decay",
                 "x1": 16,
@@ -426,10 +426,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Skilley Skillet"),
+            "name": new GameText("Skilley_Skillet"),
             "xPos": 232,
             "yPos": 137,
-            "bonus": new GameText("+{% Skill EXP for all skills"),
+            "bonus": new GameText("+{%_Skill_EXP_for_all_skills"),
             "scaling": {
                 "func": "decay",
                 "x1": 30,
@@ -458,7 +458,7 @@ export const initGuildBonus = () => {
             "name": new GameText("Craps"),
             "xPos": 305,
             "yPos": 265,
-            "bonus": new GameText("+{% chance to get an AFK Reroll"),
+            "bonus": new GameText("+{%_chance_to_get_an_AFK_Reroll"),
             "scaling": {
                 "func": "decay",
                 "x1": 28,
@@ -484,10 +484,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Anotha One"),
+            "name": new GameText("Anotha_One"),
             "xPos": 296,
             "yPos": 201,
-            "bonus": new GameText("+{% chance for 2x EXP when claiming AFK"),
+            "bonus": new GameText("+{%_chance_for_2x_EXP_when_claiming_AFK"),
             "scaling": {
                 "func": "decay",
                 "x1": 26,
@@ -513,10 +513,10 @@ export const initGuildBonus = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Wait A Minute"),
+            "name": new GameText("Wait_A_Minute"),
             "xPos": 296,
             "yPos": 137,
-            "bonus": new GameText("+{% Nothing Yet"),
+            "bonus": new GameText("+{%_Nothing_Yet"),
             "scaling": {
                 "func": "add",
                 "x1": 1,

@@ -1,0 +1,8 @@
+[
+  {"board": "R0", "boardName": "Beginner Raid"},
+  {"board": "R1", "boardName": "Veteran Raid"},
+  {"board": "R2", "boardName": "Nightmare Raid"},
+  {"board": "T0", "boardName": "Bronze"},
+  {"board": "T1", "boardName": "Silver"},
+  {"board": "T2", "boardName": "Gold"}
+]

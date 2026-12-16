@@ -11,7 +11,7 @@ export const initClamworksScurgeUpgrade = () => {
         new ClamworksScurgeUpgradeRowBase(0, <ClamworksScurgeUpgradeRowModel>{
             "index": 0,
             "name": new GameText("RECKONING"),
-            "description": new GameText("Active clam kills give +$ @  Scurge EXP, with each Scurge Lv earning green pearls!"),
+            "description": new GameText("Active_clam_kills_give_+$_@__Scurge_EXP,_with_each_Scurge_Lv_earning_green_pearls!"),
             "bonusPerLevel": 1,
             "cost": 1,
             "levelRequired": 0,
@@ -21,8 +21,8 @@ export const initClamworksScurgeUpgrade = () => {
         }),
         new ClamworksScurgeUpgradeRowBase(1, <ClamworksScurgeUpgradeRowModel>{
             "index": 1,
-            "name": new GameText("PEARL INFECTION"),
-            "description": new GameText("Increases the value of all pearls found by }x"),
+            "name": new GameText("PEARL_INFECTION"),
+            "description": new GameText("Increases_the_value_of_all_pearls_found_by_}x"),
             "bonusPerLevel": 50,
             "cost": 1,
             "levelRequired": 5,
@@ -32,8 +32,8 @@ export const initClamworksScurgeUpgrade = () => {
         }),
         new ClamworksScurgeUpgradeRowBase(2, <ClamworksScurgeUpgradeRowModel>{
             "index": 2,
-            "name": new GameText("SELF AFFLICTION"),
-            "description": new GameText("Reduce your DMG by $x, and get }x more Scurge EXP! (Hold down to reset)"),
+            "name": new GameText("SELF_AFFLICTION"),
+            "description": new GameText("Reduce_your_DMG_by_$x,_and_get_}x_more_Scurge_EXP!_(Hold_down_to_reset)"),
             "bonusPerLevel": 200,
             "cost": 1,
             "levelRequired": 10,
@@ -52,8 +52,8 @@ export const initClamworksScurgeUpgrade = () => {
         }),
         new ClamworksScurgeUpgradeRowBase(3, <ClamworksScurgeUpgradeRowModel>{
             "index": 3,
-            "name": new GameText("COST DISSOLVING"),
-            "description": new GameText("All pearl upgrades are $% cheaper"),
+            "name": new GameText("COST_DISSOLVING"),
+            "description": new GameText("All_pearl_upgrades_are_$%_cheaper"),
             "bonusPerLevel": 25,
             "cost": 1,
             "levelRequired": 25,
@@ -72,8 +72,8 @@ export const initClamworksScurgeUpgrade = () => {
         }),
         new ClamworksScurgeUpgradeRowBase(4, <ClamworksScurgeUpgradeRowModel>{
             "index": 4,
-            "name": new GameText("EVEN BETTER"),
-            "description": new GameText("Boost Scurge EXP gain by }x"),
+            "name": new GameText("EVEN_BETTER"),
+            "description": new GameText("Boost_Scurge_EXP_gain_by_}x"),
             "bonusPerLevel": 150,
             "cost": 1,
             "levelRequired": 50,
@@ -83,8 +83,8 @@ export const initClamworksScurgeUpgrade = () => {
         }),
         new ClamworksScurgeUpgradeRowBase(5, <ClamworksScurgeUpgradeRowModel>{
             "index": 5,
-            "name": new GameText("CROSS CULTING"),
-            "description": new GameText("Each Upgrade LV on this page lowers cost of the pearl upgrade in the same slot by }x"),
+            "name": new GameText("CROSS_CULTING"),
+            "description": new GameText("Each_Upgrade_LV_on_this_page_lowers_cost_of_the_pearl_upgrade_in_the_same_slot_by_}x"),
             "bonusPerLevel": 10,
             "cost": 1,
             "levelRequired": 100,
@@ -95,7 +95,7 @@ export const initClamworksScurgeUpgrade = () => {
         new ClamworksScurgeUpgradeRowBase(6, <ClamworksScurgeUpgradeRowModel>{
             "index": 6,
             "name": new GameText("GRAVESTART"),
-            "description": new GameText("Start with $% Scurge EXP instead of 0% every time you level up"),
+            "description": new GameText("Start_with_$%_Scurge_EXP_instead_of_0%_every_time_you_level_up"),
             "bonusPerLevel": 1,
             "cost": 1,
             "levelRequired": 250,
@@ -115,7 +115,7 @@ export const initClamworksScurgeUpgrade = () => {
         new ClamworksScurgeUpgradeRowBase(7, <ClamworksScurgeUpgradeRowModel>{
             "index": 7,
             "name": new GameText("SWARMING"),
-            "description": new GameText("Get a }x Scurge EXP multi for each real player in the map! @ Total Bonus:$x"),
+            "description": new GameText("Get_a_}x_Scurge_EXP_multi_for_each_real_player_in_the_map!_@_Total_Bonus:$x"),
             "bonusPerLevel": 10,
             "cost": 1,
             "levelRequired": 500,
@@ -125,8 +125,8 @@ export const initClamworksScurgeUpgrade = () => {
         }),
         new ClamworksScurgeUpgradeRowBase(8, <ClamworksScurgeUpgradeRowModel>{
             "index": 8,
-            "name": new GameText("TRUE SCURGE"),
-            "description": new GameText("Each Scurge LV gives a }x multiplier to Pearl Value"),
+            "name": new GameText("TRUE_SCURGE"),
+            "description": new GameText("Each_Scurge_LV_gives_a_}x_multiplier_to_Pearl_Value"),
             "bonusPerLevel": 10,
             "cost": 1,
             "levelRequired": 1000,

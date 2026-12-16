@@ -1,0 +1,4435 @@
+[
+  {
+    "chance": 0.25,
+    "most": 2,
+    "worlds": [
+      {
+        "world": "Hyperion Nebula",
+        "monsters": [
+          {
+            "id": "riftAll",
+            "name": "The Rift",
+            "area": "The Rift",
+            "hp": 1000,
+            "coins": 6000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 2513.831276638858
+          },
+          {
+            "id": "mushP",
+            "name": "Purp Mushroom",
+            "area": "Spaceway Raceway",
+            "hp": 800000,
+            "coins": 1100,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 460.85737231987093
+          },
+          {
+            "id": "w4a2",
+            "name": "TV",
+            "area": "TV Outpost",
+            "hp": 1000000,
+            "coins": 1260,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 533.1022601218283
+          },
+          {
+            "id": "w4a3",
+            "name": "Donut",
+            "area": "Donut Drive-In",
+            "hp": 1200000,
+            "coins": 1430,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 608.6878085819541
+          },
+          {
+            "id": "demonP",
+            "name": "Demon Genie",
+            "area": "Outskirts of Fallstar Isle",
+            "hp": 1600000,
+            "coins": 1660,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 709.3350263351751
+          },
+          {
+            "id": "w4b2",
+            "name": "Soda Can",
+            "area": "Mountainous Deugh",
+            "hp": 2100000,
+            "coins": 1850,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 550.9886503559298
+          },
+          {
+            "id": "w4b1",
+            "name": "Flying Worm",
+            "area": "Wurm Highway",
+            "hp": 2500000,
+            "coins": 2100,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 661.412369511734
+          },
+          {
+            "id": "w4b3",
+            "name": "Gelatinous Cuboid",
+            "area": "Jelly Cube Bridge",
+            "hp": 3000000,
+            "coins": 2300,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 981.8370356078509
+          },
+          {
+            "id": "w4b4",
+            "name": "Choccie",
+            "area": "Cocoa Tunnel",
+            "hp": 4000000,
+            "coins": 2500,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 834.0333567371093
+          },
+          {
+            "id": "w4b5",
+            "name": "Biggole Wurm",
+            "area": "Standstill Plains",
+            "hp": 6000000,
+            "coins": 2700,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 1147.7889554251885
+          },
+          {
+            "id": "w4c1",
+            "name": "Clammie",
+            "area": "Shelled Shores",
+            "hp": 8000000,
+            "coins": 3100,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 1387.4761432599869
+          },
+          {
+            "id": "w4c2",
+            "name": "Octodar",
+            "area": "The Untraveled Octopath",
+            "hp": 11000000,
+            "coins": 3500,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 1547.6089759565268
+          },
+          {
+            "id": "w4c3",
+            "name": "Flombeige",
+            "area": "Flamboyant Bayou",
+            "hp": 15000000,
+            "coins": 4500,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 1651.0985655010288
+          },
+          {
+            "id": "w4c4",
+            "name": "Stilted Seeker",
+            "area": "Enclave of Eyes",
+            "hp": 20000000,
+            "coins": 5000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 2060.686003034505
+          }
+        ]
+      },
+      {
+        "world": "Blunder Hills",
+        "monsters": [
+          {
+            "id": "mushG",
+            "name": "Green Mushroom",
+            "area": "Spore Meadows",
+            "hp": 32,
+            "coins": 5,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 4.256699612603923
+          },
+          {
+            "id": "frogG",
+            "name": "Frog",
+            "area": "Froggy Fields",
+            "hp": 120,
+            "coins": 35,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 24.52794930585214
+          },
+          {
+            "id": "beanG",
+            "name": "Bored Bean",
+            "area": "Valley Of The Beans",
+            "hp": 300,
+            "coins": 70,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 45.770771834204766
+          },
+          {
+            "id": "slimeG",
+            "name": "Slime",
+            "area": "Jungle Perimeter",
+            "hp": 500,
+            "coins": 110,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 68.74694706360835
+          },
+          {
+            "id": "snakeG",
+            "name": "Baby Boa",
+            "area": "Winding Willows",
+            "hp": 800,
+            "coins": 150,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 90.88289091276846
+          },
+          {
+            "id": "carrotO",
+            "name": "Carrotman",
+            "area": "Vegetable Patch",
+            "hp": 1500,
+            "coins": 200,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 8.654727864164496
+          },
+          {
+            "id": "goblinG",
+            "name": "Glublin",
+            "area": "Forest Outskirts",
+            "hp": 2500,
+            "coins": 250,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 40.438668882841924
+          },
+          {
+            "id": "plank",
+            "name": "Wode Board",
+            "area": "Encroaching Forest Villas",
+            "hp": 3500,
+            "coins": 290,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 164.49708187435644
+          },
+          {
+            "id": "frogBIG",
+            "name": "Gigafrog",
+            "area": "Tucked Away",
+            "hp": 4500,
+            "coins": 350,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 194.83242673524197
+          },
+          {
+            "id": "branch",
+            "name": "Walking Stick",
+            "area": "The Base Of The Bark",
+            "hp": 4500,
+            "coins": 270,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 154.25078672529273
+          },
+          {
+            "id": "acorn",
+            "name": "Nutto",
+            "area": "Hollowed Trunk",
+            "hp": 10000,
+            "coins": 300,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 69.30916726276376
+          },
+          {
+            "id": "mushW",
+            "name": "Wood Mushroom",
+            "area": "Where the Branches End",
+            "hp": 30000,
+            "coins": 440,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 239.3907739644523
+          },
+          {
+            "id": "poopSmall",
+            "name": "Poop",
+            "area": "Ploppy Sewers",
+            "hp": 15000,
+            "coins": 480,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 165.00750215191806
+          },
+          {
+            "id": "ratB",
+            "name": "Rat",
+            "area": "Rats Nest",
+            "hp": 50000,
+            "coins": 550,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 292.63510293336407
+          },
+          {
+            "id": "poopD",
+            "name": "Boop",
+            "area": "Meel's Crypt",
+            "hp": 700000,
+            "coins": 1,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 1
+          },
+          {
+            "id": "mushR",
+            "name": "Red Mushroom",
+            "area": "Birch Enclave",
+            "hp": 1000,
+            "coins": 15,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 11.44147808674014
+          }
+        ]
+      },
+      {
+        "world": "Yum-Yum Desert",
+        "monsters": [
+          {
+            "id": "jarSand",
+            "name": "Sandy Pot",
+            "area": "Jar Bridge",
+            "hp": 5000,
+            "coins": 310,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 74.90431440274533
+          },
+          {
+            "id": "mimicA",
+            "name": "Mimic",
+            "area": "The Mimic Hole",
+            "hp": 9000,
+            "coins": 350,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 194.83242673524197
+          },
+          {
+            "id": "crabcake",
+            "name": "Crabcake",
+            "area": "Dessert Dunes",
+            "hp": 13000,
+            "coins": 380,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 209.7998807258369
+          },
+          {
+            "id": "coconut",
+            "name": "Mafioso",
+            "area": "The Grandioso Canyon",
+            "hp": 18000,
+            "coins": 400,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 219.71210866122357
+          },
+          {
+            "id": "sandcastle",
+            "name": "Sand Castle",
+            "area": "Shifty Sandbox",
+            "hp": 24000,
+            "coins": 430,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 139.25645596543924
+          },
+          {
+            "id": "pincermin",
+            "name": "Pincermin",
+            "area": "Pincer Plateau",
+            "hp": 30000,
+            "coins": 460,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 154.76486092689757
+          },
+          {
+            "id": "potato",
+            "name": "Mashed Potato",
+            "area": "Slamabam Straightaway",
+            "hp": 38000,
+            "coins": 490,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 263.74028552894293
+          },
+          {
+            "id": "steak",
+            "name": "Tyson",
+            "area": "The Ring",
+            "hp": 47000,
+            "coins": 520,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 185.28710441149465
+          },
+          {
+            "id": "moonman",
+            "name": "Moonmoon",
+            "area": "Up Up Down Down",
+            "hp": 55000,
+            "coins": 555,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 295.02830543730704
+          },
+          {
+            "id": "sandgiant",
+            "name": "Sand Giant",
+            "area": "Sands of Time",
+            "hp": 70000,
+            "coins": 610,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 321.2157646830756
+          },
+          {
+            "id": "snailZ",
+            "name": "Snelbie",
+            "area": "Djonnuttown",
+            "hp": 70000,
+            "coins": 670,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 349.51621000159247
+          }
+        ]
+      },
+      {
+        "world": "Frostbite Tundra",
+        "monsters": [
+          {
+            "id": "sheep",
+            "name": "Sheepie",
+            "area": "Steep Sheep Ledge",
+            "hp": 90000,
+            "coins": 730,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 288.3218384904108
+          },
+          {
+            "id": "flake",
+            "name": "Frost Flake",
+            "area": "Snowfield Outskirts",
+            "hp": 110000,
+            "coins": 770,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 307.43868874356724
+          },
+          {
+            "id": "stache",
+            "name": "Sir Stache",
+            "area": "The Stache Split",
+            "hp": 130000,
+            "coins": 800,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 40.438668882841924
+          },
+          {
+            "id": "ram",
+            "name": "Dedotated Ram",
+            "area": "Wam Wonderland",
+            "hp": 2000000,
+            "coins": 1500,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 639.5027590445644
+          },
+          {
+            "id": "bloque",
+            "name": "Bloque",
+            "area": "Refrigeration Station",
+            "hp": 150000,
+            "coins": 830,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 423.8091053888477
+          },
+          {
+            "id": "mamoth",
+            "name": "Mamooth",
+            "area": "Mamooooth Mountain",
+            "hp": 175000,
+            "coins": 865,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 77.68434183312323
+          },
+          {
+            "id": "snowball",
+            "name": "Snowman",
+            "area": "Rollin' Tundra",
+            "hp": 200000,
+            "coins": 870,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 80.45335623826709
+          },
+          {
+            "id": "penguin",
+            "name": "Penguin",
+            "area": "Signature Slopes",
+            "hp": 230000,
+            "coins": 880,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 85.96015726964083
+          },
+          {
+            "id": "thermostat",
+            "name": "Thermister",
+            "area": "Thermonuclear Climb",
+            "hp": 260000,
+            "coins": 920,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 378.0294542101645
+          },
+          {
+            "id": "glass",
+            "name": "Quenchie",
+            "area": "Waterlogged Entrance",
+            "hp": 290000,
+            "coins": 955,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 126.18518711065896
+          },
+          {
+            "id": "snakeB",
+            "name": "Cryosnake",
+            "area": "Cryo Catacombs",
+            "hp": 330000,
+            "coins": 985,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 494.41610332084423
+          },
+          {
+            "id": "speaker",
+            "name": "Bop Box",
+            "area": "Overpass of Sound",
+            "hp": 400000,
+            "coins": 1020,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 424.2686297591997
+          },
+          {
+            "id": "eye",
+            "name": "Neyeptune",
+            "area": "Crystal Basecamp",
+            "hp": 500000,
+            "coins": 1075,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 534.8938663199555
+          },
+          {
+            "id": "skele2",
+            "name": "Bloodbone",
+            "area": "Hell Hath Frozen Over",
+            "hp": 10000000,
+            "coins": 2500,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 834.0333567371093
+          }
+        ]
+      },
+      {
+        "world": "Smolderin' Plateau",
+        "monsters": [
+          {
+            "id": "w5a1",
+            "name": "Suggma",
+            "area": "Naut Sake Perimeter",
+            "hp": 25000000,
+            "coins": 6000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 2513.831276638858
+          },
+          {
+            "id": "w5a2",
+            "name": "Maccie",
+            "area": "Niagrilled Falls",
+            "hp": 35000000,
+            "coins": 7000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 1468.1856395930993
+          },
+          {
+            "id": "w5a3",
+            "name": "Mister Brightside",
+            "area": "The Killer Roundabout",
+            "hp": 60000000,
+            "coins": 8500,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 3169.026822776077
+          },
+          {
+            "id": "w5a4",
+            "name": "Cheese Nub",
+            "area": "Cracker Jack Lake",
+            "hp": 90000000,
+            "coins": 10000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 3715.2846716719387
+          },
+          {
+            "id": "w5a5",
+            "name": "Stiltmole",
+            "area": "The Great Molehill",
+            "hp": 130000000,
+            "coins": 12500,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 4866.525593452168
+          },
+          {
+            "id": "w5b1",
+            "name": "Molti",
+            "area": "Erruption River",
+            "hp": 200000000,
+            "coins": 15000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 4444.3186282887955
+          },
+          {
+            "id": "w5b2",
+            "name": "Purgatory Stalker",
+            "area": "Mount Doomish",
+            "hp": 300000000,
+            "coins": 17000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 6353.8095537785985
+          },
+          {
+            "id": "w5b3",
+            "name": "Citringe",
+            "area": "OJ Bay",
+            "hp": 420000000,
+            "coins": 19000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 5837.781469276245
+          },
+          {
+            "id": "w5b4",
+            "name": "Lampar",
+            "area": "Lampar Lake",
+            "hp": 600000000,
+            "coins": 22000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 8094.320801287036
+          },
+          {
+            "id": "w5b5",
+            "name": "Fire Spirit",
+            "area": "Spitfire River",
+            "hp": 720000000,
+            "coins": 25000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 9019.445565982383
+          },
+          {
+            "id": "w5b6",
+            "name": "Biggole Mole",
+            "area": "Miner Mole Outskirts",
+            "hp": 900000000,
+            "coins": 29000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 10140.719560333257
+          },
+          {
+            "id": "w5c1",
+            "name": "Crawler",
+            "area": "Crawly Catacombs",
+            "hp": 1200000000,
+            "coins": 36000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 12549.16425338646
+          },
+          {
+            "id": "w5c2",
+            "name": "Tremor Wurm",
+            "area": "The Worm Nest",
+            "hp": 1500000000,
+            "coins": 50000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 15813.62128566047
+          }
+        ]
+      },
+      {
+        "world": "Spirited Valley",
+        "monsters": [
+          {
+            "id": "w6a1",
+            "name": "Sprout Spirit",
+            "area": "Gooble Goop Creek",
+            "hp": 3000000000,
+            "coins": 65000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 20357.32936747176
+          },
+          {
+            "id": "w6a2",
+            "name": "Ricecake",
+            "area": "Picnic Bridgeways",
+            "hp": 4500000000,
+            "coins": 72000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 23311.31222517366
+          },
+          {
+            "id": "w6a3",
+            "name": "River Spirit",
+            "area": "Irrigation Station",
+            "hp": 7000000000,
+            "coins": 80000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 25653.911523935007
+          },
+          {
+            "id": "w6a4",
+            "name": "Baby Troll",
+            "area": "Troll Playground",
+            "hp": 20000000000,
+            "coins": 89000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 28474.165567370976
+          },
+          {
+            "id": "w6a5",
+            "name": "Woodlin Spirit",
+            "area": "Edge of the Valley",
+            "hp": 42000000000,
+            "coins": 98500,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 31195.547161956474
+          },
+          {
+            "id": "w6b1",
+            "name": "Bamboo Spirit",
+            "area": "Bamboo Laboredge",
+            "hp": 130000000000,
+            "coins": 130000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 39840.13123001069
+          },
+          {
+            "id": "w6b2",
+            "name": "Lantern Spirit",
+            "area": "Lightway Path",
+            "hp": 250000000000,
+            "coins": 145000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 43977.85515021547
+          },
+          {
+            "id": "w6b3",
+            "name": "Mama Troll",
+            "area": "Troll Broodnest",
+            "hp": 370000000000,
+            "coins": 160000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 48222.08699017827
+          },
+          {
+            "id": "w6b4",
+            "name": "Leek Spirit",
+            "area": "Above the Clouds",
+            "hp": 610000000000,
+            "coins": 175000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 52277.14739969338
+          },
+          {
+            "id": "w6c1",
+            "name": "Ceramic Spirit",
+            "area": "Sleepy Skyline",
+            "hp": 1250000000000,
+            "coins": 200000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 58027.01906739529
+          },
+          {
+            "id": "w6c2",
+            "name": "Skydoggie Spirit",
+            "area": "Dozey Dogpark",
+            "hp": 1600000000000,
+            "coins": 230000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 66726.31850534715
+          },
+          {
+            "id": "w6d1",
+            "name": "Royal Egg",
+            "area": "Yolkrock Basin",
+            "hp": 3000000000000,
+            "coins": 350000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 97647.52497632414
+          },
+          {
+            "id": "w6d2",
+            "name": "Minichief Spirit",
+            "area": "Chieftain Stairway",
+            "hp": 5500000000000,
+            "coins": 400000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 110070.07561445062
+          },
+          {
+            "id": "w6d3",
+            "name": "Samurai Guardian",
+            "area": "Emperor's Castle Doorstep",
+            "hp": 10000000000000,
+            "coins": 500000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 134429.59122965802
+          }
+        ]
+      },
+      {
+        "world": "Shimmerfin Deep",
+        "monsters": [
+          {
+            "id": "w7a1",
+            "name": "Equinox Broadbass",
+            "area": "Refraction Bend",
+            "hp": 70000000000000,
+            "coins": 1100000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 273686.52579684183
+          },
+          {
+            "id": "w7a2",
+            "name": "Doodlefish",
+            "area": "Doodle Reef",
+            "hp": 1000000000000000,
+            "coins": 1600000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 382651.400460568
+          },
+          {
+            "id": "w7a3",
+            "name": "Eamsy Earl",
+            "area": "Seaweed Street",
+            "hp": 25000000000000000,
+            "coins": 2500000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 572988.6347480821
+          },
+          {
+            "id": "w7a4",
+            "name": "Shellslug",
+            "area": "Barnacle Curb",
+            "hp": 1000000000000000000,
+            "coins": 3500000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 775604.1651001419
+          },
+          {
+            "id": "w7a5",
+            "name": "Balloonfish",
+            "area": "Balloon Bay",
+            "hp": 25000000000000000000,
+            "coins": 4700000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 1011175.6666474779
+          },
+          {
+            "id": "w7a6",
+            "name": "Noble Clam",
+            "area": "The Clamworks",
+            "hp": 1000000000000000000,
+            "coins": 7000000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 1446710.5121724664
+          },
+          {
+            "id": "w7a7",
+            "name": "Litterfish",
+            "area": "Plastic Basin",
+            "hp": 3000000000000000000000,
+            "coins": 10000000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 1995129.6095819538
+          },
+          {
+            "id": "w7a8",
+            "name": "Pufferblob",
+            "area": "Puffpuff Overpass",
+            "hp": 20000000000000000000000,
+            "coins": 13000000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 2526639.8089043857
+          },
+          {
+            "id": "w7a10",
+            "name": "Spearfish",
+            "area": "Middle of Nowhere",
+            "hp": 99999999999999991611392,
+            "coins": 25300000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 4600505.445974603
+          },
+          {
+            "id": "w7a9",
+            "name": "Demonblub",
+            "area": "Pinpoint Summit",
+            "hp": 499999999999999991611392,
+            "coins": 17000000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 3216619.450314003
+          },
+          {
+            "id": "w7a11",
+            "name": "Coralcave Crab",
+            "area": "Coralcave Outskirts",
+            "hp": 2999999999999999949668352,
+            "coins": 35000000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 6161142.305412483
+          },
+          {
+            "id": "w7a12",
+            "name": "Coralcave Guardian",
+            "area": "Coralcave Perimeter",
+            "hp": 100000000000000004764729344,
+            "coins": 50000000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 8492666.824684871
+          },
+          {
+            "id": "w7b1",
+            "name": "Trench Fish",
+            "area": "Deep End of the Koipond",
+            "hp": 5000000000000000000000,
+            "coins": 12500000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 2438910.722708084
+          },
+          {
+            "id": "w7b2",
+            "name": "Boomy Mine",
+            "area": "Minefield",
+            "hp": 399999999999999966445568,
+            "coins": 35000000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 6161142.305412483
+          },
+          {
+            "id": "w7b3",
+            "name": "Pirate Underling",
+            "area": "Pirate Upper Deck",
+            "hp": 20000000000000001811939328,
+            "coins": 50000000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 8492666.824684871
+          },
+          {
+            "id": "w7b4",
+            "name": "Eggroll",
+            "area": "Sushi Perimeter",
+            "hp": 400000000000000019058917376,
+            "coins": 70000000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 11497098.073005984
+          },
+          {
+            "id": "w7b5",
+            "name": "Jellofish",
+            "area": "Jellofish Fields",
+            "hp": 5999999999999999529969516544,
+            "coins": 150000000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 22828243.39211143
+          },
+          {
+            "id": "w7b6",
+            "name": "Kelpfish",
+            "area": "Where the Kelp Meets Trench",
+            "hp": 99999999999999991433150857216,
+            "coins": 250000000,
+            "item": {"id": "Bone3", "name": "Bone3"},
+            "quantity": 36152657.309785254
+          },
+          {
+            "id": "w7b7",
+            "name": "Mantaray",
+            "area": "Trench Precipice",
+            "hp": 9999999999999999635896294965248,
+            "coins": 600000000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 79494236.75601165
+          },
+          {
+            "id": "w7b8",
+            "name": "Glowfish",
+            "area": "The Glowing Underbelly",
+            "hp": 4999999999999999727876154935214080,
+            "coins": 2500000000,
+            "item": {"id": "Bone0", "name": "Bone0"},
+            "quantity": 287174588.7492589
+          },
+          {
+            "id": "w7b9",
+            "name": "Ancientfish",
+            "area": "Ancient Fissure",
+            "hp": 299999999999999990590098323753926656,
+            "coins": 3500000000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 388741779.9059122
+          },
+          {
+            "id": "w7b10",
+            "name": "Magni Pufferfin",
+            "area": "Molten Edge",
+            "hp": 2000000000000000084841274748035923968,
+            "coins": 5000000000,
+            "item": {"id": "Bone1", "name": "Bone1"},
+            "quantity": 535886713.0372802
+          },
+          {
+            "id": "w7b11",
+            "name": "Pirate Deckhand",
+            "area": "Pirate Mess Hall",
+            "hp": 4999999999999999817948147482624,
+            "coins": 500000000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 67464052.64286937
+          },
+          {
+            "id": "w7b12",
+            "name": "Dreadnaught Captain",
+            "area": "Dreadnaught Chamber",
+            "hp": 749999999999999959181423240282112,
+            "coins": 2000000000,
+            "item": {"id": "Bone2", "name": "Bone2"},
+            "quantity": 234923710.49369657
+          }
+        ]
+      }
+    ],
+    "unplaced": [
+      {
+        "id": "ForgeA",
+        "name": "Fire Forge",
+        "area": null,
+        "hp": 420,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "ForgeB",
+        "name": "Cinder Forge",
+        "area": null,
+        "hp": 420,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "Bandit_Bob",
+        "name": "Bandit Bob",
+        "area": null,
+        "hp": 420,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "SoulCard1",
+        "name": "Forest Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard2",
+        "name": "Dune Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard3",
+        "name": "Rooted Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard4",
+        "name": "Frigid Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard5",
+        "name": "Squishy Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard6",
+        "name": "Oozie Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard7",
+        "name": "Breezy Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SoulCard8",
+        "name": "Deepsea Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard1",
+        "name": "Froge",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard2",
+        "name": "Crabbo",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard3",
+        "name": "Scorpie",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard4",
+        "name": "Mousey",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard5",
+        "name": "Owlio",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard6",
+        "name": "Pingy",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard7",
+        "name": "Bunny",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard8",
+        "name": "Dung Beat",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard9",
+        "name": "Honker",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard10",
+        "name": "Blobfish",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "CritterCard11",
+        "name": "Tuttle",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "rift1",
+        "name": "Rift Spooker",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 2513.831276638858
+      },
+      {
+        "id": "rift2",
+        "name": "Rift Slug",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 2513.831276638858
+      },
+      {
+        "id": "rift3",
+        "name": "Rift Jocund",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 2513.831276638858
+      },
+      {
+        "id": "rift4",
+        "name": "Rift Hivemind",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 2513.831276638858
+      },
+      {
+        "id": "rift5",
+        "name": "Rift Stalker",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 2513.831276638858
+      },
+      {
+        "id": "frogP",
+        "name": "Poisonic Frog",
+        "area": null,
+        "hp": 50,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "frogNest",
+        "name": "Frog Nest",
+        "area": null,
+        "hp": 3000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "frogD",
+        "name": "Globohopper",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "frogY",
+        "name": "King Frog",
+        "area": null,
+        "hp": 2500,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "frogR",
+        "name": "Lava Slimer",
+        "area": null,
+        "hp": 2500,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "frogW",
+        "name": "Chromatium Frog",
+        "area": null,
+        "hp": 10000,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "frogGG",
+        "name": "Eldritch Croaker",
+        "area": null,
+        "hp": 20000,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "frogGR",
+        "name": "Grandfrogger",
+        "area": null,
+        "hp": 700,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "frogGR2",
+        "name": "Rotting Grandfrogger",
+        "area": null,
+        "hp": 17500,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "frogGR3",
+        "name": "Forlorn Grandfrogger",
+        "area": null,
+        "hp": 350000,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "frogGR4",
+        "name": "Vengeful Grandfrogger",
+        "area": null,
+        "hp": 1400000,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "Meteor",
+        "name": "Fallen Meteor",
+        "area": null,
+        "hp": 1000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "rocky",
+        "name": "Grumblo",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "cactus",
+        "name": "Cactopunk",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "totem",
+        "name": "Lazlo",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "target",
+        "name": "Target",
+        "area": null,
+        "hp": 18500,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "steakR",
+        "name": "Beefie",
+        "area": null,
+        "hp": 23000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "potatoB",
+        "name": "Crescent Spud",
+        "area": null,
+        "hp": 18500,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "snakeZ",
+        "name": "Snakenhotep",
+        "area": null,
+        "hp": 1750,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "snakeZ2",
+        "name": "Enraged Snakenhotep",
+        "area": null,
+        "hp": 12250,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "snakeZ3",
+        "name": "Inevitable Snakenhotep",
+        "area": null,
+        "hp": 1750000,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "iceknight",
+        "name": "Ice Guard",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "iceBossZ",
+        "name": "Glaciaxus",
+        "area": null,
+        "hp": 2800,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "iceBossZ2",
+        "name": "Golden Glaciaxus",
+        "area": null,
+        "hp": 66000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "iceBossZ3",
+        "name": "Caustic Glaciaxus",
+        "area": null,
+        "hp": 4480000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "rockG",
+        "name": "Healing Rune",
+        "area": null,
+        "hp": 1600,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "rockB",
+        "name": "Shielding Rune",
+        "area": null,
+        "hp": 2500,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "rockS",
+        "name": "Skeleton Rune",
+        "area": null,
+        "hp": 20000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Iceball",
+        "name": "Ice Ball",
+        "area": null,
+        "hp": 200000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "caveA",
+        "name": "Demon Hound",
+        "area": null,
+        "hp": 25000000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "caveB",
+        "name": "Gloomie Mushroom",
+        "area": null,
+        "hp": 2500000000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "caveC",
+        "name": "Ancient Golem",
+        "area": null,
+        "hp": 30000000000000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "caveD",
+        "name": "Crystal Glunko",
+        "area": null,
+        "hp": 10000000000000000000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "reindeer",
+        "name": "Spirit Reindeer",
+        "area": null,
+        "hp": 500000000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "w7c3",
+        "name": "Guppy",
+        "area": null,
+        "hp": 2000000000000000084841274748035923968,
+        "coins": 5000000000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 535886713.0372802
+      },
+      {
+        "id": "w7d1",
+        "name": "RIP Tide",
+        "area": null,
+        "hp": 10000000000000,
+        "coins": 65000,
+        "item": {"id": "Bone3", "name": "Bone3"},
+        "quantity": 20357.32936747176
+      },
+      {
+        "id": "shovelR",
+        "name": "Dig Doug",
+        "area": null,
+        "hp": 14000,
+        "coins": 220,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 128.28633935556206
+      },
+      {
+        "id": "skele",
+        "name": "Xylobone",
+        "area": null,
+        "hp": 200000,
+        "coins": 100,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 63.09573444801933
+      },
+      {
+        "id": "poopBig",
+        "name": "Dr Defecaus",
+        "area": null,
+        "hp": 750000,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "babayaga",
+        "name": "Baba Yaga",
+        "area": null,
+        "hp": 150000,
+        "coins": 800,
+        "item": {"id": "Bone2", "name": "Bone2"},
+        "quantity": 40.438668882841924
+      },
+      {
+        "id": "slimeB",
+        "name": "Glunko The Massive",
+        "area": null,
+        "hp": 10000,
+        "coins": 500,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 268.5795883818439
+      },
+      {
+        "id": "babaHour",
+        "name": "Biggie Hours",
+        "area": null,
+        "hp": 800000,
+        "coins": 3000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1347.1288257976296
+      },
+      {
+        "id": "babaMummy",
+        "name": "King Doot",
+        "area": null,
+        "hp": 3000000,
+        "coins": 7500,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 3003.164388961496
+      },
+      {
+        "id": "mini3a",
+        "name": "Dilapidated Slush",
+        "area": null,
+        "hp": 12500000,
+        "coins": 13000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 4975.362495079193
+      },
+      {
+        "id": "mini4a",
+        "name": "Mutated Mush",
+        "area": null,
+        "hp": 120000000,
+        "coins": 25000,
+        "item": {"id": "Bone1", "name": "Bone1"},
+        "quantity": 9019.445565982383
+      },
+      {
+        "id": "mini5a",
+        "name": "Domeo Magmus",
+        "area": null,
+        "hp": 1000000000,
+        "coins": 20000,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 7428.942485875673
+      },
+      {
+        "id": "mini6a",
+        "name": "Demented Spiritlord",
+        "area": null,
+        "hp": 25000000000000,
+        "coins": 100000,
+        "item": {"id": "Bone3", "name": "Bone3"},
+        "quantity": 30568.04874458869
+      },
+      {
+        "id": "xmasEvent",
+        "name": "Giftmas Blobulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 10,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 7.943282347242816
+      },
+      {
+        "id": "xmasEvent2",
+        "name": "Meaning of Giftmas",
+        "area": null,
+        "hp": 750000,
+        "coins": 10,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 7.943282347242816
+      },
+      {
+        "id": "xmasEvent3",
+        "name": "Golden Giftmas Box",
+        "area": null,
+        "hp": 750000,
+        "coins": 10,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 7.943282347242816
+      },
+      {
+        "id": "xmasEvent4",
+        "name": "Big Ol Giftmas Box",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "loveEvent",
+        "name": "Loveulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "loveEvent2",
+        "name": "Chocco Box",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "loveEvent3",
+        "name": "Giant Rose",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "EasterEvent1",
+        "name": "Egggulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "EasterEvent2",
+        "name": "Egg Capsule",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "SummerEvent1",
+        "name": "Coastiolyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "SummerEvent2",
+        "name": "Summer Spirit",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "springEvent1",
+        "name": "Bubbulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "springEvent2",
+        "name": "Spring Splendor",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "fallEvent1",
+        "name": "Halloween Pumpkin",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "anni4Event1",
+        "name": "IdleOn 4th Anniversary",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "cropfallEvent1",
+        "name": "Bort The Cornhusk",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "luckEvent1",
+        "name": "Luckulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "luckEvent2",
+        "name": "Potluck",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "anni5Event1",
+        "name": "IdleOn 5th Anniversary",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "fallEvent2",
+        "name": "Halloween Grave",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "ghost",
+        "name": "Ghost",
+        "area": null,
+        "hp": 1000,
+        "coins": 10,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 7.943282347242816
+      },
+      {
+        "id": "slimeR",
+        "name": "Valenslime",
+        "area": null,
+        "hp": 500,
+        "coins": 10,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 7.943282347242816
+      },
+      {
+        "id": "sheepB",
+        "name": "Floofie",
+        "area": null,
+        "hp": 300,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "snakeY",
+        "name": "Shell Snake",
+        "area": null,
+        "hp": 170,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "crabcakeB",
+        "name": "Mr Blueberry",
+        "area": null,
+        "hp": 500,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "shovelY",
+        "name": "Plasti Doug",
+        "area": null,
+        "hp": 14000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "fm_rat",
+        "name": "Verminous",
+        "area": null,
+        "hp": 100000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "Fish1",
+        "name": "Goldfish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish2",
+        "name": "Hermit Can",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish3",
+        "name": "Jellyfish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish4",
+        "name": "Bloach",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish5",
+        "name": "Skelefish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish6",
+        "name": "Shark",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish7",
+        "name": "Manta Ray",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish8",
+        "name": "Kraken",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish9",
+        "name": "Icefish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish10",
+        "name": "Shellfish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish11",
+        "name": "Jumbo Shrimp",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish12",
+        "name": "Caulifish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish13",
+        "name": "Equinox Fish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "Fish14",
+        "name": "Trench Fish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest1",
+        "name": "Fly Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest2",
+        "name": "Butterfly Bar",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest3",
+        "name": "Sentient Bowl",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest4",
+        "name": "Grocery Bag",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest5",
+        "name": "Snowden",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest6",
+        "name": "Icicle Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest7",
+        "name": "Bee Hive",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest8",
+        "name": "Fairy Hovel",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest9",
+        "name": "Scarab Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest10",
+        "name": "Mote Hovel",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest11",
+        "name": "Equinox Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest12",
+        "name": "Ladybug Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest13",
+        "name": "Firefly Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest14",
+        "name": "Fractal Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BugNest15",
+        "name": "Litter Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "BossPart",
+        "name": "Error",
+        "area": null,
+        "hp": 69420,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "EfauntArm",
+        "name": "Error",
+        "area": null,
+        "hp": 69420,
+        "coins": 1,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard0",
+        "name": "Fearful Tunnel",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard1",
+        "name": "Decaying Crevasse",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard2",
+        "name": "Buried Church",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard3",
+        "name": "One Way Opening",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard4",
+        "name": "Plunder Cranny",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard5",
+        "name": "Kelp Forest",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      },
+      {
+        "id": "SpelunkingCard6",
+        "name": "Burned Tunnel",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 1
+      }
+    ]
+  },
+  {
+    "chance": 0.25,
+    "most": 2,
+    "worlds": [
+      {
+        "world": "Hyperion Nebula",
+        "monsters": [
+          {
+            "id": "riftAll",
+            "name": "The Rift",
+            "area": "The Rift",
+            "hp": 1000,
+            "coins": 6000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 1296.7075357726676
+          },
+          {
+            "id": "mushP",
+            "name": "Purp Mushroom",
+            "area": "Spaceway Raceway",
+            "hp": 800000,
+            "coins": 1100,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 232.27881832687504
+          },
+          {
+            "id": "w4a2",
+            "name": "TV",
+            "area": "TV Outpost",
+            "hp": 1000000,
+            "coins": 1260,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 330.6789077864464
+          },
+          {
+            "id": "w4a3",
+            "name": "Donut",
+            "area": "Donut Drive-In",
+            "hp": 1200000,
+            "coins": 1430,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 311.9592817476724
+          },
+          {
+            "id": "demonP",
+            "name": "Demon Genie",
+            "area": "Outskirts of Fallstar Isle",
+            "hp": 1600000,
+            "coins": 1660,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 162.96476212990189
+          },
+          {
+            "id": "w4b2",
+            "name": "Soda Can",
+            "area": "Mountainous Deugh",
+            "hp": 2100000,
+            "coins": 1850,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 40
+          },
+          {
+            "id": "w4b1",
+            "name": "Flying Worm",
+            "area": "Wurm Highway",
+            "hp": 2500000,
+            "coins": 2100,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 523.6852829542366
+          },
+          {
+            "id": "w4b3",
+            "name": "Gelatinous Cuboid",
+            "area": "Jelly Cube Bridge",
+            "hp": 3000000,
+            "coins": 2300,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 268.7407307645938
+          },
+          {
+            "id": "w4b4",
+            "name": "Choccie",
+            "area": "Cocoa Tunnel",
+            "hp": 4000000,
+            "coins": 2500,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 80
+          },
+          {
+            "id": "w4b5",
+            "name": "Biggole Wurm",
+            "area": "Standstill Plains",
+            "hp": 6000000,
+            "coins": 2700,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 332.41053241276626
+          },
+          {
+            "id": "w4c1",
+            "name": "Clammie",
+            "area": "Shelled Shores",
+            "hp": 8000000,
+            "coins": 3100,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 743.530055124129
+          },
+          {
+            "id": "w4c2",
+            "name": "Octodar",
+            "area": "The Untraveled Octopath",
+            "hp": 11000000,
+            "coins": 3500,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 829.3431154065868
+          },
+          {
+            "id": "w4c3",
+            "name": "Flombeige",
+            "area": "Flamboyant Bayou",
+            "hp": 15000000,
+            "coins": 4500,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 194.93262340674735
+          },
+          {
+            "id": "w4c4",
+            "name": "Stilted Seeker",
+            "area": "Enclave of Eyes",
+            "hp": 20000000,
+            "coins": 5000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 1143.262629818316
+          }
+        ]
+      },
+      {
+        "world": "Blunder Hills",
+        "monsters": [
+          {
+            "id": "mushG",
+            "name": "Green Mushroom",
+            "area": "Spore Meadows",
+            "hp": 32,
+            "coins": 5,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 2.2811088413887024
+          },
+          {
+            "id": "frogG",
+            "name": "Frog",
+            "area": "Froggy Fields",
+            "hp": 120,
+            "coins": 35,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 13.144202578223908
+          },
+          {
+            "id": "beanG",
+            "name": "Bored Bean",
+            "area": "Valley Of The Beans",
+            "hp": 300,
+            "coins": 70,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 24.52794930585214
+          },
+          {
+            "id": "slimeG",
+            "name": "Slime",
+            "area": "Jungle Perimeter",
+            "hp": 500,
+            "coins": 110,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 36.840576746581384
+          },
+          {
+            "id": "snakeG",
+            "name": "Baby Boa",
+            "area": "Winding Willows",
+            "hp": 800,
+            "coins": 150,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 48.70293533944303
+          },
+          {
+            "id": "carrotO",
+            "name": "Carrotman",
+            "area": "Vegetable Patch",
+            "hp": 1500,
+            "coins": 200,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 63.09573444801933
+          },
+          {
+            "id": "goblinG",
+            "name": "Glublin",
+            "area": "Forest Outskirts",
+            "hp": 2500,
+            "coins": 250,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 0.5358867312681466
+          },
+          {
+            "id": "plank",
+            "name": "Wode Board",
+            "area": "Encroaching Forest Villas",
+            "hp": 3500,
+            "coins": 290,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 88.15180350879756
+          },
+          {
+            "id": "frogBIG",
+            "name": "Gigafrog",
+            "area": "Tucked Away",
+            "hp": 4500,
+            "coins": 350,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 104.40811230818947
+          },
+          {
+            "id": "branch",
+            "name": "Walking Stick",
+            "area": "The Base Of The Bark",
+            "hp": 4500,
+            "coins": 270,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 8.299852399462415
+          },
+          {
+            "id": "acorn",
+            "name": "Nutto",
+            "area": "Hollowed Trunk",
+            "hp": 10000,
+            "coins": 300,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 90.88289091276846
+          },
+          {
+            "id": "mushW",
+            "name": "Wood Mushroom",
+            "area": "Where the Branches End",
+            "hp": 30000,
+            "coins": 440,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 128.28633935556206
+          },
+          {
+            "id": "poopSmall",
+            "name": "Poop",
+            "area": "Ploppy Sewers",
+            "hp": 15000,
+            "coins": 480,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 71.8329638300799
+          },
+          {
+            "id": "ratB",
+            "name": "Rat",
+            "area": "Rats Nest",
+            "hp": 50000,
+            "coins": 550,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 91.15549419950386
+          },
+          {
+            "id": "poopD",
+            "name": "Boop",
+            "area": "Meel's Crypt",
+            "hp": 700000,
+            "coins": 1,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 0.5358867312681466
+          },
+          {
+            "id": "mushR",
+            "name": "Red Mushroom",
+            "area": "Birch Enclave",
+            "hp": 1000,
+            "coins": 15,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 6.131336292779301
+          }
+        ]
+      },
+      {
+        "world": "Yum-Yum Desert",
+        "monsters": [
+          {
+            "id": "jarSand",
+            "name": "Sandy Pot",
+            "area": "Jar Bridge",
+            "hp": 5000,
+            "coins": 310,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 93.6048880828484
+          },
+          {
+            "id": "mimicA",
+            "name": "Mimic",
+            "area": "The Mimic Hole",
+            "hp": 9000,
+            "coins": 350,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 104.40811230818947
+          },
+          {
+            "id": "crabcake",
+            "name": "Crabcake",
+            "area": "Dessert Dunes",
+            "hp": 13000,
+            "coins": 380,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 112.42897230261576
+          },
+          {
+            "id": "coconut",
+            "name": "Mafioso",
+            "area": "The Grandioso Canyon",
+            "hp": 18000,
+            "coins": 400,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 48.99505578288232
+          },
+          {
+            "id": "sandcastle",
+            "name": "Sand Castle",
+            "area": "Shifty Sandbox",
+            "hp": 24000,
+            "coins": 430,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 125.65929358420203
+          },
+          {
+            "id": "pincermin",
+            "name": "Pincermin",
+            "area": "Pincer Plateau",
+            "hp": 30000,
+            "coins": 460,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 66.21055276892366
+          },
+          {
+            "id": "potato",
+            "name": "Mashed Potato",
+            "area": "Slamabam Straightaway",
+            "hp": 38000,
+            "coins": 490,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 141.3349195158329
+          },
+          {
+            "id": "steak",
+            "name": "Tyson",
+            "area": "The Ring",
+            "hp": 47000,
+            "coins": 520,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 149.0994403010139
+          },
+          {
+            "id": "moonman",
+            "name": "Moonmoon",
+            "area": "Up Up Down Down",
+            "hp": 55000,
+            "coins": 555,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 92.51715892928068
+          },
+          {
+            "id": "sandgiant",
+            "name": "Sand Giant",
+            "area": "Sands of Time",
+            "hp": 70000,
+            "coins": 610,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 107.35678212249628
+          },
+          {
+            "id": "snailZ",
+            "name": "Snelbie",
+            "area": "Djonnuttown",
+            "hp": 70000,
+            "coins": 670,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 123.2897267809993
+          }
+        ]
+      },
+      {
+        "world": "Frostbite Tundra",
+        "monsters": [
+          {
+            "id": "sheep",
+            "name": "Sheepie",
+            "area": "Steep Sheep Ledge",
+            "hp": 90000,
+            "coins": 730,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 202.3315357781657
+          },
+          {
+            "id": "flake",
+            "name": "Frost Flake",
+            "area": "Snowfield Outskirts",
+            "hp": 110000,
+            "coins": 770,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 3
+          },
+          {
+            "id": "stache",
+            "name": "Sir Stache",
+            "area": "The Stache Split",
+            "hp": 130000,
+            "coins": 800,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 157.07585880121795
+          },
+          {
+            "id": "ram",
+            "name": "Dedotated Ram",
+            "area": "Wam Wonderland",
+            "hp": 2000000,
+            "coins": 1500,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 135.4369256423718
+          },
+          {
+            "id": "bloque",
+            "name": "Bloque",
+            "area": "Refrigeration Station",
+            "hp": 150000,
+            "coins": 830,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 8.181188424538417
+          },
+          {
+            "id": "mamoth",
+            "name": "Mamooth",
+            "area": "Mamooooth Mountain",
+            "hp": 175000,
+            "coins": 865,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 235.71515217694335
+          },
+          {
+            "id": "snowball",
+            "name": "Snowman",
+            "area": "Rollin' Tundra",
+            "hp": 200000,
+            "coins": 870,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 17.247390031976664
+          },
+          {
+            "id": "penguin",
+            "name": "Penguin",
+            "area": "Signature Slopes",
+            "hp": 230000,
+            "coins": 880,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 177.4595709689546
+          },
+          {
+            "id": "thermostat",
+            "name": "Thermister",
+            "area": "Thermonuclear Climb",
+            "hp": 260000,
+            "coins": 920,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 27.867480380008537
+          },
+          {
+            "id": "glass",
+            "name": "Quenchie",
+            "area": "Waterlogged Entrance",
+            "hp": 290000,
+            "coins": 955,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 257.6772270961568
+          },
+          {
+            "id": "snakeB",
+            "name": "Cryosnake",
+            "area": "Cryo Catacombs",
+            "hp": 330000,
+            "coins": 985,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 203.82762157386847
+          },
+          {
+            "id": "speaker",
+            "name": "Bop Box",
+            "area": "Overpass of Sound",
+            "hp": 400000,
+            "coins": 1020,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 47.92299115228822
+          },
+          {
+            "id": "eye",
+            "name": "Neyeptune",
+            "area": "Crystal Basecamp",
+            "hp": 500000,
+            "coins": 1075,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 286.6425255975819
+          },
+          {
+            "id": "skele2",
+            "name": "Bloodbone",
+            "area": "Hell Hath Frozen Over",
+            "hp": 10000000,
+            "coins": 2500,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 80
+          }
+        ]
+      },
+      {
+        "world": "Smolderin' Plateau",
+        "monsters": [
+          {
+            "id": "w5a1",
+            "name": "Suggma",
+            "area": "Naut Sake Perimeter",
+            "hp": 25000000,
+            "coins": 6000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 1296.7075357726676
+          },
+          {
+            "id": "w5a2",
+            "name": "Maccie",
+            "area": "Niagrilled Falls",
+            "hp": 35000000,
+            "coins": 7000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 433.0808600498888
+          },
+          {
+            "id": "w5a3",
+            "name": "Mister Brightside",
+            "area": "The Killer Roundabout",
+            "hp": 60000000,
+            "coins": 8500,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 1843.1048292398832
+          },
+          {
+            "id": "w5a4",
+            "name": "Cheese Nub",
+            "area": "Cracker Jack Lake",
+            "hp": 90000000,
+            "coins": 10000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 1374.1761236278858
+          },
+          {
+            "id": "w5a5",
+            "name": "Stiltmole",
+            "area": "The Great Molehill",
+            "hp": 130000000,
+            "coins": 12500,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 551.6293005178001
+          },
+          {
+            "id": "w5b1",
+            "name": "Molti",
+            "area": "Erruption River",
+            "hp": 200000000,
+            "coins": 15000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 3026.9993006007576
+          },
+          {
+            "id": "w5b2",
+            "name": "Purgatory Stalker",
+            "area": "Mount Doomish",
+            "hp": 300000000,
+            "coins": 17000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 3439.35522508325
+          },
+          {
+            "id": "w5b3",
+            "name": "Citringe",
+            "area": "OJ Bay",
+            "hp": 420000000,
+            "coins": 19000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 1447.8350210314322
+          },
+          {
+            "id": "w5b4",
+            "name": "Lampar",
+            "area": "Lampar Lake",
+            "hp": 600000000,
+            "coins": 22000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 2912.8061453169994
+          },
+          {
+            "id": "w5b5",
+            "name": "Fire Spirit",
+            "area": "Spitfire River",
+            "hp": 720000000,
+            "coins": 25000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 1211.5942130940687
+          },
+          {
+            "id": "w5b6",
+            "name": "Biggole Mole",
+            "area": "Miner Mole Outskirts",
+            "hp": 900000000,
+            "coins": 29000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 5562.00278530507
+          },
+          {
+            "id": "w5c1",
+            "name": "Crawler",
+            "area": "Crawly Catacombs",
+            "hp": 1200000000,
+            "coins": 36000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 2757.7267762510037
+          },
+          {
+            "id": "w5c2",
+            "name": "Tremor Wurm",
+            "area": "The Worm Nest",
+            "hp": 1500000000,
+            "coins": 50000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 6213.945037258322
+          }
+        ]
+      },
+      {
+        "world": "Spirited Valley",
+        "monsters": [
+          {
+            "id": "w6a1",
+            "name": "Sprout Spirit",
+            "area": "Gooble Goop Creek",
+            "hp": 3000000000,
+            "coins": 65000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 4849.072698272709
+          },
+          {
+            "id": "w6a2",
+            "name": "Ricecake",
+            "area": "Picnic Bridgeways",
+            "hp": 4500000000,
+            "coins": 72000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 12608.756295870424
+          },
+          {
+            "id": "w6a3",
+            "name": "River Spirit",
+            "area": "Irrigation Station",
+            "hp": 7000000000,
+            "coins": 80000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 3709.5498270756793
+          },
+          {
+            "id": "w6a4",
+            "name": "Baby Troll",
+            "area": "Troll Playground",
+            "hp": 20000000000,
+            "coins": 89000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 2067.618262052764
+          },
+          {
+            "id": "w6a5",
+            "name": "Woodlin Spirit",
+            "area": "Edge of the Valley",
+            "hp": 42000000000,
+            "coins": 98500,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 16679.241053921276
+          },
+          {
+            "id": "w6b1",
+            "name": "Bamboo Spirit",
+            "area": "Bamboo Laboredge",
+            "hp": 130000000000,
+            "coins": 130000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 21459.619685071917
+          },
+          {
+            "id": "w6b2",
+            "name": "Lantern Spirit",
+            "area": "Lightway Path",
+            "hp": 250000000000,
+            "coins": 145000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 16355.443144495368
+          },
+          {
+            "id": "w6b3",
+            "name": "Mama Troll",
+            "area": "Troll Broodnest",
+            "hp": 370000000000,
+            "coins": 160000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 11165.060235267156
+          },
+          {
+            "id": "w6b4",
+            "name": "Leek Spirit",
+            "area": "Above the Clouds",
+            "hp": 610000000000,
+            "coins": 175000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 28041.887827458857
+          },
+          {
+            "id": "w6c1",
+            "name": "Ceramic Spirit",
+            "area": "Sleepy Skyline",
+            "hp": 1250000000000,
+            "coins": 200000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 31587.3410737698
+          },
+          {
+            "id": "w6c2",
+            "name": "Skydoggie Spirit",
+            "area": "Dozey Dogpark",
+            "hp": 1600000000000,
+            "coins": 230000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 24819.082808082945
+          },
+          {
+            "id": "w6d1",
+            "name": "Royal Egg",
+            "area": "Yolkrock Basin",
+            "hp": 3000000000000,
+            "coins": 350000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 22777.505001145804
+          },
+          {
+            "id": "w6d2",
+            "name": "Minichief Spirit",
+            "area": "Chieftain Stairway",
+            "hp": 5500000000000,
+            "coins": 400000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 15595.675062937851
+          },
+          {
+            "id": "w6d3",
+            "name": "Samurai Guardian",
+            "area": "Emperor's Castle Doorstep",
+            "hp": 10000000000000,
+            "coins": 500000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 9403.700588870015
+          }
+        ]
+      },
+      {
+        "world": "Shimmerfin Deep",
+        "monsters": [
+          {
+            "id": "w7a1",
+            "name": "Equinox Broadbass",
+            "area": "Refraction Bend",
+            "hp": 70000000000000,
+            "coins": 1100000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 146664.97770140483
+          },
+          {
+            "id": "w7a2",
+            "name": "Doodlefish",
+            "area": "Doodle Reef",
+            "hp": 1000000000000000,
+            "coins": 1600000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 24980.156258422423
+          },
+          {
+            "id": "w7a3",
+            "name": "Eamsy Earl",
+            "area": "Seaweed Street",
+            "hp": 25000000000000000,
+            "coins": 2500000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 134475.43946759828
+          },
+          {
+            "id": "w7a4",
+            "name": "Shellslug",
+            "area": "Barnacle Curb",
+            "hp": 1000000000000000000,
+            "coins": 3500000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 47971.192928004755
+          },
+          {
+            "id": "w7a5",
+            "name": "Balloonfish",
+            "area": "Balloon Bay",
+            "hp": 25000000000000000000,
+            "coins": 4700000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 61306.828097122496
+          },
+          {
+            "id": "w7a6",
+            "name": "Noble Clam",
+            "area": "The Clamworks",
+            "hp": 1000000000000000000,
+            "coins": 7000000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 85379.06967292346
+          },
+          {
+            "id": "w7a7",
+            "name": "Litterfish",
+            "area": "Plastic Basin",
+            "hp": 3000000000000000000000,
+            "coins": 10000000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 1069210.6384139701
+          },
+          {
+            "id": "w7a8",
+            "name": "Pufferblob",
+            "area": "Puffpuff Overpass",
+            "hp": 20000000000000000000000,
+            "coins": 13000000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 939974.0495443168
+          },
+          {
+            "id": "w7a10",
+            "name": "Spearfish",
+            "area": "Middle of Nowhere",
+            "hp": 99999999999999991611392,
+            "coins": 25300000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 580314.6559058707
+          },
+          {
+            "id": "w7a9",
+            "name": "Demonblub",
+            "area": "Pinpoint Summit",
+            "hp": 499999999999999991611392,
+            "coins": 17000000,
+            "item": {"id": "Tach0", "name": "Tach0"},
+            "quantity": 1723760.9307209786
+          },
+          {
+            "id": "w7a11",
+            "name": "Coralcave Crab",
+            "area": "Coralcave Outskirts",
+            "hp": 2999999999999999949668352,
+            "coins": 35000000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 1447296.5776378778
+          },
+          {
+            "id": "w7a12",
+            "name": "Coralcave Guardian",
+            "area": "Coralcave Perimeter",
+            "hp": 100000000000000004764729344,
+            "coins": 50000000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 437027.0528612188
+          },
+          {
+            "id": "w7b1",
+            "name": "Trench Fish",
+            "area": "Deep End of the Koipond",
+            "hp": 5000000000000000000000,
+            "coins": 12500000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 314194.96907421557
+          },
+          {
+            "id": "w7b2",
+            "name": "Boomy Mine",
+            "area": "Minefield",
+            "hp": 399999999999999966445568,
+            "coins": 35000000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 1447296.5776378778
+          },
+          {
+            "id": "w7b3",
+            "name": "Pirate Underling",
+            "area": "Pirate Upper Deck",
+            "hp": 20000000000000001811939328,
+            "coins": 50000000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 437027.0528612188
+          },
+          {
+            "id": "w7b4",
+            "name": "Eggroll",
+            "area": "Sushi Perimeter",
+            "hp": 400000000000000019058917376,
+            "coins": 70000000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 6161122.580951966
+          },
+          {
+            "id": "w7b5",
+            "name": "Jellofish",
+            "area": "Jellofish Fields",
+            "hp": 5999999999999999529969516544,
+            "coins": 150000000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 2730220.569415354
+          },
+          {
+            "id": "w7b6",
+            "name": "Kelpfish",
+            "area": "Where the Kelp Meets Trench",
+            "hp": 99999999999999991433150857216,
+            "coins": 250000000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 13450413.29829759
+          },
+          {
+            "id": "w7b7",
+            "name": "Mantaray",
+            "area": "Trench Precipice",
+            "hp": 9999999999999999635896294965248,
+            "coins": 600000000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 9120055.51013166
+          },
+          {
+            "id": "w7b8",
+            "name": "Glowfish",
+            "area": "The Glowing Underbelly",
+            "hp": 4999999999999999727876154935214080,
+            "coins": 2500000000,
+            "item": {"id": "Tach3", "name": "Tach3"},
+            "quantity": 67464075.61846066
+          },
+          {
+            "id": "w7b9",
+            "name": "Ancientfish",
+            "area": "Ancient Fissure",
+            "hp": 299999999999999990590098323753926656,
+            "coins": 3500000000,
+            "item": {"id": "Tach2", "name": "Tach2"},
+            "quantity": 144627880.403471
+          },
+          {
+            "id": "w7b10",
+            "name": "Magni Pufferfin",
+            "area": "Molten Edge",
+            "hp": 2000000000000000084841274748035923968,
+            "coins": 5000000000,
+            "item": {"id": "Tach1", "name": "Tach1"},
+            "quantity": 287174575.8780938
+          },
+          {
+            "id": "w7b11",
+            "name": "Pirate Deckhand",
+            "area": "Pirate Mess Hall",
+            "hp": 4999999999999999817948147482624,
+            "coins": 500000000,
+            "item": {"id": "Tach5", "name": "Tach5"},
+            "quantity": 2955106.966666045
+          },
+          {
+            "id": "w7b12",
+            "name": "Dreadnaught Captain",
+            "area": "Dreadnaught Chamber",
+            "hp": 749999999999999959181423240282112,
+            "coins": 2000000000,
+            "item": {"id": "Tach4", "name": "Tach4"},
+            "quantity": 25995833.87150724
+          }
+        ]
+      }
+    ],
+    "unplaced": [
+      {
+        "id": "ForgeA",
+        "name": "Fire Forge",
+        "area": null,
+        "hp": 420,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "ForgeB",
+        "name": "Cinder Forge",
+        "area": null,
+        "hp": 420,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "Bandit_Bob",
+        "name": "Bandit Bob",
+        "area": null,
+        "hp": 420,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "SoulCard1",
+        "name": "Forest Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard2",
+        "name": "Dune Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard3",
+        "name": "Rooted Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard4",
+        "name": "Frigid Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard5",
+        "name": "Squishy Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard6",
+        "name": "Oozie Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard7",
+        "name": "Breezy Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SoulCard8",
+        "name": "Deepsea Soul",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard1",
+        "name": "Froge",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard2",
+        "name": "Crabbo",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard3",
+        "name": "Scorpie",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard4",
+        "name": "Mousey",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard5",
+        "name": "Owlio",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard6",
+        "name": "Pingy",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard7",
+        "name": "Bunny",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard8",
+        "name": "Dung Beat",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard9",
+        "name": "Honker",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard10",
+        "name": "Blobfish",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "CritterCard11",
+        "name": "Tuttle",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "rift1",
+        "name": "Rift Spooker",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Tach1", "name": "Tach1"},
+        "quantity": 1296.7075357726676
+      },
+      {
+        "id": "rift2",
+        "name": "Rift Slug",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Tach1", "name": "Tach1"},
+        "quantity": 1296.7075357726676
+      },
+      {
+        "id": "rift3",
+        "name": "Rift Jocund",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Tach1", "name": "Tach1"},
+        "quantity": 1296.7075357726676
+      },
+      {
+        "id": "rift4",
+        "name": "Rift Hivemind",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Tach1", "name": "Tach1"},
+        "quantity": 1296.7075357726676
+      },
+      {
+        "id": "rift5",
+        "name": "Rift Stalker",
+        "area": null,
+        "hp": 1000,
+        "coins": 6000,
+        "item": {"id": "Tach1", "name": "Tach1"},
+        "quantity": 1296.7075357726676
+      },
+      {
+        "id": "frogP",
+        "name": "Poisonic Frog",
+        "area": null,
+        "hp": 50,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "frogNest",
+        "name": "Frog Nest",
+        "area": null,
+        "hp": 3000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "frogD",
+        "name": "Globohopper",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "frogY",
+        "name": "King Frog",
+        "area": null,
+        "hp": 2500,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "frogR",
+        "name": "Lava Slimer",
+        "area": null,
+        "hp": 2500,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "frogW",
+        "name": "Chromatium Frog",
+        "area": null,
+        "hp": 10000,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "frogGG",
+        "name": "Eldritch Croaker",
+        "area": null,
+        "hp": 20000,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "frogGR",
+        "name": "Grandfrogger",
+        "area": null,
+        "hp": 700,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "frogGR2",
+        "name": "Rotting Grandfrogger",
+        "area": null,
+        "hp": 17500,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "frogGR3",
+        "name": "Forlorn Grandfrogger",
+        "area": null,
+        "hp": 350000,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "frogGR4",
+        "name": "Vengeful Grandfrogger",
+        "area": null,
+        "hp": 1400000,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "Meteor",
+        "name": "Fallen Meteor",
+        "area": null,
+        "hp": 1000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "rocky",
+        "name": "Grumblo",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "cactus",
+        "name": "Cactopunk",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "totem",
+        "name": "Lazlo",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "target",
+        "name": "Target",
+        "area": null,
+        "hp": 18500,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "steakR",
+        "name": "Beefie",
+        "area": null,
+        "hp": 23000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "potatoB",
+        "name": "Crescent Spud",
+        "area": null,
+        "hp": 18500,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "snakeZ",
+        "name": "Snakenhotep",
+        "area": null,
+        "hp": 1750,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "snakeZ2",
+        "name": "Enraged Snakenhotep",
+        "area": null,
+        "hp": 12250,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "snakeZ3",
+        "name": "Inevitable Snakenhotep",
+        "area": null,
+        "hp": 1750000,
+        "coins": 25000,
+        "item": {"id": "Tach4", "name": "Tach4"},
+        "quantity": 1211.5942130940687
+      },
+      {
+        "id": "iceknight",
+        "name": "Ice Guard",
+        "area": null,
+        "hp": 10000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "iceBossZ",
+        "name": "Glaciaxus",
+        "area": null,
+        "hp": 2800,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "iceBossZ2",
+        "name": "Golden Glaciaxus",
+        "area": null,
+        "hp": 66000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "iceBossZ3",
+        "name": "Caustic Glaciaxus",
+        "area": null,
+        "hp": 4480000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "rockG",
+        "name": "Healing Rune",
+        "area": null,
+        "hp": 1600,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "rockB",
+        "name": "Shielding Rune",
+        "area": null,
+        "hp": 2500,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "rockS",
+        "name": "Skeleton Rune",
+        "area": null,
+        "hp": 20000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Iceball",
+        "name": "Ice Ball",
+        "area": null,
+        "hp": 200000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "caveA",
+        "name": "Demon Hound",
+        "area": null,
+        "hp": 25000000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "caveB",
+        "name": "Gloomie Mushroom",
+        "area": null,
+        "hp": 2500000000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "caveC",
+        "name": "Ancient Golem",
+        "area": null,
+        "hp": 30000000000000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "caveD",
+        "name": "Crystal Glunko",
+        "area": null,
+        "hp": 10000000000000000000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "reindeer",
+        "name": "Spirit Reindeer",
+        "area": null,
+        "hp": 500000000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "w7c3",
+        "name": "Guppy",
+        "area": null,
+        "hp": 2000000000000000084841274748035923968,
+        "coins": 5000000000,
+        "item": {"id": "Tach1", "name": "Tach1"},
+        "quantity": 287174575.8780938
+      },
+      {
+        "id": "w7d1",
+        "name": "RIP Tide",
+        "area": null,
+        "hp": 10000000000000,
+        "coins": 65000,
+        "item": {"id": "Tach3", "name": "Tach3"},
+        "quantity": 4849.072698272709
+      },
+      {
+        "id": "shovelR",
+        "name": "Dig Doug",
+        "area": null,
+        "hp": 14000,
+        "coins": 220,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 68.74694706360835
+      },
+      {
+        "id": "skele",
+        "name": "Xylobone",
+        "area": null,
+        "hp": 200000,
+        "coins": 100,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 33.81216689031207
+      },
+      {
+        "id": "poopBig",
+        "name": "Dr Defecaus",
+        "area": null,
+        "hp": 750000,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "slimeB",
+        "name": "Glunko The Massive",
+        "area": null,
+        "hp": 10000,
+        "coins": 500,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 143.9282377032906
+      },
+      {
+        "id": "xmasEvent",
+        "name": "Giftmas Blobulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 10,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 4.256699612603923
+      },
+      {
+        "id": "xmasEvent2",
+        "name": "Meaning of Giftmas",
+        "area": null,
+        "hp": 750000,
+        "coins": 10,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 4.256699612603923
+      },
+      {
+        "id": "xmasEvent3",
+        "name": "Golden Giftmas Box",
+        "area": null,
+        "hp": 750000,
+        "coins": 10,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 4.256699612603923
+      },
+      {
+        "id": "xmasEvent4",
+        "name": "Big Ol Giftmas Box",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "loveEvent",
+        "name": "Loveulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "loveEvent2",
+        "name": "Chocco Box",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "loveEvent3",
+        "name": "Giant Rose",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "EasterEvent1",
+        "name": "Egggulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "EasterEvent2",
+        "name": "Egg Capsule",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "SummerEvent1",
+        "name": "Coastiolyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "SummerEvent2",
+        "name": "Summer Spirit",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "springEvent1",
+        "name": "Bubbulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "springEvent2",
+        "name": "Spring Splendor",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "fallEvent1",
+        "name": "Halloween Pumpkin",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "anni4Event1",
+        "name": "IdleOn 4th Anniversary",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "cropfallEvent1",
+        "name": "Bort The Cornhusk",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "luckEvent1",
+        "name": "Luckulyte",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "luckEvent2",
+        "name": "Potluck",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "anni5Event1",
+        "name": "IdleOn 5th Anniversary",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "fallEvent2",
+        "name": "Halloween Grave",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "ghost",
+        "name": "Ghost",
+        "area": null,
+        "hp": 1000,
+        "coins": 10,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 4.256699612603923
+      },
+      {
+        "id": "slimeR",
+        "name": "Valenslime",
+        "area": null,
+        "hp": 500,
+        "coins": 10,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 4.256699612603923
+      },
+      {
+        "id": "sheepB",
+        "name": "Floofie",
+        "area": null,
+        "hp": 300,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "snakeY",
+        "name": "Shell Snake",
+        "area": null,
+        "hp": 170,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "crabcakeB",
+        "name": "Mr Blueberry",
+        "area": null,
+        "hp": 500,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "shovelY",
+        "name": "Plasti Doug",
+        "area": null,
+        "hp": 14000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "fm_rat",
+        "name": "Verminous",
+        "area": null,
+        "hp": 100000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "Fish1",
+        "name": "Goldfish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish2",
+        "name": "Hermit Can",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish3",
+        "name": "Jellyfish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish4",
+        "name": "Bloach",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish5",
+        "name": "Skelefish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish6",
+        "name": "Shark",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish7",
+        "name": "Manta Ray",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish8",
+        "name": "Kraken",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish9",
+        "name": "Icefish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish10",
+        "name": "Shellfish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish11",
+        "name": "Jumbo Shrimp",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish12",
+        "name": "Caulifish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish13",
+        "name": "Equinox Fish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "Fish14",
+        "name": "Trench Fish",
+        "area": null,
+        "hp": 750000,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest1",
+        "name": "Fly Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest2",
+        "name": "Butterfly Bar",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest3",
+        "name": "Sentient Bowl",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest4",
+        "name": "Grocery Bag",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest5",
+        "name": "Snowden",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest6",
+        "name": "Icicle Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest7",
+        "name": "Bee Hive",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest8",
+        "name": "Fairy Hovel",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest9",
+        "name": "Scarab Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest10",
+        "name": "Mote Hovel",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest11",
+        "name": "Equinox Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest12",
+        "name": "Ladybug Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest13",
+        "name": "Firefly Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest14",
+        "name": "Fractal Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BugNest15",
+        "name": "Litter Nest",
+        "area": null,
+        "hp": 999999999,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "BossPart",
+        "name": "Error",
+        "area": null,
+        "hp": 69420,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "EfauntArm",
+        "name": "Error",
+        "area": null,
+        "hp": 69420,
+        "coins": 1,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard0",
+        "name": "Fearful Tunnel",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard1",
+        "name": "Decaying Crevasse",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard2",
+        "name": "Buried Church",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard3",
+        "name": "One Way Opening",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard4",
+        "name": "Plunder Cranny",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard5",
+        "name": "Kelp Forest",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      },
+      {
+        "id": "SpelunkingCard6",
+        "name": "Burned Tunnel",
+        "area": null,
+        "hp": 420,
+        "coins": 0,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 0.5358867312681466
+      }
+    ]
+  }
+]

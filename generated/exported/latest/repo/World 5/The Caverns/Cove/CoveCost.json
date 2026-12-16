@@ -1,0 +1,186 @@
+{
+  "0": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "1": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [1],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "2": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [2],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "3": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [3],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "4": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [4],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "5": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [5],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "6": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [6],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "7": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [7],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "8": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [8],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "9": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [9],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "10": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [10],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "11": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [11],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "12": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [12],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "13": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [13],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "14": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [14],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "15": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [15],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "16": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [16],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "17": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [17],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "18": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [18],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "19": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [19],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "20": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [20],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "21": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [21],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "22": {
+    "fact": "caverns_shop_cost_rules",
+    "rule": "Cglunko_upgCost",
+    "arguments": [22],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+}

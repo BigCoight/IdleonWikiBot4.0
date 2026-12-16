@@ -9,7 +9,7 @@ export class PostOfficeBoxRowBase { constructor(public index: number, public dat
 export const initPostOfficeBox = () => {
     return [    
         new PostOfficeBoxRowBase(0, <PostOfficeBoxRowModel>{
-            "name": new GameText("Civil War Memory Box"),
+            "name": new GameText("Civil_War_Memory_Box"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -81,7 +81,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(1, <PostOfficeBoxRowModel>{
-            "name": new GameText("Locally Sourced Organs"),
+            "name": new GameText("Locally_Sourced_Organs"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -153,7 +153,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(2, <PostOfficeBoxRowModel>{
-            "name": new GameText("Magician Starterpack"),
+            "name": new GameText("Magician_Starterpack"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -225,7 +225,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(3, <PostOfficeBoxRowModel>{
-            "name": new GameText("Box of Unwanted Stats"),
+            "name": new GameText("Box_of_Unwanted_Stats"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -297,7 +297,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(4, <PostOfficeBoxRowModel>{
-            "name": new GameText("Dwarven Supplies"),
+            "name": new GameText("Dwarven_Supplies"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -369,7 +369,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(5, <PostOfficeBoxRowModel>{
-            "name": new GameText("Blacksmith Box"),
+            "name": new GameText("Blacksmith_Box"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -441,7 +441,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(6, <PostOfficeBoxRowModel>{
-            "name": new GameText("Taped Up Timber"),
+            "name": new GameText("Taped_Up_Timber"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -513,7 +513,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(7, <PostOfficeBoxRowModel>{
-            "name": new GameText("Carepack From Mum"),
+            "name": new GameText("Carepack_From_Mum"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -585,7 +585,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(8, <PostOfficeBoxRowModel>{
-            "name": new GameText("Sealed Fishheads"),
+            "name": new GameText("Sealed_Fishheads"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -657,7 +657,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(9, <PostOfficeBoxRowModel>{
-            "name": new GameText("Potion Package"),
+            "name": new GameText("Potion_Package"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -729,7 +729,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(10, <PostOfficeBoxRowModel>{
-            "name": new GameText("Bug Hunting Supplies"),
+            "name": new GameText("Bug_Hunting_Supplies"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -801,7 +801,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(11, <PostOfficeBoxRowModel>{
-            "name": new GameText("Non Predatory Loot Box"),
+            "name": new GameText("Non_Predatory_Loot_Box"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -873,7 +873,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(12, <PostOfficeBoxRowModel>{
-            "name": new GameText("Deaths Storage Unit"),
+            "name": new GameText("Deaths_Storage_Unit"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -945,7 +945,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(13, <PostOfficeBoxRowModel>{
-            "name": new GameText("Utilitarian Capsule"),
+            "name": new GameText("Utilitarian_Capsule"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1017,7 +1017,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(14, <PostOfficeBoxRowModel>{
-            "name": new GameText("Lazzzy Lootcrate"),
+            "name": new GameText("Lazzzy_Lootcrate"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1089,7 +1089,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(15, <PostOfficeBoxRowModel>{
-            "name": new GameText("Science Spare Parts"),
+            "name": new GameText("Science_Spare_Parts"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1161,7 +1161,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(16, <PostOfficeBoxRowModel>{
-            "name": new GameText("Trapping Lockbox"),
+            "name": new GameText("Trapping_Lockbox"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1233,7 +1233,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(17, <PostOfficeBoxRowModel>{
-            "name": new GameText("Construction Container"),
+            "name": new GameText("Construction_Container"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1305,7 +1305,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(18, <PostOfficeBoxRowModel>{
-            "name": new GameText("Crate of the Creator"),
+            "name": new GameText("Crate_of_the_Creator"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1377,7 +1377,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(19, <PostOfficeBoxRowModel>{
-            "name": new GameText("Chefs Essentials"),
+            "name": new GameText("Chefs_Essentials"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1449,7 +1449,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(20, <PostOfficeBoxRowModel>{
-            "name": new GameText("Myriad Crate"),
+            "name": new GameText("Myriad_Crate"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1521,7 +1521,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(21, <PostOfficeBoxRowModel>{
-            "name": new GameText("Scurvy C'arr'ate"),
+            "name": new GameText("Scurvy_C'arr'ate"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1593,7 +1593,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(22, <PostOfficeBoxRowModel>{
-            "name": new GameText("Box of Gosh"),
+            "name": new GameText("Box_of_Gosh"),
             "bonuses": [
                 {
                     "bonusCurve": {
@@ -1665,7 +1665,7 @@ export const initPostOfficeBox = () => {
             ]
         }),
         new PostOfficeBoxRowBase(23, <PostOfficeBoxRowModel>{
-            "name": new GameText("Gaming Lootcrate"),
+            "name": new GameText("Gaming_Lootcrate"),
             "bonuses": [
                 {
                     "bonusCurve": {

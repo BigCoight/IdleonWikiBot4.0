@@ -25,7 +25,8 @@ export const initHatRackRulesFacts = () => {
             ],
             "itemType": "Premium Helmet",
             "kind": "aHelmetMTX",
-            "uncraftable": 69420
+            "uncraftable": 69420,
+            "autoSkipped": undefined
         })    
 ]
 }

@@ -1,0 +1,291 @@
+{
+  "0:0": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 0,
+    "index": 0,
+    "bonusPerLevel": 25,
+    "name": "Monumental Vibes",
+    "description": "All of your Monument Bonuses are }x higher! 9 out of 10 monument enjoyers recommend this bonus!",
+    "enhanceMaxLevel": 3,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [0, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "0:1": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 0,
+    "index": 1,
+    "bonusPerLevel": 1,
+    "name": "String is Strung",
+    "description": "Adds { more string to your harp, cluck it with pride! Err, pluck it. I'm not a chicken that was just a typo!!",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [0, 1],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "0:2": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 0,
+    "index": 2,
+    "bonusPerLevel": 30,
+    "name": "Wishy Washy",
+    "description": "+{% chance to get an additional Wish every day at the Lamp!",
+    "enhanceMaxLevel": 2,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [0, 2],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "0:3": {
+    "bonusCurve": {"kind": "add", "per": 35, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 0,
+    "index": 3,
+    "bonusPerLevel": 35,
+    "name": "Rupies Everywhere",
+    "description": "Increases the chance for jars to have multiple rupies by +{%",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [0, 3],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "0:4": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 0,
+    "index": 4,
+    "bonusPerLevel": 1,
+    "name": "Profoun-tain",
+    "description": "Each level gives +1 Max Coin Stack size, 1.25x all coins value, and 1.10x Marble rate for The Fountain cave!",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [0, 4],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1:0": {
+    "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 1,
+    "index": 0,
+    "bonusPerLevel": 30,
+    "name": "Opal Enthusiasm",
+    "description": "Every 10th opal invested in a villager boosts their own exp gain by +{%",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [1, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1:1": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 1,
+    "index": 1,
+    "bonusPerLevel": 1,
+    "name": "Contented Creator",
+    "description": "+{% villager exp gain per schematic created. @ Total Bonus: + %",
+    "enhanceMaxLevel": 3,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [1, 1],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1:2": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 1,
+    "index": 2,
+    "bonusPerLevel": 10,
+    "name": "Cosmo, Enhance!",
+    "description": "You can now enhance conjuror bonuses! Also, uh, +{% villager exp gain, why not?",
+    "enhanceMaxLevel": 2,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [1, 2],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1:3": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 1,
+    "index": 3,
+    "bonusPerLevel": 25,
+    "name": "Lengthmeister",
+    "description": "All measurement bonuses are }x higher! Inchredible! Meterrific! Footastic! Yards!!!!",
+    "enhanceMaxLevel": 3,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [1, 3],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1:4": {
+    "bonusCurve": {"kind": "add", "per": 20, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 1,
+    "index": 4,
+    "bonusPerLevel": 20,
+    "name": "Study All Nighter",
+    "description": "+{% Study Rate for Bolaia!",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [1, 4],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1:5": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 1,
+    "index": 5,
+    "bonusPerLevel": 2,
+    "name": "Equal Spread",
+    "description": "+{% villager exp per 5 opals invested in the villager with the LEAST opals! @ Total Bonus: +$%",
+    "enhanceMaxLevel": 3,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [1, 5],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2:0": {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 2,
+    "index": 0,
+    "bonusPerLevel": 1,
+    "name": "Pocket Divinity",
+    "description": "Get the link bonuses from this god: @ Y @ Z",
+    "enhanceMaxLevel": 1,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [2, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2:1": {
+    "bonusCurve": {"kind": "power", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 2,
+    "index": 1,
+    "bonusPerLevel": 2,
+    "name": "Beeg Beeg Forge",
+    "description": "Increase the forge capacity by {x",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [2, 1],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2:2": {
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 2,
+    "index": 2,
+    "bonusPerLevel": 100,
+    "name": "Resource Bursting",
+    "description": "Increase the max Multi-Ore by {% but not just for ore... for ALL resources! Multi-fish, Multi-everything!",
+    "enhanceMaxLevel": 2,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [2, 2],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2:3": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 2,
+    "index": 3,
+    "bonusPerLevel": 6,
+    "name": "Voter Integrity",
+    "description": "Get +{% Ballot Box bonus multiplier! This way you can be even MORE emotionally invested in the vote outcome!",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [2, 3],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2:4": {
+    "bonusCurve": {"kind": "add", "per": 75, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 2,
+    "index": 4,
+    "bonusPerLevel": 75,
+    "name": "Weapon Relevancy",
+    "description": "The effect Weapon Power has on DMG is {% higher.",
+    "enhanceMaxLevel": 3,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [2, 4],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2:5": {
+    "bonusCurve": {"kind": "add", "per": 12, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "group": 2,
+    "index": 5,
+    "bonusPerLevel": 12,
+    "name": "Equinox Maxim",
+    "description": "Increases the Equinox Bar Fill Rate by a multiplicative +{%",
+    "enhanceMaxLevel": 4,
+    "bonus": {
+      "fact": "majik_rules",
+      "rule": "CosmoBonusQTY",
+      "arguments": [2, 5],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  }
+}

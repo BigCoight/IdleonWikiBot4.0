@@ -1,0 +1,4801 @@
+{
+  "0": {
+    "index": 0,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "1": {
+    "index": 1,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "2": {
+    "index": 2,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "StudentLoanInvest",
+        "value": "Math.abs(approve_c)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "3": {
+    "index": 3,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.round(c+2*h)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "h",
+        "mark": null,
+        "value": "0",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "4": {
+    "index": 4,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "5": {
+    "index": 5,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "6": {
+    "index": 6,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "7": {
+    "index": 7,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "8": {
+    "index": 8,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "9": {
+    "index": 9,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "10": {
+    "index": 10,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "11": {
+    "index": 11,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "12": {
+    "index": 12,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": "h",
+            "op": "==",
+            "value": 0,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "13": {
+    "index": 13,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": "c",
+                "op": "==",
+                "value": 0,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": ">=",
+            "value": 3,
+            "chance": null,
+            "mark": "TimmyRejections",
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "14": {
+    "index": 14,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": "c",
+            "op": "==",
+            "value": 0,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": "==",
+                "value": 1,
+                "chance": null,
+                "mark": "BrokeDeath",
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "15": {
+    "index": 15,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": [
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": null,
+                    "op": null,
+                    "value": null,
+                    "chance": ".4*h/(h+20)",
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  },
+                  {
+                    "every": null,
+                    "at": null,
+                    "stat": "h",
+                    "op": ">",
+                    "value": 2,
+                    "chance": null,
+                    "mark": null,
+                    "held": null,
+                    "heard": null,
+                    "case": null,
+                    "plus": null,
+                    "verdict": null,
+                    "npc": null,
+                    "all": null,
+                    "not": null
+                  }
+                ],
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": "c",
+            "op": "==",
+            "value": 0,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": "==",
+            "value": 1,
+            "chance": null,
+            "mark": "BrokeDeath",
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": [
+      {
+        "stat": "m",
+        "mark": null,
+        "value": "Math.round(m+-1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": 0,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": 1,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 2,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "16": {
+    "index": 16,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "17": {
+    "index": 17,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "18": {
+    "index": 18,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "19": {
+    "index": 19,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "20": {
+    "index": 20,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "21": {
+    "index": 21,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": 5,
+            "at": 1,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": 3,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": ">",
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": ".4",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": []
+  },
+  "22": {
+    "index": 22,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": 5,
+            "at": 1,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": 3,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": ">",
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": ".4",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": []
+  },
+  "23": {
+    "index": 23,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "24": {
+    "index": 24,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "ScripticusApprovePromise",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "25": {
+    "index": 25,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": 5,
+            "at": 0,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": "h",
+            "op": ">",
+            "value": 2,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": ".4*h/(h+20)",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "26": {
+    "index": 26,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "BeanLoan",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "BeanLoan",
+        "value": "c",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "0",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "27": {
+    "index": 27,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": ".15",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "BeanLoan",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.floor(c/2)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "28": {
+    "index": 28,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": ".15",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "BeanLoan",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "r",
+        "mark": null,
+        "value": "Math.round(r+1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": 0,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": 1,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 2,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "29": {
+    "index": 29,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": ".15",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "BeanLoan",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "BeanDeal",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "BeanDeal",
+        "value": "2",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "30": {
+    "index": 30,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "31": {
+    "index": 31,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "RejectTimmyDeal",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "32": {
+    "index": 32,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "33": {
+    "index": 33,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "m",
+        "mark": null,
+        "value": "Math.round(m+-1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": "m",
+            "op": ">=",
+            "value": 2,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "34": {
+    "index": 34,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "ScripticusLoan",
+        "value": "Math.abs(approve_c)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "35": {
+    "index": 35,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "36": {
+    "index": 36,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "TimeBizInvestT",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "TimeBizInvestQ",
+        "value": "Math.abs(approve_c)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": null,
+        "mark": "TimeBizInvestT",
+        "value": "15",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "37": {
+    "index": 37,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": []
+  },
+  "38": {
+    "index": 38,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "39": {
+    "index": 39,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": []
+  },
+  "40": {
+    "index": 40,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.round(c-1.65*approve_c)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.5",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "41": {
+    "index": 41,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "h",
+        "mark": null,
+        "value": "Math.round(h-1.65*approve_h)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.5",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "42": {
+    "index": 42,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "r",
+        "mark": null,
+        "value": "Math.max(-2,Math.round(r-3))",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.5",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "43": {
+    "index": 43,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "CryptoInvest",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "CryptoInvest",
+        "value": "15",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "44": {
+    "index": 44,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "45": {
+    "index": 45,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "46": {
+    "index": 46,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "47": {
+    "index": 47,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "48": {
+    "index": 48,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "49": {
+    "index": 49,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "50": {
+    "index": 50,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "ScareLegal",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "ScareLegal",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "51": {
+    "index": 51,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "52": {
+    "index": 52,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [],
+    "changes": []
+  },
+  "53": {
+    "index": 53,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "RetireInvest",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "RetireInvest",
+        "value": "10",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "54": {
+    "index": 54,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "m",
+        "mark": null,
+        "value": "Math.max(-1,Math.round(m-3))",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.5",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "55": {
+    "index": 55,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "ChestMag",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "ChestMag",
+        "value": "3",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "56": {
+    "index": 56,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "57": {
+    "index": 57,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "58": {
+    "index": 58,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "PermaPop",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "59": {
+    "index": 59,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "ScareLegal",
+          "held": false,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": []
+  },
+  "60": {
+    "index": 60,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.round(c+Math.abs(6*approve_c))",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "1/3",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "61": {
+    "index": 61,
+    "appears": [
+      {
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": 5,
+                "at": 0,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": null,
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "ChestMag",
+            "held": false,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": ">=",
+            "value": 3,
+            "chance": null,
+            "mark": "DrinksHad",
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": "DrinksHad",
+            "held": true,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ],
+    "redrawn": [
+      []
+    ],
+    "changes": []
+  },
+  "62": {
+    "index": 62,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "HandLaw",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "HandLaw",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "63": {
+    "index": 63,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "NoApprove",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "NoApprove",
+        "value": "3",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "64": {
+    "index": 64,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "HaveMoreCoinsOrLoseHP",
+        "value": "c",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "65": {
+    "index": 65,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.ceil(c+.3*h)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "h",
+        "mark": null,
+        "value": "Math.ceil(h-.2*h)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": null,
+        "mark": "RupieMagicz",
+        "value": "RupieMagicz+1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "66": {
+    "index": 66,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "h",
+        "mark": null,
+        "value": "Math.ceil(h+Math.min(h/3,.3*c))",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.ceil(c-.2*c)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": null,
+        "mark": "RupieMagicz",
+        "value": "RupieMagicz+1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "67": {
+    "index": 67,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "RupieMagicz",
+        "value": "RupieMagicz+1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "68": {
+    "index": 68,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "RupieMagicz",
+        "value": "RupieMagicz+1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "69": {
+    "index": 69,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "RupieMagicz",
+        "value": "RupieMagicz+1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "70": {
+    "index": 70,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "71": {
+    "index": 71,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "72": {
+    "index": 72,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": "m",
+          "op": ">",
+          "value": 1,
+          "chance": null,
+          "mark": null,
+          "held": null,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "lifeInsurance",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "73": {
+    "index": 73,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "74": {
+    "index": 74,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "popularityExample",
+        "value": "h",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "h",
+        "mark": null,
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "75": {
+    "index": 75,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "PoppyLoan",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "PoppyLoan",
+        "value": "Math.abs(approve_c)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "76": {
+    "index": 76,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "77": {
+    "index": 77,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "78": {
+    "index": 78,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "79": {
+    "index": 79,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "80": {
+    "index": 80,
+    "appears": [],
+    "redrawn": [],
+    "changes": [
+      {
+        "stat": "r",
+        "mark": null,
+        "value": "Math.round(r+2)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.3",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "r",
+        "mark": null,
+        "value": "Math.round(r+3)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": "0.3",
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.9",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "d",
+        "mark": null,
+        "value": "Math.round(d+2)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": "0.3",
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": "0.9",
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": "0.5",
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.round(c+2)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": "0.3",
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": "0.9",
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          },
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": null,
+            "npc": null,
+            "all": null,
+            "not": [
+              {
+                "every": null,
+                "at": null,
+                "stat": null,
+                "op": null,
+                "value": null,
+                "chance": "0.5",
+                "mark": null,
+                "held": null,
+                "heard": null,
+                "case": null,
+                "plus": null,
+                "verdict": null,
+                "npc": null,
+                "all": null,
+                "not": null
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "81": {
+    "index": 81,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": 81,
+          "chance": null,
+          "mark": null,
+          "held": null,
+          "heard": null,
+          "case": "!=",
+          "plus": "TimmyIceCream",
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "TimmyIceCream",
+        "value": "Math.round(TimmyIceCream+1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "82": {
+    "index": 82,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": 81,
+          "chance": null,
+          "mark": null,
+          "held": null,
+          "heard": null,
+          "case": "!=",
+          "plus": "TimmyIceCream",
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "TimmyIceCream",
+        "value": "Math.round(TimmyIceCream+1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "83": {
+    "index": 83,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": 81,
+          "chance": null,
+          "mark": null,
+          "held": null,
+          "heard": null,
+          "case": "!=",
+          "plus": "TimmyIceCream",
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "TimmyIceCream",
+        "value": "Math.round(TimmyIceCream+1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "84": {
+    "index": 84,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": 81,
+          "chance": null,
+          "mark": null,
+          "held": null,
+          "heard": null,
+          "case": "!=",
+          "plus": "TimmyIceCream",
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "TimmyIceCream",
+        "value": "Math.round(TimmyIceCream+1)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "85": {
+    "index": 85,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": null,
+          "value": null,
+          "chance": null,
+          "mark": "noDismissDeath",
+          "held": true,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "noDismissDeath",
+        "value": "1",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "86": {
+    "index": 86,
+    "appears": [],
+    "redrawn": [
+      [
+        {
+          "every": null,
+          "at": null,
+          "stat": null,
+          "op": "<",
+          "value": 3,
+          "chance": null,
+          "mark": "RupieMagicz",
+          "held": null,
+          "heard": null,
+          "case": null,
+          "plus": null,
+          "verdict": null,
+          "npc": null,
+          "all": null,
+          "not": null
+        }
+      ]
+    ],
+    "changes": [
+      {
+        "stat": null,
+        "mark": "RupieMagicz",
+        "value": "c",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "c",
+        "mark": null,
+        "value": "Math.ceil(h)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      },
+      {
+        "stat": "h",
+        "mark": null,
+        "value": "Math.ceil(RupieMagicz)",
+        "when": [
+          {
+            "every": null,
+            "at": null,
+            "stat": null,
+            "op": null,
+            "value": null,
+            "chance": null,
+            "mark": null,
+            "held": null,
+            "heard": null,
+            "case": null,
+            "plus": null,
+            "verdict": 0,
+            "npc": null,
+            "all": null,
+            "not": null
+          }
+        ]
+      }
+    ]
+  },
+  "87": {
+    "index": 87,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "88": {
+    "index": 88,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  },
+  "89": {
+    "index": 89,
+    "appears": [],
+    "redrawn": [],
+    "changes": []
+  }
+}

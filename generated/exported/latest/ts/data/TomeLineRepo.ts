@@ -9,6 +9,7 @@ export const initTomeLineRepo = () => {
     return [    
         new TomeLineBase(0, <TomeLineModel>{
             "name": new GameText("Stamp Total LV"),
+            "index": 0,
             "keyQuantity": 10000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -20,6 +21,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(1, <TomeLineModel>{
             "name": new GameText("Statue Total LV"),
+            "index": 1,
             "keyQuantity": 2300,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -31,6 +33,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(2, <TomeLineModel>{
             "name": new GameText("Cards Total LV"),
+            "index": 2,
             "keyQuantity": 1344,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -42,6 +45,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(3, <TomeLineModel>{
             "name": new GameText("Total Talent Max LV (Tap for more info)"),
+            "index": 3,
             "keyQuantity": 12000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -53,6 +57,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(4, <TomeLineModel>{
             "name": new GameText("Unique Quests Completed"),
+            "index": 4,
             "keyQuantity": 323,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -64,6 +69,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(5, <TomeLineModel>{
             "name": new GameText("Account LV"),
+            "index": 5,
             "keyQuantity": 7000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -75,6 +81,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(6, <TomeLineModel>{
             "name": new GameText("Total Tasks Completed"),
+            "index": 6,
             "keyQuantity": 470,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -86,6 +93,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(7, <TomeLineModel>{
             "name": new GameText("Total Achievements Completed"),
+            "index": 7,
             "keyQuantity": 266,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -97,6 +105,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(8, <TomeLineModel>{
             "name": new GameText("Most Money held in Storage"),
+            "index": 8,
             "keyQuantity": 25,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -108,6 +117,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(9, <TomeLineModel>{
             "name": new GameText("Most Spore Caps held in Inventory at once"),
+            "index": 9,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -119,6 +129,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(10, <TomeLineModel>{
             "name": new GameText("Trophies Found"),
+            "index": 10,
             "keyQuantity": 22,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -130,6 +141,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(11, <TomeLineModel>{
             "name": new GameText("Account Skills LV"),
+            "index": 11,
             "keyQuantity": 18000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -141,6 +153,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(12, <TomeLineModel>{
             "name": new GameText("Best Spiketrap Surprise round"),
+            "index": 12,
             "keyQuantity": 13,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -152,6 +165,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(13, <TomeLineModel>{
             "name": new GameText("Total AFK Hours claimed"),
+            "index": 13,
             "keyQuantity": 2000000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -163,6 +177,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(14, <TomeLineModel>{
             "name": new GameText("DPS Record on Shimmer Island"),
+            "index": 14,
             "keyQuantity": 20,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -174,6 +189,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(15, <TomeLineModel>{
             "name": new GameText("Star Talent Points Owned"),
+            "index": 15,
             "keyQuantity": 2500,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -185,6 +201,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(16, <TomeLineModel>{
             "name": new GameText("Average kills for a Crystal Spawn"),
+            "index": 16,
             "keyQuantity": 30,
             "scaling": new GameText("inverseDecay"),
             "scalingId": 3,
@@ -196,6 +213,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(17, <TomeLineModel>{
             "name": new GameText("Dungeon Rank"),
+            "index": 17,
             "keyQuantity": 30,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -207,6 +225,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(18, <TomeLineModel>{
             "name": new GameText("Highest Drop Rate Multi"),
+            "index": 18,
             "keyQuantity": 40,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -218,6 +237,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(19, <TomeLineModel>{
             "name": new GameText("Constellations Completed"),
+            "index": 19,
             "keyQuantity": 49,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -229,6 +249,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(20, <TomeLineModel>{
             "name": new GameText("Most DMG Dealt to Gravestone in a Weekly Battle"),
+            "index": 20,
             "keyQuantity": 300000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -240,6 +261,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(21, <TomeLineModel>{
             "name": new GameText("Unique Obols Found"),
+            "index": 21,
             "keyQuantity": 107,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -251,6 +273,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(22, <TomeLineModel>{
             "name": new GameText("Total Bubble LV"),
+            "index": 22,
             "keyQuantity": 1000000,
             "scaling": new GameText("boundedDecay"),
             "scalingId": 4,
@@ -262,6 +285,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(23, <TomeLineModel>{
             "name": new GameText("Total Vial LV"),
+            "index": 23,
             "keyQuantity": 962,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -273,6 +297,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(24, <TomeLineModel>{
             "name": new GameText("Total Sigil LV"),
+            "index": 24,
             "keyQuantity": 120,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -284,6 +309,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(25, <TomeLineModel>{
             "name": new GameText("Jackpots Hit in Arcade"),
+            "index": 25,
             "keyQuantity": 4,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -295,6 +321,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(26, <TomeLineModel>{
             "name": new GameText("Post Office PO Boxes Earned"),
+            "index": 26,
             "keyQuantity": 20000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -306,6 +333,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(27, <TomeLineModel>{
             "name": new GameText("Highest Killroy Score on a Warrior"),
+            "index": 27,
             "keyQuantity": 3000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -317,6 +345,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(28, <TomeLineModel>{
             "name": new GameText("Highest Killroy Score on an Archer"),
+            "index": 28,
             "keyQuantity": 3000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -328,6 +357,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(29, <TomeLineModel>{
             "name": new GameText("Highest Killroy Score on a Mage"),
+            "index": 29,
             "keyQuantity": 3000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -339,6 +369,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(30, <TomeLineModel>{
             "name": new GameText("Fastest Time to kill Chaotic Efaunt (in Seconds)"),
+            "index": 30,
             "keyQuantity": 10,
             "scaling": new GameText("inverseDecay"),
             "scalingId": 3,
@@ -350,6 +381,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(31, <TomeLineModel>{
             "name": new GameText("Largest Oak Log Printer Sample"),
+            "index": 31,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -361,6 +393,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(32, <TomeLineModel>{
             "name": new GameText("Largest Copper Ore Printer Sample"),
+            "index": 32,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -372,6 +405,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(33, <TomeLineModel>{
             "name": new GameText("Largest Spore Cap Printer Sample"),
+            "index": 33,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -383,6 +417,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(34, <TomeLineModel>{
             "name": new GameText("Largest Goldfish Printer Sample"),
+            "index": 34,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -394,6 +429,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(35, <TomeLineModel>{
             "name": new GameText("Largest Fly Printer Sample"),
+            "index": 35,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -405,6 +441,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(36, <TomeLineModel>{
             "name": new GameText("Best Non Duplicate Goblin Gorefest Wave"),
+            "index": 36,
             "keyQuantity": 120,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -416,6 +453,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(37, <TomeLineModel>{
             "name": new GameText("Total Best Wave in Worship"),
+            "index": 37,
             "keyQuantity": 1000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -427,6 +465,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(38, <TomeLineModel>{
             "name": new GameText("Total Digits of all Deathnote Kills"),
+            "index": 38,
             "keyQuantity": 700,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -438,6 +477,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(39, <TomeLineModel>{
             "name": new GameText("Equinox Clouds Completed"),
+            "index": 39,
             "keyQuantity": 31,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -449,6 +489,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(40, <TomeLineModel>{
             "name": new GameText("Total Refinery Rank"),
+            "index": 40,
             "keyQuantity": 120,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -460,6 +501,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(41, <TomeLineModel>{
             "name": new GameText("Total Atom Upgrade LV"),
+            "index": 41,
             "keyQuantity": 150,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -471,6 +513,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(42, <TomeLineModel>{
             "name": new GameText("Total Construct Buildings LV"),
+            "index": 42,
             "keyQuantity": 4000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -482,6 +525,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(43, <TomeLineModel>{
             "name": new GameText("Most Tottoise in Storage"),
+            "index": 43,
             "keyQuantity": 5,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -493,6 +537,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(44, <TomeLineModel>{
             "name": new GameText("Most Greenstacks in Storage"),
+            "index": 44,
             "keyQuantity": 150,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -504,6 +549,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(45, <TomeLineModel>{
             "name": new GameText("Rift Levels Completed"),
+            "index": 45,
             "keyQuantity": 49,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -515,6 +561,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(46, <TomeLineModel>{
             "name": new GameText("Highest Power Mob"),
+            "index": 46,
             "keyQuantity": 5,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -526,6 +573,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(47, <TomeLineModel>{
             "name": new GameText("Fastest Time reaching Round 100 Arena (in Seconds)"),
+            "index": 47,
             "keyQuantity": 50,
             "scaling": new GameText("inverseDecay"),
             "scalingId": 3,
@@ -537,6 +585,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(48, <TomeLineModel>{
             "name": new GameText("Total Kitchen Upgrade LV"),
+            "index": 48,
             "keyQuantity": 8000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -548,6 +597,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(49, <TomeLineModel>{
             "name": new GameText("Total Shiny Mob LV"),
+            "index": 49,
             "keyQuantity": 750,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -559,6 +609,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(50, <TomeLineModel>{
             "name": new GameText("Total Cooking Meals LV"),
+            "index": 50,
             "keyQuantity": 5400,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -570,6 +621,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(51, <TomeLineModel>{
             "name": new GameText("Total Mob Breedability LV"),
+            "index": 51,
             "keyQuantity": 500,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -581,6 +633,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(52, <TomeLineModel>{
             "name": new GameText("Total Lab Chips Owned"),
+            "index": 52,
             "keyQuantity": 100,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -592,6 +645,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(53, <TomeLineModel>{
             "name": new GameText("Total Colosseum Score"),
+            "index": 53,
             "keyQuantity": 10,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -603,6 +657,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(54, <TomeLineModel>{
             "name": new GameText("Most Giants Killed in a Single Week"),
+            "index": 54,
             "keyQuantity": 25,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -614,6 +669,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(55, <TomeLineModel>{
             "name": new GameText("Total Onyx Statues"),
+            "index": 55,
             "keyQuantity": 28,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -625,6 +681,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(56, <TomeLineModel>{
             "name": new GameText("Fastest Time to Kill 200 Tremor Wurms (in Seconds)"),
+            "index": 56,
             "keyQuantity": 30,
             "scaling": new GameText("inverseDecay"),
             "scalingId": 3,
@@ -636,6 +693,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(57, <TomeLineModel>{
             "name": new GameText("Total Boat Upgrade LV"),
+            "index": 57,
             "keyQuantity": 10000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -647,6 +705,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(58, <TomeLineModel>{
             "name": new GameText("God Rank in Divinity"),
+            "index": 58,
             "keyQuantity": 10,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -658,6 +717,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(59, <TomeLineModel>{
             "name": new GameText("Total Gaming Plants Evolved"),
+            "index": 59,
             "keyQuantity": 100000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -669,6 +729,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(60, <TomeLineModel>{
             "name": new GameText("Total Artifacts Found"),
+            "index": 60,
             "keyQuantity": 185,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -680,6 +741,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(61, <TomeLineModel>{
             "name": new GameText("Gold Bar Sailing Treasure Owned"),
+            "index": 61,
             "keyQuantity": 14,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -691,6 +753,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(62, <TomeLineModel>{
             "name": new GameText("Highest Captain LV"),
+            "index": 62,
             "keyQuantity": 25,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -702,6 +765,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(63, <TomeLineModel>{
             "name": new GameText("Highest Immortal Snail LV"),
+            "index": 63,
             "keyQuantity": 50,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -713,6 +777,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(64, <TomeLineModel>{
             "name": new GameText("Best Gold Nugget"),
+            "index": 64,
             "keyQuantity": 9,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -724,6 +789,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(65, <TomeLineModel>{
             "name": new GameText("Items Found"),
+            "index": 65,
             "keyQuantity": 1800,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -735,6 +801,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(66, <TomeLineModel>{
             "name": new GameText("Most Gaming Bits Owned"),
+            "index": 66,
             "keyQuantity": 80,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -746,6 +813,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(67, <TomeLineModel>{
             "name": new GameText("Highest Crop OG"),
+            "index": 67,
             "keyQuantity": 6,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -757,6 +825,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(68, <TomeLineModel>{
             "name": new GameText("Total Crops Discovered"),
+            "index": 68,
             "keyQuantity": 120,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -768,6 +837,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(69, <TomeLineModel>{
             "name": new GameText("Total Golden Food Beanstacks"),
+            "index": 69,
             "keyQuantity": 30,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -779,6 +849,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(70, <TomeLineModel>{
             "name": new GameText("Total Summoning Upgrades LV"),
+            "index": 70,
             "keyQuantity": 10000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -790,6 +861,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(71, <TomeLineModel>{
             "name": new GameText("Total Career Summoning Wins"),
+            "index": 71,
             "keyQuantity": 160,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -801,6 +873,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(72, <TomeLineModel>{
             "name": new GameText("Ninja Floors Unlocked"),
+            "index": 72,
             "keyQuantity": 12,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -812,6 +885,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(73, <TomeLineModel>{
             "name": new GameText("Familiars Owned in Summoning"),
+            "index": 73,
             "keyQuantity": 600,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -823,6 +897,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(74, <TomeLineModel>{
             "name": new GameText("Jade Emporium Upgrades Purchased"),
+            "index": 74,
             "keyQuantity": 50,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -834,6 +909,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(75, <TomeLineModel>{
             "name": new GameText("Total Minigame Highscore"),
+            "index": 75,
             "keyQuantity": 450,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -845,6 +921,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(76, <TomeLineModel>{
             "name": new GameText("Total Prayer Upgrade LV"),
+            "index": 76,
             "keyQuantity": 673,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -856,6 +933,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(77, <TomeLineModel>{
             "name": new GameText("Total Land Rank"),
+            "index": 77,
             "keyQuantity": 5000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -867,6 +945,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(78, <TomeLineModel>{
             "name": new GameText("Largest Magic Bean Trade"),
+            "index": 78,
             "keyQuantity": 1000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -878,6 +957,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(79, <TomeLineModel>{
             "name": new GameText("Most Balls earned from LBoFaF"),
+            "index": 79,
             "keyQuantity": 1000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -889,6 +969,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(80, <TomeLineModel>{
             "name": new GameText("Total Arcade Gold Ball Shop Upgrade LV"),
+            "index": 80,
             "keyQuantity": 6800,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -900,6 +981,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(81, <TomeLineModel>{
             "name": new GameText("Vault Upgrade bonus LV"),
+            "index": 81,
             "keyQuantity": 1200,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -911,6 +993,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(82, <TomeLineModel>{
             "name": new GameText("Total Gambit Time (in Seconds)"),
+            "index": 82,
             "keyQuantity": 3600,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -922,6 +1005,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(83, <TomeLineModel>{
             "name": new GameText("Total Digits of all Cavern Resources"),
+            "index": 83,
             "keyQuantity": 500,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -933,6 +1017,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(84, <TomeLineModel>{
             "name": new GameText("Total LV of Cavern Villagers"),
+            "index": 84,
             "keyQuantity": 200,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -944,6 +1029,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(85, <TomeLineModel>{
             "name": new GameText("Megafeathers Earned from Orion"),
+            "index": 85,
             "keyQuantity": 12,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -955,6 +1041,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(86, <TomeLineModel>{
             "name": new GameText("Megafish Earned from Poppy"),
+            "index": 86,
             "keyQuantity": 12,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -966,6 +1053,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(87, <TomeLineModel>{
             "name": new GameText("Best Bravery Monument Round"),
+            "index": 87,
             "keyQuantity": 50,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -977,6 +1065,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(88, <TomeLineModel>{
             "name": new GameText("Best Justice Monument Round"),
+            "index": 88,
             "keyQuantity": 200,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -988,6 +1077,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(89, <TomeLineModel>{
             "name": new GameText("Best Wisdom Monument Round"),
+            "index": 89,
             "keyQuantity": 18,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -999,6 +1089,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(90, <TomeLineModel>{
             "name": new GameText("Best Deathbringer Max Damage in Wraith Mode"),
+            "index": 90,
             "keyQuantity": 10,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -1010,6 +1101,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(91, <TomeLineModel>{
             "name": new GameText("Best Dawg Den score"),
+            "index": 91,
             "keyQuantity": 7,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -1021,6 +1113,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(92, <TomeLineModel>{
             "name": new GameText("Total Resource Layers Destroyed"),
+            "index": 92,
             "keyQuantity": 150,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1032,6 +1125,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(93, <TomeLineModel>{
             "name": new GameText("Total Opals Found"),
+            "index": 93,
             "keyQuantity": 500,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1043,6 +1137,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(94, <TomeLineModel>{
             "name": new GameText("Best Pure Memory Round Reached"),
+            "index": 94,
             "keyQuantity": 13,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1054,6 +1149,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(95, <TomeLineModel>{
             "name": new GameText("Spirited Valley Emperor Boss Kills"),
+            "index": 95,
             "keyQuantity": 100,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1065,6 +1161,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(96, <TomeLineModel>{
             "name": new GameText("Total Summoning Boss Stone victories"),
+            "index": 96,
             "keyQuantity": 28,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1076,6 +1173,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(97, <TomeLineModel>{
             "name": new GameText("Total Coral Reef upgrades"),
+            "index": 97,
             "keyQuantity": 37,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1087,6 +1185,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(98, <TomeLineModel>{
             "name": new GameText("Deepest Depth reached in a single Delve"),
+            "index": 98,
             "keyQuantity": 100,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1098,6 +1197,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(99, <TomeLineModel>{
             "name": new GameText("Total Ninja Knowledge Upgrades LV"),
+            "index": 99,
             "keyQuantity": 5000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1109,6 +1209,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(100, <TomeLineModel>{
             "name": new GameText("Best Windwalker Max Damage in Tempest Mode"),
+            "index": 100,
             "keyQuantity": 10,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -1120,6 +1221,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(101, <TomeLineModel>{
             "name": new GameText("Best Arcane Cultist Max Damage in Arcanist Mode"),
+            "index": 101,
             "keyQuantity": 10,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -1131,6 +1233,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(102, <TomeLineModel>{
             "name": new GameText("Biggest Haul in a single Delve"),
+            "index": 102,
             "keyQuantity": 25,
             "scaling": new GameText("decayLog"),
             "scalingId": 1,
@@ -1142,6 +1245,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(103, <TomeLineModel>{
             "name": new GameText("Total Spelunk Shop Upgrades LV"),
+            "index": 103,
             "keyQuantity": 2000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1153,6 +1257,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(104, <TomeLineModel>{
             "name": new GameText("Total Spelunk Discoveries made"),
+            "index": 104,
             "keyQuantity": 90,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1164,6 +1269,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(105, <TomeLineModel>{
             "name": new GameText("Highest leveled Spelunker"),
+            "index": 105,
             "keyQuantity": 200,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1175,6 +1281,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(106, <TomeLineModel>{
             "name": new GameText("Lava Dev Streams watched"),
+            "index": 106,
             "keyQuantity": 20,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1186,6 +1293,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(107, <TomeLineModel>{
             "name": new GameText("Nametags Found"),
+            "index": 107,
             "keyQuantity": 20,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1197,6 +1305,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(108, <TomeLineModel>{
             "name": new GameText("Megaflesh Earned from Bubba"),
+            "index": 108,
             "keyQuantity": 12,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1208,6 +1317,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(109, <TomeLineModel>{
             "name": new GameText("Premium Hats Found"),
+            "index": 109,
             "keyQuantity": 75,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1219,6 +1329,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(110, <TomeLineModel>{
             "name": new GameText("Minehead Opponents Defeated"),
+            "index": 110,
             "keyQuantity": 40,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1230,6 +1341,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(111, <TomeLineModel>{
             "name": new GameText("Rat King Crowns Reclaimed"),
+            "index": 111,
             "keyQuantity": 100,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1241,6 +1353,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(112, <TomeLineModel>{
             "name": new GameText("Farming Stickers Found"),
+            "index": 112,
             "keyQuantity": 150,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1252,6 +1365,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(113, <TomeLineModel>{
             "name": new GameText("Tournaments Registrations"),
+            "index": 113,
             "keyQuantity": 365,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1263,6 +1377,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(114, <TomeLineModel>{
             "name": new GameText("Total Research Grid Upgrades"),
+            "index": 114,
             "keyQuantity": 109,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1274,6 +1389,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(115, <TomeLineModel>{
             "name": new GameText("Total Glimbo Trades"),
+            "index": 115,
             "keyQuantity": 1500,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1285,6 +1401,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(116, <TomeLineModel>{
             "name": new GameText("Unique Sushi Created"),
+            "index": 116,
             "keyQuantity": 64,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1296,6 +1413,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(117, <TomeLineModel>{
             "name": new GameText("Button Presses"),
+            "index": 117,
             "keyQuantity": 300,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1307,6 +1425,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(118, <TomeLineModel>{
             "name": new GameText("Total Royal Statue LV"),
+            "index": 118,
             "keyQuantity": 100,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1318,6 +1437,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(119, <TomeLineModel>{
             "name": new GameText("Royal Guardian Outposts Built"),
+            "index": 119,
             "keyQuantity": 65,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1329,6 +1449,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(120, <TomeLineModel>{
             "name": new GameText("Total Resource Grade"),
+            "index": 120,
             "keyQuantity": 1000,
             "scaling": new GameText("decay"),
             "scalingId": 0,
@@ -1340,6 +1461,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(121, <TomeLineModel>{
             "name": new GameText("Successful Jelly Operations"),
+            "index": 121,
             "keyQuantity": 72,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1351,6 +1473,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(122, <TomeLineModel>{
             "name": new GameText("Luminous Menagerie Rank"),
+            "index": 122,
             "keyQuantity": 50,
             "scaling": new GameText("linearToMax"),
             "scalingId": 2,
@@ -1362,6 +1485,7 @@ export const initTomeLineRepo = () => {
         }),
         new TomeLineBase(123, <TomeLineModel>{
             "name": new GameText("Total Menagerie Boosts Upg LV"),
+            "index": 123,
             "keyQuantity": 700,
             "scaling": new GameText("decay"),
             "scalingId": 0,

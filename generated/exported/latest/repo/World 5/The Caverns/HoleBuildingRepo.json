@@ -5,8 +5,7 @@
     "costResource": 0,
     "flatCost": 6,
     "flatCostApplies": true,
-    "description": "Each opal invested in a villager now gives them 125 EXP/hr, instead of 100 EXP/hr @ Also worry not, you can reset your opals later at Cavern 7",
-    "position": 0
+    "description": "Each opal invested in a villager now gives them 125 EXP/hr, instead of 100 EXP/hr @ Also worry not, you can reset your opals later at Cavern 7"
   },
   "Better Buckets": {
     "name": "Better Buckets",
@@ -14,8 +13,7 @@
     "costResource": 0,
     "flatCost": 8,
     "flatCostApplies": true,
-    "description": "Increases the base fill rate of all Well Buckets from 10/hr to 15/hr. IMPORTANT:You can click on the buckets for more info!",
-    "position": 1
+    "description": "Increases the base fill rate of all Well Buckets from 10/hr to 15/hr. IMPORTANT:You can click on the buckets for more info!"
   },
   "Cavern 'Porting": {
     "name": "Cavern 'Porting",
@@ -23,8 +21,7 @@
     "costResource": 0,
     "flatCost": 60,
     "flatCostApplies": true,
-    "description": "All teleports to this map are free! Also, did you know you can double-click a map instead of pressing the Teleport button?",
-    "position": 4
+    "description": "All teleports to this map are free! Also, did you know you can double-click a map instead of pressing the Teleport button?"
   },
   "2nd Bucket!": {
     "name": "2nd Bucket!",
@@ -32,8 +29,7 @@
     "costResource": 0,
     "flatCost": 130,
     "flatCostApplies": true,
-    "description": "Adds another bucket at the Well! You'll need to expand your Gravel bar to hold the 130 needed to create this!",
-    "position": 6
+    "description": "Adds another bucket at the Well! You'll need to expand your Gravel bar to hold the 130 needed to create this!"
   },
   "3rd Bucket!": {
     "name": "3rd Bucket!",
@@ -41,8 +37,7 @@
     "costResource": 1,
     "flatCost": 850,
     "flatCostApplies": true,
-    "description": "Adds another bucket at the Well! Remember, click a bucket to change what sediment it collects! That's how you get this gold resource!",
-    "position": 13
+    "description": "Adds another bucket at the Well! Remember, click a bucket to change what sediment it collects! That's how you get this gold resource!"
   },
   "4th Bucket!": {
     "name": "4th Bucket!",
@@ -50,8 +45,7 @@
     "costResource": 2,
     "flatCost": 3000,
     "flatCostApplies": false,
-    "description": "Adds yet another bucket at the Well!",
-    "position": 22
+    "description": "Adds yet another bucket at the Well!"
   },
   "Five Nights at Bucket": {
     "name": "Five Nights at Bucket",
@@ -59,8 +53,7 @@
     "costResource": 2,
     "flatCost": 12500,
     "flatCostApplies": false,
-    "description": "Adds one more bucket at the Well! Five buckets!!! WOW! That's worth writing home about!",
-    "position": 31
+    "description": "Adds one more bucket at the Well! Five buckets!!! WOW! That's worth writing home about!"
   },
   "6th Bucket!": {
     "name": "6th Bucket!",
@@ -68,8 +61,7 @@
     "costResource": 3,
     "flatCost": 75000,
     "flatCostApplies": false,
-    "description": "Adds another bucket at the Well! I guess 5 wasn't enough for a go getter like yourself!",
-    "position": 42
+    "description": "Adds another bucket at the Well! I guess 5 wasn't enough for a go getter like yourself!"
   },
   "7rth Barckot?!": {
     "name": "7rth Barckot?!",
@@ -77,8 +69,7 @@
     "costResource": 4,
     "flatCost": 1,
     "flatCostApplies": false,
-    "description": "Adds another bucket at the Well! You DO want more buckets, right?",
-    "position": 52
+    "description": "Adds another bucket at the Well! You DO want more buckets, right?"
   },
   "Last Bucket!": {
     "name": "Last Bucket!",
@@ -86,8 +77,7 @@
     "costResource": 5,
     "flatCost": 1,
     "flatCostApplies": false,
-    "description": "Adds another bucket at the Well! And it's the last one too, I hope your bucket lust is satiated!",
-    "position": 55
+    "description": "Adds another bucket at the Well! And it's the last one too, I hope your bucket lust is satiated!"
   },
   "9th Bucket!": {
     "name": "9th Bucket!",
@@ -95,8 +85,7 @@
     "costResource": 6,
     "flatCost": 1,
     "flatCostApplies": false,
-    "description": "Adds another bucket at the Well! Yea apparently there were a few more of these left!",
-    "position": 83
+    "description": "Adds another bucket at the Well! Yea apparently there were a few more of these left!"
   },
   "Bucket Finale!": {
     "name": "Bucket Finale!",
@@ -104,8 +93,7 @@
     "costResource": 7,
     "flatCost": 1,
     "flatCostApplies": false,
-    "description": "Adds another bucket at the Well! And yea this one is actually the last one, I don't think an 11th would fit on screen!",
-    "position": 88
+    "description": "Adds another bucket at the Well! And yea this one is actually the last one, I don't think an 11th would fit on screen!"
   },
   "Bar Expand-o-rama": {
     "name": "Bar Expand-o-rama",
@@ -113,8 +101,7 @@
     "costResource": 0,
     "flatCost": 100,
     "flatCostApplies": true,
-    "description": "Adds the 'Expand Full Bars' toggle to the Well! Let me explain... when a bar is full of sediment, you lose half of the sediment, but permanently increase the max by 1.50x!",
-    "position": 5
+    "description": "Adds the 'Expand Full Bars' toggle to the Well! Let me explain... when a bar is full of sediment, you lose half of the sediment, but permanently increase the max by 1.50x!"
   },
   "UBER Bar Expand-o-rama-hala": {
     "name": "UBER Bar Expand-o-rama-hala",
@@ -122,8 +109,7 @@
     "costResource": 0,
     "flatCost": 28000,
     "flatCostApplies": true,
-    "description": "Allow for UBER Full Bar Expansion, which means you can expand Well Bars beyond the previous limit of 14 times.",
-    "position": 21
+    "description": "Allow for UBER Full Bar Expansion, which means you can expand Well Bars beyond the previous limit of 14 times."
   },
   "Expander Extravaganza": {
     "name": "Expander Extravaganza",
@@ -131,8 +117,7 @@
     "costResource": 1,
     "flatCost": 350,
     "flatCostApplies": true,
-    "description": "Gives all your buckets +20% Fill Rate per bar expansion across all sediment types! This includes Uber expansions later! @ Total Bonus: +{%",
-    "position": 10
+    "description": "Gives all your buckets +20% Fill Rate per bar expansion across all sediment types! This includes Uber expansions later! @ Total Bonus: +{%"
   },
   "Motherlode ~ Bucket Synergy": {
     "name": "Motherlode ~ Bucket Synergy",
@@ -140,8 +125,7 @@
     "costResource": 0,
     "flatCost": 180,
     "flatCostApplies": true,
-    "description": "Gives all your buckets 1.10x fill rate per Motherlode Layer you've destroyed! @ Total Bonus: {x",
-    "position": 8
+    "description": "Gives all your buckets 1.10x fill rate per Motherlode Layer you've destroyed! @ Total Bonus: {x"
   },
   "Green Amplifier": {
     "name": "Green Amplifier",
@@ -149,8 +133,7 @@
     "costResource": 1,
     "flatCost": 250,
     "flatCostApplies": true,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 9
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "Pink Amplifier": {
     "name": "Pink Amplifier",
@@ -158,8 +141,7 @@
     "costResource": 2,
     "flatCost": 3250,
     "flatCostApplies": true,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 16
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "Yellow Amplifier": {
     "name": "Yellow Amplifier",
@@ -167,8 +149,7 @@
     "costResource": 0,
     "flatCost": 10000,
     "flatCostApplies": false,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 23
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "Cyan Amplifier": {
     "name": "Cyan Amplifier",
@@ -176,8 +157,7 @@
     "costResource": 3,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 33
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "Purple Amplifier": {
     "name": "Purple Amplifier",
@@ -185,8 +165,7 @@
     "costResource": 13,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 43
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "White Amplifier": {
     "name": "White Amplifier",
@@ -194,8 +173,7 @@
     "costResource": 6,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 53
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "Dark Amplifier": {
     "name": "Dark Amplifier",
@@ -203,8 +181,7 @@
     "costResource": 18,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
-    "position": 79
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!"
   },
   "Amplifier Stackin'": {
     "name": "Amplifier Stackin'",
@@ -212,8 +189,7 @@
     "costResource": 2,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "You now get an additional +0.50x Multiplier at the Dawg Den for every 10 total charge across all amplifiers!",
-    "position": 36
+    "description": "You now get an additional +0.50x Multiplier at the Dawg Den for every 10 total charge across all amplifiers!"
   },
   "The Story Changes Over Time...": {
     "name": "The Story Changes Over Time...",
@@ -221,8 +197,7 @@
     "costResource": 1,
     "flatCost": 600,
     "flatCostApplies": true,
-    "description": "Bravery Swords get +1 minimum DMG and +10 maximum DMG per 6 HR of AFK time at the Bravery Monument!",
-    "position": 12
+    "description": "Bravery Swords get +1 minimum DMG and +10 maximum DMG per 6 HR of AFK time at the Bravery Monument!"
   },
   "First Try, I swear!": {
     "name": "First Try, I swear!",
@@ -230,8 +205,7 @@
     "costResource": 0,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "If you throw the LAST bravery sword first, and it kills the monster, you get a +10% Sword Max DMG bonus for the rest of the story. If it doesn't kill, this bonus resets back to 0%",
-    "position": 35
+    "description": "If you throw the LAST bravery sword first, and it kills the monster, you get a +10% Sword Max DMG bonus for the rest of the story. If it doesn't kill, this bonus resets back to 0%"
   },
   "Even Better Buckets": {
     "name": "Even Better Buckets",
@@ -239,8 +213,7 @@
     "costResource": 1,
     "flatCost": 25,
     "flatCostApplies": false,
-    "description": "Increases the base fill rate of all Well Buckets from 15/hr to 20/hr. Try changing your bucket to remove the rocks, once you remove that layer you can collect gold dust!",
-    "position": 11
+    "description": "Increases the base fill rate of all Well Buckets from 15/hr to 20/hr. Try changing your bucket to remove the rocks, once you remove that layer you can collect gold dust!"
   },
   "Eee String": {
     "name": "Eee String",
@@ -248,8 +221,7 @@
     "costResource": 10,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Permanently unlocks a new String Type for the Harp! You can level it up by plucking it, getting +1 EXP per 100% Harp Power!",
-    "position": 20
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up by plucking it, getting +1 EXP per 100% Harp Power!"
   },
   "Eff String": {
     "name": "Eff String",
@@ -257,8 +229,7 @@
     "costResource": 12,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Permanently unlocks a new String Type for the Harp! You can level it up by plucking it, getting +1 EXP per 100% Harp Power!",
-    "position": 32
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up by plucking it, getting +1 EXP per 100% Harp Power!"
   },
   "Geez String": {
     "name": "Geez String",
@@ -266,8 +237,7 @@
     "costResource": 14,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string, getting +1 EXP per 100% Harp Power!",
-    "position": 37
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string, getting +1 EXP per 100% Harp Power!"
   },
   "Aye String": {
     "name": "Aye String",
@@ -275,8 +245,7 @@
     "costResource": 16,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string!",
-    "position": 54
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string!"
   },
   "Bee String": {
     "name": "Bee String",
@@ -284,8 +253,7 @@
     "costResource": 18,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string!",
-    "position": 105
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string!"
   },
   "Loaded Harp": {
     "name": "Loaded Harp",
@@ -293,8 +261,7 @@
     "costResource": 10,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds +1 more string to the Harp, ready to be strummed until the end of (the) time (signature)!",
-    "position": 19
+    "description": "Adds +1 more string to the Harp, ready to be strummed until the end of (the) time (signature)!"
   },
   "Packed Harp": {
     "name": "Packed Harp",
@@ -302,8 +269,7 @@
     "costResource": 11,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds +1 more string to the Harp, you'll find it right next to all your other strings!",
-    "position": 28
+    "description": "Adds +1 more string to the Harp, you'll find it right next to all your other strings!"
   },
   "Hefty Harp": {
     "name": "Hefty Harp",
@@ -311,8 +277,7 @@
     "costResource": 13,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds +1 more string to the Harp, it even makes sound when strummed! The other ones do too, but like, this one does too! Just incase you were worried it wouldn't.",
-    "position": 40
+    "description": "Adds +1 more string to the Harp, it even makes sound when strummed! The other ones do too, but like, this one does too! Just incase you were worried it wouldn't."
   },
   "Multitudinal Harp": {
     "name": "Multitudinal Harp",
@@ -320,8 +285,7 @@
     "costResource": 15,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds +9999 more strings to the Harp! Haha nah just +1 string, figured I'd keep you on your toes! If I tricked you, you must go pluck the F string.",
-    "position": 51
+    "description": "Adds +9999 more strings to the Harp! Haha nah just +1 string, figured I'd keep you on your toes! If I tricked you, you must go pluck the F string."
   },
   "Sumptuous Harp": {
     "name": "Sumptuous Harp",
@@ -329,8 +293,7 @@
     "costResource": 17,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Adds +1 more string to the Harp... all these strings really remind me of string cheese, I used to love it!",
-    "position": 65
+    "description": "Adds +1 more string to the Harp... all these strings really remind me of string cheese, I used to love it!"
   },
   "Domino Effect": {
     "name": "Domino Effect",
@@ -338,8 +301,7 @@
     "costResource": 4,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Strings give +20% more per string plucked during a strum... let me explain. Imagine you have 5 strings, this would mean the final string you pluck would be worth DOUBLE!",
-    "position": 29
+    "description": "Strings give +20% more per string plucked during a strum... let me explain. Imagine you have 5 strings, this would mean the final string you pluck would be worth DOUBLE!"
   },
   "Variety Effect": {
     "name": "Variety Effect",
@@ -347,8 +309,7 @@
     "costResource": 6,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Strings give +30% more for each unique string type on your harp... I see you currently have $ different strings on your harp, so your strings are all worth #% more!",
-    "position": 45
+    "description": "Strings give +30% more for each unique string type on your harp... I see you currently have $ different strings on your harp, so your strings are all worth #% more!"
   },
   "Stringy Effect": {
     "name": "Stringy Effect",
@@ -356,8 +317,7 @@
     "costResource": 3,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Strings give +15% more. @ More what, you ask? More everything! They give more String EXP, more notes, higher chance for opal... so yea, MORE!",
-    "position": 27
+    "description": "Strings give +15% more. @ More what, you ask? More everything! They give more String EXP, more notes, higher chance for opal... so yea, MORE!"
   },
   "Reroll Keeper": {
     "name": "Reroll Keeper",
@@ -365,8 +325,7 @@
     "costResource": 5,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Each unused reroll you have in a Bravery Story gives +10% Sword Max DMG. So don't be all loosey goosey with those rerolls!",
-    "position": 41
+    "description": "Each unused reroll you have in a Bravery Story gives +10% Sword Max DMG. So don't be all loosey goosey with those rerolls!"
   },
   "Fractalfly ~ Harp Synergy": {
     "name": "Fractalfly ~ Harp Synergy",
@@ -374,8 +333,7 @@
     "costResource": 13,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Boosts your Harp Note production by 1.10x per Undying Hive Layer you've destroyed! @ Total Bonus: {x",
-    "position": 30
+    "description": "Boosts your Harp Note production by 1.10x per Undying Hive Layer you've destroyed! @ Total Bonus: {x"
   },
   "Double Dinger Ringer": {
     "name": "Double Dinger Ringer",
@@ -383,8 +341,7 @@
     "costResource": 3,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Ringing the Bell now has a +30% chance of giving +2 LV to a bonus, instead of just +1 LV",
-    "position": 15
+    "description": "Ringing the Bell now has a +30% chance of giving +2 LV to a bonus, instead of just +1 LV"
   },
   "RNG Oxidizing Layer": {
     "name": "RNG Oxidizing Layer",
@@ -392,8 +349,7 @@
     "costResource": 4,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "When you Clean the Bell and FAIL to get a new Improvement Method, the success chance for next time goes up by 1.25x. This happens every fail, and resets when you finally succeed!",
-    "position": 26
+    "description": "When you Clean the Bell and FAIL to get a new Improvement Method, the success chance for next time goes up by 1.25x. This happens every fail, and resets when you finally succeed!"
   },
   "Gloomie Mulch": {
     "name": "Gloomie Mulch",
@@ -401,8 +357,7 @@
     "costResource": 14,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gloomie mushrooms respawn +10% faster! In fact, ALL monsters across all the worlds of IdleOn respawn +10% faster!",
-    "position": 49
+    "description": "Gloomie mushrooms respawn +10% faster! In fact, ALL monsters across all the worlds of IdleOn respawn +10% faster!"
   },
   "Improvement Stackin'": {
     "name": "Improvement Stackin'",
@@ -410,8 +365,7 @@
     "costResource": 12,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "For every 25 LVs across all Improvement Methods upgrades at the Bell, all your Improvement Method bonuses are 1.10x higher! @ Total bonus: }x",
-    "position": 25
+    "description": "For every 25 LVs across all Improvement Methods upgrades at the Bell, all your Improvement Method bonuses are 1.10x higher! @ Total bonus: }x"
   },
   "Gloomie Lootie": {
     "name": "Gloomie Lootie",
@@ -419,8 +373,7 @@
     "costResource": 6,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+5% Drop Rate for each Colony of Gloomie Mushrooms defeated! Drop rate here as in like, the one for stuff outside of the Caverns. @ Total Bonus: +{%",
-    "position": 44
+    "description": "+5% Drop Rate for each Colony of Gloomie Mushrooms defeated! Drop rate here as in like, the one for stuff outside of the Caverns. @ Total Bonus: +{%"
   },
   "Gloomie Expie": {
     "name": "Gloomie Expie",
@@ -428,8 +381,7 @@
     "costResource": 15,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+25% Class EXP gain for each Colony of Gloomie Mushrooms defeated! @ Total Bonus: +{%",
-    "position": 46
+    "description": "+25% Class EXP gain for each Colony of Gloomie Mushrooms defeated! @ Total Bonus: +{%"
   },
   "Gloomie Opie": {
     "name": "Gloomie Opie",
@@ -437,8 +389,7 @@
     "costResource": 16,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+10% Villager EXP gain for each Colony of Gloomie Mushrooms successfully romanced... or defeated, whichever is higher. @ Total Bonus: +{%",
-    "position": 47
+    "description": "+10% Villager EXP gain for each Colony of Gloomie Mushrooms successfully romanced... or defeated, whichever is higher. @ Total Bonus: +{%"
   },
   "Motherlode Trickledown": {
     "name": "Motherlode Trickledown",
@@ -446,8 +397,7 @@
     "costResource": 3,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Motherlode Layer you've destroyed!",
-    "position": 18
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Motherlode Layer you've destroyed!"
   },
   "Fractalfly Trickledown": {
     "name": "Fractalfly Trickledown",
@@ -455,8 +405,7 @@
     "costResource": 15,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Undying Hive Layer you've destroyed!",
-    "position": 39
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Undying Hive Layer you've destroyed!"
   },
   "Rift Guy": {
     "name": "Rift Guy",
@@ -464,8 +413,7 @@
     "costResource": 0,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Hey bet you weren't expecting to see me here, huh? Well, that's just how it goes with me, it's in my blood. It's how I roll. Go ahead, create me. Or don't, I'll keep being me.",
-    "position": 104
+    "description": "Hey bet you weren't expecting to see me here, huh? Well, that's just how it goes with me, it's in my blood. It's how I roll. Go ahead, create me. Or don't, I'll keep being me."
   },
   "DNA Rock Tumbler": {
     "name": "DNA Rock Tumbler",
@@ -473,8 +421,7 @@
     "costResource": 0,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives you a +60% chance to get an additional Grey Gene when trashing a Mob for every Power of 10 Gravel you have. @ Total Bonus: +{% Chance for extra Gene",
-    "position": 7
+    "description": "Gives you a +60% chance to get an additional Grey Gene when trashing a Mob for every Power of 10 Gravel you have. @ Total Bonus: +{% Chance for extra Gene"
   },
   "Final Ballad of the Snail": {
     "name": "Final Ballad of the Snail",
@@ -482,8 +429,7 @@
     "costResource": 13,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives you a 1.04x higher success chance when leveling up Snail for every Power of 10 Trebel Notes you have. @ Total Bonus: {x Snail success chance",
-    "position": 38
+    "description": "Gives you a 1.04x higher success chance when leveling up Snail for every Power of 10 Trebel Notes you have. @ Total Bonus: {x Snail success chance"
   },
   "Noise Reduction Therapy": {
     "name": "Noise Reduction Therapy",
@@ -491,8 +437,7 @@
     "costResource": 15,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives you a multiplicative 1.20x Stealth bonus for all ninjas for every Power of 10 Quaver Notes you have. @ Total Bonus: {x Stealth",
-    "position": 48
+    "description": "Gives you a multiplicative 1.20x Stealth bonus for all ninjas for every Power of 10 Quaver Notes you have. @ Total Bonus: {x Stealth"
   },
   "Tune of Artifaction": {
     "name": "Tune of Artifaction",
@@ -500,8 +445,7 @@
     "costResource": 11,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives you +10% Artifact Find Chance for every Power of 10 Natural Notes you have. @ Total Bonus: +{% Artifact Find Chance",
-    "position": 24
+    "description": "Gives you +10% Artifact Find Chance for every Power of 10 Natural Notes you have. @ Total Bonus: +{% Artifact Find Chance"
   },
   "Heavy Redstone Seasoning": {
     "name": "Heavy Redstone Seasoning",
@@ -509,8 +453,7 @@
     "costResource": 2,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives you a multiplicative 1.30x Cooking Speed bonus for every Power of 10 Redstone you have. @ Total Bonus: {x Cooking Speed",
-    "position": 17
+    "description": "Gives you a multiplicative 1.30x Cooking Speed bonus for every Power of 10 Redstone you have. @ Total Bonus: {x Cooking Speed"
   },
   "True Golden Edge": {
     "name": "True Golden Edge",
@@ -518,8 +461,7 @@
     "costResource": 1,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives all your players +20% Damage for every Power of 10 Golddust you have. @ Total Bonus: +{% Damage",
-    "position": 14
+    "description": "Gives all your players +20% Damage for every Power of 10 Golddust you have. @ Total Bonus: +{% Damage"
   },
   "Loadin' some 'Lode": {
     "name": "Loadin' some 'Lode",
@@ -527,8 +469,7 @@
     "costResource": 0,
     "flatCost": 12,
     "flatCostApplies": true,
-    "description": "Gives +5 Bucket Fill Rate per Power of 10 Motherlode Ore mined. You have mined # so far! @ Total Bonus: +{/hr Bucket Fill Rate",
-    "position": 2
+    "description": "Gives +5 Bucket Fill Rate per Power of 10 Motherlode Ore mined. You have mined # so far! @ Total Bonus: +{/hr Bucket Fill Rate"
   },
   "Hiring the Hounds from Beyond": {
     "name": "Hiring the Hounds from Beyond",
@@ -536,8 +477,7 @@
     "costResource": 0,
     "flatCost": 30,
     "flatCostApplies": true,
-    "description": "Gives +10 B.F.R. per 100 hounds defeated in best runs of each class. 尬  Beginner:!, Warrior:#, Archer:$, Mage:% @ Total Bonus: +{/hr Bucket Fill Rate (B.F.R.)",
-    "position": 3
+    "description": "Gives +10 B.F.R. per 100 hounds defeated in best runs of each class. 尬  Beginner:!, Warrior:#, Archer:$, Mage:% @ Total Bonus: +{/hr Bucket Fill Rate (B.F.R.)"
   },
   "Triple Tap Tinkle": {
     "name": "Triple Tap Tinkle",
@@ -545,8 +485,7 @@
     "costResource": 6,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Ringing the Bell now has another +30% chance of giving +2 LV to a bonus instead of just +1 LV. Also, there's a new +20% chance of giving +3 LV instead of +2 or +1!",
-    "position": 34
+    "description": "Ringing the Bell now has another +30% chance of giving +2 LV to a bonus instead of just +1 LV. Also, there's a new +20% chance of giving +3 LV instead of +2 or +1!"
   },
   "Compound Interest": {
     "name": "Compound Interest",
@@ -554,8 +493,7 @@
     "costResource": 12,
     "flatCost": 600,
     "flatCostApplies": false,
-    "description": "You start with +1 more Court Coins every Power of 2 HRs of AFK time at the Justice Monument! So 2Hrs you get +1 coin, 4Hrs you get +2 coins, 8Hrs you get +3 coins, and so on!",
-    "position": 50
+    "description": "You start with +1 more Court Coins every Power of 2 HRs of AFK time at the Justice Monument! So 2Hrs you get +1 coin, 4Hrs you get +2 coins, 8Hrs you get +3 coins, and so on!"
   },
   "Big Jar Mach II": {
     "name": "Big Jar Mach II",
@@ -563,8 +501,7 @@
     "costResource": 20,
     "flatCost": 10,
     "flatCostApplies": true,
-    "description": "Upgrades the main jar, doubling the base value of every rupie you find. So if you see 2 red rupies, you actually got 4!",
-    "position": 56
+    "description": "Upgrades the main jar, doubling the base value of every rupie you find. So if you see 2 red rupies, you actually got 4!"
   },
   "Big Jar Mach III": {
     "name": "Big Jar Mach III",
@@ -572,8 +509,7 @@
     "costResource": 21,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Upgrades the main jar, allowing you to produce 2 jar types at once!",
-    "position": 61
+    "description": "Upgrades the main jar, allowing you to produce 2 jar types at once!"
   },
   "Big Jar Mach IV": {
     "name": "Big Jar Mach IV",
@@ -581,8 +517,7 @@
     "costResource": 22,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Upgrades the main jar, increasing the chance for multiple rupies in a jar by +50%",
-    "position": 67
+    "description": "Upgrades the main jar, increasing the chance for multiple rupies in a jar by +50%"
   },
   "Big Jar Mach V": {
     "name": "Big Jar Mach V",
@@ -590,8 +525,7 @@
     "costResource": 24,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Upgrades the main jar, doubling the base value of every rupie you find AGAIN! If 2 red rupies gave you 4 before, now it's 8!!!",
-    "position": 73
+    "description": "Upgrades the main jar, doubling the base value of every rupie you find AGAIN! If 2 red rupies gave you 4 before, now it's 8!!!"
   },
   "Big Jar Mach VI": {
     "name": "Big Jar Mach VI",
@@ -599,8 +533,7 @@
     "costResource": 25,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Upgrades the main jar, allowing you to produce 3 jar types at once!",
-    "position": 77
+    "description": "Upgrades the main jar, allowing you to produce 3 jar types at once!"
   },
   "Big Jar Mach VII": {
     "name": "Big Jar Mach VII",
@@ -608,8 +541,7 @@
     "costResource": 27,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Upgrades the main jar, reducing the production amount required to make jars by 30% so you can make them faster!",
-    "position": 82
+    "description": "Upgrades the main jar, reducing the production amount required to make jars by 30% so you can make them faster!"
   },
   "Big Jar Mach VIII": {
     "name": "Big Jar Mach VIII",
@@ -617,8 +549,7 @@
     "costResource": 29,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Upgrades the main jar, doubling the base value of every rupie you find! This does not stack with the other ones... just kidding it totally does! ANOTHER 2x RUPIES!!!",
-    "position": 89
+    "description": "Upgrades the main jar, doubling the base value of every rupie you find! This does not stack with the other ones... just kidding it totally does! ANOTHER 2x RUPIES!!!"
   },
   "Break All Button": {
     "name": "Break All Button",
@@ -626,8 +557,7 @@
     "costResource": 21,
     "flatCost": 200,
     "flatCostApplies": true,
-    "description": "Adds a new button to the top left of the Jar, allowing you to break all jars at once!",
-    "position": 59
+    "description": "Adds a new button to the top left of the Jar, allowing you to break all jars at once!"
   },
   "Max Monument Rewards": {
     "name": "Max Monument Rewards",
@@ -635,8 +565,7 @@
     "costResource": 24,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Monument Reward Multi now increases at the normal rate of +100% daily for 4 full days! Before this upgrade, it was only 2 days...",
-    "position": 70
+    "description": "Monument Reward Multi now increases at the normal rate of +100% daily for 4 full days! Before this upgrade, it was only 2 days..."
   },
   "Supergiant Jars": {
     "name": "Supergiant Jars",
@@ -644,8 +573,7 @@
     "costResource": 20,
     "flatCost": 25,
     "flatCostApplies": true,
-    "description": "Jars now COMBINE to save space! 10 Jars becomes 1 large jar, which gives 10x rewards. 10 large jars become 1 giant jar, which gives 100x rewards. This continues forever!",
-    "position": 57
+    "description": "Jars now COMBINE to save space! 10 Jars becomes 1 large jar, which gives 10x rewards. 10 large jars become 1 giant jar, which gives 100x rewards. This continues forever!"
   },
   "Light Speed": {
     "name": "Light Speed",
@@ -653,8 +581,7 @@
     "costResource": 25,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Every POW 10 white rupies you own increases the production rate of jars by +10% @ Total Bonus: +{% Jar Producton Rate",
-    "position": 75
+    "description": "Every POW 10 white rupies you own increases the production rate of jars by +10% @ Total Bonus: +{% Jar Producton Rate"
   },
   "Dark Luck": {
     "name": "Dark Luck",
@@ -662,8 +589,7 @@
     "costResource": 27,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Every POW 10 dark rupies you own increases the chance of enchanting collectibles from the Enchanted Jar by 1.10x @ Total Bonus: {x Enchantment",
-    "position": 80
+    "description": "Every POW 10 dark rupies you own increases the chance of enchanting collectibles from the Enchanted Jar by 1.10x @ Total Bonus: {x Enchantment"
   },
   "Jar Production Line": {
     "name": "Jar Production Line",
@@ -671,8 +597,7 @@
     "costResource": 22,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "The requirement to make a jar is 5% lower per POW 10 jars made of the previous type. For example, making 100 Simple Jars would mean Tall jars are 10% quicker to make!",
-    "position": 63
+    "description": "The requirement to make a jar is 5% lower per POW 10 jars made of the previous type. For example, making 100 Simple Jars would mean Tall jars are 10% quicker to make!"
   },
   "Advanced Collection": {
     "name": "Advanced Collection",
@@ -680,8 +605,7 @@
     "costResource": 28,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "You can now find new collectible types from jars, found in the new 2nd page of your collection! Go collect 'em all!",
-    "position": 84
+    "description": "You can now find new collectible types from jars, found in the new 2nd page of your collection! Go collect 'em all!"
   },
   "Collect 'Em All": {
     "name": "Collect 'Em All",
@@ -689,8 +613,7 @@
     "costResource": 23,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives a 1.02x chance to find a new collectible for every digit of all the rupies you own. @ Total Bonus: {x Collectible Chance",
-    "position": 69
+    "description": "Gives a 1.02x chance to find a new collectible for every digit of all the rupies you own. @ Total Bonus: {x Collectible Chance"
   },
   "Roaring Flame": {
     "name": "Roaring Flame",
@@ -698,8 +621,7 @@
     "costResource": 26,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+25% chance to get DOUBLE the Torches from Ancient Golems when picking them up!",
-    "position": 85
+    "description": "+25% chance to get DOUBLE the Torches from Ancient Golems when picking them up!"
   },
   "The Sicilian": {
     "name": "The Sicilian",
@@ -707,8 +629,7 @@
     "costResource": 25,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+10% Total Gambit Score",
-    "position": 74
+    "description": "+10% Total Gambit Score"
   },
   "Evertree Trickledown": {
     "name": "Evertree Trickledown",
@@ -716,8 +637,7 @@
     "costResource": 20,
     "flatCost": 400,
     "flatCostApplies": true,
-    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Evertree Trunk you've whittled!",
-    "position": 60
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Evertree Trunk you've whittled!"
   },
   "Evertree ~ Rupie Synergy": {
     "name": "Evertree ~ Rupie Synergy",
@@ -725,8 +645,7 @@
     "costResource": 20,
     "flatCost": 100,
     "flatCostApplies": true,
-    "description": "Boosts overall Rupie value by 1.10x per Evertree Trunk you've whittled! @ Total Bonus: {x",
-    "position": 58
+    "description": "Boosts overall Rupie value by 1.10x per Evertree Trunk you've whittled! @ Total Bonus: {x"
   },
   "Rock Smart": {
     "name": "Rock Smart",
@@ -734,8 +653,7 @@
     "costResource": 23,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "After much thought, this schematic has decided to give +20% Monument AFK gain, and +2 Starting Attempts for the Wisdom Story per POW 10 Wisdom Monument Hours.",
-    "position": 64
+    "description": "After much thought, this schematic has decided to give +20% Monument AFK gain, and +2 Starting Attempts for the Wisdom Story per POW 10 Wisdom Monument Hours."
   },
   "Sanctum of LOOT": {
     "name": "Sanctum of LOOT",
@@ -743,8 +661,7 @@
     "costResource": 27,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+20% Drop Rate for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%",
-    "position": 81
+    "description": "+20% Drop Rate for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%"
   },
   "Sanctum of EXP": {
     "name": "Sanctum of EXP",
@@ -752,8 +669,7 @@
     "costResource": 28,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+40% Class EXP for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%",
-    "position": 86
+    "description": "+40% Class EXP for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%"
   },
   "Sanctum of DMG": {
     "name": "Sanctum of DMG",
@@ -761,8 +677,7 @@
     "costResource": 29,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "+100% Total Damage for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%",
-    "position": 91
+    "description": "+100% Total Damage for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%"
   },
   "Peer Reviewed Books": {
     "name": "Peer Reviewed Books",
@@ -770,8 +685,7 @@
     "costResource": 21,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Bolaia now get +7% Study Rate per LV, instead of the previous +5% per LV!",
-    "position": 62
+    "description": "Bolaia now get +7% Study Rate per LV, instead of the previous +5% per LV!"
   },
   "All This Ringing in my Ears": {
     "name": "All This Ringing in my Ears",
@@ -779,8 +693,7 @@
     "costResource": 25,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "When Ringing the Bell, there is now a 25% chance to get 2x more LVs than you otherwise would have gotten!",
-    "position": 76
+    "description": "When Ringing the Bell, there is now a 25% chance to get 2x more LVs than you otherwise would have gotten!"
   },
   "Cutting Edge Research": {
     "name": "Cutting Edge Research",
@@ -788,8 +701,7 @@
     "costResource": 24,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Bolaia now get a massive +10% Study Rate per LV, instead of the previous +7% per LV!",
-    "position": 71
+    "description": "Bolaia now get a massive +10% Study Rate per LV, instead of the previous +7% per LV!"
   },
   "Billion Dollar Grant": {
     "name": "Billion Dollar Grant",
@@ -797,8 +709,7 @@
     "costResource": 29,
     "flatCost": 1000000000,
     "flatCostApplies": true,
-    "description": "Bolaia now get a sumptuous +15% Study Rate per LV, instead of the previous +10% per LV!",
-    "position": 90
+    "description": "Bolaia now get a sumptuous +15% Study Rate per LV, instead of the previous +10% per LV!"
   },
   "Horsey Gambit": {
     "name": "Horsey Gambit",
@@ -806,8 +717,7 @@
     "costResource": 22,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Unlocks the Horsey challenge in the Gambit cavern.",
-    "position": 66
+    "description": "Unlocks the Horsey challenge in the Gambit cavern."
   },
   "Bishop Gambit": {
     "name": "Bishop Gambit",
@@ -815,8 +725,7 @@
     "costResource": 24,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Unlocks the Bishop challenge in the Gambit cavern.",
-    "position": 68
+    "description": "Unlocks the Bishop challenge in the Gambit cavern."
   },
   "Queen Gambit": {
     "name": "Queen Gambit",
@@ -824,8 +733,7 @@
     "costResource": 20,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Unlocks the Queen challenge in the Gambit cavern.",
-    "position": 72
+    "description": "Unlocks the Queen challenge in the Gambit cavern."
   },
   "Castle Gambit": {
     "name": "Castle Gambit",
@@ -833,8 +741,7 @@
     "costResource": 21,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Unlocks the Castle challenge in the Gambit cavern.",
-    "position": 78
+    "description": "Unlocks the Castle challenge in the Gambit cavern."
   },
   "Noob Gambit": {
     "name": "Noob Gambit",
@@ -842,8 +749,7 @@
     "costResource": 27,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Unlocks the Noob challenge in the Gambit cavern.",
-    "position": 87
+    "description": "Unlocks the Noob challenge in the Gambit cavern."
   },
   "Trench ~ Coin Synergy": {
     "name": "Trench ~ Coin Synergy",
@@ -851,8 +757,7 @@
     "costResource": 31,
     "flatCost": 500,
     "flatCostApplies": true,
-    "description": "Boosts the value of all coin types, also called Currencies, by 1.10x per Trench Depth you've cast! @ Total Bonus: {x",
-    "position": 93
+    "description": "Boosts the value of all coin types, also called Currencies, by 1.10x per Trench Depth you've cast! @ Total Bonus: {x"
   },
   "Size DOES Matter": {
     "name": "Size DOES Matter",
@@ -860,8 +765,7 @@
     "costResource": 32,
     "flatCost": 7500,
     "flatCostApplies": true,
-    "description": "When collecting a coinstack at The Fountain, you get +10% MULTI per stack height. Example:If a stack was 5 coins high, they'd all be worth 1.50x more!!!",
-    "position": 95
+    "description": "When collecting a coinstack at The Fountain, you get +10% MULTI per stack height. Example:If a stack was 5 coins high, they'd all be worth 1.50x more!!!"
   },
   "Monument Mogmaxing": {
     "name": "Monument Mogmaxing",
@@ -869,8 +773,7 @@
     "costResource": 34,
     "flatCost": 25000,
     "flatCostApplies": true,
-    "description": "Monument Reward Multi now increases at the normal rate of +100% daily for 6 full days! Before this upgrade, it was only 4 days...",
-    "position": 96
+    "description": "Monument Reward Multi now increases at the normal rate of +100% daily for 6 full days! Before this upgrade, it was only 4 days..."
   },
   "Triple Decker Extender": {
     "name": "Triple Decker Extender",
@@ -878,8 +781,7 @@
     "costResource": 30,
     "flatCost": 150,
     "flatCostApplies": true,
-    "description": "All coinstacks at The Fountain can stack +3 coins higher than before!",
-    "position": 92
+    "description": "All coinstacks at The Fountain can stack +3 coins higher than before!"
   },
   "Trench Trickledown": {
     "name": "Trench Trickledown",
@@ -887,8 +789,7 @@
     "costResource": 31,
     "flatCost": 2500,
     "flatCostApplies": true,
-    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Bottomless Trench Depth you've cast down to!",
-    "position": 94
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Bottomless Trench Depth you've cast down to!"
   },
   "2nd Billion Dollar Grant": {
     "name": "2nd Billion Dollar Grant",
@@ -896,8 +797,7 @@
     "costResource": 33,
     "flatCost": 1000000000,
     "flatCostApplies": true,
-    "description": "Bolaia now get a brilliant +20% Study Rate per LV, instead of the previous +15% per LV!",
-    "position": 97
+    "description": "Bolaia now get a brilliant +20% Study Rate per LV, instead of the previous +15% per LV!"
   },
   "Glunko Conglomeration": {
     "name": "Glunko Conglomeration",
@@ -905,8 +805,7 @@
     "costResource": 34,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Crystal Glunko monsters in Cavern 18 now respawn 25% faster!",
-    "position": 98
+    "description": "Crystal Glunko monsters in Cavern 18 now respawn 25% faster!"
   },
   "More Goo": {
     "name": "More Goo",
@@ -914,8 +813,7 @@
     "costResource": 35,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Whenever you pick up shapes dropped by Crystal Glunko monsters, there's a 10% chance to get DOUBLE the amount!",
-    "position": 99
+    "description": "Whenever you pick up shapes dropped by Crystal Glunko monsters, there's a 10% chance to get DOUBLE the amount!"
   },
   "Justin Opal": {
     "name": "Justin Opal",
@@ -923,8 +821,7 @@
     "costResource": 36,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Its 'just an' Opal. A single opal.",
-    "position": 100
+    "description": "Its 'just an' Opal. A single opal."
   },
   "Even More Goo": {
     "name": "Even More Goo",
@@ -932,8 +829,7 @@
     "costResource": 36,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Boosts your Double Shape chance from 10% up to 20%",
-    "position": 101
+    "description": "Boosts your Double Shape chance from 10% up to 20%"
   },
   "Anotha One": {
     "name": "Anotha One",
@@ -941,8 +837,7 @@
     "costResource": 37,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Gives you a 2nd Golden Bucket, which fills faster as described by the 'Golden Bucket Boost' upgrade at Cavern 16's Fountain",
-    "position": 102
+    "description": "Gives you a 2nd Golden Bucket, which fills faster as described by the 'Golden Bucket Boost' upgrade at Cavern 16's Fountain"
   },
   "Increasingly More Goo": {
     "name": "Increasingly More Goo",
@@ -950,8 +845,7 @@
     "costResource": 37,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "Boosts your Double Shape chance from 20% up to 30%",
-    "position": 103
+    "description": "Boosts your Double Shape chance from 20% up to 30%"
   },
   "NameNameName": {
     "name": "NameNameName",
@@ -959,7 +853,6 @@
     "costResource": 24,
     "flatCost": 10,
     "flatCostApplies": false,
-    "description": "desc",
-    "position": null
+    "description": "desc"
   }
 }

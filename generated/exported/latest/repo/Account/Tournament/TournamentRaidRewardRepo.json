@@ -1,0 +1,44 @@
+{
+  "0:0": {
+    "difficulty": "Beginner Raid",
+    "raid": "Bubble Beach",
+    "name": "Equinox Broadbass",
+    "chance": 0.1,
+    "date": "2026-12-13"
+  },
+  "1:1": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "name": "Equinox Broadbass",
+    "chance": 0.125,
+    "date": "2026-12-13"
+  },
+  "1:2": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "name": "Whallamus",
+    "chance": 0.05,
+    "date": "2026-12-13"
+  },
+  "2:3": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "name": "Equinox Broadbass",
+    "chance": 0.25,
+    "date": "2026-12-13"
+  },
+  "2:4": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "name": "Whallamus",
+    "chance": 0.1,
+    "date": "2026-12-13"
+  },
+  "2:5": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "name": "Guppy",
+    "chance": 0.0125,
+    "date": "2026-12-13"
+  }
+}

@@ -1,0 +1,465 @@
+[
+  {
+    "monument": 0,
+    "name": "Bravery",
+    "unlocks": [
+      {"hours": 1, "bonus": "Swords deal {~} damage"},
+      {"hours": 80, "bonus": "+2 additional Sword"},
+      {"hours": 300, "bonus": "You can Re-Throw 5 swords per story"},
+      {"hours": 750, "bonus": "+1 additional Sword"},
+      {"hours": 2000, "bonus": "You get 1 Retelling per story"},
+      {"hours": 5000, "bonus": "+1 additional Sword"},
+      {"hours": 10000, "bonus": "+10 Re-Throws per story"},
+      {"hours": 24000, "bonus": "+1 additional Sword"}
+    ],
+    "rewards": [
+      {
+        "bonus": "+{% Mining Efficiency",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent group", "stat": "Mining Efficiency"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Bucket Fill Rate",
+        "decays": false,
+        "value": 4,
+        "curve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent", "stat": "Bucket Fill Rate"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Cooking Speed",
+        "decays": false,
+        "value": 10,
+        "curve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent", "stat": "Cooking Speed"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% EXP Gain for Villagers",
+        "decays": false,
+        "value": 1,
+        "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 3,
+        "stacking": [
+          {"kind": "percent group", "stat": "Villager EXP"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Gaming Bits Gain",
+        "decays": false,
+        "value": 8,
+        "curve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 5,
+        "stacking": [
+          {"kind": "percent", "stat": "Gaming Bits"},
+          {"kind": "percent", "stat": null}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% Chance for Bravery Opals",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 9,
+        "stacking": [
+          {"kind": "percent", "stat": null}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% DMG for all Characters",
+        "decays": false,
+        "value": 1,
+        "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 13,
+        "stacking": [
+          {"kind": "percent group", "stat": "Damage"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Bell Ring & Ping Rate",
+        "decays": false,
+        "value": 1,
+        "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 17,
+        "stacking": [
+          {"kind": "percent", "stat": "Bell Ring & Ping Rate"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% All Monument AFK Gain",
+        "decays": true,
+        "value": 50,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 32,
+        "stacking": [
+          {"kind": "added", "stat": "Monument AFK Gain"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Bravery Bonuses Multi",
+        "decays": true,
+        "value": 250,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 47,
+        "stacking": [],
+        "multipliesRewards": ["percent group"]
+      }
+    ]
+  },
+  {
+    "monument": 1,
+    "name": "Justice",
+    "unlocks": [
+      {"hours": 1, "bonus": "Start with $ coins"},
+      {"hours": 80, "bonus": "Start with 2 Mental Health"},
+      {"hours": 300, "bonus": "You can Dismiss 1 case per story"},
+      {"hours": 750, "bonus": "Start with 1.5x more coins"},
+      {"hours": 2000, "bonus": "+1 Mental Health and Dismissal"},
+      {"hours": 5000, "bonus": "Start with 10 popularity"},
+      {"hours": 10000, "bonus": "Start with 3x more coins"},
+      {"hours": 24000, "bonus": "+2 Mental Health and Dismissals"}
+    ],
+    "rewards": [
+      {
+        "bonus": "+{% Catching Efficiency",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent group", "stat": "Catching Efficiency"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Harp Note Gain",
+        "decays": false,
+        "value": 4,
+        "curve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent", "stat": "Harp Note Gain"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Artifact Find Chance",
+        "decays": true,
+        "value": 500,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 500,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent", "stat": "Artifact Chance"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% EXP Gain for Villagers",
+        "decays": false,
+        "value": 1,
+        "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 8,
+        "stacking": [
+          {"kind": "percent group", "stat": "Villager EXP"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x All Summoning Essence Gain",
+        "decays": false,
+        "value": 5,
+        "curve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 17,
+        "stacking": [
+          {"kind": "percent", "stat": "Summoning Essence"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% Chance for Justice Opals",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 27,
+        "stacking": [
+          {"kind": "percent", "stat": null}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% Class EXP Gain",
+        "decays": false,
+        "value": 1,
+        "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 33,
+        "stacking": [
+          {"kind": "percent group", "stat": "Class EXP"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% more daily Lamp Wishes",
+        "decays": true,
+        "value": 300,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 300,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 49,
+        "stacking": [
+          {"kind": "added", "stat": "Daily Lamp Wishes"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% All Monument AFK Gain",
+        "decays": true,
+        "value": 50,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 52,
+        "stacking": [
+          {"kind": "added", "stat": "Monument AFK Gain"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Justice Bonuses Multi",
+        "decays": true,
+        "value": 250,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 77,
+        "stacking": [],
+        "multipliesRewards": ["percent group"]
+      }
+    ]
+  },
+  {
+    "monument": 2,
+    "name": "Wisdom",
+    "unlocks": [
+      {"hours": 1, "bonus": "Start with # Attempts"},
+      {"hours": 80, "bonus": "Get +2 Attempts per Board Clear"},
+      {"hours": 300, "bonus": "1st attempt each Board reveals row"},
+      {"hours": 750, "bonus": "Start with 4 Insta Matches per story"},
+      {"hours": 2000, "bonus": "+4 additional Starting Attempts"},
+      {"hours": 5000, "bonus": "4th attempt each Board reveals square"},
+      {"hours": 10000, "bonus": "Get +1 Attempts per Board Clear"},
+      {"hours": 24000, "bonus": "+5 additional Insta Matches"}
+    ],
+    "rewards": [
+      {
+        "bonus": "+{% Choppin Efficiency",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent group", "stat": "Choppin Efficiency"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Jar Rupie Value",
+        "decays": false,
+        "value": 3,
+        "curve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent", "stat": "Rupie Value"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Jade Coin Gain",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 1,
+        "stacking": [
+          {"kind": "percent", "stat": "Jade Coins"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% EXP Gain for Villagers",
+        "decays": false,
+        "value": 1,
+        "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 2,
+        "stacking": [
+          {"kind": "percent group", "stat": "Villager EXP"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Farming Crop Evo Chance",
+        "decays": false,
+        "value": 4,
+        "curve": {"kind": "add", "per": 4, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 3,
+        "stacking": [
+          {"kind": "percent", "stat": "Crop Evolution"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% Chance for Wisdom Opals",
+        "decays": false,
+        "value": 2,
+        "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+        "wave": 4,
+        "stacking": [
+          {"kind": "percent", "stat": null}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% Player Drop Rate",
+        "decays": true,
+        "value": 100,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 100,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 6,
+        "stacking": [
+          {"kind": "percent group", "stat": "Drop Rate"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% Gambit Points",
+        "decays": true,
+        "value": 35,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 35,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 7,
+        "stacking": [
+          {"kind": "percent group", "stat": "Gambit Points"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "+{% All Monument AFK Gain",
+        "decays": true,
+        "value": 50,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 50,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 9,
+        "stacking": [
+          {"kind": "added", "stat": "Monument AFK Gain"}
+        ],
+        "multipliesRewards": []
+      },
+      {
+        "bonus": "}x Wisdom Bonuses Multi",
+        "decays": true,
+        "value": 250,
+        "curve": {
+          "kind": "decay",
+          "per": 0,
+          "base": 0,
+          "every": 0,
+          "x1": 250,
+          "x2": 250,
+          "round": "",
+          "formula": ""
+        },
+        "wave": 11,
+        "stacking": [],
+        "multipliesRewards": ["percent group"]
+      }
+    ]
+  }
+]

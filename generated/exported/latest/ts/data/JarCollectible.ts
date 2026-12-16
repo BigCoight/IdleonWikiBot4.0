@@ -20,10 +20,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 0,
-            "name": new GameText("ABNORMAL RUPIE"),
+            "name": new GameText("ABNORMAL_RUPIE"),
             "bonusPerLevel": 20,
             "unreadValue2": "Filler",
-            "description": new GameText("Rupies found are worth +{% more. @ Current Rupie Value:$"),
+            "description": new GameText("Rupies_found_are_worth_+{%_more._@_Current_Rupie_Value:$"),
             "page": 1
         }),
         new JarCollectibleRowBase(1, <JarCollectibleRowModel>{
@@ -38,10 +38,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 1,
-            "name": new GameText("SAPPHIRE DROPLET"),
+            "name": new GameText("SAPPHIRE_DROPLET"),
             "bonusPerLevel": 10,
             "unreadValue2": "Filler",
-            "description": new GameText("Jar production rate is +{% faster."),
+            "description": new GameText("Jar_production_rate_is_+{%_faster."),
             "page": 1
         }),
         new JarCollectibleRowBase(2, <JarCollectibleRowModel>{
@@ -56,10 +56,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 2,
-            "name": new GameText("EFFERVESCENT DIAMOND"),
+            "name": new GameText("EFFERVESCENT_DIAMOND"),
             "bonusPerLevel": 20,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to find Opals in Tall Jars."),
+            "description": new GameText("}x_higher_chance_to_find_Opals_in_Tall_Jars."),
             "page": 1
         }),
         new JarCollectibleRowBase(3, <JarCollectibleRowModel>{
@@ -74,10 +74,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 3,
-            "name": new GameText("TORTOLE ROCK"),
+            "name": new GameText("TORTOLE_ROCK"),
             "bonusPerLevel": 25,
             "unreadValue2": "Filler",
-            "description": new GameText("All rupies found are worth a whopping }x more!"),
+            "description": new GameText("All_rupies_found_are_worth_a_whopping_}x_more!"),
             "page": 1
         }),
         new JarCollectibleRowBase(4, <JarCollectibleRowModel>{
@@ -92,10 +92,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 4,
-            "name": new GameText("NATURAL PEARL"),
+            "name": new GameText("NATURAL_PEARL"),
             "bonusPerLevel": 15,
             "unreadValue2": "Filler",
-            "description": new GameText("All villagers gain +{% more EXP."),
+            "description": new GameText("All_villagers_gain_+{%_more_EXP."),
             "page": 1
         }),
         new JarCollectibleRowBase(5, <JarCollectibleRowModel>{
@@ -110,10 +110,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 5,
-            "name": new GameText("AMETHYST HEARTSTONE"),
+            "name": new GameText("AMETHYST_HEARTSTONE"),
             "bonusPerLevel": 10,
             "unreadValue2": "Filler",
-            "description": new GameText("All skilling caverns require {% less Resources to get opals!"),
+            "description": new GameText("All_skilling_caverns_require_{%_less_Resources_to_get_opals!"),
             "page": 1
         }),
         new JarCollectibleRowBase(6, <JarCollectibleRowModel>{
@@ -128,10 +128,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 6,
-            "name": new GameText("AMBER SQUARE"),
+            "name": new GameText("AMBER_SQUARE"),
             "bonusPerLevel": 25,
             "unreadValue2": "Filler",
-            "description": new GameText("Rupies found are worth +{% more."),
+            "description": new GameText("Rupies_found_are_worth_+{%_more."),
             "page": 1
         }),
         new JarCollectibleRowBase(7, <JarCollectibleRowModel>{
@@ -146,10 +146,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 7,
-            "name": new GameText("VERDANT THORNS"),
+            "name": new GameText("VERDANT_THORNS"),
             "bonusPerLevel": 25,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to find new Collectibles."),
+            "description": new GameText("}x_higher_chance_to_find_new_Collectibles."),
             "page": 1
         }),
         new JarCollectibleRowBase(8, <JarCollectibleRowModel>{
@@ -164,10 +164,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 8,
-            "name": new GameText("VIOLENT VIOLETS"),
+            "name": new GameText("VIOLENT_VIOLETS"),
             "bonusPerLevel": 20,
             "unreadValue2": "Filler",
-            "description": new GameText("All buckets get }x Bucket Fill Rate!"),
+            "description": new GameText("All_buckets_get_}x_Bucket_Fill_Rate!"),
             "page": 1
         }),
         new JarCollectibleRowBase(9, <JarCollectibleRowModel>{
@@ -182,10 +182,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 9,
-            "name": new GameText("BLUE FABERGE EGG"),
+            "name": new GameText("BLUE_FABERGE_EGG"),
             "bonusPerLevel": 15,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to enchant a Collectible"),
+            "description": new GameText("}x_higher_chance_to_enchant_a_Collectible"),
             "page": 1
         }),
         new JarCollectibleRowBase(10, <JarCollectibleRowModel>{
@@ -200,10 +200,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 10,
-            "name": new GameText("SHADOW PRISM"),
+            "name": new GameText("SHADOW_PRISM"),
             "bonusPerLevel": 20,
             "unreadValue2": "Filler",
-            "description": new GameText("All villagers gain +{% more EXP."),
+            "description": new GameText("All_villagers_gain_+{%_more_EXP."),
             "page": 1
         }),
         new JarCollectibleRowBase(11, <JarCollectibleRowModel>{
@@ -218,10 +218,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 11,
-            "name": new GameText("BIG BEEF ROCK"),
+            "name": new GameText("BIG_BEEF_ROCK"),
             "bonusPerLevel": 25,
             "unreadValue2": "Filler",
-            "description": new GameText("}x faster Bell Ring Rate!"),
+            "description": new GameText("}x_faster_Bell_Ring_Rate!"),
             "page": 1
         }),
         new JarCollectibleRowBase(12, <JarCollectibleRowModel>{
@@ -236,10 +236,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 12,
-            "name": new GameText("EMERALD ORE"),
+            "name": new GameText("EMERALD_ORE"),
             "bonusPerLevel": 30,
             "unreadValue2": "Filler",
-            "description": new GameText("All villagers gain +{% more EXP."),
+            "description": new GameText("All_villagers_gain_+{%_more_EXP."),
             "page": 1
         }),
         new JarCollectibleRowBase(13, <JarCollectibleRowModel>{
@@ -254,10 +254,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 13,
-            "name": new GameText("DAWN PRISM"),
+            "name": new GameText("DAWN_PRISM"),
             "bonusPerLevel": 30,
             "unreadValue2": "Filler",
-            "description": new GameText("Rupies found are worth +{% more."),
+            "description": new GameText("Rupies_found_are_worth_+{%_more."),
             "page": 1
         }),
         new JarCollectibleRowBase(14, <JarCollectibleRowModel>{
@@ -275,7 +275,7 @@ export const initJarCollectible = () => {
             "name": new GameText("SWAMPSTONE"),
             "bonusPerLevel": 25,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to find Opals in Tall Jars."),
+            "description": new GameText("}x_higher_chance_to_find_Opals_in_Tall_Jars."),
             "page": 1
         }),
         new JarCollectibleRowBase(15, <JarCollectibleRowModel>{
@@ -290,10 +290,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 15,
-            "name": new GameText("FROST SPIRESTONE"),
+            "name": new GameText("FROST_SPIRESTONE"),
             "bonusPerLevel": 12,
             "unreadValue2": "Filler",
-            "description": new GameText("Jar production rate is +{% faster."),
+            "description": new GameText("Jar_production_rate_is_+{%_faster."),
             "page": 1
         }),
         new JarCollectibleRowBase(16, <JarCollectibleRowModel>{
@@ -311,7 +311,7 @@ export const initJarCollectible = () => {
             "name": new GameText("ROSEMERALD"),
             "bonusPerLevel": 10,
             "unreadValue2": "Filler",
-            "description": new GameText("}x Faster study rate for villager Bolaia"),
+            "description": new GameText("}x_Faster_study_rate_for_villager_Bolaia"),
             "page": 2
         }),
         new JarCollectibleRowBase(17, <JarCollectibleRowModel>{
@@ -326,10 +326,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 17,
-            "name": new GameText("BLOOD GLASS"),
+            "name": new GameText("BLOOD_GLASS"),
             "bonusPerLevel": 40,
             "unreadValue2": "Filler",
-            "description": new GameText("All rupies found are worth a whopping }x more!"),
+            "description": new GameText("All_rupies_found_are_worth_a_whopping_}x_more!"),
             "page": 2
         }),
         new JarCollectibleRowBase(18, <JarCollectibleRowModel>{
@@ -344,10 +344,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 18,
-            "name": new GameText("SUNRISE DIAMOND"),
+            "name": new GameText("SUNRISE_DIAMOND"),
             "bonusPerLevel": 25,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to enchant a Collectible"),
+            "description": new GameText("}x_higher_chance_to_enchant_a_Collectible"),
             "page": 2
         }),
         new JarCollectibleRowBase(19, <JarCollectibleRowModel>{
@@ -362,10 +362,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 19,
-            "name": new GameText("MINCERAFT GEM"),
+            "name": new GameText("MINCERAFT_GEM"),
             "bonusPerLevel": 20,
             "unreadValue2": "Filler",
-            "description": new GameText("+{% Monument AFK Gain rate."),
+            "description": new GameText("+{%_Monument_AFK_Gain_rate."),
             "page": 2
         }),
         new JarCollectibleRowBase(20, <JarCollectibleRowModel>{
@@ -380,10 +380,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 20,
-            "name": new GameText("CRIMSON SPADE"),
+            "name": new GameText("CRIMSON_SPADE"),
             "bonusPerLevel": 20,
             "unreadValue2": "Filler",
-            "description": new GameText("The harp produces }x more Notes!"),
+            "description": new GameText("The_harp_produces_}x_more_Notes!"),
             "page": 2
         }),
         new JarCollectibleRowBase(21, <JarCollectibleRowModel>{
@@ -398,10 +398,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 21,
-            "name": new GameText("STAINED GLASSDROP"),
+            "name": new GameText("STAINED_GLASSDROP"),
             "bonusPerLevel": 35,
             "unreadValue2": "Filler",
-            "description": new GameText("Rupies found are worth +{% more."),
+            "description": new GameText("Rupies_found_are_worth_+{%_more."),
             "page": 2
         }),
         new JarCollectibleRowBase(22, <JarCollectibleRowModel>{
@@ -416,10 +416,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 22,
-            "name": new GameText("TABULA RASASTONE"),
+            "name": new GameText("TABULA_RASASTONE"),
             "bonusPerLevel": 32,
             "unreadValue2": "Filler",
-            "description": new GameText("All villagers gain +{% more EXP."),
+            "description": new GameText("All_villagers_gain_+{%_more_EXP."),
             "page": 2
         }),
         new JarCollectibleRowBase(23, <JarCollectibleRowModel>{
@@ -434,10 +434,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 23,
-            "name": new GameText("DEEP BLUE SQUARE"),
+            "name": new GameText("DEEP_BLUE_SQUARE"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("+{% Gambit PTS"),
+            "description": new GameText("+{%_Gambit_PTS"),
             "page": 2
         }),
         new JarCollectibleRowBase(24, <JarCollectibleRowModel>{
@@ -452,10 +452,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 24,
-            "name": new GameText("EARTHBOUND GEODE"),
+            "name": new GameText("EARTHBOUND_GEODE"),
             "bonusPerLevel": 15,
             "unreadValue2": "Filler",
-            "description": new GameText("Jar production rate is +{% faster."),
+            "description": new GameText("Jar_production_rate_is_+{%_faster."),
             "page": 2
         }),
         new JarCollectibleRowBase(25, <JarCollectibleRowModel>{
@@ -470,10 +470,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 25,
-            "name": new GameText("INFERNO DROPLET"),
+            "name": new GameText("INFERNO_DROPLET"),
             "bonusPerLevel": 40,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to find new Collectibles."),
+            "description": new GameText("}x_higher_chance_to_find_new_Collectibles."),
             "page": 2
         }),
         new JarCollectibleRowBase(26, <JarCollectibleRowModel>{
@@ -488,10 +488,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 26,
-            "name": new GameText("OCTOGONAL GEM"),
+            "name": new GameText("OCTOGONAL_GEM"),
             "bonusPerLevel": 30,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to enchant a Collectible"),
+            "description": new GameText("}x_higher_chance_to_enchant_a_Collectible"),
             "page": 2
         }),
         new JarCollectibleRowBase(27, <JarCollectibleRowModel>{
@@ -509,7 +509,7 @@ export const initJarCollectible = () => {
             "name": new GameText("SOLARFANG"),
             "bonusPerLevel": 32,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to find Opals in Tall Jars."),
+            "description": new GameText("}x_higher_chance_to_find_Opals_in_Tall_Jars."),
             "page": 2
         }),
         new JarCollectibleRowBase(28, <JarCollectibleRowModel>{
@@ -524,10 +524,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 28,
-            "name": new GameText("MYSTIC ORE"),
+            "name": new GameText("MYSTIC_ORE"),
             "bonusPerLevel": 50,
             "unreadValue2": "Filler",
-            "description": new GameText("All rupies found are worth a whopping }x more!"),
+            "description": new GameText("All_rupies_found_are_worth_a_whopping_}x_more!"),
             "page": 2
         }),
         new JarCollectibleRowBase(29, <JarCollectibleRowModel>{
@@ -542,10 +542,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 29,
-            "name": new GameText("ARCANE PRISM"),
+            "name": new GameText("ARCANE_PRISM"),
             "bonusPerLevel": 38,
             "unreadValue2": "Filler",
-            "description": new GameText("All villagers gain +{% more EXP."),
+            "description": new GameText("All_villagers_gain_+{%_more_EXP."),
             "page": 2
         }),
         new JarCollectibleRowBase(30, <JarCollectibleRowModel>{
@@ -560,10 +560,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 30,
-            "name": new GameText("MURKY FABREGE EGG"),
+            "name": new GameText("MURKY_FABREGE_EGG"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("+{% Gambit PTS"),
+            "description": new GameText("+{%_Gambit_PTS"),
             "page": 2
         }),
         new JarCollectibleRowBase(31, <JarCollectibleRowModel>{
@@ -578,10 +578,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 31,
-            "name": new GameText("CORPORE ROCK"),
+            "name": new GameText("CORPORE_ROCK"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("Boosts a future cavern... futuuure..!"),
+            "description": new GameText("Boosts_a_future_cavern..._futuuure..!"),
             "page": 2
         }),
         new JarCollectibleRowBase(32, <JarCollectibleRowModel>{
@@ -596,10 +596,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 32,
-            "name": new GameText("TWILIGHT PRISM"),
+            "name": new GameText("TWILIGHT_PRISM"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("Boosts a future cavern... futuuure..!"),
+            "description": new GameText("Boosts_a_future_cavern..._futuuure..!"),
             "page": 2
         }),
         new JarCollectibleRowBase(33, <JarCollectibleRowModel>{
@@ -614,10 +614,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 33,
-            "name": new GameText("TEWBALL ORBSTONE"),
+            "name": new GameText("TEWBALL_ORBSTONE"),
             "bonusPerLevel": 40,
             "unreadValue2": "Filler",
-            "description": new GameText("Rupies found are worth +{% more."),
+            "description": new GameText("Rupies_found_are_worth_+{%_more."),
             "page": 2
         }),
         new JarCollectibleRowBase(34, <JarCollectibleRowModel>{
@@ -632,10 +632,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 34,
-            "name": new GameText("MAD MUSCLE ROCK"),
+            "name": new GameText("MAD_MUSCLE_ROCK"),
             "bonusPerLevel": 40,
             "unreadValue2": "Filler",
-            "description": new GameText("}x higher chance to enchant a Collectible"),
+            "description": new GameText("}x_higher_chance_to_enchant_a_Collectible"),
             "page": 2
         }),
         new JarCollectibleRowBase(35, <JarCollectibleRowModel>{
@@ -650,10 +650,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 35,
-            "name": new GameText("SUNROOT SPLINTERS"),
+            "name": new GameText("SUNROOT_SPLINTERS"),
             "bonusPerLevel": 40,
             "unreadValue2": "Filler",
-            "description": new GameText("All villagers gain +{% more EXP."),
+            "description": new GameText("All_villagers_gain_+{%_more_EXP."),
             "page": 2
         }),
         new JarCollectibleRowBase(36, <JarCollectibleRowModel>{
@@ -668,10 +668,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 36,
-            "name": new GameText("TWISTED RUPIE"),
+            "name": new GameText("TWISTED_RUPIE"),
             "bonusPerLevel": 75,
             "unreadValue2": "Filler",
-            "description": new GameText("}x faster Bell Ring Rate!"),
+            "description": new GameText("}x_faster_Bell_Ring_Rate!"),
             "page": 2
         }),
         new JarCollectibleRowBase(37, <JarCollectibleRowModel>{
@@ -686,10 +686,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 37,
-            "name": new GameText("OVERLOADED RELIC"),
+            "name": new GameText("OVERLOADED_RELIC"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("Boosts a future cavern... futuuure..!"),
+            "description": new GameText("Boosts_a_future_cavern..._futuuure..!"),
             "page": 2
         }),
         new JarCollectibleRowBase(38, <JarCollectibleRowModel>{
@@ -704,10 +704,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 38,
-            "name": new GameText("SUNBURST PEARL"),
+            "name": new GameText("SUNBURST_PEARL"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("Boosts a future cavern... futuuure..!"),
+            "description": new GameText("Boosts_a_future_cavern..._futuuure..!"),
             "page": 2
         }),
         new JarCollectibleRowBase(39, <JarCollectibleRowModel>{
@@ -722,10 +722,10 @@ export const initJarCollectible = () => {
                 "formula": ""
             },
             "index": 39,
-            "name": new GameText("BLOODFANG SPIRES"),
+            "name": new GameText("BLOODFANG_SPIRES"),
             "bonusPerLevel": 1,
             "unreadValue2": "Filler",
-            "description": new GameText("Boosts a future cavern... futuuure..!"),
+            "description": new GameText("Boosts_a_future_cavern..._futuuure..!"),
             "page": 2
         })    
 ]

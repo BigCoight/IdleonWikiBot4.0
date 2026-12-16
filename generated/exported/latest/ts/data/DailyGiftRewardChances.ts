@@ -1,12 +1,12 @@
-import { DailyGiftRewardChanceModel } from '../model/dailyGiftRewardChanceModel';
+import { DailyGiftRewardChancesRowModel } from '../model/dailyGiftRewardChancesRowModel';
 
-export class DailyGiftRewardChanceBase { constructor(public index: number, public data: DailyGiftRewardChanceModel) { } }
+export class DailyGiftRewardChancesRowBase { constructor(public index: number, public data: DailyGiftRewardChancesRowModel) { } }
 
 
 
 export const initDailyGiftRewardChances = () => {
     return [    
-        new DailyGiftRewardChanceBase(0, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(0, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 0,
             "chance": 0.03,
@@ -14,7 +14,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.04,
             "chanceNametagOwned": 0.05
         }),
-        new DailyGiftRewardChanceBase(1, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(1, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 1,
             "chance": 0.02,
@@ -22,7 +22,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.02,
             "chanceNametagOwned": 0
         }),
-        new DailyGiftRewardChanceBase(2, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(2, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 2,
             "chance": 0.01,
@@ -30,7 +30,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0,
             "chanceNametagOwned": 0.01
         }),
-        new DailyGiftRewardChanceBase(3, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(3, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 3,
             "chance": 0.01,
@@ -38,7 +38,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.01,
             "chanceNametagOwned": 0.01
         }),
-        new DailyGiftRewardChanceBase(4, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(4, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 4,
             "chance": 0.07,
@@ -46,7 +46,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.07,
             "chanceNametagOwned": 0.07
         }),
-        new DailyGiftRewardChanceBase(5, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(5, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 5,
             "chance": 0.09,
@@ -54,7 +54,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.09,
             "chanceNametagOwned": 0.09
         }),
-        new DailyGiftRewardChanceBase(6, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(6, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 6,
             "chance": 0.09,
@@ -62,7 +62,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.09,
             "chanceNametagOwned": 0.09
         }),
-        new DailyGiftRewardChanceBase(7, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(7, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 7,
             "chance": 0.13,
@@ -70,7 +70,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.13,
             "chanceNametagOwned": 0.13
         }),
-        new DailyGiftRewardChanceBase(8, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(8, <DailyGiftRewardChancesRowModel>{
             "set": 0,
             "slot": 8,
             "chance": 0.55,
@@ -78,7 +78,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.55,
             "chanceNametagOwned": 0.55
         }),
-        new DailyGiftRewardChanceBase(9, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(9, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 0,
             "chance": 0.03,
@@ -86,7 +86,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.04,
             "chanceNametagOwned": 0.05
         }),
-        new DailyGiftRewardChanceBase(10, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(10, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 1,
             "chance": 0.02,
@@ -94,7 +94,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.02,
             "chanceNametagOwned": 0
         }),
-        new DailyGiftRewardChanceBase(11, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(11, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 2,
             "chance": 0.01,
@@ -102,7 +102,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0,
             "chanceNametagOwned": 0.01
         }),
-        new DailyGiftRewardChanceBase(12, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(12, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 3,
             "chance": 0.01,
@@ -110,7 +110,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.01,
             "chanceNametagOwned": 0.01
         }),
-        new DailyGiftRewardChanceBase(13, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(13, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 4,
             "chance": 0.07,
@@ -118,7 +118,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.07,
             "chanceNametagOwned": 0.07
         }),
-        new DailyGiftRewardChanceBase(14, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(14, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 5,
             "chance": 0.09,
@@ -126,7 +126,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.09,
             "chanceNametagOwned": 0.09
         }),
-        new DailyGiftRewardChanceBase(15, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(15, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 6,
             "chance": 0.09,
@@ -134,7 +134,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.09,
             "chanceNametagOwned": 0.09
         }),
-        new DailyGiftRewardChanceBase(16, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(16, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 7,
             "chance": 0.13,
@@ -142,7 +142,7 @@ export const initDailyGiftRewardChances = () => {
             "chanceCapeOwned": 0.13,
             "chanceNametagOwned": 0.13
         }),
-        new DailyGiftRewardChanceBase(17, <DailyGiftRewardChanceModel>{
+        new DailyGiftRewardChancesRowBase(17, <DailyGiftRewardChancesRowModel>{
             "set": 1,
             "slot": 8,
             "chance": 0.55,

@@ -1,0 +1,11 @@
+[
+  {
+    "fact": "cavern_rules",
+    "rule": "MonarchHP",
+    "arguments": [],
+    "slotAttribute": "Holes",
+    "slotPath": [11, 26],
+    "input": null,
+    "shown": "round"
+  }
+]

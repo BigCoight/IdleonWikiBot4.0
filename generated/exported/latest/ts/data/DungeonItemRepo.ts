@@ -247,7 +247,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_sell_price"),
             "baseValue": 20,
             "maxLevel": 7,
-            "unlockAchievement": new GameText("5 'hunned Copper"),
+            "unlockAchievement": new GameText("5_'hunned_Copper"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(11, <DungeonItemModel>{
@@ -269,7 +269,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_attack_speed"),
             "baseValue": 15,
             "maxLevel": 7,
-            "unlockAchievement": new GameText("1.5 Ki'log'grams"),
+            "unlockAchievement": new GameText("1.5_Ki'log'grams"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(12, <DungeonItemModel>{
@@ -291,7 +291,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_extra_hit_chance"),
             "baseValue": 25,
             "maxLevel": 8,
-            "unlockAchievement": new GameText("Copper Quipment"),
+            "unlockAchievement": new GameText("Copper_Quipment"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(13, <DungeonItemModel>{
@@ -335,7 +335,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_damage_boost"),
             "baseValue": 40,
             "maxLevel": 10,
-            "unlockAchievement": new GameText("Naked and Unafraid"),
+            "unlockAchievement": new GameText("Naked_and_Unafraid"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(15, <DungeonItemModel>{
@@ -357,7 +357,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_dmg_per_action"),
             "baseValue": 0.5,
             "maxLevel": 10,
-            "unlockAchievement": new GameText("20 Bundles of Jungle"),
+            "unlockAchievement": new GameText("20_Bundles_of_Jungle"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(16, <DungeonItemModel>{
@@ -379,7 +379,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_Boss_Damage"),
             "baseValue": 20,
             "maxLevel": 8,
-            "unlockAchievement": new GameText("Shut it Poochy"),
+            "unlockAchievement": new GameText("Shut_it_Poochy"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(17, <DungeonItemModel>{
@@ -401,7 +401,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_extra_dice_chance_based_on_Cash."),
             "baseValue": 10,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("2 Tons of Iron"),
+            "unlockAchievement": new GameText("2_Tons_of_Iron"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(18, <DungeonItemModel>{
@@ -423,7 +423,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_extra_dice_chance_based_on_HP."),
             "baseValue": 10,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Croakin' Froge"),
+            "unlockAchievement": new GameText("Croakin'_Froge"),
             "unlockWorld": "Frostbite Tundra"
         }),
         new DungeonItemBase(19, <DungeonItemModel>{
@@ -555,7 +555,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_Max_Cap"),
             "baseValue": 30,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Colosseum Contender"),
+            "unlockAchievement": new GameText("Colosseum_Contender"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(25, <DungeonItemModel>{
@@ -577,7 +577,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_rare_equip_chance"),
             "baseValue": 25,
             "maxLevel": 8,
-            "unlockAchievement": new GameText("Careful, it's Sharp!"),
+            "unlockAchievement": new GameText("Careful,_it's_Sharp!"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(26, <DungeonItemModel>{
@@ -599,7 +599,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_higher_dmg_bonus_from_Rusty_Blades"),
             "baseValue": 30,
             "maxLevel": 6,
-            "unlockAchievement": new GameText("Bigtime Bloacher"),
+            "unlockAchievement": new GameText("Bigtime_Bloacher"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(27, <DungeonItemModel>{
@@ -621,7 +621,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_Cash_Found"),
             "baseValue": 50,
             "maxLevel": 6,
-            "unlockAchievement": new GameText("Wode Together"),
+            "unlockAchievement": new GameText("Wode_Together"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(28, <DungeonItemModel>{
@@ -643,7 +643,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_crit_chance_per_minute"),
             "baseValue": 10,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Well Learned"),
+            "unlockAchievement": new GameText("Well_Learned"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(29, <DungeonItemModel>{
@@ -665,7 +665,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{_seconds"),
             "baseValue": 2,
             "maxLevel": 10,
-            "unlockAchievement": new GameText("Hammer Bub"),
+            "unlockAchievement": new GameText("Hammer_Bub"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(30, <DungeonItemModel>{
@@ -687,7 +687,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_max_cap"),
             "baseValue": 6,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Jellyfish Jelly"),
+            "unlockAchievement": new GameText("Jellyfish_Jelly"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(31, <DungeonItemModel>{
@@ -709,7 +709,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_{%_chance_to_heal_on_kill"),
             "baseValue": 50,
             "maxLevel": 8,
-            "unlockAchievement": new GameText("Right to Bear Iron"),
+            "unlockAchievement": new GameText("Right_to_Bear_Iron"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(32, <DungeonItemModel>{
@@ -775,7 +775,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_retaliation_dmg"),
             "baseValue": 120,
             "maxLevel": 6,
-            "unlockAchievement": new GameText("Blunder Skull"),
+            "unlockAchievement": new GameText("Blunder_Skull"),
             "unlockWorld": "Frostbite Tundra"
         }),
         new DungeonItemBase(35, <DungeonItemModel>{
@@ -797,7 +797,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_damage."),
             "baseValue": 6,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Vial Noob"),
+            "unlockAchievement": new GameText("Vial_Noob"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(36, <DungeonItemModel>{
@@ -819,7 +819,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_chance"),
             "baseValue": 10,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Souped Up Salts"),
+            "unlockAchievement": new GameText("Souped_Up_Salts"),
             "unlockWorld": "Frostbite Tundra"
         }),
         new DungeonItemBase(37, <DungeonItemModel>{
@@ -841,7 +841,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_{x_Money_Multiplier"),
             "baseValue": 1.5,
             "maxLevel": 4,
-            "unlockAchievement": new GameText("Michelin Ranked"),
+            "unlockAchievement": new GameText("Michelin_Ranked"),
             "unlockWorld": "Hyperion Nebula"
         }),
         new DungeonItemBase(38, <DungeonItemModel>{
@@ -863,7 +863,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_mana_regen."),
             "baseValue": 5,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Milky Wayfarer"),
+            "unlockAchievement": new GameText("Milky_Wayfarer"),
             "unlockWorld": "Hyperion Nebula"
         }),
         new DungeonItemBase(39, <DungeonItemModel>{
@@ -885,7 +885,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_chance_for_+2_more"),
             "baseValue": 5,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Good Plate"),
+            "unlockAchievement": new GameText("Good_Plate"),
             "unlockWorld": "Hyperion Nebula"
         }),
         new DungeonItemBase(40, <DungeonItemModel>{
@@ -907,7 +907,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_drop_rate."),
             "baseValue": 20,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Smirky Souls"),
+            "unlockAchievement": new GameText("Smirky_Souls"),
             "unlockWorld": "Frostbite Tundra"
         }),
         new DungeonItemBase(41, <DungeonItemModel>{
@@ -929,7 +929,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_chance_for_genesis."),
             "baseValue": 18.5,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Good Times Roll"),
+            "unlockAchievement": new GameText("Good_Times_Roll"),
             "unlockWorld": "Frostbite Tundra"
         }),
         new DungeonItemBase(42, <DungeonItemModel>{
@@ -951,7 +951,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_recast_chance"),
             "baseValue": 25,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Efaunt Trumped"),
+            "unlockAchievement": new GameText("Efaunt_Trumped"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(43, <DungeonItemModel>{
@@ -973,7 +973,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{_more_ZAP!"),
             "baseValue": 1,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Vial Connoisseur"),
+            "unlockAchievement": new GameText("Vial_Connoisseur"),
             "unlockWorld": "Yum-Yum Desert"
         }),
         new DungeonItemBase(44, <DungeonItemModel>{
@@ -995,7 +995,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{_flippy_wippy_boo."),
             "baseValue": 10,
             "maxLevel": 5,
-            "unlockAchievement": new GameText("Mutant Massacrer"),
+            "unlockAchievement": new GameText("Mutant_Massacrer"),
             "unlockWorld": "Hyperion Nebula"
         }),
         new DungeonItemBase(45, <DungeonItemModel>{
@@ -1017,7 +1017,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_crit_dmg,_all_else_equal."),
             "baseValue": 600,
             "maxLevel": 10,
-            "unlockAchievement": new GameText("House Flipper"),
+            "unlockAchievement": new GameText("House_Flipper"),
             "unlockWorld": "Blunder Hills"
         }),
         new DungeonItemBase(46, <DungeonItemModel>{
@@ -1039,7 +1039,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_damage,_all_else_equal."),
             "baseValue": 500,
             "maxLevel": 10,
-            "unlockAchievement": new GameText("I Sawed..."),
+            "unlockAchievement": new GameText("I_Sawed..."),
             "unlockWorld": "Frostbite Tundra"
         }),
         new DungeonItemBase(47, <DungeonItemModel>{
@@ -1061,7 +1061,7 @@ export const initDungeonItemRepo = () => {
             "levelText": new GameText("Next_Lv:_+{%_mana_regen_per_hit."),
             "baseValue": 2,
             "maxLevel": 10,
-            "unlockAchievement": new GameText("Matrix Wickermen"),
+            "unlockAchievement": new GameText("Matrix_Wickermen"),
             "unlockWorld": "Hyperion Nebula"
         })    
 ]

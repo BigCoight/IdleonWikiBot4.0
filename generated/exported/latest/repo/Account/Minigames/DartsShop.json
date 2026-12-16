@@ -1,0 +1,58 @@
+{
+  "Darts:0": {
+    "minigame": "Darts",
+    "index": 0,
+    "text": "+{% Extra Damage against Monsters!",
+    "levelSlot": 435,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "DartsUpgCost",
+      "arguments": [0, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "Darts:1": {
+    "minigame": "Darts",
+    "index": 1,
+    "text": "+{ Talent PTS for the first page!",
+    "levelSlot": 436,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "DartsUpgCost",
+      "arguments": [1, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "Darts:2": {
+    "minigame": "Darts",
+    "index": 2,
+    "text": "All Vault upgrades are }x Cheaper!",
+    "levelSlot": 437,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "DartsUpgCost",
+      "arguments": [2, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "Darts:3": {
+    "minigame": "Darts",
+    "index": 3,
+    "text": "+{% Movement Speed, so you can run faster!",
+    "levelSlot": 438,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "DartsUpgCost",
+      "arguments": [3, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  }
+}

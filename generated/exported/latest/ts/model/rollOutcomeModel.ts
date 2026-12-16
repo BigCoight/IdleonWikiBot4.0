@@ -1,5 +1,6 @@
 import { AccountSettingModel } from './accountSettingModel';
 import { AccountTestModel } from './accountTestModel';
+import { CardTestModel } from './cardTestModel';
 import { RollRangeModel } from './rollRangeModel';
 
 export interface RollOutcomeModel {
@@ -23,5 +24,6 @@ export interface RollOutcomeModel {
     states?: string[],
     grants?: string[],
     accountTests?: AccountTestModel[],
+    cardTests?: CardTestModel[],
     accountSettings?: AccountSettingModel[]
 }

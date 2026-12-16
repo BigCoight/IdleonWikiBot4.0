@@ -1,0 +1,58 @@
+{
+  "Hoops:0": {
+    "minigame": "Hoops",
+    "index": 0,
+    "text": "+{% Damage to Monsters",
+    "levelSlot": 419,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "HoopsUpgCost",
+      "arguments": [0, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "Hoops:1": {
+    "minigame": "Hoops",
+    "index": 1,
+    "text": "+{% Coins dropped by monsters",
+    "levelSlot": 420,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "HoopsUpgCost",
+      "arguments": [1, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "Hoops:2": {
+    "minigame": "Hoops",
+    "index": 2,
+    "text": "+{% Class EXP when killing monsters",
+    "levelSlot": 421,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "HoopsUpgCost",
+      "arguments": [2, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "Hoops:3": {
+    "minigame": "Hoops",
+    "index": 3,
+    "text": "+{% Efficiency for all Skills, like Mining and Choppin!",
+    "levelSlot": 422,
+    "cost": {
+      "fact": "minigame_cost_rules",
+      "rule": "HoopsUpgCost",
+      "arguments": [3, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  }
+}

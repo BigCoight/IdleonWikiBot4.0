@@ -27,6 +27,5 @@ export interface ObolItemModel {
     family: string,
     rarity: string,
     skill: string,
-    skillPower: number,
-    bonusNames?: string[]
+    skillPower: number
 }

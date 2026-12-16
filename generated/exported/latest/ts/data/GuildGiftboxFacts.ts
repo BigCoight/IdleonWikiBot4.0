@@ -1,5 +1,6 @@
 import { AccountSettingModel } from '../model/accountSettingModel';
 import { AccountTestModel } from '../model/accountTestModel';
+import { CardTestModel } from '../model/cardTestModel';
 import { RollOutcomeModel } from '../model/rollOutcomeModel';
 import { RollRangeModel } from '../model/rollRangeModel';
 
@@ -38,6 +39,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(1, <RollOutcomeModel>{
@@ -69,6 +71,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(2, <RollOutcomeModel>{
@@ -100,6 +103,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(3, <RollOutcomeModel>{
@@ -131,6 +135,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(4, <RollOutcomeModel>{
@@ -162,6 +167,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(5, <RollOutcomeModel>{
@@ -193,6 +199,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(6, <RollOutcomeModel>{
@@ -224,6 +231,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(7, <RollOutcomeModel>{
@@ -255,6 +263,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(8, <RollOutcomeModel>{
@@ -286,6 +295,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(9, <RollOutcomeModel>{
@@ -317,6 +327,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(10, <RollOutcomeModel>{
@@ -348,6 +359,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(11, <RollOutcomeModel>{
@@ -379,6 +391,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(12, <RollOutcomeModel>{
@@ -410,6 +423,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(13, <RollOutcomeModel>{
@@ -441,6 +455,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(14, <RollOutcomeModel>{
@@ -472,6 +487,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(15, <RollOutcomeModel>{
@@ -503,6 +519,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(16, <RollOutcomeModel>{
@@ -534,6 +551,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(17, <RollOutcomeModel>{
@@ -565,6 +583,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(18, <RollOutcomeModel>{
@@ -596,6 +615,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         }),
         new RollOutcomeBase(19, <RollOutcomeModel>{
@@ -627,6 +647,7 @@ export const initGuildGiftboxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": []
         })    
 ]

@@ -1,0 +1,134 @@
+{
+  "Blunder Hills": {
+    "category": "Blunder Hills",
+    "shares": [
+      {"chance": 0.5605000000000001},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Yum-Yum Desert": {
+    "category": "Yum-Yum Desert",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.35669999999999985},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Easy Resources": {
+    "category": "Easy Resources",
+    "shares": [
+      {"chance": 0.38949999999999996},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Medium Resources": {
+    "category": "Medium Resources",
+    "shares": [
+      {"chance": null},
+      {"chance": 0.5132999999999999},
+      {"chance": 0.24803999999999998},
+      {"chance": null},
+      {"chance": 0.14103216},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Frostbite Tundra": {
+    "category": "Frostbite Tundra",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.5489999999999997},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Hard Resources": {
+    "category": "Hard Resources",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.10296000000000001},
+      {"chance": null},
+      {"chance": 0.06812784000000001},
+      {"chance": 0.2821000000000001},
+      {"chance": 0.2821000000000001}
+    ]
+  },
+  "Hyperion Nebula": {
+    "category": "Hyperion Nebula",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.675},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Smolderin' Plateau": {
+    "category": "Smolderin' Plateau",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.6279000000000001},
+      {"chance": null}
+    ]
+  },
+  "Spirited Valley": {
+    "category": "Spirited Valley",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 0.6279}
+    ]
+  },
+  "Dungeons": {
+    "category": "Dungeons",
+    "shares": [
+      {"chance": null},
+      {"chance": null},
+      {"chance": null},
+      {"chance": 1},
+      {"chance": null},
+      {"chance": null},
+      {"chance": null}
+    ]
+  },
+  "Bosses": {
+    "category": "Bosses",
+    "shares": [
+      {"chance": 0.050000000000000044},
+      {"chance": 0.13},
+      {"chance": 0.09999999999999995},
+      {"chance": null},
+      {"chance": 0.09999999999999998},
+      {"chance": 0.08999999999999997},
+      {"chance": 0.08999999999999997}
+    ]
+  }
+}

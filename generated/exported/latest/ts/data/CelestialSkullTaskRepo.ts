@@ -1,13 +1,13 @@
-import { CelestialSkullTasksModel } from '../model/celestialSkullTasksModel';
+import { CelestialSkullTaskRepoRowModel } from '../model/celestialSkullTaskRepoRowModel';
 import { GameText } from '../model/gameText';
 
-export class CelestialSkullTasksBase { constructor(public index: number, public data: CelestialSkullTasksModel) { } }
+export class CelestialSkullTaskRepoRowBase { constructor(public index: number, public data: CelestialSkullTaskRepoRowModel) { } }
 
 
 
 export const initCelestialSkullTaskRepo = () => {
     return [    
-        new CelestialSkullTasksBase(0, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(0, <CelestialSkullTaskRepoRowModel>{
             "number": 1,
             "claimed": 0,
             "monster": "mushG",
@@ -16,7 +16,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 1,
             "dropOdds": 10000
         }),
-        new CelestialSkullTasksBase(1, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(1, <CelestialSkullTaskRepoRowModel>{
             "number": 2,
             "claimed": 1,
             "monster": "mushR",
@@ -25,7 +25,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 2,
             "dropOdds": 17250
         }),
-        new CelestialSkullTasksBase(2, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(2, <CelestialSkullTaskRepoRowModel>{
             "number": 3,
             "claimed": 2,
             "monster": "frogG",
@@ -34,7 +34,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 3,
             "dropOdds": 26449.999999999996
         }),
-        new CelestialSkullTasksBase(3, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(3, <CelestialSkullTaskRepoRowModel>{
             "number": 4,
             "claimed": 3,
             "monster": "beanG",
@@ -43,7 +43,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 4,
             "dropOdds": 38021.87499999999
         }),
-        new CelestialSkullTasksBase(4, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(4, <CelestialSkullTaskRepoRowModel>{
             "number": 5,
             "claimed": 4,
             "monster": "slimeG",
@@ -52,7 +52,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 5,
             "dropOdds": 52470.187499999985
         }),
-        new CelestialSkullTasksBase(5, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(5, <CelestialSkullTaskRepoRowModel>{
             "number": 6,
             "claimed": 5,
             "monster": "snakeG",
@@ -61,7 +61,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 6,
             "dropOdds": 70397.50156249998
         }),
-        new CelestialSkullTasksBase(6, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(6, <CelestialSkullTaskRepoRowModel>{
             "number": 7,
             "claimed": 6,
             "monster": "carrotO",
@@ -70,7 +70,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 7,
             "dropOdds": 92522.43062499996
         }),
-        new CelestialSkullTasksBase(7, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(7, <CelestialSkullTaskRepoRowModel>{
             "number": 8,
             "claimed": 7,
             "monster": "goblinG",
@@ -79,7 +79,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 8,
             "dropOdds": 106400.79521874995
         }),
-        new CelestialSkullTasksBase(8, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(8, <CelestialSkullTaskRepoRowModel>{
             "number": 9,
             "claimed": 8,
             "monster": "plank",
@@ -88,7 +88,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 9,
             "dropOdds": 122360.91450156242
         }),
-        new CelestialSkullTasksBase(9, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(9, <CelestialSkullTaskRepoRowModel>{
             "number": 10,
             "claimed": 9,
             "monster": "frogBIG",
@@ -97,7 +97,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 10,
             "dropOdds": 140715.05167679678
         }),
-        new CelestialSkullTasksBase(10, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(10, <CelestialSkullTaskRepoRowModel>{
             "number": 11,
             "claimed": 10,
             "monster": "poopSmall",
@@ -106,7 +106,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 13,
             "dropOdds": 161822.30942831628
         }),
-        new CelestialSkullTasksBase(11, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(11, <CelestialSkullTaskRepoRowModel>{
             "number": 12,
             "claimed": 11,
             "monster": "ratB",
@@ -115,7 +115,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 14,
             "dropOdds": 186095.6558425637
         }),
-        new CelestialSkullTasksBase(12, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(12, <CelestialSkullTaskRepoRowModel>{
             "number": 13,
             "claimed": 12,
             "monster": "branch",
@@ -124,7 +124,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 15,
             "dropOdds": 214010.00421894825
         }),
-        new CelestialSkullTasksBase(13, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(13, <CelestialSkullTaskRepoRowModel>{
             "number": 14,
             "claimed": 13,
             "monster": "acorn",
@@ -133,7 +133,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 16,
             "dropOdds": 246111.50485179047
         }),
-        new CelestialSkullTasksBase(14, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(14, <CelestialSkullTaskRepoRowModel>{
             "number": 15,
             "claimed": 14,
             "monster": "mushW",
@@ -142,7 +142,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 17,
             "dropOdds": 283028.230579559
         }),
-        new CelestialSkullTasksBase(15, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(15, <CelestialSkullTaskRepoRowModel>{
             "number": 16,
             "claimed": 15,
             "monster": "jarSand",
@@ -151,7 +151,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 18,
             "dropOdds": 325482.46516649285
         }),
-        new CelestialSkullTasksBase(16, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(16, <CelestialSkullTaskRepoRowModel>{
             "number": 17,
             "claimed": 16,
             "monster": "mimicA",
@@ -160,7 +160,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 19,
             "dropOdds": 374304.8349414667
         }),
-        new CelestialSkullTasksBase(17, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(17, <CelestialSkullTaskRepoRowModel>{
             "number": 18,
             "claimed": 17,
             "monster": "crabcake",
@@ -169,7 +169,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 20,
             "dropOdds": 430450.5601826867
         }),
-        new CelestialSkullTasksBase(18, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(18, <CelestialSkullTaskRepoRowModel>{
             "number": 19,
             "claimed": 18,
             "monster": "coconut",
@@ -178,7 +178,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 21,
             "dropOdds": 495018.14421008964
         }),
-        new CelestialSkullTasksBase(19, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(19, <CelestialSkullTaskRepoRowModel>{
             "number": 20,
             "claimed": 19,
             "monster": "sandcastle",
@@ -187,7 +187,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 22,
             "dropOdds": 569270.865841603
         }),
-        new CelestialSkullTasksBase(20, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(20, <CelestialSkullTaskRepoRowModel>{
             "number": 21,
             "claimed": 20,
             "monster": "pincermin",
@@ -196,7 +196,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 25,
             "dropOdds": 654661.4957178435
         }),
-        new CelestialSkullTasksBase(21, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(21, <CelestialSkullTaskRepoRowModel>{
             "number": 22,
             "claimed": 21,
             "monster": "potato",
@@ -205,7 +205,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 26,
             "dropOdds": 752860.72007552
         }),
-        new CelestialSkullTasksBase(22, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(22, <CelestialSkullTaskRepoRowModel>{
             "number": 23,
             "claimed": 22,
             "monster": "steak",
@@ -214,7 +214,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 27,
             "dropOdds": 865789.8280868479
         }),
-        new CelestialSkullTasksBase(23, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(23, <CelestialSkullTaskRepoRowModel>{
             "number": 24,
             "claimed": 23,
             "monster": "moonman",
@@ -223,7 +223,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 28,
             "dropOdds": 995658.302299875
         }),
-        new CelestialSkullTasksBase(24, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(24, <CelestialSkullTaskRepoRowModel>{
             "number": 25,
             "claimed": 24,
             "monster": "sandgiant",
@@ -232,7 +232,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 29,
             "dropOdds": 1145007.0476448562
         }),
-        new CelestialSkullTasksBase(25, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(25, <CelestialSkullTaskRepoRowModel>{
             "number": 26,
             "claimed": 25,
             "monster": "snailZ",
@@ -241,7 +241,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 30,
             "dropOdds": 1316758.1047915847
         }),
-        new CelestialSkullTasksBase(26, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(26, <CelestialSkullTaskRepoRowModel>{
             "number": 27,
             "claimed": 26,
             "monster": "sheep",
@@ -250,7 +250,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 31,
             "dropOdds": 1514271.8205103222
         }),
-        new CelestialSkullTasksBase(27, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(27, <CelestialSkullTaskRepoRowModel>{
             "number": 28,
             "claimed": 27,
             "monster": "flake",
@@ -259,7 +259,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 32,
             "dropOdds": 1741412.5935868702
         }),
-        new CelestialSkullTasksBase(28, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(28, <CelestialSkullTaskRepoRowModel>{
             "number": 29,
             "claimed": 28,
             "monster": "stache",
@@ -268,7 +268,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 33,
             "dropOdds": 2002624.4826249008
         }),
-        new CelestialSkullTasksBase(29, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(29, <CelestialSkullTaskRepoRowModel>{
             "number": 30,
             "claimed": 29,
             "monster": "bloque",
@@ -277,7 +277,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 34,
             "dropOdds": 2303018.1550186356
         }),
-        new CelestialSkullTasksBase(30, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(30, <CelestialSkullTaskRepoRowModel>{
             "number": 31,
             "claimed": 30,
             "monster": "mamoth",
@@ -286,7 +286,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 37,
             "dropOdds": 2648470.8782714307
         }),
-        new CelestialSkullTasksBase(31, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(31, <CelestialSkullTaskRepoRowModel>{
             "number": 32,
             "claimed": 31,
             "monster": "snowball",
@@ -295,7 +295,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 38,
             "dropOdds": 3045741.5100121447
         }),
-        new CelestialSkullTasksBase(32, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(32, <CelestialSkullTaskRepoRowModel>{
             "number": 33,
             "claimed": 32,
             "monster": "penguin",
@@ -304,7 +304,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 39,
             "dropOdds": 3502602.736513966
         }),
-        new CelestialSkullTasksBase(33, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(33, <CelestialSkullTaskRepoRowModel>{
             "number": 34,
             "claimed": 33,
             "monster": "thermostat",
@@ -313,7 +313,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 40,
             "dropOdds": 4027993.146991061
         }),
-        new CelestialSkullTasksBase(34, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(34, <CelestialSkullTaskRepoRowModel>{
             "number": 35,
             "claimed": 34,
             "monster": "glass",
@@ -322,7 +322,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 41,
             "dropOdds": 4632192.11903972
         }),
-        new CelestialSkullTasksBase(35, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(35, <CelestialSkullTaskRepoRowModel>{
             "number": 36,
             "claimed": 35,
             "monster": "snakeB",
@@ -331,7 +331,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 42,
             "dropOdds": 5327020.936895677
         }),
-        new CelestialSkullTasksBase(36, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(36, <CelestialSkullTaskRepoRowModel>{
             "number": 37,
             "claimed": 36,
             "monster": "speaker",
@@ -340,7 +340,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 43,
             "dropOdds": 6126074.077430029
         }),
-        new CelestialSkullTasksBase(37, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(37, <CelestialSkullTaskRepoRowModel>{
             "number": 38,
             "claimed": 37,
             "monster": "eye",
@@ -349,7 +349,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 44,
             "dropOdds": 7044985.189044532
         }),
-        new CelestialSkullTasksBase(38, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(38, <CelestialSkullTaskRepoRowModel>{
             "number": 39,
             "claimed": 38,
             "monster": "ram",
@@ -358,7 +358,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 45,
             "dropOdds": 8101732.967401211
         }),
-        new CelestialSkullTasksBase(39, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(39, <CelestialSkullTaskRepoRowModel>{
             "number": 40,
             "claimed": 39,
             "monster": "skele2",
@@ -367,7 +367,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 46,
             "dropOdds": 9316992.912511392
         }),
-        new CelestialSkullTasksBase(40, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(40, <CelestialSkullTaskRepoRowModel>{
             "number": 41,
             "claimed": 40,
             "monster": "mushP",
@@ -376,7 +376,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 49,
             "dropOdds": 10714541.849388102
         }),
-        new CelestialSkullTasksBase(41, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(41, <CelestialSkullTaskRepoRowModel>{
             "number": 42,
             "claimed": 41,
             "monster": "w4a2",
@@ -385,7 +385,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 50,
             "dropOdds": 12321723.126796314
         }),
-        new CelestialSkullTasksBase(42, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(42, <CelestialSkullTaskRepoRowModel>{
             "number": 43,
             "claimed": 42,
             "monster": "w4a3",
@@ -394,7 +394,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 51,
             "dropOdds": 14169981.595815761
         }),
-        new CelestialSkullTasksBase(43, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(43, <CelestialSkullTaskRepoRowModel>{
             "number": 44,
             "claimed": 43,
             "monster": "demonP",
@@ -403,7 +403,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 52,
             "dropOdds": 16295478.835188124
         }),
-        new CelestialSkullTasksBase(44, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(44, <CelestialSkullTaskRepoRowModel>{
             "number": 45,
             "claimed": 44,
             "monster": "w4b2",
@@ -412,7 +412,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 53,
             "dropOdds": 18739800.660466343
         }),
-        new CelestialSkullTasksBase(45, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(45, <CelestialSkullTaskRepoRowModel>{
             "number": 46,
             "claimed": 45,
             "monster": "w4b1",
@@ -421,7 +421,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 54,
             "dropOdds": 21550770.75953629
         }),
-        new CelestialSkullTasksBase(46, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(46, <CelestialSkullTaskRepoRowModel>{
             "number": 47,
             "claimed": 46,
             "monster": "w4b3",
@@ -430,7 +430,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 55,
             "dropOdds": 24783386.373466734
         }),
-        new CelestialSkullTasksBase(47, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(47, <CelestialSkullTaskRepoRowModel>{
             "number": 48,
             "claimed": 47,
             "monster": "w4b4",
@@ -439,7 +439,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 56,
             "dropOdds": 28500894.329486743
         }),
-        new CelestialSkullTasksBase(48, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(48, <CelestialSkullTaskRepoRowModel>{
             "number": 49,
             "claimed": 48,
             "monster": "w4b5",
@@ -448,7 +448,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 57,
             "dropOdds": 32776028.47890975
         }),
-        new CelestialSkullTasksBase(49, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(49, <CelestialSkullTaskRepoRowModel>{
             "number": 50,
             "claimed": 49,
             "monster": "w4c1",
@@ -457,7 +457,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 58,
             "dropOdds": 37692432.750746205
         }),
-        new CelestialSkullTasksBase(50, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(50, <CelestialSkullTaskRepoRowModel>{
             "number": 51,
             "claimed": 50,
             "monster": "w4c2",
@@ -466,7 +466,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 61,
             "dropOdds": 43346297.66335814
         }),
-        new CelestialSkullTasksBase(51, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(51, <CelestialSkullTaskRepoRowModel>{
             "number": 52,
             "claimed": 51,
             "monster": "w4c3",
@@ -475,7 +475,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 62,
             "dropOdds": 49848242.312861845
         }),
-        new CelestialSkullTasksBase(52, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(52, <CelestialSkullTaskRepoRowModel>{
             "number": 53,
             "claimed": 52,
             "monster": "w4c4",
@@ -484,7 +484,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 63,
             "dropOdds": 57325478.65979113
         }),
-        new CelestialSkullTasksBase(53, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(53, <CelestialSkullTaskRepoRowModel>{
             "number": 54,
             "claimed": 53,
             "monster": "w5a1",
@@ -493,7 +493,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 64,
             "dropOdds": 65924300.45875979
         }),
-        new CelestialSkullTasksBase(54, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(54, <CelestialSkullTaskRepoRowModel>{
             "number": 55,
             "claimed": 54,
             "monster": "w5a2",
@@ -502,7 +502,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 65,
             "dropOdds": 75812945.52757375
         }),
-        new CelestialSkullTasksBase(55, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(55, <CelestialSkullTaskRepoRowModel>{
             "number": 56,
             "claimed": 55,
             "monster": "w5a3",
@@ -511,7 +511,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 66,
             "dropOdds": 87184887.35670981
         }),
-        new CelestialSkullTasksBase(56, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(56, <CelestialSkullTaskRepoRowModel>{
             "number": 57,
             "claimed": 56,
             "monster": "w5a4",
@@ -520,7 +520,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 67,
             "dropOdds": 100262620.46021627
         }),
-        new CelestialSkullTasksBase(57, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(57, <CelestialSkullTaskRepoRowModel>{
             "number": 58,
             "claimed": 57,
             "monster": "w5a5",
@@ -529,7 +529,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 68,
             "dropOdds": 115302013.5292487
         }),
-        new CelestialSkullTasksBase(58, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(58, <CelestialSkullTaskRepoRowModel>{
             "number": 59,
             "claimed": 58,
             "monster": "w5b1",
@@ -538,7 +538,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 69,
             "dropOdds": 132597315.558636
         }),
-        new CelestialSkullTasksBase(59, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(59, <CelestialSkullTaskRepoRowModel>{
             "number": 60,
             "claimed": 59,
             "monster": "w5b2",
@@ -547,7 +547,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 70,
             "dropOdds": 152486912.89243138
         }),
-        new CelestialSkullTasksBase(60, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(60, <CelestialSkullTaskRepoRowModel>{
             "number": 61,
             "claimed": 60,
             "monster": "w5b3",
@@ -556,7 +556,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 73,
             "dropOdds": 175359949.82629606
         }),
-        new CelestialSkullTasksBase(61, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(61, <CelestialSkullTaskRepoRowModel>{
             "number": 62,
             "claimed": 61,
             "monster": "w5b4",
@@ -565,7 +565,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 74,
             "dropOdds": 201663942.3002405
         }),
-        new CelestialSkullTasksBase(62, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(62, <CelestialSkullTaskRepoRowModel>{
             "number": 63,
             "claimed": 62,
             "monster": "w5b5",
@@ -574,7 +574,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 75,
             "dropOdds": 231913533.64527655
         }),
-        new CelestialSkullTasksBase(63, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(63, <CelestialSkullTaskRepoRowModel>{
             "number": 64,
             "claimed": 63,
             "monster": "w5b6",
@@ -583,7 +583,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 76,
             "dropOdds": 266700563.69206798
         }),
-        new CelestialSkullTasksBase(64, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(64, <CelestialSkullTaskRepoRowModel>{
             "number": 65,
             "claimed": 64,
             "monster": "w5c1",
@@ -592,7 +592,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 77,
             "dropOdds": 306705648.24587816
         }),
-        new CelestialSkullTasksBase(65, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(65, <CelestialSkullTaskRepoRowModel>{
             "number": 66,
             "claimed": 65,
             "monster": "w5c2",
@@ -601,7 +601,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 78,
             "dropOdds": 352711495.48275983
         }),
-        new CelestialSkullTasksBase(66, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(66, <CelestialSkullTaskRepoRowModel>{
             "number": 67,
             "claimed": 66,
             "monster": "w6a1",
@@ -610,7 +610,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 79,
             "dropOdds": 405618219.8051738
         }),
-        new CelestialSkullTasksBase(67, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(67, <CelestialSkullTaskRepoRowModel>{
             "number": 68,
             "claimed": 67,
             "monster": "w6a2",
@@ -619,7 +619,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 80,
             "dropOdds": 466460952.77594984
         }),
-        new CelestialSkullTasksBase(68, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(68, <CelestialSkullTaskRepoRowModel>{
             "number": 69,
             "claimed": 68,
             "monster": "w6a3",
@@ -628,7 +628,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 81,
             "dropOdds": 536430095.6923423
         }),
-        new CelestialSkullTasksBase(69, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(69, <CelestialSkullTaskRepoRowModel>{
             "number": 70,
             "claimed": 69,
             "monster": "w6a4",
@@ -637,7 +637,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 82,
             "dropOdds": 616894610.0461936
         }),
-        new CelestialSkullTasksBase(70, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(70, <CelestialSkullTaskRepoRowModel>{
             "number": 71,
             "claimed": 70,
             "monster": "w6a5",
@@ -646,7 +646,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 85,
             "dropOdds": 709428801.5531226
         }),
-        new CelestialSkullTasksBase(71, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(71, <CelestialSkullTaskRepoRowModel>{
             "number": 72,
             "claimed": 71,
             "monster": "w6b1",
@@ -655,7 +655,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 86,
             "dropOdds": 815843121.786091
         }),
-        new CelestialSkullTasksBase(72, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(72, <CelestialSkullTaskRepoRowModel>{
             "number": 73,
             "claimed": 72,
             "monster": "w6b2",
@@ -664,7 +664,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 87,
             "dropOdds": 938219590.0540045
         }),
-        new CelestialSkullTasksBase(73, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(73, <CelestialSkullTaskRepoRowModel>{
             "number": 74,
             "claimed": 73,
             "monster": "w6b3",
@@ -673,7 +673,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 88,
             "dropOdds": 1078952528.562105
         }),
-        new CelestialSkullTasksBase(74, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(74, <CelestialSkullTaskRepoRowModel>{
             "number": 75,
             "claimed": 74,
             "monster": "w6b4",
@@ -682,7 +682,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 89,
             "dropOdds": 1240795407.8464208
         }),
-        new CelestialSkullTasksBase(75, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(75, <CelestialSkullTaskRepoRowModel>{
             "number": 76,
             "claimed": 75,
             "monster": "w6c1",
@@ -691,7 +691,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 90,
             "dropOdds": 1426914719.0233839
         }),
-        new CelestialSkullTasksBase(76, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(76, <CelestialSkullTaskRepoRowModel>{
             "number": 77,
             "claimed": 76,
             "monster": "w6c2",
@@ -700,7 +700,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 91,
             "dropOdds": 1640951926.8768911
         }),
-        new CelestialSkullTasksBase(77, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(77, <CelestialSkullTaskRepoRowModel>{
             "number": 78,
             "claimed": 77,
             "monster": "w6d1",
@@ -709,7 +709,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 92,
             "dropOdds": 1887094715.9084246
         }),
-        new CelestialSkullTasksBase(78, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(78, <CelestialSkullTaskRepoRowModel>{
             "number": 79,
             "claimed": 78,
             "monster": "w6d2",
@@ -718,7 +718,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 93,
             "dropOdds": 2170158923.294688
         }),
-        new CelestialSkullTasksBase(79, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(79, <CelestialSkullTaskRepoRowModel>{
             "number": 80,
             "claimed": 79,
             "monster": "w6d3",
@@ -727,7 +727,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 94,
             "dropOdds": 2495682761.7888913
         }),
-        new CelestialSkullTasksBase(80, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(80, <CelestialSkullTaskRepoRowModel>{
             "number": 81,
             "claimed": 80,
             "monster": "w7a1",
@@ -736,7 +736,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 97,
             "dropOdds": 2870035176.0572248
         }),
-        new CelestialSkullTasksBase(81, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(81, <CelestialSkullTaskRepoRowModel>{
             "number": 82,
             "claimed": 81,
             "monster": "w7a2",
@@ -745,7 +745,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 98,
             "dropOdds": 3300540452.465808
         }),
-        new CelestialSkullTasksBase(82, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(82, <CelestialSkullTaskRepoRowModel>{
             "number": 83,
             "claimed": 82,
             "monster": "w7a3",
@@ -754,7 +754,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 99,
             "dropOdds": 3795621520.335679
         }),
-        new CelestialSkullTasksBase(83, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(83, <CelestialSkullTaskRepoRowModel>{
             "number": 84,
             "claimed": 83,
             "monster": "w7a4",
@@ -763,7 +763,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 100,
             "dropOdds": 4364964748.38603
         }),
-        new CelestialSkullTasksBase(84, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(84, <CelestialSkullTaskRepoRowModel>{
             "number": 85,
             "claimed": 84,
             "monster": "w7a5",
@@ -772,7 +772,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 101,
             "dropOdds": 5019709460.643934
         }),
-        new CelestialSkullTasksBase(85, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(85, <CelestialSkullTaskRepoRowModel>{
             "number": 86,
             "claimed": 85,
             "monster": "w7a6",
@@ -781,7 +781,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 102,
             "dropOdds": 5772665879.740524
         }),
-        new CelestialSkullTasksBase(86, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(86, <CelestialSkullTaskRepoRowModel>{
             "number": 87,
             "claimed": 86,
             "monster": "w7a7",
@@ -790,7 +790,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 103,
             "dropOdds": 6638565761.701603
         }),
-        new CelestialSkullTasksBase(87, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(87, <CelestialSkullTaskRepoRowModel>{
             "number": 88,
             "claimed": 87,
             "monster": "w7a8",
@@ -799,7 +799,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 104,
             "dropOdds": 7634350625.956842
         }),
-        new CelestialSkullTasksBase(88, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(88, <CelestialSkullTaskRepoRowModel>{
             "number": 89,
             "claimed": 88,
             "monster": "w7a9",
@@ -808,7 +808,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 105,
             "dropOdds": 8779503219.850368
         }),
-        new CelestialSkullTasksBase(89, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(89, <CelestialSkullTaskRepoRowModel>{
             "number": 90,
             "claimed": 89,
             "monster": "w7a10",
@@ -817,7 +817,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 106,
             "dropOdds": 10096428702.827923
         }),
-        new CelestialSkullTasksBase(90, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(90, <CelestialSkullTaskRepoRowModel>{
             "number": 91,
             "claimed": 90,
             "monster": "w7a11",
@@ -826,7 +826,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 109,
             "dropOdds": 11610893008.25211
         }),
-        new CelestialSkullTasksBase(91, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(91, <CelestialSkullTaskRepoRowModel>{
             "number": 92,
             "claimed": 91,
             "monster": "w7a12",
@@ -835,7 +835,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 110,
             "dropOdds": 13352526959.489925
         }),
-        new CelestialSkullTasksBase(92, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(92, <CelestialSkullTaskRepoRowModel>{
             "number": 93,
             "claimed": 92,
             "monster": "w7b1",
@@ -844,7 +844,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 111,
             "dropOdds": 15355406003.413412
         }),
-        new CelestialSkullTasksBase(93, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(93, <CelestialSkullTaskRepoRowModel>{
             "number": 94,
             "claimed": 93,
             "monster": "w7b2",
@@ -853,7 +853,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 112,
             "dropOdds": 17658716903.925423
         }),
-        new CelestialSkullTasksBase(94, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(94, <CelestialSkullTaskRepoRowModel>{
             "number": 95,
             "claimed": 94,
             "monster": "w7b3",
@@ -862,7 +862,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 113,
             "dropOdds": 20307524439.514236
         }),
-        new CelestialSkullTasksBase(95, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(95, <CelestialSkullTaskRepoRowModel>{
             "number": 96,
             "claimed": 95,
             "monster": "w7b11",
@@ -871,7 +871,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 114,
             "dropOdds": 23353653105.44137
         }),
-        new CelestialSkullTasksBase(96, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(96, <CelestialSkullTaskRepoRowModel>{
             "number": 97,
             "claimed": 96,
             "monster": "w7b12",
@@ -880,7 +880,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 115,
             "dropOdds": 26856701071.257572
         }),
-        new CelestialSkullTasksBase(97, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(97, <CelestialSkullTaskRepoRowModel>{
             "number": 98,
             "claimed": 97,
             "monster": "w7b4",
@@ -889,7 +889,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 116,
             "dropOdds": 30885206231.946205
         }),
-        new CelestialSkullTasksBase(98, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(98, <CelestialSkullTaskRepoRowModel>{
             "number": 99,
             "claimed": 98,
             "monster": "w7b5",
@@ -898,7 +898,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 117,
             "dropOdds": 35517987166.73814
         }),
-        new CelestialSkullTasksBase(99, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(99, <CelestialSkullTaskRepoRowModel>{
             "number": 100,
             "claimed": 99,
             "monster": "w7b6",
@@ -907,7 +907,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 118,
             "dropOdds": 40845685241.748856
         }),
-        new CelestialSkullTasksBase(100, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(100, <CelestialSkullTaskRepoRowModel>{
             "number": 101,
             "claimed": 100,
             "monster": "w7b7",
@@ -916,7 +916,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 121,
             "dropOdds": 46972538028.01117
         }),
-        new CelestialSkullTasksBase(101, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(101, <CelestialSkullTaskRepoRowModel>{
             "number": 102,
             "claimed": 101,
             "monster": "w7b8",
@@ -925,7 +925,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 122,
             "dropOdds": 54018418732.212845
         }),
-        new CelestialSkullTasksBase(102, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(102, <CelestialSkullTaskRepoRowModel>{
             "number": 103,
             "claimed": 102,
             "monster": "w7b9",
@@ -934,7 +934,7 @@ export const initCelestialSkullTaskRepo = () => {
             "crystalSkulls": 123,
             "dropOdds": 62121181542.04477
         }),
-        new CelestialSkullTasksBase(103, <CelestialSkullTasksModel>{
+        new CelestialSkullTaskRepoRowBase(103, <CelestialSkullTaskRepoRowModel>{
             "number": 104,
             "claimed": 103,
             "monster": "w7b10",

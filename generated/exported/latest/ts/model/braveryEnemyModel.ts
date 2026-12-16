@@ -1,5 +1,7 @@
+import { GameText } from './gameText';
+
 export interface BraveryEnemyModel {
     wave: number,
-    name?: string,
-    line?: string
+    line: GameText,
+    name?: string
 }

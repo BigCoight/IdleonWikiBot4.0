@@ -114,18 +114,6 @@ export const initBolaiaStudyRepo = () => {
             "cavern": new GameText("THE_COVE"),
             "description": new GameText("The_first_{_upgrades_each_day_in_The_Cove_are_15%_cheaper"),
             "bonusPerLevel": 1
-        }),
-        new BolaiaStudyBase(18, <BolaiaStudyModel>{
-            "index": 18,
-            "cavern": new GameText("BRUH"),
-            "description": undefined,
-            "bonusPerLevel": 0
-        }),
-        new BolaiaStudyBase(19, <BolaiaStudyModel>{
-            "index": 19,
-            "cavern": new GameText("BRUH"),
-            "description": undefined,
-            "bonusPerLevel": 0
         })    
 ]
 }

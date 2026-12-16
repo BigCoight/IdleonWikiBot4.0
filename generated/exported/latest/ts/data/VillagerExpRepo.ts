@@ -16,6 +16,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(1, <RuleStepModel>{
@@ -28,6 +29,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(2, <RuleStepModel>{
@@ -40,6 +42,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(3, <RuleStepModel>{
@@ -52,6 +55,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(4, <RuleStepModel>{
@@ -64,6 +68,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(5, <RuleStepModel>{
@@ -76,6 +81,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(6, <RuleStepModel>{
@@ -88,6 +94,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         }),
         new RuleStepBase(7, <RuleStepModel>{
@@ -100,6 +107,7 @@ export const initVillagerExpRepo = () => {
             "slotPath": [
                 1
             ],
+            "input": undefined,
             "shown": "round"
         })    
 ]

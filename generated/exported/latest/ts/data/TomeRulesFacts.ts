@@ -19,7 +19,8 @@ export const initTomeRulesFacts = () => {
                     "slot": undefined,
                     "upgrade": undefined,
                     "bubble": undefined,
-                    "beside": undefined
+                    "beside": undefined,
+                    "label": 0
                 },
                 {
                     "bonus": 1,
@@ -30,7 +31,8 @@ export const initTomeRulesFacts = () => {
                     "slot": 196,
                     "upgrade": undefined,
                     "bubble": undefined,
-                    "beside": undefined
+                    "beside": undefined,
+                    "label": 1
                 },
                 {
                     "bonus": 2,
@@ -41,7 +43,8 @@ export const initTomeRulesFacts = () => {
                     "slot": 197,
                     "upgrade": undefined,
                     "bubble": undefined,
-                    "beside": undefined
+                    "beside": undefined,
+                    "label": 2
                 },
                 {
                     "bonus": 3,
@@ -52,7 +55,8 @@ export const initTomeRulesFacts = () => {
                     "slot": undefined,
                     "upgrade": undefined,
                     "bubble": "W8",
-                    "beside": undefined
+                    "beside": undefined,
+                    "label": 3
                 },
                 {
                     "bonus": 4,
@@ -63,7 +67,8 @@ export const initTomeRulesFacts = () => {
                     "slot": undefined,
                     "upgrade": undefined,
                     "bubble": "A9",
-                    "beside": undefined
+                    "beside": undefined,
+                    "label": 4
                 },
                 {
                     "bonus": 5,
@@ -74,7 +79,8 @@ export const initTomeRulesFacts = () => {
                     "slot": undefined,
                     "upgrade": undefined,
                     "bubble": "M9",
-                    "beside": undefined
+                    "beside": undefined,
+                    "label": 5
                 },
                 {
                     "bonus": 6,
@@ -85,7 +91,8 @@ export const initTomeRulesFacts = () => {
                     "slot": undefined,
                     "upgrade": 0,
                     "bubble": undefined,
-                    "beside": 0
+                    "beside": 0,
+                    "label": 0
                 },
                 {
                     "bonus": 7,
@@ -96,7 +103,8 @@ export const initTomeRulesFacts = () => {
                     "slot": undefined,
                     "upgrade": 27,
                     "bubble": undefined,
-                    "beside": 2
+                    "beside": 2,
+                    "label": 2
                 }
             ],
             "epilogue": {

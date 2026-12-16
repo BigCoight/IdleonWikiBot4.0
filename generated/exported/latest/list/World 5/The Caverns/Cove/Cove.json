@@ -1,0 +1,643 @@
+[
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 0,
+    "name": "Opal Find",
+    "description": "Get +1 opal to invest into Villagers!",
+    "bonusPerLevel": 1,
+    "costBase": 7.5,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 1,
+    "name": "Slop Drop",
+    "description": "Boost Drop Rate here in The Cove by {%",
+    "bonusPerLevel": 15,
+    "costBase": 1.35,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 15,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [1],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 2,
+    "name": "Reslime",
+    "description": "Increase Crystal Glunko respawn rate by +{%",
+    "bonusPerLevel": 2,
+    "costBase": 2.5,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 2,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [2],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 3,
+    "name": "Droplier",
+    "description": "Mulitply Drop Rate here in this Cove by }x",
+    "bonusPerLevel": 8,
+    "costBase": 1.55,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 8,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [3],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 4,
+    "name": "Killionaire",
+    "description": "+{% DR here in The Cove per POW 10 Glunko kills",
+    "bonusPerLevel": 3,
+    "costBase": 1.6,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 3,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [4],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 5,
+    "name": "Insta-Ribbon",
+    "description": "Get a Rank 15 Ribbon for Cooking, instantly!",
+    "bonusPerLevel": 1,
+    "costBase": 5,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [5],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 6,
+    "name": "Big Hit Multkill",
+    "description": "Boost your Multikill Per Dmg Tier here to {%",
+    "bonusPerLevel": 1,
+    "costBase": 2,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [6],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 7,
+    "name": "Active Drops",
+    "description": "Decrease the cost of all upgrades here by $%",
+    "bonusPerLevel": 3,
+    "costBase": 1.5,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 3,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [7],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 8,
+    "name": "Sleepy Drops",
+    "description": "Boost AFK Gains rate here by +{%",
+    "bonusPerLevel": 1,
+    "costBase": 1.75,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [8],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 9,
+    "name": "One Big Blue",
+    "description": "}x Drop Value for your specified blue shape",
+    "bonusPerLevel": 10,
+    "costBase": 1.45,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 10,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [9],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 10,
+    "name": "Blue Collector",
+    "description": "+{% DR here, per digit of Blue Shapes owned",
+    "bonusPerLevel": 1,
+    "costBase": 1.85,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [10],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 11,
+    "name": "Researchy",
+    "description": "}x Research EXP gain for outside this cove",
+    "bonusPerLevel": 1,
+    "costBase": 1.25,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [11],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 12,
+    "name": "Droplier+",
+    "description": "Mulitply Drop Rate here in this Cove by }x",
+    "bonusPerLevel": 25,
+    "costBase": 1.7,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 25,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [12],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 13,
+    "name": "Sleepy Drops+",
+    "description": "Boost AFK Gains rate here by +{%",
+    "bonusPerLevel": 3,
+    "costBase": 2,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 3,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [13],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 14,
+    "name": "Cavernicus",
+    "description": "Earn }x more resources from all caverns",
+    "bonusPerLevel": 10,
+    "costBase": 3,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 10,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [14],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 100, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 15,
+    "name": "Multikill",
+    "description": "Boost base Multikill here by +{%",
+    "bonusPerLevel": 100,
+    "costBase": 1.75,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 100,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [15],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 16,
+    "name": "One Big Purp",
+    "description": "}x Drop Value for your specified purp shape",
+    "bonusPerLevel": 10,
+    "costBase": 1.45,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 10,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [16],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 17,
+    "name": "Slop Drop+",
+    "description": "Boost Drop Rate here by +{%",
+    "bonusPerLevel": 25,
+    "costBase": 1.35,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 25,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [17],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 18,
+    "name": "Rich Get Rich",
+    "description": "Boost DR here by +{% per POW 10 normal DR",
+    "bonusPerLevel": 2,
+    "costBase": 3,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 2,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [18],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 19,
+    "name": "DeEmGe",
+    "description": "Boost Total Damage for all chars by }x",
+    "bonusPerLevel": 1,
+    "costBase": 1.5,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [19],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 20,
+    "name": "Grandioso",
+    "description": "Boost Grand Discovery Chance in Spelunking by }x",
+    "bonusPerLevel": 5,
+    "costBase": 1.12,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 5,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [20],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 150, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 21,
+    "name": "Slop Drop++",
+    "description": "Boost Drop Rate here in Cavern 18 by {%",
+    "bonusPerLevel": 150,
+    "costBase": 1.4,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 150,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [21],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 5
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 22,
+    "name": "Purp Collector",
+    "description": "+{% DR here, per digit of Purp Shapes owned",
+    "bonusPerLevel": 2,
+    "costBase": 1.95,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 2,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": {
+      "fact": "caverns_shop_cost_rules",
+      "rule": "Cglunko_upgCost",
+      "arguments": [22],
+      "input": "L",
+      "named": null,
+      "page": {}
+    },
+    "costTimes": 1
+  },
+  {
+    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "index": 23,
+    "name": "IDK Broh",
+    "description": "World 7 Skill 3 my man, not yet.",
+    "bonusPerLevel": 1,
+    "costBase": 5,
+    "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "cost": null,
+    "costTimes": null
+  }
+]

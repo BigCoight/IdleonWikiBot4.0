@@ -1,0 +1,72 @@
+{
+  "0:Equinox Broadbass": {
+    "difficulty": "Beginner Raid",
+    "raid": "Bubble Beach",
+    "entry": "Equinox Broadbass",
+    "name": "Equinox Broadbass",
+    "count": 29
+  },
+  "1:Equinox Broadbass": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "entry": "Equinox Broadbass",
+    "name": "Equinox Broadbass",
+    "count": 19
+  },
+  "1:Equinox Broadbass+": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "entry": "Equinox Broadbass+",
+    "name": "Equinox Broadbass",
+    "count": 6
+  },
+  "1:Pufferblob": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "entry": "Pufferblob",
+    "name": "Pufferblob",
+    "count": 26
+  },
+  "1:Pufferblob+": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "entry": "Pufferblob+",
+    "name": "Pufferblob",
+    "count": 5
+  },
+  "1:Whallamus+": {
+    "difficulty": "Veteran Raid",
+    "raid": "Colder Depths",
+    "entry": "Whallamus+",
+    "name": "Whallamus",
+    "count": 3
+  },
+  "2:Equinox Broadbass+": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "entry": "Equinox Broadbass+",
+    "name": "Equinox Broadbass",
+    "count": 43
+  },
+  "2:Pufferblob+": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "entry": "Pufferblob+",
+    "name": "Pufferblob",
+    "count": 59
+  },
+  "2:Whallamus+": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "entry": "Whallamus+",
+    "name": "Whallamus",
+    "count": 14
+  },
+  "2:Guppy+": {
+    "difficulty": "Nightmare Raid",
+    "raid": "The Watery Grave",
+    "entry": "Guppy+",
+    "name": "Guppy",
+    "count": 1
+  }
+}

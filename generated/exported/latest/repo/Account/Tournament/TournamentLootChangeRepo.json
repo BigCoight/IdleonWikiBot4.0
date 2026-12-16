@@ -1,0 +1,50 @@
+{
+  "0:239": {
+    "difficulty": "Beginner Raid",
+    "date": "2026-10-14",
+    "loot": [
+      {"name": "Magician Grub", "chance": 0.05}
+    ]
+  },
+  "0:247": {
+    "difficulty": "Beginner Raid",
+    "date": "2026-10-22",
+    "loot": [
+      {"name": "Equinox Broadbass", "chance": 0.1}
+    ]
+  },
+  "1:239": {
+    "difficulty": "Veteran Raid",
+    "date": "2026-10-14",
+    "loot": [
+      {"name": "Magician Grub", "chance": 0.06666666666666667},
+      {"name": "Imperial Ogre", "chance": 0.03333333333333333}
+    ]
+  },
+  "1:247": {
+    "difficulty": "Veteran Raid",
+    "date": "2026-10-22",
+    "loot": [
+      {"name": "Equinox Broadbass", "chance": 0.125},
+      {"name": "Whallamus", "chance": 0.05}
+    ]
+  },
+  "2:239": {
+    "difficulty": "Nightmare Raid",
+    "date": "2026-10-14",
+    "loot": [
+      {"name": "Magician Grub", "chance": 0.1},
+      {"name": "Imperial Ogre", "chance": 0.04},
+      {"name": "Pipsqueak", "chance": 0.02}
+    ]
+  },
+  "2:247": {
+    "difficulty": "Nightmare Raid",
+    "date": "2026-10-22",
+    "loot": [
+      {"name": "Equinox Broadbass", "chance": 0.25},
+      {"name": "Whallamus", "chance": 0.1},
+      {"name": "Guppy", "chance": 0.0125}
+    ]
+  }
+}
