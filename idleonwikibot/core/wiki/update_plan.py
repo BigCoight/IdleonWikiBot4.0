@@ -33,6 +33,7 @@ class State(Enum):
     DROPS = "drops a key"  # live page holds a key this build lacks: left alone
     SKIPPED = "skipped"  # named in --skip: left alone
     FACT_MISSING = "fact missing"  # the page read a code fact the build lacks: left alone
+    NEW_PROBLEM = "new problem"  # a repository it reads records a problem the previous build did not: left alone
 
 
 #: The states a run sends.

@@ -22,6 +22,11 @@ would carry nulls where the fact's values go. ``--accept-missing-facts`` sends o
 Before the go, every changed page's diff is printed table by table (rows added, removed and
 changed), with a flag on any change outside what the run expects.
 
+**A page reading a repository with a problem the previous build did not record is held**,
+until the problem is gone or accepted (``send_holds``). **A stale or missing picture index
+refuses the run**, naming the command that rebuilds it. Section entries that changed while
+no repository reading them changed its export are counted, and those a page reads listed.
+
 **A page on another build is left alone, and so is one that would lose a key.**
 A subject may sit on an older build on purpose, and sending it from a newer one
 publishes that build's rows too; a page published from another branch holds keys
@@ -48,15 +53,24 @@ from idleonwikibot.core.cli.wiki_data import (
     Run,
     add_build_arguments,
     build_run,
+    exported_of,
     report_run,
     write_local,
 )
 from idleonwikibot.core.store.archived_version import MissingArtefact
+from idleonwikibot.core.store.update_report import (
+    UpdateReport,
+    fresh_problems,
+    load_report,
+    problems_at,
+)
 from idleonwikibot.core.wiki import (
     data_pages,
     data_tables,
     pacing,
+    picture_index,
     reads_map,
+    send_holds,
     update_checks,
     update_plan,
 )
@@ -192,21 +206,22 @@ def _print_plan(entries: list[Entry]) -> None:
             print(f"  {one.page.title}  -- {one.note}")
 
 
-def _hold_missing_facts(run: Run, entries: list[Entry], accepted: tuple[str, ...]) -> list[Entry]:
-    """The entries with every sendable page that read a missing code fact held, naming the fact."""
-    held: list[Entry] = []
-    for one in entries:
-        facts = run.built.broken.get(one.page.title)
-        if facts and one.state in SENDS and one.page.title not in accepted:
-            one = Entry(one.page, update_plan.State.FACT_MISSING, one.live, f"reads {', '.join(facts)}, which this build lacks")
-        held.append(one)
-    return held
+def _report_checks(run: Run, report: UpdateReport, indexed: str, recorded: dict[str, list[str]]) -> None:
+    """The picture index's age, the accepted problems the build no longer records, and the unread entries."""
+    print(f"picture index current; the wiki's file list was read {indexed}")
+    for line in send_holds.stale_acceptances(recorded, send_holds.accepted()):
+        print(f"  STALE accepted problem, no longer recorded: {line}")
+    for line in send_holds.unread_lines(report.changed_unread, run.built.reads):
+        print(line)
 
 
 def run_wiki_update(args: argparse.Namespace) -> int:
     try:
         run = build_run(args)
         data_pages.only_data(run.pages)
+        exported = exported_of(args)
+        indexed = picture_index.current(run.label, exported)
+        report, fresh = load_report(run.label, exported), fresh_problems(run.label, exported)
     except (
         MissingArtefact,
         NotExtracted,
@@ -239,7 +254,8 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         ]
     except WikiError as error:
         return fail(error)
-    entries = _hold_missing_facts(run, entries, args.accept_missing_facts)
+    holds = send_holds.problem_holds(run.built.reads, [one.title for one in owned], fresh, send_holds.accepted())
+    entries = send_holds.held(entries, run.built.broken, args.accept_missing_facts, holds)
     for one in entries:
         if one.state is State.UNCHANGED:
             run.built.reads.synced[one.page.title] = update_plan.content_hash(one.page.text)
@@ -252,8 +268,9 @@ def run_wiki_update(args: argparse.Namespace) -> int:
     )
     print(f"build {label}; {len(owned)} data pages; {who}")
     report_run(run, with_facts=False)
+    _report_checks(run, report, indexed, problems_at(exported / label) or {})
     _print_plan(entries)
-    refused = 1 if run.built.refused else 0
+    refused = 1 if run.built.refused or holds else 0
 
     edited = [one for one in entries if one.state is State.EDITED]
     if edited:

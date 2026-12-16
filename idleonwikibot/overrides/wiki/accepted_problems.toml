@@ -1,0 +1,18 @@
+# CHECKED BY: `wiki-update` on every run: an entry whose problem the build being sent no longer records is named, to be taken out.
+#
+# Problems a repository records that may stand while the pages reading it are sent.
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+#
+# A PROBLEM THE PREVIOUS BUILD DID NOT RECORD HOLDS EVERY DATA PAGE READING ITS
+# REPOSITORY. `wiki-update` compares the build's `problems.json` with the
+# previous build's and holds each page whose repositories record a new one,
+# whether its rows changed or not. An entry here lets those pages go: somebody
+# has read the problem and says why the rows are still the game's.
+#
+#   repository  the repository's class name, as `problems.json` keys it.
+#   message     the problem, word for word.
+#   why         why the pages may be sent while it stands.
+
+problem = [
+]

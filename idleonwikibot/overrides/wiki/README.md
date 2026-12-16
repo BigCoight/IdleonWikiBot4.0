@@ -2,10 +2,11 @@
 
 A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
 
-20 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+21 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
+| `accepted_problems.toml` | Problems a repository records that may stand while the pages reading it are sent. | `core/wiki/send_holds.py` | no | CHECKED BY: `wiki-update` on every run: an entry whose problem the build being sent no longer records is named, to be taken out. |
 | `animation_files.toml` | The pictures the wiki names by its own words, by the exported path under exported/<build>/images/. | `core/wiki/animation_files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `arcade_rotations.toml` | The first Gold Ball Shop rotation each build's arcade bonuses show from. | `repos/world_2/arcade/arcade_overrides.py` | no | CHECKED BY: `override_claims.rotation_claims` on every update: the build was captured at or after the first rotation its entry names (the server's `ArcadeRotation`). |
 | `asset_files.toml` | Which wiki file holds each game picture, by the asset's internal path. | `core/wiki/asset_files.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

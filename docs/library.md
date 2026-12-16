@@ -83,6 +83,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `picture_bytes` (`core.wiki.files`): An exported picture's file, by its asset path, as it is on disk
 - `png_bytes` (`core.wiki.files`): A picture as PNG bytes
 - class `MissingIndex` (`core.wiki.picture_index`): A build has no picture index yet
+- class `StaleIndex` (`core.wiki.picture_index`): A build's picture index was built from another build or other picture rules
+- `rules_digest` (`core.wiki.picture_index`): One hash of what decides a row's picture besides its build: the rule files the index reads (``row_pictures``, and ``item_tables`` for the wiki's names) and the code that reads them
 - class `Rule` (`core.wiki.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
 - `rules` (`core.wiki.picture_index`): Each repository's rule, by class name
 - `game_hashes` (`core.wiki.picture_index`): Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``), to its file's SHA-1
@@ -90,7 +92,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `build` (`core.wiki.picture_index`): The index of every row
 - class `RowPicture` (`core.wiki.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
 - class `PictureIndex` (`core.wiki.picture_index`): A build's index, as ``wiki-pictures`` wrote it
-- `write` (`core.wiki.picture_index`): Write a build's index beside its export
+- `current` (`core.wiki.picture_index`): When the wiki's file list the build's index read was taken, the index being current
+- `write` (`core.wiki.picture_index`): Write a build's index beside its export; ``listed_at`` is when the wiki's file list was read
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
 - `render` (`core.wiki.asset_files`)

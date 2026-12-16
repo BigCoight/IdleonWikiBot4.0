@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from datetime import UTC, datetime
 from typing import Any
 
 from idleonwikibot.core.cli.common import (
@@ -63,6 +64,7 @@ def run(args: argparse.Namespace) -> int:
     try:
         _directory, resolved = sections_for(Archive(args.archive_root), args.version, args.sections_root)
         game = picture_index.game_hashes(generated_files.place(args.exported_root / resolved.label / "images"))
+        listed_at = datetime.now(UTC).isoformat(timespec="seconds")
         wiki = WikiFiles.from_wiki(Wiki(api_for(args.api)))
     except (MissingArtefact, NotExtracted, FileNotFoundError, WikiError) as error:
         return fail(error)
@@ -72,7 +74,7 @@ def run(args: argparse.Namespace) -> int:
     unbuilt += shared_names.problems(source)
     built = picture_index.build(rows, game, wiki, titles=source.titles())
     built.problems[:0] = unbuilt
-    path = picture_index.write(built, resolved.label, args.exported_root)
+    path = picture_index.write(built, resolved.label, args.exported_root, listed_at)
     kinds: Counter[str] = Counter()
     for entries in built.rows.values():
         for entry in entries.values():

@@ -33,13 +33,17 @@ from typing import Any
 
 from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.core.store import generated_files
+from idleonwikibot.core.wiki import row_patterns
 from idleonwikibot.core.wiki.files import scenery_animations
+from idleonwikibot.core.wiki.reads_map import files_digest
 from idleonwikibot.core.wiki.row_patterns import blanks, cased, filled
 from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
+from idleonwikibot.models.overrides.tables.item_tables import ItemTablesFile
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides import wiki_names
 from idleonwikibot.repos._core.overrides.files import override_file
+from idleonwikibot.repos._core.overrides.loader import path_of
 from idleonwikibot.repos._core.version import Version
 
 #: The index's file, beside the build's export.
@@ -64,6 +68,20 @@ class MissingIndex(Carried, FileNotFoundError):
 
     def __init__(self, label: str, path: Path) -> None:
         super().__init__(f"no picture index for {label} at {path}: run `wiki-pictures --version {label}`")
+
+
+class StaleIndex(MissingIndex):
+    """A build's picture index was built from another build or other picture rules."""
+
+    def __init__(self, label: str, path: Path, why: str) -> None:
+        Carried.__init__(self, f"the picture index for {label} at {path} is stale ({why}): "
+                               f"run `wiki-pictures --version {label}`")
+
+
+def rules_digest() -> str:
+    """One hash of what decides a row's picture besides its build: the rule files the index reads
+    (``row_pictures``, and ``item_tables`` for the wiki's names) and the code that reads them."""
+    return files_digest([path_of(RULES), path_of(ItemTablesFile.stem), Path(__file__), Path(row_patterns.__file__)])
 
 
 @dataclass(frozen=True)
@@ -154,9 +172,10 @@ class Built:
     #: The files the wiki held when the index was built, for a name a page shows.
     files: frozenset[str] = frozenset()
 
-    def payload(self, label: str) -> dict[str, Any]:
-        return {"_generated": {"from": label}, "rows": self.rows, "problems": self.problems,
-                "files": sorted(self.files)}
+    def payload(self, label: str, listed_at: str = "") -> dict[str, Any]:
+        """The index as written: ``_generated`` says what it was built from, the wiki's file list's time included."""
+        built = {"from": label, "rules": rules_digest(), "wiki_files": listed_at}
+        return {"_generated": built, "rows": self.rows, "problems": self.problems, "files": sorted(self.files)}
 
 
 def _own_name(row: Mapping[str, Any], key: str, game: Mapping[str, str], sprites: frozenset[str],
@@ -361,11 +380,32 @@ def _loaded(label: str, exported_root: Path) -> PictureIndex:
     return PictureIndex(raw["rows"], tuple(raw.get("problems", ())), frozenset(raw.get("files", ())))
 
 
-def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT) -> Path:
-    """Write a build's index beside its export."""
+def current(label: str, exported_root: Path = EXPORTED_ROOT) -> str:
+    """When the wiki's file list the build's index read was taken, the index being current.
+
+    Raises:
+        MissingIndex: If the build has none.
+        StaleIndex: If it was built from another build, or other picture rules than the checkout's.
+    """
+    path = exported_root / label / INDEX
+    if not generated_files.exists(path):
+        raise MissingIndex(label, path)
+    raw = generated_files.read_json(path)
+    stamp = raw.get("_generated") if isinstance(raw, dict) else None
+    built = stamp if isinstance(stamp, dict) else {}
+    if built.get("from") != label:
+        raise StaleIndex(label, path, f"built from {built.get('from')}")
+    if built.get("rules") != rules_digest():
+        raise StaleIndex(label, path, "the picture rules changed since it was built" if built.get("rules")
+                         else "it records no picture rules")
+    return str(built.get("wiki_files") or "an unrecorded time")
+
+
+def write(built: Built, label: str, exported_root: Path = EXPORTED_ROOT, listed_at: str = "") -> Path:
+    """Write a build's index beside its export; ``listed_at`` is when the wiki's file list was read."""
     path = exported_root / label / INDEX
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(built.payload(label), ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    path.write_text(json.dumps(built.payload(label, listed_at), ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     _loaded.cache_clear()
     return path
 
