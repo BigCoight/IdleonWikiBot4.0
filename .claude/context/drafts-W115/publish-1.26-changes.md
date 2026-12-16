@@ -29,11 +29,15 @@ Drafts: `.claude/context/drafts-W115/Module-Arcade.lua`, `Module-Bonuses.lua` (t
 | UpgradeVault | `pow(1, L)` dropped from 30 cost formulas; 21 totals differ in the last digit |
 | Caverns | **Held**: every table's fields changed; needs a new `Module:Caverns` (below) |
 
-## Pages this send would also change that are main's work, not the rebuild's
+## Main's pages in the same send
 
-EventPets (`last_build` of Cropfall 2026: 1.23a to 1.23b), LimitedSpecials (1.24 to 1.26; `periods.period`
-"2022-07-12" becomes "0.1.60": a build label where a date was), Anvil and ItemUses (1.24 to 1.26), ItemRecipe
-(1.21 to 1.26, +23 recipes). Left out of this send unless main's owner asks.
+| Page | Change against live |
+| --- | --- |
+| EventPets | Cropfall 2026's `last_build` 1.23a to 1.23b |
+| LimitedSpecials | 1.24 to 1.26; `periods.period` written as the early-access build label where live has a date ("0.1.60" for "2022-07-12", 8 rows): the history labels follow the archive |
+
+Anvil and ItemUses (1.24 to 1.26) and ItemRecipe (1.21 to 1.26, +23 recipes) also differ from live; they are
+left out unless main's owner adds them.
 
 ## Caverns: what the new module must draw from
 
