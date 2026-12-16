@@ -112,7 +112,8 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Json], place: int, game: Mapp
 
 def _owner_key(rows: Mapping[str, Mapping[str, Json]], at: str) -> str:
     """The key of the owner row ``at`` names: the key itself, or ``field=value`` for the row whose field holds the
-    value (a row keyed apart from the field the rule fills, as Kaipu's schematics by their place)."""
+    value (a row keyed apart from the field the rule fills, as Kaipu's schematics by their place). A row no owner
+    row matches has no picture, with that reason: the owner's list never places it."""
     field, equals, value = at.partition("=")
     if not equals:
         return at
@@ -147,7 +148,10 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Json]]], game: Mapping[st
             of, _, at = entry["owner"].partition("|")
             at = _owner_key(rows.get(of, {}), at)
             owned = out.get(of, {}).get(at)
-            if owned is None:
+            if owned is None and "=" in at:
+                # A row named by a field no owner row holds: one the owner's list never places.
+                entries[key] = {"none": f"no {of} row has {at}"}
+            elif owned is None:
                 problems.append(f"{repository} {key}: its owner {of} {at} is no row")
                 entries[key] = {}
             elif "owner" in owned:

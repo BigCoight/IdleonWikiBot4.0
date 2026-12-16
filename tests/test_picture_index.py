@@ -95,8 +95,8 @@ def test_an_owner_named_by_a_field_takes_the_row_whose_field_holds_the_value() -
     out = built({"SlotRepo": {"0": {"name": "Book Of The Wise"}, "1": {"name": "Twin"}},
                  "BuildingRepo": {"Twin": {"name": "Twin"}, "Gone": {"name": "Gone"}}}, rules)
     assert out.rows["BuildingRepo"]["Twin"] == {"file": "Twin.png", "by": "owner"}
-    assert out.rows["BuildingRepo"]["Gone"] == {}
-    assert out.problems == ["BuildingRepo Gone: its owner SlotRepo name=Gone is no row"]
+    assert out.rows["BuildingRepo"]["Gone"] == {"none": "no SlotRepo row has name=Gone"}
+    assert out.problems == []
 
 
 def test_a_row_the_game_names_nowhere_is_pictured_by_the_wikis_name_for_it(monkeypatch: pytest.MonkeyPatch) -> None:
