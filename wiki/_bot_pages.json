@@ -6474,6 +6474,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:OreMunch/test3",
+  "revid": 108543,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/test3/data.json",
+  "revid": 108542,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Orion/doc",
   "revid": 103404,
   "summary": "What this module is, and where its help is",
@@ -7962,6 +7974,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes/Ore Muncher",
+  "revid": 108545,
+  "summary": "Change list",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Changes/The Rift, Daily Gifts, Glimmerwick Candle",
   "revid": 108456,
   "summary": "Change list",
@@ -8888,6 +8906,12 @@
  {
   "title": "User:BigCoight/sandbox/Ore Munch",
   "revid": 108214,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Ore Muncher",
+  "revid": 108544,
   "summary": "Sandbox draft",
   "how": "created by the bot"
  },
