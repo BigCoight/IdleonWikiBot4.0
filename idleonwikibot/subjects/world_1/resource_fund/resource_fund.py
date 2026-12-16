@@ -16,11 +16,11 @@ from __future__ import annotations
 
 from idleonwikibot.core.wiki.subject import Subject, Values
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_2.resource_fund.resource_fund_bonus_line_repo import (
+from idleonwikibot.repos.world_1.resource_fund.resource_fund_bonus_line_repo import (
     ResourceFundBonusLineRepo,
     ResourceFundCostRepo,
 )
-from idleonwikibot.repos.world_2.resource_fund.resource_fund_investment_repo import (
+from idleonwikibot.repos.world_1.resource_fund.resource_fund_investment_repo import (
     ResourceFundInvestmentRepo,
 )
 

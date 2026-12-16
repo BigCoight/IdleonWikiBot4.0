@@ -12,22 +12,19 @@ table ``getGameAttribute("DNSM").h.AlchBubbles.h.MinEff``: a value the game
 save  ``getGameAttribute("Lv0")[1]``: the player's own save or state.
 ===== ========================================================================
 
-**A term is read from the parse tree, never from the text.** The bundle is
-minified and the same call is ``m._customBlock_X(...)`` in one rule and
-``w._customBlock_X(...)`` in the next; the receiver is not part of the term.
+**A term is read from the parse tree, never from the text.** The bundle is minified and the same call is
+``m._customBlock_X(...)`` in one rule and ``w._customBlock_X(...)`` in the next; the receiver is not part of the term.
 
-**A call to another stat is a reference, not a term.** ``SkillStats("AllEfficiencies")``
-inside Mining Efficiency is followed into that stat's own terms
-(:meth:`Formulas.leaves`), and the chain it came through is kept, so a bonus
-found that way says it was found through All Efficiencies.
+**A call to another stat is a reference, not a term.** ``SkillStats("AllEfficiencies")`` inside Mining Efficiency
+is followed into that stat's own terms (:meth:`Formulas.leaves`), and the chain it came through is kept, so a
+bonus found that way says it was found through All Efficiencies. A read with literal numbers runs only the
+branches they leave (:meth:`Formulas.bound`).
 
-**A value the rule writes and then reads is its own working, not a term.** Mining
-Efficiency sets ``DNSM.SkillStatsDN`` and reads it back; such reads are dropped.
-A local the rule binds to the ``DNSM`` table (``var t=...getGameAttribute("DNSM")``)
-is followed, so ``t.h.GfoodBonusMULTI`` is read as the table it is.
+**A value the rule writes and then reads is its own working, not a term.** Mining Efficiency sets
+``DNSM.SkillStatsDN`` and reads it back; such reads are dropped. A local the rule binds to the ``DNSM`` table
+(``var t=...getGameAttribute("DNSM")``) is followed, so ``t.h.GfoodBonusMULTI`` is read as the table it is.
 
-What a term's key indexes -- which repository, which field -- is not known here.
-That is :mod:`core.bonuses.resolve`'s, from ``overrides/names/bonus_terms.toml``.
+What a term's key indexes is :mod:`core.bonuses.resolve`'s, from ``overrides/names/bonus_terms.toml``.
 """
 
 from __future__ import annotations
@@ -38,6 +35,7 @@ from typing import Any
 
 from tree_sitter import Node
 
+from idleonwikibot.core.bonuses.branches import Bound, call_bindings, is_untaken, untaken
 from idleonwikibot.core.bonuses.vocabulary import DNSM_NAMES
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
@@ -240,32 +238,31 @@ def _in_percent(node: Node, source: bytes) -> bool:
     return False
 
 
-def code_terms(code: str) -> list[Term]:
-    """Every term of one rule's code, in source order, each once.
+def code_terms(code: str, bound: Bound = ()) -> list[Term]:
+    """Every term of one rule's code, in source order, each once, none in a branch ``bound`` rules out.
 
-    ``code`` is the rule's statements and expression joined as the bundle runs
-    them. A table field the code writes is its working, and reads of it are not
-    terms.
+    ``code`` is the rule's statements and expression joined as the bundle runs them. A
+    table field the code writes is its working, and reads of it are not terms.
     """
     source = code.encode()
     terms: list[Term] = []
     seen: set[Term] = set()
-    for term, _ in term_nodes(parse(source).root_node, source):
+    for term, _ in term_nodes(parse(source).root_node, source, bound):
         if term not in seen:
             seen.add(term)
             terms.append(term)
     return terms
 
 
-def term_nodes(root: Node, source: bytes) -> Iterator[tuple[Term, Node]]:
-    """Every place a term is read in the parsed rule, in source order."""
-    aliases = _aliases(root, source)
+def term_nodes(root: Node, source: bytes, bound: Bound = ()) -> Iterator[tuple[Term, Node]]:
+    """Every place a term is read in the parsed rule, in source order, outside the branches ``bound`` rules out."""
+    aliases, skipped = _aliases(root, source), untaken(root, source, bound)
     written: set[str] = set()
     for node in walk(root):
         found = _table_field(node, source, aliases)
         if found is not None and _is_written(node):
             written.add(found[0])
-    for node in walk(root):
+    for node in (one for one in walk(root) if not is_untaken(one, skipped)):
         if node.type == "call_expression":
             function = node.child_by_field_name("function")
             arguments = node.child_by_field_name("arguments")
@@ -334,14 +331,13 @@ class Leaf:
 
 @dataclass
 class Formulas:
-    """The stored stat formulas, by ``<block>.<key>``, with their terms.
-
-    Built from the ``stat_formulas`` fact's record.
-    """
+    """The stored stat formulas, by ``<block>.<key>``, with their terms; built from the ``stat_formulas`` record."""
 
     rules: dict[str, Mapping[str, Any]]
     refused: dict[str, str] = field(default_factory=dict)
-    _terms: dict[str, list[Term]] = field(default_factory=dict, repr=False)
+    #: Each rule's inputs, by its key, from the typed record (:meth:`bound` binds them).
+    inputs: dict[str, list[str]] = field(default_factory=dict)
+    _terms: dict[tuple[str, Bound], list[Term]] = field(default_factory=dict, repr=False)
 
     @classmethod
     def from_record(cls, record: Mapping[str, Any]) -> Formulas:
@@ -355,20 +351,24 @@ class Formulas:
         """The stat's terms that only multiply it by a percentage."""
         return code_percent(rule_code(self.rules[stat]))
 
-    def terms(self, stat: str) -> list[Term]:
-        """The stat's own terms, other stats included as calls."""
-        if stat not in self._terms:
-            self._terms[stat] = code_terms(rule_code(self.rules[stat]))
-        return self._terms[stat]
+    def terms(self, stat: str, bound: Bound = ()) -> list[Term]:
+        """The stat's own terms, other stats included as calls; with ``bound``, those of the branches it runs."""
+        if (stat, bound) not in self._terms:
+            self._terms[stat, bound] = code_terms(rule_code(self.rules[stat]), bound)
+        return self._terms[stat, bound]
+
+    def bound(self, term: Term, target: str) -> Bound:
+        """``target``'s inputs ``term`` passes numbers, where that rules out a branch (``Sailing("SlabboBonus", 6)``: t=6)."""
+        found = call_bindings(term.name, term.args, target, self.inputs.get(target, []))
+        return found if found and self.terms(target, found) != self.terms(target) else ()
 
     def reference(self, term: Term) -> str | None:
         """The stat a call term asks for, or None if it is not a stat.
 
-        ``SkillStats("AllEfficiencies")`` is the rule ``SkillStats.AllEfficiencies``;
-        a block with no dispatch is its own rule, ``CritChance()`` is
-        ``CritChance.CritChance``. A call whose first argument names no stored
-        rule is a term (``Summoning("VotingBonusz", 7, 0)``, where Summoning has
-        no ``VotingBonusz`` stat, is a row lookup).
+        ``SkillStats("AllEfficiencies")`` is the rule ``SkillStats.AllEfficiencies``; a block with no dispatch
+        is its own rule, ``CritChance()`` is ``CritChance.CritChance``. A call whose first argument names no
+        stored rule is a term (``Summoning("VotingBonusz", 7, 0)``, where Summoning has no ``VotingBonusz``
+        stat, is a row lookup).
         """
         if term.kind != "call":
             return None
@@ -385,14 +385,12 @@ class Formulas:
         return whole if whole in self.rules else None
 
     def leaves(self, stat: str, stop: Callable[[Term], bool] | None = None) -> list[Leaf]:
-        """Every term the stat reaches, following other stats; each term once,
-        through the shortest chain. A stat that reaches itself is not followed
-        again.
+        """Every term the stat reaches, following other stats; each term once, through the shortest chain.
+        A stat that reaches itself is not followed again.
 
         Args:
-            stop: Says a call is a row lookup and not a stat, whatever rule
-                its first argument names (``Holes("B_UPG", 49)`` is building
-                49). Such a call is a leaf.
+            stop: Says a call is a row lookup and not a stat, whatever rule its first argument names
+                (``Holes("B_UPG", 49)`` is building 49). Such a call is a leaf.
         """
         found: dict[Term, Leaf] = {}
         queue: list[tuple[str, tuple[str, ...]]] = [(stat, ())]

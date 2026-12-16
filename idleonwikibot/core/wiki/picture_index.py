@@ -318,6 +318,10 @@ class PictureIndex:
         entry = held.get(str(key), {})
         return RowPicture(file=entry.get("file", ""), item=entry.get("item", ""))
 
+    def first_step(self, repository: str, owner: str | int) -> RowPicture:
+        """The picture of a stepped repository's first step of ``owner`` (key ``owner:0``): the owner's own."""
+        return self.of(repository, f"{owner}:0")
+
     def named(self, repository: str, name: str) -> RowPicture:
         """A shown name as a file the wiki held, for a repository with no picture rule:
         the name a page draws a row by where its row holds no name field (``Power Statue``)."""

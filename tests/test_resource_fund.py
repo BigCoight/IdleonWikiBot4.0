@@ -6,12 +6,12 @@ import json
 from pathlib import Path
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world_2.resource_fund.resource_fund_bonus_line_repo import (
+from idleonwikibot.repos.world_1.resource_fund.resource_fund_bonus_line_repo import (
     COSTS,
     ResourceFundBonusLineRepo,
     ResourceFundCostRepo,
 )
-from idleonwikibot.repos.world_2.resource_fund.resource_fund_investment_repo import (
+from idleonwikibot.repos.world_1.resource_fund.resource_fund_investment_repo import (
     ResourceFundInvestmentRepo,
 )
 

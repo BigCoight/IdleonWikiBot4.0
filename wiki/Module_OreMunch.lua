@@ -26,7 +26,7 @@ local function effect(row)
     })
 end
 
--- An Ore Muncher's foods, with a level box their prices read.
+-- An Ore Muncher's foods; each row's level box drives its own cost lines.
 function p.foods(frame)
     local muncher = tonumber(frame.args.muncher) or 0
     local foods = T.values(SUBJECT, 'values').foods[muncher + 1] or {}
@@ -37,13 +37,13 @@ function p.foods(frame)
             cells = {
                 name = T.name(food.name),
                 effect = effect(food),
-                cost = food.cost and T.formulaField({ id = 'oreMunch' .. muncher .. '_' .. food.food, formula = food.cost }) or '&mdash;',
+                cost = food.cost and T.costs({ formula = food.cost, today = '&ndash;' }) or '&mdash;',
                 item = food.costItem and T.name(food.costItem) or '&mdash;',
                 rank = T.amount(food.rank),
             },
         }
     end
-    return T.pageInput({ name = 'L', label = 'Level', min = 0 }) .. T.draw(frame, {
+    return T.draw(frame, {
         name = 'foods',
         columns = {
             { id = 'name', head = 'Food' },

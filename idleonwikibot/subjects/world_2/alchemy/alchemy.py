@@ -32,6 +32,7 @@ from typing import Any
 
 from idleonwikibot.core.wiki.curves import fitted_curve
 from idleonwikibot.core.wiki.data_page import NOTICE
+from idleonwikibot.core.wiki.picture_index import PictureIndex
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.models._core.common.level_curve import LevelCurve
@@ -149,6 +150,7 @@ def shop(source: Source) -> list[dict[str, Any]]:
             "text": spaced(one.description),
             "costs": [{"liquid": int(need.item), "base": need.quantity} for need in one.requirements],
             "growth": one.cost_growth,
+            "picture": PictureIndex.for_version(source.version).first_step("AlchemyLiquidShopCostRepo", one.index).file,
         }
         reward = rewards.get(str(one.index))
         if reward is not None and reward.steps:

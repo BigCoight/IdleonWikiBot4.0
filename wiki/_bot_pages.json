@@ -3162,6 +3162,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:Alchemy/sandbox/draft",
+  "revid": 108368,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Alchemy/sandbox/draft/data.json",
+  "revid": 108376,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Anvil/doc",
   "revid": 103470,
   "summary": "What this module is, and where its help is",
@@ -3237,6 +3249,18 @@
   "title": "Module:Bonuses/sandbox",
   "revid": 107001,
   "summary": "Draft of Module:Bonuses: stat lists on the stat's page, one list alone with only=, chip classes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bonuses/sandbox/draft",
+  "revid": 108369,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Bonuses/sandbox/draft/data.json",
+  "revid": 108377,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -3336,6 +3360,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:CardTable/sandbox/draft",
+  "revid": 108371,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Cards",
   "revid": 108180,
   "summary": "Card drop calculator",
@@ -3375,6 +3405,18 @@
   "title": "Module:Caverns/sandbox/data.json",
   "revid": 104297,
   "summary": "Sandbox: draft module and data for review",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox/draft",
+  "revid": 108365,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Caverns/sandbox/draft/data.json",
+  "revid": 108373,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -4860,6 +4902,18 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:DailyGifts/sandbox/draft",
+  "revid": 108367,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:DailyGifts/sandbox/draft/data.json",
+  "revid": 108375,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:DailyGifts/test2",
   "revid": 108210,
   "summary": "Sandbox module",
@@ -6018,6 +6072,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:ItemBox/sandbox/draft",
+  "revid": 108372,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:ItemDetails/sandbox",
   "revid": 104161,
   "summary": "Sandbox draft: item tooltip recipe, sources and card tiers",
@@ -6384,6 +6444,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:OreMunch/sandbox/draft",
+  "revid": 108370,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:OreMunch/test2",
   "revid": 108213,
   "summary": "Sandbox module",
@@ -6669,6 +6735,18 @@
   "title": "Module:Spelunking/sandbox",
   "revid": 106991,
   "summary": "Sandbox draft: raw heading rows tagged for the card look",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Spelunking/sandbox/draft",
+  "revid": 108366,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:Spelunking/sandbox/draft/data.json",
+  "revid": 108374,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -7053,6 +7131,12 @@
   "title": "Tasks/Blunder Hills/Pack Mule Guide/Up to Tab 4",
   "revid": 104531,
   "summary": "Pack Mule Crafter Guide: the lists chosen from the first anvil tabs",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Template:BonusModifiers/sandbox/draft",
+  "revid": 108378,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {
@@ -9315,6 +9399,84 @@
   "title": "User:BigCoight/sandbox/ZenithMarket",
   "revid": 102986,
   "summary": "Preview of ZenithMarket's declared tables",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Alchemy",
+  "revid": 108379,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Changes",
+  "revid": 108391,
+  "summary": "Sandbox draft: Changes",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Daily Gifts",
+  "revid": 108380,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Gaming",
+  "revid": 108381,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Mr Pigibank",
+  "revid": 108382,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Ore Muncher",
+  "revid": 108390,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Post Office",
+  "revid": 108383,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Research",
+  "revid": 108384,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/Stamps",
+  "revid": 108385,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/The Caverns/Glowshroom Tunnels",
+  "revid": 108386,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/The Caverns/Sentinel Passages",
+  "revid": 108387,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/The Caverns/Shallow Caverns",
+  "revid": 108388,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/draft/The Caverns/Underground Overgrowth",
+  "revid": 108389,
+  "summary": "Sandbox draft",
   "how": "created by the bot"
  },
  {

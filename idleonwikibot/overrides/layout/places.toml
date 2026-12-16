@@ -1,4 +1,5 @@
-# NOT CHECKABLE: the areas, systems and their order are the wiki's grouping; `tests/test_places.py` checks every repository has a place.
+# CHECKED BY: `tests/test_places.py`, which checks every repository has a place, and that a system a map
+# station opens sits in a world one of its stations stands in. The order is the wiki's grouping.
 #
 # Where every repository sits: area -> system -> subsystem.
 #
@@ -21,6 +22,12 @@
 # lists' system cell reads it): the game's own where it has one (its tab, menu
 # or map name), the wiki's section name otherwise.
 #
+# OPENED BY. A system sits in the world of the station whose screen opens it (the NPC or
+# object the player clicks), never the world a save array or a code container is named
+# after. `[opened_by]` names that station where it is not the system's own name: the
+# Resource Fund is a tab of Mr Pigibank's Stamps screen. A system no station opens (a
+# map actor the map's own code places, a button) is placed from the code that places it.
+#
 # SUBSYSTEMS. Only where the game has a named sub-screen; a repository with no
 # subsystem sits at its system, and so does its export folder.
 #
@@ -36,14 +43,14 @@
 [[area]]
 name = "World 1"
 title = "Blunder Hills"
-systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Orion", "Stamps", "Star Signs", "Statues", "Dungeons"]
+systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Orion", "Stamps", "Star Signs", "Statues", "Resource Fund", "Dungeons"]
 [area.subsystems]
 "Dungeons" = ["Flurbo Shop", "Passive Stats", "RNG Items", "Keychains"]
 
 [[area]]
 name = "World 2"
 title = "Yum-Yum Desert"
-systems = ["Alchemy", "Arcade", "Bonus Ballot", "Fishing", "Island Expeditions", "Killroy", "Obols", "Poppy", "Post Office", "Resource Fund", "Weekly Battles"]
+systems = ["Alchemy", "Arcade", "Bonus Ballot", "Fishing", "Island Expeditions", "Killroy", "Obols", "Poppy", "Post Office", "Weekly Battles"]
 [area.subsystems]
 "Alchemy" = ["Alchemy Bubbles", "Sigils"]
 "Killroy" = ["Skull Shop"]
@@ -87,7 +94,7 @@ systems = ["Compass", "Emperor", "Farming", "Grimoire", "Orblet Market", "Royal 
 [[area]]
 name = "World 7"
 title = "Shimmerfin Deep"
-systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Ore Munch", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
+systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Ore Muncher", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
 [area.subsystems]
 "Coral Reef" = ["Coral Kid", "Dancing Coral"]
 "Spelunking" = ["Spelunking Lore", "Spelunking Shop", "Elixirs"]
@@ -134,3 +141,6 @@ systems = ["Maps", "Skills", "Hints", "Random Events"]
 name = "Plumbing"
 shared = true
 systems = ["Bonus Index", "Game Lists", "Text", "Assets", "Rules", "Server"]
+
+[opened_by]
+"Resource Fund" = "Stamps"

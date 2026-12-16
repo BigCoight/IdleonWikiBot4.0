@@ -114,7 +114,9 @@ def buff_types(source: Source) -> dict[str, str]:
                 if matched:
                     own.setdefault(int(matched.group(1)), set()).update(
                         BUFF_TYPES[one] for one in term.stacks if one in BUFF_TYPES)
-    out = {key: "; ".join(f"{word} ({where})" if where else word for word, where in sorted(ways))
+    # A way read in an unnamed rule says no more than the same way in a named stat.
+    out = {key: "; ".join(f"{word} ({where})" if where else word for word, where in sorted(ways)
+                          if where or not any(other == word and named for other, named in ways))
            for key, ways in found.items() if ways}
     for reward, words in own.items():
         for monument in (one.index for one in made(source)):
