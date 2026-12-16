@@ -2,7 +2,7 @@
 
 A file here claims *this thing is identified as X*, and the identification needs evidence.
 
-28 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+29 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
@@ -22,6 +22,7 @@ A file here claims *this thing is identified as X*, and the identification needs
 | `logic_names.toml` | Readable names for the game's own identifiers. | `core/logic/report.py` | no | NOT CHECKABLE: a readable name for an abbreviation is a person's reading; nothing in the game spells it out. |
 | `named_bonuses.toml` | Bonuses the game computes but names nowhere. | `repos/plumbing/bonus_index/named_bonus_repo.py` | no | CHECKED BY: `NamedBonusRepo` on every run (an entry without evidence, or whose rule fails, is reported) and `tests/test_named_bonuses.py` (each amount its text states against the game's rule). |
 | `not_data.toml` | What the "Not yet read" lists leave out because it is not data: text the game shows, and mappings of names. An entry is left out of its list and counted. | `core/coverage/not_data.py` | no | NOT CHECKABLE: that a table is words a player reads, not data, is a person's judgement; `not-yet-read` counts each entry it leaves out. |
+| `ore_muncher_names.toml` | The Ore Munchers' names, read off the picture the game draws each as. | `repos/world_7/ore_muncher/ore_muncher_repos.py` | no | CHECKED BY: `OreMuncherNameRepo`: a name is taken only while the build ships its picture and the ore rock holds the same name; a count of the family's pictures other than the munchers' is a problem. |
 | `port_map.toml` | Which 3.0 repositories 4.0 already has under another name, and which it will never have. | `core/tools/port/port_coverage.py` | no | CHECKED BY: `tests/test_port_coverage.py`: a rename names a section both repositories read, and every 3.0 repository is in exactly one bucket. |
 | `renamed.toml` | Repositories and exported fields that were renamed after a capture was stored. | `core/tools/labelling/save.py`, `repos/_core/renamed.py` | no | NOT CHECKABLE: a rename of this project's own classes and fields; the archive is read through it, and nothing in the game names them. |
 | `repo_identity.toml` | Pairs of repositories whose shared *positional* key is a real identity. | `repos/_core/overrides/sections.py` | no | NOT CHECKABLE: that two repositories' positions are one identity is judged from what each row is; `core.tools.reports.repo_overlap` lists the pairs this file has not settled. |

@@ -1,0 +1,15 @@
+[
+  {"tier": 0, "name": "50%"},
+  {"tier": 1, "name": "25%"},
+  {"tier": 2, "name": "10%"},
+  {"tier": 3, "name": "5%"},
+  {"tier": 4, "name": "1%"},
+  {"tier": 5, "name": "0.5%"},
+  {"tier": 6, "name": "0.1%"},
+  {"tier": 7, "name": "60%"},
+  {"tier": 8, "name": "70%"},
+  {"tier": 9, "name": "80%"},
+  {"tier": 10, "name": "90%"},
+  {"tier": 11, "name": "95%"},
+  {"tier": -1, "name": null}
+]

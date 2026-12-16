@@ -98,6 +98,16 @@ export const initCostRuleRepo = () => {
             "expression": "(_=a.engine.getGameAttribute(\"DNSM\"),r=(Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.RandoListo2[14][0|t]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(630+t)]))+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(630+t)]))*(1/(1+m._customBlock_Holes2(\"Cglunko_upgBon\",7,0)/100)),_.h.Cglunko_upgCost=r,1==t%2&&(_=a.engine.getGameAttribute(\"DNSM\"),r=5*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost),_.h.Cglunko_upgCost=r),Math.round(c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[604]))<m._customBlock_Holes(\"StudyBolaiaBonuses\",17,0)&&(_=a.engine.getGameAttribute(\"DNSM\"),r=.85*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost),_.h.Cglunko_upgCost=r),1e6>c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost)?Math.floor(Math.max(1,c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost))):a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost)"
         }),
         new CostRuleBase(9, <CostRuleModel>{
+            "key": "caverns_shop_cost_rules:Fount_MarbleizeCost",
+            "fact": "caverns_shop_cost_rules",
+            "branch": "Fount_MarbleizeCost",
+            "inputs": [
+                "t",
+                "i"
+            ],
+            "expression": "2<=t?25e4*Math.pow(2*(5+c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i])),c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i])):13==i?1500*Math.pow(10+5*c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i]),c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i])):500*Math.pow(5+c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i]),c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i]))"
+        }),
+        new CostRuleBase(10, <CostRuleModel>{
             "key": "clam_cost_rule:Clam_Cost",
             "fact": "clam_cost_rule",
             "branch": "Clam_Cost",
@@ -107,7 +117,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1==i?c.asNumber(\"111111111\".split(\"\")[0|t]):9==t?1e5*Math.pow(10,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[464])):0==t?1/(1+m._customBlock_Thingies(\"ClamBonuses\",4,0)/100)*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",3,1)/100))*(1/(1+c.asNumber(a.engine.getGameAttribute(\"Menagerie\")[5][0|t])*m._customBlock_Thingies(\"ClamBonuses\",5,1)/100))*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",8,0)/100))*(Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Spelunky[29][0|t]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]))+(3*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)])+Math.pow(c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]),2.5))):1/(1+m._customBlock_Thingies(\"ClamBonuses\",4,0)/100)*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",3,1)/100))*(1/(1+c.asNumber(a.engine.getGameAttribute(\"Menagerie\")[5][0|t])*m._customBlock_Thingies(\"ClamBonuses\",5,1)/100))*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",8,0)/100))*(m._customBlock_Thingies(\"Clam_PearlUpgReq\",t,0)/5*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Spelunky[29][0|t]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]))+(2*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)])+Math.pow(c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]),1.5)))"
         }),
-        new CostRuleBase(10, <CostRuleModel>{
+        new CostRuleBase(11, <CostRuleModel>{
             "key": "clamworks_cost_rules:Clam_Cost",
             "fact": "clamworks_cost_rules",
             "branch": "Clam_Cost",
@@ -117,7 +127,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1==i?c.asNumber(\"111111111\".split(\"\")[0|t]):9==t?1e5*Math.pow(10,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[464])):0==t?1/(1+m._customBlock_Thingies(\"ClamBonuses\",4,0)/100)*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",3,1)/100))*(1/(1+c.asNumber(a.engine.getGameAttribute(\"Menagerie\")[5][0|t])*m._customBlock_Thingies(\"ClamBonuses\",5,1)/100))*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",8,0)/100))*(Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Spelunky[29][0|t]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]))+(3*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)])+Math.pow(c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]),2.5))):1/(1+m._customBlock_Thingies(\"ClamBonuses\",4,0)/100)*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",3,1)/100))*(1/(1+c.asNumber(a.engine.getGameAttribute(\"Menagerie\")[5][0|t])*m._customBlock_Thingies(\"ClamBonuses\",5,1)/100))*(1/(1+m._customBlock_Thingies(\"ClamBonuses\",8,0)/100))*(m._customBlock_Thingies(\"Clam_PearlUpgReq\",t,0)/5*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Spelunky[29][0|t]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]))+(2*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)])+Math.pow(c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t+455)]),1.5)))"
         }),
-        new CostRuleBase(11, <CostRuleModel>{
+        new CostRuleBase(12, <CostRuleModel>{
             "key": "clamworks_cost_rules:Clam_PearlUpgReq",
             "fact": "clamworks_cost_rules",
             "branch": "Clam_PearlUpgReq",
@@ -127,7 +137,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "20*Math.pow(10+3*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[464]),t-1)"
         }),
-        new CostRuleBase(12, <CostRuleModel>{
+        new CostRuleBase(13, <CostRuleModel>{
             "key": "compass_cost_rule:CompassUpgCost",
             "fact": "compass_cost_rule",
             "branch": "CompassUpgCost",
@@ -137,7 +147,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "a.engine.getGameAttribute(\"DNSM\").h.WWzCostRed=1,a.engine.getGameAttribute(\"DNSM\").h.WWzCostSurplus=0,45==t?(e=a.engine.getGameAttribute(\"DNSM\"),i=1+(m._customBlock_Windwalker(\"CompassBonus\",151,0)+(m._customBlock_Windwalker(\"CompassBonus\",152,0)+m._customBlock_Windwalker(\"CompassBonus\",153,0)))/100,e.h.WWzCostRed=i):43==t?(e=a.engine.getGameAttribute(\"DNSM\"),i=1+(m._customBlock_Windwalker(\"CompassBonus\",154,0)+m._customBlock_Windwalker(\"CompassBonus\",156,0))/100,e.h.WWzCostRed=i):48==t?(e=a.engine.getGameAttribute(\"DNSM\"),i=1+(m._customBlock_Windwalker(\"CompassBonus\",155,0)+(m._customBlock_Windwalker(\"CompassBonus\",157,0)+m._customBlock_Windwalker(\"CompassBonus\",158,0)))/100,e.h.WWzCostRed=i):57==t?(e=a.engine.getGameAttribute(\"DNSM\"),i=1+(m._customBlock_Windwalker(\"CompassBonus\",159,0)+(m._customBlock_Windwalker(\"CompassBonus\",160,0)+(m._customBlock_Windwalker(\"CompassBonus\",161,0)+m._customBlock_Windwalker(\"CompassBonus\",168,0))))/100,e.h.WWzCostRed=i):51==t?(e=a.engine.getGameAttribute(\"DNSM\"),i=1+(m._customBlock_Windwalker(\"CompassBonus\",162,0)+(m._customBlock_Windwalker(\"CompassBonus\",163,0)+(m._customBlock_Windwalker(\"CompassBonus\",164,0)+(m._customBlock_Windwalker(\"CompassBonus\",166,0)+m._customBlock_Windwalker(\"CompassBonus\",167,0)))))/100,e.h.WWzCostRed=i):54==t&&(e=a.engine.getGameAttribute(\"DNSM\"),i=1+(m._customBlock_Windwalker(\"CompassBonus\",165,0)+m._customBlock_Windwalker(\"CompassBonus\",169,0))/100,e.h.WWzCostRed=i),-1!=(\"\"+h.string(a.engine.getGameAttribute(\"CustomLists\").h.CompassUpg[0|t][10])).indexOf(\"Path\")&&(e=a.engine.getGameAttribute(\"DNSM\"),i=(Math.pow(3*c.asNumber(a.engine.getGameAttribute(\"Compass\")[0][0|t]),2)+12*c.asNumber(a.engine.getGameAttribute(\"Compass\")[0][0|t]))*Math.pow(1.1,c.asNumber(a.engine.getGameAttribute(\"Compass\")[0][0|t])),e.h.WWzCostSurplus=i),m._customBlock_Summoning(\"First3MC_CostRedux\",0,0)*m._customBlock_Summoning(\"AllMasterclassCostRedux\",0,0)*(c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.WWzCostSurplus)+Math.max(u.getServerVarLoad(\"DustCost\"),6.2)*(1/(1+(m._customBlock_Windwalker(\"CompassBonus\",36,0)+m._customBlock_Windwalker(\"CompassBonus\",77,0))/100))*(1/Math.max(1,c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.WWzCostRed)))*(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.CompassUpg[0|t][1])/2)*Math.max(1,Math.pow(3.69-a.engine.getGameAttribute(\"CustomLists\").h.RANDOlist[Math.round(105+c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.CompassUpg[0|t][10]))].length/27,a.engine.getGameAttribute(\"CustomLists\").h.RANDOlist[Math.round(105+c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.CompassUpg[0|t][10]))].indexOf(\"\"+t)))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.CompassUpg[0|t][2]),c.asNumber(a.engine.getGameAttribute(\"Compass\")[0][0|t])))"
         }),
-        new CostRuleBase(13, <CostRuleModel>{
+        new CostRuleBase(14, <CostRuleModel>{
             "key": "coral_cost_rules:ReefCost",
             "fact": "coral_cost_rules",
             "branch": "ReefCost",
@@ -147,7 +157,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.CoralReef[0|t][2])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.CoralReef[0|t][3]),c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[13][0|t]))"
         }),
-        new CostRuleBase(14, <CostRuleModel>{
+        new CostRuleBase(15, <CostRuleModel>{
             "key": "coral_cost_rules:CoralKidUpgCost",
             "fact": "coral_cost_rules",
             "branch": "CoralKidUpgCost",
@@ -157,7 +167,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1==t?1e7*Math.pow(6,t)*Math.pow(1.25,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(427+t)])):6>t?1e7*Math.pow(6,t)*Math.pow(1.1,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(427+t)])):10==t||11==t?Math.pow(5+2*(t-6),t-6)*Math.pow(1.85,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t-6+616)])):Math.pow(7+2*(t-6),t-6)*Math.pow(1.13,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(t-6+616)]))"
         }),
-        new CostRuleBase(15, <CostRuleModel>{
+        new CostRuleBase(16, <CostRuleModel>{
             "key": "dungeon_item_cost_rule:RngUpgCost",
             "fact": "dungeon_item_cost_rule",
             "branch": "RngUpgCost",
@@ -166,14 +176,14 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "Math.floor((1+.7*Math.pow(c.asNumber(a.engine.getGameAttribute(\"DungUpg\")[0][0|t]),1.5+.05*c.asNumber(a.engine.getGameAttribute(\"DungUpg\")[0][0|t])))*(1+(c.asNumber(a.engine.getGameAttribute(\"CustomMaps\").h.DungItems.h[\"\"+t][3])+1)*Math.pow(4,(c.asNumber(a.engine.getGameAttribute(\"CustomMaps\").h.DungItems.h[\"\"+t][3])+2.348)/2.348)))"
         }),
-        new CostRuleBase(16, <CostRuleModel>{
+        new CostRuleBase(17, <CostRuleModel>{
             "key": "gem_cost_rule:GemCost",
             "fact": "gem_cost_rule",
             "branch": "GemCost",
             "inputs": [],
             "expression": "Math.round(c.asNumber(a.engine.getGameAttribute(\"GemItemsPurchased\")[0|c.asNumber(this._PurchaseInfoList[4])])*c.asNumber(this._PurchaseInfoList[7])+c.asNumber(this._PurchaseInfoList[3]))"
         }),
-        new CostRuleBase(17, <CostRuleModel>{
+        new CostRuleBase(18, <CostRuleModel>{
             "key": "glimbo_cost_rule:Glimbo_Cost",
             "fact": "glimbo_cost_rule",
             "branch": "Glimbo_Cost",
@@ -183,7 +193,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1e9>(1+c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t])+1.5*c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[28][0|t]),c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.max(.1,1-25*m._customBlock_Summoning(\"EventShopOwned\",38,0)/100)?Math.floor(Math.max(1,(1+c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t])+1.5*c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[28][0|t]),c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.max(.1,1-25*m._customBlock_Summoning(\"EventShopOwned\",38,0)/100)*Math.max(.2,1-m._customBlock_Companions(57)/100))):(1+c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t])+1.5*c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[28][0|t]),c.asNumber(a.engine.getGameAttribute(\"Research\")[12][0|t]))*Math.max(.1,1-25*m._customBlock_Summoning(\"EventShopOwned\",38,0)/100)*Math.max(.01,1-m._customBlock_Companions(57)/100)"
         }),
-        new CostRuleBase(18, <CostRuleModel>{
+        new CostRuleBase(19, <CostRuleModel>{
             "key": "jelly_cost_rule:UpgCost",
             "fact": "jelly_cost_rule",
             "branch": "UpgCost",
@@ -193,7 +203,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "a.engine.getGameAttribute(\"DNSM\").h.JellzUpgCostDN=1,0!=c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.JellyUPG[0|c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[44][0|t])][4])&&(i=a.engine.getGameAttribute(\"DNSM\"),s=c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.JellyUPG[0|c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[44][0|t])][4]),i.h.JellzUpgCostDN=s),0==t?0:Math.max(.1,c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.JellzUpgCostDN))*(1+t/7)*(6+5*t+Math.pow(Math.max(0,t),2))*Math.pow(1.4+Math.max(0,t-3)/30,Math.max(0,t-4))*Math.pow(1.3,Math.max(0,t-20))*(1/(1+p._customBlock_JellyOperation(\"UpgradeQTY\",34,0)/100))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.JellyUPG[0|c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[44][0|t])][2]),c.asNumber(a.engine.getGameAttribute(\"Research\")[17][0|c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Research[44][0|t])]))"
         }),
-        new CostRuleBase(19, <CostRuleModel>{
+        new CostRuleBase(20, <CostRuleModel>{
             "key": "market_cost_rule:MarketCostQTY",
             "fact": "market_cost_rule",
             "branch": "MarketCostQTY",
@@ -203,7 +213,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "e=a.engine.getGameAttribute(\"DNSM\"),_=Math.max(.001,1-m._customBlock_Thingies(\"EmperorBon\",2,0)/(m._customBlock_Thingies(\"EmperorBon\",2,0)+100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.MarketInfo[Math.round(i+8*t)][4])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.MarketInfo[Math.round(i+8*t)][5]),c.asNumber(a.engine.getGameAttribute(\"FarmUpg\")[Math.round(2+i+8*t)])),e.h.FarmiDNmcqty=_,0==t&&(e=a.engine.getGameAttribute(\"DNSM\"),_=c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.FarmiDNmcqty)*Math.max(.1,1-m._customBlock_FarmingStuffs(\"ExoticBonusQTY\",34,0)/100)*Math.max(.1,1-m._customBlock_FarmingStuffs(\"ExoticBonusQTY\",35,0)/100),e.h.FarmiDNmcqty=_),1==t&&(e=a.engine.getGameAttribute(\"DNSM\"),_=c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.FarmiDNmcqty)*Math.max(.1,1-m._customBlock_FarmingStuffs(\"ExoticBonusQTY\",36,0)/100)*Math.max(.1,1-m._customBlock_FarmingStuffs(\"ExoticBonusQTY\",37,0)/100),e.h.FarmiDNmcqty=_),1e8>c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.FarmiDNmcqty)?Math.floor(c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.FarmiDNmcqty)):a.engine.getGameAttribute(\"DNSM\").h.FarmiDNmcqty"
         }),
-        new CostRuleBase(20, <CostRuleModel>{
+        new CostRuleBase(21, <CostRuleModel>{
             "key": "measurement_cost_rule:MeasurementCost",
             "fact": "measurement_cost_rule",
             "branch": "MeasurementCost",
@@ -213,7 +223,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1/(1+m._customBlock_Holes2(\"Fountain_BonTOT\",2,14)/100)*(250+50*c.asNumber(a.engine.getGameAttribute(\"Holes\")[22][0|t]))*Math.pow(1.6,t-6*Math.floor(t/10))*Math.pow(1.1,c.asNumber(a.engine.getGameAttribute(\"Holes\")[22][0|t]))"
         }),
-        new CostRuleBase(21, <CostRuleModel>{
+        new CostRuleBase(22, <CostRuleModel>{
             "key": "minehead_cost_rule:UpgCost",
             "fact": "minehead_cost_rule",
             "branch": "UpgCost",
@@ -223,7 +233,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "(5+t+Math.pow(Math.max(0,t-2),1.3))*Math.pow(2,Math.max(0,t-4))*Math.pow(Math.max(1,u.getServerVarLoad(\"A_MineCost\")),Math.max(0,t-9))*(1/(1+m._customBlock_Minehead(\"UpgradeQTY\",26,0)/100))*Math.max(.1,1-Math.max(m._customBlock_SushiStuff(\"RoG_BonusQTY\",1,0),m._customBlock_SushiStuff(\"RoG_BonusQTY\",16,0))/100)*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.MineheadUPG[0|t][2]),c.asNumber(a.engine.getGameAttribute(\"Research\")[8][0|t]))"
         }),
-        new CostRuleBase(22, <CostRuleModel>{
+        new CostRuleBase(23, <CostRuleModel>{
             "key": "minigame_cost_rules:HoopsUpgCost",
             "fact": "minigame_cost_rules",
             "branch": "HoopsUpgCost",
@@ -233,7 +243,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "2==t?Math.floor(3+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(419+t)])/8):Math.floor(1+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(419+t)])/20)"
         }),
-        new CostRuleBase(23, <CostRuleModel>{
+        new CostRuleBase(24, <CostRuleModel>{
             "key": "minigame_cost_rules:DartsUpgCost",
             "fact": "minigame_cost_rules",
             "branch": "DartsUpgCost",
@@ -243,7 +253,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1==t?Math.floor(3+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(435+t)])/.25):3==t?Math.floor(5+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(435+t)])/.05):Math.floor(2+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(435+t)])/12)"
         }),
-        new CostRuleBase(24, <CostRuleModel>{
+        new CostRuleBase(25, <CostRuleModel>{
             "key": "sneaking_cost_rule:JadeUpgCost",
             "fact": "sneaking_cost_rule",
             "branch": "JadeUpgCost",
@@ -253,7 +263,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "s=a.engine.getGameAttribute(\"DNSM\"),r=1/Math.pow(1+m._customBlock_Ninja(\"NLbonuses\",0,0)/100,Math.floor(c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t])/100)),s.h.NjaDN3=r,16<t?31==t?Math.pow(10,55)*(1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100)))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):Math.pow(10,Math.floor(2*(t-15)))*(1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100)))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):8==t?1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100))*(1/(1+c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.AlchBubbles.h.Y10)/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):0==t?Math.pow(10,45)*(1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100)))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):13==t?1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(1+(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8])-1)/(1+m._customBlock_Ninja(\"NLbonuses\",18,0)/1500),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):1==t?1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(1+(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8])-1)/(1+m._customBlock_Ninja(\"NLbonuses\",26,0)/1500),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):3==t?1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100))*(1/(1+m._customBlock_Ninja(\"NLbonuses\",24,0)/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):4==t?1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100))*(1/(1+m._customBlock_Ninja(\"NLbonuses\",25,0)/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3):1/(1+m._customBlock_Ninja(\"NinjaBonus\",11,-1)/100)/((1+m._customBlock_Ninja(\"NLbonuses\",1,0)/100)*(1+m._customBlock_Ninja(\"GemstoneBonus\",6,0)/100)*(1+k._customBlock_TalentCalc(430)/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][7])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.NinjaUpg[0|t][8]),c.asNumber(a.engine.getGameAttribute(\"Ninja\")[103][0|t]))*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.NjaDN3)"
         }),
-        new CostRuleBase(25, <CostRuleModel>{
+        new CostRuleBase(26, <CostRuleModel>{
             "key": "spelunking_cost_rule:ShopUpgCost",
             "fact": "spelunking_cost_rule",
             "branch": "ShopUpgCost",
@@ -263,7 +273,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "i=a.engine.getGameAttribute(\"PlayerDATABASE\"),r=\"\"+h.string(a.engine.getGameAttribute(\"GetPlayersUsernames\")[0]),_=_*(1/(1+u*Math.max(1,Math.min(2,1+Math.floor(c.asNumber(i.h[r].h.Lv0[19])/50)))/100))*(10+c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[5][0|t]))*Math.max(.1,1-(Math.max(m._customBlock_SushiStuff(\"RoG_BonusQTY\",6,0),m._customBlock_SushiStuff(\"RoG_BonusQTY\",27,0))+p._customBlock_JellyOperation(\"RoG_BonusQTY\",22,0))/100)*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.SpelunkUpg[0|t][1])*Math.pow(9.5,c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.SpelunkUpg[0|t][7]))*Math.pow(6.3,c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.SpelunkUpg[0|t][8])),e.h.SpelunkyDN=_,52<=t&&(e=a.engine.getGameAttribute(\"DNSM\"),_=1e7*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.SpelunkyDN),e.h.SpelunkyDN=_),66<=t&&(e=a.engine.getGameAttribute(\"DNSM\"),_=1e9*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.SpelunkyDN),e.h.SpelunkyDN=_),-1==a.engine.getGameAttribute(\"Spelunk\")[5][0|t]?a.engine.getGameAttribute(\"DNSM\").h.SpelunkyDN:.25*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.SpelunkyDN)*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.SpelunkUpg[0|t][2]),c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[5][0|t]))+(Math.pow(c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[5][0|t]),2)+5*c.asNumber(a.engine.getGameAttribute(\"Spelunk\")[5][0|t]))"
         }),
-        new CostRuleBase(26, <CostRuleModel>{
+        new CostRuleBase(27, <CostRuleModel>{
             "key": "summoning_cost_rules:VaultUpgCost",
             "fact": "summoning_cost_rules",
             "branch": "VaultUpgCost",
@@ -273,7 +283,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "33>t?Math.max(.001,1/(1+m._customBlock_Summoning(\"VaultUpgBonus\",13,0)/100)*(1/(1+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[437])/100)))*Math.max(.1,1-m._customBlock_Companions(99)/100)*Math.max(.1,1-Math.max(m._customBlock_SushiStuff(\"RoG_BonusQTY\",38,0),m._customBlock_SushiStuff(\"RoG_BonusQTY\",47,0))/100)*(c.asNumber(a.engine.getGameAttribute(\"UpgVault\")[Math.round(t)])+(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.UpgradeVault[0|t][1])+c.asNumber(a.engine.getGameAttribute(\"UpgVault\")[Math.round(t)]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.UpgradeVault[0|t][2]),c.asNumber(a.engine.getGameAttribute(\"UpgVault\")[Math.round(t)]))):Math.max(.01,1/(1+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[437])/100))*Math.max(.1,1-m._customBlock_Companions(99)/100)*Math.max(.1,1-Math.max(m._customBlock_SushiStuff(\"RoG_BonusQTY\",38,0),m._customBlock_SushiStuff(\"RoG_BonusQTY\",47,0))/100)*Math.pow(1.1,Math.max(0,t-61))*(c.asNumber(a.engine.getGameAttribute(\"UpgVault\")[Math.round(t)])+(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.UpgradeVault[0|t][1])+c.asNumber(a.engine.getGameAttribute(\"UpgVault\")[Math.round(t)]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.UpgradeVault[0|t][2]),c.asNumber(a.engine.getGameAttribute(\"UpgVault\")[Math.round(t)])))"
         }),
-        new CostRuleBase(27, <CostRuleModel>{
+        new CostRuleBase(28, <CostRuleModel>{
             "key": "summoning_cost_rules:GrimoireUpgCost",
             "fact": "summoning_cost_rules",
             "branch": "GrimoireUpgCost",
@@ -283,7 +293,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "3*Math.pow(1.05,t)*m._customBlock_Summoning(\"First3MC_CostRedux\",0,0)*m._customBlock_Summoning(\"AllMasterclassCostRedux\",0,0)*(c.asNumber(a.engine.getGameAttribute(\"Grimoire\")[Math.round(t)])+(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.GrimoireUpg[0|t][1])+c.asNumber(a.engine.getGameAttribute(\"Grimoire\")[Math.round(t)]))*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.GrimoireUpg[0|t][2])+.01,c.asNumber(a.engine.getGameAttribute(\"Grimoire\")[Math.round(t)])))"
         }),
-        new CostRuleBase(28, <CostRuleModel>{
+        new CostRuleBase(29, <CostRuleModel>{
             "key": "summoning_cost_rules:UpgCost",
             "fact": "summoning_cost_rules",
             "branch": "UpgCost",
@@ -293,7 +303,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "1/(1+q._customBlock_getbonus2(1,595,-1)*Math.max(0,Math.floor(c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.CalcTalentMAP.h[595])/100))/100)*(1/(1+m._customBlock_Summoning(\"SummUpgBonus\",49,0)/100))*(1/(1+p._customBlock_JellyOperation(\"RoG_BonusQTY\",27,0)/100))*Math.max(.1,1-Math.max(m._customBlock_SushiStuff(\"RoG_BonusQTY\",9,0),m._customBlock_SushiStuff(\"RoG_BonusQTY\",34,0))/100)*(1/(1+m._customBlock_ArcaneType(\"ArcaneUpgBonus\",54,0)*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[319])/100))*(1/(1+m._customBlock_Summoning(\"SummUpgBonus\",57,0)/100))*(1/(1+m._customBlock_Summoning(\"SummUpgBonus\",72,0)/100))*p._customBlock_MenagerieStuff(\"SumCostReduxMena\",t,0)*(1/(1+m._customBlock_Summoning(\"SummUpgBonus\",75,0)*Math.max(0,c.asNumber(n.__cast(a.engine.getGameAttribute(\"PixelHelperActor\")[24].behaviors.getBehavior(\"ActorEvents_623\"),za)._GenINFO[170]))/100))*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.SummonUPG[0|t][4])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.SummonUPG[0|t][5]),c.asNumber(a.engine.getGameAttribute(\"Summon\")[0][0|t]))"
         }),
-        new CostRuleBase(29, <CostRuleModel>{
+        new CostRuleBase(30, <CostRuleModel>{
             "key": "summoning_cost_rules:OwlCost",
             "fact": "summoning_cost_rules",
             "branch": "OwlCost",
@@ -303,7 +313,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "0==t?1/(1+10*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[257])/100)*(1/(1+20*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[261])/100))*(1/(1+m._customBlock_Summoning(\"OwlMegafeather\",2,0)*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[254])/100))*p._customBlock_MenagerieStuff(\"OrionCheapener\",t,0)*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[0|t][1])*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[254+t|0])*Math.pow(Math.max(1.05,c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[0|t][2])-.025*m._customBlock_Summoning(\"OwlMegafeather\",8,0)),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[254+t|0])):1/(1+10*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[257])/100)*(1/(1+20*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[261])/100))*(1/(1+m._customBlock_Summoning(\"OwlMegafeather\",2,0)*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[254])/100))*p._customBlock_MenagerieStuff(\"OrionCheapener\",t,0)*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[0|t][1])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[0|t][2]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[254+t|0]))"
         }),
-        new CostRuleBase(30, <CostRuleModel>{
+        new CostRuleBase(31, <CostRuleModel>{
             "key": "summoning_cost_rules:RooCost",
             "fact": "summoning_cost_rules",
             "branch": "RooCost",
@@ -313,7 +323,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "a.engine.getGameAttribute(\"DNSM\").h.RooDN1=1,0==t&&(i=a.engine.getGameAttribute(\"DNSM\"),_=1+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[268]),i.h.RooDN1=_),i=a.engine.getGameAttribute(\"DNSM\"),_=c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.RooDN1)*(1/(1+10*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[272])/100))*(1/(1+3*m._customBlock_Summoning(\"EventShopOwned\",52,0)))*(1/(1+15*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[300])/100))*(1/(1+5*m._customBlock_Summoning(\"RooMegafeather\",10,0)*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[304])/100)),i.h.RooDN1=_,c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.RooDN1)*(1/Math.max(1,m._customBlock_Summoning(\"RooRESETbon\",2,0)))*p._customBlock_MenagerieStuff(\"PoppyCheapener\",t,0)*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[t+9|0][1])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[t+9|0][2]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[268+t|0]))"
         }),
-        new CostRuleBase(31, <CostRuleModel>{
+        new CostRuleBase(32, <CostRuleModel>{
             "key": "summoning_cost_rules:RooCost_T",
             "fact": "summoning_cost_rules",
             "branch": "RooCost_T",
@@ -323,7 +333,7 @@ export const initCostRuleRepo = () => {
             ],
             "expression": "a.engine.getGameAttribute(\"DNSM\").h.RooDN1=1,i=a.engine.getGameAttribute(\"DNSM\"),_=c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.RooDN1)*(1/(1+5*m._customBlock_Summoning(\"RooMegafeather\",10,0)*c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[304])/100)),i.h.RooDN1=_,c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[297+t|0])+c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.RooDN1)*c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[t+21|0][1])*Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.Owlz[t+21|0][2]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[297+t|0]))"
         }),
-        new CostRuleBase(32, <CostRuleModel>{
+        new CostRuleBase(33, <CostRuleModel>{
             "key": "sushi_cost_rule:UpgCost",
             "fact": "sushi_cost_rule",
             "branch": "UpgCost",

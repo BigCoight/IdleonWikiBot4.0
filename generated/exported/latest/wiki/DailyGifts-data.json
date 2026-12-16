@@ -115,77 +115,131 @@
      "0": [
       {
        "slot": 0,
-       "chance": 0.03
+       "chance": 0.03,
+       "chanceHatOwned": 0.04,
+       "chanceCapeOwned": 0.04,
+       "chanceNametagOwned": 0.05
       },
       {
        "slot": 1,
-       "chance": 0.02
+       "chance": 0.02,
+       "chanceHatOwned": 0.02,
+       "chanceCapeOwned": 0.02,
+       "chanceNametagOwned": 0
       },
       {
        "slot": 2,
-       "chance": 0.01
+       "chance": 0.01,
+       "chanceHatOwned": 0.01,
+       "chanceCapeOwned": 0,
+       "chanceNametagOwned": 0.01
       },
       {
        "slot": 3,
-       "chance": 0.01
+       "chance": 0.01,
+       "chanceHatOwned": 0,
+       "chanceCapeOwned": 0.01,
+       "chanceNametagOwned": 0.01
       },
       {
        "slot": 4,
-       "chance": 0.07
+       "chance": 0.07,
+       "chanceHatOwned": 0.07,
+       "chanceCapeOwned": 0.07,
+       "chanceNametagOwned": 0.07
       },
       {
        "slot": 5,
-       "chance": 0.09
+       "chance": 0.09,
+       "chanceHatOwned": 0.09,
+       "chanceCapeOwned": 0.09,
+       "chanceNametagOwned": 0.09
       },
       {
        "slot": 6,
-       "chance": 0.09
+       "chance": 0.09,
+       "chanceHatOwned": 0.09,
+       "chanceCapeOwned": 0.09,
+       "chanceNametagOwned": 0.09
       },
       {
        "slot": 7,
-       "chance": 0.13
+       "chance": 0.13,
+       "chanceHatOwned": 0.13,
+       "chanceCapeOwned": 0.13,
+       "chanceNametagOwned": 0.13
       },
       {
        "slot": 8,
-       "chance": 0.55
+       "chance": 0.55,
+       "chanceHatOwned": 0.55,
+       "chanceCapeOwned": 0.55,
+       "chanceNametagOwned": 0.55
       }
      ],
      "1": [
       {
        "slot": 0,
-       "chance": 0.03
+       "chance": 0.03,
+       "chanceHatOwned": 0.04,
+       "chanceCapeOwned": 0.04,
+       "chanceNametagOwned": 0.05
       },
       {
        "slot": 1,
-       "chance": 0.02
+       "chance": 0.02,
+       "chanceHatOwned": 0.02,
+       "chanceCapeOwned": 0.02,
+       "chanceNametagOwned": 0
       },
       {
        "slot": 2,
-       "chance": 0.01
+       "chance": 0.01,
+       "chanceHatOwned": 0.01,
+       "chanceCapeOwned": 0,
+       "chanceNametagOwned": 0.01
       },
       {
        "slot": 3,
-       "chance": 0.01
+       "chance": 0.01,
+       "chanceHatOwned": 0,
+       "chanceCapeOwned": 0.01,
+       "chanceNametagOwned": 0.01
       },
       {
        "slot": 4,
-       "chance": 0.07
+       "chance": 0.07,
+       "chanceHatOwned": 0.07,
+       "chanceCapeOwned": 0.07,
+       "chanceNametagOwned": 0.07
       },
       {
        "slot": 5,
-       "chance": 0.09
+       "chance": 0.09,
+       "chanceHatOwned": 0.09,
+       "chanceCapeOwned": 0.09,
+       "chanceNametagOwned": 0.09
       },
       {
        "slot": 6,
-       "chance": 0.09
+       "chance": 0.09,
+       "chanceHatOwned": 0.09,
+       "chanceCapeOwned": 0.09,
+       "chanceNametagOwned": 0.09
       },
       {
        "slot": 7,
-       "chance": 0.13
+       "chance": 0.13,
+       "chanceHatOwned": 0.13,
+       "chanceCapeOwned": 0.13,
+       "chanceNametagOwned": 0.13
       },
       {
        "slot": 8,
-       "chance": 0.55
+       "chance": 0.55,
+       "chanceHatOwned": 0.55,
+       "chanceCapeOwned": 0.55,
+       "chanceNametagOwned": 0.55
       }
      ]
     },
@@ -395,10 +449,14 @@
     "misc": [
      {
       "chance": 0.5,
-      "first": "Gem",
+      "first": {
+       "item": "PremiumGem"
+      },
       "firstLeast": 10,
       "firstMost": 5000,
-      "second": "Arcade Ball",
+      "second": {
+       "name": "Arcade Ball"
+      },
       "secondLeast": 1,
       "secondMost": 1000
      }

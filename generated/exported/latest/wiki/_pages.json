@@ -1,7 +1,7 @@
 [
   {
-    "title": "Module:Skilling/data.json",
-    "file": "Skilling-data.json",
+    "title": "Module:Bonuses/data.json",
+    "file": "Bonuses-data.json",
     "contentModel": "json"
   }
 ]

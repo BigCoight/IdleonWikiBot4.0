@@ -3,11 +3,18 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.rule_price import RulePrice as RulePrice
+from idleonwikibot.models._core.rule_price import RuleStep as RuleStep
 from idleonwikibot.models._core.rule_price import RuleValue as RuleValue
 from idleonwikibot.models.world_7.ore_munch_food import OreMunchFood as OreMunchFood
 from idleonwikibot.models.world_7.ore_munch_food import (
     OreMunchFoodItem as OreMunchFoodItem,
 )
+from idleonwikibot.models.world_7.ore_muncher import OreMuncher as OreMuncher
+from idleonwikibot.models.world_7.ore_muncher import (
+    OreMuncherExpFormula as OreMuncherExpFormula,
+)
+from idleonwikibot.models.world_7.ore_muncher import OreMuncherName as OreMuncherName
+from idleonwikibot.models.world_7.ore_muncher import OreMuncherNamed as OreMuncherNamed
 from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import (
     OreMunchFoodRepo as OreMunchFoodRepo,
 )
@@ -25,4 +32,22 @@ from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows import (
 )
 from idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo import (
     OreMunchPriceRepo as OreMunchPriceRepo,
+)
+from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+    OreMuncherExpCalculatorRepo as OreMuncherExpCalculatorRepo,
+)
+from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+    OreMuncherExpRepo as OreMuncherExpRepo,
+)
+from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+    OreMuncherFirstRepo as OreMuncherFirstRepo,
+)
+from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+    OreMuncherListRepo as OreMuncherListRepo,
+)
+from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+    OreMuncherNameRepo as OreMuncherNameRepo,
+)
+from idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos import (
+    OreMuncherRepo as OreMuncherRepo,
 )

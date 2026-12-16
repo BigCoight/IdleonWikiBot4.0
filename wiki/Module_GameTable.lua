@@ -43,6 +43,20 @@ function p.amount(value)
     return Numbers.formatnumberwithtootip(text)
 end
 
+--- A dated row's attributes: the times its day starts and ends, in seconds
+--- since 1970 (UTC), for the row's `line`. The GameTableDates gadget ticks the
+--- row the reader's clock falls in.
+function p.dated(from, to)
+    return string.format(' data-gt-from="%d" data-gt-to="%d"', from, to)
+end
+
+--- The cell of a dated row the gadget ticks today in; `shown` is how many rows
+--- the reader sees, today's first (the rest are hidden). With no row for today,
+--- or no JavaScript, nothing is ticked and every row shows.
+function p.today(shown)
+    return string.format('<span class="gt-today" data-gt-shown="%d"></span>', shown)
+end
+
 --- A probability (0 to 1) as {{Chancedisplay}} draws it: "1 in N", the
 --- percentage on hover. 0 or nil is a dash: the template writes 0 as "1 in INF".
 --- Written out in full, since the template refuses exponent notation, and to
@@ -347,8 +361,8 @@ local function plain(cell)
     local s = tostring(cell or '')
     s = s:gsub('&mdash;', '—')
     s = s:gsub('%[%[File:[^%]]*%]%]', ''):gsub('%[%[[^|%]]*|([^%]]*)%]%]', '%1'):gsub('%[%[([^%]]*)%]%]', '%1')
-    -- A colour swatch and a gadget's field show with no text of their own.
-    s = s:gsub('<span class="gt%-swatch"', 'X%0'):gsub('<span class="gtc%-field"', 'X%0')
+    -- A colour swatch, a gadget's field and a dated row's today mark show with no text of their own.
+    s = s:gsub('<span class="gt%-swatch"', 'X%0'):gsub('<span class="gtc%-field"', 'X%0'):gsub('<span class="gt%-today"', 'X%0')
     s = s:gsub('<[^>]*>', ''):gsub('{{[^}]*}}', 'X'):gsub('&[%w#]+;', ' ')
     return mw.text.trim(s)
 end
@@ -1123,6 +1137,8 @@ function p.draw(frame, spec)
     if fields then out[#out + 1] = '[[Category:Pages using gadget GameCalculator]]' end
     -- A swappable list loads the GameTableLayout gadget (its Table / Cards switch).
     if drawn:find('gt-swap', 1, true) then out[#out + 1] = '[[Category:Pages with swappable GameTable lists]]' end
+    -- Dated rows load the GameTableDates gadget (today's tick).
+    if drawn:find('data-gt-from', 1, true) then out[#out + 1] = '[[Category:Pages with dated GameTable rows]]' end
     if spec.notes then
         for _, line in ipairs(spec.notes.problems(spec.name)) do out[#out + 1] = line end
     end

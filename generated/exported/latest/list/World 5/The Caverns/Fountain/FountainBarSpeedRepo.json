@@ -1,0 +1,4 @@
+[
+  {"fact": "fountain_rules", "rule": "FountainBar_Speed", "row": "1", "value": 1},
+  {"fact": "fountain_rules", "rule": "FountainBar_Speed", "row": "2", "value": 1}
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "exp": {
+      "fact": "ore_munch_rules",
+      "rule": "ExpReq",
+      "arguments": [0, 0],
+      "bound": {}
+    }
+  }
+]

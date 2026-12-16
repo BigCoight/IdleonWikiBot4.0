@@ -3598,7 +3598,7 @@
         "per": 8
        },
        "wave": 5,
-       "stacks": "Multiplicative; Multiplicative (Gaming Bits)"
+       "stacks": "Multiplicative (Gaming Bits)"
       },
       {
        "bonus": "+{% Chance|for Bravery|Opals",
@@ -8462,6 +8462,2770 @@
   "values": {
    "key": "key",
    "values": {
+    "grids": {
+     "wellOpals": [
+      {
+       "at": 1,
+       "values": [
+        1
+       ]
+      },
+      {
+       "at": 2,
+       "values": [
+        6
+       ]
+      },
+      {
+       "at": 3,
+       "values": [
+        60
+       ]
+      },
+      {
+       "at": 4,
+       "values": [
+        1042
+       ]
+      },
+      {
+       "at": 5,
+       "values": [
+        6708
+       ]
+      },
+      {
+       "at": 6,
+       "values": [
+        41984
+       ]
+      },
+      {
+       "at": 7,
+       "values": [
+        261255
+       ]
+      },
+      {
+       "at": 8,
+       "values": [
+        1636829
+       ]
+      },
+      {
+       "at": 9,
+       "values": [
+        10402498
+       ]
+      },
+      {
+       "at": 10,
+       "values": [
+        67375280
+       ]
+      },
+      {
+       "at": 11,
+       "values": [
+        446063238
+       ]
+      },
+      {
+       "at": 12,
+       "values": [
+        3024599296
+       ]
+      },
+      {
+       "at": 13,
+       "values": [
+        21030658443
+       ]
+      },
+      {
+       "at": 14,
+       "values": [
+        150066022596
+       ]
+      },
+      {
+       "at": 15,
+       "values": [
+        1099367822342
+       ]
+      },
+      {
+       "at": 16,
+       "values": [
+        8270263671875
+       ]
+      },
+      {
+       "at": 17,
+       "values": [
+        63888494881079
+       ]
+      },
+      {
+       "at": 18,
+       "values": [
+        506770377338174
+       ]
+      }
+     ],
+     "houndOpals": [
+      {
+       "at": 1,
+       "values": [
+        1800
+       ]
+      },
+      {
+       "at": 2,
+       "values": [
+        3258
+       ]
+      },
+      {
+       "at": 3,
+       "values": [
+        5778
+       ]
+      },
+      {
+       "at": 4,
+       "values": [
+        10085
+       ]
+      },
+      {
+       "at": 5,
+       "values": [
+        17375
+       ]
+      },
+      {
+       "at": 6,
+       "values": [
+        29616
+       ]
+      },
+      {
+       "at": 7,
+       "values": [
+        50028
+       ]
+      },
+      {
+       "at": 8,
+       "values": [
+        83858
+       ]
+      },
+      {
+       "at": 9,
+       "values": [
+        139626
+       ]
+      },
+      {
+       "at": 10,
+       "values": [
+        231121
+       ]
+      },
+      {
+       "at": 11,
+       "values": [
+        380589
+       ]
+      },
+      {
+       "at": 12,
+       "values": [
+        623820
+       ]
+      },
+      {
+       "at": 13,
+       "values": [
+        1018249
+       ]
+      },
+      {
+       "at": 14,
+       "values": [
+        1655823
+       ]
+      },
+      {
+       "at": 15,
+       "values": [
+        2683414
+       ]
+      },
+      {
+       "at": 16,
+       "values": [
+        4335150
+       ]
+      },
+      {
+       "at": 17,
+       "values": [
+        6983532
+       ]
+      },
+      {
+       "at": 18,
+       "values": [
+        11220155
+       ]
+      },
+      {
+       "at": 19,
+       "values": [
+        17982988
+       ]
+      },
+      {
+       "at": 20,
+       "values": [
+        28756820
+       ]
+      },
+      {
+       "at": 21,
+       "values": [
+        45888543
+       ]
+      },
+      {
+       "at": 22,
+       "values": [
+        73082492
+       ]
+      },
+      {
+       "at": 23,
+       "values": [
+        116177820
+       ]
+      },
+      {
+       "at": 24,
+       "values": [
+        184367197
+       ]
+      },
+      {
+       "at": 25,
+       "values": [
+        292105515
+       ]
+      },
+      {
+       "at": 26,
+       "values": [
+        462096380
+       ]
+      },
+      {
+       "at": 27,
+       "values": [
+        729960773
+       ]
+      },
+      {
+       "at": 28,
+       "values": [
+        1151529028
+       ]
+      },
+      {
+       "at": 29,
+       "values": [
+        1814220688
+       ]
+      },
+      {
+       "at": 30,
+       "values": [
+        2854789770
+       ]
+      },
+      {
+       "at": 31,
+       "values": [
+        4486974786
+       ]
+      },
+      {
+       "at": 32,
+       "values": [
+        7044550414
+       ]
+      },
+      {
+       "at": 33,
+       "values": [
+        11048312531
+       ]
+      },
+      {
+       "at": 34,
+       "values": [
+        17310230997
+       ]
+      },
+      {
+       "at": 35,
+       "values": [
+        27095287549
+       ]
+      },
+      {
+       "at": 36,
+       "values": [
+        42372789536
+       ]
+      },
+      {
+       "at": 37,
+       "values": [
+        66206391568
+       ]
+      },
+      {
+       "at": 38,
+       "values": [
+        103359028166
+       ]
+      },
+      {
+       "at": 39,
+       "values": [
+        161230648349
+       ]
+      },
+      {
+       "at": 40,
+       "values": [
+        251311048990
+       ]
+      },
+      {
+       "at": 41,
+       "values": [
+        391429564161
+       ]
+      },
+      {
+       "at": 42,
+       "values": [
+        609236896219
+       ]
+      },
+      {
+       "at": 43,
+       "values": [
+        947591265240
+       ]
+      },
+      {
+       "at": 44,
+       "values": [
+        1472886423145
+       ]
+      },
+      {
+       "at": 45,
+       "values": [
+        2287922388521
+       ]
+      },
+      {
+       "at": 46,
+       "values": [
+        3551787912303
+       ]
+      },
+      {
+       "at": 47,
+       "values": [
+        5510561160961
+       ]
+      },
+      {
+       "at": 48,
+       "values": [
+        8544694877535
+       ]
+      },
+      {
+       "at": 49,
+       "values": [
+        13242123316445
+       ]
+      },
+      {
+       "at": 50,
+       "values": [
+        20511008418886
+       ]
+      }
+     ],
+     "braveryWaves": [
+      {
+       "at": 1,
+       "values": [
+        10
+       ]
+      },
+      {
+       "at": 2,
+       "values": [
+        33
+       ]
+      },
+      {
+       "at": 3,
+       "values": [
+        68
+       ]
+      },
+      {
+       "at": 4,
+       "values": [
+        121
+       ]
+      },
+      {
+       "at": 5,
+       "values": [
+        200
+       ]
+      },
+      {
+       "at": 6,
+       "values": [
+        316
+       ]
+      },
+      {
+       "at": 7,
+       "values": [
+        483
+       ]
+      },
+      {
+       "at": 8,
+       "values": [
+        722
+       ]
+      },
+      {
+       "at": 9,
+       "values": [
+        1060
+       ]
+      },
+      {
+       "at": 10,
+       "values": [
+        1538
+       ]
+      },
+      {
+       "at": 11,
+       "values": [
+        2206
+       ]
+      },
+      {
+       "at": 12,
+       "values": [
+        3136
+       ]
+      },
+      {
+       "at": 13,
+       "values": [
+        4427
+       ]
+      },
+      {
+       "at": 14,
+       "values": [
+        6209
+       ]
+      },
+      {
+       "at": 15,
+       "values": [
+        8662
+       ]
+      },
+      {
+       "at": 16,
+       "values": [
+        12029
+       ]
+      },
+      {
+       "at": 17,
+       "values": [
+        16635
+       ]
+      },
+      {
+       "at": 18,
+       "values": [
+        22924
+       ]
+      },
+      {
+       "at": 19,
+       "values": [
+        31488
+       ]
+      },
+      {
+       "at": 20,
+       "values": [
+        43127
+       ]
+      },
+      {
+       "at": 21,
+       "values": [
+        58915
+       ]
+      },
+      {
+       "at": 22,
+       "values": [
+        80296
+       ]
+      },
+      {
+       "at": 23,
+       "values": [
+        109203
+       ]
+      },
+      {
+       "at": 24,
+       "values": [
+        148226
+       ]
+      },
+      {
+       "at": 25,
+       "values": [
+        200836
+       ]
+      },
+      {
+       "at": 26,
+       "values": [
+        271672
+       ]
+      },
+      {
+       "at": 27,
+       "values": [
+        366933
+       ]
+      },
+      {
+       "at": 28,
+       "values": [
+        494901
+       ]
+      },
+      {
+       "at": 29,
+       "values": [
+        666626
+       ]
+      },
+      {
+       "at": 30,
+       "values": [
+        896845
+       ]
+      },
+      {
+       "at": 31,
+       "values": [
+        1205198
+       ]
+      },
+      {
+       "at": 32,
+       "values": [
+        1617847
+       ]
+      },
+      {
+       "at": 33,
+       "values": [
+        2169618
+       ]
+      },
+      {
+       "at": 34,
+       "values": [
+        2906846
+       ]
+      },
+      {
+       "at": 35,
+       "values": [
+        3891144
+       ]
+      },
+      {
+       "at": 36,
+       "values": [
+        5204405
+       ]
+      },
+      {
+       "at": 37,
+       "values": [
+        6955420
+       ]
+      },
+      {
+       "at": 38,
+       "values": [
+        9288648
+       ]
+      },
+      {
+       "at": 39,
+       "values": [
+        12395823
+       ]
+      },
+      {
+       "at": 40,
+       "values": [
+        16531327
+       ]
+      },
+      {
+       "at": 41,
+       "values": [
+        22032508
+       ]
+      },
+      {
+       "at": 42,
+       "values": [
+        29346578
+       ]
+      },
+      {
+       "at": 43,
+       "values": [
+        39066164
+       ]
+      },
+      {
+       "at": 44,
+       "values": [
+        51976311
+       ]
+      },
+      {
+       "at": 45,
+       "values": [
+        69116590
+       ]
+      },
+      {
+       "at": 46,
+       "values": [
+        91863169
+       ]
+      },
+      {
+       "at": 47,
+       "values": [
+        122037203
+       ]
+      },
+      {
+       "at": 48,
+       "values": [
+        162047972
+       ]
+      },
+      {
+       "at": 49,
+       "values": [
+        215081854
+       ]
+      },
+      {
+       "at": 50,
+       "values": [
+        285351747
+       ]
+      },
+      {
+       "at": 51,
+       "values": [
+        378426209
+       ]
+      },
+      {
+       "at": 52,
+       "values": [
+        501663692
+       ]
+      },
+      {
+       "at": 53,
+       "values": [
+        664785306
+       ]
+      },
+      {
+       "at": 54,
+       "values": [
+        880630155
+       ]
+      },
+      {
+       "at": 55,
+       "values": [
+        1166151236
+       ]
+      },
+      {
+       "at": 56,
+       "values": [
+        1543728252
+       ]
+      },
+      {
+       "at": 57,
+       "values": [
+        2042897867
+       ]
+      },
+      {
+       "at": 58,
+       "values": [
+        2702633707
+       ]
+      },
+      {
+       "at": 59,
+       "values": [
+        3574350244
+       ]
+      },
+      {
+       "at": 60,
+       "values": [
+        4725859669
+       ]
+      },
+      {
+       "at": 61,
+       "values": [
+        6246583227
+       ]
+      },
+      {
+       "at": 62,
+       "values": [
+        8254413550
+       ]
+      },
+      {
+       "at": 63,
+       "values": [
+        10904749577
+       ]
+      },
+      {
+       "at": 64,
+       "values": [
+        14402389999
+       ]
+      },
+      {
+       "at": 65,
+       "values": [
+        19017187214
+       ]
+      },
+      {
+       "at": 66,
+       "values": [
+        25104647657
+       ]
+      },
+      {
+       "at": 67,
+       "values": [
+        33133037517
+       ]
+      },
+      {
+       "at": 68,
+       "values": [
+        43719043003
+       ]
+      },
+      {
+       "at": 69,
+       "values": [
+        57674678405
+       ]
+      },
+      {
+       "at": 70,
+       "values": [
+        76068981179
+       ]
+      },
+      {
+       "at": 71,
+       "values": [
+        100309144559
+       ]
+      },
+      {
+       "at": 72,
+       "values": [
+        132247197661
+       ]
+      },
+      {
+       "at": 73,
+       "values": [
+        174320259615
+       ]
+      },
+      {
+       "at": 74,
+       "values": [
+        229734910951
+       ]
+      },
+      {
+       "at": 75,
+       "values": [
+        302709529724
+       ]
+      },
+      {
+       "at": 76,
+       "values": [
+        398792777775
+       ]
+      },
+      {
+       "at": 77,
+       "values": [
+        525282116981
+       ]
+      },
+      {
+       "at": 78,
+       "values": [
+        691773709711
+       ]
+      },
+      {
+       "at": 79,
+       "values": [
+        910884867551
+       ]
+      },
+      {
+       "at": 80,
+       "values": [
+        1199203086220
+       ]
+      },
+      {
+       "at": 81,
+       "values": [
+        1578532598012
+       ]
+      },
+      {
+       "at": 82,
+       "values": [
+        2077531539119
+       ]
+      },
+      {
+       "at": 83,
+       "values": [
+        2733861911070
+       ]
+      },
+      {
+       "at": 84,
+       "values": [
+        3597012667669
+       ]
+      },
+      {
+       "at": 85,
+       "values": [
+        4732006306233
+       ]
+      },
+      {
+       "at": 86,
+       "values": [
+        6224264987844
+       ]
+      },
+      {
+       "at": 87,
+       "values": [
+        8185998310861
+       ]
+      },
+      {
+       "at": 88,
+       "values": [
+        10764587778782
+       ]
+      },
+      {
+       "at": 89,
+       "values": [
+        14153591079478
+       ]
+      },
+      {
+       "at": 90,
+       "values": [
+        18607183460502
+       ]
+      },
+      {
+       "at": 91,
+       "values": [
+        24459108072987
+       ]
+      },
+      {
+       "at": 92,
+       "values": [
+        32147540941518
+       ]
+      },
+      {
+       "at": 93,
+       "values": [
+        42247713804599
+       ]
+      },
+      {
+       "at": 94,
+       "values": [
+        55514711700791
+       ]
+      },
+      {
+       "at": 95,
+       "values": [
+        72939614092285
+       ]
+      },
+      {
+       "at": 96,
+       "values": [
+        95823133865604
+       ]
+      },
+      {
+       "at": 97,
+       "values": [
+        125872200234609
+       ]
+      },
+      {
+       "at": 98,
+       "values": [
+        165326624377113
+       ]
+      },
+      {
+       "at": 99,
+       "values": [
+        217125204984003
+       ]
+      },
+      {
+       "at": 100,
+       "values": [
+        285123537761088
+       ]
+      }
+     ],
+     "bellPings": [
+      {
+       "at": 0,
+       "values": [
+        10
+       ]
+      },
+      {
+       "at": 1,
+       "values": [
+        36
+       ]
+      },
+      {
+       "at": 2,
+       "values": [
+        109
+       ]
+      },
+      {
+       "at": 3,
+       "values": [
+        297
+       ]
+      },
+      {
+       "at": 4,
+       "values": [
+        769
+       ]
+      },
+      {
+       "at": 5,
+       "values": [
+        1902
+       ]
+      },
+      {
+       "at": 6,
+       "values": [
+        4543
+       ]
+      },
+      {
+       "at": 7,
+       "values": [
+        10537
+       ]
+      },
+      {
+       "at": 8,
+       "values": [
+        23839
+       ]
+      },
+      {
+       "at": 9,
+       "values": [
+        52800
+       ]
+      },
+      {
+       "at": 10,
+       "values": [
+        114821
+       ]
+      },
+      {
+       "at": 11,
+       "values": [
+        245762
+       ]
+      },
+      {
+       "at": 12,
+       "values": [
+        518788
+       ]
+      },
+      {
+       "at": 13,
+       "values": [
+        1081863
+       ]
+      },
+      {
+       "at": 14,
+       "values": [
+        2231890
+       ]
+      },
+      {
+       "at": 15,
+       "values": [
+        4560440
+       ]
+      },
+      {
+       "at": 16,
+       "values": [
+        9238747
+       ]
+      },
+      {
+       "at": 17,
+       "values": [
+        18572364
+       ]
+      },
+      {
+       "at": 18,
+       "values": [
+        37075970
+       ]
+      },
+      {
+       "at": 19,
+       "values": [
+        73547756
+       ]
+      },
+      {
+       "at": 20,
+       "values": [
+        145058148
+       ]
+      },
+      {
+       "at": 21,
+       "values": [
+        284593237
+       ]
+      },
+      {
+       "at": 22,
+       "values": [
+        555654821
+       ]
+      },
+      {
+       "at": 23,
+       "values": [
+        1080065759
+       ]
+      },
+      {
+       "at": 24,
+       "values": [
+        2090777544
+       ]
+      },
+      {
+       "at": 25,
+       "values": [
+        4031901281
+       ]
+      },
+      {
+       "at": 26,
+       "values": [
+        7747730190
+       ]
+      },
+      {
+       "at": 27,
+       "values": [
+        14839106008
+       ]
+      },
+      {
+       "at": 28,
+       "values": [
+        28333831775
+       ]
+      },
+      {
+       "at": 29,
+       "values": [
+        53945316627
+       ]
+      }
+     ],
+     "gloomieOpals": [
+      {
+       "at": 0,
+       "values": [
+        5000,
+        100000000000
+       ]
+      },
+      {
+       "at": 1,
+       "values": [
+        17000,
+        750000000000
+       ]
+      },
+      {
+       "at": 2,
+       "values": [
+        57800,
+        5625000000000
+       ]
+      },
+      {
+       "at": 3,
+       "values": [
+        196520,
+        42187500000000
+       ]
+      },
+      {
+       "at": 4,
+       "values": [
+        668168,
+        316406250000000
+       ]
+      },
+      {
+       "at": 5,
+       "values": [
+        2271771,
+        2373046875000000
+       ]
+      },
+      {
+       "at": 6,
+       "values": [
+        7724022,
+        17797851562500000
+       ]
+      },
+      {
+       "at": 7,
+       "values": [
+        26261675,
+        133483886718750000
+       ]
+      },
+      {
+       "at": 8,
+       "values": [
+        89289695,
+        1001129150390625024
+       ]
+      },
+      {
+       "at": 9,
+       "values": [
+        303584964,
+        7508468627929687040
+       ]
+      },
+      {
+       "at": 10,
+       "values": [
+        1032188877,
+        56313514709472657408
+       ]
+      },
+      {
+       "at": 11,
+       "values": [
+        3509442182,
+        422351360321044938752
+       ]
+      },
+      {
+       "at": 12,
+       "values": [
+        11932103418,
+        3167635202407836680192
+       ]
+      },
+      {
+       "at": 13,
+       "values": [
+        40569151623,
+        23757264018058776674304
+       ]
+      },
+      {
+       "at": 14,
+       "values": [
+        137935115517,
+        178179480135440814571520
+       ]
+      },
+      {
+       "at": 15,
+       "values": [
+        468979392759,
+        1336346101015806243504128
+       ]
+      },
+      {
+       "at": 16,
+       "values": [
+        1594529935382,
+        10022595757618547363151872
+       ]
+      },
+      {
+       "at": 17,
+       "values": [
+        5421401780298,
+        75169468182139099854929920
+       ]
+      },
+      {
+       "at": 18,
+       "values": [
+        18432766053014,
+        563771011366043231732105216
+       ]
+      },
+      {
+       "at": 19,
+       "values": [
+        62671404580248,
+        4228282585245324031832358912
+       ]
+      },
+      {
+       "at": 20,
+       "values": [
+        213082775572844,
+        31712119389339931338254319616
+       ]
+      }
+     ]
+    },
+    "majiks": [
+     [
+      {
+       "name": "Monumental Vibes",
+       "perLevel": 25,
+       "maxLevel": 4,
+       "description": "All of your Monument Bonuses are }x higher! 9 out of 10 monument enjoyers recommend this bonus!"
+      },
+      {
+       "name": "String is Strung",
+       "perLevel": 1,
+       "maxLevel": 5,
+       "description": "Adds { more string to your harp, cluck it with pride! Err, pluck it. I'm not a chicken that was just a typo!!"
+      },
+      {
+       "name": "Wishy Washy",
+       "perLevel": 30,
+       "maxLevel": 3,
+       "description": "+{% chance to get an additional Wish every day at the Lamp!"
+      },
+      {
+       "name": "Rupies Everywhere",
+       "perLevel": 35,
+       "maxLevel": 5,
+       "description": "Increases the chance for jars to have multiple rupies by +{%"
+      },
+      {
+       "name": "Profoun-tain",
+       "perLevel": 1,
+       "maxLevel": 5,
+       "description": "Each level gives +1 Max Coin Stack size, 1.25x all coins value, and 1.10x Marble rate for The Fountain cave!"
+      }
+     ],
+     [
+      {
+       "name": "Opal Enthusiasm",
+       "perLevel": 30,
+       "maxLevel": 5,
+       "description": "Every 10th opal invested in a villager boosts their own exp gain by +{%"
+      },
+      {
+       "name": "Contented Creator",
+       "perLevel": 1,
+       "maxLevel": 4,
+       "description": "+{% villager exp gain per schematic created. @ Total Bonus: + %"
+      },
+      {
+       "name": "Cosmo, Enhance!",
+       "perLevel": 10,
+       "maxLevel": 3,
+       "description": "You can now enhance conjuror bonuses! Also, uh, +{% villager exp gain, why not?"
+      },
+      {
+       "name": "Lengthmeister",
+       "perLevel": 25,
+       "maxLevel": 4,
+       "description": "All measurement bonuses are }x higher! Inchredible! Meterrific! Footastic! Yards!!!!"
+      },
+      {
+       "name": "Study All Nighter",
+       "perLevel": 20,
+       "maxLevel": 5,
+       "description": "+{% Study Rate for Bolaia!"
+      },
+      {
+       "name": "Equal Spread",
+       "perLevel": 2,
+       "maxLevel": 4,
+       "description": "+{% villager exp per 5 opals invested in the villager with the LEAST opals! @ Total Bonus: +$%"
+      }
+     ],
+     [
+      {
+       "name": "Pocket Divinity",
+       "perLevel": 1,
+       "maxLevel": 2,
+       "description": "Get the link bonuses from this god: @ Y @ Z"
+      },
+      {
+       "name": "Beeg Beeg Forge",
+       "perLevel": 2,
+       "maxLevel": 5,
+       "description": "Increase the forge capacity by {x",
+       "compounds": 3
+      },
+      {
+       "name": "Resource Bursting",
+       "perLevel": 100,
+       "maxLevel": 3,
+       "description": "Increase the max Multi-Ore by {% but not just for ore... for ALL resources! Multi-fish, Multi-everything!"
+      },
+      {
+       "name": "Voter Integrity",
+       "perLevel": 6,
+       "maxLevel": 5,
+       "description": "Get +{% Ballot Box bonus multiplier! This way you can be even MORE emotionally invested in the vote outcome!"
+      },
+      {
+       "name": "Weapon Relevancy",
+       "perLevel": 75,
+       "maxLevel": 4,
+       "description": "The effect Weapon Power has on DMG is {% higher."
+      },
+      {
+       "name": "Equinox Maxim",
+       "perLevel": 12,
+       "maxLevel": 5,
+       "description": "Increases the Equinox Bar Fill Rate by a multiplicative +{%"
+      }
+     ]
+    ],
+    "fountain": [
+     [
+      {
+       "index": 9,
+       "name": "Fountain Filling",
+       "currency": 30,
+       "baseCost": 1,
+       "costScaling": 1.1,
+       "costFormula": "(L + 1) * pow(1.1, L)",
+       "perLevel": 2,
+       "description": "Every time the fountain fills up, it creates a new coin. @ This will happen in $ @   @ From empty, it takes: @ # to fill",
+       "dollarNote": "The game shows what the fountain's bar needs here."
+      },
+      {
+       "index": 10,
+       "name": "Extra Space",
+       "currency": 30,
+       "baseCost": 5,
+       "costScaling": 20,
+       "costFormula": "5 * pow(20, L)",
+       "perLevel": 1,
+       "description": "Coins can appear in $ different areas on the ground. @ This means your current max coin capacity is # coins"
+      },
+      {
+       "index": 12,
+       "name": "Water Bender",
+       "currency": 30,
+       "baseCost": 10,
+       "costScaling": 1.3,
+       "costFormula": "10 * pow(1.3, L)",
+       "perLevel": 10,
+       "description": "The fountain fills up $x faster while you are actively standing in this cavern specifically. @",
+       "dollarCurve": {
+        "kind": "add",
+        "per": 0.1,
+        "base": 5
+       }
+      },
+      {
+       "index": 5,
+       "name": "Stackin' Silver",
+       "currency": 30,
+       "baseCost": 10,
+       "costScaling": 1.1,
+       "costFormula": "10 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Silver coins are worth }x more."
+      },
+      {
+       "index": 11,
+       "name": "Taller Stacks",
+       "currency": 31,
+       "baseCost": 25,
+       "costScaling": 4,
+       "costFormula": "25 * pow(4, L)",
+       "perLevel": 1,
+       "description": "Each area can stack up to $ coins, this upgrade increases it by +{. @ This means your current max coin capacity is # coins"
+      },
+      {
+       "index": 1,
+       "name": "Currency Booster I",
+       "currency": 32,
+       "baseCost": 1500,
+       "costScaling": 1.2,
+       "costFormula": "1500 * pow(1.2, L)",
+       "perLevel": 10,
+       "description": "All currencies are worth +{% more. @ Currencies are ALL money types here at the Fountain, from coins to dollars and more!"
+      },
+      {
+       "index": 19,
+       "name": "Mythril Transience",
+       "currency": 32,
+       "baseCost": 800,
+       "costScaling": 1.2,
+       "costFormula": "800 * pow(1.2, L)",
+       "perLevel": 1,
+       "description": "Bronze, silver, and gold coins are worth +{% more per POW 10 Mythril you have, over at The Well cavern. @ Total Bonus:$x",
+       "dollarNote": "The game shows the fountain's own save and screen figures here."
+      },
+      {
+       "index": 8,
+       "name": "Money Back Guarantee",
+       "currency": 31,
+       "baseCost": 25,
+       "costScaling": 1.15,
+       "costFormula": "25 * pow(1.15, L)",
+       "perLevel": 1,
+       "description": "Currency generated while at maximum capacity aren't wasted, and instead auto collected at $% of their value.",
+       "dollarCurve": {
+        "kind": "decay",
+        "x1": 50,
+        "x2": 100,
+        "base": 10
+       }
+      },
+      {
+       "index": 0,
+       "name": "Yellow Water",
+       "currency": 32,
+       "baseCost": 100000,
+       "costScaling": 1.1,
+       "costFormula": "100000 * pow(1.1, L)",
+       "perLevel": 1,
+       "description": "Unlock Yellow Water. Tap the Change Water button to toggle which water the Fountain is using. Also, }x Currency Value"
+      },
+      {
+       "index": 7,
+       "name": "Stackin' Dollars",
+       "currency": 32,
+       "baseCost": 25,
+       "costScaling": 1.1,
+       "costFormula": "25 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Dollar Bills are worth }x more."
+      },
+      {
+       "index": 4,
+       "name": "Dubloon Desires",
+       "currency": 32,
+       "baseCost": 1,
+       "costScaling": 1.13,
+       "costFormula": "(L + 1) * pow(1.13, L)",
+       "perLevel": 1,
+       "description": "You can now find Golden Coins. @ All golden coins you find have a base value of $"
+      },
+      {
+       "index": 2,
+       "name": "Penny Lane",
+       "currency": 30,
+       "baseCost": 1,
+       "costScaling": 1.06,
+       "costFormula": "(L + 1) * pow(1.06, L)",
+       "perLevel": 1,
+       "description": "Increases the value of Bronze Coins. @ All bronze coins you find have a base value of $ @   @ Your total Currency multi: @ ^ @ (Affects value of all Fountain money)"
+      },
+      {
+       "index": 14,
+       "name": "Cosmological Boost",
+       "currency": 30,
+       "baseCost": 5,
+       "costScaling": 1.15,
+       "costFormula": "5 * pow(1.15, L)",
+       "perLevel": 1,
+       "description": "Cosmo the Villager gains }x more EXP than normal."
+      },
+      {
+       "index": 3,
+       "name": "Nickel and Diming",
+       "currency": 31,
+       "baseCost": 1,
+       "costScaling": 1.12,
+       "costFormula": "(L + 1) * pow(1.12, L)",
+       "perLevel": 1,
+       "description": "You can now find Silver Coins. @ All silver coins you find have a base value of $"
+      },
+      {
+       "index": 16,
+       "name": "Class EXP Boost",
+       "currency": 30,
+       "baseCost": 50,
+       "costScaling": 1.12,
+       "costFormula": "50 * pow(1.12, L)",
+       "perLevel": 1,
+       "description": "Boosts Class EXP gain by }x"
+      },
+      {
+       "index": 17,
+       "name": "Treasure Boost",
+       "currency": 31,
+       "baseCost": 100,
+       "costScaling": 1.2,
+       "costFormula": "100 * pow(1.2, L)",
+       "perLevel": 3,
+       "description": "All Sailing Chests you open contain }x more Treasure to upgrade your Boats with!"
+      },
+      {
+       "index": 15,
+       "name": "Golden Bucket Boost",
+       "currency": 31,
+       "baseCost": 25,
+       "costScaling": 1.1,
+       "costFormula": "25 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Your 1st bucket at The Well cavern is golden. Golden buckets have }x fill rate."
+      },
+      {
+       "index": 18,
+       "name": "Orion Boost",
+       "currency": 32,
+       "baseCost": 150,
+       "costScaling": 1.12,
+       "costFormula": "150 * pow(1.12, L)",
+       "perLevel": 5,
+       "description": "Permanently boost Feather Generation rate at Orion the Horned Owl by }x"
+      },
+      {
+       "index": 13,
+       "name": "Monumental Boost",
+       "currency": 32,
+       "baseCost": 250,
+       "costScaling": 2.5,
+       "costFormula": "250 * pow(2.5, L)",
+       "perLevel": 1,
+       "description": "All Bravery Monument bonuses are }x larger."
+      },
+      {
+       "index": 6,
+       "name": "Stackin' Gold",
+       "currency": 31,
+       "baseCost": 15,
+       "costScaling": 1.1,
+       "costFormula": "15 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Golden coins are worth }x more."
+      }
+     ],
+     [
+      {
+       "index": 10,
+       "name": "Marble Filling",
+       "currency": 32,
+       "baseCost": 50000,
+       "costScaling": 1.1,
+       "costFormula": "50000 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Adds a new fountain bar, which when filled creates $ marble. @ Spend these on upgrades to multiply their bonuses via Marbleization.",
+       "dollarCurve": {
+        "kind": "add",
+        "per": 5,
+        "base": 100
+       }
+      },
+      {
+       "index": 7,
+       "name": "Stackin' Monayy",
+       "currency": 35,
+       "baseCost": 250,
+       "costScaling": 1.1,
+       "costFormula": "250 * pow(1.1, L)",
+       "perLevel": 1,
+       "description": "Moolah Stacks are worth }x more."
+      },
+      {
+       "index": 0,
+       "name": "Green Water",
+       "currency": 35,
+       "baseCost": 1000000,
+       "costScaling": 1.1,
+       "costFormula": "1000000 * pow(1.1, L)",
+       "perLevel": 2,
+       "description": "Unlock Green Water. Also, }x Currency Value."
+      },
+      {
+       "index": 12,
+       "name": "Turn and Push",
+       "currency": 33,
+       "baseCost": 250,
+       "costScaling": 1.15,
+       "costFormula": "250 * pow(1.15, L)",
+       "perLevel": 10,
+       "description": "You can now click a currency at the top to IGNORE it, so it's never created. Click again to undo this at any time. @ Also, +{% all currency"
+      },
+      {
+       "index": 5,
+       "name": "Stackin' Creds",
+       "currency": 33,
+       "baseCost": 50,
+       "costScaling": 1.1,
+       "costFormula": "50 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Credit bills are worth }x more."
+      },
+      {
+       "index": 1,
+       "name": "Currency Booster II",
+       "currency": 35,
+       "baseCost": 10000,
+       "costScaling": 1.2,
+       "costFormula": "10000 * pow(1.2, L)",
+       "perLevel": 20,
+       "description": "All currencies are worth +{% more."
+      },
+      {
+       "index": 6,
+       "name": "Stackin' T-Bills",
+       "currency": 34,
+       "baseCost": 100,
+       "costScaling": 1.1,
+       "costFormula": "100 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Treasury bills are worth }x more."
+      },
+      {
+       "index": 8,
+       "name": "Royal Stacks",
+       "currency": 33,
+       "baseCost": 100,
+       "costScaling": 1.15,
+       "costFormula": "100 * pow(1.15, L)",
+       "perLevel": 1,
+       "description": "There's a 1 in $ chance for a currency stack to become 'royal' when the fountain fills. @ All coins in a royal stack are worth more.",
+       "dollarNote": "The game shows the fountain's royal chance here."
+      },
+      {
+       "index": 19,
+       "name": "Sharp Surrogate",
+       "currency": 35,
+       "baseCost": 10000,
+       "costScaling": 1.2,
+       "costFormula": "10000 * pow(1.2, L)",
+       "perLevel": 1,
+       "description": "Dollar, Credit, and Treasury bills are worth +{% more per POW 10 Sharp Notes you have, over at The Harp cavern. @ Total Bonus:$x",
+       "dollarNote": "The game shows the fountain's own save and screen figures here."
+      },
+      {
+       "index": 9,
+       "name": "Regal Riches",
+       "currency": 34,
+       "baseCost": 250,
+       "costScaling": 1.25,
+       "costFormula": "250 * pow(1.25, L)",
+       "perLevel": 10,
+       "description": "Royal stacks are worth $x more, to be specific.",
+       "dollarCurve": {
+        "kind": "add",
+        "per": 0.1,
+        "base": 5
+       }
+      },
+      {
+       "index": 4,
+       "name": "In Gov We Trust",
+       "currency": 35,
+       "baseCost": 1,
+       "costScaling": 1.15,
+       "costFormula": "(L + 1) * pow(1.15, L)",
+       "perLevel": 1,
+       "description": "You can now find Treasury Bills. @ All treasury bills you find have a base value of $"
+      },
+      {
+       "index": 11,
+       "name": "Greatest Desire",
+       "currency": 34,
+       "baseCost": 500,
+       "costScaling": 1.15,
+       "costFormula": "500 * pow(1.15, L)",
+       "perLevel": 5,
+       "description": "You can now click and HOLD on a currency at the top of the screen to DESIRE it, making them worth }x more when collected."
+      },
+      {
+       "index": 2,
+       "name": "Dolla Dolla Bills",
+       "currency": 33,
+       "baseCost": 1,
+       "costScaling": 1.13,
+       "costFormula": "(L + 1) * pow(1.13, L)",
+       "perLevel": 1,
+       "description": "You can now find Dollar Bills. @ All dollar bills you find have a base value of $"
+      },
+      {
+       "index": 14,
+       "name": "Skim Reading",
+       "currency": 33,
+       "baseCost": 25,
+       "costScaling": 1.2,
+       "costFormula": "25 * pow(1.2, L)",
+       "perLevel": 3,
+       "description": "Boost the Study Rate for Bolaia the Villager by }x"
+      },
+      {
+       "index": 3,
+       "name": "Credit Swisse",
+       "currency": 34,
+       "baseCost": 1,
+       "costScaling": 1.14,
+       "costFormula": "(L + 1) * pow(1.14, L)",
+       "perLevel": 1,
+       "description": "You can now find Credit Bills. @ All credit bills you find have a base value of $"
+      },
+      {
+       "index": 16,
+       "name": "Swingy O' Sword",
+       "currency": 33,
+       "baseCost": 100,
+       "costScaling": 1.13,
+       "costFormula": "100 * pow(1.13, L)",
+       "perLevel": 1,
+       "description": "Boosts Damage for all characters by }x"
+      },
+      {
+       "index": 17,
+       "name": "Summoneer",
+       "currency": 34,
+       "baseCost": 500,
+       "costScaling": 1.15,
+       "costFormula": "500 * pow(1.15, L)",
+       "perLevel": 3,
+       "description": "All Summoning Essence generation is }x greater than before"
+      },
+      {
+       "index": 15,
+       "name": "Fine Tuning",
+       "currency": 34,
+       "baseCost": 250,
+       "costScaling": 1.15,
+       "costFormula": "250 * pow(1.15, L)",
+       "perLevel": 2,
+       "description": "All your Harp Strings gain }x more exp than normal"
+      },
+      {
+       "index": 18,
+       "name": "Better Poppy",
+       "currency": 35,
+       "baseCost": 1500,
+       "costScaling": 1.1,
+       "costFormula": "1500 * pow(1.1, L)",
+       "perLevel": 5,
+       "description": "Permanently boost Fish Generation rate at Poppy the Kangaroo Mouse by }x"
+      },
+      {
+       "index": 13,
+       "name": "Judicial Boost",
+       "currency": 35,
+       "baseCost": 5000,
+       "costScaling": 2.5,
+       "costFormula": "5000 * pow(2.5, L)",
+       "perLevel": 1,
+       "description": "All Justice Monument bonuses are }x larger."
+      }
+     ],
+     [
+      {
+       "index": 12,
+       "name": "Rubber Ducky",
+       "currency": 35,
+       "baseCost": 10000000,
+       "costScaling": 10,
+       "costFormula": "10000000 * pow(10, L)",
+       "perLevel": 5,
+       "description": "Adds a new fountain bar, which when filled has a 1 in $ chance of giving +1 Rubber Ducky stack.",
+       "dollarNote": "The game shows the fountain's duck chance here."
+      },
+      {
+       "index": 4,
+       "name": "Rob Greane",
+       "currency": 38,
+       "baseCost": 100000,
+       "costScaling": 1.8,
+       "costFormula": "100000 * pow(1.8, L)",
+       "perLevel": 1,
+       "description": "You can now find Greane Stacks. @ All greane stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^",
+       "dollarNote": "The game shows the fountain's own save and screen figures here."
+      },
+      {
+       "index": 19,
+       "name": "Rupie Monie",
+       "currency": 37,
+       "baseCost": 1000000,
+       "costScaling": 2.5,
+       "costFormula": "1000000 * pow(2.5, L)",
+       "perLevel": 1,
+       "description": "Moolah, Shilling, and Greane stacks are worth +{% more per POW 10 basic Red Rupie you have, over at The Jar cavern."
+      },
+      {
+       "index": 8,
+       "name": "Luck fo' REAL",
+       "currency": 36,
+       "baseCost": 10000,
+       "costScaling": 1.5,
+       "costFormula": "10000 * pow(1.5, L)",
+       "perLevel": 1,
+       "description": "All currencies collected have a 1 in $ of being LUCKY, multiplying the value of that currency type forever! @ Each additional one is 4x rarer",
+       "dollarNote": "The game shows the fountain's lucky coin chance here."
+      },
+      {
+       "index": 5,
+       "name": "Stackin' Shillin",
+       "currency": 36,
+       "baseCost": 50000,
+       "costScaling": 1.3,
+       "costFormula": "50000 * pow(1.3, L)",
+       "perLevel": 1,
+       "description": "Shilling Stacks are worth }x more."
+      },
+      {
+       "index": 6,
+       "name": "Stackin' Gbacks",
+       "currency": 37,
+       "baseCost": 200000,
+       "costScaling": 1.5,
+       "costFormula": "200000 * pow(1.5, L)",
+       "perLevel": 1,
+       "description": "Greane Stacks are worth }x more."
+      },
+      {
+       "index": 1,
+       "name": "Currency Booster III",
+       "currency": 36,
+       "baseCost": 10000000,
+       "costScaling": 1.7,
+       "costFormula": "10000000 * pow(1.7, L)",
+       "perLevel": 30,
+       "description": "All currencies are worth +{% more."
+      },
+      {
+       "index": 0,
+       "name": "Red Water",
+       "currency": 38,
+       "baseCost": 1000000000,
+       "costScaling": 1.5,
+       "costFormula": "1000000000 * pow(1.5, L)",
+       "perLevel": 3,
+       "description": "Unlock Red Water... well, it will in the future. Also, }x Currency Value, at least THAT'S here in the present!"
+      },
+      {
+       "index": 3,
+       "name": "Shillin Grillin",
+       "currency": 37,
+       "baseCost": 20000,
+       "costScaling": 1.6,
+       "costFormula": "20000 * pow(1.6, L)",
+       "perLevel": 1,
+       "description": "You can now find Shilling Stacks. @ All shilling stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^",
+       "dollarNote": "The game shows the fountain's own save and screen figures here."
+      },
+      {
+       "index": 11,
+       "name": "Ducktactular",
+       "currency": 37,
+       "baseCost": 10000,
+       "costScaling": 1.5,
+       "costFormula": "10000 * pow(1.5, L)",
+       "perLevel": 1,
+       "description": "Your Rubber Duckies each boost the value of all coins you find by }x. @ Total Ducky Bonus: $x",
+       "dollarNote": "The game shows the fountain's duck multiplier here."
+      },
+      {
+       "index": 9,
+       "name": "Skilluck",
+       "currency": 38,
+       "baseCost": 350000,
+       "costScaling": 1.9,
+       "costFormula": "350000 * pow(1.9, L)",
+       "perLevel": 1,
+       "description": "Boosts bonus of each LUCKY coin to +$%. @ Also, you can see how many LUCKY coins of each type you have from the number of dots above them.",
+       "dollarCurve": {
+        "kind": "add",
+        "per": 1,
+        "base": 25
+       }
+      },
+      {
+       "index": 10,
+       "name": "Lucky Ducky",
+       "currency": 38,
+       "baseCost": 100000,
+       "costScaling": 1.7,
+       "costFormula": "100000 * pow(1.7, L)",
+       "perLevel": 1,
+       "description": "Boost Rubber Ducky chance and LUCKY coin chance by +{%"
+      },
+      {
+       "index": 2,
+       "name": "Moolahleluja",
+       "currency": 36,
+       "baseCost": 5000,
+       "costScaling": 1.4,
+       "costFormula": "5000 * pow(1.4, L)",
+       "perLevel": 1,
+       "description": "You can now find Moolah Stacks. @ All moolah stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^",
+       "dollarNote": "The game shows the fountain's own save and screen figures here."
+      },
+      {
+       "index": 14,
+       "name": "Minaus Costs",
+       "currency": 36,
+       "baseCost": 15000,
+       "costScaling": 8.5,
+       "costFormula": "15000 * pow(8.5, L)",
+       "perLevel": 1,
+       "description": "Minau the Villager's upgrades all are }x cheaper than before"
+      },
+      {
+       "index": 16,
+       "name": "Pen N Paper",
+       "currency": 36,
+       "baseCost": 50000,
+       "costScaling": 20,
+       "costFormula": "50000 * pow(20, L)",
+       "perLevel": 1,
+       "description": "Boosts Research EXP gain by }x"
+      },
+      {
+       "index": 18,
+       "name": "Bubba Forever",
+       "currency": 37,
+       "baseCost": 250000,
+       "costScaling": 5.4,
+       "costFormula": "250000 * pow(5.4, L)",
+       "perLevel": 2,
+       "description": "Permanently boost Meat Slice Production rate at Bubba the Seal by }x"
+      },
+      {
+       "index": 17,
+       "name": "Cook Maxxing",
+       "currency": 38,
+       "baseCost": 100000,
+       "costScaling": 6.2,
+       "costFormula": "100000 * pow(6.2, L)",
+       "perLevel": 1,
+       "description": "Boosts Cooking Mastery EXP gain by }x. Note that Cooking Mastery is unlocked at Rift 61."
+      },
+      {
+       "index": 15,
+       "name": "Enchanterest",
+       "currency": 37,
+       "baseCost": 25000,
+       "costScaling": 4,
+       "costFormula": "25000 * pow(4, L)",
+       "perLevel": 1,
+       "description": "Your Enchant chance over at The Jar cavern is }x larger than before"
+      },
+      {
+       "index": 13,
+       "name": "Wisdom Boost",
+       "currency": 37,
+       "baseCost": 10000,
+       "costScaling": 50,
+       "costFormula": "10000 * pow(50, L)",
+       "perLevel": 1,
+       "description": "All Wisdom Monument bonuses are }x larger."
+      },
+      {
+       "index": 7,
+       "name": "Stackin' Funds",
+       "currency": 38,
+       "baseCost": 1000000,
+       "costScaling": 1.7,
+       "costFormula": "1000000 * pow(1.7, L)",
+       "perLevel": 1,
+       "description": "Oldmoney Stacks are worth }x more."
+      }
+     ]
+    ],
+    "braveryLines": {
+     "foes": [
+      {
+       "foe": "DIRTY NAPKIN",
+       "line": "Eww gross who knows where that thing has been"
+      },
+      {
+       "foe": "LIL BABY SPIDER",
+       "line": "AAAHH KILL IT KILL IT"
+      },
+      {
+       "foe": "STRAW SCARECROW",
+       "line": "A truly intimidating and very much real enemy stood before me"
+      },
+      {
+       "foe": "DIM NIGHTLIGHT",
+       "line": "In darkness the monsters under the bed thrive"
+      },
+      {
+       "foe": "BEDTIME SHADOW",
+       "line": "AAAAAAAAAHHHH MONSTER"
+      },
+      {
+       "foe": "THE 1[ OF GERMS",
+       "line": "If the sanitizer couldn't get them what chance do I have"
+      },
+      {
+       "foe": "SLOW ESCORT NPC",
+       "line": "WHY CANT YOU MOVE FASTER YOU FIEND"
+      },
+      {
+       "foe": "MONDAYS",
+       "line": "You haven't stopped bothering me since first grade"
+      },
+      {
+       "foe": "BROCCOLINI",
+       "line": "Terrible taste and pretentious name, I HATE YOU"
+      },
+      {
+       "foe": "POP SONG",
+       "line": "I don't care how many people like it, it sucks!!!"
+      },
+      {
+       "foe": "DOLL TOY",
+       "line": "The lamest of all toys, action figure gang for life!"
+      },
+      {
+       "foe": "INSIDE OUT SOCK",
+       "line": "I nearly lost my mind fixing you every day"
+      },
+      {
+       "foe": "MILKLESS CEREAL",
+       "line": "Truly a horrendous sight to behold on weekend morning"
+      },
+      {
+       "foe": "EXCESS CALORIES",
+       "line": "Why must you take such a hideous form upon my body?"
+      },
+      {
+       "foe": "SLIGHTLY SHORT LEG",
+       "line": "You FIEND, you ALWAYS make the chair wobble uncontrolably"
+      },
+      {
+       "foe": "MUMBLE RAPPER",
+       "line": "What are you even SAYING???"
+      },
+      {
+       "foe": "VENTRILAKWIST",
+       "line": "Speaking without moving your mouth should be illegal"
+      },
+      {
+       "foe": "SPELLING TEST RESULT",
+       "line": "An F? Noooooooo!"
+      },
+      {
+       "foe": "AIRPLANE BABY",
+       "line": "SHUT UP SHUT UPPPPPP"
+      },
+      {
+       "foe": "SPECIFIC CROW",
+       "line": "Grrr, the one that stole my food Sunday March 11th 2007..."
+      },
+      {
+       "foe": "CLOWN",
+       "line": "Huh? I wasn't afraid of clowns, I loved clowns!"
+      },
+      {
+       "foe": "ABSENCE OF CLOWNS",
+       "line": "NOOOOOOOOOOOOOOOOoooooo!"
+      },
+      {
+       "foe": "DISCORD CHAT FLEX",
+       "line": "Terrible, just terrible..."
+      },
+      {
+       "foe": "VIDEO GAMES",
+       "line": "The worst media form! You poison our youth!"
+      },
+      {
+       "foe": ";] BORED GAMER 1",
+       "line": "It's been a while since the last update, they have formed an army"
+      }
+     ],
+     "defeat": [
+      "So you as well have an undying lust for battle, I wish you could've fought with me in my final hour...",
+      "Fighting to the bitter end, we really did make the best of this test known as life...",
+      "A weaker gamer would have run at some point, but I'm glad to know at least you would've stayed with me!",
+      "... and when the dust settled there were no bonuses kept, just an everlasting idea of bravery.",
+      "I always said I'd rather live by what I live by than die when I'm fine",
+      "So there you have it, that's the story! I tried so hard, and got so far, but, well you know how it ended...",
+      "Ah don't feel too bad for me! I'm a master mental gymnast, I already see the loss as a win!",
+      "I... lost? I guess I only thought about the good times, I forgot that's how it ended...",
+      "Wait no no, that's not how it went... I must have been thinking about a friend, I would never have lost like that!",
+      "Well, that's my story! Standing up against true evil with honor, bonuses be darned!"
+     ],
+     "fled": [
+      "Maybe when I was younger, before I came to understand the virtue of bravery...",
+      "You really think running was an option? To abandon the fight, all for a few bonuses?",
+      "Huh, well uh, I never actually considered running away... probably why I have a monument and you don't!",
+      "No no, that's not how MY story ended, but I suppose everyone has their own story to tell...",
+      "Well that's not how MY story ended, but I suppose everyone has their own story to tell...",
+      "No wonder I was left to fend for myself, everyone always thinks to run in the face of trouble...",
+      "Ah, you didn't think I'd want to risk it eh? Even just one more fight?",
+      "All the bonuses in the world wouldn't have convinced me of running!",
+      "The bonuses may be comforting now, but I wouldn't be able to live with a guilty conscience...",
+      "Run away? Bah, just the thought... maybe next time you'll stand by me 'till the end!",
+      "I would never run, but go ahead and keep your crummy bonuses... they're worthless compared to the glory of battle!",
+      "I'm not surprised your mind thinks to flee... you weren't the only one who left me to perish!",
+      "Ugh, It's always about bonuses these days... no one is in it for the glory like me!",
+      "No wonder I had to fight alone, all you gamers think about is running away!",
+      "I think I had one more fight in me, but that's a story for a different day...",
+      "I think I had one more fight in me, but that's a story for a different day...",
+      "I couldn't disagree more, but I know bonuses mean so much to so many...",
+      "You would rather I run than be brave? I mean yea, you get to keep all those bonuses forever... but still!",
+      "You would rather I run than be brave? I mean yea, you get to keep all those bonuses forever... but still!",
+      "You would rather I run than be brave? I mean yea, you get to keep all those bonuses forever... but still!"
+     ]
+    },
+    "justiceEndings": {
+     "none": "So uh... I guess I should've saved at least SOMETHING for retirement eh? Maybe next time...",
+     "chests": "Well that was stressful! It wasn't an easy life I had, but it was the one I chose... so at least I can rest easy knowing it was MY life!"
+    },
+    "harp": {
+     "strings": [
+      {
+       "string": 0,
+       "strum": "Creates { of the note you're tuned to!",
+       "bonus": "+}% Harp Note Gain",
+       "perLevel": 10,
+       "made": true
+      },
+      {
+       "string": 1,
+       "strum": "Has a {% chance of finding an opal!",
+       "bonus": "|x Harp Note Gain",
+       "perLevel": 6,
+       "made": true
+      },
+      {
+       "string": 2,
+       "strum": "Doesn't do anything... but its LV bonus is freakin' epic!",
+       "bonus": "|x Harp Power/hr",
+       "perLevel": 5,
+       "made": true
+      },
+      {
+       "string": 3,
+       "strum": "Creates { of the tune, and notes next to the tune!",
+       "bonus": "+}% Harp Note Gain",
+       "perLevel": 13,
+       "made": true
+      },
+      {
+       "string": 4,
+       "strum": "Gives { EXP to all string types!",
+       "bonus": "+}% String EXP Gain!",
+       "perLevel": 20,
+       "made": true
+      },
+      {
+       "string": 5,
+       "strum": "Creates { of every note you know!",
+       "bonus": "+}% Harp Note Gain",
+       "perLevel": 18,
+       "made": true
+      },
+      {
+       "string": 6,
+       "strum": "AijowfWE wjioaef, jopfweaj waf gtojigr joifs!",
+       "bonus": "+}% omefw jiowef",
+       "perLevel": 0,
+       "made": false
+      }
+     ],
+     "notes": [
+      {
+       "note": 0,
+       "cost": null
+      },
+      {
+       "note": 1,
+       "cost": 150
+      },
+      {
+       "note": 2,
+       "cost": 1909.19
+      },
+      {
+       "note": 3,
+       "cost": 15783.31
+      },
+      {
+       "note": 4,
+       "cost": 109350
+      },
+      {
+       "note": 5,
+       "cost": 687695.72
+      },
+      {
+       "note": 6,
+       "cost": 4067997.74
+      },
+      {
+       "note": 7,
+       "cost": 23068183.73
+      },
+      {
+       "note": 8,
+       "cost": 126827618.03
+      },
+      {
+       "note": 9,
+       "cost": 681012578.32
+      }
+     ],
+     "rules": {
+      "divisor": 4,
+      "opalBase": 0.2
+     }
+    },
+    "jars": {
+     "jars": [
+      {
+       "jar": 0,
+       "bonus": "Contains a random basic rupie",
+       "cost": null
+      },
+      {
+       "jar": 1,
+       "bonus": "Has a {% chance to contain an Opal",
+       "cost": 50
+      },
+      {
+       "jar": 2,
+       "bonus": "Has a {% chance to contain a new collectible",
+       "cost": 679
+      },
+      {
+       "jar": 3,
+       "bonus": "Contains a random decent rupie",
+       "cost": 5986
+      },
+      {
+       "jar": 4,
+       "bonus": "Has a {% chance to enchant a collectible doubling its bonus",
+       "cost": 44237
+      },
+      {
+       "jar": 5,
+       "bonus": "Contains a white rupee",
+       "cost": 296749
+      },
+      {
+       "jar": 6,
+       "bonus": "Contains a random elegant rupie",
+       "cost": 1872419
+      },
+      {
+       "jar": 7,
+       "bonus": "Doubles the amount of rupies from the next jar opened",
+       "cost": 11325685
+      },
+      {
+       "jar": 8,
+       "bonus": "Contains a dark rupie",
+       "cost": 66419201
+      },
+      {
+       "jar": 9,
+       "bonus": "Contains the one and only master rupie",
+       "cost": 380420286
+      }
+     ],
+     "collectibles": [
+      {
+       "collectible": 0,
+       "name": "ABNORMAL RUPIE",
+       "value": 20,
+       "bonus": "Rupies found are worth +{% more. @ Current Rupie Value:$",
+       "page": 1
+      },
+      {
+       "collectible": 1,
+       "name": "SAPPHIRE DROPLET",
+       "value": 10,
+       "bonus": "Jar production rate is +{% faster.",
+       "page": 1
+      },
+      {
+       "collectible": 2,
+       "name": "EFFERVESCENT DIAMOND",
+       "value": 20,
+       "bonus": "}x higher chance to find Opals in Tall Jars.",
+       "page": 1
+      },
+      {
+       "collectible": 3,
+       "name": "TORTOLE ROCK",
+       "value": 25,
+       "bonus": "All rupies found are worth a whopping }x more!",
+       "page": 1
+      },
+      {
+       "collectible": 4,
+       "name": "NATURAL PEARL",
+       "value": 15,
+       "bonus": "All villagers gain +{% more EXP.",
+       "page": 1
+      },
+      {
+       "collectible": 5,
+       "name": "AMETHYST HEARTSTONE",
+       "value": 10,
+       "bonus": "All skilling caverns require {% less Resources to get opals!",
+       "page": 1
+      },
+      {
+       "collectible": 6,
+       "name": "AMBER SQUARE",
+       "value": 25,
+       "bonus": "Rupies found are worth +{% more.",
+       "page": 1
+      },
+      {
+       "collectible": 7,
+       "name": "VERDANT THORNS",
+       "value": 25,
+       "bonus": "}x higher chance to find new Collectibles.",
+       "page": 1
+      },
+      {
+       "collectible": 8,
+       "name": "VIOLENT VIOLETS",
+       "value": 20,
+       "bonus": "All buckets get }x Bucket Fill Rate!",
+       "page": 1
+      },
+      {
+       "collectible": 9,
+       "name": "BLUE FABERGE EGG",
+       "value": 15,
+       "bonus": "}x higher chance to enchant a Collectible",
+       "page": 1
+      },
+      {
+       "collectible": 10,
+       "name": "SHADOW PRISM",
+       "value": 20,
+       "bonus": "All villagers gain +{% more EXP.",
+       "page": 1
+      },
+      {
+       "collectible": 11,
+       "name": "BIG BEEF ROCK",
+       "value": 25,
+       "bonus": "}x faster Bell Ring Rate!",
+       "page": 1
+      },
+      {
+       "collectible": 12,
+       "name": "EMERALD ORE",
+       "value": 30,
+       "bonus": "All villagers gain +{% more EXP.",
+       "page": 1
+      },
+      {
+       "collectible": 13,
+       "name": "DAWN PRISM",
+       "value": 30,
+       "bonus": "Rupies found are worth +{% more.",
+       "page": 1
+      },
+      {
+       "collectible": 14,
+       "name": "SWAMPSTONE",
+       "value": 25,
+       "bonus": "}x higher chance to find Opals in Tall Jars.",
+       "page": 1
+      },
+      {
+       "collectible": 15,
+       "name": "FROST SPIRESTONE",
+       "value": 12,
+       "bonus": "Jar production rate is +{% faster.",
+       "page": 1
+      },
+      {
+       "collectible": 16,
+       "name": "ROSEMERALD",
+       "value": 10,
+       "bonus": "}x Faster study rate for villager Bolaia",
+       "page": 2
+      },
+      {
+       "collectible": 17,
+       "name": "BLOOD GLASS",
+       "value": 40,
+       "bonus": "All rupies found are worth a whopping }x more!",
+       "page": 2
+      },
+      {
+       "collectible": 18,
+       "name": "SUNRISE DIAMOND",
+       "value": 25,
+       "bonus": "}x higher chance to enchant a Collectible",
+       "page": 2
+      },
+      {
+       "collectible": 19,
+       "name": "MINCERAFT GEM",
+       "value": 20,
+       "bonus": "+{% Monument AFK Gain rate.",
+       "page": 2
+      },
+      {
+       "collectible": 20,
+       "name": "CRIMSON SPADE",
+       "value": 20,
+       "bonus": "The harp produces }x more Notes!",
+       "page": 2
+      },
+      {
+       "collectible": 21,
+       "name": "STAINED GLASSDROP",
+       "value": 35,
+       "bonus": "Rupies found are worth +{% more.",
+       "page": 2
+      },
+      {
+       "collectible": 22,
+       "name": "TABULA RASASTONE",
+       "value": 32,
+       "bonus": "All villagers gain +{% more EXP.",
+       "page": 2
+      },
+      {
+       "collectible": 23,
+       "name": "DEEP BLUE SQUARE",
+       "value": 1,
+       "bonus": "+{% Gambit PTS",
+       "page": 2
+      },
+      {
+       "collectible": 24,
+       "name": "EARTHBOUND GEODE",
+       "value": 15,
+       "bonus": "Jar production rate is +{% faster.",
+       "page": 2
+      },
+      {
+       "collectible": 25,
+       "name": "INFERNO DROPLET",
+       "value": 40,
+       "bonus": "}x higher chance to find new Collectibles.",
+       "page": 2
+      },
+      {
+       "collectible": 26,
+       "name": "OCTOGONAL GEM",
+       "value": 30,
+       "bonus": "}x higher chance to enchant a Collectible",
+       "page": 2
+      },
+      {
+       "collectible": 27,
+       "name": "SOLARFANG",
+       "value": 32,
+       "bonus": "}x higher chance to find Opals in Tall Jars.",
+       "page": 2
+      },
+      {
+       "collectible": 28,
+       "name": "MYSTIC ORE",
+       "value": 50,
+       "bonus": "All rupies found are worth a whopping }x more!",
+       "page": 2
+      },
+      {
+       "collectible": 29,
+       "name": "ARCANE PRISM",
+       "value": 38,
+       "bonus": "All villagers gain +{% more EXP.",
+       "page": 2
+      },
+      {
+       "collectible": 30,
+       "name": "MURKY FABREGE EGG",
+       "value": 1,
+       "bonus": "+{% Gambit PTS",
+       "page": 2
+      },
+      {
+       "collectible": 31,
+       "name": "CORPORE ROCK",
+       "value": 1,
+       "bonus": "Boosts a future cavern... futuuure..!",
+       "page": 2
+      },
+      {
+       "collectible": 32,
+       "name": "TWILIGHT PRISM",
+       "value": 1,
+       "bonus": "Boosts a future cavern... futuuure..!",
+       "page": 2
+      },
+      {
+       "collectible": 33,
+       "name": "TEWBALL ORBSTONE",
+       "value": 40,
+       "bonus": "Rupies found are worth +{% more.",
+       "page": 2
+      },
+      {
+       "collectible": 34,
+       "name": "MAD MUSCLE ROCK",
+       "value": 40,
+       "bonus": "}x higher chance to enchant a Collectible",
+       "page": 2
+      },
+      {
+       "collectible": 35,
+       "name": "SUNROOT SPLINTERS",
+       "value": 40,
+       "bonus": "All villagers gain +{% more EXP.",
+       "page": 2
+      },
+      {
+       "collectible": 36,
+       "name": "TWISTED RUPIE",
+       "value": 75,
+       "bonus": "}x faster Bell Ring Rate!",
+       "page": 2
+      },
+      {
+       "collectible": 37,
+       "name": "OVERLOADED RELIC",
+       "value": 1,
+       "bonus": "Boosts a future cavern... futuuure..!",
+       "page": 2
+      },
+      {
+       "collectible": 38,
+       "name": "SUNBURST PEARL",
+       "value": 1,
+       "bonus": "Boosts a future cavern... futuuure..!",
+       "page": 2
+      },
+      {
+       "collectible": 39,
+       "name": "BLOODFANG SPIRES",
+       "value": 1,
+       "bonus": "Boosts a future cavern... futuuure..!",
+       "page": 2
+      }
+     ],
+     "rupies": [
+      {
+       "rupie": 0,
+       "jar": 0,
+       "needs": null
+      },
+      {
+       "rupie": 1,
+       "jar": 0,
+       "needs": [
+        0,
+        100
+       ]
+      },
+      {
+       "rupie": 2,
+       "jar": 0,
+       "needs": [
+        1,
+        1000
+       ]
+      },
+      {
+       "rupie": 3,
+       "jar": 3,
+       "needs": null
+      },
+      {
+       "rupie": 4,
+       "jar": 3,
+       "needs": [
+        3,
+        10000
+       ]
+      },
+      {
+       "rupie": 5,
+       "jar": 3,
+       "needs": [
+        4,
+        500000
+       ]
+      },
+      {
+       "rupie": 6,
+       "jar": 6,
+       "needs": null
+      },
+      {
+       "rupie": 7,
+       "jar": 6,
+       "needs": [
+        6,
+        6000000
+       ]
+      },
+      {
+       "rupie": 8,
+       "jar": 6,
+       "needs": [
+        7,
+        50000000
+       ]
+      },
+      {
+       "rupie": 10,
+       "jar": 5,
+       "needs": null
+      },
+      {
+       "rupie": 11,
+       "jar": 8,
+       "needs": null
+      },
+      {
+       "rupie": 9,
+       "jar": 9,
+       "needs": null
+      }
+     ]
+    },
+    "bellOdds": {
+     "base": 0.6,
+     "per": 0.8,
+     "most": 0.9
+    },
     "braverySword": [
      {
       "most": "(25 + 10 * floor(braveryHours / 6) * storySchematic) * (1 + swordMeasurement / 100) * (1 + rerollKeeper * rethrowsLeft / 100) * (1 + 10 * oneHitKOs / 100)",
@@ -8699,6 +11463,997 @@
         "words": "floor(Most rolled level * Bonus levels)"
        }
       ]
+     }
+    ],
+    "fountainMarble": {
+     "0": [
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 0,
+       "name": "Yellow Water",
+       "unlockedBy": 6,
+       "position": "85,169",
+       "currency": 2,
+       "baseCost": 100000,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 1,
+       "description": "Unlock Yellow Water. Tap the Change Water button to toggle which water the Fountain is using. Also, }x Currency Value",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 10
+       },
+       "index": 1,
+       "name": "Currency Booster I",
+       "unlockedBy": 4,
+       "position": "171,145",
+       "currency": 2,
+       "baseCost": 1500,
+       "costMultiplier": 1.2,
+       "bonusPerLevel": 10,
+       "description": "All currencies are worth +{% more. @ Currencies are ALL money types here at the Fountain, from coins to dollars and more!",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 2,
+       "name": "Penny Lane",
+       "unlockedBy": 9,
+       "position": "390,86",
+       "currency": 0,
+       "baseCost": 1,
+       "costMultiplier": 1.06,
+       "bonusPerLevel": 1,
+       "description": "Increases the value of Bronze Coins. @ All bronze coins you find have a base value of $ @   @ Your total Currency multi: @ ^ @ (Affects value of all Fountain money)",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 3,
+       "name": "Nickel and Diming",
+       "unlockedBy": 12,
+       "position": "301,161",
+       "currency": 1,
+       "baseCost": 1,
+       "costMultiplier": 1.12,
+       "bonusPerLevel": 1,
+       "description": "You can now find Silver Coins. @ All silver coins you find have a base value of $",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 4,
+       "name": "Dubloon Desires",
+       "unlockedBy": 8,
+       "position": "229,171",
+       "currency": 2,
+       "baseCost": 1,
+       "costMultiplier": 1.13,
+       "bonusPerLevel": 1,
+       "description": "You can now find Golden Coins. @ All golden coins you find have a base value of $",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 5,
+       "name": "Stackin' Silver",
+       "unlockedBy": 3,
+       "position": "326,223",
+       "currency": 0,
+       "baseCost": 10,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Silver coins are worth }x more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 6,
+       "name": "Stackin' Gold",
+       "unlockedBy": 19,
+       "position": "101,232",
+       "currency": 1,
+       "baseCost": 15,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Golden coins are worth }x more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 7,
+       "name": "Stackin' Dollars",
+       "unlockedBy": 6,
+       "position": "24,183",
+       "currency": 2,
+       "baseCost": 25,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Dollar Bills are worth }x more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 8,
+       "canMarbleize": false,
+       "name": "Money Back Guarantee",
+       "unlockedBy": 5,
+       "position": "260,228",
+       "currency": 1,
+       "baseCost": 25,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 1,
+       "description": "Currency generated while at maximum capacity aren't wasted, and instead auto collected at $% of their value.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 2
+       },
+       "index": 9,
+       "name": "Fountain Filling",
+       "unlockedBy": -1,
+       "position": "457,110",
+       "currency": 0,
+       "baseCost": 1,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 2,
+       "description": "Every time the fountain fills up, it creates a new coin. @ This will happen in $ @   @ From empty, it takes: @ # to fill",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 10,
+       "canMarbleize": false,
+       "name": "Extra Space",
+       "unlockedBy": 2,
+       "position": "328,63",
+       "currency": 0,
+       "baseCost": 5,
+       "costMultiplier": 20,
+       "bonusPerLevel": 1,
+       "description": "Coins can appear in $ different areas on the ground. @ This means your current max coin capacity is # coins",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 11,
+       "canMarbleize": false,
+       "name": "Taller Stacks",
+       "unlockedBy": 3,
+       "position": "267,104",
+       "currency": 1,
+       "baseCost": 25,
+       "costMultiplier": 4,
+       "bonusPerLevel": 1,
+       "description": "Each area can stack up to $ coins, this upgrade increases it by +{. @ This means your current max coin capacity is # coins",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 10
+       },
+       "index": 12,
+       "name": "Water Bender",
+       "unlockedBy": 2,
+       "position": "364,147",
+       "currency": 0,
+       "baseCost": 10,
+       "costMultiplier": 1.3,
+       "bonusPerLevel": 10,
+       "description": "The fountain fills up $x faster while you are actively standing in this cavern specifically. @",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 13,
+       "name": "Monumental Boost",
+       "unlockedBy": 18,
+       "position": "698,225",
+       "currency": 2,
+       "baseCost": 250,
+       "costMultiplier": 2.5,
+       "bonusPerLevel": 1,
+       "description": "All Bravery Monument bonuses are }x larger.",
+       "marbleCost": "1500 * pow(10 + 5 * L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 14,
+       "name": "Cosmological Boost",
+       "unlockedBy": 9,
+       "position": "520,83",
+       "currency": 0,
+       "baseCost": 5,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 1,
+       "description": "Cosmo the Villager gains }x more EXP than normal.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 15,
+       "name": "Golden Bucket Boost",
+       "unlockedBy": 16,
+       "position": "644,78",
+       "currency": 1,
+       "baseCost": 25,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Your 1st bucket at The Well cavern is golden. Golden buckets have }x fill rate.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 16,
+       "name": "Class EXP Boost",
+       "unlockedBy": 14,
+       "position": "581,64",
+       "currency": 0,
+       "baseCost": 50,
+       "costMultiplier": 1.12,
+       "bonusPerLevel": 1,
+       "description": "Boosts Class EXP gain by }x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 3
+       },
+       "index": 17,
+       "name": "Treasure Boost",
+       "unlockedBy": 15,
+       "position": "709,112",
+       "currency": 1,
+       "baseCost": 100,
+       "costMultiplier": 1.2,
+       "bonusPerLevel": 3,
+       "description": "All Sailing Chests you open contain }x more Treasure to upgrade your Boats with!",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 18,
+       "name": "Orion Boost",
+       "unlockedBy": 17,
+       "position": "670,167",
+       "currency": 2,
+       "baseCost": 150,
+       "costMultiplier": 1.12,
+       "bonusPerLevel": 5,
+       "description": "Permanently boost Feather Generation rate at Orion the Horned Owl by }x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 19,
+       "name": "Mythril Transience",
+       "unlockedBy": 4,
+       "position": "159,205",
+       "currency": 2,
+       "baseCost": 800,
+       "costMultiplier": 1.2,
+       "bonusPerLevel": 1,
+       "description": "Bronze, silver, and gold coins are worth +{% more per POW 10 Mythril you have, over at The Well cavern. @ Total Bonus:$x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      }
+     ],
+     "1": [
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 2
+       },
+       "index": 0,
+       "name": "Green Water",
+       "unlockedBy": 1,
+       "position": "104,239",
+       "currency": 5,
+       "baseCost": 1000000,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 2,
+       "description": "Unlock Green Water. Also, }x Currency Value.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 20
+       },
+       "index": 1,
+       "name": "Currency Booster II",
+       "unlockedBy": 4,
+       "position": "166,218",
+       "currency": 5,
+       "baseCost": 10000,
+       "costMultiplier": 1.2,
+       "bonusPerLevel": 20,
+       "description": "All currencies are worth +{% more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 2,
+       "name": "Dolla Dolla Bills",
+       "unlockedBy": 10,
+       "position": "404,145",
+       "currency": 3,
+       "baseCost": 1,
+       "costMultiplier": 1.13,
+       "bonusPerLevel": 1,
+       "description": "You can now find Dollar Bills. @ All dollar bills you find have a base value of $",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 3,
+       "name": "Credit Swisse",
+       "unlockedBy": 12,
+       "position": "328,140",
+       "currency": 4,
+       "baseCost": 1,
+       "costMultiplier": 1.14,
+       "bonusPerLevel": 1,
+       "description": "You can now find Credit Bills. @ All credit bills you find have a base value of $",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 4,
+       "name": "In Gov We Trust",
+       "unlockedBy": 9,
+       "position": "190,160",
+       "currency": 5,
+       "baseCost": 1,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 1,
+       "description": "You can now find Treasury Bills. @ All treasury bills you find have a base value of $",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 5,
+       "name": "Stackin' Creds",
+       "unlockedBy": 3,
+       "position": "300,80",
+       "currency": 3,
+       "baseCost": 50,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Credit bills are worth }x more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 6,
+       "name": "Stackin' T-Bills",
+       "unlockedBy": 4,
+       "position": "134,146",
+       "currency": 4,
+       "baseCost": 100,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Treasury bills are worth }x more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 7,
+       "name": "Stackin' Monayy",
+       "unlockedBy": 0,
+       "position": "41,227",
+       "currency": 5,
+       "baseCost": 250,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 1,
+       "description": "Moolah Stacks are worth }x more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 8,
+       "canMarbleize": false,
+       "name": "Royal Stacks",
+       "unlockedBy": 5,
+       "position": "238,97",
+       "currency": 3,
+       "baseCost": 100,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 1,
+       "description": "There's a 1 in $ chance for a currency stack to become 'royal' when the fountain fills. @ All coins in a royal stack are worth more.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 10
+       },
+       "index": 9,
+       "name": "Regal Riches",
+       "unlockedBy": 8,
+       "position": "249,153",
+       "currency": 4,
+       "baseCost": 250,
+       "costMultiplier": 1.25,
+       "bonusPerLevel": 10,
+       "description": "Royal stacks are worth $x more, to be specific.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 10,
+       "canMarbleize": false,
+       "name": "Marble Filling",
+       "unlockedBy": -1,
+       "position": "463,113",
+       "currency": 2,
+       "baseCost": 50000,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Adds a new fountain bar, which when filled creates $ marble. @ Spend these on upgrades to multiply their bonuses via Marbleization.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 11,
+       "name": "Greatest Desire",
+       "unlockedBy": 9,
+       "position": "274,210",
+       "currency": 4,
+       "baseCost": 500,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 5,
+       "description": "You can now click and HOLD on a currency at the top of the screen to DESIRE it, making them worth }x more when collected.",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 10
+       },
+       "index": 12,
+       "name": "Turn and Push",
+       "unlockedBy": 2,
+       "position": "374,85",
+       "currency": 3,
+       "baseCost": 250,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 10,
+       "description": "You can now click a currency at the top to IGNORE it, so it's never created. Click again to undo this at any time. @ Also, +{% all currency",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 13,
+       "name": "Judicial Boost",
+       "unlockedBy": 18,
+       "position": "653,64",
+       "currency": 5,
+       "baseCost": 5000,
+       "costMultiplier": 2.5,
+       "bonusPerLevel": 1,
+       "description": "All Justice Monument bonuses are }x larger.",
+       "marbleCost": "1500 * pow(10 + 5 * L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 3
+       },
+       "index": 14,
+       "name": "Skim Reading",
+       "unlockedBy": 10,
+       "position": "524,98",
+       "currency": 3,
+       "baseCost": 25,
+       "costMultiplier": 1.2,
+       "bonusPerLevel": 3,
+       "description": "Boost the Study Rate for Bolaia the Villager by }x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 2
+       },
+       "index": 15,
+       "name": "Fine Tuning",
+       "unlockedBy": 16,
+       "position": "642,139",
+       "currency": 4,
+       "baseCost": 250,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 2,
+       "description": "All your Harp Strings gain }x more exp than normal",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 16,
+       "name": "Swingy O' Sword",
+       "unlockedBy": 14,
+       "position": "582,117",
+       "currency": 3,
+       "baseCost": 100,
+       "costMultiplier": 1.13,
+       "bonusPerLevel": 1,
+       "description": "Boosts Damage for all characters by }x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 3
+       },
+       "index": 17,
+       "name": "Summoneer",
+       "unlockedBy": 15,
+       "position": "702,149",
+       "currency": 4,
+       "baseCost": 500,
+       "costMultiplier": 1.15,
+       "bonusPerLevel": 3,
+       "description": "All Summoning Essence generation is }x greater than before",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 18,
+       "name": "Better Poppy",
+       "unlockedBy": 17,
+       "position": "711,92",
+       "currency": 5,
+       "baseCost": 1500,
+       "costMultiplier": 1.1,
+       "bonusPerLevel": 5,
+       "description": "Permanently boost Fish Generation rate at Poppy the Kangaroo Mouse by }x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 19,
+       "name": "Sharp Surrogate",
+       "unlockedBy": 6,
+       "position": "79,157",
+       "currency": 5,
+       "baseCost": 10000,
+       "costMultiplier": 1.2,
+       "bonusPerLevel": 1,
+       "description": "Dollar, Credit, and Treasury bills are worth +{% more per POW 10 Sharp Notes you have, over at The Harp cavern. @ Total Bonus:$x",
+       "marbleCost": "500 * pow(5 + L, L)"
+      }
+     ],
+     "2": [
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 3
+       },
+       "index": 0,
+       "name": "Red Water",
+       "unlockedBy": 6,
+       "position": "53,142",
+       "currency": 8,
+       "baseCost": 1000000000,
+       "costMultiplier": 1.5,
+       "bonusPerLevel": 3,
+       "description": "Unlock Red Water... well, it will in the future. Also, }x Currency Value, at least THAT'S here in the present!",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 30
+       },
+       "index": 1,
+       "name": "Currency Booster III",
+       "unlockedBy": 5,
+       "position": "154,209",
+       "currency": 6,
+       "baseCost": 10000000,
+       "costMultiplier": 1.7,
+       "bonusPerLevel": 30,
+       "description": "All currencies are worth +{% more.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 2,
+       "name": "Moolahleluja",
+       "unlockedBy": 12,
+       "position": "390,151",
+       "currency": 6,
+       "baseCost": 5000,
+       "costMultiplier": 1.4,
+       "bonusPerLevel": 1,
+       "description": "You can now find Moolah Stacks. @ All moolah stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 3,
+       "name": "Shillin Grillin",
+       "unlockedBy": 8,
+       "position": "275,209",
+       "currency": 7,
+       "baseCost": 20000,
+       "costMultiplier": 1.6,
+       "bonusPerLevel": 1,
+       "description": "You can now find Shilling Stacks. @ All shilling stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 4,
+       "name": "Rob Greane",
+       "unlockedBy": 1,
+       "position": "95,230",
+       "currency": 8,
+       "baseCost": 100000,
+       "costMultiplier": 1.8,
+       "bonusPerLevel": 1,
+       "description": "You can now find Greane Stacks. @ All greane stacks you find have a base value of $, but only get 鉢(Total Currency Multi) which is: @ ^",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 5,
+       "name": "Stackin' Shillin",
+       "unlockedBy": 3,
+       "position": "217,225",
+       "currency": 6,
+       "baseCost": 50000,
+       "costMultiplier": 1.3,
+       "bonusPerLevel": 1,
+       "description": "Shilling Stacks are worth }x more.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 6,
+       "name": "Stackin' Gbacks",
+       "unlockedBy": 4,
+       "position": "33,199",
+       "currency": 7,
+       "baseCost": 200000,
+       "costMultiplier": 1.5,
+       "bonusPerLevel": 1,
+       "description": "Greane Stacks are worth }x more.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 7,
+       "name": "Stackin' Funds",
+       "unlockedBy": 19,
+       "position": "121,142",
+       "currency": 8,
+       "baseCost": 1000000,
+       "costMultiplier": 1.7,
+       "bonusPerLevel": 1,
+       "description": "Oldmoney Stacks are worth }x more.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 8,
+       "name": "Luck fo' REAL",
+       "unlockedBy": 2,
+       "position": "333,181",
+       "currency": 6,
+       "baseCost": 10000,
+       "costMultiplier": 1.5,
+       "bonusPerLevel": 1,
+       "description": "All currencies collected have a 1 in $ of being LUCKY, multiplying the value of that currency type forever! @ Each additional one is 4x rarer",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 9,
+       "name": "Skilluck",
+       "unlockedBy": 11,
+       "position": "364,64",
+       "currency": 8,
+       "baseCost": 350000,
+       "costMultiplier": 1.9,
+       "bonusPerLevel": 1,
+       "description": "Boosts bonus of each LUCKY coin to +$%. @ Also, you can see how many LUCKY coins of each type you have from the number of dots above them.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 10,
+       "name": "Lucky Ducky",
+       "unlockedBy": 11,
+       "position": "247,127",
+       "currency": 8,
+       "baseCost": 100000,
+       "costMultiplier": 1.7,
+       "bonusPerLevel": 1,
+       "description": "Boost Rubber Ducky chance and LUCKY coin chance by +{%",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 11,
+       "name": "Ducktactular",
+       "unlockedBy": 8,
+       "position": "309,106",
+       "currency": 7,
+       "baseCost": 10000,
+       "costMultiplier": 1.5,
+       "bonusPerLevel": 1,
+       "description": "Your Rubber Duckies each boost the value of all coins you find by }x. @ Total Ducky Bonus: $x",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 5
+       },
+       "index": 12,
+       "name": "Rubber Ducky",
+       "unlockedBy": -1,
+       "position": "447,117",
+       "currency": 5,
+       "baseCost": 10000000,
+       "costMultiplier": 10,
+       "bonusPerLevel": 5,
+       "description": "Adds a new fountain bar, which when filled has a 1 in $ chance of giving +1 Rubber Ducky stack.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 13,
+       "name": "Wisdom Boost",
+       "unlockedBy": 18,
+       "position": "640,136",
+       "currency": 7,
+       "baseCost": 10000,
+       "costMultiplier": 50,
+       "bonusPerLevel": 1,
+       "description": "All Wisdom Monument bonuses are }x larger.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 14,
+       "name": "Minaus Costs",
+       "unlockedBy": 12,
+       "position": "505,82",
+       "currency": 6,
+       "baseCost": 15000,
+       "costMultiplier": 8.5,
+       "bonusPerLevel": 1,
+       "description": "Minau the Villager's upgrades all are }x cheaper than before",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 15,
+       "name": "Enchanterest",
+       "unlockedBy": 17,
+       "position": "685,74",
+       "currency": 7,
+       "baseCost": 25000,
+       "costMultiplier": 4,
+       "bonusPerLevel": 1,
+       "description": "Your Enchant chance over at The Jar cavern is }x larger than before",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 16,
+       "name": "Pen N Paper",
+       "unlockedBy": 14,
+       "position": "565,94",
+       "currency": 6,
+       "baseCost": 50000,
+       "costMultiplier": 20,
+       "bonusPerLevel": 1,
+       "description": "Boosts Research EXP gain by }x",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 17,
+       "name": "Cook Maxxing",
+       "unlockedBy": 16,
+       "position": "623,61",
+       "currency": 8,
+       "baseCost": 100000,
+       "costMultiplier": 6.2,
+       "bonusPerLevel": 1,
+       "description": "Boosts Cooking Mastery EXP gain by }x. Note that Cooking Mastery is unlocked at Rift 61.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 2
+       },
+       "index": 18,
+       "name": "Bubba Forever",
+       "unlockedBy": 15,
+       "position": "706,133",
+       "currency": 7,
+       "baseCost": 250000,
+       "costMultiplier": 5.4,
+       "bonusPerLevel": 2,
+       "description": "Permanently boost Meat Slice Production rate at Bubba the Seal by }x",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      },
+      {
+       "bonusCurve": {
+        "kind": "add",
+        "per": 1
+       },
+       "index": 19,
+       "name": "Rupie Monie",
+       "unlockedBy": 1,
+       "position": "185,149",
+       "currency": 7,
+       "baseCost": 1000000,
+       "costMultiplier": 2.5,
+       "bonusPerLevel": 1,
+       "description": "Moolah, Shilling, and Greane stacks are worth +{% more per POW 10 basic Red Rupie you have, over at The Jar cavern.",
+       "marbleCost": "250000 * pow(2 * (5 + L), L)"
+      }
+     ]
+    },
+    "fountainBars": [
+     {
+      "bar": 1,
+      "water": 1,
+      "index": 10,
+      "name": "Marble Filling",
+      "needs": 36000,
+      "perSecond": 1
+     },
+     {
+      "bar": 2,
+      "water": 2,
+      "index": 12,
+      "name": "Rubber Ducky",
+      "needs": 90000,
+      "perSecond": 1
      }
     ]
    },

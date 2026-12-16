@@ -237,6 +237,13 @@ export const initMenagerieMissionRepo = () => {
             "base": 150000,
             "step": 50000,
             "unit": new GameText("total_Killroy_Prime_kills")
+        }),
+        new MenagerieMissionBase(33, <MenagerieMissionModel>{
+            "position": 33,
+            "text": new GameText("Claim_{_Celestial_Skulls_from_the_Rift"),
+            "base": 10,
+            "step": 15,
+            "unit": new GameText("")
         })    
 ]
 }
