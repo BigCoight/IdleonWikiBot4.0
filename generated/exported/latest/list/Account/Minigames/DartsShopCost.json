@@ -1,0 +1,34 @@
+[
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "DartsUpgCost",
+    "arguments": [0, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "DartsUpgCost",
+    "arguments": [1, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "DartsUpgCost",
+    "arguments": [2, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "minigame_cost_rules",
+    "rule": "DartsUpgCost",
+    "arguments": [3, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+]

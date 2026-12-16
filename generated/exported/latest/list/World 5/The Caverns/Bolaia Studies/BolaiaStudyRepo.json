@@ -106,7 +106,5 @@
     "cavern": "THE COVE",
     "description": "The first { upgrades each day in The Cove are 15% cheaper",
     "bonusPerLevel": 1
-  },
-  {"index": 18, "cavern": "BRUH", "description": null, "bonusPerLevel": 0},
-  {"index": 19, "cavern": "BRUH", "description": null, "bonusPerLevel": 0}
+  }
 ]

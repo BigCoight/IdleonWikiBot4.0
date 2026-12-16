@@ -1,0 +1,146 @@
+{
+  "0": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [0, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "1": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [1, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "2": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [2, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "3": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [3, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "4": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [4, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "5": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [5, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "6": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [6, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "7": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [7, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "8": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [8, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "9": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [9, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "10": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [10, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "11": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [11, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "12": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [12, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "13": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [13, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "14": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [14, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "15": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [15, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "16": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [16, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "17": {
+    "fact": "study_rules",
+    "rule": "StudyBolaiaBonuses",
+    "arguments": [17, 0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+}

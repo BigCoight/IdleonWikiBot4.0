@@ -1,4 +1,18 @@
 [
-  {"level": 101, "price": 5, "currency": 324, "multiplier": 2, "withCompanions": 4},
-  {"level": 102, "price": 2, "currency": 625, "multiplier": 6, "withCompanions": 12}
+  {
+    "level": 101,
+    "value": 202,
+    "withCompanion": 404,
+    "price": 5,
+    "counter": 324,
+    "currency": {"item": null, "name": "Cosmic Ball"}
+  },
+  {
+    "level": 102,
+    "value": 612,
+    "withCompanion": 1224,
+    "price": 2,
+    "counter": 625,
+    "currency": {"item": "ArcBallOmega", "name": null}
+  }
 ]

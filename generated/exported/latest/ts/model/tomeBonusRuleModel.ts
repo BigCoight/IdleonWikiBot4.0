@@ -7,5 +7,6 @@ export interface TomeBonusRuleModel {
     slot?: number,
     upgrade?: number,
     bubble?: string,
-    beside?: number
+    beside?: number,
+    label?: number
 }

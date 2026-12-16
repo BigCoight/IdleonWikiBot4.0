@@ -1,0 +1,722 @@
+{
+  "Bigger Damage": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Natural Talent": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [1],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Monster Tax": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [2],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Wicked Smart": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [3],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Bullseye": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [4],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Steel Guard": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [5],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Evolving Talent": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [6],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Massive Whirl": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [7],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Rapid Arrows": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [8],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Dual Fireballs": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [9],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Weapon Craft": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [10],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Carry Capacity": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [11],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Baby on Board": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [12],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Major Discount": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [13],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Bored to Death": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [14],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Knockout!": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [15],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Stamp Bonanza": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [16],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Mining Payday$": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [17],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Drops for Days": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [18],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Happy Doggy": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [19],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Slice N Dice": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [20],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Go Go Secret Owl": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [21],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Boss Decimation": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [22],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Sleepy Time": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [23],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Production Revolution": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [24],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Statue Bonanza": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [25],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Beeg Forge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [26],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Stick Snapping": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [27],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Liquid Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [28],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Bug Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [29],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Fish Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [30],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Dirty Money": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [31],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Vault Mastery": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [32],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Storage Slots": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [33],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Recipe for Profit": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [34],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Schoolin' the Fish$": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [35],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Straight to Storage": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [36],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Bubble Money": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [37],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Drip Drip Drip": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [38],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Active Learning": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [39],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Stunning Talent": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [40],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Bug Power En Masse$": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [41],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Vial Overtune": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [42],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Active Murdering": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [43],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Card Retirement": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [44],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Go Go Secret Kangaroo Mouse": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [45],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "All Armoured Up": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [46],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Daily Mailbox": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [47],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Buildie Sheepie": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [48],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Quest KAPOW!": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [49],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Critters 'n Souls": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [50],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Slight Do-Over": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [51],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Duplicate Entries": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [52],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Special Talent": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [53],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Kitchen Dream-mare": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [54],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Lab Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [55],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Foraging Forever": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [56],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Teh TOM": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [57],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Pet Punchies": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [58],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Breeding Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [59],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Cooking Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [60],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Vault Mastery II": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [61],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Speedy Sailing": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [62],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Artifact Find Chance": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [63],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Skulltrick": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [64],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Go Go Bubba the Seal": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [65],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Ocean Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [66],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Sailing Loot": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [67],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Mega Bits": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [68],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Gamer Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [69],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Collection Cashout": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [70],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Divinity Points": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [71],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Divine Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [72],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Smarter Villagers": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [73],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Super Slab": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [74],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Better Captains": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [75],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Big Blessings": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [76],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Farming Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [77],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Croppius Evolvius": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [78],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Properly Funded Research": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [79],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Raw Damage": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [80],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Finders Keepers": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [81],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Sneaking Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [82],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "White Essentials": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [83],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Summoning Knowledge": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [84],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Bigger Better Beans": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [85],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "24 Karat Foods": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [86],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Rest of the Essentials": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [87],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Topheavy Charms": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [88],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "Vault Mastery III": {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [89],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+}

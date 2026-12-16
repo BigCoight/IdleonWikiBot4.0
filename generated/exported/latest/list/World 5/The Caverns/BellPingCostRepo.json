@@ -1,0 +1,11 @@
+[
+  {
+    "fact": "cavern_rules",
+    "rule": "BellEXPreq",
+    "arguments": [1],
+    "slotAttribute": "Holes",
+    "slotPath": [18, 3],
+    "input": null,
+    "shown": "floor"
+  }
+]

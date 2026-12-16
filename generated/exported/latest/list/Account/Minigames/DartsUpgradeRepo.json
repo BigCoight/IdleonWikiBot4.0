@@ -1,0 +1,21 @@
+[
+  {
+    "minigame": "Darts",
+    "index": 0,
+    "text": "+{% Extra Damage against Monsters!",
+    "levelSlot": 435
+  },
+  {"minigame": "Darts", "index": 1, "text": "+{ Talent PTS for the first page!", "levelSlot": 436},
+  {
+    "minigame": "Darts",
+    "index": 2,
+    "text": "All Vault upgrades are }x Cheaper!",
+    "levelSlot": 437
+  },
+  {
+    "minigame": "Darts",
+    "index": 3,
+    "text": "+{% Movement Speed, so you can run faster!",
+    "levelSlot": 438
+  }
+]

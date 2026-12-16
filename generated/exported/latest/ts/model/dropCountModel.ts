@@ -1,5 +1,5 @@
 export interface DropCountModel {
-    chance: number,
     dropRate: number,
-    expected: number
+    half: number,
+    whole: number
 }

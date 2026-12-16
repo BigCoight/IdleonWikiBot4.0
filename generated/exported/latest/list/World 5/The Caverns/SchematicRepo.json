@@ -1,0 +1,1062 @@
+[
+  {
+    "position": 0,
+    "name": "Opal Dividends",
+    "frame": 0,
+    "costResource": 0,
+    "flatCost": 6,
+    "flatCostApplies": true,
+    "description": "Each opal invested in a villager now gives them 125 EXP/hr, instead of 100 EXP/hr @ Also worry not, you can reset your opals later at Cavern 7",
+    "cost": 6
+  },
+  {
+    "position": 1,
+    "name": "Better Buckets",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 8,
+    "flatCostApplies": true,
+    "description": "Increases the base fill rate of all Well Buckets from 10/hr to 15/hr. IMPORTANT:You can click on the buckets for more info!",
+    "cost": 8
+  },
+  {
+    "position": 2,
+    "name": "Loadin' some 'Lode",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 12,
+    "flatCostApplies": true,
+    "description": "Gives +5 Bucket Fill Rate per Power of 10 Motherlode Ore mined. You have mined # so far! @ Total Bonus: +{/hr Bucket Fill Rate",
+    "cost": 12
+  },
+  {
+    "position": 3,
+    "name": "Hiring the Hounds from Beyond",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 30,
+    "flatCostApplies": true,
+    "description": "Gives +10 B.F.R. per 100 hounds defeated in best runs of each class. 尬  Beginner:!, Warrior:#, Archer:$, Mage:% @ Total Bonus: +{/hr Bucket Fill Rate (B.F.R.)",
+    "cost": 30
+  },
+  {
+    "position": 4,
+    "name": "Cavern 'Porting",
+    "frame": 0,
+    "costResource": 0,
+    "flatCost": 60,
+    "flatCostApplies": true,
+    "description": "All teleports to this map are free! Also, did you know you can double-click a map instead of pressing the Teleport button?",
+    "cost": 60
+  },
+  {
+    "position": 5,
+    "name": "Bar Expand-o-rama",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 100,
+    "flatCostApplies": true,
+    "description": "Adds the 'Expand Full Bars' toggle to the Well! Let me explain... when a bar is full of sediment, you lose half of the sediment, but permanently increase the max by 1.50x!",
+    "cost": 100
+  },
+  {
+    "position": 6,
+    "name": "2nd Bucket!",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 130,
+    "flatCostApplies": true,
+    "description": "Adds another bucket at the Well! You'll need to expand your Gravel bar to hold the 130 needed to create this!",
+    "cost": 130
+  },
+  {
+    "position": 7,
+    "name": "DNA Rock Tumbler",
+    "frame": 0,
+    "costResource": 0,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives you a +60% chance to get an additional Grey Gene when trashing a Mob for every Power of 10 Gravel you have. @ Total Bonus: +{% Chance for extra Gene",
+    "cost": 461
+  },
+  {
+    "position": 8,
+    "name": "Motherlode ~ Bucket Synergy",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 180,
+    "flatCostApplies": true,
+    "description": "Gives all your buckets 1.10x fill rate per Motherlode Layer you've destroyed! @ Total Bonus: {x",
+    "cost": 180
+  },
+  {
+    "position": 9,
+    "name": "Green Amplifier",
+    "frame": 1,
+    "costResource": 1,
+    "flatCost": 250,
+    "flatCostApplies": true,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 250
+  },
+  {
+    "position": 10,
+    "name": "Expander Extravaganza",
+    "frame": 1,
+    "costResource": 1,
+    "flatCost": 350,
+    "flatCostApplies": true,
+    "description": "Gives all your buckets +20% Fill Rate per bar expansion across all sediment types! This includes Uber expansions later! @ Total Bonus: +{%",
+    "cost": 350
+  },
+  {
+    "position": 11,
+    "name": "Even Better Buckets",
+    "frame": 1,
+    "costResource": 1,
+    "flatCost": 25,
+    "flatCostApplies": false,
+    "description": "Increases the base fill rate of all Well Buckets from 15/hr to 20/hr. Try changing your bucket to remove the rocks, once you remove that layer you can collect gold dust!",
+    "cost": 2028
+  },
+  {
+    "position": 12,
+    "name": "The Story Changes Over Time...",
+    "frame": 1,
+    "costResource": 1,
+    "flatCost": 600,
+    "flatCostApplies": true,
+    "description": "Bravery Swords get +1 minimum DMG and +10 maximum DMG per 6 HR of AFK time at the Bravery Monument!",
+    "cost": 600
+  },
+  {
+    "position": 13,
+    "name": "3rd Bucket!",
+    "frame": 1,
+    "costResource": 1,
+    "flatCost": 850,
+    "flatCostApplies": true,
+    "description": "Adds another bucket at the Well! Remember, click a bucket to change what sediment it collects! That's how you get this gold resource!",
+    "cost": 850
+  },
+  {
+    "position": 14,
+    "name": "True Golden Edge",
+    "frame": 0,
+    "costResource": 1,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives all your players +20% Damage for every Power of 10 Golddust you have. @ Total Bonus: +{% Damage",
+    "cost": 5445
+  },
+  {
+    "position": 15,
+    "name": "Double Dinger Ringer",
+    "frame": 1,
+    "costResource": 3,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Ringing the Bell now has a +30% chance of giving +2 LV to a bonus, instead of just +1 LV",
+    "cost": 6969
+  },
+  {
+    "position": 16,
+    "name": "Pink Amplifier",
+    "frame": 1,
+    "costResource": 2,
+    "flatCost": 3250,
+    "flatCostApplies": true,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 3250
+  },
+  {
+    "position": 17,
+    "name": "Heavy Redstone Seasoning",
+    "frame": 0,
+    "costResource": 2,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives you a multiplicative 1.30x Cooking Speed bonus for every Power of 10 Redstone you have. @ Total Bonus: {x Cooking Speed",
+    "cost": 14615
+  },
+  {
+    "position": 18,
+    "name": "Motherlode Trickledown",
+    "frame": 0,
+    "costResource": 3,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Motherlode Layer you've destroyed!",
+    "cost": 18707
+  },
+  {
+    "position": 19,
+    "name": "Loaded Harp",
+    "frame": 2,
+    "costResource": 10,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds +1 more string to the Harp, ready to be strummed until the end of (the) time (signature)!",
+    "cost": 183
+  },
+  {
+    "position": 20,
+    "name": "Eee String",
+    "frame": 2,
+    "costResource": 10,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up by plucking it, getting +1 EXP per 100% Harp Power!",
+    "cost": 260
+  },
+  {
+    "position": 21,
+    "name": "UBER Bar Expand-o-rama-hala",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 28000,
+    "flatCostApplies": true,
+    "description": "Allow for UBER Full Bar Expansion, which means you can expand Well Bars beyond the previous limit of 14 times.",
+    "cost": 28000
+  },
+  {
+    "position": 22,
+    "name": "4th Bucket!",
+    "frame": 1,
+    "costResource": 2,
+    "flatCost": 3000,
+    "flatCostApplies": false,
+    "description": "Adds yet another bucket at the Well!",
+    "cost": 82275
+  },
+  {
+    "position": 23,
+    "name": "Yellow Amplifier",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 10000,
+    "flatCostApplies": false,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 105312
+  },
+  {
+    "position": 24,
+    "name": "Tune of Artifaction",
+    "frame": 0,
+    "costResource": 11,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives you +10% Artifact Find Chance for every Power of 10 Natural Notes you have. @ Total Bonus: +{% Artifact Find Chance",
+    "cost": 1351
+  },
+  {
+    "position": 25,
+    "name": "Improvement Stackin'",
+    "frame": 1,
+    "costResource": 12,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "For every 25 LVs across all Improvement Methods upgrades at the Bell, all your Improvement Method bonuses are 1.10x higher! @ Total bonus: }x",
+    "cost": 2455
+  },
+  {
+    "position": 26,
+    "name": "RNG Oxidizing Layer",
+    "frame": 1,
+    "costResource": 4,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "When you Clean the Bell and FAIL to get a new Improvement Method, the success chance for next time goes up by 1.25x. This happens every fail, and resets when you finally succeed!",
+    "cost": 282696
+  },
+  {
+    "position": 27,
+    "name": "Stringy Effect",
+    "frame": 2,
+    "costResource": 3,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Strings give +15% more. @ More what, you ask? More everything! They give more String EXP, more notes, higher chance for opal... so yea, MORE!",
+    "cost": 463168
+  },
+  {
+    "position": 28,
+    "name": "Packed Harp",
+    "frame": 2,
+    "costResource": 11,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds +1 more string to the Harp, you'll find it right next to all your other strings!",
+    "cost": 8990
+  },
+  {
+    "position": 29,
+    "name": "Domino Effect",
+    "frame": 2,
+    "costResource": 4,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Strings give +20% more per string plucked during a strum... let me explain. Imagine you have 5 strings, this would mean the final string you pluck would be worth DOUBLE!",
+    "cost": 758855
+  },
+  {
+    "position": 30,
+    "name": "Fractalfly ~ Harp Synergy",
+    "frame": 2,
+    "costResource": 13,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Boosts your Harp Note production by 1.10x per Undying Hive Layer you've destroyed! @ Total Bonus: {x",
+    "cost": 23190
+  },
+  {
+    "position": 31,
+    "name": "Five Nights at Bucket",
+    "frame": 1,
+    "costResource": 2,
+    "flatCost": 12500,
+    "flatCostApplies": false,
+    "description": "Adds one more bucket at the Well! Five buckets!!! WOW! That's worth writing home about!",
+    "cost": 1591434
+  },
+  {
+    "position": 32,
+    "name": "Eff String",
+    "frame": 2,
+    "costResource": 12,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up by plucking it, getting +1 EXP per 100% Harp Power!",
+    "cost": 46733
+  },
+  {
+    "position": 33,
+    "name": "Cyan Amplifier",
+    "frame": 1,
+    "costResource": 3,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 3337480
+  },
+  {
+    "position": 34,
+    "name": "Triple Tap Tinkle",
+    "frame": 1,
+    "costResource": 6,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Ringing the Bell now has another +30% chance of giving +2 LV to a bonus instead of just +1 LV. Also, there's a new +20% chance of giving +3 LV instead of +2 or +1!",
+    "cost": 4271974
+  },
+  {
+    "position": 35,
+    "name": "First Try, I swear!",
+    "frame": 1,
+    "costResource": 0,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "If you throw the LAST bravery sword first, and it kills the monster, you get a +10% Sword Max DMG bonus for the rest of the story. If it doesn't kill, this bonus resets back to 0%",
+    "cost": 5468127
+  },
+  {
+    "position": 36,
+    "name": "Amplifier Stackin'",
+    "frame": 1,
+    "costResource": 2,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "You now get an additional +0.50x Multiplier at the Dawg Den for every 10 total charge across all amplifiers!",
+    "cost": 8958979
+  },
+  {
+    "position": 37,
+    "name": "Geez String",
+    "frame": 2,
+    "costResource": 14,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string, getting +1 EXP per 100% Harp Power!",
+    "cost": 441421
+  },
+  {
+    "position": 38,
+    "name": "Final Ballad of the Snail",
+    "frame": 0,
+    "costResource": 13,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives you a 1.04x higher success chance when leveling up Snail for every Power of 10 Trebel Notes you have. @ Total Bonus: {x Snail success chance",
+    "cost": 802094
+  },
+  {
+    "position": 39,
+    "name": "Fractalfly Trickledown",
+    "frame": 0,
+    "costResource": 15,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Undying Hive Layer you've destroyed!",
+    "cost": 1138644
+  },
+  {
+    "position": 40,
+    "name": "Hefty Harp",
+    "frame": 2,
+    "costResource": 13,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds +1 more string to the Harp, it even makes sound when strummed! The other ones do too, but like, this one does too! Just incase you were worried it wouldn't.",
+    "cost": 1616406
+  },
+  {
+    "position": 41,
+    "name": "Reroll Keeper",
+    "frame": 1,
+    "costResource": 5,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Each unused reroll you have in a Bravery Story gives +10% Sword Max DMG. So don't be all loosey goosey with those rerolls!",
+    "cost": 50434568
+  },
+  {
+    "position": 42,
+    "name": "6th Bucket!",
+    "frame": 1,
+    "costResource": 3,
+    "flatCost": 75000,
+    "flatCostApplies": false,
+    "description": "Adds another bucket at the Well! I guess 5 wasn't enough for a go getter like yourself!",
+    "cost": 64556247
+  },
+  {
+    "position": 43,
+    "name": "Purple Amplifier",
+    "frame": 1,
+    "costResource": 13,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 7576313
+  },
+  {
+    "position": 44,
+    "name": "Gloomie Lootie",
+    "frame": 0,
+    "costResource": 6,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+5% Drop Rate for each Colony of Gloomie Mushrooms defeated! Drop rate here as in like, the one for stuff outside of the Caverns. @ Total Bonus: +{%",
+    "cost": 135384262
+  },
+  {
+    "position": 45,
+    "name": "Variety Effect",
+    "frame": 2,
+    "costResource": 6,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Strings give +30% more for each unique string type on your harp... I see you currently have $ different strings on your harp, so your strings are all worth #% more!",
+    "cost": 173291856
+  },
+  {
+    "position": 46,
+    "name": "Gloomie Expie",
+    "frame": 0,
+    "costResource": 15,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+25% Class EXP gain for each Colony of Gloomie Mushrooms defeated! @ Total Bonus: +{%",
+    "cost": 22555389
+  },
+  {
+    "position": 47,
+    "name": "Gloomie Opie",
+    "frame": 0,
+    "costResource": 16,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+10% Villager EXP gain for each Colony of Gloomie Mushrooms successfully romanced... or defeated, whichever is higher. @ Total Bonus: +{%",
+    "cost": 28870898
+  },
+  {
+    "position": 48,
+    "name": "Noise Reduction Therapy",
+    "frame": 0,
+    "costResource": 15,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives you a multiplicative 1.20x Stealth bonus for all ninjas for every Power of 10 Quaver Notes you have. @ Total Bonus: {x Stealth",
+    "cost": 36954749
+  },
+  {
+    "position": 49,
+    "name": "Gloomie Mulch",
+    "frame": 0,
+    "costResource": 14,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gloomie mushrooms respawn +10% faster! In fact, ALL monsters across all the worlds of IdleOn respawn +10% faster!",
+    "cost": 60546661
+  },
+  {
+    "position": 50,
+    "name": "Compound Interest",
+    "frame": 2,
+    "costResource": 12,
+    "flatCost": 600,
+    "flatCostApplies": false,
+    "description": "You start with +1 more Court Coins every Power of 2 HRs of AFK time at the Justice Monument! So 2Hrs you get +1 coin, 4Hrs you get +2 coins, 8Hrs you get +3 coins, and so on!",
+    "cost": 77499726
+  },
+  {
+    "position": 51,
+    "name": "Multitudinal Harp",
+    "frame": 2,
+    "costResource": 15,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds +9999 more strings to the Harp! Haha nah just +1 string, figured I'd keep you on your toes! If I tricked you, you must go pluck the F string.",
+    "cost": 99199650
+  },
+  {
+    "position": 52,
+    "name": "7rth Barckot?!",
+    "frame": 1,
+    "costResource": 4,
+    "flatCost": 1,
+    "flatCostApplies": false,
+    "description": "Adds another bucket at the Well! You DO want more buckets, right?",
+    "cost": 2045869130
+  },
+  {
+    "position": 53,
+    "name": "White Amplifier",
+    "frame": 1,
+    "costResource": 6,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 2618712486
+  },
+  {
+    "position": 54,
+    "name": "Aye String",
+    "frame": 2,
+    "costResource": 16,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string!",
+    "cost": 340847401
+  },
+  {
+    "position": 55,
+    "name": "Last Bucket!",
+    "frame": 1,
+    "costResource": 5,
+    "flatCost": 1,
+    "flatCostApplies": false,
+    "description": "Adds another bucket at the Well! And it's the last one too, I hope your bucket lust is satiated!",
+    "cost": 5491838128
+  },
+  {
+    "position": 56,
+    "name": "Big Jar Mach II",
+    "frame": 3,
+    "costResource": 20,
+    "flatCost": 10,
+    "flatCostApplies": true,
+    "description": "Upgrades the main jar, doubling the base value of every rupie you find. So if you see 2 red rupies, you actually got 4!",
+    "cost": 10
+  },
+  {
+    "position": 57,
+    "name": "Supergiant Jars",
+    "frame": 3,
+    "costResource": 20,
+    "flatCost": 25,
+    "flatCostApplies": true,
+    "description": "Jars now COMBINE to save space! 10 Jars becomes 1 large jar, which gives 10x rewards. 10 large jars become 1 giant jar, which gives 100x rewards. This continues forever!",
+    "cost": 25
+  },
+  {
+    "position": 58,
+    "name": "Evertree ~ Rupie Synergy",
+    "frame": 3,
+    "costResource": 20,
+    "flatCost": 100,
+    "flatCostApplies": true,
+    "description": "Boosts overall Rupie value by 1.10x per Evertree Trunk you've whittled! @ Total Bonus: {x",
+    "cost": 100
+  },
+  {
+    "position": 59,
+    "name": "Break All Button",
+    "frame": 3,
+    "costResource": 21,
+    "flatCost": 200,
+    "flatCostApplies": true,
+    "description": "Adds a new button to the top left of the Jar, allowing you to break all jars at once!",
+    "cost": 200
+  },
+  {
+    "position": 60,
+    "name": "Evertree Trickledown",
+    "frame": 3,
+    "costResource": 20,
+    "flatCost": 400,
+    "flatCostApplies": true,
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Evertree Trunk you've whittled!",
+    "cost": 400
+  },
+  {
+    "position": 61,
+    "name": "Big Jar Mach III",
+    "frame": 3,
+    "costResource": 21,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Upgrades the main jar, allowing you to produce 2 jar types at once!",
+    "cost": 1251
+  },
+  {
+    "position": 62,
+    "name": "Peer Reviewed Books",
+    "frame": 3,
+    "costResource": 21,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Bolaia now get +7% Study Rate per LV, instead of the previous +5% per LV!",
+    "cost": 1882
+  },
+  {
+    "position": 63,
+    "name": "Jar Production Line",
+    "frame": 3,
+    "costResource": 22,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "The requirement to make a jar is 5% lower per POW 10 jars made of the previous type. For example, making 100 Simple Jars would mean Tall jars are 10% quicker to make!",
+    "cost": 3793
+  },
+  {
+    "position": 64,
+    "name": "Rock Smart",
+    "frame": 3,
+    "costResource": 23,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "After much thought, this schematic has decided to give +20% Monument AFK gain, and +2 Starting Attempts for the Wisdom Story per POW 10 Wisdom Monument Hours.",
+    "cost": 5705
+  },
+  {
+    "position": 65,
+    "name": "Sumptuous Harp",
+    "frame": 2,
+    "costResource": 17,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds +1 more string to the Harp... all these strings really remind me of string cheese, I used to love it!",
+    "cost": 13826413179
+  },
+  {
+    "position": 66,
+    "name": "Horsey Gambit",
+    "frame": 3,
+    "costResource": 22,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Unlocks the Horsey challenge in the Gambit cavern.",
+    "cost": 17297
+  },
+  {
+    "position": 67,
+    "name": "Big Jar Mach IV",
+    "frame": 3,
+    "costResource": 22,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Upgrades the main jar, increasing the chance for multiple rupies in a jar by +50%",
+    "cost": 26017
+  },
+  {
+    "position": 68,
+    "name": "Bishop Gambit",
+    "frame": 3,
+    "costResource": 24,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Unlocks the Bishop challenge in the Gambit cavern.",
+    "cost": 52438
+  },
+  {
+    "position": 69,
+    "name": "Collect 'Em All",
+    "frame": 3,
+    "costResource": 23,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives a 1.02x chance to find a new collectible for every digit of all the rupies you own. @ Total Bonus: {x Collectible Chance",
+    "cost": 78874
+  },
+  {
+    "position": 70,
+    "name": "Max Monument Rewards",
+    "frame": 1,
+    "costResource": 24,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Monument Reward Multi now increases at the normal rate of +100% daily for 4 full days! Before this upgrade, it was only 2 days...",
+    "cost": 118638
+  },
+  {
+    "position": 71,
+    "name": "Cutting Edge Research",
+    "frame": 3,
+    "costResource": 24,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Bolaia now get a massive +10% Study Rate per LV, instead of the previous +7% per LV!",
+    "cost": 239122
+  },
+  {
+    "position": 72,
+    "name": "Queen Gambit",
+    "frame": 3,
+    "costResource": 20,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Unlocks the Queen challenge in the Gambit cavern.",
+    "cost": 359675
+  },
+  {
+    "position": 73,
+    "name": "Big Jar Mach V",
+    "frame": 3,
+    "costResource": 24,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Upgrades the main jar, doubling the base value of every rupie you find AGAIN! If 2 red rupies gave you 4 before, now it's 8!!!",
+    "cost": 724945
+  },
+  {
+    "position": 74,
+    "name": "The Sicilian",
+    "frame": 3,
+    "costResource": 25,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+10% Total Gambit Score",
+    "cost": 1090423
+  },
+  {
+    "position": 75,
+    "name": "Light Speed",
+    "frame": 3,
+    "costResource": 25,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Every POW 10 white rupies you own increases the production rate of jars by +10% @ Total Bonus: +{% Jar Producton Rate",
+    "cost": 1640156
+  },
+  {
+    "position": 76,
+    "name": "All This Ringing in my Ears",
+    "frame": 3,
+    "costResource": 25,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "When Ringing the Bell, there is now a 25% chance to get 2x more LVs than you otherwise would have gotten!",
+    "cost": 3305826
+  },
+  {
+    "position": 77,
+    "name": "Big Jar Mach VI",
+    "frame": 3,
+    "costResource": 25,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Upgrades the main jar, allowing you to produce 3 jar types at once!",
+    "cost": 4972445
+  },
+  {
+    "position": 78,
+    "name": "Castle Gambit",
+    "frame": 3,
+    "costResource": 21,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Unlocks the Castle challenge in the Gambit cavern.",
+    "cost": 7479285
+  },
+  {
+    "position": 79,
+    "name": "Dark Amplifier",
+    "frame": 1,
+    "costResource": 18,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Adds a new Amplifier stone to interact with at the Dawg Den!",
+    "cost": 1505563072816
+  },
+  {
+    "position": 80,
+    "name": "Dark Luck",
+    "frame": 3,
+    "costResource": 27,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Every POW 10 dark rupies you own increases the chance of enchanting collectibles from the Enchanted Jar by 1.10x @ Total Bonus: {x Enchantment",
+    "cost": 22674881
+  },
+  {
+    "position": 81,
+    "name": "Sanctum of LOOT",
+    "frame": 3,
+    "costResource": 27,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+20% Drop Rate for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%",
+    "cost": 45702493
+  },
+  {
+    "position": 82,
+    "name": "Big Jar Mach VII",
+    "frame": 3,
+    "costResource": 27,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Upgrades the main jar, reducing the production amount required to make jars by 30% so you can make them faster!",
+    "cost": 68743234
+  },
+  {
+    "position": 83,
+    "name": "9th Bucket!",
+    "frame": 1,
+    "costResource": 6,
+    "flatCost": 1,
+    "flatCostApplies": false,
+    "description": "Adds another bucket at the Well! Yea apparently there were a few more of these left!",
+    "cost": 65117328446092
+  },
+  {
+    "position": 84,
+    "name": "Advanced Collection",
+    "frame": 3,
+    "costResource": 28,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "You can now find new collectible types from jars, found in the new 2nd page of your collection! Go collect 'em all!",
+    "cost": 165403371
+  },
+  {
+    "position": 85,
+    "name": "Roaring Flame",
+    "frame": 3,
+    "costResource": 26,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+25% chance to get DOUBLE the Torches from Ancient Golems when picking them up!",
+    "cost": 221640517
+  },
+  {
+    "position": 86,
+    "name": "Sanctum of EXP",
+    "frame": 3,
+    "costResource": 28,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+40% Class EXP for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%",
+    "cost": 296998293
+  },
+  {
+    "position": 87,
+    "name": "Noob Gambit",
+    "frame": 3,
+    "costResource": 27,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Unlocks the Noob challenge in the Gambit cavern.",
+    "cost": 533290134
+  },
+  {
+    "position": 88,
+    "name": "Bucket Finale!",
+    "frame": 1,
+    "costResource": 7,
+    "flatCost": 1,
+    "flatCostApplies": false,
+    "description": "Adds another bucket at the Well! And yea this one is actually the last one, I don't think an 11th would fit on screen!",
+    "cost": 366577970156480
+  },
+  {
+    "position": 89,
+    "name": "Big Jar Mach VIII",
+    "frame": 3,
+    "costResource": 29,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Upgrades the main jar, doubling the base value of every rupie you find! This does not stack with the other ones... just kidding it totally does! ANOTHER 2x RUPIES!!!",
+    "cost": 957575765
+  },
+  {
+    "position": 90,
+    "name": "Billion Dollar Grant",
+    "frame": 3,
+    "costResource": 29,
+    "flatCost": 1000000000,
+    "flatCostApplies": true,
+    "description": "Bolaia now get a sumptuous +15% Study Rate per LV, instead of the previous +10% per LV!",
+    "cost": 1000000000
+  },
+  {
+    "position": 91,
+    "name": "Sanctum of DMG",
+    "frame": 3,
+    "costResource": 29,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "+100% Total Damage for each Sanctum of Ancient Golems you've cleared! @ Total Bonus: +{%",
+    "cost": 2304026879
+  },
+  {
+    "position": 92,
+    "name": "Triple Decker Extender",
+    "frame": 4,
+    "costResource": 30,
+    "flatCost": 150,
+    "flatCostApplies": true,
+    "description": "All coinstacks at The Fountain can stack +3 coins higher than before!",
+    "cost": 150
+  },
+  {
+    "position": 93,
+    "name": "Trench ~ Coin Synergy",
+    "frame": 4,
+    "costResource": 31,
+    "flatCost": 500,
+    "flatCostApplies": true,
+    "description": "Boosts the value of all coin types, also called Currencies, by 1.10x per Trench Depth you've cast! @ Total Bonus: {x",
+    "cost": 500
+  },
+  {
+    "position": 94,
+    "name": "Trench Trickledown",
+    "frame": 4,
+    "costResource": 31,
+    "flatCost": 2500,
+    "flatCostApplies": true,
+    "description": "+15% All Skill Efficiency, and +10% All Skill EXP gain per Bottomless Trench Depth you've cast down to!",
+    "cost": 2500
+  },
+  {
+    "position": 95,
+    "name": "Size DOES Matter",
+    "frame": 4,
+    "costResource": 32,
+    "flatCost": 7500,
+    "flatCostApplies": true,
+    "description": "When collecting a coinstack at The Fountain, you get +10% MULTI per stack height. Example:If a stack was 5 coins high, they'd all be worth 1.50x more!!!",
+    "cost": 7500
+  },
+  {
+    "position": 96,
+    "name": "Monument Mogmaxing",
+    "frame": 1,
+    "costResource": 34,
+    "flatCost": 25000,
+    "flatCostApplies": true,
+    "description": "Monument Reward Multi now increases at the normal rate of +100% daily for 6 full days! Before this upgrade, it was only 4 days...",
+    "cost": 25000
+  },
+  {
+    "position": 97,
+    "name": "2nd Billion Dollar Grant",
+    "frame": 3,
+    "costResource": 33,
+    "flatCost": 1000000000,
+    "flatCostApplies": true,
+    "description": "Bolaia now get a brilliant +20% Study Rate per LV, instead of the previous +15% per LV!",
+    "cost": 1000000000
+  },
+  {
+    "position": 98,
+    "name": "Glunko Conglomeration",
+    "frame": 4,
+    "costResource": 34,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Crystal Glunko monsters in Cavern 18 now respawn 25% faster!",
+    "cost": 43006641120
+  },
+  {
+    "position": 99,
+    "name": "More Goo",
+    "frame": 4,
+    "costResource": 35,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Whenever you pick up shapes dropped by Crystal Glunko monsters, there's a 10% chance to get DOUBLE the amount!",
+    "cost": 57628899101
+  },
+  {
+    "position": 100,
+    "name": "Justin Opal",
+    "frame": 0,
+    "costResource": 36,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Its 'just an' Opal. A single opal.",
+    "cost": 103478451226
+  },
+  {
+    "position": 101,
+    "name": "Even More Goo",
+    "frame": 4,
+    "costResource": 36,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Boosts your Double Shape chance from 10% up to 20%",
+    "cost": 138661124643
+  },
+  {
+    "position": 102,
+    "name": "Anotha One",
+    "frame": 1,
+    "costResource": 37,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Gives you a 2nd Golden Bucket, which fills faster as described by the 'Golden Bucket Boost' upgrade at Cavern 16's Fountain",
+    "cost": 185805907021
+  },
+  {
+    "position": 103,
+    "name": "Increasingly More Goo",
+    "frame": 4,
+    "costResource": 37,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Boosts your Double Shape chance from 20% up to 30%",
+    "cost": 333633086647
+  },
+  {
+    "position": 104,
+    "name": "Rift Guy",
+    "frame": 4,
+    "costResource": 0,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Hey bet you weren't expecting to see me here, huh? Well, that's just how it goes with me, it's in my blood. It's how I roll. Go ahead, create me. Or don't, I'll keep being me.",
+    "cost": 8.37116099364274e+16
+  },
+  {
+    "position": 105,
+    "name": "Bee String",
+    "frame": 2,
+    "costResource": 18,
+    "flatCost": 10,
+    "flatCostApplies": false,
+    "description": "Permanently unlocks a new String Type for the Harp! You can level it up just like any other string!",
+    "cost": 8512319027340114
+  }
+]

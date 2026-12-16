@@ -1,0 +1,12 @@
+{
+  "1": {"level": 1, "items": 3, "fewest": 1, "lowest": 1, "tab2": 1, "tab3": 1, "tab4": 1},
+  "2": {"level": 2, "items": 8, "fewest": 60, "lowest": 1, "tab2": 3, "tab3": 3, "tab4": 3},
+  "3": {"level": 3, "items": 14, "fewest": 60, "lowest": 2, "tab2": 4, "tab3": 6, "tab4": 6},
+  "4": {"level": 4, "items": 24, "fewest": 60, "lowest": 50, "tab2": 9, "tab3": 10, "tab4": 10},
+  "5": {"level": 5, "items": 34, "fewest": 60, "lowest": 50, "tab2": 11, "tab3": 13, "tab4": 13},
+  "6": {"level": 6, "items": 45, "fewest": 80, "lowest": 50, "tab2": 13, "tab3": 15, "tab4": 15},
+  "7": {"level": 7, "items": 55, "fewest": 80, "lowest": 50, "tab2": 15, "tab3": 17, "tab4": 17},
+  "8": {"level": 8, "items": 70, "fewest": 80, "lowest": 50, "tab2": 17, "tab3": 23, "tab4": 24},
+  "9": {"level": 9, "items": 90, "fewest": 80, "lowest": 50, "tab2": 23, "tab3": 36, "tab4": 44},
+  "10": {"level": 10, "items": 110, "fewest": 80, "lowest": 50, "tab2": 30, "tab3": 49, "tab4": 60}
+}

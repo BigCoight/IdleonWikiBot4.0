@@ -1,0 +1,11 @@
+{
+  "HarpNewNote_Cost": {
+    "fact": "buff_cavern_rules",
+    "rule": "HarpNewNote_Cost",
+    "arguments": [],
+    "slotAttribute": "Holes",
+    "slotPath": [11, 20],
+    "input": null,
+    "shown": null
+  }
+}

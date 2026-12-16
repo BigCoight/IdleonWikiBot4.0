@@ -10,7 +10,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(0, <MapStationModel>{
             "key": "0:15",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 15,
             "picture": "Grasslands_Gary",
             "actorType": "NPCs",
@@ -23,7 +23,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(1, <MapStationModel>{
             "key": "0:7",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 7,
             "picture": "StatueMan",
             "actorType": "Scenery",
@@ -36,7 +36,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(2, <MapStationModel>{
             "key": "0:2",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 2,
             "picture": "Furnace",
             "actorType": "Scenery",
@@ -49,7 +49,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(3, <MapStationModel>{
             "key": "0:11",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 11,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -62,7 +62,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(4, <MapStationModel>{
             "key": "0:19",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 19,
             "picture": "Clown",
             "actorType": "NPCs",
@@ -75,7 +75,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(5, <MapStationModel>{
             "key": "0:5",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 5,
             "picture": "GrassShopKeep",
             "actorType": "Scenery",
@@ -88,7 +88,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(6, <MapStationModel>{
             "key": "0:16",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 16,
             "picture": "Mr_Pigibank",
             "actorType": "NPCs",
@@ -101,7 +101,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(7, <MapStationModel>{
             "key": "0:3",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": 3,
             "picture": "AnvilG",
             "actorType": "Scenery",
@@ -114,7 +114,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(8, <MapStationModel>{
             "key": "0:Doggy",
             "map": 0,
-            "area": new GameText("Blunder Hills"),
+            "area": new GameText("Blunder_Hills"),
             "instance": undefined,
             "picture": "Doggy",
             "actorType": "",
@@ -127,7 +127,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(9, <MapStationModel>{
             "key": "2:6",
             "map": 2,
-            "area": new GameText("Froggy Fields"),
+            "area": new GameText("Froggy_Fields"),
             "instance": 6,
             "picture": "Colosseum",
             "actorType": "Scenery",
@@ -140,7 +140,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(10, <MapStationModel>{
             "key": "6:1",
             "map": 6,
-            "area": new GameText("Tunnels Entrance"),
+            "area": new GameText("Tunnels_Entrance"),
             "instance": 1,
             "picture": "Furnace",
             "actorType": "Scenery",
@@ -153,7 +153,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(11, <MapStationModel>{
             "key": "12:7",
             "map": 12,
-            "area": new GameText("Slip Slidy Ledges"),
+            "area": new GameText("Slip_Slidy_Ledges"),
             "instance": 7,
             "picture": "Furnace",
             "actorType": "Scenery",
@@ -166,7 +166,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(12, <MapStationModel>{
             "key": "12:Keymaster",
             "map": 12,
-            "area": new GameText("Slip Slidy Ledges"),
+            "area": new GameText("Slip_Slidy_Ledges"),
             "instance": undefined,
             "picture": "Keymaster",
             "actorType": "",
@@ -179,7 +179,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(13, <MapStationModel>{
             "key": "14:7",
             "map": 14,
-            "area": new GameText("Valley Of The Beans"),
+            "area": new GameText("Valley_Of_The_Beans"),
             "instance": 7,
             "picture": "Ballio",
             "actorType": "Scenery3",
@@ -192,7 +192,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(14, <MapStationModel>{
             "key": "14:AhoopsBlob",
             "map": 14,
-            "area": new GameText("Valley Of The Beans"),
+            "area": new GameText("Valley_Of_The_Beans"),
             "instance": undefined,
             "picture": "AhoopsBlob",
             "actorType": "",
@@ -205,7 +205,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(15, <MapStationModel>{
             "key": "19:7",
             "map": 19,
-            "area": new GameText("Winding Willows"),
+            "area": new GameText("Winding_Willows"),
             "instance": 7,
             "picture": "Dartio",
             "actorType": "Scenery3",
@@ -231,7 +231,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(17, <MapStationModel>{
             "key": "26:7",
             "map": 26,
-            "area": new GameText("Forest Outskirts"),
+            "area": new GameText("Forest_Outskirts"),
             "instance": 7,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -244,7 +244,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(18, <MapStationModel>{
             "key": "27:7",
             "map": 27,
-            "area": new GameText("Encroaching Forest Villas"),
+            "area": new GameText("Encroaching_Forest_Villas"),
             "instance": 7,
             "picture": "BossDoor",
             "actorType": "Scenery",
@@ -257,7 +257,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(19, <MapStationModel>{
             "key": "27:5",
             "map": 27,
-            "area": new GameText("Encroaching Forest Villas"),
+            "area": new GameText("Encroaching_Forest_Villas"),
             "instance": 5,
             "picture": "ShopTiki",
             "actorType": "Scenery",
@@ -270,7 +270,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(20, <MapStationModel>{
             "key": "30:7",
             "map": 30,
-            "area": new GameText("The Roots"),
+            "area": new GameText("The_Roots"),
             "instance": 7,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -283,7 +283,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(21, <MapStationModel>{
             "key": "31:3",
             "map": 31,
-            "area": new GameText("Where the Branches End"),
+            "area": new GameText("Where_the_Branches_End"),
             "instance": 3,
             "picture": "Telescope",
             "actorType": "NPCs",
@@ -296,7 +296,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(22, <MapStationModel>{
             "key": "37:SpikeTrap",
             "map": 37,
-            "area": new GameText("Spike Surprise"),
+            "area": new GameText("Spike_Surprise"),
             "instance": undefined,
             "picture": "SpikeTrap",
             "actorType": "",
@@ -309,7 +309,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(23, <MapStationModel>{
             "key": "39:4",
             "map": 39,
-            "area": new GameText("Grandfrog's Backyard"),
+            "area": new GameText("Grandfrog's_Backyard"),
             "instance": 4,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -322,7 +322,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(24, <MapStationModel>{
             "key": "41:Doggy",
             "map": 41,
-            "area": new GameText("Pet Park"),
+            "area": new GameText("Pet_Park"),
             "instance": undefined,
             "picture": "Doggy",
             "actorType": "",
@@ -335,7 +335,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(25, <MapStationModel>{
             "key": "42:3",
             "map": 42,
-            "area": new GameText("Grand Owl Perch"),
+            "area": new GameText("Grand_Owl_Perch"),
             "instance": 3,
             "picture": "Owl",
             "actorType": "Scenery2",
@@ -348,7 +348,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(26, <MapStationModel>{
             "key": "43:RGstat",
             "map": 43,
-            "area": new GameText("The Royal Castle"),
+            "area": new GameText("The_Royal_Castle"),
             "instance": undefined,
             "picture": "RGstat",
             "actorType": "",
@@ -361,7 +361,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(27, <MapStationModel>{
             "key": "43:RGstatC",
             "map": 43,
-            "area": new GameText("The Royal Castle"),
+            "area": new GameText("The_Royal_Castle"),
             "instance": undefined,
             "picture": "RGstatC",
             "actorType": "",
@@ -374,7 +374,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(28, <MapStationModel>{
             "key": "50:9",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 9,
             "picture": "Obols",
             "actorType": "Scenery",
@@ -387,7 +387,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(29, <MapStationModel>{
             "key": "50:5",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 5,
             "picture": "DesShop",
             "actorType": "Scenery",
@@ -400,7 +400,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(30, <MapStationModel>{
             "key": "50:15",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 15,
             "picture": "Desert_Davey",
             "actorType": "NPCs",
@@ -413,7 +413,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(31, <MapStationModel>{
             "key": "50:20",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 20,
             "picture": "Clown",
             "actorType": "NPCs",
@@ -426,7 +426,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(32, <MapStationModel>{
             "key": "50:11",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 11,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -439,7 +439,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(33, <MapStationModel>{
             "key": "50:3",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 3,
             "picture": "DesAnv",
             "actorType": "Scenery",
@@ -452,7 +452,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(34, <MapStationModel>{
             "key": "50:16",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 16,
             "picture": "Postboy_Pablob",
             "actorType": "NPCs",
@@ -465,7 +465,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(35, <MapStationModel>{
             "key": "50:23",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": 23,
             "picture": "Vote",
             "actorType": "Scenery2",
@@ -478,7 +478,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(36, <MapStationModel>{
             "key": "50:Skulls",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": undefined,
             "picture": "Skulls",
             "actorType": "",
@@ -491,7 +491,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(37, <MapStationModel>{
             "key": "50:Skull",
             "map": 50,
-            "area": new GameText("YumYum Grotto"),
+            "area": new GameText("YumYum_Grotto"),
             "instance": undefined,
             "picture": "Skull",
             "actorType": "",
@@ -504,7 +504,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(38, <MapStationModel>{
             "key": "52:7",
             "map": 52,
-            "area": new GameText("The Mimic Hole"),
+            "area": new GameText("The_Mimic_Hole"),
             "instance": 7,
             "picture": "Colosseum",
             "actorType": "Scenery",
@@ -517,7 +517,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(39, <MapStationModel>{
             "key": "54:4",
             "map": 54,
-            "area": new GameText("Salty Shores"),
+            "area": new GameText("Salty_Shores"),
             "instance": 4,
             "picture": "FishTK",
             "actorType": "Scenery",
@@ -530,7 +530,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(40, <MapStationModel>{
             "key": "55:7",
             "map": 55,
-            "area": new GameText("Faraway Piers"),
+            "area": new GameText("Faraway_Piers"),
             "instance": 7,
             "picture": "FishShoppe",
             "actorType": "Scenery",
@@ -543,7 +543,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(41, <MapStationModel>{
             "key": "55:4",
             "map": 55,
-            "area": new GameText("Faraway Piers"),
+            "area": new GameText("Faraway_Piers"),
             "instance": 4,
             "picture": "FishTK",
             "actorType": "Scenery",
@@ -556,7 +556,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(42, <MapStationModel>{
             "key": "61:4",
             "map": 61,
-            "area": new GameText("Deepwater Docks"),
+            "area": new GameText("Deepwater_Docks"),
             "instance": 4,
             "picture": "FishTK",
             "actorType": "Scenery",
@@ -569,7 +569,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(43, <MapStationModel>{
             "key": "61:Bottle",
             "map": 61,
-            "area": new GameText("Deepwater Docks"),
+            "area": new GameText("Deepwater_Docks"),
             "instance": undefined,
             "picture": "Bottle",
             "actorType": "",
@@ -582,7 +582,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(44, <MapStationModel>{
             "key": "61:IslandBoard",
             "map": 61,
-            "area": new GameText("Deepwater Docks"),
+            "area": new GameText("Deepwater_Docks"),
             "instance": undefined,
             "picture": "IslandBoard",
             "actorType": "",
@@ -595,7 +595,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(45, <MapStationModel>{
             "key": "61:Raft",
             "map": 61,
-            "area": new GameText("Deepwater Docks"),
+            "area": new GameText("Deepwater_Docks"),
             "instance": undefined,
             "picture": "Raft",
             "actorType": "",
@@ -608,7 +608,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(46, <MapStationModel>{
             "key": "63:6",
             "map": 63,
-            "area": new GameText("Up Up Down Down"),
+            "area": new GameText("Up_Up_Down_Down"),
             "instance": 6,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -634,7 +634,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(48, <MapStationModel>{
             "key": "70:7",
             "map": 70,
-            "area": new GameText("Heaty Hole"),
+            "area": new GameText("Heaty_Hole"),
             "instance": 7,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -647,7 +647,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(49, <MapStationModel>{
             "key": "73:3",
             "map": 73,
-            "area": new GameText("The Oasis"),
+            "area": new GameText("The_Oasis"),
             "instance": 3,
             "picture": "Kangaroo",
             "actorType": "Scenery2",
@@ -660,7 +660,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(50, <MapStationModel>{
             "key": "100:15",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 15,
             "picture": "Drone",
             "actorType": "Scenery2",
@@ -673,7 +673,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(51, <MapStationModel>{
             "key": "100:17",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 17,
             "picture": "TotemMini",
             "actorType": "Scenery2",
@@ -686,7 +686,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(52, <MapStationModel>{
             "key": "100:14",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 14,
             "picture": "Deathnote",
             "actorType": "Scenery",
@@ -699,7 +699,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(53, <MapStationModel>{
             "key": "100:13",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 13,
             "picture": "SaltLick",
             "actorType": "Scenery",
@@ -712,7 +712,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(54, <MapStationModel>{
             "key": "100:19",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 19,
             "picture": "AC",
             "actorType": "Scenery2",
@@ -725,7 +725,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(55, <MapStationModel>{
             "key": "100:12",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 12,
             "picture": "Books",
             "actorType": "Scenery",
@@ -738,7 +738,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(56, <MapStationModel>{
             "key": "100:6",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 6,
             "picture": "Iceland_Irwin",
             "actorType": "NPCs",
@@ -751,7 +751,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(57, <MapStationModel>{
             "key": "100:4",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 4,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -764,7 +764,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(58, <MapStationModel>{
             "key": "100:9",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 9,
             "picture": "PrayRock",
             "actorType": "Scenery",
@@ -777,7 +777,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(59, <MapStationModel>{
             "key": "100:16",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 16,
             "picture": "AutoArm",
             "actorType": "Scenery",
@@ -790,7 +790,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(60, <MapStationModel>{
             "key": "100:5",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 5,
             "picture": "Shop",
             "actorType": "Scenery",
@@ -803,7 +803,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(61, <MapStationModel>{
             "key": "100:10",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 10,
             "picture": "Workbench",
             "actorType": "Scenery",
@@ -816,7 +816,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(62, <MapStationModel>{
             "key": "100:11",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 11,
             "picture": "Printer",
             "actorType": "Scenery",
@@ -829,7 +829,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(63, <MapStationModel>{
             "key": "100:8",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 8,
             "picture": "Refinery",
             "actorType": "Scenery",
@@ -842,7 +842,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(64, <MapStationModel>{
             "key": "100:21",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 21,
             "picture": "Hatrack",
             "actorType": "Scenery3",
@@ -855,7 +855,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(65, <MapStationModel>{
             "key": "100:20",
             "map": 100,
-            "area": new GameText("Frostbite Towndra"),
+            "area": new GameText("Frostbite_Towndra"),
             "instance": 20,
             "picture": "LilC",
             "actorType": "Scenery3",
@@ -868,7 +868,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(66, <MapStationModel>{
             "key": "103:6",
             "map": 103,
-            "area": new GameText("Snowfield Outskirts"),
+            "area": new GameText("Snowfield_Outskirts"),
             "instance": 6,
             "picture": "Colosseum",
             "actorType": "Scenery",
@@ -881,7 +881,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(67, <MapStationModel>{
             "key": "107:5",
             "map": 107,
-            "area": new GameText("Rollin' Tundra"),
+            "area": new GameText("Rollin'_Tundra"),
             "instance": 5,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -894,7 +894,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(68, <MapStationModel>{
             "key": "113:5",
             "map": 113,
-            "area": new GameText("Crystal Basecamp"),
+            "area": new GameText("Crystal_Basecamp"),
             "instance": 5,
             "picture": "BossDoor3",
             "actorType": "Scenery",
@@ -907,7 +907,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(69, <MapStationModel>{
             "key": "118:4",
             "map": 118,
-            "area": new GameText("Inside the Igloo"),
+            "area": new GameText("Inside_the_Igloo"),
             "instance": 4,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -920,7 +920,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(70, <MapStationModel>{
             "key": "120:3",
             "map": 120,
-            "area": new GameText("Equinox Valley"),
+            "area": new GameText("Equinox_Valley"),
             "instance": 3,
             "picture": "Mirror",
             "actorType": "Scenery2",
@@ -933,7 +933,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(71, <MapStationModel>{
             "key": "120:4",
             "map": 120,
-            "area": new GameText("Equinox Valley"),
+            "area": new GameText("Equinox_Valley"),
             "instance": 4,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -946,7 +946,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(72, <MapStationModel>{
             "key": "150:15",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 15,
             "picture": "Lab",
             "actorType": "Scenery",
@@ -959,7 +959,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(73, <MapStationModel>{
             "key": "150:16",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 16,
             "picture": "Shop4",
             "actorType": "Scenery",
@@ -972,7 +972,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(74, <MapStationModel>{
             "key": "150:21",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 21,
             "picture": "Tome",
             "actorType": "Scenery2",
@@ -985,7 +985,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(75, <MapStationModel>{
             "key": "150:13",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 13,
             "picture": "Menu",
             "actorType": "Scenery",
@@ -998,7 +998,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(76, <MapStationModel>{
             "key": "150:19",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 19,
             "picture": "Nebula_Neddy",
             "actorType": "NPCs",
@@ -1011,7 +1011,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(77, <MapStationModel>{
             "key": "150:22",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 22,
             "picture": "Hatrack2",
             "actorType": "Scenery3",
@@ -1024,7 +1024,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(78, <MapStationModel>{
             "key": "150:14",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 14,
             "picture": "PetNest",
             "actorType": "Scenery",
@@ -1037,7 +1037,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(79, <MapStationModel>{
             "key": "150:17",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": 17,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -1050,7 +1050,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(80, <MapStationModel>{
             "key": "150:Toucan",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": undefined,
             "picture": "Toucan",
             "actorType": "",
@@ -1063,7 +1063,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(81, <MapStationModel>{
             "key": "150:Kitchen",
             "map": 150,
-            "area": new GameText("Outer World Town"),
+            "area": new GameText("Outer_World_Town"),
             "instance": undefined,
             "picture": "Kitchen",
             "actorType": "",
@@ -1076,7 +1076,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(82, <MapStationModel>{
             "key": "152:3",
             "map": 152,
-            "area": new GameText("TV Outpost"),
+            "area": new GameText("TV_Outpost"),
             "instance": 3,
             "picture": "Colosseum",
             "actorType": "Scenery",
@@ -1089,7 +1089,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(83, <MapStationModel>{
             "key": "155:4",
             "map": 155,
-            "area": new GameText("Mountainous Deugh"),
+            "area": new GameText("Mountainous_Deugh"),
             "instance": 4,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -1102,7 +1102,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(84, <MapStationModel>{
             "key": "157:4",
             "map": 157,
-            "area": new GameText("Jelly Cube Bridge"),
+            "area": new GameText("Jelly_Cube_Bridge"),
             "instance": 4,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -1115,7 +1115,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(85, <MapStationModel>{
             "key": "163:6",
             "map": 163,
-            "area": new GameText("Enclave of Eyes"),
+            "area": new GameText("Enclave_of_Eyes"),
             "instance": 6,
             "picture": "BossDoor2",
             "actorType": "Scenery",
@@ -1128,7 +1128,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(86, <MapStationModel>{
             "key": "163:Deadeyz",
             "map": 163,
-            "area": new GameText("Enclave of Eyes"),
+            "area": new GameText("Enclave_of_Eyes"),
             "instance": undefined,
             "picture": "Deadeyz",
             "actorType": "",
@@ -1141,7 +1141,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(87, <MapStationModel>{
             "key": "166:RiftBonus",
             "map": 166,
-            "area": new GameText("The Rift"),
+            "area": new GameText("The_Rift"),
             "instance": undefined,
             "picture": "RiftBonus",
             "actorType": "",
@@ -1154,7 +1154,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(88, <MapStationModel>{
             "key": "200:23",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 23,
             "picture": "Lava_Larry",
             "actorType": "NPCs",
@@ -1167,7 +1167,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(89, <MapStationModel>{
             "key": "200:7",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 7,
             "picture": "Computer",
             "actorType": "Scenery2",
@@ -1180,7 +1180,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(90, <MapStationModel>{
             "key": "200:20",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 20,
             "picture": "BlobG",
             "actorType": "Scenery2",
@@ -1193,7 +1193,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(91, <MapStationModel>{
             "key": "200:8",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 8,
             "picture": "Altare",
             "actorType": "Scenery2",
@@ -1206,7 +1206,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(92, <MapStationModel>{
             "key": "200:4",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 4,
             "picture": "Map",
             "actorType": "Scenery2",
@@ -1219,7 +1219,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(93, <MapStationModel>{
             "key": "200:21",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 21,
             "picture": "Moleoo",
             "actorType": "Scenery2",
@@ -1232,7 +1232,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(94, <MapStationModel>{
             "key": "200:5",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 5,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -1245,7 +1245,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(95, <MapStationModel>{
             "key": "200:19",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 19,
             "picture": "Slab",
             "actorType": "Scenery2",
@@ -1258,7 +1258,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(96, <MapStationModel>{
             "key": "200:24",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": 24,
             "picture": "CoralBoi",
             "actorType": "Scenery3",
@@ -1271,7 +1271,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(97, <MapStationModel>{
             "key": "200:Toucan2",
             "map": 200,
-            "area": new GameText("Magma Rivertown"),
+            "area": new GameText("Magma_Rivertown"),
             "instance": undefined,
             "picture": "Toucan2",
             "actorType": "",
@@ -1284,7 +1284,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(98, <MapStationModel>{
             "key": "202:6",
             "map": 202,
-            "area": new GameText("Niagrilled Falls"),
+            "area": new GameText("Niagrilled_Falls"),
             "instance": 6,
             "picture": "Colosseum",
             "actorType": "Scenery",
@@ -1297,7 +1297,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(99, <MapStationModel>{
             "key": "208:5",
             "map": 208,
-            "area": new GameText("OJ Bay"),
+            "area": new GameText("OJ_Bay"),
             "instance": 5,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -1310,7 +1310,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(100, <MapStationModel>{
             "key": "211:3",
             "map": 211,
-            "area": new GameText("Miner Mole Outskirts"),
+            "area": new GameText("Miner_Mole_Outskirts"),
             "instance": 3,
             "picture": "BossDoor2",
             "actorType": "Scenery",
@@ -1323,7 +1323,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(101, <MapStationModel>{
             "key": "212:4",
             "map": 212,
-            "area": new GameText("Crawly Catacombs"),
+            "area": new GameText("Crawly_Catacombs"),
             "instance": 4,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -1336,7 +1336,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(102, <MapStationModel>{
             "key": "216:bonfire",
             "map": 216,
-            "area": new GameText("The Hole"),
+            "area": new GameText("The_Hole"),
             "instance": undefined,
             "picture": "bonfire",
             "actorType": "",
@@ -1349,7 +1349,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(103, <MapStationModel>{
             "key": "250:10",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 10,
             "picture": "Stall",
             "actorType": "Scenery2",
@@ -1362,7 +1362,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(104, <MapStationModel>{
             "key": "250:9",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 9,
             "picture": "Compost",
             "actorType": "Scenery2",
@@ -1375,7 +1375,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(105, <MapStationModel>{
             "key": "250:14",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 14,
             "picture": "BN",
             "actorType": "Scenery2",
@@ -1388,7 +1388,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(106, <MapStationModel>{
             "key": "250:5",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 5,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -1401,7 +1401,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(107, <MapStationModel>{
             "key": "250:11",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 11,
             "picture": "W6shop",
             "actorType": "Scenery2",
@@ -1414,7 +1414,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(108, <MapStationModel>{
             "key": "250:12",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 12,
             "picture": "Moneybags",
             "actorType": "Scenery2",
@@ -1427,7 +1427,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(109, <MapStationModel>{
             "key": "250:24",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 24,
             "picture": "SummStonePed",
             "actorType": "Scenery2",
@@ -1440,7 +1440,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(110, <MapStationModel>{
             "key": "250:18",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": 18,
             "picture": "SummStonePed",
             "actorType": "Scenery2",
@@ -1453,7 +1453,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(111, <MapStationModel>{
             "key": "250:Toucan3",
             "map": 250,
-            "area": new GameText("Spirit Village"),
+            "area": new GameText("Spirit_Village"),
             "instance": undefined,
             "picture": "Toucan3",
             "actorType": "",
@@ -1466,7 +1466,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(112, <MapStationModel>{
             "key": "252:4",
             "map": 252,
-            "area": new GameText("Picnic Bridgeways"),
+            "area": new GameText("Picnic_Bridgeways"),
             "instance": 4,
             "picture": "Colosseum",
             "actorType": "Scenery",
@@ -1479,7 +1479,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(113, <MapStationModel>{
             "key": "256:7",
             "map": 256,
-            "area": new GameText("Bamboo Laboredge"),
+            "area": new GameText("Bamboo_Laboredge"),
             "instance": 7,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -1492,7 +1492,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(114, <MapStationModel>{
             "key": "257:3",
             "map": 257,
-            "area": new GameText("Lightway Path"),
+            "area": new GameText("Lightway_Path"),
             "instance": 3,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -1505,7 +1505,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(115, <MapStationModel>{
             "key": "259:7",
             "map": 259,
-            "area": new GameText("Above the Clouds"),
+            "area": new GameText("Above_the_Clouds"),
             "instance": 7,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -1518,7 +1518,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(116, <MapStationModel>{
             "key": "262:6",
             "map": 262,
-            "area": new GameText("Yolkrock Basin"),
+            "area": new GameText("Yolkrock_Basin"),
             "instance": 6,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -1531,7 +1531,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(117, <MapStationModel>{
             "key": "264:3",
             "map": 264,
-            "area": new GameText("Emperor's Castle Doorstep"),
+            "area": new GameText("Emperor's_Castle_Doorstep"),
             "instance": 3,
             "picture": "poster",
             "actorType": "Scenery3",
@@ -1544,7 +1544,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(118, <MapStationModel>{
             "key": "264:4",
             "map": 264,
-            "area": new GameText("Emperor's Castle Doorstep"),
+            "area": new GameText("Emperor's_Castle_Doorstep"),
             "instance": 4,
             "picture": "Summz",
             "actorType": "Scenery3",
@@ -1557,7 +1557,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(119, <MapStationModel>{
             "key": "300:8",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 8,
             "picture": "Fishie2",
             "actorType": "Scenery3",
@@ -1570,7 +1570,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(120, <MapStationModel>{
             "key": "300:3",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 3,
             "picture": "Shoppy7",
             "actorType": "Scenery3",
@@ -1583,7 +1583,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(121, <MapStationModel>{
             "key": "300:15",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 15,
             "picture": "Research_Desk",
             "actorType": "Scenery3",
@@ -1596,7 +1596,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(122, <MapStationModel>{
             "key": "300:4",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 4,
             "picture": "Chest",
             "actorType": "Scenery",
@@ -1609,7 +1609,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(123, <MapStationModel>{
             "key": "300:19",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 19,
             "picture": "LilMena",
             "actorType": "Scenery3",
@@ -1622,7 +1622,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(124, <MapStationModel>{
             "key": "300:13",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 13,
             "picture": "Whale",
             "actorType": "Scenery3",
@@ -1635,7 +1635,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(125, <MapStationModel>{
             "key": "300:12",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 12,
             "picture": "butler",
             "actorType": "Scenery3",
@@ -1648,7 +1648,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(126, <MapStationModel>{
             "key": "300:14",
             "map": 300,
-            "area": new GameText("Shimmerfin Grove"),
+            "area": new GameText("Shimmerfin_Grove"),
             "instance": 14,
             "picture": "Ballot2",
             "actorType": "Scenery3",
@@ -1661,7 +1661,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(127, <MapStationModel>{
             "key": "302:3",
             "map": 302,
-            "area": new GameText("Doodle Reef"),
+            "area": new GameText("Doodle_Reef"),
             "instance": 3,
             "picture": "Zenelith",
             "actorType": "NPCs",
@@ -1674,7 +1674,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(128, <MapStationModel>{
             "key": "304:6",
             "map": 304,
-            "area": new GameText("Barnacle Curb"),
+            "area": new GameText("Barnacle_Curb"),
             "instance": 6,
             "picture": "CoralRed",
             "actorType": "Scenery3",
@@ -1687,7 +1687,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(129, <MapStationModel>{
             "key": "305:4",
             "map": 305,
-            "area": new GameText("Balloon Bay"),
+            "area": new GameText("Balloon_Bay"),
             "instance": 4,
             "picture": "CoralBoi",
             "actorType": "Scenery3",
@@ -1700,7 +1700,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(130, <MapStationModel>{
             "key": "307:Skull",
             "map": 307,
-            "area": new GameText("Plastic Basin"),
+            "area": new GameText("Plastic_Basin"),
             "instance": undefined,
             "picture": "Skull",
             "actorType": "",
@@ -1713,7 +1713,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(131, <MapStationModel>{
             "key": "308:4",
             "map": 308,
-            "area": new GameText("Puffpuff Overpass"),
+            "area": new GameText("Puffpuff_Overpass"),
             "instance": 4,
             "picture": "Worship",
             "actorType": "Scenery",
@@ -1726,7 +1726,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(132, <MapStationModel>{
             "key": "310:3",
             "map": 310,
-            "area": new GameText("Middle of Nowhere"),
+            "area": new GameText("Middle_of_Nowhere"),
             "instance": 3,
             "picture": "Construb",
             "actorType": "Scenery3",
@@ -1739,7 +1739,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(133, <MapStationModel>{
             "key": "317:3",
             "map": 317,
-            "area": new GameText("Pirate Upper Deck"),
+            "area": new GameText("Pirate_Upper_Deck"),
             "instance": 3,
             "picture": "PirateShop",
             "actorType": "Scenery3",
@@ -1752,7 +1752,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(134, <MapStationModel>{
             "key": "318:3",
             "map": 318,
-            "area": new GameText("Sushi Perimeter"),
+            "area": new GameText("Sushi_Perimeter"),
             "instance": 3,
             "picture": "SushiKitchen",
             "actorType": "Scenery3",
@@ -1765,7 +1765,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(135, <MapStationModel>{
             "key": "319:3",
             "map": 319,
-            "area": new GameText("Jellofish Fields"),
+            "area": new GameText("Jellofish_Fields"),
             "instance": 3,
             "picture": "JellyCube",
             "actorType": "Scenery3",
@@ -1778,7 +1778,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(136, <MapStationModel>{
             "key": "321:4",
             "map": 321,
-            "area": new GameText("Trench Precipice"),
+            "area": new GameText("Trench_Precipice"),
             "instance": 4,
             "picture": "ButtonG",
             "actorType": "Scenery3",
@@ -1791,7 +1791,7 @@ export const initMapStationRepo = () => {
         new MapStationBase(137, <MapStationModel>{
             "key": "324:Jelliefish",
             "map": 324,
-            "area": new GameText("Molten Edge"),
+            "area": new GameText("Molten_Edge"),
             "instance": undefined,
             "picture": "Jelliefish",
             "actorType": "",

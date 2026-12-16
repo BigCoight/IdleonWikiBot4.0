@@ -1,0 +1,110 @@
+{
+  "More Wishes": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [0],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 0],
+    "input": null,
+    "shown": null
+  },
+  "Another Try": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [1],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 1],
+    "input": null,
+    "shown": null
+  },
+  "1000000 Opals": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [2],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 2],
+    "input": null,
+    "shown": null
+  },
+  "Bring Them Back": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [3],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 3],
+    "input": null,
+    "shown": null
+  },
+  "World 4 Stuff": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [4],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 4],
+    "input": null,
+    "shown": null
+  },
+  "A Moderate Discount": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [5],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 5],
+    "input": null,
+    "shown": null
+  },
+  "World 5 Things": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [6],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 6],
+    "input": null,
+    "shown": null
+  },
+  "Infinite Resources": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [7],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 7],
+    "input": null,
+    "shown": null
+  },
+  "World 6 Majigers": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [8],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 8],
+    "input": null,
+    "shown": null
+  },
+  "Knowledge of Future": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [9],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 9],
+    "input": null,
+    "shown": null
+  },
+  "World 7 Watsinames": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [10],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 10],
+    "input": null,
+    "shown": null
+  },
+  "World 8 Stuff": {
+    "fact": "buff_cavern_rules",
+    "rule": "LampWishCost",
+    "arguments": [11],
+    "slotAttribute": "Holes",
+    "slotPath": [21, 11],
+    "input": null,
+    "shown": null
+  }
+}

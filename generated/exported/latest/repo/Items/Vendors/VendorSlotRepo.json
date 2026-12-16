@@ -1,0 +1,1194 @@
+{
+  "Blunder Hills 1": {
+    "slot": "Blunder Hills 1",
+    "shop": "Blunder Hills",
+    "number": 1,
+    "item": "FoodHealth1",
+    "price": 8,
+    "stock": 750
+  },
+  "Blunder Hills 2": {
+    "slot": "Blunder Hills 2",
+    "shop": "Blunder Hills",
+    "number": 2,
+    "item": "FoodHealth3",
+    "price": 28,
+    "stock": 750
+  },
+  "Blunder Hills 3": {
+    "slot": "Blunder Hills 3",
+    "shop": "Blunder Hills",
+    "number": 3,
+    "item": "FoodHealth2",
+    "price": 80,
+    "stock": 750
+  },
+  "Blunder Hills 4": {
+    "slot": "Blunder Hills 4",
+    "shop": "Blunder Hills",
+    "number": 4,
+    "item": "CraftMat3",
+    "price": 12,
+    "stock": 5000
+  },
+  "Blunder Hills 5": {
+    "slot": "Blunder Hills 5",
+    "shop": "Blunder Hills",
+    "number": 5,
+    "item": "FoodPotMana1",
+    "price": 20,
+    "stock": 500
+  },
+  "Blunder Hills 6": {
+    "slot": "Blunder Hills 6",
+    "shop": "Blunder Hills",
+    "number": 6,
+    "item": "FoodPotOr1",
+    "price": 20,
+    "stock": 400
+  },
+  "Blunder Hills 7": {
+    "slot": "Blunder Hills 7",
+    "shop": "Blunder Hills",
+    "number": 7,
+    "item": "FoodPotRe1",
+    "price": 16,
+    "stock": 400
+  },
+  "Blunder Hills 8": {
+    "slot": "Blunder Hills 8",
+    "shop": "Blunder Hills",
+    "number": 8,
+    "item": "FoodPotGr1",
+    "price": 28,
+    "stock": 400
+  },
+  "Blunder Hills 9": {
+    "slot": "Blunder Hills 9",
+    "shop": "Blunder Hills",
+    "number": 9,
+    "item": "OilBarrel1",
+    "price": 32,
+    "stock": 1000
+  },
+  "Blunder Hills 10": {
+    "slot": "Blunder Hills 10",
+    "shop": "Blunder Hills",
+    "number": 10,
+    "item": "StoneW1",
+    "price": 500,
+    "stock": 12
+  },
+  "Blunder Hills 11": {
+    "slot": "Blunder Hills 11",
+    "shop": "Blunder Hills",
+    "number": 11,
+    "item": "StoneA1",
+    "price": 400,
+    "stock": 24
+  },
+  "Blunder Hills 12": {
+    "slot": "Blunder Hills 12",
+    "shop": "Blunder Hills",
+    "number": 12,
+    "item": "StoneT1",
+    "price": 440,
+    "stock": 16
+  },
+  "Blunder Hills 13": {
+    "slot": "Blunder Hills 13",
+    "shop": "Blunder Hills",
+    "number": 13,
+    "item": "EquipmentRings7",
+    "price": 16000,
+    "stock": 1
+  },
+  "Blunder Hills 14": {
+    "slot": "Blunder Hills 14",
+    "shop": "Blunder Hills",
+    "number": 14,
+    "item": "EquipmentStatues1",
+    "price": 40,
+    "stock": 3
+  },
+  "Blunder Hills 15": {
+    "slot": "Blunder Hills 15",
+    "shop": "Blunder Hills",
+    "number": 15,
+    "item": "SmithingHammerChisel",
+    "price": 1600,
+    "stock": 4
+  },
+  "Blunder Hills 16": {
+    "slot": "Blunder Hills 16",
+    "shop": "Blunder Hills",
+    "number": 16,
+    "item": "StampA5",
+    "price": 400,
+    "stock": 1
+  },
+  "Blunder Hills 17": {
+    "slot": "Blunder Hills 17",
+    "shop": "Blunder Hills",
+    "number": 17,
+    "item": "StampA6",
+    "price": 1600,
+    "stock": 1
+  },
+  "Blunder Hills 18": {
+    "slot": "Blunder Hills 18",
+    "shop": "Blunder Hills",
+    "number": 18,
+    "item": "StampA3",
+    "price": 6000,
+    "stock": 1
+  },
+  "Blunder Hills 19": {
+    "slot": "Blunder Hills 19",
+    "shop": "Blunder Hills",
+    "number": 19,
+    "item": "InvBag104",
+    "price": 96,
+    "stock": 1
+  },
+  "Blunder Hills 20": {
+    "slot": "Blunder Hills 20",
+    "shop": "Blunder Hills",
+    "number": 20,
+    "item": "InvStorage2",
+    "price": 800,
+    "stock": 1
+  },
+  "Blunder Hills 21": {
+    "slot": "Blunder Hills 21",
+    "shop": "Blunder Hills",
+    "number": 21,
+    "item": "InvStorage6",
+    "price": 3200,
+    "stock": 1
+  },
+  "Blunder Hills 22": {
+    "slot": "Blunder Hills 22",
+    "shop": "Blunder Hills",
+    "number": 22,
+    "item": "InvStorage7",
+    "price": 14000,
+    "stock": 1
+  },
+  "Blunder Hills 23": {
+    "slot": "Blunder Hills 23",
+    "shop": "Blunder Hills",
+    "number": 23,
+    "item": "Quest86",
+    "price": 400,
+    "stock": 1
+  },
+  "Blunder Hills 24": {
+    "slot": "Blunder Hills 24",
+    "shop": "Blunder Hills",
+    "number": 24,
+    "item": "Quest104",
+    "price": 4000,
+    "stock": 1
+  },
+  "Blunder Hills 25": {
+    "slot": "Blunder Hills 25",
+    "shop": "Blunder Hills",
+    "number": 25,
+    "item": "rtt0",
+    "price": 200,
+    "stock": 50
+  },
+  "Blunder Hills 26": {
+    "slot": "Blunder Hills 26",
+    "shop": "Blunder Hills",
+    "number": 26,
+    "item": "ResetFrag",
+    "price": 800,
+    "stock": 1
+  },
+  "Encroaching Forest Villas 1": {
+    "slot": "Encroaching Forest Villas 1",
+    "shop": "Encroaching Forest Villas",
+    "number": 1,
+    "item": "FoodHealth3",
+    "price": 28,
+    "stock": 1000
+  },
+  "Encroaching Forest Villas 2": {
+    "slot": "Encroaching Forest Villas 2",
+    "shop": "Encroaching Forest Villas",
+    "number": 2,
+    "item": "FoodHealth2",
+    "price": 80,
+    "stock": 1000
+  },
+  "Encroaching Forest Villas 3": {
+    "slot": "Encroaching Forest Villas 3",
+    "shop": "Encroaching Forest Villas",
+    "number": 3,
+    "item": "FoodHealth5",
+    "price": 128,
+    "stock": 1000
+  },
+  "Encroaching Forest Villas 4": {
+    "slot": "Encroaching Forest Villas 4",
+    "shop": "Encroaching Forest Villas",
+    "number": 4,
+    "item": "FoodPotOr2",
+    "price": 100,
+    "stock": 500
+  },
+  "Encroaching Forest Villas 5": {
+    "slot": "Encroaching Forest Villas 5",
+    "shop": "Encroaching Forest Villas",
+    "number": 5,
+    "item": "FoodPotYe1",
+    "price": 100,
+    "stock": 500
+  },
+  "Encroaching Forest Villas 6": {
+    "slot": "Encroaching Forest Villas 6",
+    "shop": "Encroaching Forest Villas",
+    "number": 6,
+    "item": "StoneA2",
+    "price": 3400,
+    "stock": 6
+  },
+  "Encroaching Forest Villas 7": {
+    "slot": "Encroaching Forest Villas 7",
+    "shop": "Encroaching Forest Villas",
+    "number": 7,
+    "item": "StampA12",
+    "price": 32000,
+    "stock": 1
+  },
+  "Encroaching Forest Villas 8": {
+    "slot": "Encroaching Forest Villas 8",
+    "shop": "Encroaching Forest Villas",
+    "number": 8,
+    "item": "EquipmentPendant12",
+    "price": 26000,
+    "stock": 1
+  },
+  "Encroaching Forest Villas 9": {
+    "slot": "Encroaching Forest Villas 9",
+    "shop": "Encroaching Forest Villas",
+    "number": 9,
+    "item": "Quest37",
+    "price": 80000,
+    "stock": 1
+  },
+  "Encroaching Forest Villas 10": {
+    "slot": "Encroaching Forest Villas 10",
+    "shop": "Encroaching Forest Villas",
+    "number": 10,
+    "item": "InvBag105",
+    "price": 9996,
+    "stock": 2
+  },
+  "Encroaching Forest Villas 11": {
+    "slot": "Encroaching Forest Villas 11",
+    "shop": "Encroaching Forest Villas",
+    "number": 11,
+    "item": "InvStorage8",
+    "price": 22000,
+    "stock": 1
+  },
+  "Encroaching Forest Villas 12": {
+    "slot": "Encroaching Forest Villas 12",
+    "shop": "Encroaching Forest Villas",
+    "number": 12,
+    "item": "InvStorage12",
+    "price": 28000,
+    "stock": 1
+  },
+  "Encroaching Forest Villas 13": {
+    "slot": "Encroaching Forest Villas 13",
+    "shop": "Encroaching Forest Villas",
+    "number": 13,
+    "item": "rtt0",
+    "price": 200,
+    "stock": 30
+  },
+  "Encroaching Forest Villas 14": {
+    "slot": "Encroaching Forest Villas 14",
+    "shop": "Encroaching Forest Villas",
+    "number": 14,
+    "item": "ResetFrag",
+    "price": 800,
+    "stock": 1
+  },
+  "YumYum Grotto 1": {
+    "slot": "YumYum Grotto 1",
+    "shop": "YumYum Grotto",
+    "number": 1,
+    "item": "FoodHealth6",
+    "price": 192,
+    "stock": 25000
+  },
+  "YumYum Grotto 2": {
+    "slot": "YumYum Grotto 2",
+    "shop": "YumYum Grotto",
+    "number": 2,
+    "item": "FoodHealth7",
+    "price": 320,
+    "stock": 25000
+  },
+  "YumYum Grotto 3": {
+    "slot": "YumYum Grotto 3",
+    "shop": "YumYum Grotto",
+    "number": 3,
+    "item": "FoodHealth4",
+    "price": 480,
+    "stock": 25000
+  },
+  "YumYum Grotto 4": {
+    "slot": "YumYum Grotto 4",
+    "shop": "YumYum Grotto",
+    "number": 4,
+    "item": "Quest19",
+    "price": 14000,
+    "stock": 10000
+  },
+  "YumYum Grotto 5": {
+    "slot": "YumYum Grotto 5",
+    "shop": "YumYum Grotto",
+    "number": 5,
+    "item": "BobJoePickle",
+    "price": 40000,
+    "stock": 1
+  },
+  "YumYum Grotto 6": {
+    "slot": "YumYum Grotto 6",
+    "shop": "YumYum Grotto",
+    "number": 6,
+    "item": "StoneW2",
+    "price": 6000,
+    "stock": 12
+  },
+  "YumYum Grotto 7": {
+    "slot": "YumYum Grotto 7",
+    "shop": "YumYum Grotto",
+    "number": 7,
+    "item": "StoneA2",
+    "price": 3400,
+    "stock": 24
+  },
+  "YumYum Grotto 8": {
+    "slot": "YumYum Grotto 8",
+    "shop": "YumYum Grotto",
+    "number": 8,
+    "item": "StoneT2",
+    "price": 5000,
+    "stock": 16
+  },
+  "YumYum Grotto 9": {
+    "slot": "YumYum Grotto 9",
+    "shop": "YumYum Grotto",
+    "number": 9,
+    "item": "FoodPotOr2",
+    "price": 100,
+    "stock": 20000
+  },
+  "YumYum Grotto 10": {
+    "slot": "YumYum Grotto 10",
+    "shop": "YumYum Grotto",
+    "number": 10,
+    "item": "FoodPotGr2",
+    "price": 240,
+    "stock": 20000
+  },
+  "YumYum Grotto 11": {
+    "slot": "YumYum Grotto 11",
+    "shop": "YumYum Grotto",
+    "number": 11,
+    "item": "FoodPotRe2",
+    "price": 120,
+    "stock": 20000
+  },
+  "YumYum Grotto 12": {
+    "slot": "YumYum Grotto 12",
+    "shop": "YumYum Grotto",
+    "number": 12,
+    "item": "InvBag106",
+    "price": 999996,
+    "stock": 1
+  },
+  "YumYum Grotto 13": {
+    "slot": "YumYum Grotto 13",
+    "shop": "YumYum Grotto",
+    "number": 13,
+    "item": "InvStorage9",
+    "price": 35600,
+    "stock": 1
+  },
+  "YumYum Grotto 14": {
+    "slot": "YumYum Grotto 14",
+    "shop": "YumYum Grotto",
+    "number": 14,
+    "item": "InvStorage10",
+    "price": 100000,
+    "stock": 1
+  },
+  "YumYum Grotto 15": {
+    "slot": "YumYum Grotto 15",
+    "shop": "YumYum Grotto",
+    "number": 15,
+    "item": "InvStorage13",
+    "price": 240000,
+    "stock": 1
+  },
+  "YumYum Grotto 16": {
+    "slot": "YumYum Grotto 16",
+    "shop": "YumYum Grotto",
+    "number": 16,
+    "item": "InvStorage15",
+    "price": 400000,
+    "stock": 1
+  },
+  "YumYum Grotto 17": {
+    "slot": "YumYum Grotto 17",
+    "shop": "YumYum Grotto",
+    "number": 17,
+    "item": "SmithingHammerChisel2",
+    "price": 50000,
+    "stock": 1
+  },
+  "YumYum Grotto 18": {
+    "slot": "YumYum Grotto 18",
+    "shop": "YumYum Grotto",
+    "number": 18,
+    "item": "StampC11",
+    "price": 400000,
+    "stock": 1
+  },
+  "YumYum Grotto 19": {
+    "slot": "YumYum Grotto 19",
+    "shop": "YumYum Grotto",
+    "number": 19,
+    "item": "rtt0",
+    "price": 200,
+    "stock": 40
+  },
+  "YumYum Grotto 20": {
+    "slot": "YumYum Grotto 20",
+    "shop": "YumYum Grotto",
+    "number": 20,
+    "item": "ResetFrag",
+    "price": 800,
+    "stock": 2
+  },
+  "YumYum Grotto 21": {
+    "slot": "YumYum Grotto 21",
+    "shop": "YumYum Grotto",
+    "number": 21,
+    "item": "Quest87",
+    "price": 40000,
+    "stock": 1
+  },
+  "Faraway Piers 1": {
+    "slot": "Faraway Piers 1",
+    "shop": "Faraway Piers",
+    "number": 1,
+    "item": "Line1",
+    "price": 14000,
+    "stock": 1
+  },
+  "Faraway Piers 2": {
+    "slot": "Faraway Piers 2",
+    "shop": "Faraway Piers",
+    "number": 2,
+    "item": "Weight1",
+    "price": 20000,
+    "stock": 1
+  },
+  "Faraway Piers 3": {
+    "slot": "Faraway Piers 3",
+    "shop": "Faraway Piers",
+    "number": 3,
+    "item": "Line5",
+    "price": 30000,
+    "stock": 1
+  },
+  "Faraway Piers 4": {
+    "slot": "Faraway Piers 4",
+    "shop": "Faraway Piers",
+    "number": 4,
+    "item": "Weight5",
+    "price": 40000,
+    "stock": 1
+  },
+  "Faraway Piers 5": {
+    "slot": "Faraway Piers 5",
+    "shop": "Faraway Piers",
+    "number": 5,
+    "item": "Weight10",
+    "price": 70000,
+    "stock": 1
+  },
+  "Faraway Piers 6": {
+    "slot": "Faraway Piers 6",
+    "shop": "Faraway Piers",
+    "number": 6,
+    "item": "Line10",
+    "price": 60000,
+    "stock": 1
+  },
+  "Faraway Piers 7": {
+    "slot": "Faraway Piers 7",
+    "shop": "Faraway Piers",
+    "number": 7,
+    "item": "Weight11",
+    "price": 220000,
+    "stock": 1
+  },
+  "Faraway Piers 8": {
+    "slot": "Faraway Piers 8",
+    "shop": "Faraway Piers",
+    "number": 8,
+    "item": "StoneT1",
+    "price": 440,
+    "stock": 2
+  },
+  "Faraway Piers 9": {
+    "slot": "Faraway Piers 9",
+    "shop": "Faraway Piers",
+    "number": 9,
+    "item": "StoneT2",
+    "price": 5000,
+    "stock": 1
+  },
+  "Faraway Piers 10": {
+    "slot": "Faraway Piers 10",
+    "shop": "Faraway Piers",
+    "number": 10,
+    "item": "StampB8",
+    "price": 26800,
+    "stock": 1
+  },
+  "Faraway Piers 11": {
+    "slot": "Faraway Piers 11",
+    "shop": "Faraway Piers",
+    "number": 11,
+    "item": "StampA15",
+    "price": 48000,
+    "stock": 1
+  },
+  "Faraway Piers 12": {
+    "slot": "Faraway Piers 12",
+    "shop": "Faraway Piers",
+    "number": 12,
+    "item": "NPCtoken27",
+    "price": 620000,
+    "stock": 1
+  },
+  "Faraway Piers 13": {
+    "slot": "Faraway Piers 13",
+    "shop": "Faraway Piers",
+    "number": 13,
+    "item": "ResetFrag",
+    "price": 800,
+    "stock": 1
+  },
+  "Frostbite Towndra 1": {
+    "slot": "Frostbite Towndra 1",
+    "shop": "Frostbite Towndra",
+    "number": 1,
+    "item": "FoodHealth10",
+    "price": 560,
+    "stock": 25000
+  },
+  "Frostbite Towndra 2": {
+    "slot": "Frostbite Towndra 2",
+    "shop": "Frostbite Towndra",
+    "number": 2,
+    "item": "FoodHealth9",
+    "price": 760,
+    "stock": 25000
+  },
+  "Frostbite Towndra 3": {
+    "slot": "Frostbite Towndra 3",
+    "shop": "Frostbite Towndra",
+    "number": 3,
+    "item": "FoodHealth11",
+    "price": 1240,
+    "stock": 25000
+  },
+  "Frostbite Towndra 4": {
+    "slot": "Frostbite Towndra 4",
+    "shop": "Frostbite Towndra",
+    "number": 4,
+    "item": "TrapBoxSet1",
+    "price": 20000,
+    "stock": 99
+  },
+  "Frostbite Towndra 5": {
+    "slot": "Frostbite Towndra 5",
+    "shop": "Frostbite Towndra",
+    "number": 5,
+    "item": "WorshipSkull1",
+    "price": 20000,
+    "stock": 99
+  },
+  "Frostbite Towndra 6": {
+    "slot": "Frostbite Towndra 6",
+    "shop": "Frostbite Towndra",
+    "number": 6,
+    "item": "StoneW3",
+    "price": 100000,
+    "stock": 12
+  },
+  "Frostbite Towndra 7": {
+    "slot": "Frostbite Towndra 7",
+    "shop": "Frostbite Towndra",
+    "number": 7,
+    "item": "StoneA3",
+    "price": 60000,
+    "stock": 30
+  },
+  "Frostbite Towndra 8": {
+    "slot": "Frostbite Towndra 8",
+    "shop": "Frostbite Towndra",
+    "number": 8,
+    "item": "StoneT3",
+    "price": 80000,
+    "stock": 21
+  },
+  "Frostbite Towndra 9": {
+    "slot": "Frostbite Towndra 9",
+    "shop": "Frostbite Towndra",
+    "number": 9,
+    "item": "FoodPotOr3",
+    "price": 600,
+    "stock": 20000
+  },
+  "Frostbite Towndra 10": {
+    "slot": "Frostbite Towndra 10",
+    "shop": "Frostbite Towndra",
+    "number": 10,
+    "item": "FoodPotGr3",
+    "price": 1600,
+    "stock": 20000
+  },
+  "Frostbite Towndra 11": {
+    "slot": "Frostbite Towndra 11",
+    "shop": "Frostbite Towndra",
+    "number": 11,
+    "item": "FoodPotRe3",
+    "price": 800,
+    "stock": 20000
+  },
+  "Frostbite Towndra 12": {
+    "slot": "Frostbite Towndra 12",
+    "shop": "Frostbite Towndra",
+    "number": 12,
+    "item": "InvBag107",
+    "price": 99999996,
+    "stock": 1
+  },
+  "Frostbite Towndra 13": {
+    "slot": "Frostbite Towndra 13",
+    "shop": "Frostbite Towndra",
+    "number": 13,
+    "item": "InvStorage16",
+    "price": 600000,
+    "stock": 1
+  },
+  "Frostbite Towndra 14": {
+    "slot": "Frostbite Towndra 14",
+    "shop": "Frostbite Towndra",
+    "number": 14,
+    "item": "InvStorage17",
+    "price": 800000,
+    "stock": 1
+  },
+  "Frostbite Towndra 15": {
+    "slot": "Frostbite Towndra 15",
+    "shop": "Frostbite Towndra",
+    "number": 15,
+    "item": "InvStorage18",
+    "price": 1400000,
+    "stock": 1
+  },
+  "Frostbite Towndra 16": {
+    "slot": "Frostbite Towndra 16",
+    "shop": "Frostbite Towndra",
+    "number": 16,
+    "item": "InvStorage19",
+    "price": 2000000,
+    "stock": 1
+  },
+  "Frostbite Towndra 17": {
+    "slot": "Frostbite Towndra 17",
+    "shop": "Frostbite Towndra",
+    "number": 17,
+    "item": "InvStorage20",
+    "price": 3200000,
+    "stock": 1
+  },
+  "Frostbite Towndra 18": {
+    "slot": "Frostbite Towndra 18",
+    "shop": "Frostbite Towndra",
+    "number": 18,
+    "item": "InvStorage21",
+    "price": 5000000,
+    "stock": 1
+  },
+  "Frostbite Towndra 19": {
+    "slot": "Frostbite Towndra 19",
+    "shop": "Frostbite Towndra",
+    "number": 19,
+    "item": "rtt0",
+    "price": 200,
+    "stock": 60
+  },
+  "Frostbite Towndra 20": {
+    "slot": "Frostbite Towndra 20",
+    "shop": "Frostbite Towndra",
+    "number": 20,
+    "item": "ResetFrag",
+    "price": 800,
+    "stock": 3
+  },
+  "Frostbite Towndra 21": {
+    "slot": "Frostbite Towndra 21",
+    "shop": "Frostbite Towndra",
+    "number": 21,
+    "item": "Quest57",
+    "price": 2000000000,
+    "stock": 1
+  },
+  "Frostbite Towndra 22": {
+    "slot": "Frostbite Towndra 22",
+    "shop": "Frostbite Towndra",
+    "number": 22,
+    "item": "Quest67",
+    "price": 4000000,
+    "stock": 1
+  },
+  "Frostbite Towndra 23": {
+    "slot": "Frostbite Towndra 23",
+    "shop": "Frostbite Towndra",
+    "number": 23,
+    "item": "Whetstone",
+    "price": 1200000,
+    "stock": 1
+  },
+  "Outer World Town 1": {
+    "slot": "Outer World Town 1",
+    "shop": "Outer World Town",
+    "number": 1,
+    "item": "Quest65",
+    "price": 2500000,
+    "stock": 1
+  },
+  "Outer World Town 2": {
+    "slot": "Outer World Town 2",
+    "shop": "Outer World Town",
+    "number": 2,
+    "item": "Quest66",
+    "price": 10000000,
+    "stock": 1
+  },
+  "Outer World Town 3": {
+    "slot": "Outer World Town 3",
+    "shop": "Outer World Town",
+    "number": 3,
+    "item": "FoodHealth13",
+    "price": 6000,
+    "stock": 5000000
+  },
+  "Outer World Town 4": {
+    "slot": "Outer World Town 4",
+    "shop": "Outer World Town",
+    "number": 4,
+    "item": "FoodHealth12",
+    "price": 16000,
+    "stock": 5000000
+  },
+  "Outer World Town 5": {
+    "slot": "Outer World Town 5",
+    "shop": "Outer World Town",
+    "number": 5,
+    "item": "DNAgun0",
+    "price": 24000000,
+    "stock": 10
+  },
+  "Outer World Town 6": {
+    "slot": "Outer World Town 6",
+    "shop": "Outer World Town",
+    "number": 6,
+    "item": "StoneW4",
+    "price": 2400000,
+    "stock": 12
+  },
+  "Outer World Town 7": {
+    "slot": "Outer World Town 7",
+    "shop": "Outer World Town",
+    "number": 7,
+    "item": "StoneA4",
+    "price": 1800000,
+    "stock": 30
+  },
+  "Outer World Town 8": {
+    "slot": "Outer World Town 8",
+    "shop": "Outer World Town",
+    "number": 8,
+    "item": "StoneT4",
+    "price": 2200000,
+    "stock": 21
+  },
+  "Outer World Town 9": {
+    "slot": "Outer World Town 9",
+    "shop": "Outer World Town",
+    "number": 9,
+    "item": "FoodPotOr4",
+    "price": 10800,
+    "stock": 300000
+  },
+  "Outer World Town 10": {
+    "slot": "Outer World Town 10",
+    "shop": "Outer World Town",
+    "number": 10,
+    "item": "FoodPotGr4",
+    "price": 32000,
+    "stock": 300000
+  },
+  "Outer World Town 11": {
+    "slot": "Outer World Town 11",
+    "shop": "Outer World Town",
+    "number": 11,
+    "item": "FoodPotRe4",
+    "price": 16000,
+    "stock": 300000
+  },
+  "Outer World Town 12": {
+    "slot": "Outer World Town 12",
+    "shop": "Outer World Town",
+    "number": 12,
+    "item": "FoodPotYe4",
+    "price": 120000,
+    "stock": 300000
+  },
+  "Outer World Town 13": {
+    "slot": "Outer World Town 13",
+    "shop": "Outer World Town",
+    "number": 13,
+    "item": "InvBag108",
+    "price": 9999999996,
+    "stock": 1
+  },
+  "Outer World Town 14": {
+    "slot": "Outer World Town 14",
+    "shop": "Outer World Town",
+    "number": 14,
+    "item": "StampB41",
+    "price": 40000000,
+    "stock": 1
+  },
+  "Outer World Town 15": {
+    "slot": "Outer World Town 15",
+    "shop": "Outer World Town",
+    "number": 15,
+    "item": "StampB38",
+    "price": 200000000,
+    "stock": 1
+  },
+  "Outer World Town 16": {
+    "slot": "Outer World Town 16",
+    "shop": "Outer World Town",
+    "number": 16,
+    "item": "StampC12",
+    "price": 2800000000,
+    "stock": 1
+  },
+  "Outer World Town 17": {
+    "slot": "Outer World Town 17",
+    "shop": "Outer World Town",
+    "number": 17,
+    "item": "Quest83",
+    "price": 400000000000,
+    "stock": 1
+  },
+  "Magma Rivertown 1": {
+    "slot": "Magma Rivertown 1",
+    "shop": "Magma Rivertown",
+    "number": 1,
+    "item": "FoodHealth14",
+    "price": 32000,
+    "stock": 7500000
+  },
+  "Magma Rivertown 2": {
+    "slot": "Magma Rivertown 2",
+    "shop": "Magma Rivertown",
+    "number": 2,
+    "item": "FoodHealth15",
+    "price": 64000,
+    "stock": 7500000
+  },
+  "Magma Rivertown 3": {
+    "slot": "Magma Rivertown 3",
+    "shop": "Magma Rivertown",
+    "number": 3,
+    "item": "OilBarrel6",
+    "price": 12000000,
+    "stock": 200000
+  },
+  "Magma Rivertown 4": {
+    "slot": "Magma Rivertown 4",
+    "shop": "Magma Rivertown",
+    "number": 4,
+    "item": "StoneW5",
+    "price": 24000000,
+    "stock": 12
+  },
+  "Magma Rivertown 5": {
+    "slot": "Magma Rivertown 5",
+    "shop": "Magma Rivertown",
+    "number": 5,
+    "item": "StoneA5",
+    "price": 12000000,
+    "stock": 30
+  },
+  "Magma Rivertown 6": {
+    "slot": "Magma Rivertown 6",
+    "shop": "Magma Rivertown",
+    "number": 6,
+    "item": "StoneT5",
+    "price": 16000000,
+    "stock": 21
+  },
+  "Magma Rivertown 7": {
+    "slot": "Magma Rivertown 7",
+    "shop": "Magma Rivertown",
+    "number": 7,
+    "item": "StampC22",
+    "price": 120000000,
+    "stock": 1
+  },
+  "Magma Rivertown 8": {
+    "slot": "Magma Rivertown 8",
+    "shop": "Magma Rivertown",
+    "number": 8,
+    "item": "InvBag113",
+    "price": 1e+18,
+    "stock": 1
+  },
+  "Magma Rivertown 9": {
+    "slot": "Magma Rivertown 9",
+    "shop": "Magma Rivertown",
+    "number": 9,
+    "item": "Quest84",
+    "price": 4000000000000000,
+    "stock": 1
+  },
+  "Spirit Village 1": {
+    "slot": "Spirit Village 1",
+    "shop": "Spirit Village",
+    "number": 1,
+    "item": "BoneJoePickle",
+    "price": 16000000000000,
+    "stock": 1
+  },
+  "Spirit Village 2": {
+    "slot": "Spirit Village 2",
+    "shop": "Spirit Village",
+    "number": 2,
+    "item": "Quest80",
+    "price": 400000000000000,
+    "stock": 1
+  },
+  "Spirit Village 3": {
+    "slot": "Spirit Village 3",
+    "shop": "Spirit Village",
+    "number": 3,
+    "item": "FoodHealth16",
+    "price": 280000,
+    "stock": 7500000
+  },
+  "Spirit Village 4": {
+    "slot": "Spirit Village 4",
+    "shop": "Spirit Village",
+    "number": 4,
+    "item": "FoodHealth17",
+    "price": 2000000,
+    "stock": 7500000
+  },
+  "Spirit Village 5": {
+    "slot": "Spirit Village 5",
+    "shop": "Spirit Village",
+    "number": 5,
+    "item": "OilBarrel7",
+    "price": 8000000000,
+    "stock": 200000
+  },
+  "Spirit Village 6": {
+    "slot": "Spirit Village 6",
+    "shop": "Spirit Village",
+    "number": 6,
+    "item": "StoneW8",
+    "price": 2400000000,
+    "stock": 12
+  },
+  "Spirit Village 7": {
+    "slot": "Spirit Village 7",
+    "shop": "Spirit Village",
+    "number": 7,
+    "item": "StoneA7",
+    "price": 180000000,
+    "stock": 30
+  },
+  "Spirit Village 8": {
+    "slot": "Spirit Village 8",
+    "shop": "Spirit Village",
+    "number": 8,
+    "item": "StoneT7",
+    "price": 120000000,
+    "stock": 21
+  },
+  "Spirit Village 9": {
+    "slot": "Spirit Village 9",
+    "shop": "Spirit Village",
+    "number": 9,
+    "item": "StampC10",
+    "price": 4000000000000,
+    "stock": 1
+  },
+  "Spirit Village 10": {
+    "slot": "Spirit Village 10",
+    "shop": "Spirit Village",
+    "number": 10,
+    "item": "InvBag114",
+    "price": 1e+26,
+    "stock": 1
+  },
+  "Spirit Village 11": {
+    "slot": "Spirit Village 11",
+    "shop": "Spirit Village",
+    "number": 11,
+    "item": "InvStorage26",
+    "price": 4e+17,
+    "stock": 1
+  },
+  "Spirit Village 12": {
+    "slot": "Spirit Village 12",
+    "shop": "Spirit Village",
+    "number": 12,
+    "item": "InvStorage27",
+    "price": 1e+19,
+    "stock": 1
+  },
+  "Spirit Village 13": {
+    "slot": "Spirit Village 13",
+    "shop": "Spirit Village",
+    "number": 13,
+    "item": "InvStorage28",
+    "price": 2.8e+22,
+    "stock": 1
+  },
+  "Shimmerfin Grove 1": {
+    "slot": "Shimmerfin Grove 1",
+    "shop": "Shimmerfin Grove",
+    "number": 1,
+    "item": "TrophyReplica0",
+    "price": 40000000000,
+    "stock": 10
+  },
+  "Shimmerfin Grove 2": {
+    "slot": "Shimmerfin Grove 2",
+    "shop": "Shimmerfin Grove",
+    "number": 2,
+    "item": "EquipmentNametagReplica0",
+    "price": 2000000000000,
+    "stock": 10
+  },
+  "Shimmerfin Grove 3": {
+    "slot": "Shimmerfin Grove 3",
+    "shop": "Shimmerfin Grove",
+    "number": 3,
+    "item": "FoodHealth18",
+    "price": 2.4e+26,
+    "stock": 9000000
+  },
+  "Shimmerfin Grove 4": {
+    "slot": "Shimmerfin Grove 4",
+    "shop": "Shimmerfin Grove",
+    "number": 4,
+    "item": "FoodHealth19",
+    "price": 1.2e+29,
+    "stock": 9000000
+  },
+  "Shimmerfin Grove 5": {
+    "slot": "Shimmerfin Grove 5",
+    "shop": "Shimmerfin Grove",
+    "number": 5,
+    "item": "Quest103",
+    "price": 4e+30,
+    "stock": 1
+  },
+  "Shimmerfin Grove 6": {
+    "slot": "Shimmerfin Grove 6",
+    "shop": "Shimmerfin Grove",
+    "number": 6,
+    "item": "StoneW9",
+    "price": 24000000000000,
+    "stock": 4
+  },
+  "Shimmerfin Grove 7": {
+    "slot": "Shimmerfin Grove 7",
+    "shop": "Shimmerfin Grove",
+    "number": 7,
+    "item": "StoneA8",
+    "price": 24000000000000,
+    "stock": 4
+  },
+  "Shimmerfin Grove 8": {
+    "slot": "Shimmerfin Grove 8",
+    "shop": "Shimmerfin Grove",
+    "number": 8,
+    "item": "StoneT8",
+    "price": 24000000000000,
+    "stock": 4
+  },
+  "Shimmerfin Grove 9": {
+    "slot": "Shimmerfin Grove 9",
+    "shop": "Shimmerfin Grove",
+    "number": 9,
+    "item": "StampC26",
+    "price": 4e+19,
+    "stock": 1
+  },
+  "Shimmerfin Grove 10": {
+    "slot": "Shimmerfin Grove 10",
+    "shop": "Shimmerfin Grove",
+    "number": 10,
+    "item": "InvBag115",
+    "price": 1e+36,
+    "stock": 1
+  },
+  "Shimmerfin Grove 11": {
+    "slot": "Shimmerfin Grove 11",
+    "shop": "Shimmerfin Grove",
+    "number": 11,
+    "item": "InvStorage29",
+    "price": 2.8e+30,
+    "stock": 1
+  },
+  "Shimmerfin Grove 12": {
+    "slot": "Shimmerfin Grove 12",
+    "shop": "Shimmerfin Grove",
+    "number": 12,
+    "item": "InvStorage30",
+    "price": 2.8e+34,
+    "stock": 1
+  },
+  "Shimmerfin Grove 13": {
+    "slot": "Shimmerfin Grove 13",
+    "shop": "Shimmerfin Grove",
+    "number": 13,
+    "item": "Quest105",
+    "price": 4e+32,
+    "stock": 1
+  }
+}

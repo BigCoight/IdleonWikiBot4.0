@@ -30,7 +30,7 @@ export const initCompassUpgrade = () => {
             "mapY": 540,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("You can open portals using dust dropped by mobs, simply hold down on a portal for 2 seconds!"),
+            "description": new GameText("You_can_open_portals_using_dust_dropped_by_mobs,_simply_hold_down_on_a_portal_for_2_seconds!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -58,7 +58,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Elemental Path"),
+            "name": new GameText("Elemental_Path"),
             "baseCost": 30,
             "costScaling": 3.1,
             "dustType": 0,
@@ -69,7 +69,7 @@ export const initCompassUpgrade = () => {
             "mapY": 470,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("Unlocks a new Elemental upgrade, right here in The Compass!"),
+            "description": new GameText("Unlocks_a_new_Elemental_upgrade,_right_here_in_The_Compass!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -97,7 +97,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Elemental Vision"),
+            "name": new GameText("Elemental_Vision"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -108,7 +108,7 @@ export const initCompassUpgrade = () => {
             "mapY": 377,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("You can now see the elemental weakness of abominations, as well as mobs in AFK Info. Your current element is $"),
+            "description": new GameText("You_can_now_see_the_elemental_weakness_of_abominations,_as_well_as_mobs_in_AFK_Info._Your_current_element_is_$"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -136,7 +136,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Weapon Drop"),
+            "name": new GameText("Weapon_Drop"),
             "baseCost": 14,
             "costScaling": 1.1,
             "dustType": 0,
@@ -147,7 +147,7 @@ export const initCompassUpgrade = () => {
             "mapY": 444,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("Certain mobs can now drop Tempest Weapons at a 1 in $ chance. Check AFK Info to see what Tempest Items can be found!"),
+            "description": new GameText("Certain_mobs_can_now_drop_Tempest_Weapons_at_a_1_in_$_chance._Check_AFK_Info_to_see_what_Tempest_Items_can_be_found!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -175,7 +175,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stone Drop"),
+            "name": new GameText("Stone_Drop"),
             "baseCost": 20,
             "costScaling": 1.1,
             "dustType": 0,
@@ -186,7 +186,7 @@ export const initCompassUpgrade = () => {
             "mapY": 347,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("All mobs can now drop Tempest Upgrade Stones, at a 1 in $ chance"),
+            "description": new GameText("All_mobs_can_now_drop_Tempest_Upgrade_Stones,_at_a_1_in_$_chance"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -214,7 +214,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Medallion Collection"),
+            "name": new GameText("Medallion_Collection"),
             "baseCost": 50,
             "costScaling": 1.1,
             "dustType": 0,
@@ -225,7 +225,7 @@ export const initCompassUpgrade = () => {
             "mapY": 385,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("All mobs can now drop their very own commemorative Medallion! They have a 1 in $ chance of dropping, and only while in Tempest Form!"),
+            "description": new GameText("All_mobs_can_now_drop_their_very_own_commemorative_Medallion!_They_have_a_1_in_$_chance_of_dropping,_and_only_while_in_Tempest_Form!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -253,7 +253,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Medallion Magnate"),
+            "name": new GameText("Medallion_Magnate"),
             "baseCost": 8,
             "costScaling": 28,
             "dustType": 1,
@@ -264,7 +264,7 @@ export const initCompassUpgrade = () => {
             "mapY": 438,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("Medallions now show up visually next to the monster's name in its Card Info. @ Also, +{% Tempest Damage AND Accuracy per Medallion collected."),
+            "description": new GameText("Medallions_now_show_up_visually_next_to_the_monster's_name_in_its_Card_Info._@_Also,_+{%_Tempest_Damage_AND_Accuracy_per_Medallion_collected."),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -292,7 +292,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("The Luck Factor"),
+            "name": new GameText("The_Luck_Factor"),
             "baseCost": 8,
             "costScaling": 9.6,
             "dustType": 1,
@@ -303,7 +303,7 @@ export const initCompassUpgrade = () => {
             "mapY": 349,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("Boosts the drop chance of ALL Tempest items, including medallions, by {% of your normal Drop Rate. @ Total Bonus: +$% Tempest Drop Rate"),
+            "description": new GameText("Boosts_the_drop_chance_of_ALL_Tempest_items,_including_medallions,_by_{%_of_your_normal_Drop_Rate._@_Total_Bonus:_+$%_Tempest_Drop_Rate"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -331,7 +331,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Elemental Destruction"),
+            "name": new GameText("Elemental_Destruction"),
             "baseCost": 8,
             "costScaling": 1.6,
             "dustType": 0,
@@ -342,7 +342,7 @@ export const initCompassUpgrade = () => {
             "mapY": 265,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("All elemental damage is +{% higher. In other words, this is a damage multi, but it only works when using the right element!"),
+            "description": new GameText("All_elemental_damage_is_+{%_higher._In_other_words,_this_is_a_damage_multi,_but_it_only_works_when_using_the_right_element!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -370,7 +370,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Top of the Mornin'"),
+            "name": new GameText("Top_of_the_Mornin'"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -381,7 +381,7 @@ export const initCompassUpgrade = () => {
             "mapY": 205,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("The first { kills at the start of each day have a 200x chance to drop Tempest items!"),
+            "description": new GameText("The_first_{_kills_at_the_start_of_each_day_have_a_200x_chance_to_drop_Tempest_items!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -409,7 +409,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Weapon Improvement"),
+            "name": new GameText("Weapon_Improvement"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 1,
@@ -420,7 +420,7 @@ export const initCompassUpgrade = () => {
             "mapY": 205,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("Tempest Weapons dropped by mobs now have higher weapon power the more HP the mob has! @ Also, +{% Tempest DMG!"),
+            "description": new GameText("Tempest_Weapons_dropped_by_mobs_now_have_higher_weapon_power_the_more_HP_the_mob_has!_@_Also,_+{%_Tempest_DMG!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -448,7 +448,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stone Failsafe"),
+            "name": new GameText("Stone_Failsafe"),
             "baseCost": 8,
             "costScaling": 1.9,
             "dustType": 2,
@@ -459,7 +459,7 @@ export const initCompassUpgrade = () => {
             "mapY": 275,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("All Tempest stones now have a {% chance to not use up a slot when they fail!"),
+            "description": new GameText("All_Tempest_stones_now_have_a_{%_chance_to_not_use_up_a_slot_when_they_fail!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -487,7 +487,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Ring Drop"),
+            "name": new GameText("Ring_Drop"),
             "baseCost": 40,
             "costScaling": 1.1,
             "dustType": 1,
@@ -498,7 +498,7 @@ export const initCompassUpgrade = () => {
             "mapY": 147,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("Certain mobs can now drop Tempest Rings at a 1 in $ chance. Check AFK Info to see what Tempest Items can be found!"),
+            "description": new GameText("Certain_mobs_can_now_drop_Tempest_Rings_at_a_1_in_$_chance._Check_AFK_Info_to_see_what_Tempest_Items_can_be_found!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -526,7 +526,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Fighter Path"),
+            "name": new GameText("Fighter_Path"),
             "baseCost": 2,
             "costScaling": 2.9,
             "dustType": 0,
@@ -537,7 +537,7 @@ export const initCompassUpgrade = () => {
             "mapY": 443,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("Unlocks a new Fighter upgrade, right here in The Compass!"),
+            "description": new GameText("Unlocks_a_new_Fighter_upgrade,_right_here_in_The_Compass!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -565,7 +565,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage"),
+            "name": new GameText("Tempest_Damage"),
             "baseCost": 4,
             "costScaling": 1.12,
             "dustType": 0,
@@ -576,7 +576,7 @@ export const initCompassUpgrade = () => {
             "mapY": 379,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("Boosts your Base Damage in Tempest Form by +{"),
+            "description": new GameText("Boosts_your_Base_Damage_in_Tempest_Form_by_+{"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -604,7 +604,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Mega Damage"),
+            "name": new GameText("Tempest_Mega_Damage"),
             "baseCost": 8,
             "costScaling": 1.15,
             "dustType": 1,
@@ -615,7 +615,7 @@ export const initCompassUpgrade = () => {
             "mapY": 239,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("Boosts your Base Damage in Tempest Form by +{"),
+            "description": new GameText("Boosts_your_Base_Damage_in_Tempest_Form_by_+{"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -643,7 +643,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Crits"),
+            "name": new GameText("Tempest_Crits"),
             "baseCost": 8,
             "costScaling": 1.7,
             "dustType": 0,
@@ -654,7 +654,7 @@ export const initCompassUpgrade = () => {
             "mapY": 265,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{% Critical Hit chance in Tempest Form"),
+            "description": new GameText("+{%_Critical_Hit_chance_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -682,7 +682,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy"),
+            "name": new GameText("Tempest_Accuracy"),
             "baseCost": 5,
             "costScaling": 1.07,
             "dustType": 0,
@@ -693,7 +693,7 @@ export const initCompassUpgrade = () => {
             "mapY": 324,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{ Base Accuracy in Tempest Form"),
+            "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -732,7 +732,7 @@ export const initCompassUpgrade = () => {
             "mapY": 369,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{% chance to shoot multiple arrows while in Tempest Form"),
+            "description": new GameText("+{%_chance_to_shoot_multiple_arrows_while_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -760,7 +760,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Bullseye"),
+            "name": new GameText("Tempest_Bullseye"),
             "baseCost": 8,
             "costScaling": 1.085,
             "dustType": 1,
@@ -771,7 +771,7 @@ export const initCompassUpgrade = () => {
             "mapY": 351,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{ Base Accuracy in Tempest Form"),
+            "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -799,7 +799,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Maxhit"),
+            "name": new GameText("Tempest_Maxhit"),
             "baseCost": 8,
             "costScaling": 1.35,
             "dustType": 1,
@@ -810,7 +810,7 @@ export const initCompassUpgrade = () => {
             "mapY": 262,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{% Crit DMG in Tempest Form"),
+            "description": new GameText("+{%_Crit_DMG_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -838,7 +838,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Rapidshot"),
+            "name": new GameText("Tempest_Rapidshot"),
             "baseCost": 8,
             "costScaling": 1.75,
             "dustType": 1,
@@ -849,7 +849,7 @@ export const initCompassUpgrade = () => {
             "mapY": 205,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{% Basic Attack speed in Tempest Form"),
+            "description": new GameText("+{%_Basic_Attack_speed_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -877,7 +877,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stardust Hoarding"),
+            "name": new GameText("Stardust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -888,7 +888,7 @@ export const initCompassUpgrade = () => {
             "mapY": 135,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{% Tempest Accuracy per POW 10 Stardust owned @ Total Bonus: $%"),
+            "description": new GameText("+{%_Tempest_Accuracy_per_POW_10_Stardust_owned_@_Total_Bonus:_$%"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -916,7 +916,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Cooldust Hoarding"),
+            "name": new GameText("Cooldust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -927,7 +927,7 @@ export const initCompassUpgrade = () => {
             "mapY": 56,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{% Tempest DMG per POW 10 Cooldust owned"),
+            "description": new GameText("+{%_Tempest_DMG_per_POW_10_Cooldust_owned"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -955,7 +955,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Ultra Damage"),
+            "name": new GameText("Tempest_Ultra_Damage"),
             "baseCost": 8,
             "costScaling": 1.15,
             "dustType": 3,
@@ -966,7 +966,7 @@ export const initCompassUpgrade = () => {
             "mapY": 135,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("Boosts your damage in Tempest Mode by +{"),
+            "description": new GameText("Boosts_your_damage_in_Tempest_Mode_by_+{"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -994,7 +994,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest One Huuuundred and Eighty"),
+            "name": new GameText("Tempest_One_Huuuundred_and_Eighty"),
             "baseCost": 8,
             "costScaling": 1.13,
             "dustType": 3,
@@ -1005,7 +1005,7 @@ export const initCompassUpgrade = () => {
             "mapY": 182,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("+{ Base Accuracy in Tempest Form"),
+            "description": new GameText("+{_Base_Accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -1033,7 +1033,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Mastery Destruction"),
+            "name": new GameText("Mastery_Destruction"),
             "baseCost": 8,
             "costScaling": 1.35,
             "dustType": 4,
@@ -1044,7 +1044,7 @@ export const initCompassUpgrade = () => {
             "mapY": 70,
             "circleShaped": 0,
             "path": 1,
-            "description": new GameText("}x Tempest DMG per Mastery completed in Sneaking @ Total Bonus: $"),
+            "description": new GameText("}x_Tempest_DMG_per_Mastery_completed_in_Sneaking_@_Total_Bonus:_$"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -1072,7 +1072,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Survival Path"),
+            "name": new GameText("Survival_Path"),
             "baseCost": 4,
             "costScaling": 3,
             "dustType": 0,
@@ -1083,7 +1083,7 @@ export const initCompassUpgrade = () => {
             "mapY": 603,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("Unlocks a new Survival upgrade, right here in The Compass!"),
+            "description": new GameText("Unlocks_a_new_Survival_upgrade,_right_here_in_The_Compass!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -1111,7 +1111,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Heartbeat"),
+            "name": new GameText("Tempest_Heartbeat"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 0,
@@ -1122,7 +1122,7 @@ export const initCompassUpgrade = () => {
             "mapY": 636,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{ Base HP in Tempest Form"),
+            "description": new GameText("+{_Base_HP_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1150,7 +1150,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence"),
+            "name": new GameText("Tempest_Defence"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1161,7 +1161,7 @@ export const initCompassUpgrade = () => {
             "mapY": 723,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{ Base Defence in Tempest Form"),
+            "description": new GameText("+{_Base_Defence_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1189,7 +1189,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Moondust Hoarding"),
+            "name": new GameText("Moondust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1200,7 +1200,7 @@ export const initCompassUpgrade = () => {
             "mapY": 669,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{% Tempest Defence per POW 10 Moondust owned @ Total Bonus: $%"),
+            "description": new GameText("+{%_Tempest_Defence_per_POW_10_Moondust_owned_@_Total_Bonus:_$%"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1228,7 +1228,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Mountains of Dust"),
+            "name": new GameText("Mountains_of_Dust"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 0,
@@ -1239,7 +1239,7 @@ export const initCompassUpgrade = () => {
             "mapY": 937,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{% Extra Dust"),
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1267,7 +1267,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Reach"),
+            "name": new GameText("Tempest_Reach"),
             "baseCost": 8,
             "costScaling": 1.3,
             "dustType": 1,
@@ -1278,7 +1278,7 @@ export const initCompassUpgrade = () => {
             "mapY": 665,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{ Pixels of Reach in Tempest Mode"),
+            "description": new GameText("+{_Pixels_of_Reach_in_Tempest_Mode"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1306,7 +1306,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Novadust Discovery"),
+            "name": new GameText("Novadust_Discovery"),
             "baseCost": 8,
             "costScaling": 1.2,
             "dustType": 2,
@@ -1317,7 +1317,7 @@ export const initCompassUpgrade = () => {
             "mapY": 779,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("You can now find Novadust from any monster, at a 1 in 10,000 chance. This upgrade boosts this chance by +{%"),
+            "description": new GameText("You_can_now_find_Novadust_from_any_monster,_at_a_1_in_10,000_chance._This_upgrade_boosts_this_chance_by_+{%"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1345,7 +1345,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Solardust Hoarding"),
+            "name": new GameText("Solardust_Hoarding"),
             "baseCost": 8,
             "costScaling": 1.42,
             "dustType": 1,
@@ -1356,7 +1356,7 @@ export const initCompassUpgrade = () => {
             "mapY": 852,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{% Extra Dust per POW 10 Solardust owned @ Total Bonus: $%"),
+            "description": new GameText("+{%_Extra_Dust_per_POW_10_Solardust_owned_@_Total_Bonus:_$%"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1384,7 +1384,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("5 Minute Mile"),
+            "name": new GameText("5_Minute_Mile"),
             "baseCost": 8,
             "costScaling": 1.15,
             "dustType": 0,
@@ -1395,7 +1395,7 @@ export const initCompassUpgrade = () => {
             "mapY": 822,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("+{% Movement Speed in Tempest Mode. @ Have you ever run a 5 minute mile? I haven't, but I'll edit this if I ever do!"),
+            "description": new GameText("+{%_Movement_Speed_in_Tempest_Mode._@_Have_you_ever_run_a_5_minute_mile?_I_haven't,_but_I'll_edit_this_if_I_ever_do!"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1423,7 +1423,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Knockoff Compass"),
+            "name": new GameText("Knockoff_Compass"),
             "baseCost": 8,
             "costScaling": 1.75,
             "dustType": 3,
@@ -1434,7 +1434,7 @@ export const initCompassUpgrade = () => {
             "mapY": 795,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("All compass upgrades are +$% Cheaper!"),
+            "description": new GameText("All_compass_upgrades_are_+$%_Cheaper!"),
             "group": "Survival",
             "dollarCurve": {
                 "kind": "cheaper",
@@ -1480,7 +1480,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Can't Touch This"),
+            "name": new GameText("Can't_Touch_This"),
             "baseCost": 8,
             "costScaling": 1.6,
             "dustType": 2,
@@ -1491,7 +1491,7 @@ export const initCompassUpgrade = () => {
             "mapY": 883,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("Increases invulnerability time in Tempest Form by +{ sec"),
+            "description": new GameText("Increases_invulnerability_time_in_Tempest_Form_by_+{_sec"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1519,7 +1519,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Spire of Dust"),
+            "name": new GameText("Spire_of_Dust"),
             "baseCost": 8,
             "costScaling": 1.4,
             "dustType": 1,
@@ -1530,7 +1530,7 @@ export const initCompassUpgrade = () => {
             "mapY": 935,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("}x Extra Dust. @ Yea, this bonus is a whole new Multiplier, kinda baller..."),
+            "description": new GameText("}x_Extra_Dust._@_Yea,_this_bonus_is_a_whole_new_Multiplier,_kinda_baller..."),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1558,7 +1558,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Circle Supremacy"),
+            "name": new GameText("Circle_Supremacy"),
             "baseCost": 8,
             "costScaling": 1.9,
             "dustType": 4,
@@ -1569,7 +1569,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1005,
             "circleShaped": 0,
             "path": 2,
-            "description": new GameText("All Circle shaped Compass bonuses give }x higher bonuses!"),
+            "description": new GameText("All_Circle_shaped_Compass_bonuses_give_}x_higher_bonuses!"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -1597,7 +1597,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Nomadic Path"),
+            "name": new GameText("Nomadic_Path"),
             "baseCost": 8,
             "costScaling": 2.8,
             "dustType": 0,
@@ -1608,7 +1608,7 @@ export const initCompassUpgrade = () => {
             "mapY": 641,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("Unlocks a new Nomadic upgrade, right here in The Compass!"),
+            "description": new GameText("Unlocks_a_new_Nomadic_upgrade,_right_here_in_The_Compass!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -1636,7 +1636,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Jade Coinage"),
+            "name": new GameText("Jade_Coinage"),
             "baseCost": 8,
             "costScaling": 1.07,
             "dustType": 0,
@@ -1647,7 +1647,7 @@ export const initCompassUpgrade = () => {
             "mapY": 688,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("}x Jade Coin gain in Sneaking"),
+            "description": new GameText("}x_Jade_Coin_gain_in_Sneaking"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1675,7 +1675,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Critter Culture"),
+            "name": new GameText("Critter_Culture"),
             "baseCost": 8,
             "costScaling": 1.4,
             "dustType": 0,
@@ -1686,7 +1686,7 @@ export const initCompassUpgrade = () => {
             "mapY": 746,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{ base Critter per Trap, and +{% higher Trap-O-Vision collection rate!"),
+            "description": new GameText("+{_base_Critter_per_Trap,_and_+{%_higher_Trap-O-Vision_collection_rate!"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1714,7 +1714,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Moon of Print"),
+            "name": new GameText("Moon_of_Print"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -1725,7 +1725,7 @@ export const initCompassUpgrade = () => {
             "mapY": 634,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("3d Printer Samples grow by +{% every day for 100 days"),
+            "description": new GameText("3d_Printer_Samples_grow_by_+{%_every_day_for_100_days"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1753,7 +1753,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Exalted Stamps"),
+            "name": new GameText("Exalted_Stamps"),
             "baseCost": 95,
             "costScaling": 20,
             "dustType": 0,
@@ -1764,7 +1764,7 @@ export const initCompassUpgrade = () => {
             "mapY": 810,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{ Exalted Stamp uses. Apply them to a stamp to PERMANENTLY double its bonus! Other sources can push Exalted Stamps beyond 2x!"),
+            "description": new GameText("+{_Exalted_Stamp_uses._Apply_them_to_a_stamp_to_PERMANENTLY_double_its_bonus!_Other_sources_can_push_Exalted_Stamps_beyond_2x!"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1792,7 +1792,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Moon of Sneak"),
+            "name": new GameText("Moon_of_Sneak"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1803,7 +1803,7 @@ export const initCompassUpgrade = () => {
             "mapY": 858,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("}x higher Stealth for all ninja twins. You know what, I'll DOUBLE this bonus every 50 levels, trust me bro!"),
+            "description": new GameText("}x_higher_Stealth_for_all_ninja_twins._You_know_what,_I'll_DOUBLE_this_bonus_every_50_levels,_trust_me_bro!"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1831,7 +1831,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Talented Masters"),
+            "name": new GameText("Talented_Masters"),
             "baseCost": 8,
             "costScaling": 1.22,
             "dustType": 1,
@@ -1842,7 +1842,7 @@ export const initCompassUpgrade = () => {
             "mapY": 676,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{ Talent PTS for all other Master Classes"),
+            "description": new GameText("+{_Talent_PTS_for_all_other_Master_Classes"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1870,7 +1870,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Magnesium Atom"),
+            "name": new GameText("Magnesium_Atom"),
             "baseCost": 80,
             "costScaling": 1.1,
             "dustType": 1,
@@ -1881,7 +1881,7 @@ export const initCompassUpgrade = () => {
             "mapY": 756,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("Unlocks a new atom in the Atom Collider in World 3"),
+            "description": new GameText("Unlocks_a_new_atom_in_the_Atom_Collider_in_World_3"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1909,7 +1909,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Moon of Damage"),
+            "name": new GameText("Moon_of_Damage"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 2,
@@ -1920,7 +1920,7 @@ export const initCompassUpgrade = () => {
             "mapY": 882,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{% higher damage for all characters. Not tempest damage, just good ol' classic IdleOn damage."),
+            "description": new GameText("+{%_higher_damage_for_all_characters._Not_tempest_damage,_just_good_ol'_classic_IdleOn_damage."),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1948,7 +1948,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("All Knowing Eye"),
+            "name": new GameText("All_Knowing_Eye"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 1,
@@ -1959,7 +1959,7 @@ export const initCompassUpgrade = () => {
             "mapY": 966,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("}x higher Sneaking EXP Gain for all ninja twins"),
+            "description": new GameText("}x_higher_Sneaking_EXP_Gain_for_all_ninja_twins"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -1987,7 +1987,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Atomic Cost Crash"),
+            "name": new GameText("Atomic_Cost_Crash"),
             "baseCost": 8,
             "costScaling": 1.18,
             "dustType": 1,
@@ -1998,7 +1998,7 @@ export const initCompassUpgrade = () => {
             "mapY": 632,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("All Atoms are +{% cheaper to upgrade"),
+            "description": new GameText("All_Atoms_are_+{%_cheaper_to_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2026,7 +2026,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Moon of Experience"),
+            "name": new GameText("Moon_of_Experience"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 3,
@@ -2037,7 +2037,7 @@ export const initCompassUpgrade = () => {
             "mapY": 790,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{% Class EXP for all characters"),
+            "description": new GameText("+{%_Class_EXP_for_all_characters"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2065,7 +2065,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Opa Opa Opa!"),
+            "name": new GameText("Opa_Opa_Opa!"),
             "baseCost": 8,
             "costScaling": 2.1,
             "dustType": 2,
@@ -2076,7 +2076,7 @@ export const initCompassUpgrade = () => {
             "mapY": 930,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{ Opals to give to Villagers"),
+            "description": new GameText("+{_Opals_to_give_to_Villagers"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2104,7 +2104,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Atomic Potential"),
+            "name": new GameText("Atomic_Potential"),
             "baseCost": 8,
             "costScaling": 1.95,
             "dustType": 2,
@@ -2115,7 +2115,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1028,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{ Max LV for all atoms in the Atom Collider"),
+            "description": new GameText("+{_Max_LV_for_all_atoms_in_the_Atom_Collider"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2143,7 +2143,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Pristine Collector"),
+            "name": new GameText("Pristine_Collector"),
             "baseCost": 8,
             "costScaling": 1.65,
             "dustType": 3,
@@ -2154,7 +2154,7 @@ export const initCompassUpgrade = () => {
             "mapY": 726,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{% higher chance to find Pristine Charms in Sneaking"),
+            "description": new GameText("+{%_higher_chance_to_find_Pristine_Charms_in_Sneaking"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2182,7 +2182,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Monument Homage"),
+            "name": new GameText("Monument_Homage"),
             "baseCost": 8,
             "costScaling": 1.3,
             "dustType": 2,
@@ -2193,7 +2193,7 @@ export const initCompassUpgrade = () => {
             "mapY": 862,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{% Monument AFK rate for all monuments in the Hole"),
+            "description": new GameText("+{%_Monument_AFK_rate_for_all_monuments_in_the_Hole"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2221,7 +2221,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("My Talent is Best Talent"),
+            "name": new GameText("My_Talent_is_Best_Talent"),
             "baseCost": 8,
             "costScaling": 1.16,
             "dustType": 2,
@@ -2232,7 +2232,7 @@ export const initCompassUpgrade = () => {
             "mapY": 968,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{ Talent PTS for the Wind Walker class only"),
+            "description": new GameText("+{_Talent_PTS_for_the_Wind_Walker_class_only"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2260,7 +2260,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Moon of Sleep"),
+            "name": new GameText("Moon_of_Sleep"),
             "baseCost": 8,
             "costScaling": 1.4,
             "dustType": 4,
@@ -2271,7 +2271,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1078,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("+{% AFK Gains for all characters"),
+            "description": new GameText("+{%_AFK_Gains_for_all_characters"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2299,7 +2299,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Aluminium Atom"),
+            "name": new GameText("Aluminium_Atom"),
             "baseCost": 2800,
             "costScaling": 1.1,
             "dustType": 3,
@@ -2310,7 +2310,7 @@ export const initCompassUpgrade = () => {
             "mapY": 890,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("Unlocks a new atom in the Atom Collider in World 3"),
+            "description": new GameText("Unlocks_a_new_atom_in_the_Atom_Collider_in_World_3"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2338,7 +2338,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Villagerz Learnz"),
+            "name": new GameText("Villagerz_Learnz"),
             "baseCost": 8,
             "costScaling": 1.32,
             "dustType": 4,
@@ -2349,7 +2349,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1000,
             "circleShaped": 0,
             "path": 3,
-            "description": new GameText("}x Villager EXP Gain, not that you need it though..."),
+            "description": new GameText("}x_Villager_EXP_Gain,_not_that_you_need_it_though..."),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -2377,7 +2377,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer I"),
+            "name": new GameText("Abomination_Slayer_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2388,7 +2388,7 @@ export const initCompassUpgrade = () => {
             "mapY": 537,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the green mushroom abomination! @ +{ Base Tempest Damage"),
+            "description": new GameText("You_have_slain_the_green_mushroom_abomination!_@_+{_Base_Tempest_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2416,7 +2416,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer II"),
+            "name": new GameText("Abomination_Slayer_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2427,7 +2427,7 @@ export const initCompassUpgrade = () => {
             "mapY": 508,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the bored bean abomination! @ +{ Base Tempest Accuracy"),
+            "description": new GameText("You_have_slain_the_bored_bean_abomination!_@_+{_Base_Tempest_Accuracy"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2455,7 +2455,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer III"),
+            "name": new GameText("Abomination_Slayer_III"),
             "baseCost": 8,
             "costScaling": 1.21,
             "dustType": 0,
@@ -2466,7 +2466,7 @@ export const initCompassUpgrade = () => {
             "mapY": 472,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the carrot abomination! @ +{% Tempest Move Speed"),
+            "description": new GameText("You_have_slain_the_carrot_abomination!_@_+{%_Tempest_Move_Speed"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2494,7 +2494,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer IV"),
+            "name": new GameText("Abomination_Slayer_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2505,7 +2505,7 @@ export const initCompassUpgrade = () => {
             "mapY": 523,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the gigafrog abomination! @ +{ Base Tempest Defence"),
+            "description": new GameText("You_have_slain_the_gigafrog_abomination!_@_+{_Base_Tempest_Defence"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2533,7 +2533,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer V"),
+            "name": new GameText("Abomination_Slayer_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2544,7 +2544,7 @@ export const initCompassUpgrade = () => {
             "mapY": 453,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the acorn abomination! @ +{% Tempest Damage"),
+            "description": new GameText("You_have_slain_the_acorn_abomination!_@_+{%_Tempest_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2572,7 +2572,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer VI"),
+            "name": new GameText("Abomination_Slayer_VI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2583,7 +2583,7 @@ export const initCompassUpgrade = () => {
             "mapY": 476,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the rat abomination! @ +{ Pixels of Reach in Tempest Mode"),
+            "description": new GameText("You_have_slain_the_rat_abomination!_@_+{_Pixels_of_Reach_in_Tempest_Mode"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2611,7 +2611,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer VII"),
+            "name": new GameText("Abomination_Slayer_VII"),
             "baseCost": 8,
             "costScaling": 3.5,
             "dustType": 1,
@@ -2622,7 +2622,7 @@ export const initCompassUpgrade = () => {
             "mapY": 510,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the sandypot abomination! @ +{% Tempest Crit Chance"),
+            "description": new GameText("You_have_slain_the_sandypot_abomination!_@_+{%_Tempest_Crit_Chance"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2650,7 +2650,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer VIII"),
+            "name": new GameText("Abomination_Slayer_VIII"),
             "baseCost": 8,
             "costScaling": 2.1,
             "dustType": 1,
@@ -2661,7 +2661,7 @@ export const initCompassUpgrade = () => {
             "mapY": 441,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the crabcake abomination! @ +{ Windwalker Talent PTS"),
+            "description": new GameText("You_have_slain_the_crabcake_abomination!_@_+{_Windwalker_Talent_PTS"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2689,7 +2689,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer IX"),
+            "name": new GameText("Abomination_Slayer_IX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2700,7 +2700,7 @@ export const initCompassUpgrade = () => {
             "mapY": 362,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the sandcastle abomination! @ +{% Extra Dust"),
+            "description": new GameText("You_have_slain_the_sandcastle_abomination!_@_+{%_Extra_Dust"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2728,7 +2728,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer X"),
+            "name": new GameText("Abomination_Slayer_X"),
             "baseCost": 8,
             "costScaling": 1.5,
             "dustType": 0,
@@ -2739,7 +2739,7 @@ export const initCompassUpgrade = () => {
             "mapY": 327,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the mashed potato abomination! @ +{% Tempest Attack Speed"),
+            "description": new GameText("You_have_slain_the_mashed_potato_abomination!_@_+{%_Tempest_Attack_Speed"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2767,7 +2767,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XI"),
+            "name": new GameText("Abomination_Slayer_XI"),
             "baseCost": 8,
             "costScaling": 5.1,
             "dustType": 1,
@@ -2778,7 +2778,7 @@ export const initCompassUpgrade = () => {
             "mapY": 347,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the moonmoon abomination! @ +{% Tempest Minimum DMG"),
+            "description": new GameText("You_have_slain_the_moonmoon_abomination!_@_+{%_Tempest_Minimum_DMG"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2806,7 +2806,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XII"),
+            "name": new GameText("Abomination_Slayer_XII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -2817,7 +2817,7 @@ export const initCompassUpgrade = () => {
             "mapY": 419,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the fishcrate abomination! @ +{ extra kills for Top of the Mornin'"),
+            "description": new GameText("You_have_slain_the_fishcrate_abomination!_@_+{_extra_kills_for_Top_of_the_Mornin'"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2845,7 +2845,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XIII"),
+            "name": new GameText("Abomination_Slayer_XIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -2856,7 +2856,7 @@ export const initCompassUpgrade = () => {
             "mapY": 494,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the snelbie abomination! @ +{% Medallion Drop Chance"),
+            "description": new GameText("You_have_slain_the_snelbie_abomination!_@_+{%_Medallion_Drop_Chance"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2884,7 +2884,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XIV"),
+            "name": new GameText("Abomination_Slayer_XIV"),
             "baseCost": 8,
             "costScaling": 1.3,
             "dustType": 1,
@@ -2895,7 +2895,7 @@ export const initCompassUpgrade = () => {
             "mapY": 565,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the flake abomination! @ +{% Multishot Chance in Tempest Mode"),
+            "description": new GameText("You_have_slain_the_flake_abomination!_@_+{%_Multishot_Chance_in_Tempest_Mode"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2923,7 +2923,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XV"),
+            "name": new GameText("Abomination_Slayer_XV"),
             "baseCost": 8,
             "costScaling": 1.2,
             "dustType": 0,
@@ -2934,7 +2934,7 @@ export const initCompassUpgrade = () => {
             "mapY": 582,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the bloque abomination! @ +{% Elemental Damage"),
+            "description": new GameText("You_have_slain_the_bloque_abomination!_@_+{%_Elemental_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -2962,7 +2962,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XVI"),
+            "name": new GameText("Abomination_Slayer_XVI"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 1,
@@ -2973,7 +2973,7 @@ export const initCompassUpgrade = () => {
             "mapY": 546,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the snowman abomination! @ +{% Tempest Critical Damage"),
+            "description": new GameText("You_have_slain_the_snowman_abomination!_@_+{%_Tempest_Critical_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3001,7 +3001,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XVII"),
+            "name": new GameText("Abomination_Slayer_XVII"),
             "baseCost": 8,
             "costScaling": 37,
             "dustType": 1,
@@ -3012,7 +3012,7 @@ export const initCompassUpgrade = () => {
             "mapY": 474,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the quenchie abomination! @ +{% higher Exalted Stamp bonuses"),
+            "description": new GameText("You_have_slain_the_quenchie_abomination!_@_+{%_higher_Exalted_Stamp_bonuses"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3040,7 +3040,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XVIII"),
+            "name": new GameText("Abomination_Slayer_XVIII"),
             "baseCost": 8,
             "costScaling": 1.45,
             "dustType": 0,
@@ -3051,7 +3051,7 @@ export const initCompassUpgrade = () => {
             "mapY": 398,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the neyeptune abomination! @ +{% cheaper Compass upgrade costs"),
+            "description": new GameText("You_have_slain_the_neyeptune_abomination!_@_+{%_cheaper_Compass_upgrade_costs"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3079,7 +3079,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XIX"),
+            "name": new GameText("Abomination_Slayer_XIX"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 0,
@@ -3090,7 +3090,7 @@ export const initCompassUpgrade = () => {
             "mapY": 318,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the bloodbone abomination! @ +{% Tempest DMG per POW 10 HP"),
+            "description": new GameText("You_have_slain_the_bloodbone_abomination!_@_+{%_Tempest_DMG_per_POW_10_HP"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3118,7 +3118,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XX"),
+            "name": new GameText("Abomination_Slayer_XX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -3129,7 +3129,7 @@ export const initCompassUpgrade = () => {
             "mapY": 242,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the purple mushroom abomination! @ +{% Tempest Accuracy"),
+            "description": new GameText("You_have_slain_the_purple_mushroom_abomination!_@_+{%_Tempest_Accuracy"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3157,7 +3157,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXI"),
+            "name": new GameText("Abomination_Slayer_XXI"),
             "baseCost": 8,
             "costScaling": 4.65,
             "dustType": 1,
@@ -3168,7 +3168,7 @@ export const initCompassUpgrade = () => {
             "mapY": 173,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the donut abomination! @ +{% bonus from ALL circle shaped compass upgrades"),
+            "description": new GameText("You_have_slain_the_donut_abomination!_@_+{%_bonus_from_ALL_circle_shaped_compass_upgrades"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3196,7 +3196,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXII"),
+            "name": new GameText("Abomination_Slayer_XXII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -3207,7 +3207,7 @@ export const initCompassUpgrade = () => {
             "mapY": 105,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the soda abomination! @ +{ Base Tempest Damage"),
+            "description": new GameText("You_have_slain_the_soda_abomination!_@_+{_Base_Tempest_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3235,7 +3235,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXIII"),
+            "name": new GameText("Abomination_Slayer_XXIII"),
             "baseCost": 8,
             "costScaling": 1.12,
             "dustType": 2,
@@ -3246,7 +3246,7 @@ export const initCompassUpgrade = () => {
             "mapY": 115,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the gelatinous cuboid abomination! @ +{% Tempest Stone drop chance"),
+            "description": new GameText("You_have_slain_the_gelatinous_cuboid_abomination!_@_+{%_Tempest_Stone_drop_chance"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3274,7 +3274,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXIV"),
+            "name": new GameText("Abomination_Slayer_XXIV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -3285,7 +3285,7 @@ export const initCompassUpgrade = () => {
             "mapY": 155,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the worm abomination! @ +{% Tempest Defence"),
+            "description": new GameText("You_have_slain_the_worm_abomination!_@_+{%_Tempest_Defence"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3313,7 +3313,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXV"),
+            "name": new GameText("Abomination_Slayer_XXV"),
             "baseCost": 8,
             "costScaling": 1.25,
             "dustType": 2,
@@ -3324,7 +3324,7 @@ export const initCompassUpgrade = () => {
             "mapY": 225,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the squid abomination! @ +{% Tempest Accuracy per POW 10 HP"),
+            "description": new GameText("You_have_slain_the_squid_abomination!_@_+{%_Tempest_Accuracy_per_POW_10_HP"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3352,7 +3352,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXVI"),
+            "name": new GameText("Abomination_Slayer_XXVI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -3363,7 +3363,7 @@ export const initCompassUpgrade = () => {
             "mapY": 300,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the grilled cheese abomination! @ +{% Tempest Damage"),
+            "description": new GameText("You_have_slain_the_grilled_cheese_abomination!_@_+{%_Tempest_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3391,7 +3391,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXVII"),
+            "name": new GameText("Abomination_Slayer_XXVII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -3402,7 +3402,7 @@ export const initCompassUpgrade = () => {
             "mapY": 378,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the stiltmole abomination! @ +{% Novadust drop chance"),
+            "description": new GameText("You_have_slain_the_stiltmole_abomination!_@_+{%_Novadust_drop_chance"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3430,7 +3430,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXVIII"),
+            "name": new GameText("Abomination_Slayer_XXVIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -3441,7 +3441,7 @@ export const initCompassUpgrade = () => {
             "mapY": 454,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the purgatory twins abomination! @ +{ Base Tempest HP"),
+            "description": new GameText("You_have_slain_the_purgatory_twins_abomination!_@_+{_Base_Tempest_HP"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3469,7 +3469,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXIX"),
+            "name": new GameText("Abomination_Slayer_XXIX"),
             "baseCost": 8,
             "costScaling": 1.5,
             "dustType": 1,
@@ -3480,7 +3480,7 @@ export const initCompassUpgrade = () => {
             "mapY": 529,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the lampar abomination! @ +{ sec invulnerability time in Tempest Form"),
+            "description": new GameText("You_have_slain_the_lampar_abomination!_@_+{_sec_invulnerability_time_in_Tempest_Form"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3508,7 +3508,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXX"),
+            "name": new GameText("Abomination_Slayer_XXX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -3519,7 +3519,7 @@ export const initCompassUpgrade = () => {
             "mapY": 601,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the tremor wurm abomination! @ +{% Extra Dust"),
+            "description": new GameText("You_have_slain_the_tremor_wurm_abomination!_@_+{%_Extra_Dust"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3547,7 +3547,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXI"),
+            "name": new GameText("Abomination_Slayer_XXXI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -3558,7 +3558,7 @@ export const initCompassUpgrade = () => {
             "mapY": 674,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the sprout abomination! @ +{% Tempest Accuracy"),
+            "description": new GameText("You_have_slain_the_sprout_abomination!_@_+{%_Tempest_Accuracy"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3586,7 +3586,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXII"),
+            "name": new GameText("Abomination_Slayer_XXXII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -3597,7 +3597,7 @@ export const initCompassUpgrade = () => {
             "mapY": 743,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the woodlin abomination! @ +{% Tempest Defence"),
+            "description": new GameText("You_have_slain_the_woodlin_abomination!_@_+{%_Tempest_Defence"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3625,7 +3625,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXIII"),
+            "name": new GameText("Abomination_Slayer_XXXIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -3636,7 +3636,7 @@ export const initCompassUpgrade = () => {
             "mapY": 815,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the lantern abomination! @ +{% Tempest HP"),
+            "description": new GameText("You_have_slain_the_lantern_abomination!_@_+{%_Tempest_HP"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3664,7 +3664,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXIV"),
+            "name": new GameText("Abomination_Slayer_XXXIV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -3675,7 +3675,7 @@ export const initCompassUpgrade = () => {
             "mapY": 887,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the ceramic abomination! @ +{% Extra Dust"),
+            "description": new GameText("You_have_slain_the_ceramic_abomination!_@_+{%_Extra_Dust"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3703,7 +3703,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXV"),
+            "name": new GameText("Abomination_Slayer_XXXV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -3714,7 +3714,7 @@ export const initCompassUpgrade = () => {
             "mapY": 959,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("You have slain the egg abomination! @ +{% Tempest Damage"),
+            "description": new GameText("You_have_slain_the_egg_abomination!_@_+{%_Tempest_Damage"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3742,7 +3742,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXVI"),
+            "name": new GameText("Abomination_Slayer_XXXVI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -3753,7 +3753,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1029,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3781,7 +3781,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXVII"),
+            "name": new GameText("Abomination_Slayer_XXXVII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -3792,7 +3792,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1059,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3820,7 +3820,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXVIII"),
+            "name": new GameText("Abomination_Slayer_XXXVIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -3831,7 +3831,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1037,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3859,7 +3859,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XXXIX"),
+            "name": new GameText("Abomination_Slayer_XXXIX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -3870,7 +3870,7 @@ export const initCompassUpgrade = () => {
             "mapY": 971,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3898,7 +3898,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XL"),
+            "name": new GameText("Abomination_Slayer_XL"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -3909,7 +3909,7 @@ export const initCompassUpgrade = () => {
             "mapY": 904,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3937,7 +3937,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XLI"),
+            "name": new GameText("Abomination_Slayer_XLI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -3948,7 +3948,7 @@ export const initCompassUpgrade = () => {
             "mapY": 834,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -3976,7 +3976,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XLII"),
+            "name": new GameText("Abomination_Slayer_XLII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -3987,7 +3987,7 @@ export const initCompassUpgrade = () => {
             "mapY": 763,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -4015,7 +4015,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XLIII"),
+            "name": new GameText("Abomination_Slayer_XLIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -4026,7 +4026,7 @@ export const initCompassUpgrade = () => {
             "mapY": 691,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -4054,7 +4054,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XLIV"),
+            "name": new GameText("Abomination_Slayer_XLIV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -4065,7 +4065,7 @@ export const initCompassUpgrade = () => {
             "mapY": 622,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -4093,7 +4093,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XLV"),
+            "name": new GameText("Abomination_Slayer_XLV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -4104,7 +4104,7 @@ export const initCompassUpgrade = () => {
             "mapY": 553,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -4132,7 +4132,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Abomination Slayer XLVI"),
+            "name": new GameText("Abomination_Slayer_XLVI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -4143,7 +4143,7 @@ export const initCompassUpgrade = () => {
             "mapY": 486,
             "circleShaped": 0,
             "path": 4,
-            "description": new GameText("Titan doesnt exist"),
+            "description": new GameText("Titan_doesnt_exist"),
             "group": "Abomination",
             "dollarCurve": undefined,
             "bonus": {
@@ -4171,7 +4171,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Weapon Drops"),
+            "name": new GameText("Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -4182,7 +4182,7 @@ export const initCompassUpgrade = () => {
             "mapY": 458,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for all Tempest Weapons"),
+            "description": new GameText("+{%_drop_chance_for_all_Tempest_Weapons"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4210,7 +4210,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Medallion Drops"),
+            "name": new GameText("Medallion_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -4221,7 +4221,7 @@ export const initCompassUpgrade = () => {
             "mapY": 440,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for all monster Medallions"),
+            "description": new GameText("+{%_drop_chance_for_all_monster_Medallions"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4249,7 +4249,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Grass Weapon Drops"),
+            "name": new GameText("Grass_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -4260,7 +4260,7 @@ export const initCompassUpgrade = () => {
             "mapY": 360,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% chance for Grass Tempest Weapon that drop to be more powerful"),
+            "description": new GameText("+{%_chance_for_Grass_Tempest_Weapon_that_drop_to_be_more_powerful"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4288,7 +4288,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Fire Weapon Drops"),
+            "name": new GameText("Fire_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -4299,7 +4299,7 @@ export const initCompassUpgrade = () => {
             "mapY": 286,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% chance for Fire Tempest Weapons that drop to be more powerful"),
+            "description": new GameText("+{%_chance_for_Fire_Tempest_Weapons_that_drop_to_be_more_powerful"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4327,7 +4327,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stone Drops I"),
+            "name": new GameText("Stone_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -4338,7 +4338,7 @@ export const initCompassUpgrade = () => {
             "mapY": 256,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for all Tempest Stones"),
+            "description": new GameText("+{%_drop_chance_for_all_Tempest_Stones"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4366,7 +4366,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Lucky Drops I"),
+            "name": new GameText("Lucky_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -4377,7 +4377,7 @@ export const initCompassUpgrade = () => {
             "mapY": 120,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for ALL Tempest items. Weapons, stones, rings, all of them!"),
+            "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items._Weapons,_stones,_rings,_all_of_them!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4405,7 +4405,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Ring Drops I"),
+            "name": new GameText("Ring_Drops_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -4416,7 +4416,7 @@ export const initCompassUpgrade = () => {
             "mapY": 108,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for Tempest Rings that give weird stats unrelated to element damage"),
+            "description": new GameText("+{%_drop_chance_for_Tempest_Rings_that_give_weird_stats_unrelated_to_element_damage"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4444,7 +4444,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stone Drops II"),
+            "name": new GameText("Stone_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -4455,7 +4455,7 @@ export const initCompassUpgrade = () => {
             "mapY": 166,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for Tempest Rings that give element damage"),
+            "description": new GameText("+{%_drop_chance_for_Tempest_Rings_that_give_element_damage"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4483,7 +4483,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Wind Weapon Drops"),
+            "name": new GameText("Wind_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -4494,7 +4494,7 @@ export const initCompassUpgrade = () => {
             "mapY": 106,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% chance for Wind Tempest Weapons that drop to be more powerful"),
+            "description": new GameText("+{%_chance_for_Wind_Tempest_Weapons_that_drop_to_be_more_powerful"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4522,7 +4522,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Lucky Drops II"),
+            "name": new GameText("Lucky_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -4533,7 +4533,7 @@ export const initCompassUpgrade = () => {
             "mapY": 70,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for ALL Tempest items!"),
+            "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4561,7 +4561,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Lucky Drops III"),
+            "name": new GameText("Lucky_Drops_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -4572,7 +4572,7 @@ export const initCompassUpgrade = () => {
             "mapY": 192,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% drop chance for ALL Tempest items!"),
+            "description": new GameText("+{%_drop_chance_for_ALL_Tempest_items!"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4600,7 +4600,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Ice Weapon Drops"),
+            "name": new GameText("Ice_Weapon_Drops"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -4611,7 +4611,7 @@ export const initCompassUpgrade = () => {
             "mapY": 270,
             "circleShaped": 1,
             "path": 0,
-            "description": new GameText("+{% chance for Ice Tempest Weapons that drop to be more powerful"),
+            "description": new GameText("+{%_chance_for_Ice_Tempest_Weapons_that_drop_to_be_more_powerful"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4639,7 +4639,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Ring Drops II"),
+            "name": new GameText("Ring_Drops_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -4650,7 +4650,7 @@ export const initCompassUpgrade = () => {
             "mapY": 305,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% drop chance for all Tempest Rings"),
+            "description": new GameText("+{%_drop_chance_for_all_Tempest_Rings"),
             "group": "Elemental",
             "dollarCurve": undefined,
             "bonus": {
@@ -4678,7 +4678,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage I"),
+            "name": new GameText("Tempest_Damage_I"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 0,
@@ -4689,7 +4689,7 @@ export const initCompassUpgrade = () => {
             "mapY": 325,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4717,7 +4717,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy I"),
+            "name": new GameText("Tempest_Accuracy_I"),
             "baseCost": 8,
             "costScaling": 1.03,
             "dustType": 0,
@@ -4728,7 +4728,7 @@ export const initCompassUpgrade = () => {
             "mapY": 393,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4756,7 +4756,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage IV"),
+            "name": new GameText("Tempest_Damage_IV"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 1,
@@ -4767,7 +4767,7 @@ export const initCompassUpgrade = () => {
             "mapY": 151,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form @ Also, Weapon Power from your Tempest Equipment is giving you $ DMG!"),
+            "description": new GameText("+{%_damage_in_Tempest_Form_@_Also,_Weapon_Power_from_your_Tempest_Equipment_is_giving_you_$_DMG!"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4795,7 +4795,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage II"),
+            "name": new GameText("Tempest_Damage_II"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 0,
@@ -4806,7 +4806,7 @@ export const initCompassUpgrade = () => {
             "mapY": 243,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4834,7 +4834,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage III"),
+            "name": new GameText("Tempest_Damage_III"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 0,
@@ -4845,7 +4845,7 @@ export const initCompassUpgrade = () => {
             "mapY": 298,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form @ +{% Critical DMG in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form_@_+{%_Critical_DMG_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4873,7 +4873,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy II"),
+            "name": new GameText("Tempest_Accuracy_II"),
             "baseCost": 8,
             "costScaling": 1.04,
             "dustType": 0,
@@ -4884,7 +4884,7 @@ export const initCompassUpgrade = () => {
             "mapY": 339,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4912,7 +4912,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy III"),
+            "name": new GameText("Tempest_Accuracy_III"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 1,
@@ -4923,7 +4923,7 @@ export const initCompassUpgrade = () => {
             "mapY": 70,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form @ +{% Multishot chance in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form_@_+{%_Multishot_chance_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4951,7 +4951,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage X"),
+            "name": new GameText("Tempest_Damage_X"),
             "baseCost": 1,
             "costScaling": 1.04,
             "dustType": 4,
@@ -4962,7 +4962,7 @@ export const initCompassUpgrade = () => {
             "mapY": 25,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -4990,7 +4990,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage VII"),
+            "name": new GameText("Tempest_Damage_VII"),
             "baseCost": 8,
             "costScaling": 1.09,
             "dustType": 2,
@@ -5001,7 +5001,7 @@ export const initCompassUpgrade = () => {
             "mapY": 67,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5029,7 +5029,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy V"),
+            "name": new GameText("Tempest_Accuracy_V"),
             "baseCost": 8,
             "costScaling": 1.07,
             "dustType": 2,
@@ -5040,7 +5040,7 @@ export const initCompassUpgrade = () => {
             "mapY": 133,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5068,7 +5068,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage V"),
+            "name": new GameText("Tempest_Damage_V"),
             "baseCost": 8,
             "costScaling": 1.07,
             "dustType": 1,
@@ -5079,7 +5079,7 @@ export const initCompassUpgrade = () => {
             "mapY": 199,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5107,7 +5107,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage VI"),
+            "name": new GameText("Tempest_Damage_VI"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 2,
@@ -5118,7 +5118,7 @@ export const initCompassUpgrade = () => {
             "mapY": 287,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5146,7 +5146,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy VII"),
+            "name": new GameText("Tempest_Accuracy_VII"),
             "baseCost": 8,
             "costScaling": 1.09,
             "dustType": 3,
@@ -5157,7 +5157,7 @@ export const initCompassUpgrade = () => {
             "mapY": 66,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5185,7 +5185,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage VIII"),
+            "name": new GameText("Tempest_Damage_VIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -5196,7 +5196,7 @@ export const initCompassUpgrade = () => {
             "mapY": 136,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5224,7 +5224,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy VI"),
+            "name": new GameText("Tempest_Accuracy_VI"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 2,
@@ -5235,7 +5235,7 @@ export const initCompassUpgrade = () => {
             "mapY": 202,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5263,7 +5263,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy IV"),
+            "name": new GameText("Tempest_Accuracy_IV"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 1,
@@ -5274,7 +5274,7 @@ export const initCompassUpgrade = () => {
             "mapY": 255,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5302,7 +5302,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Damage IX"),
+            "name": new GameText("Tempest_Damage_IX"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -5313,7 +5313,7 @@ export const initCompassUpgrade = () => {
             "mapY": 9,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% damage in Tempest Form"),
+            "description": new GameText("+{%_damage_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5341,7 +5341,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy VIII"),
+            "name": new GameText("Tempest_Accuracy_VIII"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -5352,7 +5352,7 @@ export const initCompassUpgrade = () => {
             "mapY": 104,
             "circleShaped": 1,
             "path": 1,
-            "description": new GameText("+{% accuracy in Tempest Form"),
+            "description": new GameText("+{%_accuracy_in_Tempest_Form"),
             "group": "Fighter",
             "dollarCurve": undefined,
             "bonus": {
@@ -5380,7 +5380,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence I"),
+            "name": new GameText("Tempest_Defence_I"),
             "baseCost": 8,
             "costScaling": 1.05,
             "dustType": 0,
@@ -5391,7 +5391,7 @@ export const initCompassUpgrade = () => {
             "mapY": 697,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% defence in Tempest Form"),
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5419,7 +5419,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence III"),
+            "name": new GameText("Tempest_Defence_III"),
             "baseCost": 8,
             "costScaling": 1.08,
             "dustType": 1,
@@ -5430,7 +5430,7 @@ export const initCompassUpgrade = () => {
             "mapY": 592,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% defence in Tempest Form"),
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5458,7 +5458,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("De Dust I"),
+            "name": new GameText("De_Dust_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 0,
@@ -5469,7 +5469,7 @@ export const initCompassUpgrade = () => {
             "mapY": 759,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% Extra Dust"),
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5497,7 +5497,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Health I"),
+            "name": new GameText("Tempest_Health_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -5508,7 +5508,7 @@ export const initCompassUpgrade = () => {
             "mapY": 696,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% total health in Tempest Form"),
+            "description": new GameText("+{%_total_health_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5536,7 +5536,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence II"),
+            "name": new GameText("Tempest_Defence_II"),
             "baseCost": 8,
             "costScaling": 1.06,
             "dustType": 0,
@@ -5547,7 +5547,7 @@ export const initCompassUpgrade = () => {
             "mapY": 770,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% defence in Tempest Form @ +{% Movement Speed in Tempest Form"),
+            "description": new GameText("+{%_defence_in_Tempest_Form_@_+{%_Movement_Speed_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5575,7 +5575,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("De Dust II"),
+            "name": new GameText("De_Dust_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -5586,7 +5586,7 @@ export const initCompassUpgrade = () => {
             "mapY": 806,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% Extra Dust"),
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5614,7 +5614,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence VI"),
+            "name": new GameText("Tempest_Defence_VI"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -5625,7 +5625,7 @@ export const initCompassUpgrade = () => {
             "mapY": 952,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% defence in Tempest Form"),
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5653,7 +5653,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence IV"),
+            "name": new GameText("Tempest_Defence_IV"),
             "baseCost": 8,
             "costScaling": 1.09,
             "dustType": 2,
@@ -5664,7 +5664,7 @@ export const initCompassUpgrade = () => {
             "mapY": 722,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% defence in Tempest Form"),
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5692,7 +5692,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("De Dust III"),
+            "name": new GameText("De_Dust_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -5703,7 +5703,7 @@ export const initCompassUpgrade = () => {
             "mapY": 792,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% Extra Dust"),
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5731,7 +5731,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Health II"),
+            "name": new GameText("Tempest_Health_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -5742,7 +5742,7 @@ export const initCompassUpgrade = () => {
             "mapY": 856,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% total health in Tempest Form"),
+            "description": new GameText("+{%_total_health_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5770,7 +5770,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Accuracy..?"),
+            "name": new GameText("Tempest_Accuracy..?"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -5781,7 +5781,7 @@ export const initCompassUpgrade = () => {
             "mapY": 946,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% accur.. wait, accuracy? What are you doing in this section?"),
+            "description": new GameText("+{%_accur.._wait,_accuracy?_What_are_you_doing_in_this_section?"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5809,7 +5809,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("De Dust IV"),
+            "name": new GameText("De_Dust_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -5820,7 +5820,7 @@ export const initCompassUpgrade = () => {
             "mapY": 870,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% Extra Dust"),
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5848,7 +5848,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Tempest Defence V"),
+            "name": new GameText("Tempest_Defence_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -5859,7 +5859,7 @@ export const initCompassUpgrade = () => {
             "mapY": 966,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% defence in Tempest Form"),
+            "description": new GameText("+{%_defence_in_Tempest_Form"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5887,7 +5887,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("De Dust V"),
+            "name": new GameText("De_Dust_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -5898,7 +5898,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1008,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% Extra Dust"),
+            "description": new GameText("+{%_Extra_Dust"),
             "group": "Survival",
             "dollarCurve": undefined,
             "bonus": {
@@ -5926,7 +5926,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Sneaky Sale I"),
+            "name": new GameText("Sneaky_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -5937,7 +5937,7 @@ export const initCompassUpgrade = () => {
             "mapY": 792,
             "circleShaped": 1,
             "path": 2,
-            "description": new GameText("+{% reduction in cost for the Moon of Sneak upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -5965,7 +5965,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Sneaky Sale II"),
+            "name": new GameText("Sneaky_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -5976,7 +5976,7 @@ export const initCompassUpgrade = () => {
             "mapY": 881,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Sneak upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6004,7 +6004,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Sneaky Sale III"),
+            "name": new GameText("Sneaky_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -6015,7 +6015,7 @@ export const initCompassUpgrade = () => {
             "mapY": 927,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Sneak upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sneak_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6043,7 +6043,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Printer Sale I"),
+            "name": new GameText("Printer_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -6054,7 +6054,7 @@ export const initCompassUpgrade = () => {
             "mapY": 711,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Print upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Print_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6082,7 +6082,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Damage Sale I"),
+            "name": new GameText("Damage_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 1,
@@ -6093,7 +6093,7 @@ export const initCompassUpgrade = () => {
             "mapY": 805,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Damage upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6121,7 +6121,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Printer Sale II"),
+            "name": new GameText("Printer_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -6132,7 +6132,7 @@ export const initCompassUpgrade = () => {
             "mapY": 637,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Print upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Print_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6160,7 +6160,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Damage Sale II"),
+            "name": new GameText("Damage_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -6171,7 +6171,7 @@ export const initCompassUpgrade = () => {
             "mapY": 946,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Damage upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6199,7 +6199,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Damage Sale III"),
+            "name": new GameText("Damage_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -6210,7 +6210,7 @@ export const initCompassUpgrade = () => {
             "mapY": 949,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Damage upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Damage_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6238,7 +6238,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Snoozer Sale I"),
+            "name": new GameText("Snoozer_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6249,7 +6249,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1015,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Sleep upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6277,7 +6277,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Snoozer Sale II"),
+            "name": new GameText("Snoozer_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6288,7 +6288,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1110,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Sleep upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6316,7 +6316,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Snoozer Sale III"),
+            "name": new GameText("Snoozer_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6327,7 +6327,7 @@ export const initCompassUpgrade = () => {
             "mapY": 998,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Sleep upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6355,7 +6355,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Experience Sale I"),
+            "name": new GameText("Experience_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6366,7 +6366,7 @@ export const initCompassUpgrade = () => {
             "mapY": 827,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Experience upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6394,7 +6394,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Experience Sale II"),
+            "name": new GameText("Experience_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -6405,7 +6405,7 @@ export const initCompassUpgrade = () => {
             "mapY": 749,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Experience upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6433,7 +6433,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Experience Sale III"),
+            "name": new GameText("Experience_Sale_III"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 2,
@@ -6444,7 +6444,7 @@ export const initCompassUpgrade = () => {
             "mapY": 707,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Experience upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6472,7 +6472,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Pristine Sale I"),
+            "name": new GameText("Pristine_Sale_I"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6483,7 +6483,7 @@ export const initCompassUpgrade = () => {
             "mapY": 648,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Pristine Collector upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Pristine_Collector_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6511,7 +6511,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Experience Sale IV"),
+            "name": new GameText("Experience_Sale_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6522,7 +6522,7 @@ export const initCompassUpgrade = () => {
             "mapY": 783,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Experience upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6550,7 +6550,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Experience Sale V"),
+            "name": new GameText("Experience_Sale_V"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 3,
@@ -6561,7 +6561,7 @@ export const initCompassUpgrade = () => {
             "mapY": 875,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Experience upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Experience_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6589,7 +6589,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Snoozer Sale IV"),
+            "name": new GameText("Snoozer_Sale_IV"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -6600,7 +6600,7 @@ export const initCompassUpgrade = () => {
             "mapY": 1068,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Moon of Sleep upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Moon_of_Sleep_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6628,7 +6628,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Pristine Sale II"),
+            "name": new GameText("Pristine_Sale_II"),
             "baseCost": 8,
             "costScaling": 1.1,
             "dustType": 4,
@@ -6639,7 +6639,7 @@ export const initCompassUpgrade = () => {
             "mapY": 726,
             "circleShaped": 1,
             "path": 3,
-            "description": new GameText("+{% reduction in cost for the Pristine Collector upgrade"),
+            "description": new GameText("+{%_reduction_in_cost_for_the_Pristine_Collector_upgrade"),
             "group": "Nomadic",
             "dollarCurve": undefined,
             "bonus": {
@@ -6678,7 +6678,7 @@ export const initCompassUpgrade = () => {
             "mapY": 450,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("You can open portals to the next world by defeating enough Abominations. The amount is shown above each town portal!"),
+            "description": new GameText("You_can_open_portals_to_the_next_world_by_defeating_enough_Abominations._The_amount_is_shown_above_each_town_portal!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -6706,7 +6706,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Stop Drop and Roll"),
+            "name": new GameText("Stop_Drop_and_Roll"),
             "baseCost": 5000,
             "costScaling": 1.1,
             "dustType": 0,
@@ -6717,7 +6717,7 @@ export const initCompassUpgrade = () => {
             "mapY": 368,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("You can now toggle Tempest drops. Just click off the TOGGLE button found in the description of the 'tempest drop' upgrades!"),
+            "description": new GameText("You_can_now_toggle_Tempest_drops._Just_click_off_the_TOGGLE_button_found_in_the_description_of_the_'tempest_drop'_upgrades!"),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {
@@ -6745,7 +6745,7 @@ export const initCompassUpgrade = () => {
                 "round": "",
                 "formula": ""
             },
-            "name": new GameText("Grumblo's Guarantee"),
+            "name": new GameText("Grumblo's_Guarantee"),
             "baseCost": 20000,
             "costScaling": 1.1,
             "dustType": 0,
@@ -6756,7 +6756,7 @@ export const initCompassUpgrade = () => {
             "mapY": 286,
             "circleShaped": 0,
             "path": 0,
-            "description": new GameText("You can now GUARANTEE a Tempest stone to succeed by dragging a stack of 500 at once. This will use up 500 stones."),
+            "description": new GameText("You_can_now_GUARANTEE_a_Tempest_stone_to_succeed_by_dragging_a_stack_of_500_at_once._This_will_use_up_500_stones."),
             "group": "",
             "dollarCurve": undefined,
             "bonus": {

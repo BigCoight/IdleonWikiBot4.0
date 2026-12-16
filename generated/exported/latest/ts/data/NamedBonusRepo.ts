@@ -109,6 +109,78 @@ export const initNamedBonusRepo = () => {
             "page": "Deathnote",
             "family": "World 3",
             "text": "+1 max Multikill damage tier for each Celestial Skull"
+        }),
+        new NamedBonusBase(13, <NamedBonusModel>{
+            "key": "bun_p",
+            "name": "Island Explorer Pack",
+            "system": "Gem Shop",
+            "page": "Gem Shop",
+            "family": "Account",
+            "text": "+30 Bottles on Bottle Island and 1.2x Drop Rate"
+        }),
+        new NamedBonusBase(14, <NamedBonusModel>{
+            "key": "bun_u",
+            "name": "Ancient Echoes Pack",
+            "system": "Gem Shop",
+            "page": "Gem Shop",
+            "family": "Account",
+            "text": "+30% AFK Gains and 1.5x Villager EXP"
+        }),
+        new NamedBonusBase(15, <NamedBonusModel>{
+            "key": "Omar_Da_Ogar1",
+            "name": "Helping Omar",
+            "system": "Quests",
+            "page": "Omar Da Ogar",
+            "family": "World 2",
+            "text": "+10 Bottle Island bottles"
+        }),
+        new NamedBonusBase(16, <NamedBonusModel>{
+            "key": "Omar_Da_Ogar2",
+            "name": "Helping Omar Again",
+            "system": "Quests",
+            "page": "Omar Da Ogar",
+            "family": "World 2",
+            "text": "+10 Bottle Island bottles"
+        }),
+        new NamedBonusBase(17, <NamedBonusModel>{
+            "key": "Omar_Da_Ogar3",
+            "name": "Helping Omar A 3rd Time",
+            "system": "Quests",
+            "page": "Omar Da Ogar",
+            "family": "World 2",
+            "text": "+10 Bottle Island bottles"
+        }),
+        new NamedBonusBase(18, <NamedBonusModel>{
+            "key": "Omar_Da_Ogar4",
+            "name": "Helping Omar Some More",
+            "system": "Quests",
+            "page": "Omar Da Ogar",
+            "family": "World 2",
+            "text": "+10 Bottle Island bottles"
+        }),
+        new NamedBonusBase(19, <NamedBonusModel>{
+            "key": "Omar_Da_Ogar5",
+            "name": "Helping Omar Yet Again Deja Vu",
+            "system": "Quests",
+            "page": "Omar Da Ogar",
+            "family": "World 2",
+            "text": "+10 Bottle Island bottles"
+        }),
+        new NamedBonusBase(20, <NamedBonusModel>{
+            "key": "Omar_Da_Ogar6",
+            "name": "Helping Omar For the Final Time",
+            "system": "Quests",
+            "page": "Omar Da Ogar",
+            "family": "World 2",
+            "text": "+10 Bottle Island bottles"
+        }),
+        new NamedBonusBase(21, <NamedBonusModel>{
+            "key": "Have_bon_f",
+            "name": "Eternal Hunter Pack",
+            "system": "Gem Shop",
+            "page": "Gem Shop",
+            "family": "Account",
+            "text": "+8 Inventory Slots and +32 Filter Slots"
         })    
 ]
 }

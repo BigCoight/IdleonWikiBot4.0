@@ -1,0 +1,38 @@
+{
+  "0": {
+    "fact": "cavern_rules",
+    "rule": "TotalOreREQ",
+    "arguments": [0],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": "round"
+  },
+  "1": {
+    "fact": "cavern_rules",
+    "rule": "TotalOreREQ",
+    "arguments": [1],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": "round"
+  },
+  "2": {
+    "fact": "cavern_rules",
+    "rule": "TotalOreREQ",
+    "arguments": [2],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": "round"
+  },
+  "3": {
+    "fact": "cavern_rules",
+    "rule": "TotalOreREQ",
+    "arguments": [3],
+    "slotAttribute": "Holes",
+    "slotPath": [11],
+    "input": null,
+    "shown": "round"
+  }
+}

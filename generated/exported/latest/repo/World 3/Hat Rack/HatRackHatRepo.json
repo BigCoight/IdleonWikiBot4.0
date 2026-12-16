@@ -2,16 +2,6 @@
   "EquipmentHatsBeg1": {
     "item": "EquipmentHatsBeg1",
     "displayName": "Ice Cream Sundae",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 10,
-    "defence": 2,
-    "bonus1Value": 25,
-    "bonus1Words": "% Money",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MONEY", "value": 25, "words": "% Money"}
     ],
@@ -20,16 +10,6 @@
   "EquipmentHats10": {
     "item": "EquipmentHats10",
     "displayName": "Pink Headband",
-    "weaponPower": 0,
-    "strength": 4,
-    "agility": 4,
-    "wisdom": 4,
-    "luck": 4,
-    "defence": 0,
-    "bonus1Value": 4,
-    "bonus1Words": "% Masterclass Drops",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MASTERCLASS_DROPS", "value": 4, "words": "% Masterclass Drops"}
     ],
@@ -38,16 +18,6 @@
   "EquipmentHats84": {
     "item": "EquipmentHats84",
     "displayName": "The Crow Perch",
-    "weaponPower": 1,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 1,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -56,16 +26,6 @@
   "EquipmentHats21": {
     "item": "EquipmentHats21",
     "displayName": "Birthday Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 5,
-    "defence": 10,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -74,16 +34,6 @@
   "EquipmentHats24": {
     "item": "EquipmentHats24",
     "displayName": "Farmer Brimest",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 5, "words": "% Class Exp Multi"}
     ],
@@ -92,16 +42,6 @@
   "EquipmentHats107": {
     "item": "EquipmentHats107",
     "displayName": "Shiny Bored Beanie",
-    "weaponPower": 20,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 100,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -110,16 +50,6 @@
   "EquipmentHats42": {
     "item": "EquipmentHats42",
     "displayName": "Santa Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -128,16 +58,6 @@
   "EquipmentHats111": {
     "item": "EquipmentHats111",
     "displayName": "Epic Santa Hat",
-    "weaponPower": 2,
-    "strength": 3,
-    "agility": 3,
-    "wisdom": 3,
-    "luck": 3,
-    "defence": 15,
-    "bonus1Value": 10,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 10, "words": "% XP From Monsters"}
     ],
@@ -146,16 +66,6 @@
   "EquipmentHats51": {
     "item": "EquipmentHats51",
     "displayName": "Big Pretty Bow",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -164,16 +74,6 @@
   "EquipmentHats55": {
     "item": "EquipmentHats55",
     "displayName": "Steam Cap",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 3,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 3, "words": "% XP From Monsters"}
     ],
@@ -182,16 +82,6 @@
   "EquipmentHats108": {
     "item": "EquipmentHats108",
     "displayName": "3rd Anniversary Ice Cream Topper",
-    "weaponPower": 2,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 5,
-    "bonus1Value": 4,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": 3,
-    "bonus2Words": "% Drop Rate",
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 4, "words": "% XP From Monsters"},
       {"bonus": "%_DROP_RATE", "value": 3, "words": "% Drop Rate"}
@@ -201,16 +91,6 @@
   "EquipmentHats56": {
     "item": "EquipmentHats56",
     "displayName": "Bunny Ears",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 4,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 4,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 4, "words": "% XP From Monsters"}
     ],
@@ -219,16 +99,6 @@
   "EquipmentHats63": {
     "item": "EquipmentHats63",
     "displayName": "Summer Shell",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 4,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -237,16 +107,6 @@
   "EquipmentHats64": {
     "item": "EquipmentHats64",
     "displayName": "Nuget Cake Fedora",
-    "weaponPower": 1,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 10,
-    "defence": 0,
-    "bonus1Value": 15,
-    "bonus1Words": "% Multikill",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MULTIKILL", "value": 15, "words": "% Multikill"}
     ],
@@ -255,16 +115,6 @@
   "EquipmentHats66": {
     "item": "EquipmentHats66",
     "displayName": "Honker Hat",
-    "weaponPower": 2,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 60,
-    "bonus1Value": 20,
-    "bonus1Words": "% Money",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MONEY", "value": 20, "words": "% Money"}
     ],
@@ -273,16 +123,6 @@
   "EquipmentHats67": {
     "item": "EquipmentHats67",
     "displayName": "Acorn Topper",
-    "weaponPower": 0,
-    "strength": 5,
-    "agility": 5,
-    "wisdom": 5,
-    "luck": 0,
-    "defence": 30,
-    "bonus1Value": 15,
-    "bonus1Words": "% Skill Exp",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EXP", "value": 15, "words": "% Skill Exp"}
     ],
@@ -291,16 +131,6 @@
   "EquipmentHats75": {
     "item": "EquipmentHats75",
     "displayName": "Apple Launch Hat",
-    "weaponPower": 3,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 3,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -309,16 +139,6 @@
   "EquipmentHats76": {
     "item": "EquipmentHats76",
     "displayName": "Funny Hat",
-    "weaponPower": 3,
-    "strength": 5,
-    "agility": 5,
-    "wisdom": 5,
-    "luck": 5,
-    "defence": 10,
-    "bonus1Value": 6,
-    "bonus1Words": "% Skill Efficiency",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EFFICIENCY", "value": 6, "words": "% Skill Efficiency"}
     ],
@@ -327,16 +147,6 @@
   "EquipmentHats78": {
     "item": "EquipmentHats78",
     "displayName": "Meteorhead",
-    "weaponPower": 3,
-    "strength": 5,
-    "agility": 5,
-    "wisdom": 5,
-    "luck": 5,
-    "defence": 5,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -345,16 +155,6 @@
   "EquipmentHats79": {
     "item": "EquipmentHats79",
     "displayName": "Ice Guard Helmet",
-    "weaponPower": 3,
-    "strength": 5,
-    "agility": 5,
-    "wisdom": 5,
-    "luck": 5,
-    "defence": 5,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -363,16 +163,6 @@
   "EquipmentHats31": {
     "item": "EquipmentHats31",
     "displayName": "Smitty's Bubble Blowing Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 3,
-    "bonus1Words": "% Skill Efficiency",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EFFICIENCY", "value": 3, "words": "% Skill Efficiency"}
     ],
@@ -381,16 +171,6 @@
   "EquipmentHats32": {
     "item": "EquipmentHats32",
     "displayName": "Bandit Bob Mask",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 2, "words": "% Drop Rate"}
     ],
@@ -399,16 +179,6 @@
   "EquipmentHats33": {
     "item": "EquipmentHats33",
     "displayName": "Paper Bag",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% Bonus Money",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_BONUS_MONEY", "value": 10, "words": "% Bonus Money"}
     ],
@@ -417,16 +187,6 @@
   "EquipmentHats34": {
     "item": "EquipmentHats34",
     "displayName": "Parasite",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 3,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 3, "words": "% Drop Rate"}
     ],
@@ -435,16 +195,6 @@
   "EquipmentHats35": {
     "item": "EquipmentHats35",
     "displayName": "Diamond Horns",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 8,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 8, "words": "% Class Exp Multi"}
     ],
@@ -453,32 +203,12 @@
   "EquipmentHats36": {
     "item": "EquipmentHats36",
     "displayName": "Halloween Pumpkin",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": null,
-    "bonus1Words": null,
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [],
     "autoDeposit": true
   },
   "EquipmentHats40": {
     "item": "EquipmentHats40",
     "displayName": "Pardoned Turkey",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 2, "words": "% Drop Rate"}
     ],
@@ -487,16 +217,6 @@
   "EquipmentHats37": {
     "item": "EquipmentHats37",
     "displayName": "Hotdog Hero",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% Skill Efficiency",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EFFICIENCY", "value": 5, "words": "% Skill Efficiency"}
     ],
@@ -505,32 +225,12 @@
   "EquipmentHats38": {
     "item": "EquipmentHats38",
     "displayName": "Invisible Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": null,
-    "bonus1Words": null,
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [],
     "autoDeposit": true
   },
   "EquipmentHats46": {
     "item": "EquipmentHats46",
     "displayName": "Strawbiggy",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 4,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 4, "words": "% Drop Rate"}
     ],
@@ -539,16 +239,6 @@
   "EquipmentHats47": {
     "item": "EquipmentHats47",
     "displayName": "Pop Cat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 3,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 3, "words": "% Damage Multi"}
     ],
@@ -557,16 +247,6 @@
   "EquipmentHats48": {
     "item": "EquipmentHats48",
     "displayName": "Dairy Dunk",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% Skill Efficiency",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EFFICIENCY", "value": 5, "words": "% Skill Efficiency"}
     ],
@@ -575,16 +255,6 @@
   "EquipmentHats49": {
     "item": "EquipmentHats49",
     "displayName": "The Classic",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Afk Gains Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_AFK_GAINS_MULTI", "value": 2, "words": "% Afk Gains Multi"}
     ],
@@ -593,16 +263,6 @@
   "EquipmentHats50": {
     "item": "EquipmentHats50",
     "displayName": "Green Beanie",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 3,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 3, "words": "% Drop Rate"}
     ],
@@ -611,32 +271,12 @@
   "EquipmentHats43": {
     "item": "EquipmentHats43",
     "displayName": "Snowman",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": null,
-    "bonus1Words": null,
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [],
     "autoDeposit": true
   },
   "EquipmentHats45": {
     "item": "EquipmentHats45",
     "displayName": "Giftmas Tree",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 10, "words": "% XP From Monsters"}
     ],
@@ -645,16 +285,6 @@
   "EquipmentHats57": {
     "item": "EquipmentHats57",
     "displayName": "Big Bunny",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 11,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 11, "words": "% XP From Monsters"}
     ],
@@ -663,16 +293,6 @@
   "EquipmentHats62": {
     "item": "EquipmentHats62",
     "displayName": "Fluffy Ramsy",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 11,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 11, "words": "% XP From Monsters"}
     ],
@@ -681,16 +301,6 @@
   "EquipmentHats65": {
     "item": "EquipmentHats65",
     "displayName": "The Red Boaty",
-    "weaponPower": 2,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 15,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 15, "words": "% XP From Monsters"}
     ],
@@ -699,16 +309,6 @@
   "EquipmentHats69": {
     "item": "EquipmentHats69",
     "displayName": "Giftmas Snoozy Cap",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% All Afk Gain",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_ALL_AFK_GAIN", "value": 10, "words": "% All Afk Gain"}
     ],
@@ -717,16 +317,6 @@
   "EquipmentHats80": {
     "item": "EquipmentHats80",
     "displayName": "Corgi Topper",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 2, "words": "% Class Exp Multi"}
     ],
@@ -735,16 +325,6 @@
   "EquipmentHats109": {
     "item": "EquipmentHats109",
     "displayName": "Husky Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 2, "words": "% Class Exp Multi"}
     ],
@@ -753,16 +333,6 @@
   "EquipmentHats81": {
     "item": "EquipmentHats81",
     "displayName": "Siege Captain Cap",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 10, "words": "% Drop Rate"}
     ],
@@ -771,16 +341,6 @@
   "EquipmentHats82": {
     "item": "EquipmentHats82",
     "displayName": "Ele Sorcerer Pointed Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% All Stats",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_ALL_STATS", "value": 5, "words": "% All Stats"}
     ],
@@ -789,16 +349,6 @@
   "EquipmentHats85": {
     "item": "EquipmentHats85",
     "displayName": "Bedsheet with Holes",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Bonus Kills",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_BONUS_KILLS", "value": 2, "words": "% Bonus Kills"}
     ],
@@ -807,16 +357,6 @@
   "EquipmentHats86": {
     "item": "EquipmentHats86",
     "displayName": "Carrotman Mask",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Drop Rate Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE_MULTI", "value": 1, "words": "% Drop Rate Multi"}
     ],
@@ -825,16 +365,6 @@
   "EquipmentHats87": {
     "item": "EquipmentHats87",
     "displayName": "Glublin Mask",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -843,16 +373,6 @@
   "EquipmentHats88": {
     "item": "EquipmentHats88",
     "displayName": "Bloque Mask",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Bonus Kills",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_BONUS_KILLS", "value": 1, "words": "% Bonus Kills"}
     ],
@@ -861,16 +381,6 @@
   "EquipmentHats89": {
     "item": "EquipmentHats89",
     "displayName": "Borzoi Topper",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 1, "words": "% Class Exp Multi"}
     ],
@@ -879,16 +389,6 @@
   "EquipmentHats90": {
     "item": "EquipmentHats90",
     "displayName": "Straw Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 5, "words": "% Drop Rate"}
     ],
@@ -897,16 +397,6 @@
   "EquipmentHats91": {
     "item": "EquipmentHats91",
     "displayName": "Wig Bandana",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% Skill Efficiency",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EFFICIENCY", "value": 5, "words": "% Skill Efficiency"}
     ],
@@ -915,16 +405,6 @@
   "EquipmentHats92": {
     "item": "EquipmentHats92",
     "displayName": "Funky Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Afk Gains Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_AFK_GAINS_MULTI", "value": 1, "words": "% Afk Gains Multi"}
     ],
@@ -933,16 +413,6 @@
   "EquipmentHats93": {
     "item": "EquipmentHats93",
     "displayName": "Reinforced Headband",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 2, "words": "% Class Exp Multi"}
     ],
@@ -951,16 +421,6 @@
   "EquipmentHats94": {
     "item": "EquipmentHats94",
     "displayName": "Shogun Helmet",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 15,
-    "bonus1Words": "% Divinity Exp",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DIVINITY_EXP", "value": 15, "words": "% Divinity Exp"}
     ],
@@ -969,16 +429,6 @@
   "EquipmentHats95": {
     "item": "EquipmentHats95",
     "displayName": "Gilded Headband",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -987,16 +437,6 @@
   "EquipmentHats96": {
     "item": "EquipmentHats96",
     "displayName": "Bamboo Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Drop Rate Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE_MULTI", "value": 1, "words": "% Drop Rate Multi"}
     ],
@@ -1005,16 +445,6 @@
   "EquipmentHats97": {
     "item": "EquipmentHats97",
     "displayName": "Festive Beast Mask",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 15,
-    "bonus1Words": "% Bonus Money",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_BONUS_MONEY", "value": 15, "words": "% Bonus Money"}
     ],
@@ -1023,16 +453,6 @@
   "EquipmentHats98": {
     "item": "EquipmentHats98",
     "displayName": "Heiress Headdress",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% Masterclass Drops",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MASTERCLASS_DROPS", "value": 5, "words": "% Masterclass Drops"}
     ],
@@ -1041,16 +461,6 @@
   "EquipmentHats99": {
     "item": "EquipmentHats99",
     "displayName": "Spirited Mane",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Afk Gains Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_AFK_GAINS_MULTI", "value": 1, "words": "% Afk Gains Multi"}
     ],
@@ -1059,16 +469,6 @@
   "EquipmentHats100": {
     "item": "EquipmentHats100",
     "displayName": "Fiery Mane",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -1077,16 +477,6 @@
   "EquipmentHats101": {
     "item": "EquipmentHats101",
     "displayName": "Guardian Mane",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -1095,16 +485,6 @@
   "EquipmentHats102": {
     "item": "EquipmentHats102",
     "displayName": "Fanned Blossomage",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Drop Rate Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE_MULTI", "value": 2, "words": "% Drop Rate Multi"}
     ],
@@ -1113,16 +493,6 @@
   "EquipmentHats103": {
     "item": "EquipmentHats103",
     "displayName": "Dainty Brim",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Masterclass Drops",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MASTERCLASS_DROPS", "value": 1, "words": "% Masterclass Drops"}
     ],
@@ -1131,16 +501,6 @@
   "EquipmentHats104": {
     "item": "EquipmentHats104",
     "displayName": "Charcoal Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 2, "words": "% Class Exp Multi"}
     ],
@@ -1149,16 +509,6 @@
   "EquipmentHats110": {
     "item": "EquipmentHats110",
     "displayName": "Yellow Beanie",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Bonus Kills",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_BONUS_KILLS", "value": 2, "words": "% Bonus Kills"}
     ],
@@ -1167,16 +517,6 @@
   "EquipmentHats112": {
     "item": "EquipmentHats112",
     "displayName": "Deathbringer Hood of Death",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 25,
-    "bonus1Words": "% Extra Bones",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_EXTRA_BONES", "value": 25, "words": "% Extra Bones"}
     ],
@@ -1185,16 +525,6 @@
   "EquipmentHats113": {
     "item": "EquipmentHats113",
     "displayName": "Pink Beanie",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 5,
-    "bonus1Words": "% XP From Monsters",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_XP_FROM_MONSTERS", "value": 5, "words": "% XP From Monsters"}
     ],
@@ -1203,16 +533,6 @@
   "EquipmentHats114": {
     "item": "EquipmentHats114",
     "displayName": "True Crown",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 150,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 150, "words": "% Class Exp Multi"}
     ],
@@ -1221,16 +541,6 @@
   "EquipmentHats115": {
     "item": "EquipmentHats115",
     "displayName": "Celebration Mane",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 10, "words": "% Damage Multi"}
     ],
@@ -1239,16 +549,6 @@
   "EquipmentHats116": {
     "item": "EquipmentHats116",
     "displayName": "Goldberry",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 10, "words": "% Drop Rate"}
     ],
@@ -1257,16 +557,6 @@
   "EquipmentHats117": {
     "item": "EquipmentHats117",
     "displayName": "Orange Beanie",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% All Stats",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_ALL_STATS", "value": 2, "words": "% All Stats"}
     ],
@@ -1275,16 +565,6 @@
   "EquipmentHats118": {
     "item": "EquipmentHats118",
     "displayName": "Windwalker Hood",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 25,
-    "bonus1Words": "% Dust Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DUST_MULTI", "value": 25, "words": "% Dust Multi"}
     ],
@@ -1293,16 +573,6 @@
   "EquipmentHats120": {
     "item": "EquipmentHats120",
     "displayName": "Umbrella Brim",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% Bonus Money",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_BONUS_MONEY", "value": 10, "words": "% Bonus Money"}
     ],
@@ -1311,16 +581,6 @@
   "EquipmentHats121": {
     "item": "EquipmentHats121",
     "displayName": "Bloo Creamer",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 15,
-    "bonus1Words": "% Skill Exp",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EXP", "value": 15, "words": "% Skill Exp"}
     ],
@@ -1329,16 +589,6 @@
   "EquipmentHats122": {
     "item": "EquipmentHats122",
     "displayName": "Arcanist Crown",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 25,
-    "bonus1Words": "% Extra Tachyons",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_EXTRA_TACHYONS", "value": 25, "words": "% Extra Tachyons"}
     ],
@@ -1347,16 +597,6 @@
   "EquipmentHats124": {
     "item": "EquipmentHats124",
     "displayName": "Alpine Beanie",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 10,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 10, "words": "% Damage Multi"}
     ],
@@ -1365,16 +605,6 @@
   "EquipmentHats125": {
     "item": "EquipmentHats125",
     "displayName": "Rudolph Antlers",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 1, "words": "% Class Exp Multi"}
     ],
@@ -1383,16 +613,6 @@
   "EquipmentHats126": {
     "item": "EquipmentHats126",
     "displayName": "Helper Elf Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Divinity Exp",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DIVINITY_EXP", "value": 2, "words": "% Divinity Exp"}
     ],
@@ -1401,16 +621,6 @@
   "EquipmentHats127": {
     "item": "EquipmentHats127",
     "displayName": "Seal Team Skipper Hat",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 100,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 100, "words": "% Drop Rate"}
     ],
@@ -1419,16 +629,6 @@
   "EquipmentHats128": {
     "item": "EquipmentHats128",
     "displayName": "Lovely Top Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -1437,16 +637,6 @@
   "EquipmentHats129": {
     "item": "EquipmentHats129",
     "displayName": "Polkadot Beanie",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 1,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 1, "words": "% Drop Rate"}
     ],
@@ -1455,16 +645,6 @@
   "EquipmentHats130": {
     "item": "EquipmentHats130",
     "displayName": "Leprechaun Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 2,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 2, "words": "% Drop Rate"}
     ],
@@ -1473,16 +653,6 @@
   "EquipmentHats131": {
     "item": "EquipmentHats131",
     "displayName": "Lucky Ducky Brim",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -1491,16 +661,6 @@
   "EquipmentHats132": {
     "item": "EquipmentHats132",
     "displayName": "Time Traveler Top Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 30,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": 30,
-    "bonus2Words": "% Bonus Kills",
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 30, "words": "% Class Exp Multi"},
       {"bonus": "%_BONUS_KILLS", "value": 30, "words": "% Bonus Kills"}
@@ -1510,16 +670,6 @@
   "EquipmentHats133": {
     "item": "EquipmentHats133",
     "displayName": "Native Headdress",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Skill Exp",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_SKILL_EXP", "value": 1, "words": "% Skill Exp"}
     ],
@@ -1528,16 +678,6 @@
   "EquipmentHats134": {
     "item": "EquipmentHats134",
     "displayName": "Starry Hairpins",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 1, "words": "% Drop Rate"}
     ],
@@ -1546,16 +686,6 @@
   "EquipmentHats135": {
     "item": "EquipmentHats135",
     "displayName": "Blonde Hairpiece",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 1, "words": "% Class Exp Multi"}
     ],
@@ -1564,16 +694,6 @@
   "EquipmentHats139": {
     "item": "EquipmentHats139",
     "displayName": "Sun Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 1, "words": "% Class Exp Multi"}
     ],
@@ -1582,16 +702,6 @@
   "EquipmentHats140": {
     "item": "EquipmentHats140",
     "displayName": "Legion Commander Bicorne",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 3,
-    "bonus1Words": "% Marble Drop",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_MARBLE_DROP", "value": 3, "words": "% Marble Drop"}
     ],
@@ -1600,16 +710,6 @@
   "EquipmentHats141": {
     "item": "EquipmentHats141",
     "displayName": "Fudd Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 1, "words": "% Damage Multi"}
     ],
@@ -1618,16 +718,6 @@
   "EquipmentHats145": {
     "item": "EquipmentHats145",
     "displayName": "Witch Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 1,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Class Exp Multi",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_CLASS_EXP_MULTI", "value": 1, "words": "% Class Exp Multi"}
     ],
@@ -1636,16 +726,6 @@
   "EquipmentHats146": {
     "item": "EquipmentHats146",
     "displayName": "Stiltmole Mask",
-    "weaponPower": 0,
-    "strength": 1,
-    "agility": 1,
-    "wisdom": 1,
-    "luck": 1,
-    "defence": 0,
-    "bonus1Value": 1,
-    "bonus1Words": "% Drop Rate",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_DROP_RATE", "value": 1, "words": "% Drop Rate"}
     ],
@@ -1654,16 +734,6 @@
   "EquipmentHats147": {
     "item": "EquipmentHats147",
     "displayName": "Warlock Hat",
-    "weaponPower": 0,
-    "strength": 0,
-    "agility": 0,
-    "wisdom": 5,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 50,
-    "bonus1Words": "% Damage Multi",
-    "bonus2Value": 50,
-    "bonus2Words": "% Class Exp Multi",
     "bonuses": [
       {"bonus": "%_DAMAGE_MULTI", "value": 50, "words": "% Damage Multi"},
       {"bonus": "%_CLASS_EXP_MULTI", "value": 50, "words": "% Class Exp Multi"}
@@ -1673,16 +743,6 @@
   "EquipmentHats152": {
     "item": "EquipmentHats152",
     "displayName": "Diggy Diggy Hat",
-    "weaponPower": 0,
-    "strength": 5,
-    "agility": 0,
-    "wisdom": 0,
-    "luck": 0,
-    "defence": 0,
-    "bonus1Value": 400,
-    "bonus1Words": "% Extra Mining Eff",
-    "bonus2Value": null,
-    "bonus2Words": null,
     "bonuses": [
       {"bonus": "%_EXTRA_MINING_EFF", "value": 400, "words": "% Extra Mining Eff"}
     ],

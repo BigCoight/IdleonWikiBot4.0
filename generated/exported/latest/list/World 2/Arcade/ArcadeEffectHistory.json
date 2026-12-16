@@ -1,0 +1,73 @@
+[
+  {"key": "Bonus 32", "build": "1.00", "before": "+{% Arti Find", "after": "+{% Artifact Find"},
+  {
+    "key": "Bonus 30",
+    "build": "1.05",
+    "before": "+{% Breed Pet DMG",
+    "after": "+{% Breed Mob DMG"
+  },
+  {
+    "key": "Bonus 23",
+    "build": "1.23",
+    "before": "+{% Trapping Critters",
+    "after": "}x Trapping Critters"
+  },
+  {"key": "Bonus 24", "build": "1.23", "before": "+{% Worship Souls", "after": "}x Worship Souls"},
+  {
+    "key": "Bonus 28",
+    "build": "1.23",
+    "before": "+{% Cook SPD multi",
+    "after": "}x Cooking Speed"
+  },
+  {
+    "key": "Bonus 38",
+    "build": "1.23",
+    "before": "+{% Villager XP multi",
+    "after": "}x Villager XP multi"
+  },
+  {"key": "Bonus 43", "build": "1.23", "before": "+{% Sigil Speed", "after": "}x Sigil EXP gains"},
+  {
+    "key": "Bonus 48",
+    "build": "1.23",
+    "before": "+{% Medallion Chance",
+    "after": "}x Medallion Chance"
+  },
+  {
+    "key": "Bonus 49",
+    "build": "1.23",
+    "before": "+{% Breedability Rate",
+    "after": "}x Breedability Rate"
+  },
+  {
+    "key": "Bonus 53",
+    "build": "1.23",
+    "before": "+{% Summon XP multi",
+    "after": "}x Summon XP multi"
+  },
+  {
+    "key": "Bonus 55",
+    "build": "1.23",
+    "before": "+{% Spelunking Amber",
+    "after": "}x Spelunking Amber"
+  },
+  {
+    "key": "Bonus 62",
+    "build": "1.23",
+    "before": "+{% Minehead Currency",
+    "after": "}x Minehead Currency"
+  },
+  {"key": "Bonus 63", "build": "1.23", "before": "+{% Research XP", "after": "}x Research XP"},
+  {"key": "Bonus 67", "build": "1.23", "before": "+{% Sushi Bucks", "after": "}x Sushi Bucks"},
+  {
+    "key": "Bonus 68",
+    "build": "1.23",
+    "before": "+{% Fountain Speed",
+    "after": "}x Fountain Speed"
+  },
+  {
+    "key": "Bonus 72",
+    "build": "1.23",
+    "before": "+{% Jelly Bloodcells",
+    "after": "}x Jelly Bloodcells"
+  }
+]

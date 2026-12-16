@@ -18,6 +18,7 @@ export const initOreMuncherExpRepo = () => {
                 19,
                 0
             ],
+            "input": undefined,
             "shown": undefined
         })    
 ]

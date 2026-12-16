@@ -1,6 +1,7 @@
 {
   "Stamp Total LV": {
     "name": "Stamp Total LV",
+    "index": 0,
     "keyQuantity": 10000,
     "scaling": "decay",
     "scalingId": 0,
@@ -12,6 +13,7 @@
   },
   "Statue Total LV": {
     "name": "Statue Total LV",
+    "index": 1,
     "keyQuantity": 2300,
     "scaling": "decay",
     "scalingId": 0,
@@ -23,6 +25,7 @@
   },
   "Cards Total LV": {
     "name": "Cards Total LV",
+    "index": 2,
     "keyQuantity": 1344,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -34,6 +37,7 @@
   },
   "Total Talent Max LV (Tap for more info)": {
     "name": "Total Talent Max LV (Tap for more info)",
+    "index": 3,
     "keyQuantity": 12000,
     "scaling": "decay",
     "scalingId": 0,
@@ -45,6 +49,7 @@
   },
   "Unique Quests Completed": {
     "name": "Unique Quests Completed",
+    "index": 4,
     "keyQuantity": 323,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -56,6 +61,7 @@
   },
   "Account LV": {
     "name": "Account LV",
+    "index": 5,
     "keyQuantity": 7000,
     "scaling": "decay",
     "scalingId": 0,
@@ -67,6 +73,7 @@
   },
   "Total Tasks Completed": {
     "name": "Total Tasks Completed",
+    "index": 6,
     "keyQuantity": 470,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -78,6 +85,7 @@
   },
   "Total Achievements Completed": {
     "name": "Total Achievements Completed",
+    "index": 7,
     "keyQuantity": 266,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -89,6 +97,7 @@
   },
   "Most Money held in Storage": {
     "name": "Most Money held in Storage",
+    "index": 8,
     "keyQuantity": 25,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -100,6 +109,7 @@
   },
   "Most Spore Caps held in Inventory at once": {
     "name": "Most Spore Caps held in Inventory at once",
+    "index": 9,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -111,6 +121,7 @@
   },
   "Trophies Found": {
     "name": "Trophies Found",
+    "index": 10,
     "keyQuantity": 22,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -122,6 +133,7 @@
   },
   "Account Skills LV": {
     "name": "Account Skills LV",
+    "index": 11,
     "keyQuantity": 18000,
     "scaling": "decay",
     "scalingId": 0,
@@ -133,6 +145,7 @@
   },
   "Best Spiketrap Surprise round": {
     "name": "Best Spiketrap Surprise round",
+    "index": 12,
     "keyQuantity": 13,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -144,6 +157,7 @@
   },
   "Total AFK Hours claimed": {
     "name": "Total AFK Hours claimed",
+    "index": 13,
     "keyQuantity": 2000000,
     "scaling": "decay",
     "scalingId": 0,
@@ -155,6 +169,7 @@
   },
   "DPS Record on Shimmer Island": {
     "name": "DPS Record on Shimmer Island",
+    "index": 14,
     "keyQuantity": 20,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -166,6 +181,7 @@
   },
   "Star Talent Points Owned": {
     "name": "Star Talent Points Owned",
+    "index": 15,
     "keyQuantity": 2500,
     "scaling": "decay",
     "scalingId": 0,
@@ -177,6 +193,7 @@
   },
   "Average kills for a Crystal Spawn": {
     "name": "Average kills for a Crystal Spawn",
+    "index": 16,
     "keyQuantity": 30,
     "scaling": "inverseDecay",
     "scalingId": 3,
@@ -188,6 +205,7 @@
   },
   "Dungeon Rank": {
     "name": "Dungeon Rank",
+    "index": 17,
     "keyQuantity": 30,
     "scaling": "decay",
     "scalingId": 0,
@@ -199,6 +217,7 @@
   },
   "Highest Drop Rate Multi": {
     "name": "Highest Drop Rate Multi",
+    "index": 18,
     "keyQuantity": 40,
     "scaling": "decay",
     "scalingId": 0,
@@ -210,6 +229,7 @@
   },
   "Constellations Completed": {
     "name": "Constellations Completed",
+    "index": 19,
     "keyQuantity": 49,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -221,6 +241,7 @@
   },
   "Most DMG Dealt to Gravestone in a Weekly Battle": {
     "name": "Most DMG Dealt to Gravestone in a Weekly Battle",
+    "index": 20,
     "keyQuantity": 300000,
     "scaling": "decay",
     "scalingId": 0,
@@ -232,6 +253,7 @@
   },
   "Unique Obols Found": {
     "name": "Unique Obols Found",
+    "index": 21,
     "keyQuantity": 107,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -243,6 +265,7 @@
   },
   "Total Bubble LV": {
     "name": "Total Bubble LV",
+    "index": 22,
     "keyQuantity": 1000000,
     "scaling": "boundedDecay",
     "scalingId": 4,
@@ -254,6 +277,7 @@
   },
   "Total Vial LV": {
     "name": "Total Vial LV",
+    "index": 23,
     "keyQuantity": 962,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -265,6 +289,7 @@
   },
   "Total Sigil LV": {
     "name": "Total Sigil LV",
+    "index": 24,
     "keyQuantity": 120,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -276,6 +301,7 @@
   },
   "Jackpots Hit in Arcade": {
     "name": "Jackpots Hit in Arcade",
+    "index": 25,
     "keyQuantity": 4,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -287,6 +313,7 @@
   },
   "Post Office PO Boxes Earned": {
     "name": "Post Office PO Boxes Earned",
+    "index": 26,
     "keyQuantity": 20000,
     "scaling": "decay",
     "scalingId": 0,
@@ -298,6 +325,7 @@
   },
   "Highest Killroy Score on a Warrior": {
     "name": "Highest Killroy Score on a Warrior",
+    "index": 27,
     "keyQuantity": 3000,
     "scaling": "decay",
     "scalingId": 0,
@@ -309,6 +337,7 @@
   },
   "Highest Killroy Score on an Archer": {
     "name": "Highest Killroy Score on an Archer",
+    "index": 28,
     "keyQuantity": 3000,
     "scaling": "decay",
     "scalingId": 0,
@@ -320,6 +349,7 @@
   },
   "Highest Killroy Score on a Mage": {
     "name": "Highest Killroy Score on a Mage",
+    "index": 29,
     "keyQuantity": 3000,
     "scaling": "decay",
     "scalingId": 0,
@@ -331,6 +361,7 @@
   },
   "Fastest Time to kill Chaotic Efaunt (in Seconds)": {
     "name": "Fastest Time to kill Chaotic Efaunt (in Seconds)",
+    "index": 30,
     "keyQuantity": 10,
     "scaling": "inverseDecay",
     "scalingId": 3,
@@ -342,6 +373,7 @@
   },
   "Largest Oak Log Printer Sample": {
     "name": "Largest Oak Log Printer Sample",
+    "index": 31,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -353,6 +385,7 @@
   },
   "Largest Copper Ore Printer Sample": {
     "name": "Largest Copper Ore Printer Sample",
+    "index": 32,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -364,6 +397,7 @@
   },
   "Largest Spore Cap Printer Sample": {
     "name": "Largest Spore Cap Printer Sample",
+    "index": 33,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -375,6 +409,7 @@
   },
   "Largest Goldfish Printer Sample": {
     "name": "Largest Goldfish Printer Sample",
+    "index": 34,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -386,6 +421,7 @@
   },
   "Largest Fly Printer Sample": {
     "name": "Largest Fly Printer Sample",
+    "index": 35,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -397,6 +433,7 @@
   },
   "Best Non Duplicate Goblin Gorefest Wave": {
     "name": "Best Non Duplicate Goblin Gorefest Wave",
+    "index": 36,
     "keyQuantity": 120,
     "scaling": "decay",
     "scalingId": 0,
@@ -408,6 +445,7 @@
   },
   "Total Best Wave in Worship": {
     "name": "Total Best Wave in Worship",
+    "index": 37,
     "keyQuantity": 1000,
     "scaling": "decay",
     "scalingId": 0,
@@ -419,6 +457,7 @@
   },
   "Total Digits of all Deathnote Kills": {
     "name": "Total Digits of all Deathnote Kills",
+    "index": 38,
     "keyQuantity": 700,
     "scaling": "decay",
     "scalingId": 0,
@@ -430,6 +469,7 @@
   },
   "Equinox Clouds Completed": {
     "name": "Equinox Clouds Completed",
+    "index": 39,
     "keyQuantity": 31,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -441,6 +481,7 @@
   },
   "Total Refinery Rank": {
     "name": "Total Refinery Rank",
+    "index": 40,
     "keyQuantity": 120,
     "scaling": "decay",
     "scalingId": 0,
@@ -452,6 +493,7 @@
   },
   "Total Atom Upgrade LV": {
     "name": "Total Atom Upgrade LV",
+    "index": 41,
     "keyQuantity": 150,
     "scaling": "decay",
     "scalingId": 0,
@@ -463,6 +505,7 @@
   },
   "Total Construct Buildings LV": {
     "name": "Total Construct Buildings LV",
+    "index": 42,
     "keyQuantity": 4000,
     "scaling": "decay",
     "scalingId": 0,
@@ -474,6 +517,7 @@
   },
   "Most Tottoise in Storage": {
     "name": "Most Tottoise in Storage",
+    "index": 43,
     "keyQuantity": 5,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -485,6 +529,7 @@
   },
   "Most Greenstacks in Storage": {
     "name": "Most Greenstacks in Storage",
+    "index": 44,
     "keyQuantity": 150,
     "scaling": "decay",
     "scalingId": 0,
@@ -496,6 +541,7 @@
   },
   "Rift Levels Completed": {
     "name": "Rift Levels Completed",
+    "index": 45,
     "keyQuantity": 49,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -507,6 +553,7 @@
   },
   "Highest Power Mob": {
     "name": "Highest Power Mob",
+    "index": 46,
     "keyQuantity": 5,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -518,6 +565,7 @@
   },
   "Fastest Time reaching Round 100 Arena (in Seconds)": {
     "name": "Fastest Time reaching Round 100 Arena (in Seconds)",
+    "index": 47,
     "keyQuantity": 50,
     "scaling": "inverseDecay",
     "scalingId": 3,
@@ -529,6 +577,7 @@
   },
   "Total Kitchen Upgrade LV": {
     "name": "Total Kitchen Upgrade LV",
+    "index": 48,
     "keyQuantity": 8000,
     "scaling": "decay",
     "scalingId": 0,
@@ -540,6 +589,7 @@
   },
   "Total Shiny Mob LV": {
     "name": "Total Shiny Mob LV",
+    "index": 49,
     "keyQuantity": 750,
     "scaling": "decay",
     "scalingId": 0,
@@ -551,6 +601,7 @@
   },
   "Total Cooking Meals LV": {
     "name": "Total Cooking Meals LV",
+    "index": 50,
     "keyQuantity": 5400,
     "scaling": "decay",
     "scalingId": 0,
@@ -562,6 +613,7 @@
   },
   "Total Mob Breedability LV": {
     "name": "Total Mob Breedability LV",
+    "index": 51,
     "keyQuantity": 500,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -573,6 +625,7 @@
   },
   "Total Lab Chips Owned": {
     "name": "Total Lab Chips Owned",
+    "index": 52,
     "keyQuantity": 100,
     "scaling": "decay",
     "scalingId": 0,
@@ -584,6 +637,7 @@
   },
   "Total Colosseum Score": {
     "name": "Total Colosseum Score",
+    "index": 53,
     "keyQuantity": 10,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -595,6 +649,7 @@
   },
   "Most Giants Killed in a Single Week": {
     "name": "Most Giants Killed in a Single Week",
+    "index": 54,
     "keyQuantity": 25,
     "scaling": "decay",
     "scalingId": 0,
@@ -606,6 +661,7 @@
   },
   "Total Onyx Statues": {
     "name": "Total Onyx Statues",
+    "index": 55,
     "keyQuantity": 28,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -617,6 +673,7 @@
   },
   "Fastest Time to Kill 200 Tremor Wurms (in Seconds)": {
     "name": "Fastest Time to Kill 200 Tremor Wurms (in Seconds)",
+    "index": 56,
     "keyQuantity": 30,
     "scaling": "inverseDecay",
     "scalingId": 3,
@@ -628,6 +685,7 @@
   },
   "Total Boat Upgrade LV": {
     "name": "Total Boat Upgrade LV",
+    "index": 57,
     "keyQuantity": 10000,
     "scaling": "decay",
     "scalingId": 0,
@@ -639,6 +697,7 @@
   },
   "God Rank in Divinity": {
     "name": "God Rank in Divinity",
+    "index": 58,
     "keyQuantity": 10,
     "scaling": "decay",
     "scalingId": 0,
@@ -650,6 +709,7 @@
   },
   "Total Gaming Plants Evolved": {
     "name": "Total Gaming Plants Evolved",
+    "index": 59,
     "keyQuantity": 100000,
     "scaling": "decay",
     "scalingId": 0,
@@ -661,6 +721,7 @@
   },
   "Total Artifacts Found": {
     "name": "Total Artifacts Found",
+    "index": 60,
     "keyQuantity": 185,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -672,6 +733,7 @@
   },
   "Gold Bar Sailing Treasure Owned": {
     "name": "Gold Bar Sailing Treasure Owned",
+    "index": 61,
     "keyQuantity": 14,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -683,6 +745,7 @@
   },
   "Highest Captain LV": {
     "name": "Highest Captain LV",
+    "index": 62,
     "keyQuantity": 25,
     "scaling": "decay",
     "scalingId": 0,
@@ -694,6 +757,7 @@
   },
   "Highest Immortal Snail LV": {
     "name": "Highest Immortal Snail LV",
+    "index": 63,
     "keyQuantity": 50,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -705,6 +769,7 @@
   },
   "Best Gold Nugget": {
     "name": "Best Gold Nugget",
+    "index": 64,
     "keyQuantity": 9,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -716,6 +781,7 @@
   },
   "Items Found": {
     "name": "Items Found",
+    "index": 65,
     "keyQuantity": 1800,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -727,6 +793,7 @@
   },
   "Most Gaming Bits Owned": {
     "name": "Most Gaming Bits Owned",
+    "index": 66,
     "keyQuantity": 80,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -738,6 +805,7 @@
   },
   "Highest Crop OG": {
     "name": "Highest Crop OG",
+    "index": 67,
     "keyQuantity": 6,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -749,6 +817,7 @@
   },
   "Total Crops Discovered": {
     "name": "Total Crops Discovered",
+    "index": 68,
     "keyQuantity": 120,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -760,6 +829,7 @@
   },
   "Total Golden Food Beanstacks": {
     "name": "Total Golden Food Beanstacks",
+    "index": 69,
     "keyQuantity": 30,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -771,6 +841,7 @@
   },
   "Total Summoning Upgrades LV": {
     "name": "Total Summoning Upgrades LV",
+    "index": 70,
     "keyQuantity": 10000,
     "scaling": "decay",
     "scalingId": 0,
@@ -782,6 +853,7 @@
   },
   "Total Career Summoning Wins": {
     "name": "Total Career Summoning Wins",
+    "index": 71,
     "keyQuantity": 160,
     "scaling": "decay",
     "scalingId": 0,
@@ -793,6 +865,7 @@
   },
   "Ninja Floors Unlocked": {
     "name": "Ninja Floors Unlocked",
+    "index": 72,
     "keyQuantity": 12,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -804,6 +877,7 @@
   },
   "Familiars Owned in Summoning": {
     "name": "Familiars Owned in Summoning",
+    "index": 73,
     "keyQuantity": 600,
     "scaling": "decay",
     "scalingId": 0,
@@ -815,6 +889,7 @@
   },
   "Jade Emporium Upgrades Purchased": {
     "name": "Jade Emporium Upgrades Purchased",
+    "index": 74,
     "keyQuantity": 50,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -826,6 +901,7 @@
   },
   "Total Minigame Highscore": {
     "name": "Total Minigame Highscore",
+    "index": 75,
     "keyQuantity": 450,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -837,6 +913,7 @@
   },
   "Total Prayer Upgrade LV": {
     "name": "Total Prayer Upgrade LV",
+    "index": 76,
     "keyQuantity": 673,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -848,6 +925,7 @@
   },
   "Total Land Rank": {
     "name": "Total Land Rank",
+    "index": 77,
     "keyQuantity": 5000,
     "scaling": "decay",
     "scalingId": 0,
@@ -859,6 +937,7 @@
   },
   "Largest Magic Bean Trade": {
     "name": "Largest Magic Bean Trade",
+    "index": 78,
     "keyQuantity": 1000,
     "scaling": "decay",
     "scalingId": 0,
@@ -870,6 +949,7 @@
   },
   "Most Balls earned from LBoFaF": {
     "name": "Most Balls earned from LBoFaF",
+    "index": 79,
     "keyQuantity": 1000,
     "scaling": "decay",
     "scalingId": 0,
@@ -881,6 +961,7 @@
   },
   "Total Arcade Gold Ball Shop Upgrade LV": {
     "name": "Total Arcade Gold Ball Shop Upgrade LV",
+    "index": 80,
     "keyQuantity": 6800,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -892,6 +973,7 @@
   },
   "Vault Upgrade bonus LV": {
     "name": "Vault Upgrade bonus LV",
+    "index": 81,
     "keyQuantity": 1200,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -903,6 +985,7 @@
   },
   "Total Gambit Time (in Seconds)": {
     "name": "Total Gambit Time (in Seconds)",
+    "index": 82,
     "keyQuantity": 3600,
     "scaling": "decay",
     "scalingId": 0,
@@ -914,6 +997,7 @@
   },
   "Total Digits of all Cavern Resources": {
     "name": "Total Digits of all Cavern Resources",
+    "index": 83,
     "keyQuantity": 500,
     "scaling": "decay",
     "scalingId": 0,
@@ -925,6 +1009,7 @@
   },
   "Total LV of Cavern Villagers": {
     "name": "Total LV of Cavern Villagers",
+    "index": 84,
     "keyQuantity": 200,
     "scaling": "decay",
     "scalingId": 0,
@@ -936,6 +1021,7 @@
   },
   "Megafeathers Earned from Orion": {
     "name": "Megafeathers Earned from Orion",
+    "index": 85,
     "keyQuantity": 12,
     "scaling": "decay",
     "scalingId": 0,
@@ -947,6 +1033,7 @@
   },
   "Megafish Earned from Poppy": {
     "name": "Megafish Earned from Poppy",
+    "index": 86,
     "keyQuantity": 12,
     "scaling": "decay",
     "scalingId": 0,
@@ -958,6 +1045,7 @@
   },
   "Best Bravery Monument Round": {
     "name": "Best Bravery Monument Round",
+    "index": 87,
     "keyQuantity": 50,
     "scaling": "decay",
     "scalingId": 0,
@@ -969,6 +1057,7 @@
   },
   "Best Justice Monument Round": {
     "name": "Best Justice Monument Round",
+    "index": 88,
     "keyQuantity": 200,
     "scaling": "decay",
     "scalingId": 0,
@@ -980,6 +1069,7 @@
   },
   "Best Wisdom Monument Round": {
     "name": "Best Wisdom Monument Round",
+    "index": 89,
     "keyQuantity": 18,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -991,6 +1081,7 @@
   },
   "Best Deathbringer Max Damage in Wraith Mode": {
     "name": "Best Deathbringer Max Damage in Wraith Mode",
+    "index": 90,
     "keyQuantity": 10,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -1002,6 +1093,7 @@
   },
   "Best Dawg Den score": {
     "name": "Best Dawg Den score",
+    "index": 91,
     "keyQuantity": 7,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -1013,6 +1105,7 @@
   },
   "Total Resource Layers Destroyed": {
     "name": "Total Resource Layers Destroyed",
+    "index": 92,
     "keyQuantity": 150,
     "scaling": "decay",
     "scalingId": 0,
@@ -1024,6 +1117,7 @@
   },
   "Total Opals Found": {
     "name": "Total Opals Found",
+    "index": 93,
     "keyQuantity": 500,
     "scaling": "decay",
     "scalingId": 0,
@@ -1035,6 +1129,7 @@
   },
   "Best Pure Memory Round Reached": {
     "name": "Best Pure Memory Round Reached",
+    "index": 94,
     "keyQuantity": 13,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1046,6 +1141,7 @@
   },
   "Spirited Valley Emperor Boss Kills": {
     "name": "Spirited Valley Emperor Boss Kills",
+    "index": 95,
     "keyQuantity": 100,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1057,6 +1153,7 @@
   },
   "Total Summoning Boss Stone victories": {
     "name": "Total Summoning Boss Stone victories",
+    "index": 96,
     "keyQuantity": 28,
     "scaling": "decay",
     "scalingId": 0,
@@ -1068,6 +1165,7 @@
   },
   "Total Coral Reef upgrades": {
     "name": "Total Coral Reef upgrades",
+    "index": 97,
     "keyQuantity": 37,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1079,6 +1177,7 @@
   },
   "Deepest Depth reached in a single Delve": {
     "name": "Deepest Depth reached in a single Delve",
+    "index": 98,
     "keyQuantity": 100,
     "scaling": "decay",
     "scalingId": 0,
@@ -1090,6 +1189,7 @@
   },
   "Total Ninja Knowledge Upgrades LV": {
     "name": "Total Ninja Knowledge Upgrades LV",
+    "index": 99,
     "keyQuantity": 5000,
     "scaling": "decay",
     "scalingId": 0,
@@ -1101,6 +1201,7 @@
   },
   "Best Windwalker Max Damage in Tempest Mode": {
     "name": "Best Windwalker Max Damage in Tempest Mode",
+    "index": 100,
     "keyQuantity": 10,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -1112,6 +1213,7 @@
   },
   "Best Arcane Cultist Max Damage in Arcanist Mode": {
     "name": "Best Arcane Cultist Max Damage in Arcanist Mode",
+    "index": 101,
     "keyQuantity": 10,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -1123,6 +1225,7 @@
   },
   "Biggest Haul in a single Delve": {
     "name": "Biggest Haul in a single Delve",
+    "index": 102,
     "keyQuantity": 25,
     "scaling": "decayLog",
     "scalingId": 1,
@@ -1134,6 +1237,7 @@
   },
   "Total Spelunk Shop Upgrades LV": {
     "name": "Total Spelunk Shop Upgrades LV",
+    "index": 103,
     "keyQuantity": 2000,
     "scaling": "decay",
     "scalingId": 0,
@@ -1145,6 +1249,7 @@
   },
   "Total Spelunk Discoveries made": {
     "name": "Total Spelunk Discoveries made",
+    "index": 104,
     "keyQuantity": 90,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1156,6 +1261,7 @@
   },
   "Highest leveled Spelunker": {
     "name": "Highest leveled Spelunker",
+    "index": 105,
     "keyQuantity": 200,
     "scaling": "decay",
     "scalingId": 0,
@@ -1167,6 +1273,7 @@
   },
   "Lava Dev Streams watched": {
     "name": "Lava Dev Streams watched",
+    "index": 106,
     "keyQuantity": 20,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1178,6 +1285,7 @@
   },
   "Nametags Found": {
     "name": "Nametags Found",
+    "index": 107,
     "keyQuantity": 20,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1189,6 +1297,7 @@
   },
   "Megaflesh Earned from Bubba": {
     "name": "Megaflesh Earned from Bubba",
+    "index": 108,
     "keyQuantity": 12,
     "scaling": "decay",
     "scalingId": 0,
@@ -1200,6 +1309,7 @@
   },
   "Premium Hats Found": {
     "name": "Premium Hats Found",
+    "index": 109,
     "keyQuantity": 75,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1211,6 +1321,7 @@
   },
   "Minehead Opponents Defeated": {
     "name": "Minehead Opponents Defeated",
+    "index": 110,
     "keyQuantity": 40,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1222,6 +1333,7 @@
   },
   "Rat King Crowns Reclaimed": {
     "name": "Rat King Crowns Reclaimed",
+    "index": 111,
     "keyQuantity": 100,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1233,6 +1345,7 @@
   },
   "Farming Stickers Found": {
     "name": "Farming Stickers Found",
+    "index": 112,
     "keyQuantity": 150,
     "scaling": "decay",
     "scalingId": 0,
@@ -1244,6 +1357,7 @@
   },
   "Tournaments Registrations": {
     "name": "Tournaments Registrations",
+    "index": 113,
     "keyQuantity": 365,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1255,6 +1369,7 @@
   },
   "Total Research Grid Upgrades": {
     "name": "Total Research Grid Upgrades",
+    "index": 114,
     "keyQuantity": 109,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1266,6 +1381,7 @@
   },
   "Total Glimbo Trades": {
     "name": "Total Glimbo Trades",
+    "index": 115,
     "keyQuantity": 1500,
     "scaling": "decay",
     "scalingId": 0,
@@ -1277,6 +1393,7 @@
   },
   "Unique Sushi Created": {
     "name": "Unique Sushi Created",
+    "index": 116,
     "keyQuantity": 64,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1288,6 +1405,7 @@
   },
   "Button Presses": {
     "name": "Button Presses",
+    "index": 117,
     "keyQuantity": 300,
     "scaling": "decay",
     "scalingId": 0,
@@ -1299,6 +1417,7 @@
   },
   "Total Royal Statue LV": {
     "name": "Total Royal Statue LV",
+    "index": 118,
     "keyQuantity": 100,
     "scaling": "decay",
     "scalingId": 0,
@@ -1310,6 +1429,7 @@
   },
   "Royal Guardian Outposts Built": {
     "name": "Royal Guardian Outposts Built",
+    "index": 119,
     "keyQuantity": 65,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1321,6 +1441,7 @@
   },
   "Total Resource Grade": {
     "name": "Total Resource Grade",
+    "index": 120,
     "keyQuantity": 1000,
     "scaling": "decay",
     "scalingId": 0,
@@ -1332,6 +1453,7 @@
   },
   "Successful Jelly Operations": {
     "name": "Successful Jelly Operations",
+    "index": 121,
     "keyQuantity": 72,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1343,6 +1465,7 @@
   },
   "Luminous Menagerie Rank": {
     "name": "Luminous Menagerie Rank",
+    "index": 122,
     "keyQuantity": 50,
     "scaling": "linearToMax",
     "scalingId": 2,
@@ -1354,6 +1477,7 @@
   },
   "Total Menagerie Boosts Upg LV": {
     "name": "Total Menagerie Boosts Upg LV",
+    "index": 123,
     "keyQuantity": 700,
     "scaling": "decay",
     "scalingId": 0,

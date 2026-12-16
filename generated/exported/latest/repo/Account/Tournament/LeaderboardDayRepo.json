@@ -1,0 +1,1712 @@
+{
+  "R0:165": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:165",
+    "day": 165,
+    "first": {"name": "F1N4L_8", "score": 88},
+    "second": {"name": "ZildaXwar", "score": 87},
+    "third": {"name": "Coedry", "score": 87}
+  },
+  "R0:160": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:160",
+    "day": 160,
+    "first": {"name": "ZildaXwar", "score": 87},
+    "second": {"name": "F1N4L_8", "score": 87},
+    "third": {"name": "Coedry", "score": 87}
+  },
+  "R0:153": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:153",
+    "day": 153,
+    "first": {"name": "ZildaXwar", "score": 87},
+    "second": {"name": "Coedry", "score": 87},
+    "third": {"name": "OneNonly", "score": 87}
+  },
+  "R0:145": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:145",
+    "day": 145,
+    "first": {"name": "Coedry", "score": 87},
+    "second": {"name": "OneNonly", "score": 87},
+    "third": {"name": "Halidis", "score": 86}
+  },
+  "R0:136": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:136",
+    "day": 136,
+    "first": {"name": "OneNonly", "score": 87},
+    "second": {"name": "Halidis", "score": 86},
+    "third": {"name": "ZildaXwar", "score": 86}
+  },
+  "R0:135": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:135",
+    "day": 135,
+    "first": {"name": "OneNonly", "score": 87},
+    "second": {"name": "ZildaXwar", "score": 86},
+    "third": {"name": "Xenavia", "score": 86}
+  },
+  "R0:130": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:130",
+    "day": 130,
+    "first": {"name": "OneNonly", "score": 87},
+    "second": {"name": "Xenavia", "score": 86},
+    "third": {"name": "naughtgawd", "score": 86}
+  },
+  "R0:124": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:124",
+    "day": 124,
+    "first": {"name": "Hotair", "score": 90},
+    "second": {"name": "DandyDinkleber", "score": 87},
+    "third": {"name": "OneNonly", "score": 87}
+  },
+  "R0:120": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:120",
+    "day": 120,
+    "first": {"name": "Amemir", "score": 88},
+    "second": {"name": "NeverWipes", "score": 88},
+    "third": {"name": "Hotair", "score": 88}
+  },
+  "R0:114": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:114",
+    "day": 114,
+    "first": {"name": "NeverWipes", "score": 88},
+    "second": {"name": "Hotair", "score": 88},
+    "third": {"name": "SupaKamiGuru", "score": 87}
+  },
+  "R1:171": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:171",
+    "day": 171,
+    "first": {"name": "MinervaSeer", "score": 74},
+    "second": {"name": "Rendusk", "score": 72},
+    "third": {"name": "lmadnessl", "score": 72}
+  },
+  "R1:168": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:168",
+    "day": 168,
+    "first": {"name": "MinervaSeer", "score": 74},
+    "second": {"name": "lmadnessl", "score": 72},
+    "third": {"name": "LordOEternia", "score": 71}
+  },
+  "R1:146": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:146",
+    "day": 146,
+    "first": {"name": "MinervaSeer", "score": 74},
+    "second": {"name": "LordOEternia", "score": 71},
+    "third": {"name": "natru", "score": 70}
+  },
+  "R1:140": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:140",
+    "day": 140,
+    "first": {"name": "MinervaSeer", "score": 74},
+    "second": {"name": "natru", "score": 70},
+    "third": {"name": "ZunoEins", "score": 70}
+  },
+  "R1:138": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:138",
+    "day": 138,
+    "first": {"name": "natru", "score": 70},
+    "second": {"name": "ZunoEins", "score": 70},
+    "third": {"name": "MrSnuggles13", "score": 70}
+  },
+  "R1:131": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:131",
+    "day": 131,
+    "first": {"name": "ZunoEins", "score": 70},
+    "second": {"name": "MrSnuggles13", "score": 70},
+    "third": {"name": "Scamall", "score": 70}
+  },
+  "R1:130": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:130",
+    "day": 130,
+    "first": {"name": "ZunoEins", "score": 70},
+    "second": {"name": "Scamall", "score": 70},
+    "third": {"name": "Pokemonbobby", "score": 69}
+  },
+  "R1:128": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:128",
+    "day": 128,
+    "first": {"name": "ZunoEins", "score": 70},
+    "second": {"name": "Scamall", "score": 70},
+    "third": {"name": "Adorinuk", "score": 69}
+  },
+  "R1:126": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:126",
+    "day": 126,
+    "first": {"name": "ZunoEins", "score": 70},
+    "second": {"name": "Adorinuk", "score": 69},
+    "third": {"name": "CarryForMoney", "score": 69}
+  },
+  "R1:125": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:125",
+    "day": 125,
+    "first": {"name": "ZunoEins", "score": 70},
+    "second": {"name": "Adorinuk", "score": 69},
+    "third": {"name": "xdead1yx", "score": 68}
+  },
+  "R1:114": {
+    "board": "R1",
+    "boardName": "Veteran Raid",
+    "slot": "R1:114",
+    "day": 114,
+    "first": {"name": "Sinnol_Damson", "score": 72},
+    "second": {"name": "lordfontes", "score": 71},
+    "third": {"name": "Gofofo", "score": 69}
+  },
+  "R2:169": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:169",
+    "day": 169,
+    "first": {"name": "Takasugo", "score": 27},
+    "second": {"name": "iiii456456", "score": 26},
+    "third": {"name": "Insaneoo", "score": 25}
+  },
+  "R2:140": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:140",
+    "day": 140,
+    "first": {"name": "Takasugo", "score": 27},
+    "second": {"name": "iiii456456", "score": 26},
+    "third": {"name": "ARISEHUNT", "score": 24}
+  },
+  "R2:132": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:132",
+    "day": 132,
+    "first": {"name": "iiii456456", "score": 26},
+    "second": {"name": "ARISEHUNT", "score": 24},
+    "third": {"name": "Jakesimpleton", "score": 22}
+  },
+  "R2:128": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:128",
+    "day": 128,
+    "first": {"name": "ARISEHUNT", "score": 24},
+    "second": {"name": "Jakesimpleton", "score": 22},
+    "third": {"name": "Feetsimp", "score": 21}
+  },
+  "R2:127": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:127",
+    "day": 127,
+    "first": {"name": "Jakesimpleton", "score": 22},
+    "second": {"name": "nitoiuregele", "score": 20},
+    "third": {"name": "lil_losty", "score": 19}
+  },
+  "R2:126": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:126",
+    "day": 126,
+    "first": {"name": "nitoiuregele", "score": 20},
+    "second": {"name": "lil_losty", "score": 19},
+    "third": {"name": "PowerOnline", "score": 18}
+  },
+  "R2:120": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:120",
+    "day": 120,
+    "first": {"name": "Ximzedo", "score": 35},
+    "second": {"name": "Tyjan", "score": 35},
+    "third": {"name": "pdtin", "score": 31}
+  },
+  "R2:114": {
+    "board": "R2",
+    "boardName": "Nightmare Raid",
+    "slot": "R2:114",
+    "day": 114,
+    "first": {"name": "Tyjan", "score": 35},
+    "second": {"name": "pdtin", "score": 31},
+    "third": {"name": "PitBorn", "score": 31}
+  },
+  "T0:299": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:299",
+    "day": 299,
+    "first": {"name": "t4v1nho", "score": 15},
+    "second": {"name": "Chick3n_ch1cken", "score": 15},
+    "third": {"name": "Fredmzd", "score": 15}
+  },
+  "T0:298": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:298",
+    "day": 298,
+    "first": {"name": "OrangeSnipe", "score": 15},
+    "second": {"name": "t4v1nho", "score": 15},
+    "third": {"name": "Chick3n_ch1cken", "score": 15}
+  },
+  "T0:291": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:291",
+    "day": 291,
+    "first": {"name": "gotica_cansada", "score": 14},
+    "second": {"name": "loeZnat", "score": 14},
+    "third": {"name": "BraveDude8", "score": 14}
+  },
+  "T0:289": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:289",
+    "day": 289,
+    "first": {"name": "Hulk0001", "score": 14},
+    "second": {"name": "gotica_cansada", "score": 14},
+    "third": {"name": "loeZnat", "score": 14}
+  },
+  "T0:288": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:288",
+    "day": 288,
+    "first": {"name": "Hulk0001", "score": 14},
+    "second": {"name": "gotica_cansada", "score": 14},
+    "third": {"name": "Livingstone69", "score": 14}
+  },
+  "T0:283": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:283",
+    "day": 283,
+    "first": {"name": "gotica_cansada", "score": 14},
+    "second": {"name": "Livingstone69", "score": 14},
+    "third": {"name": "loeZnat", "score": 14}
+  },
+  "T0:281": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:281",
+    "day": 281,
+    "first": {"name": "bBobstilltry", "score": 14},
+    "second": {"name": "gotica_cansada", "score": 14},
+    "third": {"name": "Livingstone69", "score": 14}
+  },
+  "T0:280": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:280",
+    "day": 280,
+    "first": {"name": "jbekilla007", "score": 13},
+    "second": {"name": "ps1x", "score": 13},
+    "third": {"name": "Zenos0", "score": 13}
+  },
+  "T0:279": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:279",
+    "day": 279,
+    "first": {"name": "jbekilla007", "score": 13},
+    "second": {"name": "ps1x", "score": 13},
+    "third": {"name": "Nerubios", "score": 13}
+  },
+  "T0:274": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:274",
+    "day": 274,
+    "first": {"name": "jbekilla007", "score": 13},
+    "second": {"name": "ps1x", "score": 13},
+    "third": {"name": "cryoshell", "score": 13}
+  },
+  "T0:269": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:269",
+    "day": 269,
+    "first": {"name": "bigdamageee", "score": 12},
+    "second": {"name": "vratth", "score": 12},
+    "third": {"name": "Chauntea666", "score": 12}
+  },
+  "T0:268": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:268",
+    "day": 268,
+    "first": {"name": "Chauntea666", "score": 11},
+    "second": {"name": "Rick248", "score": 11},
+    "third": {"name": "Aelyni", "score": 11}
+  },
+  "T0:266": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:266",
+    "day": 266,
+    "first": {"name": "Chauntea666", "score": 11},
+    "second": {"name": "AxCAries", "score": 11},
+    "third": {"name": "Rick248", "score": 11}
+  },
+  "T0:264": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:264",
+    "day": 264,
+    "first": {"name": "bigweebie", "score": 10},
+    "second": {"name": "Rehummir", "score": 10},
+    "third": {"name": "Shriyk", "score": 10}
+  },
+  "T0:263": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:263",
+    "day": 263,
+    "first": {"name": "bigweebie", "score": 10},
+    "second": {"name": "Rehummir", "score": 10},
+    "third": {"name": "kirishimas", "score": 10}
+  },
+  "T0:262": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:262",
+    "day": 262,
+    "first": {"name": "heyoooooooooo", "score": 9},
+    "second": {"name": "Objekt_01", "score": 9},
+    "third": {"name": "cryoshell", "score": 9}
+  },
+  "T0:261": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:261",
+    "day": 261,
+    "first": {"name": "NoobmasterNr1", "score": 9},
+    "second": {"name": "heyoooooooooo", "score": 9},
+    "third": {"name": "Objekt_01", "score": 9}
+  },
+  "T0:260": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:260",
+    "day": 260,
+    "first": {"name": "star_scorcher", "score": 8},
+    "second": {"name": "N0TH1N9", "score": 8},
+    "third": {"name": "ferE1111", "score": 8}
+  },
+  "T0:259": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:259",
+    "day": 259,
+    "first": {"name": "YinYang1357", "score": 8},
+    "second": {"name": "star_scorcher", "score": 8},
+    "third": {"name": "Nerubios", "score": 8}
+  },
+  "T0:258": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:258",
+    "day": 258,
+    "first": {"name": "ps1x", "score": 7},
+    "second": {"name": "t4v1nho", "score": 7},
+    "third": {"name": "shadow_thelord", "score": 7}
+  },
+  "T0:257": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:257",
+    "day": 257,
+    "first": {"name": "ps1x", "score": 7},
+    "second": {"name": "t4v1nho", "score": 7},
+    "third": {"name": "AxCAries", "score": 7}
+  },
+  "T0:256": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:256",
+    "day": 256,
+    "first": {"name": "bigdamageee", "score": 6},
+    "second": {"name": "Olivercloson", "score": 6},
+    "third": {"name": "eobuns", "score": 6}
+  },
+  "T0:255": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:255",
+    "day": 255,
+    "first": {"name": "bigdamageee", "score": 6},
+    "second": {"name": "Olivercloson", "score": 6},
+    "third": {"name": "Faeturim", "score": 6}
+  },
+  "T0:254": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:254",
+    "day": 254,
+    "first": {"name": "heyoooooooooo", "score": 5},
+    "second": {"name": "YinYang1357", "score": 5},
+    "third": {"name": "Epic69xd", "score": 5}
+  },
+  "T0:253": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:253",
+    "day": 253,
+    "first": {"name": "YinYang1357", "score": 4},
+    "second": {"name": "Chauntea666", "score": 4},
+    "third": {"name": "WoolsyPC1", "score": 4}
+  },
+  "T0:252": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:252",
+    "day": 252,
+    "first": {"name": "serbalt", "score": 4},
+    "second": {"name": "Rehummir", "score": 4},
+    "third": {"name": "Jackthehat77", "score": 4}
+  },
+  "T0:251": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:251",
+    "day": 251,
+    "first": {"name": "bigdamageee", "score": 3},
+    "second": {"name": "Objekt_01", "score": 3},
+    "third": {"name": "Hjelmansson1", "score": 3}
+  },
+  "T0:250": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:250",
+    "day": 250,
+    "first": {"name": "heyoooooooooo", "score": 2},
+    "second": {"name": "Faeturim", "score": 2},
+    "third": {"name": "ps1x", "score": 2}
+  },
+  "T0:249": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:249",
+    "day": 249,
+    "first": {"name": "NoobmasterNr1", "score": 1},
+    "second": {"name": "awee_wastaken", "score": 1},
+    "third": {"name": "Bubonaut", "score": 1}
+  },
+  "T0:248": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:248",
+    "day": 248,
+    "first": {"name": "Faeturim", "score": 0},
+    "second": {"name": "YinYang1357", "score": 0},
+    "third": {"name": "Buttsaggington3", "score": 0}
+  },
+  "T0:247": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:247",
+    "day": 247,
+    "first": {"name": "Faeturim", "score": 0},
+    "second": {"name": "serbalt", "score": 0},
+    "third": {"name": "Katalunia", "score": 0}
+  },
+  "T0:246": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:246",
+    "day": 246,
+    "first": {"name": "thataintme", "score": 14},
+    "second": {"name": "bBobstilltry", "score": 14},
+    "third": {"name": "DameH9", "score": 14}
+  },
+  "T0:245": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:245",
+    "day": 245,
+    "first": {"name": "Rehummir", "score": 13},
+    "second": {"name": "Chauntea666", "score": 13},
+    "third": {"name": "WoolsyPC1", "score": 13}
+  },
+  "T0:244": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:244",
+    "day": 244,
+    "first": {"name": "bigweebie", "score": 13},
+    "second": {"name": "Rehummir", "score": 13},
+    "third": {"name": "Chauntea666", "score": 13}
+  },
+  "T0:242": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:242",
+    "day": 242,
+    "first": {"name": "Rehummir", "score": 13},
+    "second": {"name": "Chauntea666", "score": 13},
+    "third": {"name": "Stardust007", "score": 13}
+  },
+  "T0:239": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:239",
+    "day": 239,
+    "first": {"name": "Rehummir", "score": 13},
+    "second": {"name": "Chauntea666", "score": 13},
+    "third": {"name": "Holyoke", "score": 13}
+  },
+  "T0:238": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:238",
+    "day": 238,
+    "first": {"name": "heyoooooooooo", "score": 13},
+    "second": {"name": "Rehummir", "score": 13},
+    "third": {"name": "Chauntea666", "score": 13}
+  },
+  "T1:299": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:299",
+    "day": 299,
+    "first": {"name": "jurti", "score": 111},
+    "second": {"name": "Bjhop", "score": 111},
+    "third": {"name": "elizoas", "score": 111}
+  },
+  "T1:298": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:298",
+    "day": 298,
+    "first": {"name": "Big_Carl", "score": 109},
+    "second": {"name": "jesusapproves", "score": 109},
+    "third": {"name": "gn0S", "score": 109}
+  },
+  "T1:297": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:297",
+    "day": 297,
+    "first": {"name": "yuguito", "score": 108},
+    "second": {"name": "CrowofJudgememt", "score": 108},
+    "third": {"name": "Rexious3", "score": 108}
+  },
+  "T1:296": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:296",
+    "day": 296,
+    "first": {"name": "Pum1", "score": 107},
+    "second": {"name": "Big_Carl", "score": 107},
+    "third": {"name": "Yanzini", "score": 107}
+  },
+  "T1:295": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:295",
+    "day": 295,
+    "first": {"name": "jesusapproves", "score": 105},
+    "second": {"name": "Solasia", "score": 105},
+    "third": {"name": "Freymoon", "score": 105}
+  },
+  "T1:294": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:294",
+    "day": 294,
+    "first": {"name": "elizoas", "score": 104},
+    "second": {"name": "CrowofJudgememt", "score": 104},
+    "third": {"name": "FlashMan17", "score": 104}
+  },
+  "T1:293": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:293",
+    "day": 293,
+    "first": {"name": "Cidna", "score": 102},
+    "second": {"name": "KarlosEggos", "score": 102},
+    "third": {"name": "Kilorbine", "score": 102}
+  },
+  "T1:292": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:292",
+    "day": 292,
+    "first": {"name": "BuffJonas", "score": 101},
+    "second": {"name": "nicebutt", "score": 101},
+    "third": {"name": "squib_dangus", "score": 101}
+  },
+  "T1:291": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:291",
+    "day": 291,
+    "first": {"name": "elizoas", "score": 100},
+    "second": {"name": "roke91", "score": 100},
+    "third": {"name": "Yanzini", "score": 100}
+  },
+  "T1:290": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:290",
+    "day": 290,
+    "first": {"name": "AldSiGnS", "score": 98},
+    "second": {"name": "Kazu218", "score": 98},
+    "third": {"name": "heatlegend", "score": 98}
+  },
+  "T1:289": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:289",
+    "day": 289,
+    "first": {"name": "CutieBee01", "score": 97},
+    "second": {"name": "gn0S", "score": 97},
+    "third": {"name": "Shokp3", "score": 97}
+  },
+  "T1:288": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:288",
+    "day": 288,
+    "first": {"name": "Cidna", "score": 95},
+    "second": {"name": "Eksus", "score": 95},
+    "third": {"name": "heatlegend", "score": 95}
+  },
+  "T1:287": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:287",
+    "day": 287,
+    "first": {"name": "herbbb", "score": 94},
+    "second": {"name": "Pum1", "score": 94},
+    "third": {"name": "roke91", "score": 94}
+  },
+  "T1:286": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:286",
+    "day": 286,
+    "first": {"name": "CrowofJudgememt", "score": 92},
+    "second": {"name": "Yanzini", "score": 92},
+    "third": {"name": "Vlandalf", "score": 92}
+  },
+  "T1:285": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:285",
+    "day": 285,
+    "first": {"name": "skenderb3u", "score": 90},
+    "second": {"name": "Smilehul", "score": 90},
+    "third": {"name": "Yanzini", "score": 90}
+  },
+  "T1:284": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:284",
+    "day": 284,
+    "first": {"name": "nicebutt", "score": 89},
+    "second": {"name": "Eksus", "score": 89},
+    "third": {"name": "XxamberxX", "score": 89}
+  },
+  "T1:283": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:283",
+    "day": 283,
+    "first": {"name": "Kazu218", "score": 87},
+    "second": {"name": "FlashMan17", "score": 87},
+    "third": {"name": "Hakkree", "score": 87}
+  },
+  "T1:282": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:282",
+    "day": 282,
+    "first": {"name": "elizoas", "score": 86},
+    "second": {"name": "CrowofJudgememt", "score": 86},
+    "third": {"name": "Molliz", "score": 86}
+  },
+  "T1:281": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:281",
+    "day": 281,
+    "first": {"name": "Cidna", "score": 84},
+    "second": {"name": "squib_dangus", "score": 84},
+    "third": {"name": "Arak_Kayne", "score": 84}
+  },
+  "T1:280": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:280",
+    "day": 280,
+    "first": {"name": "jurti", "score": 82},
+    "second": {"name": "AldSiGnS", "score": 82},
+    "third": {"name": "XxamberxX", "score": 82}
+  },
+  "T1:279": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:279",
+    "day": 279,
+    "first": {"name": "BuffJonas", "score": 80},
+    "second": {"name": "Eksus", "score": 80},
+    "third": {"name": "Molliz", "score": 80}
+  },
+  "T1:278": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:278",
+    "day": 278,
+    "first": {"name": "Molliz", "score": 79},
+    "second": {"name": "Yanzini", "score": 79},
+    "third": {"name": "Dustreaper", "score": 79}
+  },
+  "T1:277": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:277",
+    "day": 277,
+    "first": {"name": "LJsmurf", "score": 77},
+    "second": {"name": "Cidna", "score": 77},
+    "third": {"name": "narOooOo", "score": 77}
+  },
+  "T1:276": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:276",
+    "day": 276,
+    "first": {"name": "Arak_Kayne", "score": 75},
+    "second": {"name": "Barnot", "score": 75},
+    "third": {"name": "Molliz", "score": 75}
+  },
+  "T1:275": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:275",
+    "day": 275,
+    "first": {"name": "jurti", "score": 73},
+    "second": {"name": "elizoas", "score": 73},
+    "third": {"name": "gn0S", "score": 73}
+  },
+  "T1:274": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:274",
+    "day": 274,
+    "first": {"name": "skenderb3u", "score": 71},
+    "second": {"name": "rivenv1", "score": 71},
+    "third": {"name": "Outdated", "score": 71}
+  },
+  "T1:273": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:273",
+    "day": 273,
+    "first": {"name": "Cidna", "score": 69},
+    "second": {"name": "narOooOo", "score": 69},
+    "third": {"name": "CutieBee01", "score": 69}
+  },
+  "T1:272": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:272",
+    "day": 272,
+    "first": {"name": "nicebutt", "score": 67},
+    "second": {"name": "Pum1", "score": 67},
+    "third": {"name": "Dustreaper", "score": 67}
+  },
+  "T1:271": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:271",
+    "day": 271,
+    "first": {"name": "BlooMune", "score": 65},
+    "second": {"name": "yuguito", "score": 65},
+    "third": {"name": "Yanzini", "score": 65}
+  },
+  "T1:270": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:270",
+    "day": 270,
+    "first": {"name": "Cidna", "score": 63},
+    "second": {"name": "Eksus", "score": 63},
+    "third": {"name": "steamed_orange", "score": 63}
+  },
+  "T1:269": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:269",
+    "day": 269,
+    "first": {"name": "LJsmurf", "score": 61},
+    "second": {"name": "Yanzini", "score": 61},
+    "third": {"name": "nonapple7", "score": 61}
+  },
+  "T1:268": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:268",
+    "day": 268,
+    "first": {"name": "Eksus", "score": 59},
+    "second": {"name": "Dustreaper", "score": 59},
+    "third": {"name": "CutieBee01", "score": 59}
+  },
+  "T1:267": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:267",
+    "day": 267,
+    "first": {"name": "Katalunia", "score": 57},
+    "second": {"name": "jurti", "score": 57},
+    "third": {"name": "Arak_Kayne", "score": 57}
+  },
+  "T1:266": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:266",
+    "day": 266,
+    "first": {"name": "nicebutt", "score": 55},
+    "second": {"name": "AldSiGnS", "score": 55},
+    "third": {"name": "Barnot", "score": 55}
+  },
+  "T1:265": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:265",
+    "day": 265,
+    "first": {"name": "Schmerzy", "score": 53},
+    "second": {"name": "grimmdus", "score": 53},
+    "third": {"name": "gn0S", "score": 53}
+  },
+  "T1:264": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:264",
+    "day": 264,
+    "first": {"name": "Goert", "score": 51},
+    "second": {"name": "Tululaboo", "score": 51},
+    "third": {"name": "iTrustx", "score": 51}
+  },
+  "T1:263": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:263",
+    "day": 263,
+    "first": {"name": "Chel0vek", "score": 48},
+    "second": {"name": "jurti", "score": 48},
+    "third": {"name": "elswyen", "score": 48}
+  },
+  "T1:262": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:262",
+    "day": 262,
+    "first": {"name": "herbbb", "score": 46},
+    "second": {"name": "jojamsjim", "score": 46},
+    "third": {"name": "paulette1", "score": 46}
+  },
+  "T1:261": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:261",
+    "day": 261,
+    "first": {"name": "nicebutt", "score": 44},
+    "second": {"name": "BlooMune", "score": 44},
+    "third": {"name": "IIIGUMMYIII", "score": 44}
+  },
+  "T1:260": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:260",
+    "day": 260,
+    "first": {"name": "kian_cline", "score": 41},
+    "second": {"name": "sans_foi_ni_loi", "score": 41},
+    "third": {"name": "gn0S", "score": 41}
+  },
+  "T1:259": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:259",
+    "day": 259,
+    "first": {"name": "Buttsaggington3", "score": 38},
+    "second": {"name": "herbbb", "score": 38},
+    "third": {"name": "DragonxReborn_x", "score": 38}
+  },
+  "T1:258": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:258",
+    "day": 258,
+    "first": {"name": "nicebutt", "score": 36},
+    "second": {"name": "BlooMune", "score": 36},
+    "third": {"name": "narOooOo", "score": 36}
+  },
+  "T1:257": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:257",
+    "day": 257,
+    "first": {"name": "Buttsaggington3", "score": 33},
+    "second": {"name": "kian_cline", "score": 33},
+    "third": {"name": "elswyen", "score": 33}
+  },
+  "T1:256": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:256",
+    "day": 256,
+    "first": {"name": "Bjhop", "score": 30},
+    "second": {"name": "herbbb", "score": 30},
+    "third": {"name": "megaman1", "score": 30}
+  },
+  "T1:255": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:255",
+    "day": 255,
+    "first": {"name": "Barnot", "score": 28},
+    "second": {"name": "caveiras", "score": 28},
+    "third": {"name": "MuffinSamurai", "score": 28}
+  },
+  "T1:254": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:254",
+    "day": 254,
+    "first": {"name": "skenderb3u", "score": 25},
+    "second": {"name": "FrozenMaze", "score": 25},
+    "third": {"name": "kian_cline", "score": 25}
+  },
+  "T1:253": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:253",
+    "day": 253,
+    "first": {"name": "yuguito", "score": 22},
+    "second": {"name": "Witt187", "score": 22},
+    "third": {"name": "Outdated", "score": 22}
+  },
+  "T1:252": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:252",
+    "day": 252,
+    "first": {"name": "Chel0vek", "score": 19},
+    "second": {"name": "jojamsjim", "score": 19},
+    "third": {"name": "nop_kcoc", "score": 19}
+  },
+  "T1:251": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:251",
+    "day": 251,
+    "first": {"name": "Chel0vek", "score": 16},
+    "second": {"name": "yuguito", "score": 16},
+    "third": {"name": "Pum1", "score": 16}
+  },
+  "T1:250": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:250",
+    "day": 250,
+    "first": {"name": "narOooOo", "score": 13},
+    "second": {"name": "grimmdus", "score": 13},
+    "third": {"name": "gn0S", "score": 13}
+  },
+  "T1:249": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:249",
+    "day": 249,
+    "first": {"name": "Chel0vek", "score": 10},
+    "second": {"name": "AldSiGnS", "score": 10},
+    "third": {"name": "roke91", "score": 10}
+  },
+  "T1:248": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:248",
+    "day": 248,
+    "first": {"name": "LJsmurf", "score": 7},
+    "second": {"name": "nicebutt", "score": 7},
+    "third": {"name": "Elatusapu", "score": 7}
+  },
+  "T1:247": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:247",
+    "day": 247,
+    "first": {"name": "WoolsyPC1", "score": 4},
+    "second": {"name": "4doors", "score": 4},
+    "third": {"name": "nonapple7", "score": 4}
+  },
+  "T1:246": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:246",
+    "day": 246,
+    "first": {"name": "Buttsaggington3", "score": 86},
+    "second": {"name": "XxamberxX", "score": 86},
+    "third": {"name": "everybod", "score": 86}
+  },
+  "T1:245": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:245",
+    "day": 245,
+    "first": {"name": "elswyen", "score": 84},
+    "second": {"name": "Solasia", "score": 84},
+    "third": {"name": "gn0S", "score": 84}
+  },
+  "T1:244": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:244",
+    "day": 244,
+    "first": {"name": "BlooMune", "score": 82},
+    "second": {"name": "yuguito", "score": 82},
+    "third": {"name": "Nhope", "score": 82}
+  },
+  "T1:243": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:243",
+    "day": 243,
+    "first": {"name": "roke91", "score": 79},
+    "second": {"name": "XxamberxX", "score": 79},
+    "third": {"name": "Solasia", "score": 79}
+  },
+  "T1:242": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:242",
+    "day": 242,
+    "first": {"name": "Buttsaggington3", "score": 77},
+    "second": {"name": "skenderb3u", "score": 77},
+    "third": {"name": "kian_cline", "score": 77}
+  },
+  "T1:241": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:241",
+    "day": 241,
+    "first": {"name": "caveiras", "score": 75},
+    "second": {"name": "CutieBee01", "score": 75},
+    "third": {"name": "Tululaboo", "score": 75}
+  },
+  "T1:240": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:240",
+    "day": 240,
+    "first": {"name": "AldSiGnS", "score": 72},
+    "second": {"name": "XxamberxX", "score": 72},
+    "third": {"name": "4doors", "score": 72}
+  },
+  "T1:239": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:239",
+    "day": 239,
+    "first": {"name": "herbbb", "score": 70},
+    "second": {"name": "roke91", "score": 70},
+    "third": {"name": "paulette1", "score": 70}
+  },
+  "T1:238": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:238",
+    "day": 238,
+    "first": {"name": "bananafoot", "score": 68},
+    "second": {"name": "nyanbinarys", "score": 68},
+    "third": {"name": "Gonjathegray", "score": 68}
+  },
+  "T2:299": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:299",
+    "day": 299,
+    "first": {"name": "Synthmind", "score": 600},
+    "second": {"name": "TamasanZZ", "score": 596},
+    "third": {"name": "zerog2", "score": 590}
+  },
+  "T2:298": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:298",
+    "day": 298,
+    "first": {"name": "TamasanZZ", "score": 584},
+    "second": {"name": "Synthmind", "score": 580},
+    "third": {"name": "zerog2", "score": 574}
+  },
+  "T2:297": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:297",
+    "day": 297,
+    "first": {"name": "TamasanZZ", "score": 573},
+    "second": {"name": "zerog2", "score": 565},
+    "third": {"name": "Lazzii", "score": 558}
+  },
+  "T2:296": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:296",
+    "day": 296,
+    "first": {"name": "TamasanZZ", "score": 558},
+    "second": {"name": "zerog2", "score": 558},
+    "third": {"name": "Synthmind", "score": 545}
+  },
+  "T2:295": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:295",
+    "day": 295,
+    "first": {"name": "TamasanZZ", "score": 547},
+    "second": {"name": "Synthmind", "score": 543},
+    "third": {"name": "Lazzii", "score": 532}
+  },
+  "T2:294": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:294",
+    "day": 294,
+    "first": {"name": "TamasanZZ", "score": 538},
+    "second": {"name": "Synthmind", "score": 535},
+    "third": {"name": "Lazzii", "score": 521}
+  },
+  "T2:293": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:293",
+    "day": 293,
+    "first": {"name": "TamasanZZ", "score": 530},
+    "second": {"name": "Synthmind", "score": 529},
+    "third": {"name": "Lazzii", "score": 511}
+  },
+  "T2:292": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:292",
+    "day": 292,
+    "first": {"name": "Synthmind", "score": 522},
+    "second": {"name": "TamasanZZ", "score": 520},
+    "third": {"name": "Lazzii", "score": 499}
+  },
+  "T2:291": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:291",
+    "day": 291,
+    "first": {"name": "TamasanZZ", "score": 512},
+    "second": {"name": "Synthmind", "score": 510},
+    "third": {"name": "Lazzii", "score": 490}
+  },
+  "T2:290": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:290",
+    "day": 290,
+    "first": {"name": "TamasanZZ", "score": 504},
+    "second": {"name": "Lazzii", "score": 482},
+    "third": {"name": "Synthmind", "score": 473}
+  },
+  "T2:289": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:289",
+    "day": 289,
+    "first": {"name": "TamasanZZ", "score": 489},
+    "second": {"name": "Synthmind", "score": 469},
+    "third": {"name": "Lazzii", "score": 461}
+  },
+  "T2:288": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:288",
+    "day": 288,
+    "first": {"name": "TamasanZZ", "score": 479},
+    "second": {"name": "Synthmind", "score": 456},
+    "third": {"name": "silkk117", "score": 452}
+  },
+  "T2:287": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:287",
+    "day": 287,
+    "first": {"name": "TamasanZZ", "score": 474},
+    "second": {"name": "Synthmind", "score": 447},
+    "third": {"name": "aff", "score": 438}
+  },
+  "T2:286": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:286",
+    "day": 286,
+    "first": {"name": "TamasanZZ", "score": 462},
+    "second": {"name": "Synthmind", "score": 433},
+    "third": {"name": "aff", "score": 430}
+  },
+  "T2:285": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:285",
+    "day": 285,
+    "first": {"name": "TamasanZZ", "score": 450},
+    "second": {"name": "Scotchz", "score": 418},
+    "third": {"name": "Pokemonbobby", "score": 416}
+  },
+  "T2:284": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:284",
+    "day": 284,
+    "first": {"name": "TamasanZZ", "score": 436},
+    "second": {"name": "Pokemonbobby", "score": 408},
+    "third": {"name": "Scotchz", "score": 407}
+  },
+  "T2:283": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:283",
+    "day": 283,
+    "first": {"name": "TamasanZZ", "score": 430},
+    "second": {"name": "Scotchz", "score": 403},
+    "third": {"name": "Pokemonbobby", "score": 399}
+  },
+  "T2:282": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:282",
+    "day": 282,
+    "first": {"name": "TamasanZZ", "score": 403},
+    "second": {"name": "Pokemonbobby", "score": 394},
+    "third": {"name": "silkk117", "score": 391}
+  },
+  "T2:281": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:281",
+    "day": 281,
+    "first": {"name": "Pokemonbobby", "score": 385},
+    "second": {"name": "TamasanZZ", "score": 379},
+    "third": {"name": "aff", "score": 376}
+  },
+  "T2:280": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:280",
+    "day": 280,
+    "first": {"name": "Pokemonbobby", "score": 383},
+    "second": {"name": "silkk117", "score": 364},
+    "third": {"name": "SaltyTussle", "score": 364}
+  },
+  "T2:279": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:279",
+    "day": 279,
+    "first": {"name": "Pokemonbobby", "score": 375},
+    "second": {"name": "SaltyTussle", "score": 359},
+    "third": {"name": "silkk117", "score": 358}
+  },
+  "T2:278": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:278",
+    "day": 278,
+    "first": {"name": "Pokemonbobby", "score": 371},
+    "second": {"name": "SaltyTussle", "score": 355},
+    "third": {"name": "TamasanZZ", "score": 347}
+  },
+  "T2:277": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:277",
+    "day": 277,
+    "first": {"name": "Pokemonbobby", "score": 359},
+    "second": {"name": "SaltyTussle", "score": 350},
+    "third": {"name": "silkk117", "score": 338}
+  },
+  "T2:276": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:276",
+    "day": 276,
+    "first": {"name": "Pokemonbobby", "score": 352},
+    "second": {"name": "SaltyTussle", "score": 341},
+    "third": {"name": "silkk117", "score": 327}
+  },
+  "T2:275": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:275",
+    "day": 275,
+    "first": {"name": "SaltyTussle", "score": 337},
+    "second": {"name": "Pokemonbobby", "score": 335},
+    "third": {"name": "silkk117", "score": 320}
+  },
+  "T2:274": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:274",
+    "day": 274,
+    "first": {"name": "Pokemonbobby", "score": 330},
+    "second": {"name": "SaltyTussle", "score": 329},
+    "third": {"name": "silkk117", "score": 306}
+  },
+  "T2:273": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:273",
+    "day": 273,
+    "first": {"name": "Pokemonbobby", "score": 322},
+    "second": {"name": "SaltyTussle", "score": 319},
+    "third": {"name": "silkk117", "score": 295}
+  },
+  "T2:272": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:272",
+    "day": 272,
+    "first": {"name": "Pokemonbobby", "score": 313},
+    "second": {"name": "SaltyTussle", "score": 308},
+    "third": {"name": "sya321", "score": 283}
+  },
+  "T2:271": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:271",
+    "day": 271,
+    "first": {"name": "Pokemonbobby", "score": 304},
+    "second": {"name": "SaltyTussle", "score": 291},
+    "third": {"name": "42069094949094", "score": 277}
+  },
+  "T2:270": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:270",
+    "day": 270,
+    "first": {"name": "Pokemonbobby", "score": 300},
+    "second": {"name": "SaltyTussle", "score": 275},
+    "third": {"name": "aspectodovazi0", "score": 269}
+  },
+  "T2:269": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:269",
+    "day": 269,
+    "first": {"name": "Pokemonbobby", "score": 290},
+    "second": {"name": "SaltyTussle", "score": 266},
+    "third": {"name": "42069094949094", "score": 258}
+  },
+  "T2:268": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:268",
+    "day": 268,
+    "first": {"name": "Pokemonbobby", "score": 275},
+    "second": {"name": "42069094949094", "score": 251},
+    "third": {"name": "babybell", "score": 246}
+  },
+  "T2:267": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:267",
+    "day": 267,
+    "first": {"name": "Pokemonbobby", "score": 252},
+    "second": {"name": "babybell", "score": 240},
+    "third": {"name": "ralBlaster", "score": 239}
+  },
+  "T2:266": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:266",
+    "day": 266,
+    "first": {"name": "Pokemonbobby", "score": 233},
+    "second": {"name": "SaltyTussle", "score": 231},
+    "third": {"name": "ralBlaster", "score": 230}
+  },
+  "T2:265": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:265",
+    "day": 265,
+    "first": {"name": "Pokemonbobby", "score": 225},
+    "second": {"name": "ralBlaster", "score": 224},
+    "third": {"name": "silkk117", "score": 221}
+  },
+  "T2:264": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:264",
+    "day": 264,
+    "first": {"name": "Pokemonbobby", "score": 216},
+    "second": {"name": "ralBlaster", "score": 212},
+    "third": {"name": "babybell", "score": 212}
+  },
+  "T2:263": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:263",
+    "day": 263,
+    "first": {"name": "ralBlaster", "score": 203},
+    "second": {"name": "sya321", "score": 202},
+    "third": {"name": "Kisox", "score": 200}
+  },
+  "T2:262": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:262",
+    "day": 262,
+    "first": {"name": "sya321", "score": 194},
+    "second": {"name": "silkk117", "score": 190},
+    "third": {"name": "Xenavia", "score": 188}
+  },
+  "T2:261": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:261",
+    "day": 261,
+    "first": {"name": "sya321", "score": 185},
+    "second": {"name": "Xenavia", "score": 183},
+    "third": {"name": "silkk117", "score": 181}
+  },
+  "T2:260": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:260",
+    "day": 260,
+    "first": {"name": "sya321", "score": 176},
+    "second": {"name": "silkk117", "score": 175},
+    "third": {"name": "SaltyTussle", "score": 171}
+  },
+  "T2:259": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:259",
+    "day": 259,
+    "first": {"name": "silkk117", "score": 170},
+    "second": {"name": "SaltyTussle", "score": 166},
+    "third": {"name": "sya321", "score": 164}
+  },
+  "T2:258": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:258",
+    "day": 258,
+    "first": {"name": "silkk117", "score": 162},
+    "second": {"name": "VikingMatu", "score": 157},
+    "third": {"name": "ralBlaster", "score": 152}
+  },
+  "T2:257": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:257",
+    "day": 257,
+    "first": {"name": "silkk117", "score": 156},
+    "second": {"name": "SaltyTussle", "score": 147},
+    "third": {"name": "VikingMatu", "score": 140}
+  },
+  "T2:256": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:256",
+    "day": 256,
+    "first": {"name": "silkk117", "score": 139},
+    "second": {"name": "SaltyTussle", "score": 137},
+    "third": {"name": "VikingMatu", "score": 127}
+  },
+  "T2:255": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:255",
+    "day": 255,
+    "first": {"name": "SaltyTussle", "score": 133},
+    "second": {"name": "silkk117", "score": 129},
+    "third": {"name": "VikingMatu", "score": 121}
+  },
+  "T2:254": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:254",
+    "day": 254,
+    "first": {"name": "SaltyTussle", "score": 124},
+    "second": {"name": "unknown111111", "score": 111},
+    "third": {"name": "Deathfish", "score": 109}
+  },
+  "T2:253": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:253",
+    "day": 253,
+    "first": {"name": "SaltyTussle", "score": 118},
+    "second": {"name": "unknown111111", "score": 101},
+    "third": {"name": "YungEBT", "score": 96}
+  },
+  "T2:252": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:252",
+    "day": 252,
+    "first": {"name": "SaltyTussle", "score": 104},
+    "second": {"name": "unknown111111", "score": 93},
+    "third": {"name": "havia", "score": 89}
+  },
+  "T2:251": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:251",
+    "day": 251,
+    "first": {"name": "SaltyTussle", "score": 95},
+    "second": {"name": "MagiSchle", "score": 75},
+    "third": {"name": "lil_losty", "score": 72}
+  },
+  "T2:250": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:250",
+    "day": 250,
+    "first": {"name": "lil_losty", "score": 65},
+    "second": {"name": "VikingMatu", "score": 63},
+    "third": {"name": "unknown111111", "score": 62}
+  },
+  "T2:249": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:249",
+    "day": 249,
+    "first": {"name": "lil_losty", "score": 57},
+    "second": {"name": "unknown111111", "score": 53},
+    "third": {"name": "snartdonyx", "score": 52}
+  },
+  "T2:248": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:248",
+    "day": 248,
+    "first": {"name": "snartdonyx", "score": 52},
+    "second": {"name": "Applausey", "score": 46},
+    "third": {"name": "Yuikiri", "score": 43}
+  },
+  "T2:247": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:247",
+    "day": 247,
+    "first": {"name": "Applausey", "score": 42},
+    "second": {"name": "dmagnuz777", "score": 35},
+    "third": {"name": "Yuikiri", "score": 32}
+  },
+  "T2:246": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:246",
+    "day": 246,
+    "first": {"name": "sewercookie", "score": 402},
+    "second": {"name": "blue_gud", "score": 391},
+    "third": {"name": "lil_losty", "score": 373}
+  },
+  "T2:245": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:245",
+    "day": 245,
+    "first": {"name": "sewercookie", "score": 399},
+    "second": {"name": "blue_gud", "score": 381},
+    "third": {"name": "lil_losty", "score": 343}
+  },
+  "T2:244": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:244",
+    "day": 244,
+    "first": {"name": "sewercookie", "score": 387},
+    "second": {"name": "blue_gud", "score": 375},
+    "third": {"name": "lil_losty", "score": 341}
+  },
+  "T2:243": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:243",
+    "day": 243,
+    "first": {"name": "blue_gud", "score": 363},
+    "second": {"name": "sewercookie", "score": 362},
+    "third": {"name": "NeverWipes", "score": 326}
+  },
+  "T2:242": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:242",
+    "day": 242,
+    "first": {"name": "blue_gud", "score": 359},
+    "second": {"name": "sewercookie", "score": 344},
+    "third": {"name": "NeverWipes", "score": 321}
+  },
+  "T2:241": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:241",
+    "day": 241,
+    "first": {"name": "blue_gud", "score": 334},
+    "second": {"name": "sewercookie", "score": 331},
+    "third": {"name": "NeverWipes", "score": 317}
+  },
+  "T2:240": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:240",
+    "day": 240,
+    "first": {"name": "sewercookie", "score": 320},
+    "second": {"name": "blue_gud", "score": 319},
+    "third": {"name": "NeverWipes", "score": 310}
+  },
+  "T2:239": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:239",
+    "day": 239,
+    "first": {"name": "blue_gud", "score": 310},
+    "second": {"name": "sewercookie", "score": 309},
+    "third": {"name": "PLAYERXIV", "score": 294}
+  },
+  "T2:238": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:238",
+    "day": 238,
+    "first": {"name": "sewercookie", "score": 302},
+    "second": {"name": "PLAYERXIV", "score": 288},
+    "third": {"name": "blue_gud", "score": 288}
+  }
+}

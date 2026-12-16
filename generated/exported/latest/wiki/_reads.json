@@ -1,7 +1,7 @@
 {
  "format": 1,
- "framework": "9d19800412281df4",
- "overrides": "7839ec91466ca15a",
+ "framework": "a0e73eabd088e9ce",
+ "overrides": "3164237903594f90",
  "modules": {
   "Module:Alchemy/data.json": "idleonwikibot.subjects.world_2",
   "Module:Anvil/data.json": "idleonwikibot.subjects.world_1",
@@ -596,7 +596,7 @@
   "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_jelly_repo": "58459597ab5769e4",
   "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_ladles_facts": "9150580a658ba20c",
   "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts": "beb91cd992c2e664",
-  "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_mission_repo": "d1c837454fae9bb3",
+  "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_mission_repo": "9e3a8e65cd264312",
   "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rank_repo": "aa7cfa5f12ed6c43",
   "idleonwikibot.repos.world_7.luminous_menagerie.menagerie_unlock_repo": "8c3dadc2f22674be",
   "idleonwikibot.repos.world_7.meritocracy.meritocracy_bonus_repo": "0203b428ffc65cc4",
@@ -610,6 +610,7 @@
   "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo": "42317971c91767d4",
   "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows": "5ba5ddda7c3e01aa",
   "idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo": "1f06bceb7e70830e",
+  "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos": "8bd3a3e8e73d8821",
   "idleonwikibot.repos.world_7.research.observation_colour_repo": "08432e4cdc0cb071",
   "idleonwikibot.repos.world_7.research.research_grid_bonus_repo": "f3c374b58238e152",
   "idleonwikibot.repos.world_7.research.research_grid_fills_facts": "30a35e1edb3d68d2",
@@ -665,7 +666,7 @@
   "idleonwikibot.subjects.world_4": "50a66e4d568f496f",
   "idleonwikibot.subjects.world_5": "f06893f0adcf49f7",
   "idleonwikibot.subjects.world_6": "fa0b54fdef951432",
-  "idleonwikibot.subjects.world_7": "b83e0023ace3c0eb"
+  "idleonwikibot.subjects.world_7": "89ca31ec84cd6cb1"
  },
  "repository_modules": {
   "AccountWideQuestRepo": "idleonwikibot.repos.npcs.quests.account_wide_quest_repo",
@@ -1063,6 +1064,12 @@
   "OreMunchFoods": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows",
   "OreMunchPriceRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo",
   "OreMunchRankRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows",
+  "OreMuncherExpCalculatorRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos",
+  "OreMuncherExpRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos",
+  "OreMuncherFirstRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos",
+  "OreMuncherListRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos",
+  "OreMuncherNameRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos",
+  "OreMuncherRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_muncher_repos",
   "OrganicLabelsFacts": "idleonwikibot.repos.plumbing.rules.organic_labels_facts",
   "OrionBonusRepo": "idleonwikibot.repos.world_1.orion.orion_bonus_repo",
   "OrionFillsFacts": "idleonwikibot.repos.world_1.orion.orion_fills_facts",
@@ -1247,6 +1254,7 @@
   "Module:BigFish/data.json": "82a44a75ea8905cc",
   "Module:BirthdayCard/data.json": "1b99aee6ca9f440e",
   "Module:BonusBallot/data.json": "fbc350ce1a8052b9",
+  "Module:Bonuses/data.json": "18f1c4d36e2c8bfe",
   "Module:Bosses/data.json": "f204ba3ed167e506",
   "Module:Breeding/data.json": "41eeac09a43a3811",
   "Module:Bubba/data.json": "bf0b4b3e2ce09896",
@@ -1297,14 +1305,13 @@
   "Module:LimitedSpecials/data.json": "abb13d9908dbef5d",
   "Module:MasterclassDrops/data.json": "410278306935a0ba",
   "Module:Mechanics/data.json": "6c64b86ec4f7f7e9",
-  "Module:Menagerie/data.json": "3af8b6555a065330",
   "Module:Minehead/data.json": "1c26b388a78bb1d6",
   "Module:Minigames/data.json": "0934ca8dfc2328f5",
   "Module:MultiMeritocracy/data.json": "f49da097626df766",
   "Module:NPC/data.json": "8344d7e6802237ec",
   "Module:NPCDialogue/data.json": "db3d750acf0b7738",
   "Module:Obols/data.json": "e799bb454b5e10cd",
-  "Module:OreMunch/data.json": "56b5db3a29b8744f",
+  "Module:OreMunch/data.json": "d8fc9573c66b3349",
   "Module:Orion/data.json": "1bc014ec38380018",
   "Module:PackMule/data.json": "a386050a33acf852",
   "Module:PetMart/data.json": "3a82d26f9fc8433f",
@@ -2562,6 +2569,9 @@
    "repositories": [
     "DisplayNameRepo",
     "OreMunchFoods",
+    "OreMuncherExpCalculatorRepo",
+    "OreMuncherExpRepo",
+    "OreMuncherRepo",
     "RuleReader"
    ],
    "sections": [
@@ -6915,6 +6925,60 @@
     "rule_calls": true,
     "seeded_random": true
    }
+  },
+  "OreMuncherExpCalculatorRepo": {
+   "repositories": [],
+   "sections": [],
+   "facts": {
+    "ore_munch_rules": true
+   }
+  },
+  "OreMuncherExpRepo": {
+   "repositories": [
+    "OreMuncherFirstRepo"
+   ],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "one_time_updates": true,
+    "ore_munch_rules": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "OreMuncherFirstRepo": {
+   "repositories": [
+    "OreMuncherRepo"
+   ],
+   "sections": [],
+   "facts": {}
+  },
+  "OreMuncherListRepo": {
+   "repositories": [
+    "OreMunchFoodRepo"
+   ],
+   "sections": [],
+   "facts": {}
+  },
+  "OreMuncherNameRepo": {
+   "repositories": [
+    "MonsterRepo",
+    "OreMunchFoodRepo"
+   ],
+   "sections": [
+    "_assets"
+   ],
+   "facts": {}
+  },
+  "OreMuncherRepo": {
+   "repositories": [
+    "OreMuncherListRepo",
+    "OreMuncherNameRepo"
+   ],
+   "sections": [],
+   "facts": {}
   },
   "OrganicLabelsFacts": {
    "repositories": [],

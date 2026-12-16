@@ -6,6 +6,5 @@ export interface HoleBuildingModel {
     costResource: number,
     flatCost: number,
     flatCostApplies: boolean,
-    description: GameText,
-    position?: number
+    description: GameText
 }

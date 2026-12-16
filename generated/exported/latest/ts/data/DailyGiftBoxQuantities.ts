@@ -1,16 +1,16 @@
-import { DailyGiftBoxQuantityModel } from '../model/dailyGiftBoxQuantityModel';
+import { DailyGiftBoxQuantitiesRowModel } from '../model/dailyGiftBoxQuantitiesRowModel';
 
-export class DailyGiftBoxQuantityBase { constructor(public index: number, public data: DailyGiftBoxQuantityModel) { } }
+export class DailyGiftBoxQuantitiesRowBase { constructor(public index: number, public data: DailyGiftBoxQuantitiesRowModel) { } }
 
 
 
 export const initDailyGiftBoxQuantities = () => {
     return [    
-        new DailyGiftBoxQuantityBase(0, <DailyGiftBoxQuantityModel>{
+        new DailyGiftBoxQuantitiesRowBase(0, <DailyGiftBoxQuantitiesRowModel>{
             "box": 0,
             "quantity": 1
         }),
-        new DailyGiftBoxQuantityBase(1, <DailyGiftBoxQuantityModel>{
+        new DailyGiftBoxQuantitiesRowBase(1, <DailyGiftBoxQuantitiesRowModel>{
             "box": 1,
             "quantity": 5
         })    

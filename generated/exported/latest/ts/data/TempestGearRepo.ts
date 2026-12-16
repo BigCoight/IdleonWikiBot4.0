@@ -63,57 +63,57 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 8,
-                    "name": new GameText("Ploppy Sewers"),
+                    "name": new GameText("Ploppy_Sewers"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 27,
-                    "name": new GameText("Encroaching Forest Villas"),
+                    "name": new GameText("Encroaching_Forest_Villas"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 38,
-                    "name": new GameText("Meel's Crypt"),
+                    "name": new GameText("Meel's_Crypt"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 103,
-                    "name": new GameText("Snowfield Outskirts"),
+                    "name": new GameText("Snowfield_Outskirts"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 106,
-                    "name": new GameText("Mamooooth Mountain"),
+                    "name": new GameText("Mamooooth_Mountain"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 166,
-                    "name": new GameText("The Rift"),
+                    "name": new GameText("The_Rift"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 201,
-                    "name": new GameText("Naut Sake Perimeter"),
+                    "name": new GameText("Naut_Sake_Perimeter"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 212,
-                    "name": new GameText("Crawly Catacombs"),
+                    "name": new GameText("Crawly_Catacombs"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 252,
-                    "name": new GameText("Picnic Bridgeways"),
+                    "name": new GameText("Picnic_Bridgeways"),
                     "world": "Spirited Valley"
                 },
                 {
                     "number": 319,
-                    "name": new GameText("Jellofish Fields"),
+                    "name": new GameText("Jellofish_Fields"),
                     "world": "Shimmerfin Deep"
                 },
                 {
                     "number": 321,
-                    "name": new GameText("Trench Precipice"),
+                    "name": new GameText("Trench_Precipice"),
                     "world": "Shimmerfin Deep"
                 }
             ]
@@ -171,27 +171,27 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 1,
-                    "name": new GameText("Spore Meadows"),
+                    "name": new GameText("Spore_Meadows"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 117,
-                    "name": new GameText("Hell Hath Frozen Over"),
+                    "name": new GameText("Hell_Hath_Frozen_Over"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 158,
-                    "name": new GameText("Cocoa Tunnel"),
+                    "name": new GameText("Cocoa_Tunnel"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 203,
-                    "name": new GameText("The Killer Roundabout"),
+                    "name": new GameText("The_Killer_Roundabout"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 255,
-                    "name": new GameText("Edge of the Valley"),
+                    "name": new GameText("Edge_of_the_Valley"),
                     "world": "Spirited Valley"
                 }
             ]
@@ -249,52 +249,52 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 19,
-                    "name": new GameText("Winding Willows"),
+                    "name": new GameText("Winding_Willows"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 24,
-                    "name": new GameText("Vegetable Patch"),
+                    "name": new GameText("Vegetable_Patch"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 31,
-                    "name": new GameText("Where the Branches End"),
+                    "name": new GameText("Where_the_Branches_End"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 107,
-                    "name": new GameText("Rollin' Tundra"),
+                    "name": new GameText("Rollin'_Tundra"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 109,
-                    "name": new GameText("Thermonuclear Climb"),
+                    "name": new GameText("Thermonuclear_Climb"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 163,
-                    "name": new GameText("Enclave of Eyes"),
+                    "name": new GameText("Enclave_of_Eyes"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 207,
-                    "name": new GameText("Mount Doomish"),
+                    "name": new GameText("Mount_Doomish"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 211,
-                    "name": new GameText("Miner Mole Outskirts"),
+                    "name": new GameText("Miner_Mole_Outskirts"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 251,
-                    "name": new GameText("Gooble Goop Creek"),
+                    "name": new GameText("Gooble_Goop_Creek"),
                     "world": "Spirited Valley"
                 },
                 {
                     "number": 254,
-                    "name": new GameText("Troll Playground"),
+                    "name": new GameText("Troll_Playground"),
                     "world": "Spirited Valley"
                 }
             ]
@@ -352,37 +352,37 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 26,
-                    "name": new GameText("Forest Outskirts"),
+                    "name": new GameText("Forest_Outskirts"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 60,
-                    "name": new GameText("Slamabam Straightaway"),
+                    "name": new GameText("Slamabam_Straightaway"),
                     "world": "Yum-Yum Desert"
                 },
                 {
                     "number": 101,
-                    "name": new GameText("Steep Sheep Ledge"),
+                    "name": new GameText("Steep_Sheep_Ledge"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 155,
-                    "name": new GameText("Mountainous Deugh"),
+                    "name": new GameText("Mountainous_Deugh"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 202,
-                    "name": new GameText("Niagrilled Falls"),
+                    "name": new GameText("Niagrilled_Falls"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 208,
-                    "name": new GameText("OJ Bay"),
+                    "name": new GameText("OJ_Bay"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 258,
-                    "name": new GameText("Troll Broodnest"),
+                    "name": new GameText("Troll_Broodnest"),
                     "world": "Spirited Valley"
                 }
             ]
@@ -440,22 +440,22 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 16,
-                    "name": new GameText("Jungle Perimeter"),
+                    "name": new GameText("Jungle_Perimeter"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 18,
-                    "name": new GameText("Hollowed Trunk"),
+                    "name": new GameText("Hollowed_Trunk"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 28,
-                    "name": new GameText("Tucked Away"),
+                    "name": new GameText("Tucked_Away"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 52,
-                    "name": new GameText("The Mimic Hole"),
+                    "name": new GameText("The_Mimic_Hole"),
                     "world": "Yum-Yum Desert"
                 },
                 {
@@ -465,32 +465,32 @@ export const initTempestGearRepo = () => {
                 },
                 {
                     "number": 105,
-                    "name": new GameText("Refrigeration Station"),
+                    "name": new GameText("Refrigeration_Station"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 112,
-                    "name": new GameText("Overpass of Sound"),
+                    "name": new GameText("Overpass_of_Sound"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 116,
-                    "name": new GameText("Wam Wonderland"),
+                    "name": new GameText("Wam_Wonderland"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 152,
-                    "name": new GameText("TV Outpost"),
+                    "name": new GameText("TV_Outpost"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 159,
-                    "name": new GameText("Standstill Plains"),
+                    "name": new GameText("Standstill_Plains"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 256,
-                    "name": new GameText("Bamboo Laboredge"),
+                    "name": new GameText("Bamboo_Laboredge"),
                     "world": "Spirited Valley"
                 }
             ]
@@ -540,17 +540,17 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 38,
-                    "name": new GameText("Meel's Crypt"),
+                    "name": new GameText("Meel's_Crypt"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 152,
-                    "name": new GameText("TV Outpost"),
+                    "name": new GameText("TV_Outpost"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 156,
-                    "name": new GameText("Wurm Highway"),
+                    "name": new GameText("Wurm_Highway"),
                     "world": "Hyperion Nebula"
                 }
             ]
@@ -600,12 +600,12 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 153,
-                    "name": new GameText("Donut Drive-In"),
+                    "name": new GameText("Donut_Drive-In"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 155,
-                    "name": new GameText("Mountainous Deugh"),
+                    "name": new GameText("Mountainous_Deugh"),
                     "world": "Hyperion Nebula"
                 }
             ]
@@ -655,12 +655,12 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 1,
-                    "name": new GameText("Spore Meadows"),
+                    "name": new GameText("Spore_Meadows"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 204,
-                    "name": new GameText("Cracker Jack Lake"),
+                    "name": new GameText("Cracker_Jack_Lake"),
                     "world": "Smolderin' Plateau"
                 }
             ]
@@ -710,17 +710,17 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 59,
-                    "name": new GameText("Pincer Plateau"),
+                    "name": new GameText("Pincer_Plateau"),
                     "world": "Yum-Yum Desert"
                 },
                 {
                     "number": 157,
-                    "name": new GameText("Jelly Cube Bridge"),
+                    "name": new GameText("Jelly_Cube_Bridge"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 253,
-                    "name": new GameText("Irrigation Station"),
+                    "name": new GameText("Irrigation_Station"),
                     "world": "Spirited Valley"
                 }
             ]
@@ -770,22 +770,22 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 151,
-                    "name": new GameText("Spaceway Raceway"),
+                    "name": new GameText("Spaceway_Raceway"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 261,
-                    "name": new GameText("Dozey Dogpark"),
+                    "name": new GameText("Dozey_Dogpark"),
                     "world": "Spirited Valley"
                 },
                 {
                     "number": 312,
-                    "name": new GameText("Coralcave Perimeter"),
+                    "name": new GameText("Coralcave_Perimeter"),
                     "world": "Shimmerfin Deep"
                 },
                 {
                     "number": 317,
-                    "name": new GameText("Pirate Upper Deck"),
+                    "name": new GameText("Pirate_Upper_Deck"),
                     "world": "Shimmerfin Deep"
                 }
             ]
@@ -835,7 +835,7 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 58,
-                    "name": new GameText("Shifty Sandbox"),
+                    "name": new GameText("Shifty_Sandbox"),
                     "world": "Yum-Yum Desert"
                 }
             ]
@@ -885,22 +885,22 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 112,
-                    "name": new GameText("Overpass of Sound"),
+                    "name": new GameText("Overpass_of_Sound"),
                     "world": "Frostbite Tundra"
                 },
                 {
                     "number": 159,
-                    "name": new GameText("Standstill Plains"),
+                    "name": new GameText("Standstill_Plains"),
                     "world": "Hyperion Nebula"
                 },
                 {
                     "number": 252,
-                    "name": new GameText("Picnic Bridgeways"),
+                    "name": new GameText("Picnic_Bridgeways"),
                     "world": "Spirited Valley"
                 },
                 {
                     "number": 321,
-                    "name": new GameText("Trench Precipice"),
+                    "name": new GameText("Trench_Precipice"),
                     "world": "Shimmerfin Deep"
                 }
             ]
@@ -950,22 +950,22 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 17,
-                    "name": new GameText("Birch Enclave"),
+                    "name": new GameText("Birch_Enclave"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 28,
-                    "name": new GameText("Tucked Away"),
+                    "name": new GameText("Tucked_Away"),
                     "world": "Blunder Hills"
                 },
                 {
                     "number": 52,
-                    "name": new GameText("The Mimic Hole"),
+                    "name": new GameText("The_Mimic_Hole"),
                     "world": "Yum-Yum Desert"
                 },
                 {
                     "number": 103,
-                    "name": new GameText("Snowfield Outskirts"),
+                    "name": new GameText("Snowfield_Outskirts"),
                     "world": "Frostbite Tundra"
                 }
             ]
@@ -1015,22 +1015,22 @@ export const initTempestGearRepo = () => {
             "onMaps": [
                 {
                     "number": 62,
-                    "name": new GameText("The Ring"),
+                    "name": new GameText("The_Ring"),
                     "world": "Yum-Yum Desert"
                 },
                 {
                     "number": 203,
-                    "name": new GameText("The Killer Roundabout"),
+                    "name": new GameText("The_Killer_Roundabout"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 208,
-                    "name": new GameText("OJ Bay"),
+                    "name": new GameText("OJ_Bay"),
                     "world": "Smolderin' Plateau"
                 },
                 {
                     "number": 257,
-                    "name": new GameText("Lightway Path"),
+                    "name": new GameText("Lightway_Path"),
                     "world": "Spirited Valley"
                 }
             ]

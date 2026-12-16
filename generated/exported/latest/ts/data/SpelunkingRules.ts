@@ -29,19 +29,19 @@ export const initSpelunkingRules = () => {
                 12
             ],
             "runBonusTexts": [
-                new GameText("$% Stamina Returned"),
+                new GameText("$%_Stamina_Returned"),
                 new GameText("NA"),
-                new GameText("Stamina Shield Active"),
-                new GameText("$% Bonus Amber"),
-                new GameText("$x Total POW"),
-                new GameText("$ Booms Left"),
-                new GameText("$% Chance for 2x Amber"),
-                new GameText("Shadower Mach $"),
+                new GameText("Stamina_Shield_Active"),
+                new GameText("$%_Bonus_Amber"),
+                new GameText("$x_Total_POW"),
+                new GameText("$_Booms_Left"),
+                new GameText("$%_Chance_for_2x_Amber"),
+                new GameText("Shadower_Mach_$"),
                 new GameText("NA"),
-                new GameText("5x Grand Discoveries"),
+                new GameText("5x_Grand_Discoveries"),
                 new GameText("$"),
                 new GameText("NA"),
-                new GameText("$x Extra Amber")
+                new GameText("$x_Extra_Amber")
             ],
             "shopUpgrade": "Auto Button",
             "gemPurchase": "SUPER AUTO MODE",

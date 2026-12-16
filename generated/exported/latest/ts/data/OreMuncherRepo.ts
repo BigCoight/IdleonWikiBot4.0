@@ -1,37 +1,37 @@
 import { GameText } from '../model/gameText';
-import { OreMuncherNamedModel } from '../model/oreMuncherNamedModel';
+import { OreMuncherRepoRowModel } from '../model/oreMuncherRepoRowModel';
 
-export class OreMuncherNamedBase { constructor(public index: number, public data: OreMuncherNamedModel) { } }
+export class OreMuncherRepoRowBase { constructor(public index: number, public data: OreMuncherRepoRowModel) { } }
 
 
 
 export const initOreMuncherRepo = () => {
     return [    
-        new OreMuncherNamedBase(0, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(0, <OreMuncherRepoRowModel>{
             "muncher": 0,
             "name": new GameText("Sparkie")
         }),
-        new OreMuncherNamedBase(1, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(1, <OreMuncherRepoRowModel>{
             "muncher": 1,
             "name": new GameText("Lunarite")
         }),
-        new OreMuncherNamedBase(2, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(2, <OreMuncherRepoRowModel>{
             "muncher": 2,
             "name": new GameText("Vampirium")
         }),
-        new OreMuncherNamedBase(3, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(3, <OreMuncherRepoRowModel>{
             "muncher": 3,
             "name": new GameText("Evermere")
         }),
-        new OreMuncherNamedBase(4, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(4, <OreMuncherRepoRowModel>{
             "muncher": 4,
             "name": new GameText("Bauble")
         }),
-        new OreMuncherNamedBase(5, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(5, <OreMuncherRepoRowModel>{
             "muncher": 5,
             "name": new GameText("Topazium")
         }),
-        new OreMuncherNamedBase(6, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(6, <OreMuncherRepoRowModel>{
             "muncher": 6,
             "name": new GameText("Behemoure")
         })    

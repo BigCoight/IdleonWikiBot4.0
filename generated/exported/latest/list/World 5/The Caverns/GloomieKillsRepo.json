@@ -1,0 +1,11 @@
+[
+  {
+    "fact": "cavern_rules",
+    "rule": "MushKillsLeft",
+    "arguments": [],
+    "slotAttribute": "Holes",
+    "slotPath": [11, 26],
+    "input": null,
+    "shown": "round"
+  }
+]

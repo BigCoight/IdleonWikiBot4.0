@@ -1,0 +1,16 @@
+[
+  {"minigame": "Hoops", "index": 0, "text": "+{% Damage to Monsters", "levelSlot": 419},
+  {"minigame": "Hoops", "index": 1, "text": "+{% Coins dropped by monsters", "levelSlot": 420},
+  {
+    "minigame": "Hoops",
+    "index": 2,
+    "text": "+{% Class EXP when killing monsters",
+    "levelSlot": 421
+  },
+  {
+    "minigame": "Hoops",
+    "index": 3,
+    "text": "+{% Efficiency for all Skills, like Mining and Choppin!",
+    "levelSlot": 422
+  }
+]

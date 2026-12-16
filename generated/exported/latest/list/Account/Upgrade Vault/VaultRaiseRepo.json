@@ -1,0 +1,18 @@
+[
+  {
+    "bundle": "bon_u",
+    "bundleCompanion": "Potluck",
+    "bundleAdds": 10,
+    "least": 2,
+    "mostShop": 65,
+    "mostAdds": 25,
+    "unreached": [
+      "Massive Whirl",
+      "Rapid Arrows",
+      "Dual Fireballs",
+      "Straight to Storage",
+      "Card Retirement",
+      "Duplicate Entries"
+    ]
+  }
+]

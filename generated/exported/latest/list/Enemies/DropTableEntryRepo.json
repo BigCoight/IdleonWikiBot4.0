@@ -1,0 +1,2862 @@
+[
+  {
+    "kind": "Recipe",
+    "chance": 0.008,
+    "table": null,
+    "rolls": null,
+    "tab": 1,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.01,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentHats5",
+    "quantity": 1,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.02,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentPants10",
+    "quantity": 1,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0012,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB3",
+    "quantity": 1,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 3,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001155,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronze0",
+    "quantity": 1,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.004,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.12,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues1",
+    "quantity": 1,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotOr2",
+    "quantity": 10,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.02,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "rtt0",
+    "quantity": 1,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.01,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentShirts21",
+    "quantity": 1,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest21",
+    "quantity": 1,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 4,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001155,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronze1",
+    "quantity": 1,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.0045,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.12,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues5",
+    "quantity": 1,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "Recipe",
+    "chance": 5e-05,
+    "table": null,
+    "rolls": null,
+    "tab": 1,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT2",
+    "quantity": 1,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "rtt0",
+    "quantity": 1,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 6,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001155,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronze2",
+    "quantity": 1,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotRe1",
+    "quantity": 25,
+    "ofTable": "DropTable3b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotMana1",
+    "quantity": 25,
+    "ofTable": "DropTable3b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues5",
+    "quantity": 1,
+    "ofTable": "DropTable3b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues4",
+    "quantity": 1,
+    "ofTable": "DropTable3b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 3,
+    "ofTable": "DropTable3b"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.0055,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable3b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotRe1",
+    "quantity": 25,
+    "ofTable": "DropTable3c"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotMana1",
+    "quantity": 25,
+    "ofTable": "DropTable3c"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 3,
+    "ofTable": "DropTable3c"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.0055,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable3c"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneA1",
+    "quantity": 1,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT1",
+    "quantity": 1,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0009,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB11",
+    "quantity": 1,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotGr1",
+    "quantity": 5,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA13",
+    "quantity": 1,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001155,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronze3",
+    "quantity": 1,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Leaf1",
+    "quantity": 5,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneW1",
+    "quantity": 1,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT1",
+    "quantity": 1,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotOr1",
+    "quantity": 5,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB9",
+    "quantity": 1,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000735,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilver0",
+    "quantity": 1,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable1",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy2",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "SilverPen",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Talent",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ResetFrag",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Talent",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG4",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0315,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilverMoney",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03255,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilverDamage",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03045,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronzeEXP",
+    "quantity": 1,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.85,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneZ1",
+    "quantity": 2,
+    "ofTable": "SuperDropTable1"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues2",
+    "quantity": 1,
+    "ofTable": "DropTable5b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues4",
+    "quantity": 1,
+    "ofTable": "DropTable5b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues14",
+    "quantity": 1,
+    "ofTable": "DropTable5b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues3",
+    "quantity": 1,
+    "ofTable": "DropTable5b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues7",
+    "quantity": 1,
+    "ofTable": "DropTable5b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.02,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues15",
+    "quantity": 1,
+    "ofTable": "DropTable5b"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues8",
+    "quantity": 1,
+    "ofTable": "DropTable5c"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues9",
+    "quantity": 1,
+    "ofTable": "DropTable5c"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues10",
+    "quantity": 1,
+    "ofTable": "DropTable5c"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0018,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "InvBag7",
+    "quantity": 1,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.42,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodHealth6",
+    "quantity": 15,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotGr2",
+    "quantity": 25,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0006,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB15",
+    "quantity": 1,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues12",
+    "quantity": 1,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.6,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest32",
+    "quantity": 1,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 7,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest23",
+    "quantity": 3,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000735,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilver1",
+    "quantity": 1,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0012,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "InvStorage14",
+    "quantity": 1,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.005,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneA2b",
+    "quantity": 1,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.42,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodHealth7",
+    "quantity": 15,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0004,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB16",
+    "quantity": 1,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.04,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues11",
+    "quantity": 1,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.9,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest32",
+    "quantity": 1,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest23",
+    "quantity": 3,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000735,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilver2",
+    "quantity": 1,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "MidnightCookie",
+    "quantity": 1,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.01,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA17",
+    "quantity": 1,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotRe3",
+    "quantity": 25,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB24",
+    "quantity": 1,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues13",
+    "quantity": 1,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest23",
+    "quantity": 3,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000735,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilver3",
+    "quantity": 1,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable8"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB23",
+    "quantity": 1,
+    "ofTable": "DropTable9"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0001,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentHats27",
+    "quantity": 1,
+    "ofTable": "DropTable9"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable9"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.002,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneA2",
+    "quantity": 1,
+    "ofTable": "DropTable10"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT1",
+    "quantity": 1,
+    "ofTable": "DropTable10"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotGr1",
+    "quantity": 5,
+    "ofTable": "DropTable10"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable10"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Leaf2",
+    "quantity": 4,
+    "ofTable": "DropTable11"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.002,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneW2",
+    "quantity": 1,
+    "ofTable": "DropTable11"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT1",
+    "quantity": 1,
+    "ofTable": "DropTable11"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotOr1",
+    "quantity": 5,
+    "ofTable": "DropTable11"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB13",
+    "quantity": 1,
+    "ofTable": "DropTable11"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable11"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.002,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT2",
+    "quantity": 1,
+    "ofTable": "DropTable12"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneT1",
+    "quantity": 1,
+    "ofTable": "DropTable12"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0002,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA11",
+    "quantity": 1,
+    "ofTable": "DropTable12"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotOr1",
+    "quantity": 5,
+    "ofTable": "DropTable12"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0001,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB21",
+    "quantity": 1,
+    "ofTable": "DropTable12"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable2",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable12"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ExpBalloon1",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "PremiumGem",
+    "quantity": 4,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.6,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Timecandy1",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Timecandy2",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Timecandy3",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Timecandy4",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.005,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Timecandy5",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Timecandy6",
+    "quantity": 1,
+    "ofTable": "DropTable13"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "SilverPen",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy2",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.15,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ResetFrag",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG3",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.01575,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolGold3",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.02625,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolSilverLuck",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03045,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronzeDef",
+    "quantity": 1,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.7,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneZ1",
+    "quantity": 3,
+    "ofTable": "SuperDropTable2"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB30",
+    "quantity": 1,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.022,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "PureWater",
+    "quantity": 1,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0006,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB36",
+    "quantity": 1,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues18",
+    "quantity": 1,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues2",
+    "quantity": 1,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.15,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotOr3",
+    "quantity": 25,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest23",
+    "quantity": 5,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000945,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronzeWorship",
+    "quantity": 1,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable3",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable14"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampC19",
+    "quantity": 1,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.025,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "PureWater",
+    "quantity": 1,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA20",
+    "quantity": 1,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodHealth10",
+    "quantity": 15,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Recipe",
+    "chance": 0.002,
+    "table": null,
+    "rolls": null,
+    "tab": 3,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.04,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues18",
+    "quantity": 1,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 9,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest23",
+    "quantity": 5,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000945,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronzeTrapping",
+    "quantity": 1,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable3",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable15"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0001,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB34",
+    "quantity": 1,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.027,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "PureWater",
+    "quantity": 1,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 8e-05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA27",
+    "quantity": 1,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotYe2",
+    "quantity": 25,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues4",
+    "quantity": 1,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 10,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.3,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest23",
+    "quantity": 5,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.000945,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronzeCons",
+    "quantity": 1,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable3",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable16"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Leaf3",
+    "quantity": 3,
+    "ofTable": "DropTable17"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0012,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB25",
+    "quantity": 1,
+    "ofTable": "DropTable17"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable3",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable17"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0012,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB27",
+    "quantity": 1,
+    "ofTable": "DropTable18"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable3",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable18"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "SilverPen",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB31",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy2",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.15,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ResetFrag",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG5",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.4,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG8",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.03045,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ObolBronzeKill",
+    "quantity": 1,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.7,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneZ2",
+    "quantity": 3,
+    "ofTable": "SuperDropTable3"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.025,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues20",
+    "quantity": 1,
+    "ofTable": "DropTable19"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00027,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA31",
+    "quantity": 1,
+    "ofTable": "DropTable19"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00023,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Weight7",
+    "quantity": 1,
+    "ofTable": "DropTable19"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable19"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable19"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable4",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable19"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.025,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues21",
+    "quantity": 1,
+    "ofTable": "DropTable20"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Line8",
+    "quantity": 1,
+    "ofTable": "DropTable20"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.15,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotMana4",
+    "quantity": 50,
+    "ofTable": "DropTable20"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable20"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable20"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable4",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable20"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.025,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues22",
+    "quantity": 1,
+    "ofTable": "DropTable21"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00018,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA32",
+    "quantity": 1,
+    "ofTable": "DropTable21"
+  },
+  {
+    "kind": "Item",
+    "chance": 5e-05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Weight13",
+    "quantity": 1,
+    "ofTable": "DropTable21"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable21"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable21"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable4",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable21"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Leaf4",
+    "quantity": 3,
+    "ofTable": "DropTable22"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0008,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Weight4",
+    "quantity": 1,
+    "ofTable": "DropTable22"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable4",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable22"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0008,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Line13",
+    "quantity": 1,
+    "ofTable": "DropTable23"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable4",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable23"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "SilverPen",
+    "quantity": 1,
+    "ofTable": "SuperDropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy2",
+    "quantity": 1,
+    "ofTable": "SuperDropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.15,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ResetFrag",
+    "quantity": 1,
+    "ofTable": "SuperDropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG7",
+    "quantity": 1,
+    "ofTable": "SuperDropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.7,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneZ2",
+    "quantity": 3,
+    "ofTable": "SuperDropTable4"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues23",
+    "quantity": 1,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00017,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA33",
+    "quantity": 1,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0063,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG10",
+    "quantity": 1,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.1,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotYe5",
+    "quantity": 20,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0012,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "InvStorage24",
+    "quantity": 1,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable5",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable25"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues25",
+    "quantity": 1,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA35",
+    "quantity": 1,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG9",
+    "quantity": 1,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.14,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotYe5",
+    "quantity": 20,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "InvStorage25",
+    "quantity": 1,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable5",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable26"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues24",
+    "quantity": 1,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00023,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Weight9",
+    "quantity": 1,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.025,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG9",
+    "quantity": 1,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0083,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG10",
+    "quantity": 1,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.19,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodPotYe5",
+    "quantity": 20,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable5",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable27"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Leaf5",
+    "quantity": 3,
+    "ofTable": "DropTable28"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0008,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Line4",
+    "quantity": 1,
+    "ofTable": "DropTable28"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable5",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable28"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "SilverPen",
+    "quantity": 1,
+    "ofTable": "SuperDropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy2",
+    "quantity": 1,
+    "ofTable": "SuperDropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.15,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "ResetFrag",
+    "quantity": 1,
+    "ofTable": "SuperDropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG9",
+    "quantity": 1,
+    "ofTable": "SuperDropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.25,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneZ3",
+    "quantity": 1,
+    "ofTable": "SuperDropTable5"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.004,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG12",
+    "quantity": 1,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00013,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB52",
+    "quantity": 1,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.01,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues26",
+    "quantity": 1,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00025,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB50",
+    "quantity": 1,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable6",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable29"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.008,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues27",
+    "quantity": 1,
+    "ofTable": "DropTable30"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0063,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG11",
+    "quantity": 1,
+    "ofTable": "DropTable30"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00017,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB49",
+    "quantity": 1,
+    "ofTable": "DropTable30"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable30"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable30"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable6",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable30"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.007,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues28",
+    "quantity": 1,
+    "ofTable": "DropTable31"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.00012,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampA42",
+    "quantity": 1,
+    "ofTable": "DropTable31"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable31"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable31"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable6",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable31"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0065,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG12",
+    "quantity": 1,
+    "ofTable": "DropTable32"
+  },
+  {
+    "kind": "Item",
+    "chance": 8e-05,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampB54",
+    "quantity": 1,
+    "ofTable": "DropTable32"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable32"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable32"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable6",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable32"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Leaf6",
+    "quantity": 3,
+    "ofTable": "DropTable33"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable6",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable33"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "SilverPen",
+    "quantity": 1,
+    "ofTable": "SuperDropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0009,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StampC23",
+    "quantity": 1,
+    "ofTable": "SuperDropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0003,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy2",
+    "quantity": 1,
+    "ofTable": "SuperDropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.015,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "StoneZ4",
+    "quantity": 1,
+    "ofTable": "SuperDropTable6"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0004,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "FoodG14",
+    "quantity": 1,
+    "ofTable": "DropTable34"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.0008,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues31",
+    "quantity": 1,
+    "ofTable": "DropTable34"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable34"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable34"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable7",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable34"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable35"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable35"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable7",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable35"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable36"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable36"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable7",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable36"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.5,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest24",
+    "quantity": 8,
+    "ofTable": "DropTable37"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.2,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Quest22",
+    "quantity": 3,
+    "ofTable": "DropTable37"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.005,
+    "table": "SuperDropTable7",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable37"
+  },
+  {
+    "kind": "SubTable",
+    "chance": 0.006,
+    "table": "SuperDropTable6",
+    "rolls": 1,
+    "tab": null,
+    "item": null,
+    "quantity": null,
+    "ofTable": "DropTable38"
+  },
+  {
+    "kind": "Item",
+    "chance": 0.001,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "EquipmentStatues32",
+    "quantity": 1,
+    "ofTable": "SuperDropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 2e-07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "Trophy25",
+    "quantity": 1,
+    "ofTable": "SuperDropTable7"
+  },
+  {
+    "kind": "Item",
+    "chance": 1e-06,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "HoleGshape6",
+    "quantity": 1,
+    "ofTable": "DropTable39"
+  },
+  {
+    "kind": "Item",
+    "chance": 1e-07,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "HoleGshape7",
+    "quantity": 1,
+    "ofTable": "DropTable39"
+  },
+  {
+    "kind": "Item",
+    "chance": 1e-08,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "HoleGshape8",
+    "quantity": 1,
+    "ofTable": "DropTable39"
+  },
+  {
+    "kind": "Item",
+    "chance": 1e-09,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "HoleGshape9",
+    "quantity": 1,
+    "ofTable": "DropTable39"
+  },
+  {
+    "kind": "Item",
+    "chance": 1e-10,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "HoleGshape10",
+    "quantity": 1,
+    "ofTable": "DropTable39"
+  },
+  {
+    "kind": "Item",
+    "chance": 1e-11,
+    "table": null,
+    "rolls": null,
+    "tab": null,
+    "item": "HoleGshape11",
+    "quantity": 1,
+    "ofTable": "DropTable39"
+  }
+]

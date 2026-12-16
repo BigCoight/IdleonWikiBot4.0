@@ -21,7 +21,9 @@ export const initEventPetHistoryRepo = () => {
                 "divide": 100,
                 "pity": 80
             },
-            "pet": undefined
+            "pet": undefined,
+            "companion": undefined,
+            "carries": false
         }),
         new EventPetEraBase(1, <EventPetEraModel>{
             "kind": "pet",
@@ -39,7 +41,9 @@ export const initEventPetHistoryRepo = () => {
                 "cap": 99,
                 "divide": 2,
                 "pity": 60
-            }
+            },
+            "companion": "slimeB",
+            "carries": true
         }),
         new EventPetEraBase(2, <EventPetEraModel>{
             "kind": "pet",
@@ -57,7 +61,9 @@ export const initEventPetHistoryRepo = () => {
                 "cap": 99,
                 "divide": 2,
                 "pity": 60
-            }
+            },
+            "companion": "poppy",
+            "carries": true
         }),
         new EventPetEraBase(3, <EventPetEraModel>{
             "kind": "pet",
@@ -75,7 +81,9 @@ export const initEventPetHistoryRepo = () => {
                 "cap": 99,
                 "divide": 2,
                 "pity": 60
-            }
+            },
+            "companion": "fm_goose",
+            "carries": true
         }),
         new EventPetEraBase(4, <EventPetEraModel>{
             "kind": "pet",
@@ -93,7 +101,9 @@ export const initEventPetHistoryRepo = () => {
                 "cap": 99,
                 "divide": 2,
                 "pity": 60
-            }
+            },
+            "companion": "fm_rat",
+            "carries": true
         }),
         new EventPetEraBase(5, <EventPetEraModel>{
             "kind": "pet",
@@ -111,7 +121,9 @@ export const initEventPetHistoryRepo = () => {
                 "cap": 99,
                 "divide": 2,
                 "pity": 60
-            }
+            },
+            "companion": "r0d",
+            "carries": true
         })    
 ]
 }

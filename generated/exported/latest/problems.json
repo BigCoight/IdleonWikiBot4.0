@@ -44,6 +44,9 @@
   "AnvilRecipeRepo: duplicate key 'EquipmentRings36'; keeping the first in the keyed view, both in the ordered one",
   "AnvilRecipeRepo: duplicate key 'EquipmentPendant35'; keeping the first in the keyed view, both in the ordered one"
  ],
+ "ArcadeLevelStepRepo": [
+  "ArcadeLevelStepRepo: arcade_currencies: currency row 74 names no row of this build"
+ ],
  "BreedingPetStatRepo": [
   "PetStats holds 1 group(s) past the 8 worlds -- 30 row(s) of a different width, left unread. See reports/questions-for-the-developer.md."
  ],
@@ -80,12 +83,97 @@
   "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it",
   "MTXinfo[0][4] sells 'NAME OF ITEM' and gem_shop.toml names no section for it"
  ],
+ "GemShopListingRepo": [
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price",
+  "GemShopListingRepo: 'NAME OF ITEM' is sold with no price"
+ ],
+ "GlimboListingRepo": [
+  "GlimboListingRepo: VaultUpgradeRepo row 'Bigger Damage' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Natural Talent' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Bullseye' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Steel Guard' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Evolving Talent' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Massive Whirl' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Rapid Arrows' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Dual Fireballs' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Weapon Craft' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Carry Capacity' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Baby on Board' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Bored to Death' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Knockout!' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Stamp Bonanza' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Mining Payday$' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Drops for Days' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Happy Doggy' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Slice N Dice' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Boss Decimation' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Sleepy Time' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Production Revolution' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Statue Bonanza' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Beeg Forge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Stick Snapping' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Liquid Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Bug Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Fish Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Dirty Money' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Storage Slots' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Recipe for Profit' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row \"Schoolin' the Fish$\" is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Straight to Storage' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Bubble Money' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Drip Drip Drip' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Active Learning' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Stunning Talent' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Bug Power En Masse$' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Vial Overtune' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Card Retirement' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'All Armoured Up' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Daily Mailbox' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Buildie Sheepie' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Quest KAPOW!' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Slight Do-Over' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Duplicate Entries' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Special Talent' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Lab Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Breeding Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Cooking Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Speedy Sailing' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Skulltrick' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Ocean Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Sailing Loot' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Gamer Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Collection Cashout' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Divine Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Smarter Villagers' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Super Slab' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Big Blessings' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Farming Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Croppius Evolvius' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Properly Funded Research' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Raw Damage' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Sneaking Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'White Essentials' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Summoning Knowledge' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row '24 Karat Foods' is named by no MineheadGlimboTradeRepo row",
+  "GlimboListingRepo: VaultUpgradeRepo row 'Topheavy Charms' is named by no MineheadGlimboTradeRepo row"
+ ],
  "GrimoireUpgradeRepo": [
   "GrimoireUpgradeRepo: duplicate key 'Ripped Page'; keeping the first in the keyed view, both in the ordered one",
   "GrimoireUpgradeRepo: duplicate key 'Ripped Page'; keeping the first in the keyed view, both in the ordered one"
- ],
- "HoleBuildingRepo": [
-  "HolesBuildings holds 107 building(s) and HolesInfo[40] places 106; row(s) [106] keep their rows with no position"
  ],
  "ItemCodeGrantRepo": [
   "2 item famil(ies) named by a code grant are not a contiguous run in the item list, so nothing was sourced from them: EquipmentNametag, StonePrem"
@@ -148,11 +236,19 @@
   "MapStationRepo: map 316 region 10 (_event_Node) opens a menu and covers no actor",
   "MapStationRepo: map 324 region 12 (_event_clicknotice2) opens a menu and covers no actor"
  ],
+ "Measurement": [
+  "Measurement: MeasurementStatRepo row '5' is named by no HoleMeasurementRepo row",
+  "Measurement: MeasurementStatRepo row '11' is named by no HoleMeasurementRepo row",
+  "Measurement: MeasurementStatRepo row '12' is named by no HoleMeasurementRepo row"
+ ],
  "MenagerieMissionRepo": [
-  "Research entries (52, 53, 54, 55) hold [34, 34, 34, 33] values; only the first 33 are read"
+  "Research entries (52, 53, 54, 55) hold [34, 34, 34, 33] values; the first 34 are read, a mission past the units' end with no unit"
  ],
  "MineheadUpgradeFillRepo": [
   "MineheadUpgradeFillRepo: read Spelunk[51] as a new account's value"
+ ],
+ "SchematicRepo": [
+  "SchematicRepo: HoleBuildingRepo row 'NameNameName' is named by no SchematicSlotRepo row"
  ],
  "SpecificItemRepo": [
   "SpecificItemRepo: 5 item(s) of type 'NothingERROR' have no model; exported as plain items. Add one in models/item/specific/ if they carry more than a name.",
@@ -165,9 +261,46 @@
   "5 of the 15 tunnels have no rocks in SpelunkRocks, which groups them into 10"
  ],
  "StatBonusRepo": [
+  "bonus_terms source 118 (FarmingStuffs.BasketUpgQTY,0): no key in the file, and the code shows none",
+  "bonus_terms source 159 (OreMunch.UpgBonus): the code shows its key [1, 2]; leave it out of the file",
+  "stat_formulas: AFKfoodsTimeRedux.Fighting was not read: inside a loop, which may not reach it",
+  "stat_formulas: AddBuffType.AddBuffType was not read: the function does not end in a return of a value",
+  "stat_formulas: AddPetEffect.AddPetEffect was not read: the function does not end in a return of a value",
+  "stat_formulas: AddStatusToMonster.AddStatusToMonster was not read: the function does not end in a return of a value",
+  "stat_formulas: CastAttack2.CastAttack2 was not read: the function does not end in a return of a value",
+  "stat_formulas: CreateMonster.CreateMonster was not read: the function does not end in a return of a value",
+  "stat_formulas: DropSomething.DropSomething was not read: the function does not end in a return of a value",
+  "stat_formulas: FriendsListREALz.FriendsListREALz was not read: the function does not end in a return of a value",
+  "stat_formulas: IncreaseExpREQ.IncreaseExpREQ was not read: the function does not end in a return of a value",
+  "stat_formulas: NotateNumber.Bigish was not read: not guarded by 100>e",
+  "stat_formulas: NotateNumber.LargeE was not read: not guarded by 100>e",
+  "stat_formulas: NotateNumber.Small was not read: guarded by 100>e",
+  "stat_formulas: NotateNumber.Smaller was not read: guarded by 100>e",
+  "stat_formulas: NotateNumber.Smallish was not read: guarded by 100>e",
+  "stat_formulas: NotateNumber.TinyE was not read: not guarded by 100>e",
+  "stat_formulas: ProgressStarsign.ProgressStarsign was not read: the function does not end in a return of a value",
+  "stat_formulas: Reg_ach_add_status.Reg_ach_add_status was not read: the function does not end in a return of a value",
   "stat_formulas: RunCodeOfTypeXforThingY.AllTalentLVz was not read: guarded by .5<c.asNumber(a.engine.getGameAttribute(\"SkillLevels\")[0|c.asNumber(t.split(\"...",
+  "stat_formulas: Teleport.Teleport was not read: the function does not end in a return of a value",
   "stat_formulas: TotalStats.calcEtcBonuses was not read: guarded by 1==m._customBlock_Gallery(\"CapevineBonusesSystemON\",0,0)&&1==m._customBlock_G...",
-  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")"
+  "stat_formulas: UnlockHint.UnlockHint was not read: the function does not end in a return of a value",
+  "stat_formulas: afkAttackBonses.D was not read: guarded by null!=a.engine.getGameAttribute(\"AttackLoadout\")",
+  "stat_formulas: changemonsterDEF.changemonsterDEF was not read: the function does not end in a return of a value",
+  "stat_formulas: giveEXP.giveEXP was not read: the function does not end in a return of a value",
+  "stat_formulas: removeitems.Bits was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item0 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item1 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item10 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item2 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item3 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item4 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item5 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item6 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item7 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item8 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.W6item9 was not read: not guarded by \"Liquid\"==e.substring(0,Math.round(e.length-1))",
+  "stat_formulas: removeitems.removeitems was not read: the function does not end in a return of a value",
+  "stat_formulas: steamachieve.steamachieve was not read: the function does not end in a return of a value"
  ],
  "SummoningStoneRepo": [
   "Summoning stone 7: fight 16 is w7b11, which is in DeathNoteMobs and fields no opponent",

@@ -1,27 +1,22 @@
-import { FountainBarFillModel } from '../model/fountainBarFillModel';
-import { GameText } from '../model/gameText';
+import { FountainBarFillsRowModel } from '../model/fountainBarFillsRowModel';
 import { StatBonusGrantModel } from '../model/statBonusGrantModel';
 
-export class FountainBarFillBase { constructor(public index: number, public data: FountainBarFillModel) { } }
+export class FountainBarFillsRowBase { constructor(public index: number, public data: FountainBarFillsRowModel) { } }
 
 
 
 export const initFountainBarFills = () => {
     return [    
-        new FountainBarFillBase(0, <FountainBarFillModel>{
+        new FountainBarFillsRowBase(0, <FountainBarFillsRowModel>{
             "bar": 1,
-            "water": 1,
-            "index": 10,
-            "name": new GameText("Marble Filling"),
+            "upgrade": "1:10",
             "sources": [],
             "needs": 36000,
             "perSecond": 1
         }),
-        new FountainBarFillBase(1, <FountainBarFillModel>{
+        new FountainBarFillsRowBase(1, <FountainBarFillsRowModel>{
             "bar": 2,
-            "water": 2,
-            "index": 12,
-            "name": new GameText("Rubber Ducky"),
+            "upgrade": "2:12",
             "sources": [],
             "needs": 90000,
             "perSecond": 1

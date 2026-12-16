@@ -1,7 +1,9 @@
 import { AccountSettingModel } from '../model/accountSettingModel';
 import { AccountTestModel } from '../model/accountTestModel';
+import { CardTestModel } from '../model/cardTestModel';
 import { ItemUseOutcomeModel } from '../model/itemUseOutcomeModel';
 import { RollRangeModel } from '../model/rollRangeModel';
+import { SteppedDrawModel } from '../model/steppedDrawModel';
 
 export class ItemUseOutcomeBase { constructor(public index: number, public data: ItemUseOutcomeModel) { } }
 
@@ -38,6 +40,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest71",
             "accountSlot": undefined,
@@ -45,6 +48,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(1, <ItemUseOutcomeModel>{
@@ -76,6 +80,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest71",
             "accountSlot": undefined,
@@ -83,6 +88,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(2, <ItemUseOutcomeModel>{
@@ -114,6 +120,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest71",
             "accountSlot": undefined,
@@ -121,6 +128,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(3, <ItemUseOutcomeModel>{
@@ -152,6 +160,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest71",
             "accountSlot": undefined,
@@ -159,6 +168,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(4, <ItemUseOutcomeModel>{
@@ -190,6 +200,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest71",
             "accountSlot": undefined,
@@ -197,6 +208,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": 2,
             "timesHigh": 4,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(5, <ItemUseOutcomeModel>{
@@ -228,6 +240,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -235,6 +248,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(6, <ItemUseOutcomeModel>{
@@ -266,6 +280,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -273,6 +288,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(7, <ItemUseOutcomeModel>{
@@ -304,6 +320,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -311,6 +328,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(8, <ItemUseOutcomeModel>{
@@ -342,6 +360,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -349,6 +368,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(9, <ItemUseOutcomeModel>{
@@ -380,6 +400,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -387,6 +408,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(10, <ItemUseOutcomeModel>{
@@ -418,6 +440,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -425,6 +448,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(11, <ItemUseOutcomeModel>{
@@ -456,6 +480,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -463,6 +488,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(12, <ItemUseOutcomeModel>{
@@ -494,6 +520,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -501,6 +528,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(13, <ItemUseOutcomeModel>{
@@ -532,6 +560,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -539,6 +568,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(14, <ItemUseOutcomeModel>{
@@ -570,6 +600,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -577,6 +608,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(15, <ItemUseOutcomeModel>{
@@ -608,6 +640,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -615,6 +648,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(16, <ItemUseOutcomeModel>{
@@ -646,6 +680,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -653,6 +688,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(17, <ItemUseOutcomeModel>{
@@ -684,6 +720,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -691,6 +728,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(18, <ItemUseOutcomeModel>{
@@ -722,6 +760,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -729,6 +768,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(19, <ItemUseOutcomeModel>{
@@ -760,6 +800,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -767,6 +808,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(20, <ItemUseOutcomeModel>{
@@ -798,6 +840,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -805,6 +848,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(21, <ItemUseOutcomeModel>{
@@ -836,6 +880,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -843,6 +888,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(22, <ItemUseOutcomeModel>{
@@ -874,6 +920,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -881,6 +928,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(23, <ItemUseOutcomeModel>{
@@ -912,6 +960,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -919,6 +968,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(24, <ItemUseOutcomeModel>{
@@ -950,6 +1000,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest38",
             "accountSlot": undefined,
@@ -957,6 +1008,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(25, <ItemUseOutcomeModel>{
@@ -980,6 +1032,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "GemP19",
             "accountSlot": undefined,
@@ -987,6 +1040,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": [
                 "ObolAmarokA",
                 "ObolEfauntA",
@@ -1016,6 +1070,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "GemP25",
             "accountSlot": undefined,
@@ -1023,6 +1078,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(27, <ItemUseOutcomeModel>{
@@ -1046,6 +1102,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "GemP35",
             "accountSlot": undefined,
@@ -1053,6 +1110,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(28, <ItemUseOutcomeModel>{
@@ -1078,6 +1136,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest120",
             "accountSlot": 383,
@@ -1085,6 +1144,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(29, <ItemUseOutcomeModel>{
@@ -1111,6 +1171,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest120",
             "accountSlot": 324,
@@ -1118,6 +1179,7 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": undefined,
             "itemPool": []
         }),
         new ItemUseOutcomeBase(30, <ItemUseOutcomeModel>{
@@ -1144,6 +1206,7 @@ export const initItemUseOutcomeRepo = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "used": "Quest120",
             "accountSlot": 75,
@@ -1151,6 +1214,12 @@ export const initItemUseOutcomeRepo = () => {
             "timesLow": undefined,
             "timesHigh": undefined,
             "timesComputed": undefined,
+            "quantityStepped": {
+                "base": 125,
+                "ratio": 2,
+                "scale": 9.65,
+                "power": 5
+            },
             "itemPool": []
         })    
 ]

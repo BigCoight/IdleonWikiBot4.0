@@ -11,7 +11,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandaTown", <MapModel>{
             "id": 0,
             "internalName": "GrasslandaTown",
-            "name": new GameText("Blunder Hills"),
+            "name": new GameText("Blunder_Hills"),
             "world": "Blunder Hills",
             "enemy": "",
             "portalRequirements": [
@@ -50,7 +50,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsA", <MapModel>{
             "id": 1,
             "internalName": "GrasslandsA",
-            "name": new GameText("Spore Meadows"),
+            "name": new GameText("Spore_Meadows"),
             "world": "Blunder Hills",
             "enemy": "mushG",
             "portalRequirements": [
@@ -75,7 +75,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsB", <MapModel>{
             "id": 2,
             "internalName": "GrasslandsB",
-            "name": new GameText("Froggy Fields"),
+            "name": new GameText("Froggy_Fields"),
             "world": "Blunder Hills",
             "enemy": "frogG",
             "portalRequirements": [
@@ -104,7 +104,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz1", <MapModel>{
             "id": 3,
             "internalName": "Miningz1",
-            "name": new GameText("Firespark Gulch"),
+            "name": new GameText("Firespark_Gulch"),
             "world": "Blunder Hills",
             "enemy": "Ore1",
             "portalRequirements": [
@@ -151,7 +151,7 @@ export const initMapRepo = () => {
         new MapBase("MininggA", <MapModel>{
             "id": 6,
             "internalName": "MininggA",
-            "name": new GameText("Tunnels Entrance"),
+            "name": new GameText("Tunnels_Entrance"),
             "world": "Blunder Hills",
             "enemy": "Copper",
             "portalRequirements": [
@@ -178,7 +178,7 @@ export const initMapRepo = () => {
         new MapBase("MininggB", <MapModel>{
             "id": 7,
             "internalName": "MininggB",
-            "name": new GameText("Freefall Caverns"),
+            "name": new GameText("Freefall_Caverns"),
             "world": "Blunder Hills",
             "enemy": "Iron",
             "portalRequirements": [
@@ -210,7 +210,7 @@ export const initMapRepo = () => {
         new MapBase("SewerA", <MapModel>{
             "id": 8,
             "internalName": "SewerA",
-            "name": new GameText("Ploppy Sewers"),
+            "name": new GameText("Ploppy_Sewers"),
             "world": "Blunder Hills",
             "enemy": "poopSmall",
             "portalRequirements": [
@@ -235,7 +235,7 @@ export const initMapRepo = () => {
         new MapBase("SewerC", <MapModel>{
             "id": 9,
             "internalName": "SewerC",
-            "name": new GameText("The Office"),
+            "name": new GameText("The_Office"),
             "world": "Blunder Hills",
             "enemy": "poopSmall",
             "portalRequirements": [
@@ -260,7 +260,7 @@ export const initMapRepo = () => {
         new MapBase("MininggC", <MapModel>{
             "id": 10,
             "internalName": "MininggC",
-            "name": new GameText("The Ol' Straightaway"),
+            "name": new GameText("The_Ol'_Straightaway"),
             "world": "Blunder Hills",
             "enemy": "Plat",
             "portalRequirements": [
@@ -285,7 +285,7 @@ export const initMapRepo = () => {
         new MapBase("MininggD", <MapModel>{
             "id": 11,
             "internalName": "MininggD",
-            "name": new GameText("Echoing Egress"),
+            "name": new GameText("Echoing_Egress"),
             "world": "Blunder Hills",
             "enemy": "Void",
             "portalRequirements": [
@@ -315,7 +315,7 @@ export const initMapRepo = () => {
         new MapBase("MininggE", <MapModel>{
             "id": 12,
             "internalName": "MininggE",
-            "name": new GameText("Slip Slidy Ledges"),
+            "name": new GameText("Slip_Slidy_Ledges"),
             "world": "Blunder Hills",
             "enemy": "Starfire",
             "portalRequirements": [
@@ -342,7 +342,7 @@ export const initMapRepo = () => {
         new MapBase("TreeInteriorA", <MapModel>{
             "id": 13,
             "internalName": "TreeInteriorA",
-            "name": new GameText("The Base Of The Bark"),
+            "name": new GameText("The_Base_Of_The_Bark"),
             "world": "Blunder Hills",
             "enemy": "branch",
             "portalRequirements": [
@@ -372,7 +372,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsC", <MapModel>{
             "id": 14,
             "internalName": "GrasslandsC",
-            "name": new GameText("Valley Of The Beans"),
+            "name": new GameText("Valley_Of_The_Beans"),
             "world": "Blunder Hills",
             "enemy": "beanG",
             "portalRequirements": [
@@ -402,7 +402,7 @@ export const initMapRepo = () => {
         new MapBase("SewerB", <MapModel>{
             "id": 15,
             "internalName": "SewerB",
-            "name": new GameText("Rats Nest"),
+            "name": new GameText("Rats_Nest"),
             "world": "Blunder Hills",
             "enemy": "ratB",
             "portalRequirements": [
@@ -427,7 +427,7 @@ export const initMapRepo = () => {
         new MapBase("JungleA", <MapModel>{
             "id": 16,
             "internalName": "JungleA",
-            "name": new GameText("Jungle Perimeter"),
+            "name": new GameText("Jungle_Perimeter"),
             "world": "Blunder Hills",
             "enemy": "slimeG",
             "portalRequirements": [
@@ -457,7 +457,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsD", <MapModel>{
             "id": 17,
             "internalName": "GrasslandsD",
-            "name": new GameText("Birch Enclave"),
+            "name": new GameText("Birch_Enclave"),
             "world": "Blunder Hills",
             "enemy": "mushR",
             "portalRequirements": [
@@ -478,7 +478,7 @@ export const initMapRepo = () => {
         new MapBase("TreeInteriorB", <MapModel>{
             "id": 18,
             "internalName": "TreeInteriorB",
-            "name": new GameText("Hollowed Trunk"),
+            "name": new GameText("Hollowed_Trunk"),
             "world": "Blunder Hills",
             "enemy": "acorn",
             "portalRequirements": [
@@ -503,7 +503,7 @@ export const initMapRepo = () => {
         new MapBase("JungleB", <MapModel>{
             "id": 19,
             "internalName": "JungleB",
-            "name": new GameText("Winding Willows"),
+            "name": new GameText("Winding_Willows"),
             "world": "Blunder Hills",
             "enemy": "snakeG",
             "portalRequirements": [
@@ -620,7 +620,7 @@ export const initMapRepo = () => {
         new MapBase("JungleC", <MapModel>{
             "id": 24,
             "internalName": "JungleC",
-            "name": new GameText("Vegetable Patch"),
+            "name": new GameText("Vegetable_Patch"),
             "world": "Blunder Hills",
             "enemy": "carrotO",
             "portalRequirements": [
@@ -652,7 +652,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz2", <MapModel>{
             "id": 25,
             "internalName": "Miningz2",
-            "name": new GameText("Astronomer Passageway"),
+            "name": new GameText("Astronomer_Passageway"),
             "world": "Blunder Hills",
             "enemy": "Ore3",
             "portalRequirements": [
@@ -677,7 +677,7 @@ export const initMapRepo = () => {
         new MapBase("ForestA", <MapModel>{
             "id": 26,
             "internalName": "ForestA",
-            "name": new GameText("Forest Outskirts"),
+            "name": new GameText("Forest_Outskirts"),
             "world": "Blunder Hills",
             "enemy": "goblinG",
             "portalRequirements": [
@@ -702,7 +702,7 @@ export const initMapRepo = () => {
         new MapBase("ForestB", <MapModel>{
             "id": 27,
             "internalName": "ForestB",
-            "name": new GameText("Encroaching Forest Villas"),
+            "name": new GameText("Encroaching_Forest_Villas"),
             "world": "Blunder Hills",
             "enemy": "plank",
             "portalRequirements": [
@@ -738,7 +738,7 @@ export const initMapRepo = () => {
         new MapBase("ForestC", <MapModel>{
             "id": 28,
             "internalName": "ForestC",
-            "name": new GameText("Tucked Away"),
+            "name": new GameText("Tucked_Away"),
             "world": "Blunder Hills",
             "enemy": "frogBIG",
             "portalRequirements": [
@@ -759,7 +759,7 @@ export const initMapRepo = () => {
         new MapBase("ForestBOSS", <MapModel>{
             "id": 29,
             "internalName": "ForestBOSS",
-            "name": new GameText("End Of The Road"),
+            "name": new GameText("End_Of_The_Road"),
             "world": "Blunder Hills",
             "enemy": "plank",
             "portalRequirements": [
@@ -780,7 +780,7 @@ export const initMapRepo = () => {
         new MapBase("TreeInteriorD", <MapModel>{
             "id": 30,
             "internalName": "TreeInteriorD",
-            "name": new GameText("The Roots"),
+            "name": new GameText("The_Roots"),
             "world": "Blunder Hills",
             "enemy": "acorn",
             "portalRequirements": [
@@ -801,7 +801,7 @@ export const initMapRepo = () => {
         new MapBase("TreeInteriorC", <MapModel>{
             "id": 31,
             "internalName": "TreeInteriorC",
-            "name": new GameText("Where the Branches End"),
+            "name": new GameText("Where_the_Branches_End"),
             "world": "Blunder Hills",
             "enemy": "mushW",
             "portalRequirements": [
@@ -824,7 +824,7 @@ export const initMapRepo = () => {
         new MapBase("MininggF", <MapModel>{
             "id": 32,
             "internalName": "MininggF",
-            "name": new GameText("Motherlode Pit"),
+            "name": new GameText("Motherlode_Pit"),
             "world": "Blunder Hills",
             "enemy": "Godshard",
             "portalRequirements": [
@@ -849,7 +849,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz3", <MapModel>{
             "id": 33,
             "internalName": "Miningz3",
-            "name": new GameText("Dwarven Upper Village"),
+            "name": new GameText("Dwarven_Upper_Village"),
             "world": "Blunder Hills",
             "enemy": "Ore5",
             "portalRequirements": [
@@ -874,7 +874,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz4", <MapModel>{
             "id": 34,
             "internalName": "Miningz4",
-            "name": new GameText("Dwarven Lower Village"),
+            "name": new GameText("Dwarven_Lower_Village"),
             "world": "Blunder Hills",
             "enemy": "Ore7",
             "portalRequirements": [
@@ -899,7 +899,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz5", <MapModel>{
             "id": 35,
             "internalName": "Miningz5",
-            "name": new GameText("Crimsondrop Cave"),
+            "name": new GameText("Crimsondrop_Cave"),
             "world": "Blunder Hills",
             "enemy": "Ore9",
             "portalRequirements": [
@@ -924,7 +924,7 @@ export const initMapRepo = () => {
         new MapBase("ColosseumA", <MapModel>{
             "id": 36,
             "internalName": "ColosseumA",
-            "name": new GameText("Dewdrop Colosseum"),
+            "name": new GameText("Dewdrop_Colosseum"),
             "world": "Blunder Hills",
             "enemy": "frogG",
             "portalRequirements": [
@@ -945,7 +945,7 @@ export const initMapRepo = () => {
         new MapBase("JungleGAME", <MapModel>{
             "id": 37,
             "internalName": "JungleGAME",
-            "name": new GameText("Spike Surprise"),
+            "name": new GameText("Spike_Surprise"),
             "world": "Blunder Hills",
             "enemy": "",
             "portalRequirements": [
@@ -966,7 +966,7 @@ export const initMapRepo = () => {
         new MapBase("SewerD", <MapModel>{
             "id": 38,
             "internalName": "SewerD",
-            "name": new GameText("Meel's Crypt"),
+            "name": new GameText("Meel's_Crypt"),
             "world": "Blunder Hills",
             "enemy": "poopD",
             "portalRequirements": [
@@ -987,7 +987,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsE", <MapModel>{
             "id": 39,
             "internalName": "GrasslandsE",
-            "name": new GameText("Grandfrog's Backyard"),
+            "name": new GameText("Grandfrog's_Backyard"),
             "world": "Blunder Hills",
             "enemy": "frogG",
             "portalRequirements": [
@@ -1010,7 +1010,7 @@ export const initMapRepo = () => {
         new MapBase("Dungeon1", <MapModel>{
             "id": 40,
             "internalName": "Dungeon1",
-            "name": new GameText("Grandfrog's Gazebo"),
+            "name": new GameText("Grandfrog's_Gazebo"),
             "world": "Blunder Hills",
             "enemy": "frogG",
             "portalRequirements": [
@@ -1026,7 +1026,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsF", <MapModel>{
             "id": 41,
             "internalName": "GrasslandsF",
-            "name": new GameText("Pet Park"),
+            "name": new GameText("Pet_Park"),
             "world": "Blunder Hills",
             "enemy": "",
             "portalRequirements": [
@@ -1042,7 +1042,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsG", <MapModel>{
             "id": 42,
             "internalName": "GrasslandsG",
-            "name": new GameText("Grand Owl Perch"),
+            "name": new GameText("Grand_Owl_Perch"),
             "world": "Blunder Hills",
             "enemy": "",
             "portalRequirements": [
@@ -1063,7 +1063,7 @@ export const initMapRepo = () => {
         new MapBase("GrasslandsH", <MapModel>{
             "id": 43,
             "internalName": "GrasslandsH",
-            "name": new GameText("The Royal Castle"),
+            "name": new GameText("The_Royal_Castle"),
             "world": "Blunder Hills",
             "enemy": "",
             "portalRequirements": [
@@ -1084,7 +1084,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz6", <MapModel>{
             "id": 44,
             "internalName": "Miningz6",
-            "name": new GameText("Glistening Gallows"),
+            "name": new GameText("Glistening_Gallows"),
             "world": "Blunder Hills",
             "enemy": "Ore11",
             "portalRequirements": [
@@ -1109,7 +1109,7 @@ export const initMapRepo = () => {
         new MapBase("Miningz7", <MapModel>{
             "id": 45,
             "internalName": "Miningz7",
-            "name": new GameText("Blunder Mountain Core"),
+            "name": new GameText("Blunder_Mountain_Core"),
             "world": "Blunder Hills",
             "enemy": "Ore13",
             "portalRequirements": [
@@ -1134,7 +1134,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertaTown", <MapModel>{
             "id": 50,
             "internalName": "zDesertaTown",
-            "name": new GameText("YumYum Grotto"),
+            "name": new GameText("YumYum_Grotto"),
             "world": "Yum-Yum Desert",
             "enemy": "",
             "portalRequirements": [
@@ -1177,7 +1177,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertCalmA", <MapModel>{
             "id": 51,
             "internalName": "zDesertCalmA",
-            "name": new GameText("Jar Bridge"),
+            "name": new GameText("Jar_Bridge"),
             "world": "Yum-Yum Desert",
             "enemy": "jarSand",
             "portalRequirements": [
@@ -1202,7 +1202,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertCalmB", <MapModel>{
             "id": 52,
             "internalName": "zDesertCalmB",
-            "name": new GameText("The Mimic Hole"),
+            "name": new GameText("The_Mimic_Hole"),
             "world": "Yum-Yum Desert",
             "enemy": "mimicA",
             "portalRequirements": [
@@ -1232,7 +1232,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertCalmC", <MapModel>{
             "id": 53,
             "internalName": "zDesertCalmC",
-            "name": new GameText("Dessert Dunes"),
+            "name": new GameText("Dessert_Dunes"),
             "world": "Yum-Yum Desert",
             "enemy": "crabcake",
             "portalRequirements": [
@@ -1257,7 +1257,7 @@ export const initMapRepo = () => {
         new MapBase("zFishingA", <MapModel>{
             "id": 54,
             "internalName": "zFishingA",
-            "name": new GameText("Salty Shores"),
+            "name": new GameText("Salty_Shores"),
             "world": "Yum-Yum Desert",
             "enemy": "FishSmall",
             "portalRequirements": [
@@ -1284,7 +1284,7 @@ export const initMapRepo = () => {
         new MapBase("zFishingB", <MapModel>{
             "id": 55,
             "internalName": "zFishingB",
-            "name": new GameText("Faraway Piers"),
+            "name": new GameText("Faraway_Piers"),
             "world": "Yum-Yum Desert",
             "enemy": "FishSmall",
             "portalRequirements": [
@@ -1311,7 +1311,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertMildA", <MapModel>{
             "id": 57,
             "internalName": "zDesertMildA",
-            "name": new GameText("The Grandioso Canyon"),
+            "name": new GameText("The_Grandioso_Canyon"),
             "world": "Yum-Yum Desert",
             "enemy": "coconut",
             "portalRequirements": [
@@ -1336,7 +1336,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertMildB", <MapModel>{
             "id": 58,
             "internalName": "zDesertMildB",
-            "name": new GameText("Shifty Sandbox"),
+            "name": new GameText("Shifty_Sandbox"),
             "world": "Yum-Yum Desert",
             "enemy": "sandcastle",
             "portalRequirements": [
@@ -1361,7 +1361,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertMildC", <MapModel>{
             "id": 59,
             "internalName": "zDesertMildC",
-            "name": new GameText("Pincer Plateau"),
+            "name": new GameText("Pincer_Plateau"),
             "world": "Yum-Yum Desert",
             "enemy": "pincermin",
             "portalRequirements": [
@@ -1386,7 +1386,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertMildD", <MapModel>{
             "id": 60,
             "internalName": "zDesertMildD",
-            "name": new GameText("Slamabam Straightaway"),
+            "name": new GameText("Slamabam_Straightaway"),
             "world": "Yum-Yum Desert",
             "enemy": "potato",
             "portalRequirements": [
@@ -1412,7 +1412,7 @@ export const initMapRepo = () => {
         new MapBase("zFishingC", <MapModel>{
             "id": 61,
             "internalName": "zFishingC",
-            "name": new GameText("Deepwater Docks"),
+            "name": new GameText("Deepwater_Docks"),
             "world": "Yum-Yum Desert",
             "enemy": "FishMed",
             "portalRequirements": [
@@ -1435,7 +1435,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertNightA", <MapModel>{
             "id": 62,
             "internalName": "zDesertNightA",
-            "name": new GameText("The Ring"),
+            "name": new GameText("The_Ring"),
             "world": "Yum-Yum Desert",
             "enemy": "steak",
             "portalRequirements": [
@@ -1460,7 +1460,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertNightB", <MapModel>{
             "id": 63,
             "internalName": "zDesertNightB",
-            "name": new GameText("Up Up Down Down"),
+            "name": new GameText("Up_Up_Down_Down"),
             "world": "Yum-Yum Desert",
             "enemy": "moonman",
             "portalRequirements": [
@@ -1485,7 +1485,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertNightC", <MapModel>{
             "id": 64,
             "internalName": "zDesertNightC",
-            "name": new GameText("Sands of Time"),
+            "name": new GameText("Sands_of_Time"),
             "world": "Yum-Yum Desert",
             "enemy": "sandgiant",
             "portalRequirements": [
@@ -1535,7 +1535,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertNightZboss", <MapModel>{
             "id": 66,
             "internalName": "zDesertNightZboss",
-            "name": new GameText("Efaunt's Tomb"),
+            "name": new GameText("Efaunt's_Tomb"),
             "world": "Yum-Yum Desert",
             "enemy": "snailZ",
             "portalRequirements": [
@@ -1558,7 +1558,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertCavernA", <MapModel>{
             "id": 67,
             "internalName": "zDesertCavernA",
-            "name": new GameText("Bandit Bob's Hideout"),
+            "name": new GameText("Bandit_Bob's_Hideout"),
             "world": "Yum-Yum Desert",
             "enemy": "Bug2",
             "portalRequirements": [
@@ -1583,7 +1583,7 @@ export const initMapRepo = () => {
         new MapBase("ColosseumB", <MapModel>{
             "id": 68,
             "internalName": "ColosseumB",
-            "name": new GameText("Sandstone Colosseum"),
+            "name": new GameText("Sandstone_Colosseum"),
             "world": "Yum-Yum Desert",
             "enemy": "mimicA",
             "portalRequirements": [
@@ -1604,7 +1604,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertMummy", <MapModel>{
             "id": 69,
             "internalName": "zDesertMummy",
-            "name": new GameText("Mummy Memorial"),
+            "name": new GameText("Mummy_Memorial"),
             "world": "Yum-Yum Desert",
             "enemy": "sandgiant",
             "portalRequirements": [
@@ -1625,7 +1625,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertCavernB", <MapModel>{
             "id": 70,
             "internalName": "zDesertCavernB",
-            "name": new GameText("Heaty Hole"),
+            "name": new GameText("Heaty_Hole"),
             "world": "Yum-Yum Desert",
             "enemy": "mimicA",
             "portalRequirements": [
@@ -1648,7 +1648,7 @@ export const initMapRepo = () => {
         new MapBase("Dungeon2", <MapModel>{
             "id": 71,
             "internalName": "Dungeon2",
-            "name": new GameText("Gravel Tomb"),
+            "name": new GameText("Gravel_Tomb"),
             "world": "Yum-Yum Desert",
             "enemy": "mimicA",
             "portalRequirements": [
@@ -1669,7 +1669,7 @@ export const initMapRepo = () => {
         new MapBase("zFishingD", <MapModel>{
             "id": 72,
             "internalName": "zFishingD",
-            "name": new GameText("YumYum Islands"),
+            "name": new GameText("YumYum_Islands"),
             "world": "Yum-Yum Desert",
             "enemy": "FishMed",
             "portalRequirements": [
@@ -1692,7 +1692,7 @@ export const initMapRepo = () => {
         new MapBase("zDesertCalmD", <MapModel>{
             "id": 73,
             "internalName": "zDesertCalmD",
-            "name": new GameText("The Oasis"),
+            "name": new GameText("The_Oasis"),
             "world": "Yum-Yum Desert",
             "enemy": "",
             "portalRequirements": [
@@ -1713,7 +1713,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowaTown", <MapModel>{
             "id": 100,
             "internalName": "ySnowaTown",
-            "name": new GameText("Frostbite Towndra"),
+            "name": new GameText("Frostbite_Towndra"),
             "world": "Frostbite Tundra",
             "enemy": "",
             "portalRequirements": [
@@ -1765,7 +1765,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowA1", <MapModel>{
             "id": 101,
             "internalName": "ySnowA1",
-            "name": new GameText("Steep Sheep Ledge"),
+            "name": new GameText("Steep_Sheep_Ledge"),
             "world": "Frostbite Tundra",
             "enemy": "sheep",
             "portalRequirements": [
@@ -1790,7 +1790,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowZ1", <MapModel>{
             "id": 102,
             "internalName": "ySnowZ1",
-            "name": new GameText("Trappers Folley"),
+            "name": new GameText("Trappers_Folley"),
             "world": "Frostbite Tundra",
             "enemy": "",
             "portalRequirements": [
@@ -1811,7 +1811,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowA2", <MapModel>{
             "id": 103,
             "internalName": "ySnowA2",
-            "name": new GameText("Snowfield Outskirts"),
+            "name": new GameText("Snowfield_Outskirts"),
             "world": "Frostbite Tundra",
             "enemy": "flake",
             "portalRequirements": [
@@ -1836,7 +1836,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowA3", <MapModel>{
             "id": 104,
             "internalName": "ySnowA3",
-            "name": new GameText("The Stache Split"),
+            "name": new GameText("The_Stache_Split"),
             "world": "Frostbite Tundra",
             "enemy": "stache",
             "portalRequirements": [
@@ -1866,7 +1866,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowB1", <MapModel>{
             "id": 105,
             "internalName": "ySnowB1",
-            "name": new GameText("Refrigeration Station"),
+            "name": new GameText("Refrigeration_Station"),
             "world": "Frostbite Tundra",
             "enemy": "bloque",
             "portalRequirements": [
@@ -1891,7 +1891,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowB2", <MapModel>{
             "id": 106,
             "internalName": "ySnowB2",
-            "name": new GameText("Mamooooth Mountain"),
+            "name": new GameText("Mamooooth_Mountain"),
             "world": "Frostbite Tundra",
             "enemy": "mamoth",
             "portalRequirements": [
@@ -1916,7 +1916,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowB3", <MapModel>{
             "id": 107,
             "internalName": "ySnowB3",
-            "name": new GameText("Rollin' Tundra"),
+            "name": new GameText("Rollin'_Tundra"),
             "world": "Frostbite Tundra",
             "enemy": "snowball",
             "portalRequirements": [
@@ -1941,7 +1941,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowB4", <MapModel>{
             "id": 108,
             "internalName": "ySnowB4",
-            "name": new GameText("Signature Slopes"),
+            "name": new GameText("Signature_Slopes"),
             "world": "Frostbite Tundra",
             "enemy": "penguin",
             "portalRequirements": [
@@ -1966,7 +1966,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowB5", <MapModel>{
             "id": 109,
             "internalName": "ySnowB5",
-            "name": new GameText("Thermonuclear Climb"),
+            "name": new GameText("Thermonuclear_Climb"),
             "world": "Frostbite Tundra",
             "enemy": "thermostat",
             "portalRequirements": [
@@ -1991,7 +1991,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowC1", <MapModel>{
             "id": 110,
             "internalName": "ySnowC1",
-            "name": new GameText("Waterlogged Entrance"),
+            "name": new GameText("Waterlogged_Entrance"),
             "world": "Frostbite Tundra",
             "enemy": "glass",
             "portalRequirements": [
@@ -2016,7 +2016,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowC2", <MapModel>{
             "id": 111,
             "internalName": "ySnowC2",
-            "name": new GameText("Cryo Catacombs"),
+            "name": new GameText("Cryo_Catacombs"),
             "world": "Frostbite Tundra",
             "enemy": "snakeB",
             "portalRequirements": [
@@ -2041,7 +2041,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowC3", <MapModel>{
             "id": 112,
             "internalName": "ySnowC3",
-            "name": new GameText("Overpass of Sound"),
+            "name": new GameText("Overpass_of_Sound"),
             "world": "Frostbite Tundra",
             "enemy": "speaker",
             "portalRequirements": [
@@ -2066,7 +2066,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowC4", <MapModel>{
             "id": 113,
             "internalName": "ySnowC4",
-            "name": new GameText("Crystal Basecamp"),
+            "name": new GameText("Crystal_Basecamp"),
             "world": "Frostbite Tundra",
             "enemy": "eye",
             "portalRequirements": [
@@ -2087,7 +2087,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowCBOSS", <MapModel>{
             "id": 114,
             "internalName": "ySnowCBOSS",
-            "name": new GameText("Chizoar's Cavern"),
+            "name": new GameText("Chizoar's_Cavern"),
             "world": "Frostbite Tundra",
             "enemy": "eye",
             "portalRequirements": [
@@ -2108,7 +2108,7 @@ export const initMapRepo = () => {
         new MapBase("ColosseumC", <MapModel>{
             "id": 115,
             "internalName": "ColosseumC",
-            "name": new GameText("Coldsnap Colosseum"),
+            "name": new GameText("Coldsnap_Colosseum"),
             "world": "Frostbite Tundra",
             "enemy": "flake",
             "portalRequirements": [
@@ -2129,7 +2129,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowD1", <MapModel>{
             "id": 116,
             "internalName": "ySnowD1",
-            "name": new GameText("Wam Wonderland"),
+            "name": new GameText("Wam_Wonderland"),
             "world": "Frostbite Tundra",
             "enemy": "ram",
             "portalRequirements": [
@@ -2154,7 +2154,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowD2", <MapModel>{
             "id": 117,
             "internalName": "ySnowD2",
-            "name": new GameText("Hell Hath Frozen Over"),
+            "name": new GameText("Hell_Hath_Frozen_Over"),
             "world": "Frostbite Tundra",
             "enemy": "skele2",
             "portalRequirements": [
@@ -2175,7 +2175,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowA4", <MapModel>{
             "id": 118,
             "internalName": "ySnowA4",
-            "name": new GameText("Inside the Igloo"),
+            "name": new GameText("Inside_the_Igloo"),
             "world": "Frostbite Tundra",
             "enemy": "sheep",
             "portalRequirements": [
@@ -2198,7 +2198,7 @@ export const initMapRepo = () => {
         new MapBase("Dungeon3", <MapModel>{
             "id": 119,
             "internalName": "Dungeon3",
-            "name": new GameText("Igloo's Basement"),
+            "name": new GameText("Igloo's_Basement"),
             "world": "Frostbite Tundra",
             "enemy": "sheep",
             "portalRequirements": [
@@ -2219,7 +2219,7 @@ export const initMapRepo = () => {
         new MapBase("ySnowD3", <MapModel>{
             "id": 120,
             "internalName": "ySnowD3",
-            "name": new GameText("Equinox Valley"),
+            "name": new GameText("Equinox_Valley"),
             "world": "Frostbite Tundra",
             "enemy": "ram",
             "portalRequirements": [
@@ -2240,7 +2240,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceaaTown", <MapModel>{
             "id": 150,
             "internalName": "xSpaceaaTown",
-            "name": new GameText("Outer World Town"),
+            "name": new GameText("Outer_World_Town"),
             "world": "Hyperion Nebula",
             "enemy": "",
             "portalRequirements": [
@@ -2277,7 +2277,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceA1", <MapModel>{
             "id": 151,
             "internalName": "xSpaceA1",
-            "name": new GameText("Spaceway Raceway"),
+            "name": new GameText("Spaceway_Raceway"),
             "world": "Hyperion Nebula",
             "enemy": "mushP",
             "portalRequirements": [
@@ -2302,7 +2302,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceA2", <MapModel>{
             "id": 152,
             "internalName": "xSpaceA2",
-            "name": new GameText("TV Outpost"),
+            "name": new GameText("TV_Outpost"),
             "world": "Hyperion Nebula",
             "enemy": "w4a2",
             "portalRequirements": [
@@ -2327,7 +2327,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceA3", <MapModel>{
             "id": 153,
             "internalName": "xSpaceA3",
-            "name": new GameText("Donut Drive-In"),
+            "name": new GameText("Donut_Drive-In"),
             "world": "Hyperion Nebula",
             "enemy": "w4a3",
             "portalRequirements": [
@@ -2352,7 +2352,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceA4", <MapModel>{
             "id": 154,
             "internalName": "xSpaceA4",
-            "name": new GameText("Outskirts of Fallstar Isle"),
+            "name": new GameText("Outskirts_of_Fallstar_Isle"),
             "world": "Hyperion Nebula",
             "enemy": "demonP",
             "portalRequirements": [
@@ -2377,7 +2377,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceB1", <MapModel>{
             "id": 155,
             "internalName": "xSpaceB1",
-            "name": new GameText("Mountainous Deugh"),
+            "name": new GameText("Mountainous_Deugh"),
             "world": "Hyperion Nebula",
             "enemy": "w4b2",
             "portalRequirements": [
@@ -2402,7 +2402,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceB2", <MapModel>{
             "id": 156,
             "internalName": "xSpaceB2",
-            "name": new GameText("Wurm Highway"),
+            "name": new GameText("Wurm_Highway"),
             "world": "Hyperion Nebula",
             "enemy": "w4b1",
             "portalRequirements": [
@@ -2427,7 +2427,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceB3", <MapModel>{
             "id": 157,
             "internalName": "xSpaceB3",
-            "name": new GameText("Jelly Cube Bridge"),
+            "name": new GameText("Jelly_Cube_Bridge"),
             "world": "Hyperion Nebula",
             "enemy": "w4b3",
             "portalRequirements": [
@@ -2452,7 +2452,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceB4", <MapModel>{
             "id": 158,
             "internalName": "xSpaceB4",
-            "name": new GameText("Cocoa Tunnel"),
+            "name": new GameText("Cocoa_Tunnel"),
             "world": "Hyperion Nebula",
             "enemy": "w4b4",
             "portalRequirements": [
@@ -2477,7 +2477,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceB5", <MapModel>{
             "id": 159,
             "internalName": "xSpaceB5",
-            "name": new GameText("Standstill Plains"),
+            "name": new GameText("Standstill_Plains"),
             "world": "Hyperion Nebula",
             "enemy": "w4b5",
             "portalRequirements": [
@@ -2502,7 +2502,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceC1", <MapModel>{
             "id": 160,
             "internalName": "xSpaceC1",
-            "name": new GameText("Shelled Shores"),
+            "name": new GameText("Shelled_Shores"),
             "world": "Hyperion Nebula",
             "enemy": "w4c1",
             "portalRequirements": [
@@ -2527,7 +2527,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceC2", <MapModel>{
             "id": 161,
             "internalName": "xSpaceC2",
-            "name": new GameText("The Untraveled Octopath"),
+            "name": new GameText("The_Untraveled_Octopath"),
             "world": "Hyperion Nebula",
             "enemy": "w4c2",
             "portalRequirements": [
@@ -2552,7 +2552,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceC3", <MapModel>{
             "id": 162,
             "internalName": "xSpaceC3",
-            "name": new GameText("Flamboyant Bayou"),
+            "name": new GameText("Flamboyant_Bayou"),
             "world": "Hyperion Nebula",
             "enemy": "w4c3",
             "portalRequirements": [
@@ -2577,7 +2577,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceC4", <MapModel>{
             "id": 163,
             "internalName": "xSpaceC4",
-            "name": new GameText("Enclave of Eyes"),
+            "name": new GameText("Enclave_of_Eyes"),
             "world": "Hyperion Nebula",
             "enemy": "w4c4",
             "portalRequirements": [
@@ -2598,7 +2598,7 @@ export const initMapRepo = () => {
         new MapBase("ColosseumD", <MapModel>{
             "id": 164,
             "internalName": "ColosseumD",
-            "name": new GameText("Astro Colosseum"),
+            "name": new GameText("Astro_Colosseum"),
             "world": "Hyperion Nebula",
             "enemy": "mushP",
             "portalRequirements": [
@@ -2619,7 +2619,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceCBOSS", <MapModel>{
             "id": 165,
             "internalName": "xSpaceCBOSS",
-            "name": new GameText("Enclave a la Troll"),
+            "name": new GameText("Enclave_a_la_Troll"),
             "world": "Hyperion Nebula",
             "enemy": "w4c4",
             "portalRequirements": [
@@ -2640,7 +2640,7 @@ export const initMapRepo = () => {
         new MapBase("xSpaceRift", <MapModel>{
             "id": 166,
             "internalName": "xSpaceRift",
-            "name": new GameText("The Rift"),
+            "name": new GameText("The_Rift"),
             "world": "Hyperion Nebula",
             "enemy": "riftAll",
             "portalRequirements": [
@@ -2661,7 +2661,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaaTown", <MapModel>{
             "id": 200,
             "internalName": "wLavaaTown",
-            "name": new GameText("Magma Rivertown"),
+            "name": new GameText("Magma_Rivertown"),
             "world": "Smolderin' Plateau",
             "enemy": "",
             "portalRequirements": [
@@ -2697,7 +2697,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaA1", <MapModel>{
             "id": 201,
             "internalName": "wLavaA1",
-            "name": new GameText("Naut Sake Perimeter"),
+            "name": new GameText("Naut_Sake_Perimeter"),
             "world": "Smolderin' Plateau",
             "enemy": "w5a1",
             "portalRequirements": [
@@ -2722,7 +2722,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaA2", <MapModel>{
             "id": 202,
             "internalName": "wLavaA2",
-            "name": new GameText("Niagrilled Falls"),
+            "name": new GameText("Niagrilled_Falls"),
             "world": "Smolderin' Plateau",
             "enemy": "w5a2",
             "portalRequirements": [
@@ -2747,7 +2747,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaA3", <MapModel>{
             "id": 203,
             "internalName": "wLavaA3",
-            "name": new GameText("The Killer Roundabout"),
+            "name": new GameText("The_Killer_Roundabout"),
             "world": "Smolderin' Plateau",
             "enemy": "w5a3",
             "portalRequirements": [
@@ -2776,7 +2776,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaA4", <MapModel>{
             "id": 204,
             "internalName": "wLavaA4",
-            "name": new GameText("Cracker Jack Lake"),
+            "name": new GameText("Cracker_Jack_Lake"),
             "world": "Smolderin' Plateau",
             "enemy": "w5a4",
             "portalRequirements": [
@@ -2801,7 +2801,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaA5", <MapModel>{
             "id": 205,
             "internalName": "wLavaA5",
-            "name": new GameText("The Great Molehill"),
+            "name": new GameText("The_Great_Molehill"),
             "world": "Smolderin' Plateau",
             "enemy": "w5a5",
             "portalRequirements": [
@@ -2826,7 +2826,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaB1", <MapModel>{
             "id": 206,
             "internalName": "wLavaB1",
-            "name": new GameText("Erruption River"),
+            "name": new GameText("Erruption_River"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b1",
             "portalRequirements": [
@@ -2851,7 +2851,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaB2", <MapModel>{
             "id": 207,
             "internalName": "wLavaB2",
-            "name": new GameText("Mount Doomish"),
+            "name": new GameText("Mount_Doomish"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b2",
             "portalRequirements": [
@@ -2876,7 +2876,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaB3", <MapModel>{
             "id": 208,
             "internalName": "wLavaB3",
-            "name": new GameText("OJ Bay"),
+            "name": new GameText("OJ_Bay"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b3",
             "portalRequirements": [
@@ -2901,7 +2901,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaB4", <MapModel>{
             "id": 209,
             "internalName": "wLavaB4",
-            "name": new GameText("Lampar Lake"),
+            "name": new GameText("Lampar_Lake"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b4",
             "portalRequirements": [
@@ -2926,7 +2926,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaB5", <MapModel>{
             "id": 210,
             "internalName": "wLavaB5",
-            "name": new GameText("Spitfire River"),
+            "name": new GameText("Spitfire_River"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b5",
             "portalRequirements": [
@@ -2951,7 +2951,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaB6", <MapModel>{
             "id": 211,
             "internalName": "wLavaB6",
-            "name": new GameText("Miner Mole Outskirts"),
+            "name": new GameText("Miner_Mole_Outskirts"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b6",
             "portalRequirements": [
@@ -2976,7 +2976,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaC1", <MapModel>{
             "id": 212,
             "internalName": "wLavaC1",
-            "name": new GameText("Crawly Catacombs"),
+            "name": new GameText("Crawly_Catacombs"),
             "world": "Smolderin' Plateau",
             "enemy": "w5c1",
             "portalRequirements": [
@@ -3001,7 +3001,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaC2", <MapModel>{
             "id": 213,
             "internalName": "wLavaC2",
-            "name": new GameText("The Worm Nest"),
+            "name": new GameText("The_Worm_Nest"),
             "world": "Smolderin' Plateau",
             "enemy": "w5c2",
             "portalRequirements": [
@@ -3022,7 +3022,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaCBOSS", <MapModel>{
             "id": 214,
             "internalName": "wLavaCBOSS",
-            "name": new GameText("KattleKruk's Volcano"),
+            "name": new GameText("KattleKruk's_Volcano"),
             "world": "Smolderin' Plateau",
             "enemy": "w5b6",
             "portalRequirements": [
@@ -3043,7 +3043,7 @@ export const initMapRepo = () => {
         new MapBase("ColosseumE", <MapModel>{
             "id": 215,
             "internalName": "ColosseumE",
-            "name": new GameText("Molten Colosseum"),
+            "name": new GameText("Molten_Colosseum"),
             "world": "Smolderin' Plateau",
             "enemy": "w5a2",
             "portalRequirements": [
@@ -3064,7 +3064,7 @@ export const initMapRepo = () => {
         new MapBase("wLavaAhole", <MapModel>{
             "id": 216,
             "internalName": "wLavaAhole",
-            "name": new GameText("The Hole"),
+            "name": new GameText("The_Hole"),
             "world": "Smolderin' Plateau",
             "enemy": "",
             "portalRequirements": [
@@ -3085,7 +3085,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritaTown", <MapModel>{
             "id": 250,
             "internalName": "vSpiritaTown",
-            "name": new GameText("Spirit Village"),
+            "name": new GameText("Spirit_Village"),
             "world": "Spirited Valley",
             "enemy": "",
             "portalRequirements": [
@@ -3121,7 +3121,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritA1", <MapModel>{
             "id": 251,
             "internalName": "vSpiritA1",
-            "name": new GameText("Gooble Goop Creek"),
+            "name": new GameText("Gooble_Goop_Creek"),
             "world": "Spirited Valley",
             "enemy": "w6a1",
             "portalRequirements": [
@@ -3146,7 +3146,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritA2", <MapModel>{
             "id": 252,
             "internalName": "vSpiritA2",
-            "name": new GameText("Picnic Bridgeways"),
+            "name": new GameText("Picnic_Bridgeways"),
             "world": "Spirited Valley",
             "enemy": "w6a2",
             "portalRequirements": [
@@ -3171,7 +3171,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritA3", <MapModel>{
             "id": 253,
             "internalName": "vSpiritA3",
-            "name": new GameText("Irrigation Station"),
+            "name": new GameText("Irrigation_Station"),
             "world": "Spirited Valley",
             "enemy": "w6a3",
             "portalRequirements": [
@@ -3196,7 +3196,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritA4", <MapModel>{
             "id": 254,
             "internalName": "vSpiritA4",
-            "name": new GameText("Troll Playground"),
+            "name": new GameText("Troll_Playground"),
             "world": "Spirited Valley",
             "enemy": "w6a4",
             "portalRequirements": [
@@ -3221,7 +3221,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritA5", <MapModel>{
             "id": 255,
             "internalName": "vSpiritA5",
-            "name": new GameText("Edge of the Valley"),
+            "name": new GameText("Edge_of_the_Valley"),
             "world": "Spirited Valley",
             "enemy": "w6a5",
             "portalRequirements": [
@@ -3246,7 +3246,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritB1", <MapModel>{
             "id": 256,
             "internalName": "vSpiritB1",
-            "name": new GameText("Bamboo Laboredge"),
+            "name": new GameText("Bamboo_Laboredge"),
             "world": "Spirited Valley",
             "enemy": "w6b1",
             "portalRequirements": [
@@ -3271,7 +3271,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritB2", <MapModel>{
             "id": 257,
             "internalName": "vSpiritB2",
-            "name": new GameText("Lightway Path"),
+            "name": new GameText("Lightway_Path"),
             "world": "Spirited Valley",
             "enemy": "w6b2",
             "portalRequirements": [
@@ -3296,7 +3296,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritB3", <MapModel>{
             "id": 258,
             "internalName": "vSpiritB3",
-            "name": new GameText("Troll Broodnest"),
+            "name": new GameText("Troll_Broodnest"),
             "world": "Spirited Valley",
             "enemy": "w6b3",
             "portalRequirements": [
@@ -3321,7 +3321,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritB4", <MapModel>{
             "id": 259,
             "internalName": "vSpiritB4",
-            "name": new GameText("Above the Clouds"),
+            "name": new GameText("Above_the_Clouds"),
             "world": "Spirited Valley",
             "enemy": "w6b4",
             "portalRequirements": [
@@ -3346,7 +3346,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritC1", <MapModel>{
             "id": 260,
             "internalName": "vSpiritC1",
-            "name": new GameText("Sleepy Skyline"),
+            "name": new GameText("Sleepy_Skyline"),
             "world": "Spirited Valley",
             "enemy": "w6c1",
             "portalRequirements": [
@@ -3371,7 +3371,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritC2", <MapModel>{
             "id": 261,
             "internalName": "vSpiritC2",
-            "name": new GameText("Dozey Dogpark"),
+            "name": new GameText("Dozey_Dogpark"),
             "world": "Spirited Valley",
             "enemy": "w6c2",
             "portalRequirements": [
@@ -3396,7 +3396,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritD1", <MapModel>{
             "id": 262,
             "internalName": "vSpiritD1",
-            "name": new GameText("Yolkrock Basin"),
+            "name": new GameText("Yolkrock_Basin"),
             "world": "Spirited Valley",
             "enemy": "w6d1",
             "portalRequirements": [
@@ -3421,7 +3421,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritD2", <MapModel>{
             "id": 263,
             "internalName": "vSpiritD2",
-            "name": new GameText("Chieftain Stairway"),
+            "name": new GameText("Chieftain_Stairway"),
             "world": "Spirited Valley",
             "enemy": "w6d2",
             "portalRequirements": [
@@ -3446,7 +3446,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritD3", <MapModel>{
             "id": 264,
             "internalName": "vSpiritD3",
-            "name": new GameText("Emperor's Castle Doorstep"),
+            "name": new GameText("Emperor's_Castle_Doorstep"),
             "world": "Spirited Valley",
             "enemy": "w6d3",
             "portalRequirements": [
@@ -3467,7 +3467,7 @@ export const initMapRepo = () => {
         new MapBase("ColosseumF", <MapModel>{
             "id": 265,
             "internalName": "ColosseumF",
-            "name": new GameText("Whimsical Colosseum"),
+            "name": new GameText("Whimsical_Colosseum"),
             "world": "Spirited Valley",
             "enemy": "w6a2",
             "portalRequirements": [
@@ -3488,7 +3488,7 @@ export const initMapRepo = () => {
         new MapBase("vSpiritCBOSS", <MapModel>{
             "id": 266,
             "internalName": "vSpiritCBOSS",
-            "name": new GameText("Emperor's Castle"),
+            "name": new GameText("Emperor's_Castle"),
             "world": "Spirited Valley",
             "enemy": "w6d3",
             "portalRequirements": [
@@ -3509,7 +3509,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaaTown", <MapModel>{
             "id": 300,
             "internalName": "uAquaaTown",
-            "name": new GameText("Shimmerfin Grove"),
+            "name": new GameText("Shimmerfin_Grove"),
             "world": "Shimmerfin Deep",
             "enemy": "",
             "portalRequirements": [
@@ -3547,7 +3547,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA1", <MapModel>{
             "id": 301,
             "internalName": "uAquaA1",
-            "name": new GameText("Refraction Bend"),
+            "name": new GameText("Refraction_Bend"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a1",
             "portalRequirements": [
@@ -3572,7 +3572,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA2", <MapModel>{
             "id": 302,
             "internalName": "uAquaA2",
-            "name": new GameText("Doodle Reef"),
+            "name": new GameText("Doodle_Reef"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a2",
             "portalRequirements": [
@@ -3597,7 +3597,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA3", <MapModel>{
             "id": 303,
             "internalName": "uAquaA3",
-            "name": new GameText("Seaweed Street"),
+            "name": new GameText("Seaweed_Street"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a3",
             "portalRequirements": [
@@ -3627,7 +3627,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA4", <MapModel>{
             "id": 304,
             "internalName": "uAquaA4",
-            "name": new GameText("Barnacle Curb"),
+            "name": new GameText("Barnacle_Curb"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a4",
             "portalRequirements": [
@@ -3652,7 +3652,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA5", <MapModel>{
             "id": 305,
             "internalName": "uAquaA5",
-            "name": new GameText("Balloon Bay"),
+            "name": new GameText("Balloon_Bay"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a5",
             "portalRequirements": [
@@ -3682,7 +3682,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA6", <MapModel>{
             "id": 306,
             "internalName": "uAquaA6",
-            "name": new GameText("The Clamworks"),
+            "name": new GameText("The_Clamworks"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a6",
             "portalRequirements": [
@@ -3703,7 +3703,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA7", <MapModel>{
             "id": 307,
             "internalName": "uAquaA7",
-            "name": new GameText("Plastic Basin"),
+            "name": new GameText("Plastic_Basin"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a7",
             "portalRequirements": [
@@ -3733,7 +3733,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA8", <MapModel>{
             "id": 308,
             "internalName": "uAquaA8",
-            "name": new GameText("Puffpuff Overpass"),
+            "name": new GameText("Puffpuff_Overpass"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a8",
             "portalRequirements": [
@@ -3758,7 +3758,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA9", <MapModel>{
             "id": 309,
             "internalName": "uAquaA9",
-            "name": new GameText("Pinpoint Summit"),
+            "name": new GameText("Pinpoint_Summit"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a9",
             "portalRequirements": [
@@ -3779,7 +3779,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA10", <MapModel>{
             "id": 310,
             "internalName": "uAquaA10",
-            "name": new GameText("Middle of Nowhere"),
+            "name": new GameText("Middle_of_Nowhere"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a10",
             "portalRequirements": [
@@ -3809,7 +3809,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA11", <MapModel>{
             "id": 311,
             "internalName": "uAquaA11",
-            "name": new GameText("Coralcave Outskirts"),
+            "name": new GameText("Coralcave_Outskirts"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a11",
             "portalRequirements": [
@@ -3834,7 +3834,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaA12", <MapModel>{
             "id": 312,
             "internalName": "uAquaA12",
-            "name": new GameText("Coralcave Perimeter"),
+            "name": new GameText("Coralcave_Perimeter"),
             "world": "Shimmerfin Deep",
             "enemy": "w7a12",
             "portalRequirements": [
@@ -3897,7 +3897,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB1", <MapModel>{
             "id": 315,
             "internalName": "uAquaB1",
-            "name": new GameText("Deep End of the Koipond"),
+            "name": new GameText("Deep_End_of_the_Koipond"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b1",
             "portalRequirements": [
@@ -3947,7 +3947,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB3", <MapModel>{
             "id": 317,
             "internalName": "uAquaB3",
-            "name": new GameText("Pirate Upper Deck"),
+            "name": new GameText("Pirate_Upper_Deck"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b3",
             "portalRequirements": [
@@ -3977,7 +3977,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB4", <MapModel>{
             "id": 318,
             "internalName": "uAquaB4",
-            "name": new GameText("Sushi Perimeter"),
+            "name": new GameText("Sushi_Perimeter"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b4",
             "portalRequirements": [
@@ -4004,7 +4004,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB5", <MapModel>{
             "id": 319,
             "internalName": "uAquaB5",
-            "name": new GameText("Jellofish Fields"),
+            "name": new GameText("Jellofish_Fields"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b5",
             "portalRequirements": [
@@ -4029,7 +4029,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB6", <MapModel>{
             "id": 320,
             "internalName": "uAquaB6",
-            "name": new GameText("Where the Kelp Meets Trench"),
+            "name": new GameText("Where_the_Kelp_Meets_Trench"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b6",
             "portalRequirements": [
@@ -4054,7 +4054,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB7", <MapModel>{
             "id": 321,
             "internalName": "uAquaB7",
-            "name": new GameText("Trench Precipice"),
+            "name": new GameText("Trench_Precipice"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b7",
             "portalRequirements": [
@@ -4079,7 +4079,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB8", <MapModel>{
             "id": 322,
             "internalName": "uAquaB8",
-            "name": new GameText("The Glowing Underbelly"),
+            "name": new GameText("The_Glowing_Underbelly"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b8",
             "portalRequirements": [
@@ -4104,7 +4104,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB9", <MapModel>{
             "id": 323,
             "internalName": "uAquaB9",
-            "name": new GameText("Ancient Fissure"),
+            "name": new GameText("Ancient_Fissure"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b9",
             "portalRequirements": [
@@ -4129,7 +4129,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB10", <MapModel>{
             "id": 324,
             "internalName": "uAquaB10",
-            "name": new GameText("Molten Edge"),
+            "name": new GameText("Molten_Edge"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b10",
             "portalRequirements": [
@@ -4154,7 +4154,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB11", <MapModel>{
             "id": 325,
             "internalName": "uAquaB11",
-            "name": new GameText("Pirate Mess Hall"),
+            "name": new GameText("Pirate_Mess_Hall"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b11",
             "portalRequirements": [
@@ -4179,7 +4179,7 @@ export const initMapRepo = () => {
         new MapBase("uAquaB12", <MapModel>{
             "id": 326,
             "internalName": "uAquaB12",
-            "name": new GameText("Dreadnaught Chamber"),
+            "name": new GameText("Dreadnaught_Chamber"),
             "world": "Shimmerfin Deep",
             "enemy": "w7b12",
             "portalRequirements": [

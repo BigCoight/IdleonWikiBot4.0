@@ -17,12 +17,12 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem2",
-                    "itemName": new GameText("Funky Hat"),
+                    "itemName": new GameText("Funky_Hat"),
                     "chance": 0.001
                 },
                 {
                     "item": "NjItem0",
-                    "itemName": new GameText("Straw Hat"),
+                    "itemName": new GameText("Straw_Hat"),
                     "chance": 0.1
                 }
             ],
@@ -38,32 +38,32 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem0",
-                    "itemName": new GameText("Straw Hat"),
+                    "itemName": new GameText("Straw_Hat"),
                     "chance": 0.05
                 },
                 {
                     "item": "NjTr0",
-                    "itemName": new GameText("Ninja Log"),
+                    "itemName": new GameText("Ninja_Log"),
                     "chance": 0.2
                 },
                 {
                     "item": "NjTr8",
-                    "itemName": new GameText("Smoke Bomb"),
+                    "itemName": new GameText("Smoke_Bomb"),
                     "chance": 0.3
                 },
                 {
                     "item": "NjItem1",
-                    "itemName": new GameText("Wig Bandana"),
+                    "itemName": new GameText("Wig_Bandana"),
                     "chance": 0.05
                 },
                 {
                     "item": "NjItem14",
-                    "itemName": new GameText("Charcoal Hat"),
+                    "itemName": new GameText("Charcoal_Hat"),
                     "chance": 0.03
                 },
                 {
                     "item": "NjWep0",
-                    "itemName": new GameText("Wood Nunchaku"),
+                    "itemName": new GameText("Wood_Nunchaku"),
                     "chance": 0.15
                 }
             ],
@@ -79,17 +79,17 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem5",
-                    "itemName": new GameText("Gilded Headband"),
+                    "itemName": new GameText("Gilded_Headband"),
                     "chance": 0.04
                 },
                 {
                     "item": "NjTr15",
-                    "itemName": new GameText("Goodie Bag"),
+                    "itemName": new GameText("Goodie_Bag"),
                     "chance": 0.15
                 },
                 {
                     "item": "NjTr13",
-                    "itemName": new GameText("Blue Belt"),
+                    "itemName": new GameText("Blue_Belt"),
                     "chance": 0.17
                 },
                 {
@@ -99,7 +99,7 @@ export const initSneakingFloorRepo = () => {
                 },
                 {
                     "item": "NjWep1",
-                    "itemName": new GameText("Basic Kunai"),
+                    "itemName": new GameText("Basic_Kunai"),
                     "chance": 0.15
                 }
             ],
@@ -115,27 +115,27 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem3",
-                    "itemName": new GameText("Reinforced Headband"),
+                    "itemName": new GameText("Reinforced_Headband"),
                     "chance": 0.02
                 },
                 {
                     "item": "NjItem11",
-                    "itemName": new GameText("Guardian Mane"),
+                    "itemName": new GameText("Guardian_Mane"),
                     "chance": 0.04
                 },
                 {
                     "item": "NjTr7",
-                    "itemName": new GameText("Scroll of Power"),
+                    "itemName": new GameText("Scroll_of_Power"),
                     "chance": 0.17
                 },
                 {
                     "item": "NjTr9",
-                    "itemName": new GameText("Gold Coin"),
+                    "itemName": new GameText("Gold_Coin"),
                     "chance": 0.2
                 },
                 {
                     "item": "NjWep5",
-                    "itemName": new GameText("Bamboo Nunchaku"),
+                    "itemName": new GameText("Bamboo_Nunchaku"),
                     "chance": 0.15
                 }
             ],
@@ -151,27 +151,27 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem9",
-                    "itemName": new GameText("Spirited Mane"),
+                    "itemName": new GameText("Spirited_Mane"),
                     "chance": 0.03
                 },
                 {
                     "item": "NjItem10",
-                    "itemName": new GameText("Fiery Mane"),
+                    "itemName": new GameText("Fiery_Mane"),
                     "chance": 0.01
                 },
                 {
                     "item": "NjTr10",
-                    "itemName": new GameText("Gold Eye"),
+                    "itemName": new GameText("Gold_Eye"),
                     "chance": 0.17
                 },
                 {
                     "item": "NjTr4",
-                    "itemName": new GameText("Silk Veil"),
+                    "itemName": new GameText("Silk_Veil"),
                     "chance": 0.2
                 },
                 {
                     "item": "NjWep2",
-                    "itemName": new GameText("Jagged Kunai"),
+                    "itemName": new GameText("Jagged_Kunai"),
                     "chance": 0.15
                 }
             ],
@@ -187,22 +187,22 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem12",
-                    "itemName": new GameText("Fanned Blossomage"),
+                    "itemName": new GameText("Fanned_Blossomage"),
                     "chance": 0.04
                 },
                 {
                     "item": "NjTr14",
-                    "itemName": new GameText("Green Belt"),
+                    "itemName": new GameText("Green_Belt"),
                     "chance": 0.17
                 },
                 {
                     "item": "NjTr11",
-                    "itemName": new GameText("Gold Coupon"),
+                    "itemName": new GameText("Gold_Coupon"),
                     "chance": 0.2
                 },
                 {
                     "item": "NjWep6",
-                    "itemName": new GameText("Charcoal Nunchaku"),
+                    "itemName": new GameText("Charcoal_Nunchaku"),
                     "chance": 0.15
                 }
             ],
@@ -218,22 +218,22 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem4",
-                    "itemName": new GameText("Shogun Helmet"),
+                    "itemName": new GameText("Shogun_Helmet"),
                     "chance": 0.03
                 },
                 {
                     "item": "NjTr18",
-                    "itemName": new GameText("Gold Dagger"),
+                    "itemName": new GameText("Gold_Dagger"),
                     "chance": 0.17
                 },
                 {
                     "item": "NjTr1",
-                    "itemName": new GameText("Taunting Mark"),
+                    "itemName": new GameText("Taunting_Mark"),
                     "chance": 0.2
                 },
                 {
                     "item": "NjWep3",
-                    "itemName": new GameText("Serrated Kunai"),
+                    "itemName": new GameText("Serrated_Kunai"),
                     "chance": 0.15
                 }
             ],
@@ -249,27 +249,27 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem13",
-                    "itemName": new GameText("Dainty Brim"),
+                    "itemName": new GameText("Dainty_Brim"),
                     "chance": 0.02
                 },
                 {
                     "item": "NjTr2",
-                    "itemName": new GameText("Yellow Belt"),
+                    "itemName": new GameText("Yellow_Belt"),
                     "chance": 0.17
                 },
                 {
                     "item": "NjGl0",
-                    "itemName": new GameText("Leather Gloves"),
+                    "itemName": new GameText("Leather_Gloves"),
                     "chance": 0.08
                 },
                 {
                     "item": "NjTr6",
-                    "itemName": new GameText("Shiny Smoke"),
+                    "itemName": new GameText("Shiny_Smoke"),
                     "chance": 0.2
                 },
                 {
                     "item": "NjWep7",
-                    "itemName": new GameText("Ignited Nunchaku"),
+                    "itemName": new GameText("Ignited_Nunchaku"),
                     "chance": 0.15
                 }
             ],
@@ -285,22 +285,22 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem6",
-                    "itemName": new GameText("Bamboo Hat"),
+                    "itemName": new GameText("Bamboo_Hat"),
                     "chance": 0.005
                 },
                 {
                     "item": "NjTr12",
-                    "itemName": new GameText("Gold Scroll"),
+                    "itemName": new GameText("Gold_Scroll"),
                     "chance": 0.17
                 },
                 {
                     "item": "NjTr16",
-                    "itemName": new GameText("Lotus Flower"),
+                    "itemName": new GameText("Lotus_Flower"),
                     "chance": 0.23
                 },
                 {
                     "item": "NjWep4",
-                    "itemName": new GameText("Damascus Kunai"),
+                    "itemName": new GameText("Damascus_Kunai"),
                     "chance": 0.15
                 }
             ],
@@ -316,12 +316,12 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem7",
-                    "itemName": new GameText("Festive Beast Mask"),
+                    "itemName": new GameText("Festive_Beast_Mask"),
                     "chance": 0.001
                 },
                 {
                     "item": "NjGl1",
-                    "itemName": new GameText("Chainmail Gloves"),
+                    "itemName": new GameText("Chainmail_Gloves"),
                     "chance": 0.05
                 },
                 {
@@ -331,7 +331,7 @@ export const initSneakingFloorRepo = () => {
                 },
                 {
                     "item": "NjWep8",
-                    "itemName": new GameText("Spiral Nunchaku"),
+                    "itemName": new GameText("Spiral_Nunchaku"),
                     "chance": 0.15
                 }
             ],
@@ -347,7 +347,7 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem8",
-                    "itemName": new GameText("Heiress Headdress"),
+                    "itemName": new GameText("Heiress_Headdress"),
                     "chance": 0.0005
                 },
                 {
@@ -357,7 +357,7 @@ export const initSneakingFloorRepo = () => {
                 },
                 {
                     "item": "NjTr3",
-                    "itemName": new GameText("Strange Comb"),
+                    "itemName": new GameText("Strange_Comb"),
                     "chance": 0.2
                 }
             ],
@@ -373,12 +373,12 @@ export const initSneakingFloorRepo = () => {
             "loot": [
                 {
                     "item": "NjItem2",
-                    "itemName": new GameText("Funky Hat"),
+                    "itemName": new GameText("Funky_Hat"),
                     "chance": 0.0001
                 },
                 {
                     "item": "NjTr19",
-                    "itemName": new GameText("Black Belt"),
+                    "itemName": new GameText("Black_Belt"),
                     "chance": 0.2
                 }
             ],

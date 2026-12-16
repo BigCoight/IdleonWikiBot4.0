@@ -1,13 +1,13 @@
 import { GameText } from '../model/gameText';
-import { OreMuncherNamedModel } from '../model/oreMuncherNamedModel';
+import { OreMuncherRepoRowModel } from '../model/oreMuncherRepoRowModel';
 
-export class OreMuncherNamedBase { constructor(public index: number, public data: OreMuncherNamedModel) { } }
+export class OreMuncherRepoRowBase { constructor(public index: number, public data: OreMuncherRepoRowModel) { } }
 
 
 
 export const initOreMuncherFirstRepo = () => {
     return [    
-        new OreMuncherNamedBase(0, <OreMuncherNamedModel>{
+        new OreMuncherRepoRowBase(0, <OreMuncherRepoRowModel>{
             "muncher": 0,
             "name": new GameText("Sparkie")
         })    

@@ -1,0 +1,82 @@
+{
+  "1": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "2": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [1],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "3": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [2],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "4": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [3],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "5": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [4],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "6": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [5],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "7": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [6],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "8": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [7],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "9": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [8],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  "10": {
+    "fact": "orblet_market_rules",
+    "rule": "OrbletMarketCost",
+    "arguments": [9],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+}

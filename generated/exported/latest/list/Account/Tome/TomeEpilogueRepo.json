@@ -1,0 +1,92 @@
+[
+  {
+    "index": 0,
+    "bonus": "}x Bones",
+    "bonusMax": 420,
+    "tomeScoreThreshold": 7000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 1,
+    "bonus": "}x Villager EXP",
+    "bonusMax": 150,
+    "tomeScoreThreshold": 1000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 2,
+    "bonus": "}x Dust",
+    "bonusMax": 750,
+    "tomeScoreThreshold": 6000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 3,
+    "bonus": "}x Artifact Find",
+    "bonusMax": 100,
+    "tomeScoreThreshold": 3000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 4,
+    "bonus": "}x Amber",
+    "bonusMax": 400,
+    "tomeScoreThreshold": 15000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 5,
+    "bonus": "+{% Palette Luck",
+    "bonusMax": 200,
+    "tomeScoreThreshold": 12000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 6,
+    "bonus": "}x Tachyon",
+    "bonusMax": 600,
+    "tomeScoreThreshold": 5000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 7,
+    "bonus": "+{% Research XP",
+    "bonusMax": 20,
+    "tomeScoreThreshold": 16000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 8,
+    "bonus": "}x Equinox",
+    "bonusMax": 220,
+    "tomeScoreThreshold": 5000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  },
+  {
+    "index": 9,
+    "bonus": "+{% W7 Skill 3",
+    "bonusMax": 100,
+    "tomeScoreThreshold": 17000,
+    "step": 100,
+    "power": 0.7,
+    "half": 25
+  }
+]

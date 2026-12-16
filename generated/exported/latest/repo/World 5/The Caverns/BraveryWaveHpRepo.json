@@ -1,0 +1,11 @@
+{
+  "Bravery_MonsterHP": {
+    "fact": "cavern_rules",
+    "rule": "Bravery_MonsterHP",
+    "arguments": [],
+    "slotAttribute": "",
+    "slotPath": [],
+    "input": "wave",
+    "shown": "round"
+  }
+}

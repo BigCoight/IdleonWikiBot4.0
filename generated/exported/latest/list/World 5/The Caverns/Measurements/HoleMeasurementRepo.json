@@ -13,7 +13,6 @@
     "index": 0,
     "description": "+{% VILLAGER EXP GAIN",
     "statIndex": 3,
-    "stat": "TOME SCORE",
     "costResource": 3,
     "baseBonus": 45,
     "approachesCap": true
@@ -23,7 +22,6 @@
     "index": 1,
     "description": "+{% BRAVERY SWORD MAX DMG",
     "statIndex": 4,
-    "stat": "ALL SKILL LV",
     "costResource": 10,
     "baseBonus": 2,
     "approachesCap": false
@@ -33,7 +31,6 @@
     "index": 2,
     "description": "+{% BELL RING 访 PING RATE",
     "statIndex": 6,
-    "stat": "DEATHNOTE PTS",
     "costResource": 4,
     "baseBonus": 10,
     "approachesCap": false
@@ -43,7 +40,6 @@
     "index": 3,
     "description": "+{% HARP NOTE GAIN",
     "statIndex": 8,
-    "stat": "SLAB ITEMS",
     "costResource": 12,
     "baseBonus": 6,
     "approachesCap": false
@@ -62,7 +58,6 @@
     "index": 4,
     "description": "+{% DAILY LAMP WISHES",
     "statIndex": 1,
-    "stat": "CROPS FOUND",
     "costResource": 14,
     "baseBonus": 80,
     "approachesCap": true
@@ -72,7 +67,6 @@
     "index": 5,
     "description": "+{% BUCKET FILL RATE",
     "statIndex": 7,
-    "stat": "HIGHEST DMG",
     "costResource": 5,
     "baseBonus": 11,
     "approachesCap": false
@@ -82,7 +76,6 @@
     "index": 6,
     "description": "+{% HARP STRING EXP",
     "statIndex": 2,
-    "stat": "ACCOUNT LV",
     "costResource": 16,
     "baseBonus": 13,
     "approachesCap": false
@@ -101,7 +94,6 @@
     "index": 7,
     "description": "+{% VILLAGER EXP GAIN",
     "statIndex": 8,
-    "stat": "SLAB ITEMS",
     "costResource": 6,
     "baseBonus": 60,
     "approachesCap": true
@@ -111,7 +103,6 @@
     "index": 8,
     "description": "+{% HARP NOTE GAIN",
     "statIndex": 3,
-    "stat": "TOME SCORE",
     "costResource": 17,
     "baseBonus": 30,
     "approachesCap": false
@@ -130,7 +121,6 @@
     "index": 9,
     "description": "+{% MULTIKILL PER TIER",
     "statIndex": 0,
-    "stat": "GLOOMIE KILLS",
     "costResource": 7,
     "baseBonus": 40,
     "approachesCap": true
@@ -140,7 +130,6 @@
     "index": 10,
     "description": "+{% RUPIE VALUE",
     "statIndex": 9,
-    "stat": "STUDIES DONE",
     "costResource": 20,
     "baseBonus": 10,
     "approachesCap": false
@@ -159,7 +148,6 @@
     "index": 11,
     "description": "+{% MONUMENT AFK RATE",
     "statIndex": 4,
-    "stat": "ALL SKILL LV",
     "costResource": 21,
     "baseBonus": 5,
     "approachesCap": true
@@ -178,7 +166,6 @@
     "index": 12,
     "description": "+{% JAR PRODUCE SPD",
     "statIndex": 2,
-    "stat": "ACCOUNT LV",
     "costResource": 23,
     "baseBonus": 30,
     "approachesCap": true
@@ -197,7 +184,6 @@
     "index": 13,
     "description": "+{% GAMBIT POINTS",
     "statIndex": 6,
-    "stat": "DEATHNOTE PTS",
     "costResource": 24,
     "baseBonus": 10,
     "approachesCap": true
@@ -207,7 +193,6 @@
     "index": 14,
     "description": "+{% RUPIE VALUE",
     "statIndex": 7,
-    "stat": "HIGHEST DMG",
     "costResource": 26,
     "baseBonus": 18,
     "approachesCap": false
@@ -226,7 +211,6 @@
     "index": 15,
     "description": "+{% DROP RATE",
     "statIndex": 10,
-    "stat": "GOLEM KILLS",
     "costResource": 29,
     "baseBonus": 50,
     "approachesCap": true
@@ -245,7 +229,6 @@
     "index": 16,
     "description": "+{% FOUNTAIN COINS VALUE",
     "statIndex": 8,
-    "stat": "SLAB ITEMS",
     "costResource": 30,
     "baseBonus": 10,
     "approachesCap": true

@@ -44,42 +44,6 @@
     "description": "Each level gives +1 Max Coin Stack size, 1.25x all coins value, and 1.10x Marble rate for The Fountain cave!",
     "enhanceMaxLevel": 4
   },
-  "0:5": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 0,
-    "index": 5,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "0:6": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 0,
-    "index": 6,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "0:7": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 0,
-    "index": 7,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "0:8": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 0,
-    "index": 8,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
   "1:0": {
     "bonusCurve": {"kind": "add", "per": 30, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "group": 1,
@@ -134,60 +98,6 @@
     "description": "+{% villager exp per 5 opals invested in the villager with the LEAST opals! @ Total Bonus: +$%",
     "enhanceMaxLevel": 3
   },
-  "1:6": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 1,
-    "index": 6,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Don't conjure this... it does nothing yet! Wait for future updates, where this bonus and more will be added!",
-    "enhanceMaxLevel": 1
-  },
-  "1:7": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 1,
-    "index": 7,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "1:8": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 1,
-    "index": 8,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "1:9": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 1,
-    "index": 9,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "1:10": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 1,
-    "index": 10,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "1:11": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 1,
-    "index": 11,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
   "2:0": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "group": 2,
@@ -241,59 +151,5 @@
     "name": "Equinox Maxim",
     "description": "Increases the Equinox Bar Fill Rate by a multiplicative +{%",
     "enhanceMaxLevel": 4
-  },
-  "2:6": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 2,
-    "index": 6,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Don't conjure this... it does nothing yet! Wait for future updates, where this bonus and more will be added!",
-    "enhanceMaxLevel": 1
-  },
-  "2:7": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 2,
-    "index": 7,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "2:8": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 2,
-    "index": 8,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "2:9": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 2,
-    "index": 9,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "2:10": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 2,
-    "index": 10,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
-  },
-  "2:11": {
-    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "group": 2,
-    "index": 11,
-    "bonusPerLevel": 10,
-    "name": "Confused Bonus",
-    "description": "Who am I to tell you what bonus I give?",
-    "enhanceMaxLevel": 1
   }
 }

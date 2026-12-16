@@ -5,6 +5,7 @@ export interface StatBonusGrantModel {
     slot?: number,
     term: string,
     text?: string,
+    termWords?: string,
     percent?: boolean,
     via?: string,
     viaArgument?: string,

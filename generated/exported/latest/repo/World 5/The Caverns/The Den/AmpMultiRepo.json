@@ -1,0 +1,74 @@
+{
+  "0": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [0],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 0],
+    "input": null,
+    "shown": null
+  },
+  "1": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [1],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 1],
+    "input": null,
+    "shown": null
+  },
+  "2": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [2],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 2],
+    "input": null,
+    "shown": null
+  },
+  "3": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [3],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 3],
+    "input": null,
+    "shown": null
+  },
+  "4": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [4],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 4],
+    "input": null,
+    "shown": null
+  },
+  "5": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [5],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 5],
+    "input": null,
+    "shown": null
+  },
+  "6": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [6],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 6],
+    "input": null,
+    "shown": null
+  },
+  "7": {
+    "fact": "den_rules",
+    "rule": "AmpMulti",
+    "arguments": [7],
+    "slotAttribute": "Holes",
+    "slotPath": [12, 7],
+    "input": null,
+    "shown": null
+  }
+}

@@ -32,6 +32,7 @@ export const initCompanionRepo = () => {
                 0.57,
                 0.85
             ],
+            "released": true,
             "displayName": "King Doot"
         }),
         new CompanionBase(1, <CompanionModel>{
@@ -59,6 +60,7 @@ export const initCompanionRepo = () => {
                 2,
                 3
             ],
+            "released": true,
             "displayName": "Rift Slug"
         }),
         new CompanionBase(2, <CompanionModel>{
@@ -86,6 +88,7 @@ export const initCompanionRepo = () => {
                 5,
                 7.5
             ],
+            "released": true,
             "displayName": "Dedotated Ram"
         }),
         new CompanionBase(3, <CompanionModel>{
@@ -113,6 +116,7 @@ export const initCompanionRepo = () => {
                 5,
                 7.5
             ],
+            "released": true,
             "displayName": "Crystal Custard"
         }),
         new CompanionBase(4, <CompanionModel>{
@@ -140,6 +144,7 @@ export const initCompanionRepo = () => {
                 22.22,
                 27.04
             ],
+            "released": true,
             "displayName": "Sheepie"
         }),
         new CompanionBase(5, <CompanionModel>{
@@ -167,6 +172,7 @@ export const initCompanionRepo = () => {
                 22.22,
                 27.04
             ],
+            "released": true,
             "displayName": "Molti"
         }),
         new CompanionBase(6, <CompanionModel>{
@@ -194,6 +200,7 @@ export const initCompanionRepo = () => {
                 22.22,
                 27.04
             ],
+            "released": true,
             "displayName": "Bored Bean"
         }),
         new CompanionBase(7, <CompanionModel>{
@@ -221,6 +228,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
+            "released": true,
             "displayName": "Slime"
         }),
         new CompanionBase(8, <CompanionModel>{
@@ -248,6 +256,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
+            "released": true,
             "displayName": "Sandy Pot"
         }),
         new CompanionBase(9, <CompanionModel>{
@@ -275,6 +284,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
+            "released": true,
             "displayName": "Bloque"
         }),
         new CompanionBase(10, <CompanionModel>{
@@ -302,6 +312,7 @@ export const initCompanionRepo = () => {
                 5.19,
                 0
             ],
+            "released": true,
             "displayName": "Frog"
         }),
         new CompanionBase(11, <CompanionModel>{
@@ -323,6 +334,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Glunko Supreme"
         }),
         new CompanionBase(12, <CompanionModel>{
@@ -349,6 +361,7 @@ export const initCompanionRepo = () => {
                 1.4,
                 3
             ],
+            "released": true,
             "displayName": "Ancient Golem"
         }),
         new CompanionBase(13, <CompanionModel>{
@@ -375,6 +388,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
+            "released": true,
             "displayName": "Samurai Guardian"
         }),
         new CompanionBase(14, <CompanionModel>{
@@ -401,6 +415,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
+            "released": true,
             "displayName": "Rift Jocund"
         }),
         new CompanionBase(15, <CompanionModel>{
@@ -427,6 +442,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
+            "released": true,
             "displayName": "Leek Spirit"
         }),
         new CompanionBase(16, <CompanionModel>{
@@ -453,6 +469,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
+            "released": true,
             "displayName": "Crystal Capybara"
         }),
         new CompanionBase(17, <CompanionModel>{
@@ -479,6 +496,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
+            "released": true,
             "displayName": "Biggole Mole"
         }),
         new CompanionBase(18, <CompanionModel>{
@@ -505,6 +523,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
+            "released": true,
             "displayName": "Gigafrog"
         }),
         new CompanionBase(19, <CompanionModel>{
@@ -531,6 +550,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
+            "released": true,
             "displayName": "Mashed Potato"
         }),
         new CompanionBase(20, <CompanionModel>{
@@ -557,6 +577,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
+            "released": true,
             "displayName": "Flying Worm"
         }),
         new CompanionBase(21, <CompanionModel>{
@@ -583,6 +604,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
+            "released": true,
             "displayName": "Poisonic Frog"
         }),
         new CompanionBase(22, <CompanionModel>{
@@ -609,6 +631,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
+            "released": true,
             "displayName": "Quenchie"
         }),
         new CompanionBase(23, <CompanionModel>{
@@ -635,6 +658,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
+            "released": true,
             "displayName": "Green Mushroom"
         }),
         new CompanionBase(24, <CompanionModel>{
@@ -656,6 +680,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_c",
             "chances": [],
+            "released": true,
             "displayName": "Cool Bird"
         }),
         new CompanionBase(25, <CompanionModel>{
@@ -677,6 +702,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_d",
             "chances": [],
+            "released": true,
             "displayName": "Axolotl"
         }),
         new CompanionBase(26, <CompanionModel>{
@@ -698,6 +724,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_e",
             "chances": [],
+            "released": true,
             "displayName": "Mallay"
         }),
         new CompanionBase(27, <CompanionModel>{
@@ -719,6 +746,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_f",
             "chances": [],
+            "released": true,
             "displayName": "Spirit Reindeer"
         }),
         new CompanionBase(28, <CompanionModel>{
@@ -740,6 +768,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "RIP Tide"
         }),
         new CompanionBase(29, <CompanionModel>{
@@ -761,6 +790,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Squirrel"
         }),
         new CompanionBase(30, <CompanionModel>{
@@ -782,6 +812,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Mr Pig"
         }),
         new CompanionBase(31, <CompanionModel>{
@@ -803,6 +834,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Wild Boar"
         }),
         new CompanionBase(32, <CompanionModel>{
@@ -824,6 +856,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_i",
             "chances": [],
+            "released": true,
             "displayName": "Whale"
         }),
         new CompanionBase(33, <CompanionModel>{
@@ -845,6 +878,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_k",
             "chances": [],
+            "released": true,
             "displayName": "Chippy"
         }),
         new CompanionBase(34, <CompanionModel>{
@@ -866,6 +900,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_m",
             "chances": [],
+            "released": true,
             "displayName": "Bunny"
         }),
         new CompanionBase(35, <CompanionModel>{
@@ -887,6 +922,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_o",
             "chances": [],
+            "released": true,
             "displayName": "Panda"
         }),
         new CompanionBase(36, <CompanionModel>{
@@ -908,6 +944,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_n",
             "chances": [],
+            "released": true,
             "displayName": "Hedgehog"
         }),
         new CompanionBase(37, <CompanionModel>{
@@ -934,6 +971,7 @@ export const initCompanionRepo = () => {
                 1.4,
                 3
             ],
+            "released": true,
             "displayName": "Whallamus"
         }),
         new CompanionBase(38, <CompanionModel>{
@@ -960,6 +998,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
+            "released": true,
             "displayName": "Balloonfish"
         }),
         new CompanionBase(39, <CompanionModel>{
@@ -986,6 +1025,7 @@ export const initCompanionRepo = () => {
                 1.25,
                 2.25
             ],
+            "released": true,
             "displayName": "Pufferblob"
         }),
         new CompanionBase(40, <CompanionModel>{
@@ -1012,6 +1052,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
+            "released": true,
             "displayName": "Shellslug"
         }),
         new CompanionBase(41, <CompanionModel>{
@@ -1038,6 +1079,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
+            "released": true,
             "displayName": "Crystal Cuttlefish"
         }),
         new CompanionBase(42, <CompanionModel>{
@@ -1064,6 +1106,7 @@ export const initCompanionRepo = () => {
                 6,
                 8
             ],
+            "released": true,
             "displayName": "Eamsy Earl"
         }),
         new CompanionBase(43, <CompanionModel>{
@@ -1090,6 +1133,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
+            "released": true,
             "displayName": "Litterfish"
         }),
         new CompanionBase(44, <CompanionModel>{
@@ -1116,6 +1160,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
+            "released": true,
             "displayName": "Spearfish"
         }),
         new CompanionBase(45, <CompanionModel>{
@@ -1142,6 +1187,7 @@ export const initCompanionRepo = () => {
                 13.36,
                 18.83
             ],
+            "released": true,
             "displayName": "Equinox Broadbass"
         }),
         new CompanionBase(46, <CompanionModel>{
@@ -1168,6 +1214,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
+            "released": true,
             "displayName": "Mafioso"
         }),
         new CompanionBase(47, <CompanionModel>{
@@ -1194,6 +1241,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
+            "released": true,
             "displayName": "Baby Boa"
         }),
         new CompanionBase(48, <CompanionModel>{
@@ -1220,6 +1268,7 @@ export const initCompanionRepo = () => {
                 12.66,
                 4
             ],
+            "released": true,
             "displayName": "Purp Mushroom"
         }),
         new CompanionBase(49, <CompanionModel>{
@@ -1241,6 +1290,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_l",
             "chances": [],
+            "released": true,
             "displayName": "Bubba the Seal"
         }),
         new CompanionBase(50, <CompanionModel>{
@@ -1262,6 +1312,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Santa Snake"
         }),
         new CompanionBase(51, <CompanionModel>{
@@ -1283,6 +1334,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_p",
             "chances": [],
+            "released": true,
             "displayName": "Santas Little Helper"
         }),
         new CompanionBase(52, <CompanionModel>{
@@ -1304,6 +1356,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Jellofish"
         }),
         new CompanionBase(53, <CompanionModel>{
@@ -1325,6 +1378,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Koi Fish"
         }),
         new CompanionBase(54, <CompanionModel>{
@@ -1346,6 +1400,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Neonscale"
         }),
         new CompanionBase(55, <CompanionModel>{
@@ -1367,6 +1422,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Pirate Deckhand"
         }),
         new CompanionBase(56, <CompanionModel>{
@@ -1388,6 +1444,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Magni Pufferfin"
         }),
         new CompanionBase(57, <CompanionModel>{
@@ -1409,6 +1466,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Dreadnaught Captain"
         }),
         new CompanionBase(58, <CompanionModel>{
@@ -1430,6 +1488,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Bubba Supreme"
         }),
         new CompanionBase(59, <CompanionModel>{
@@ -1451,6 +1510,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Nutto"
         }),
         new CompanionBase(60, <CompanionModel>{
@@ -1472,6 +1532,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Biggie Hours"
         }),
         new CompanionBase(61, <CompanionModel>{
@@ -1493,6 +1554,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Baba Yaga"
         }),
         new CompanionBase(62, <CompanionModel>{
@@ -1514,6 +1576,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Walking Stick"
         }),
         new CompanionBase(63, <CompanionModel>{
@@ -1535,6 +1598,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Carrotman"
         }),
         new CompanionBase(64, <CompanionModel>{
@@ -1556,6 +1620,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Demon Hound"
         }),
         new CompanionBase(65, <CompanionModel>{
@@ -1577,6 +1642,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Gloomie Mushroom"
         }),
         new CompanionBase(66, <CompanionModel>{
@@ -1598,6 +1664,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crabcake"
         }),
         new CompanionBase(67, <CompanionModel>{
@@ -1619,6 +1686,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Mr Blueberry"
         }),
         new CompanionBase(68, <CompanionModel>{
@@ -1640,6 +1708,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crystal Carrot"
         }),
         new CompanionBase(69, <CompanionModel>{
@@ -1661,6 +1730,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crystal Crabal"
         }),
         new CompanionBase(70, <CompanionModel>{
@@ -1682,6 +1752,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crystal Cattle"
         }),
         new CompanionBase(71, <CompanionModel>{
@@ -1703,6 +1774,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crystal Candalight"
         }),
         new CompanionBase(72, <CompanionModel>{
@@ -1724,6 +1796,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Demon Genie"
         }),
         new CompanionBase(73, <CompanionModel>{
@@ -1745,6 +1818,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Eldritch Croaker"
         }),
         new CompanionBase(74, <CompanionModel>{
@@ -1766,6 +1840,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Lava Slimer"
         }),
         new CompanionBase(75, <CompanionModel>{
@@ -1787,6 +1862,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "King Frog"
         }),
         new CompanionBase(76, <CompanionModel>{
@@ -1808,6 +1884,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Ghost"
         }),
         new CompanionBase(77, <CompanionModel>{
@@ -1829,6 +1906,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Glublin"
         }),
         new CompanionBase(78, <CompanionModel>{
@@ -1850,6 +1928,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Mamooth"
         }),
         new CompanionBase(79, <CompanionModel>{
@@ -1871,6 +1950,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Mimic"
         }),
         new CompanionBase(80, <CompanionModel>{
@@ -1892,6 +1972,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Moonmoon"
         }),
         new CompanionBase(81, <CompanionModel>{
@@ -1913,6 +1994,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Red Mushroom"
         }),
         new CompanionBase(82, <CompanionModel>{
@@ -1934,6 +2016,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Wood Mushroom"
         }),
         new CompanionBase(83, <CompanionModel>{
@@ -1955,6 +2038,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Pincermin"
         }),
         new CompanionBase(84, <CompanionModel>{
@@ -1976,6 +2060,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Wode Board"
         }),
         new CompanionBase(85, <CompanionModel>{
@@ -1997,6 +2082,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crescent Spud"
         }),
         new CompanionBase(86, <CompanionModel>{
@@ -2018,6 +2104,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Rat"
         }),
         new CompanionBase(87, <CompanionModel>{
@@ -2039,6 +2126,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_d",
             "chances": [],
+            "released": true,
             "displayName": "Rift Spooker"
         }),
         new CompanionBase(88, <CompanionModel>{
@@ -2060,6 +2148,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Rift Hivemind"
         }),
         new CompanionBase(89, <CompanionModel>{
@@ -2081,6 +2170,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Floofie"
         }),
         new CompanionBase(90, <CompanionModel>{
@@ -2102,6 +2192,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Sand Castle"
         }),
         new CompanionBase(91, <CompanionModel>{
@@ -2123,6 +2214,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Sand Giant"
         }),
         new CompanionBase(92, <CompanionModel>{
@@ -2144,6 +2236,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Dig Doug"
         }),
         new CompanionBase(93, <CompanionModel>{
@@ -2165,6 +2258,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": undefined
         }),
         new CompanionBase(94, <CompanionModel>{
@@ -2186,6 +2280,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Xylobone"
         }),
         new CompanionBase(95, <CompanionModel>{
@@ -2207,6 +2302,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Bloodbone"
         }),
         new CompanionBase(96, <CompanionModel>{
@@ -2228,6 +2324,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Glunko The Massive"
         }),
         new CompanionBase(97, <CompanionModel>{
@@ -2249,6 +2346,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": undefined
         }),
         new CompanionBase(98, <CompanionModel>{
@@ -2270,6 +2368,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Snelbie"
         }),
         new CompanionBase(99, <CompanionModel>{
@@ -2291,6 +2390,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Cryosnake"
         }),
         new CompanionBase(100, <CompanionModel>{
@@ -2312,6 +2412,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Shell Snake"
         }),
         new CompanionBase(101, <CompanionModel>{
@@ -2333,6 +2434,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Snowman"
         }),
         new CompanionBase(102, <CompanionModel>{
@@ -2354,6 +2456,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Bop Box"
         }),
         new CompanionBase(103, <CompanionModel>{
@@ -2375,6 +2478,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Tyson"
         }),
         new CompanionBase(104, <CompanionModel>{
@@ -2396,6 +2500,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Beefie"
         }),
         new CompanionBase(105, <CompanionModel>{
@@ -2417,6 +2522,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Catherine"
         }),
         new CompanionBase(106, <CompanionModel>{
@@ -2438,6 +2544,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "TV"
         }),
         new CompanionBase(107, <CompanionModel>{
@@ -2459,6 +2566,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Donut"
         }),
         new CompanionBase(108, <CompanionModel>{
@@ -2480,6 +2588,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Soda Can"
         }),
         new CompanionBase(109, <CompanionModel>{
@@ -2501,6 +2610,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Gelatinous Cuboid"
         }),
         new CompanionBase(110, <CompanionModel>{
@@ -2522,6 +2632,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Choccie"
         }),
         new CompanionBase(111, <CompanionModel>{
@@ -2543,6 +2654,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Clammie"
         }),
         new CompanionBase(112, <CompanionModel>{
@@ -2564,6 +2676,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Octodar"
         }),
         new CompanionBase(113, <CompanionModel>{
@@ -2585,6 +2698,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Flombeige"
         }),
         new CompanionBase(114, <CompanionModel>{
@@ -2606,6 +2720,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Stilted Seeker"
         }),
         new CompanionBase(115, <CompanionModel>{
@@ -2627,6 +2742,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Suggma"
         }),
         new CompanionBase(116, <CompanionModel>{
@@ -2648,6 +2764,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Maccie"
         }),
         new CompanionBase(117, <CompanionModel>{
@@ -2669,6 +2786,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Mister Brightside"
         }),
         new CompanionBase(118, <CompanionModel>{
@@ -2690,6 +2808,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Cheese Nub"
         }),
         new CompanionBase(119, <CompanionModel>{
@@ -2711,6 +2830,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Stiltmole"
         }),
         new CompanionBase(120, <CompanionModel>{
@@ -2732,6 +2852,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Citringe"
         }),
         new CompanionBase(121, <CompanionModel>{
@@ -2753,6 +2874,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Lampar"
         }),
         new CompanionBase(122, <CompanionModel>{
@@ -2774,6 +2896,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Fire Spirit"
         }),
         new CompanionBase(123, <CompanionModel>{
@@ -2795,6 +2918,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Crawler"
         }),
         new CompanionBase(124, <CompanionModel>{
@@ -2816,6 +2940,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Tremor Wurm"
         }),
         new CompanionBase(125, <CompanionModel>{
@@ -2837,6 +2962,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Sprout Spirit"
         }),
         new CompanionBase(126, <CompanionModel>{
@@ -2858,6 +2984,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Ricecake"
         }),
         new CompanionBase(127, <CompanionModel>{
@@ -2879,6 +3006,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "River Spirit"
         }),
         new CompanionBase(128, <CompanionModel>{
@@ -2900,6 +3028,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Baby Troll"
         }),
         new CompanionBase(129, <CompanionModel>{
@@ -2921,6 +3050,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Woodlin Spirit"
         }),
         new CompanionBase(130, <CompanionModel>{
@@ -2942,6 +3072,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Bamboo Spirit"
         }),
         new CompanionBase(131, <CompanionModel>{
@@ -2963,6 +3094,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Lantern Spirit"
         }),
         new CompanionBase(132, <CompanionModel>{
@@ -2984,6 +3116,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Mama Troll"
         }),
         new CompanionBase(133, <CompanionModel>{
@@ -3005,6 +3138,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Ceramic Spirit"
         }),
         new CompanionBase(134, <CompanionModel>{
@@ -3026,6 +3160,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Skydoggie Spirit"
         }),
         new CompanionBase(135, <CompanionModel>{
@@ -3047,6 +3182,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_c",
             "chances": [],
+            "released": true,
             "displayName": "Royal Egg"
         }),
         new CompanionBase(136, <CompanionModel>{
@@ -3068,6 +3204,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Minichief Spirit"
         }),
         new CompanionBase(137, <CompanionModel>{
@@ -3089,6 +3226,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Doodlefish"
         }),
         new CompanionBase(138, <CompanionModel>{
@@ -3110,6 +3248,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Noble Clam"
         }),
         new CompanionBase(139, <CompanionModel>{
@@ -3131,6 +3270,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Demonblub"
         }),
         new CompanionBase(140, <CompanionModel>{
@@ -3152,6 +3292,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Coralcave Crab"
         }),
         new CompanionBase(141, <CompanionModel>{
@@ -3173,6 +3314,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Coralcave Guardian"
         }),
         new CompanionBase(142, <CompanionModel>{
@@ -3194,6 +3336,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Trench Fish"
         }),
         new CompanionBase(143, <CompanionModel>{
@@ -3215,6 +3358,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_s",
             "chances": [],
+            "released": true,
             "displayName": "Boomy Mine"
         }),
         new CompanionBase(144, <CompanionModel>{
@@ -3236,6 +3380,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Pirate Underling"
         }),
         new CompanionBase(145, <CompanionModel>{
@@ -3257,6 +3402,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_v",
             "chances": [],
+            "released": true,
             "displayName": "Eggroll"
         }),
         new CompanionBase(146, <CompanionModel>{
@@ -3278,6 +3424,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": false,
             "displayName": "Kelpfish"
         }),
         new CompanionBase(147, <CompanionModel>{
@@ -3299,6 +3446,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Mantaray"
         }),
         new CompanionBase(148, <CompanionModel>{
@@ -3320,6 +3468,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Glowfish"
         }),
         new CompanionBase(149, <CompanionModel>{
@@ -3341,6 +3490,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Ancientfish"
         }),
         new CompanionBase(150, <CompanionModel>{
@@ -3362,6 +3512,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Bronze Champion Ram"
         }),
         new CompanionBase(151, <CompanionModel>{
@@ -3383,6 +3534,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Silver Champion Ram"
         }),
         new CompanionBase(152, <CompanionModel>{
@@ -3404,6 +3556,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Gold Champion Ram"
         }),
         new CompanionBase(153, <CompanionModel>{
@@ -3425,6 +3578,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Rift Stalker"
         }),
         new CompanionBase(154, <CompanionModel>{
@@ -3446,6 +3600,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Glimbo"
         }),
         new CompanionBase(155, <CompanionModel>{
@@ -3467,6 +3622,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_t",
             "chances": [],
+            "released": true,
             "displayName": "Vanillie"
         }),
         new CompanionBase(156, <CompanionModel>{
@@ -3488,6 +3644,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Valenslime"
         }),
         new CompanionBase(157, <CompanionModel>{
@@ -3509,6 +3666,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Mechanical Mouse"
         }),
         new CompanionBase(158, <CompanionModel>{
@@ -3530,6 +3688,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Lucky Slug"
         }),
         new CompanionBase(159, <CompanionModel>{
@@ -3551,6 +3710,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "bon_u",
             "chances": [],
+            "released": true,
             "displayName": "Potluck"
         }),
         new CompanionBase(160, <CompanionModel>{
@@ -3572,6 +3732,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Glunko The Massive"
         }),
         new CompanionBase(161, <CompanionModel>{
@@ -3593,6 +3754,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Poppy"
         }),
         new CompanionBase(162, <CompanionModel>{
@@ -3614,6 +3776,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_a",
             "chances": [],
+            "released": true,
             "displayName": "Wickerlight Spirit"
         }),
         new CompanionBase(163, <CompanionModel>{
@@ -3635,6 +3798,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "ban_b",
             "chances": [],
+            "released": true,
             "displayName": "Smoke Devil"
         }),
         new CompanionBase(164, <CompanionModel>{
@@ -3656,6 +3820,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Bronze Champion Troll"
         }),
         new CompanionBase(165, <CompanionModel>{
@@ -3677,6 +3842,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Silver Champion Troll"
         }),
         new CompanionBase(166, <CompanionModel>{
@@ -3698,6 +3864,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Gold Champion Troll"
         }),
         new CompanionBase(167, <CompanionModel>{
@@ -3719,6 +3886,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Abacus Frog"
         }),
         new CompanionBase(168, <CompanionModel>{
@@ -3740,6 +3908,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Crystal Glunko"
         }),
         new CompanionBase(169, <CompanionModel>{
@@ -3761,6 +3930,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Bin Goosey"
         }),
         new CompanionBase(170, <CompanionModel>{
@@ -3782,6 +3952,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Magician Grub"
         }),
         new CompanionBase(171, <CompanionModel>{
@@ -3803,6 +3974,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Armadillo"
         }),
         new CompanionBase(172, <CompanionModel>{
@@ -3824,6 +3996,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Imperial Ogre"
         }),
         new CompanionBase(173, <CompanionModel>{
@@ -3845,6 +4018,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Pipsqueak"
         }),
         new CompanionBase(174, <CompanionModel>{
@@ -3866,6 +4040,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Verminous"
         }),
         new CompanionBase(175, <CompanionModel>{
@@ -3887,6 +4062,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Bronze Champion Earl"
         }),
         new CompanionBase(176, <CompanionModel>{
@@ -3908,6 +4084,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Silver Champion Earl"
         }),
         new CompanionBase(177, <CompanionModel>{
@@ -3929,6 +4106,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Gold Champion Earl"
         }),
         new CompanionBase(178, <CompanionModel>{
@@ -3950,6 +4128,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Guppy"
         }),
         new CompanionBase(179, <CompanionModel>{
@@ -3971,6 +4150,7 @@ export const initCompanionRepo = () => {
             "band": undefined,
             "bundle": "",
             "chances": [],
+            "released": true,
             "displayName": "Ore Muncher"
         })    
 ]

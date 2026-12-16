@@ -1,0 +1,325 @@
+[
+  {
+    "index": 0,
+    "value": 1,
+    "growsWithPoints": true,
+    "note": "Press the star button in a summoning upgrade to DOUBLE it! Get more Gambit Points to get more doublers! You have $ left, and can reset them at The Lamp",
+    "description": "{ Summoning Doublers (TAP ME)",
+    "choosable": true,
+    "points": 3000,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [0],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 1,
+    "value": 1,
+    "growsWithPoints": true,
+    "note": "You know how POW 10 works! You'll get an opal at 10 total score, then 100, then 1000, then 10000, etc...",
+    "description": "1 Opal per POW 10 Points",
+    "choosable": true,
+    "points": 5024,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [1],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 2,
+    "value": 20,
+    "growsWithPoints": false,
+    "note": "For example, having a party of 4 people would give 1.80x Flurbo Gain bonus",
+    "description": "+{% Flurbos per party member",
+    "choosable": true,
+    "points": 8668,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [2],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 3,
+    "value": 25,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "+{% Resources from Caverns",
+    "choosable": true,
+    "points": 14803,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [3],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 4,
+    "value": 20,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "+{% Upgrade Stone Success",
+    "choosable": false,
+    "points": 24685,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [4],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 5,
+    "value": 25,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "} Essence Gain",
+    "choosable": true,
+    "points": 40110,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [5],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 6,
+    "value": 35,
+    "growsWithPoints": false,
+    "note": "For example, if you combined two T8 ribbons, theres a 35% chance for a T10 instead of T9.",
+    "description": "{% chance for 2而 ribbon combine",
+    "choosable": true,
+    "points": 63624,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [6],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 7,
+    "value": 10,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "} Coins from monsters",
+    "choosable": true,
+    "points": 98805,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [7],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 8,
+    "value": 100,
+    "growsWithPoints": true,
+    "note": "This includes Owl Feathers and Roo Fish. Also, this bonus INCREASES the more Gambit Points you have!",
+    "description": "} gains from clickers",
+    "choosable": true,
+    "points": 150656,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [8],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 9,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": "Trim Slot means the gold Trimmed Construction slot, and Wiz means Wizard Towers in Construction.",
+    "description": "+1 Trim Slot and +100 Wiz Max LV",
+    "choosable": true,
+    "points": 226127,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [9],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 10,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "2而 extra Snail Mail every day",
+    "choosable": false,
+    "points": 334828,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [10],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 11,
+    "value": 25,
+    "growsWithPoints": true,
+    "note": "This bonus INCREASES the more Gambit Points you have!",
+    "description": "} Ninja Stealth",
+    "choosable": true,
+    "points": 489986,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [11],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 12,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "2而 Extra Bones on Deathbringer",
+    "choosable": false,
+    "points": 709732,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [12],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 13,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "2而 daily particle bubble upg",
+    "choosable": false,
+    "points": 1018829,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [13],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 14,
+    "value": 250,
+    "growsWithPoints": false,
+    "note": "Spelunking is a World 7 skill",
+    "description": "+{% Spelunking EXP Gain",
+    "choosable": false,
+    "points": 1450981,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [14],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 15,
+    "value": 3,
+    "growsWithPoints": false,
+    "note": "Research is a World 7 skill",
+    "description": "+{% Research AFK Gains rate",
+    "choosable": false,
+    "points": 2051926,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [15],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 16,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "World 7 bonus... what will it be...?",
+    "choosable": false,
+    "points": 2883556,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [16],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 17,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "World 8 bonus... what will it be...?",
+    "choosable": false,
+    "points": 4029398,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [17],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  },
+  {
+    "index": 18,
+    "value": 1,
+    "growsWithPoints": false,
+    "note": null,
+    "description": "World 8 bonus... what will it be...?",
+    "choosable": false,
+    "points": 5601913,
+    "atPoints": {
+      "fact": "gambit_rules",
+      "rule": "GambitBonuses",
+      "arguments": [18],
+      "input": "gambitPoints",
+      "named": null,
+      "page": {}
+    }
+  }
+]

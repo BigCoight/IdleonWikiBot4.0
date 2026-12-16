@@ -1,0 +1,202 @@
+{
+  "1": {
+    "position": 1,
+    "item": "Trophy9",
+    "type": "Trophy",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.002,
+    "quantityKind": "one"
+  },
+  "2": {
+    "position": 2,
+    "item": "FoodPotYe3",
+    "type": "Boost Food",
+    "quantity": 400,
+    "low": null,
+    "high": null,
+    "chance": 0.0028,
+    "quantityKind": "one"
+  },
+  "3": {
+    "position": 3,
+    "item": "FoodPotYe2",
+    "type": "Boost Food",
+    "quantity": 400,
+    "low": null,
+    "high": null,
+    "chance": 0.1772,
+    "quantityKind": "one"
+  },
+  "4": {
+    "position": 4,
+    "item": "PremiumGem",
+    "type": "Gem",
+    "quantity": 25,
+    "low": null,
+    "high": null,
+    "chance": 0.128,
+    "quantityKind": "one"
+  },
+  "5": {
+    "position": 5,
+    "item": "PremiumGem",
+    "type": "Gem",
+    "quantity": 69,
+    "low": null,
+    "high": null,
+    "chance": 0.012,
+    "quantityKind": "one"
+  },
+  "6": {
+    "position": 6,
+    "item": "StoneA3b",
+    "type": "Upgrade",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.088,
+    "quantityKind": "one"
+  },
+  "7": {
+    "position": 7,
+    "item": "StoneW2",
+    "type": "Upgrade",
+    "quantity": 3,
+    "low": null,
+    "high": null,
+    "chance": 0.07,
+    "quantityKind": "one"
+  },
+  "8": {
+    "position": 8,
+    "item": "StoneA2",
+    "type": "Upgrade",
+    "quantity": 4,
+    "low": null,
+    "high": null,
+    "chance": 0.07,
+    "quantityKind": "one"
+  },
+  "9": {
+    "position": 9,
+    "item": "StonePremLUK",
+    "type": "Upgrade",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.003,
+    "quantityKind": "one"
+  },
+  "10": {
+    "position": 10,
+    "item": "StoneHelm6",
+    "type": "Upgrade",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.022,
+    "quantityKind": "one"
+  },
+  "11": {
+    "position": 11,
+    "item": "StoneW6",
+    "type": "Upgrade",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.025,
+    "quantityKind": "one"
+  },
+  "12": {
+    "position": 12,
+    "item": "ExpBalloon1",
+    "type": "Exp Balloon",
+    "quantity": null,
+    "low": 1,
+    "high": 4,
+    "chance": 0.08,
+    "quantityKind": "range"
+  },
+  "13": {
+    "position": 13,
+    "item": "ExpBalloon2",
+    "type": "Exp Balloon",
+    "quantity": null,
+    "low": 1,
+    "high": 3,
+    "chance": 0.05,
+    "quantityKind": "range"
+  },
+  "14": {
+    "position": 14,
+    "item": "ExpBalloon3",
+    "type": "Exp Balloon",
+    "quantity": null,
+    "low": 1,
+    "high": 2,
+    "chance": 0.02,
+    "quantityKind": "range"
+  },
+  "15": {
+    "position": 15,
+    "item": "ResetFrag",
+    "type": "Fragment",
+    "quantity": 3,
+    "low": null,
+    "high": null,
+    "chance": 0.05,
+    "quantityKind": "one"
+  },
+  "16": {
+    "position": 16,
+    "item": "Timecandy4",
+    "type": "Time Candy",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.015,
+    "quantityKind": "one"
+  },
+  "17": {
+    "position": 17,
+    "item": "Timecandy3",
+    "type": "Time Candy",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.025,
+    "quantityKind": "one"
+  },
+  "18": {
+    "position": 18,
+    "item": "Timecandy2",
+    "type": "Time Candy",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.05,
+    "quantityKind": "one"
+  },
+  "19": {
+    "position": 19,
+    "item": "Timecandy1",
+    "type": "Time Candy",
+    "quantity": 1,
+    "low": null,
+    "high": null,
+    "chance": 0.084,
+    "quantityKind": "one"
+  },
+  "20": {
+    "position": 20,
+    "item": "PremiumGem",
+    "type": "Gem",
+    "quantity": 25,
+    "low": null,
+    "high": null,
+    "chance": 0.026,
+    "quantityKind": "one"
+  }
+}

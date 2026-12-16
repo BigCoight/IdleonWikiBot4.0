@@ -1,56 +1,33 @@
 {
-  "Worship.ActorEvents_340._event_4.0": {
-    "kind": "Worship",
-    "group": "ActorEvents_340._event_4",
-    "chance": 0.07,
-    "perHour": null,
-    "times": null,
-    "power": null,
-    "percent": null
-  },
+  "Worship.ActorEvents_340._event_4.0": {"kind": "Worship", "group": "ActorEvents_340._event_4", "chance": 0.07, "trap": null},
   "Worship.ActorEvents_340._customEvent_TrapStuff.0": {
     "kind": "Worship",
     "group": "ActorEvents_340._customEvent_TrapStuff",
     "chance": 0.05,
-    "perHour": null,
-    "times": null,
-    "power": null,
-    "percent": null
+    "trap": null
   },
   "Worship.ActorEvents_340._customEvent_TrapStuff.1": {
     "kind": "Worship",
     "group": "ActorEvents_340._customEvent_TrapStuff",
     "chance": 0.05,
-    "perHour": null,
-    "times": null,
-    "power": null,
-    "percent": null
+    "trap": null
   },
   "Trapping.ActorEvents_358._event_01sec.0": {
     "kind": "Trapping",
     "group": "ActorEvents_358._event_01sec",
     "chance": null,
-    "perHour": 3600,
-    "times": 4,
-    "power": 0.62,
-    "percent": 100
+    "trap": {"perHour": 3600, "times": 4, "power": 0.62, "percent": 100}
   },
   "Trapping.ActorEvents_481._customEvent_anotherThing.0": {
     "kind": "Trapping",
     "group": "ActorEvents_481._customEvent_anotherThing",
     "chance": null,
-    "perHour": 3600,
-    "times": 4,
-    "power": 0.62,
-    "percent": 100
+    "trap": {"perHour": 3600, "times": 4, "power": 0.62, "percent": 100}
   },
   "Trapping.ActorEvents_481._customEvent_anotherThing.1": {
     "kind": "Trapping",
     "group": "ActorEvents_481._customEvent_anotherThing",
     "chance": null,
-    "perHour": 3600,
-    "times": 4,
-    "power": 0.62,
-    "percent": 100
+    "trap": {"perHour": 3600, "times": 4, "power": 0.62, "percent": 100}
   }
 }

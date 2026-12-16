@@ -8,5 +8,7 @@ export interface EventPetEraModel {
     published?: string,
     event?: string,
     wish?: WishGambleModel,
-    pet?: PetGambleModel
+    pet?: PetGambleModel,
+    companion?: string,
+    carries?: boolean
 }

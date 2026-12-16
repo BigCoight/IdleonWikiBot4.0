@@ -1,0 +1,73 @@
+{
+  "Bonus 32 1.00": {"key": "Bonus 32", "build": "1.00", "before": "+{% Arti Find", "after": "+{% Artifact Find"},
+  "Bonus 30 1.05": {
+    "key": "Bonus 30",
+    "build": "1.05",
+    "before": "+{% Breed Pet DMG",
+    "after": "+{% Breed Mob DMG"
+  },
+  "Bonus 23 1.23": {
+    "key": "Bonus 23",
+    "build": "1.23",
+    "before": "+{% Trapping Critters",
+    "after": "}x Trapping Critters"
+  },
+  "Bonus 24 1.23": {"key": "Bonus 24", "build": "1.23", "before": "+{% Worship Souls", "after": "}x Worship Souls"},
+  "Bonus 28 1.23": {
+    "key": "Bonus 28",
+    "build": "1.23",
+    "before": "+{% Cook SPD multi",
+    "after": "}x Cooking Speed"
+  },
+  "Bonus 38 1.23": {
+    "key": "Bonus 38",
+    "build": "1.23",
+    "before": "+{% Villager XP multi",
+    "after": "}x Villager XP multi"
+  },
+  "Bonus 43 1.23": {"key": "Bonus 43", "build": "1.23", "before": "+{% Sigil Speed", "after": "}x Sigil EXP gains"},
+  "Bonus 48 1.23": {
+    "key": "Bonus 48",
+    "build": "1.23",
+    "before": "+{% Medallion Chance",
+    "after": "}x Medallion Chance"
+  },
+  "Bonus 49 1.23": {
+    "key": "Bonus 49",
+    "build": "1.23",
+    "before": "+{% Breedability Rate",
+    "after": "}x Breedability Rate"
+  },
+  "Bonus 53 1.23": {
+    "key": "Bonus 53",
+    "build": "1.23",
+    "before": "+{% Summon XP multi",
+    "after": "}x Summon XP multi"
+  },
+  "Bonus 55 1.23": {
+    "key": "Bonus 55",
+    "build": "1.23",
+    "before": "+{% Spelunking Amber",
+    "after": "}x Spelunking Amber"
+  },
+  "Bonus 62 1.23": {
+    "key": "Bonus 62",
+    "build": "1.23",
+    "before": "+{% Minehead Currency",
+    "after": "}x Minehead Currency"
+  },
+  "Bonus 63 1.23": {"key": "Bonus 63", "build": "1.23", "before": "+{% Research XP", "after": "}x Research XP"},
+  "Bonus 67 1.23": {"key": "Bonus 67", "build": "1.23", "before": "+{% Sushi Bucks", "after": "}x Sushi Bucks"},
+  "Bonus 68 1.23": {
+    "key": "Bonus 68",
+    "build": "1.23",
+    "before": "+{% Fountain Speed",
+    "after": "}x Fountain Speed"
+  },
+  "Bonus 72 1.23": {
+    "key": "Bonus 72",
+    "build": "1.23",
+    "before": "+{% Jelly Bloodcells",
+    "after": "}x Jelly Bloodcells"
+  }
+}

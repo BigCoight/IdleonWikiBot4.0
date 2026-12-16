@@ -1,0 +1,254 @@
+{
+  "0": {
+    "index": 0,
+    "cavern": "THE WELL",
+    "description": "You only lose 25% sediment when bar expanding instead of 50% Also, +{% Bucket Fill Rate per Bar Expansion",
+    "bonusPerLevel": 10,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [0, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "1": {
+    "index": 1,
+    "cavern": "MOTHERLODE",
+    "description": "Every layer destroyed lowers the resources needed to destroy other skilling caverns by {%",
+    "bonusPerLevel": 2,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [1, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "2": {
+    "index": 2,
+    "cavern": "THE DEN",
+    "description": "Defeating the Golden Hound gives a }x score multi and spawns another Golden Hound!",
+    "bonusPerLevel": 5,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [2, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "3": {
+    "index": 3,
+    "cavern": "BRAVERY",
+    "description": "Minimum DMG is at least {% of Max, and you now skip trivial fights!",
+    "bonusPerLevel": 3,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [3, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "4": {
+    "index": 4,
+    "cavern": "THE BELL",
+    "description": "Every 20th Bell Ring gives a random bonus +{ LVs. Biiig Ring baby!",
+    "bonusPerLevel": 20,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [4, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "5": {
+    "index": 5,
+    "cavern": "THE HARP",
+    "description": "All strings give 2x EXP, and have a 1% chance of getting a massive {x EXP multi",
+    "bonusPerLevel": 100,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [5, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "6": {
+    "index": 6,
+    "cavern": "THE LAMP",
+    "description": "Get { more lamp wishes every day. No, you can't wish to change this!",
+    "bonusPerLevel": 1,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [6, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "7": {
+    "index": 7,
+    "cavern": "THE HIVE",
+    "description": "Every hive harvested lowers the resources needed to destroy other skilling caverns by {%",
+    "bonusPerLevel": 5,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [7, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "8": {
+    "index": 8,
+    "cavern": "GROTTO",
+    "description": "Each Gloomie kill counts for }x more toward challenging the Monarch",
+    "bonusPerLevel": 1,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [8, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "9": {
+    "index": 9,
+    "cavern": "JUSTICE",
+    "description": "Justice Reward Multi goes up 100% every day for +14 more days! Also, }x chance for opal reward!",
+    "bonusPerLevel": 50,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [9, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "10": {
+    "index": 10,
+    "cavern": "THE JARS",
+    "description": "Double click to choose a collectible to be most likely enchanted! Also, }x Enchantment Chance!",
+    "bonusPerLevel": 25,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [10, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "11": {
+    "index": 11,
+    "cavern": "EVERTREE",
+    "description": "Every trunk whittled lowers the resources needed to destroy other skilling caverns by {%",
+    "bonusPerLevel": 5,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [11, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "12": {
+    "index": 12,
+    "cavern": "WISDOM",
+    "description": "If you end a round with no instamatches, you get one! Also, start with { more attempts!",
+    "bonusPerLevel": 1,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [12, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "13": {
+    "index": 13,
+    "cavern": "GAMBIT",
+    "description": "+{% Total Gambit Points. Also, 50% chance to not use up your daily Gambit attempt when starting a Gambit!",
+    "bonusPerLevel": 5,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [13, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "14": {
+    "index": 14,
+    "cavern": "TEMPLE",
+    "description": "There is an extra +{% chance to get double torches when picking them up!",
+    "bonusPerLevel": 30,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [14, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "15": {
+    "index": 15,
+    "cavern": "FOUNTAIN",
+    "description": "You can Marbleize upgrades more than once! Also, }x higher Marble production!",
+    "bonusPerLevel": 5,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [15, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "16": {
+    "index": 16,
+    "cavern": "TRENCH",
+    "description": "Every depth cast lowers the resources needed to destroy other skilling caverns by {%",
+    "bonusPerLevel": 3,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [16, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  },
+  "17": {
+    "index": 17,
+    "cavern": "THE COVE",
+    "description": "The first { upgrades each day in The Cove are 15% cheaper",
+    "bonusPerLevel": 1,
+    "bonus": {
+      "fact": "study_rules",
+      "rule": "StudyBolaiaBonuses",
+      "arguments": [17, 0],
+      "input": "L",
+      "named": null,
+      "page": {}
+    }
+  }
+}

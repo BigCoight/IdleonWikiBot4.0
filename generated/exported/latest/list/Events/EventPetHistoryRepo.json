@@ -6,7 +6,9 @@
     "published": "2025-12-08",
     "event": "SummerSummer",
     "wish": {"box": 501, "cost": 275, "base": 80, "divide": 100, "pity": 80},
-    "pet": null
+    "pet": null,
+    "companion": null,
+    "carries": false
   },
   {
     "kind": "pet",
@@ -24,7 +26,9 @@
       "cap": 99,
       "divide": 2,
       "pity": 60
-    }
+    },
+    "companion": "slimeB",
+    "carries": true
   },
   {
     "kind": "pet",
@@ -42,7 +46,9 @@
       "cap": 99,
       "divide": 2,
       "pity": 60
-    }
+    },
+    "companion": "poppy",
+    "carries": true
   },
   {
     "kind": "pet",
@@ -60,7 +66,9 @@
       "cap": 99,
       "divide": 2,
       "pity": 60
-    }
+    },
+    "companion": "fm_goose",
+    "carries": true
   },
   {
     "kind": "pet",
@@ -78,7 +86,9 @@
       "cap": 99,
       "divide": 2,
       "pity": 60
-    }
+    },
+    "companion": "fm_rat",
+    "carries": true
   },
   {
     "kind": "pet",
@@ -96,6 +106,8 @@
       "cap": 99,
       "divide": 2,
       "pity": 60
-    }
+    },
+    "companion": "r0d",
+    "carries": true
   }
 ]

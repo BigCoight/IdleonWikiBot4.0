@@ -30,6 +30,7 @@ export const initCapeVineRulesFacts = () => {
             "levelStep": 500,
             "autoSkipped": "EquipmentCape1",
             "kind": "aCape",
+            "itemType": undefined,
             "uncraftable": 69420
         })    
 ]

@@ -1,0 +1,244 @@
+{
+  "More Wishes": {
+    "index": 0,
+    "name": "More Wishes",
+    "baseCost": 1,
+    "costIncrement": 3,
+    "unreadColumn3": 1,
+    "desc": "Your wish is my command... wait stop no you can't just wish for more wishes!!",
+    "bonuses": null
+  },
+  "Another Try": {
+    "index": 1,
+    "name": "Another Try",
+    "baseCost": 6,
+    "costIncrement": 0,
+    "unreadColumn3": 0,
+    "desc": "That sounds like a fair request, what exactly would you like another try at? @",
+    "bonuses": null
+  },
+  "1000000 Opals": {
+    "index": 2,
+    "name": "1000000 Opals",
+    "baseCost": 2,
+    "costIncrement": 2,
+    "unreadColumn3": 1,
+    "desc": "A million opals??!? M'lord please, lets be reasonable here! I can give to you but one opal...",
+    "bonuses": null
+  },
+  "Bring Them Back": {
+    "index": 3,
+    "name": "Bring Them Back",
+    "baseCost": 2,
+    "costIncrement": 0,
+    "unreadColumn3": 0,
+    "desc": "I'm sorry, I can't do this... it wouldn't be right. @ But I can grant 12 hours of respect, to whom should it go? @",
+    "bonuses": null
+  },
+  "World 4 Stuff": {
+    "index": 4,
+    "name": "World 4 Stuff",
+    "baseCost": 1,
+    "costIncrement": 0.2,
+    "unreadColumn3": 1,
+    "desc": "Uhh, sure, how about these bonuses: @ +{% Cooking Speed @ +}% Shiny Mob LV Up & Breedability Rate @ +~% Lab EXP gain",
+    "bonuses": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [0, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [0, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [0, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "A Moderate Discount": {
+    "index": 5,
+    "name": "A Moderate Discount",
+    "baseCost": 2,
+    "costIncrement": 0.5,
+    "unreadColumn3": 1,
+    "desc": "A... discount? Just a discount? Thats uh, yea, that is certainly doable m'lord. @ I can grant an additional 15% discount on the next Engineer Schematic creation!",
+    "bonuses": null
+  },
+  "World 5 Things": {
+    "index": 6,
+    "name": "World 5 Things",
+    "baseCost": 1,
+    "costIncrement": 0.2,
+    "unreadColumn3": 1,
+    "desc": "Wow very specific! How about: @ +{% Sailing Loot Value @ +}% Bits gain @ +~% Divinity Pts gain",
+    "bonuses": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [1, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [1, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [1, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "Infinite Resources": {
+    "index": 7,
+    "name": "Infinite Resources",
+    "baseCost": 1,
+    "costIncrement": 0.05,
+    "unreadColumn3": 1,
+    "desc": "Infinite is more of a concept... instead, I'll grant a #x bonus to Well and Harp resource gain! Oh, and $x for Jar Rupie gain and Fountain Currency value!",
+    "bonuses": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [99, 0],
+        "input": "infinite",
+        "named": "L",
+        "page": {}
+      }
+    ]
+  },
+  "World 6 Majigers": {
+    "index": 8,
+    "name": "World 6 Majigers",
+    "baseCost": 1,
+    "costIncrement": 0.2,
+    "unreadColumn3": 1,
+    "desc": "Yes yes majigers, how about things like: @ +{% Next Crop chance @ +}% Stealth for Ninja twins @ +~% All Essence gain",
+    "bonuses": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [2, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [2, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [2, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "Knowledge of Future": {
+    "index": 9,
+    "name": "Knowledge of Future",
+    "baseCost": 999,
+    "costIncrement": 999,
+    "unreadColumn3": 1,
+    "desc": "If I told you what the future was, it wouldn't really be the future anymore would it m'lord? No, you'll have to wait for the future to be the now.",
+    "bonuses": null
+  },
+  "World 7 Watsinames": {
+    "index": 10,
+    "name": "World 7 Watsinames",
+    "baseCost": 3,
+    "costIncrement": 0.5,
+    "unreadColumn3": 1,
+    "desc": "Hmm... I suspect you're wanting things like +{% total Spelunking Amber, and maybe a little bit for the future skills...? Granted!",
+    "bonuses": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [3, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [3, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [3, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  },
+  "World 8 Stuff": {
+    "index": 11,
+    "name": "World 8 Stuff",
+    "baseCost": 999,
+    "costIncrement": 999,
+    "unreadColumn3": 1,
+    "desc": "Oh please, World 8? Is this 'World 8' in the room with us right now? M'lord, you waste both our time!",
+    "bonuses": [
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [4, 0],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [4, 1],
+        "input": "L",
+        "named": null,
+        "page": {}
+      },
+      {
+        "fact": "buff_cavern_rules",
+        "rule": "LampBonuses",
+        "arguments": [4, 2],
+        "input": "L",
+        "named": null,
+        "page": {}
+      }
+    ]
+  }
+}

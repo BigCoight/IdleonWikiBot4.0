@@ -4,5 +4,6 @@ export interface RuleStepModel {
     arguments: number | string[],
     slotAttribute: string,
     slotPath: number[],
+    input?: string,
     shown?: string
 }

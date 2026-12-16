@@ -16,6 +16,7 @@
     "levelStep": 500,
     "autoSkipped": "EquipmentCape1",
     "kind": "aCape",
+    "itemType": null,
     "uncraftable": 69420
   }
 ]

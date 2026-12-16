@@ -3,114 +3,152 @@
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [0],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [1],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [2],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [3],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [4],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [5],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [6],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [7],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [8],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [9],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [10],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [11],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [12],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [13],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [14],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [15],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [16],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [17],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   },
   {
     "fact": "gambit_rules",
     "rule": "GambitBonuses",
     "arguments": [18],
-    "input": "gambitPoints"
+    "input": "gambitPoints",
+    "named": null,
+    "page": {}
   }
 ]

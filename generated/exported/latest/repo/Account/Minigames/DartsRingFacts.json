@@ -1,6 +1,6 @@
 {
-  "0": {"ring": 0, "points": 1, "missesAfterHits": 10},
-  "1": {"ring": 1, "points": 2, "missesAfterHits": 26},
-  "2": {"ring": 2, "points": 3, "missesAfterHits": null},
-  "3": {"ring": 3, "points": 5, "missesAfterHits": null}
+  "0": {"ring": 0, "points": 1, "missesAfterHits": 10, "place": "outermost"},
+  "1": {"ring": 1, "points": 2, "missesAfterHits": 26, "place": "between"},
+  "2": {"ring": 2, "points": 3, "missesAfterHits": null, "place": "between"},
+  "3": {"ring": 3, "points": 5, "missesAfterHits": null, "place": "bullseye"}
 }

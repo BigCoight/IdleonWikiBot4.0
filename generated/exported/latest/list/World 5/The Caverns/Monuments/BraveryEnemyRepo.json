@@ -1,59 +1,59 @@
 [
-  {"wave": 0, "name": "DIRTY NAPKIN", "line": "Eww gross who knows where that thing has been"},
-  {"wave": 1, "name": "LIL BABY SPIDER", "line": "AAAHH KILL IT KILL IT"},
+  {"wave": 0, "line": "Eww gross who knows where that thing has been", "name": "DIRTY NAPKIN"},
+  {"wave": 1, "line": "AAAHH KILL IT KILL IT", "name": "LIL BABY SPIDER"},
   {
     "wave": 2,
-    "name": "STRAW SCARECROW",
-    "line": "A truly intimidating and very much real enemy stood before me"
+    "line": "A truly intimidating and very much real enemy stood before me",
+    "name": "STRAW SCARECROW"
   },
-  {"wave": 3, "name": "DIM NIGHTLIGHT", "line": "In darkness the monsters under the bed thrive"},
-  {"wave": 4, "name": "BEDTIME SHADOW", "line": "AAAAAAAAAHHHH MONSTER"},
+  {"wave": 3, "line": "In darkness the monsters under the bed thrive", "name": "DIM NIGHTLIGHT"},
+  {"wave": 4, "line": "AAAAAAAAAHHHH MONSTER", "name": "BEDTIME SHADOW"},
   {
     "wave": 5,
-    "name": "THE 1[ OF GERMS",
-    "line": "If the sanitizer couldn't get them what chance do I have"
+    "line": "If the sanitizer couldn't get them what chance do I have",
+    "name": "THE 1[ OF GERMS"
   },
-  {"wave": 6, "name": "SLOW ESCORT NPC", "line": "WHY CANT YOU MOVE FASTER YOU FIEND"},
-  {"wave": 7, "name": "MONDAYS", "line": "You haven't stopped bothering me since first grade"},
-  {"wave": 8, "name": "BROCCOLINI", "line": "Terrible taste and pretentious name, I HATE YOU"},
-  {"wave": 9, "name": "POP SONG", "line": "I don't care how many people like it, it sucks!!!"},
-  {"wave": 10, "name": "DOLL TOY", "line": "The lamest of all toys, action figure gang for life!"},
-  {"wave": 11, "name": "INSIDE OUT SOCK", "line": "I nearly lost my mind fixing you every day"},
+  {"wave": 6, "line": "WHY CANT YOU MOVE FASTER YOU FIEND", "name": "SLOW ESCORT NPC"},
+  {"wave": 7, "line": "You haven't stopped bothering me since first grade", "name": "MONDAYS"},
+  {"wave": 8, "line": "Terrible taste and pretentious name, I HATE YOU", "name": "BROCCOLINI"},
+  {"wave": 9, "line": "I don't care how many people like it, it sucks!!!", "name": "POP SONG"},
+  {"wave": 10, "line": "The lamest of all toys, action figure gang for life!", "name": "DOLL TOY"},
+  {"wave": 11, "line": "I nearly lost my mind fixing you every day", "name": "INSIDE OUT SOCK"},
   {
     "wave": 12,
-    "name": "MILKLESS CEREAL",
-    "line": "Truly a horrendous sight to behold on weekend morning"
+    "line": "Truly a horrendous sight to behold on weekend morning",
+    "name": "MILKLESS CEREAL"
   },
   {
     "wave": 13,
-    "name": "EXCESS CALORIES",
-    "line": "Why must you take such a hideous form upon my body?"
+    "line": "Why must you take such a hideous form upon my body?",
+    "name": "EXCESS CALORIES"
   },
   {
     "wave": 14,
-    "name": "SLIGHTLY SHORT LEG",
-    "line": "You FIEND, you ALWAYS make the chair wobble uncontrolably"
+    "line": "You FIEND, you ALWAYS make the chair wobble uncontrolably",
+    "name": "SLIGHTLY SHORT LEG"
   },
-  {"wave": 15, "name": "MUMBLE RAPPER", "line": "What are you even SAYING???"},
+  {"wave": 15, "line": "What are you even SAYING???", "name": "MUMBLE RAPPER"},
   {
     "wave": 16,
-    "name": "VENTRILAKWIST",
-    "line": "Speaking without moving your mouth should be illegal"
+    "line": "Speaking without moving your mouth should be illegal",
+    "name": "VENTRILAKWIST"
   },
-  {"wave": 17, "name": "SPELLING TEST RESULT", "line": "An F? Noooooooo!"},
-  {"wave": 18, "name": "AIRPLANE BABY", "line": "SHUT UP SHUT UPPPPPP"},
+  {"wave": 17, "line": "An F? Noooooooo!", "name": "SPELLING TEST RESULT"},
+  {"wave": 18, "line": "SHUT UP SHUT UPPPPPP", "name": "AIRPLANE BABY"},
   {
     "wave": 19,
-    "name": "SPECIFIC CROW",
-    "line": "Grrr, the one that stole my food Sunday March 11th 2007..."
+    "line": "Grrr, the one that stole my food Sunday March 11th 2007...",
+    "name": "SPECIFIC CROW"
   },
-  {"wave": 20, "name": "CLOWN", "line": "Huh? I wasn't afraid of clowns, I loved clowns!"},
-  {"wave": 21, "name": "ABSENCE OF CLOWNS", "line": "NOOOOOOOOOOOOOOOOoooooo!"},
-  {"wave": 22, "name": "DISCORD CHAT FLEX", "line": "Terrible, just terrible..."},
-  {"wave": 23, "name": "VIDEO GAMES", "line": "The worst media form! You poison our youth!"},
+  {"wave": 20, "line": "Huh? I wasn't afraid of clowns, I loved clowns!", "name": "CLOWN"},
+  {"wave": 21, "line": "NOOOOOOOOOOOOOOOOoooooo!", "name": "ABSENCE OF CLOWNS"},
+  {"wave": 22, "line": "Terrible, just terrible...", "name": "DISCORD CHAT FLEX"},
+  {"wave": 23, "line": "The worst media form! You poison our youth!", "name": "VIDEO GAMES"},
   {
     "wave": 24,
-    "name": null,
-    "line": "It's been a while since the last update, they have formed an army"
+    "line": "It's been a while since the last update, they have formed an army",
+    "name": null
   }
 ]

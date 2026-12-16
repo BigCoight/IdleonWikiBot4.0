@@ -10,7 +10,8 @@
         "slot": null,
         "upgrade": null,
         "bubble": null,
-        "beside": null
+        "beside": null,
+        "label": 0
       },
       {
         "bonus": 1,
@@ -21,7 +22,8 @@
         "slot": 196,
         "upgrade": null,
         "bubble": null,
-        "beside": null
+        "beside": null,
+        "label": 1
       },
       {
         "bonus": 2,
@@ -32,7 +34,8 @@
         "slot": 197,
         "upgrade": null,
         "bubble": null,
-        "beside": null
+        "beside": null,
+        "label": 2
       },
       {
         "bonus": 3,
@@ -43,7 +46,8 @@
         "slot": null,
         "upgrade": null,
         "bubble": "W8",
-        "beside": null
+        "beside": null,
+        "label": 3
       },
       {
         "bonus": 4,
@@ -54,7 +58,8 @@
         "slot": null,
         "upgrade": null,
         "bubble": "A9",
-        "beside": null
+        "beside": null,
+        "label": 4
       },
       {
         "bonus": 5,
@@ -65,7 +70,8 @@
         "slot": null,
         "upgrade": null,
         "bubble": "M9",
-        "beside": null
+        "beside": null,
+        "label": 5
       },
       {
         "bonus": 6,
@@ -76,7 +82,8 @@
         "slot": null,
         "upgrade": 0,
         "bubble": null,
-        "beside": 0
+        "beside": 0,
+        "label": 0
       },
       {
         "bonus": 7,
@@ -87,7 +94,8 @@
         "slot": null,
         "upgrade": 27,
         "bubble": null,
-        "beside": 2
+        "beside": 2,
+        "label": 2
       }
     ],
     "epilogue": {"step": 100, "power": 0.7, "half": 25},

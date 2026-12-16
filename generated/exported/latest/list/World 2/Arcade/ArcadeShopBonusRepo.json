@@ -1,0 +1,1412 @@
+[
+  {
+    "index": 0,
+    "order": 1,
+    "effect": "+{ Base Damage",
+    "bonus": "Base Damage",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 1,
+    "order": 2,
+    "effect": "+{ Base Defence",
+    "bonus": "Base Defence",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 2,
+    "order": 3,
+    "effect": "+{% Total Accuracy",
+    "bonus": "Total Accuracy",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 3,
+    "order": 4,
+    "effect": "+{% Mining EXP gain",
+    "bonus": "Mining EXP gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 4,
+    "order": 5,
+    "effect": "+{% Fishing EXP gain",
+    "bonus": "Fishing EXP gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 5,
+    "order": 6,
+    "effect": "+{% Sample Size",
+    "bonus": "Sample Size",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 6,
+    "order": 7,
+    "effect": "+{% AFK Gains Rate",
+    "bonus": "AFK Gains Rate",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 4,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 7,
+    "order": 8,
+    "effect": "+{ Cap for all Liquids",
+    "bonus": "Cap for all Liquids",
+    "unit": "flat",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 8,
+    "order": 9,
+    "effect": "+{% Multikill per Tier",
+    "bonus": "Multikill per Tier",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 9,
+    "order": 10,
+    "effect": "+{% Catching EXP gain",
+    "bonus": "Catching EXP gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 10,
+    "order": 11,
+    "effect": "+{% Cash from Mobs",
+    "bonus": "Cash from Mobs",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 11,
+    "order": 12,
+    "effect": "+{% Cash from Mobs",
+    "bonus": "Cash from Mobs",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 12,
+    "order": 13,
+    "effect": "+{% Class EXP gain",
+    "bonus": "Class EXP gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 13,
+    "order": 14,
+    "effect": "+{% Shiny Chance",
+    "bonus": "Shiny Chance",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 14,
+    "order": 15,
+    "effect": "+{% Trapping EXP",
+    "bonus": "Trapping EXP",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 15,
+    "order": 16,
+    "effect": "+{ Starting TD Pts",
+    "bonus": "Starting TD Pts",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 16,
+    "order": 17,
+    "effect": "+{ Tab 1 Talent Pt",
+    "bonus": "Tab 1 Talent Pt",
+    "unit": "flat",
+    "curve": {
+      "kind": "intervalAdd",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 1,
+      "x2": 10,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 17,
+    "order": 18,
+    "effect": "+{ Weapon Power",
+    "bonus": "Weapon Power",
+    "unit": "flat",
+    "curve": {
+      "kind": "add",
+      "per": 0.07,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 18,
+    "order": 19,
+    "effect": "+{% Skill EXP gain",
+    "bonus": "Skill EXP gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 19,
+    "order": 20,
+    "effect": "+{ Base STR",
+    "bonus": "Base STR",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 20,
+    "order": 21,
+    "effect": "+{ Base AGI",
+    "bonus": "Base AGI",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 21,
+    "order": 22,
+    "effect": "+{ Base WIS",
+    "bonus": "Base WIS",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 22,
+    "order": 23,
+    "effect": "+{ Base LUK",
+    "bonus": "Base LUK",
+    "unit": "flat",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 23,
+    "order": 24,
+    "effect": "}x Trapping Critters",
+    "bonus": "Trapping Critters",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Trapping Critters", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 24,
+    "order": 25,
+    "effect": "}x Worship Souls",
+    "bonus": "Worship Souls",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Worship Souls", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 25,
+    "order": 26,
+    "effect": "+{% Refinery Speed",
+    "bonus": "Refinery Speed",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 26,
+    "order": 27,
+    "effect": "+{% Forge Capacity",
+    "bonus": "Forge Capacity",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 27,
+    "order": 28,
+    "effect": "+{% Drop Rate",
+    "bonus": "Drop Rate",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 28,
+    "order": 29,
+    "effect": "}x Cooking Speed",
+    "bonus": "Cooking Speed",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Cook SPD multi", "bonus": "Cook SPD multi", "unit": "percent"}
+    ]
+  },
+  {
+    "index": 29,
+    "order": 30,
+    "effect": "+{% Lab EXP gain",
+    "bonus": "Lab EXP gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 30,
+    "order": 31,
+    "effect": "+{% Breed Mob DMG",
+    "bonus": "Breed Mob DMG",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.05", "effect": "+{% Breed Pet DMG", "bonus": "Breed Pet DMG", "unit": null}
+    ]
+  },
+  {
+    "index": 31,
+    "order": 32,
+    "effect": "+{% Nugget Regen",
+    "bonus": "Nugget Regen",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 32,
+    "order": 33,
+    "effect": "+{% Artifact Find",
+    "bonus": "Artifact Find",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.00", "effect": "+{% Arti Find", "bonus": "Arti Find", "unit": null}
+    ]
+  },
+  {
+    "index": 33,
+    "order": 34,
+    "effect": "+{% Sailing Loot",
+    "bonus": "Sailing Loot",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 34,
+    "order": 35,
+    "effect": "+{% W Ess gain",
+    "bonus": "W Ess gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 35,
+    "order": 36,
+    "effect": "+{% Jade gain",
+    "bonus": "Jade gain",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 36,
+    "order": 37,
+    "effect": "+{% Farming EXP",
+    "bonus": "Farming EXP",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 37,
+    "order": 38,
+    "effect": "+{% Divinity EXP",
+    "bonus": "Divinity EXP",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 38,
+    "order": 39,
+    "effect": "}x Villager XP multi",
+    "bonus": "Villager XP multi",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Villager XP multi", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 39,
+    "order": 40,
+    "effect": "+{% Gold Ball Gain",
+    "bonus": "Gold Ball Gain",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 40,
+    "order": 41,
+    "effect": "+{% Deathbringer Bones",
+    "bonus": "Deathbringer Bones",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 41,
+    "order": 42,
+    "effect": "+{% Equinox Fill Rate",
+    "bonus": "Equinox Fill Rate",
+    "unit": "percent",
+    "curve": {
+      "kind": "add",
+      "per": 0.75,
+      "base": 0,
+      "every": 0,
+      "x1": 0,
+      "x2": 0,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 42,
+    "order": 43,
+    "effect": "+{% Monument AFK",
+    "bonus": "Monument AFK",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 43,
+    "order": 44,
+    "effect": "}x Sigil EXP gains",
+    "bonus": "Sigil EXP gains",
+    "unit": "multiplier",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Sigil Speed", "bonus": "Sigil Speed", "unit": "percent"}
+    ]
+  },
+  {
+    "index": 44,
+    "order": 45,
+    "effect": "+{% Construction Build",
+    "bonus": "Construction Build",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 45,
+    "order": 46,
+    "effect": "+{% Burger",
+    "bonus": "Burger",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 46,
+    "order": 47,
+    "effect": "+{% Total Damage",
+    "bonus": "Total Damage",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 47,
+    "order": 48,
+    "effect": "+{% Windwalker Dust",
+    "bonus": "Windwalker Dust",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 48,
+    "order": 49,
+    "effect": "}x Medallion Chance",
+    "bonus": "Medallion Chance",
+    "unit": "multiplier",
+    "curve": {"kind": "add", "per": 0.5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Medallion Chance", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 49,
+    "order": 50,
+    "effect": "}x Breedability Rate",
+    "bonus": "Breedability Rate",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Breedability Rate", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 50,
+    "order": 51,
+    "effect": "+{% Arcane Tachyons",
+    "bonus": "Arcane Tachyons",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 51,
+    "order": 52,
+    "effect": "+{% Emperor Bonuses",
+    "bonus": "Emperor Bonuses",
+    "unit": "percent",
+    "curve": {"kind": "add", "per": 0.2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 52,
+    "order": 53,
+    "effect": "+{% Sneaking XP multi",
+    "bonus": "Sneaking XP multi",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 53,
+    "order": 54,
+    "effect": "}x Summon XP multi",
+    "bonus": "Summon XP multi",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Summon XP multi", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 54,
+    "order": 55,
+    "effect": "+{% Prisma Bonuses",
+    "bonus": "Prisma Bonuses",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 55,
+    "order": 56,
+    "effect": "}x Spelunking Amber",
+    "bonus": "Spelunking Amber",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Spelunking Amber", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 56,
+    "order": 57,
+    "effect": "+{% Spelunk XP multi",
+    "bonus": "Spelunk XP multi",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 57,
+    "order": 58,
+    "effect": "+{% Daily Coral",
+    "bonus": "Daily Coral",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 58,
+    "order": 59,
+    "effect": "+{% Palette Luck",
+    "bonus": "Palette Luck",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 59,
+    "order": 60,
+    "effect": "+{% Meritocracy Bonus",
+    "bonus": "Meritocracy Bonus",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 10,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 60,
+    "order": 61,
+    "effect": "+{% Class XP multi",
+    "bonus": "Class XP multi",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 61,
+    "order": 62,
+    "effect": "+{% Kruk Bubble LVs",
+    "bonus": "Kruk Bubble LVs",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 62,
+    "order": 63,
+    "effect": "}x Minehead Currency",
+    "bonus": "Minehead Currency",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Minehead Currency", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 63,
+    "order": 64,
+    "effect": "}x Research XP",
+    "bonus": "Research XP",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 20,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Research XP", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 64,
+    "order": 65,
+    "effect": "+{% Megacrop Chance",
+    "bonus": "Megacrop Chance",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 65,
+    "order": 66,
+    "effect": "+{% New Crown Chance",
+    "bonus": "New Crown Chance",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 15,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 66,
+    "order": 67,
+    "effect": "+{% Artifact Find",
+    "bonus": "Artifact Find",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 60,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 67,
+    "order": 68,
+    "effect": "}x Sushi Bucks",
+    "bonus": "Sushi Bucks",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Sushi Bucks", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 68,
+    "order": 69,
+    "effect": "}x Fountain Speed",
+    "bonus": "Fountain Speed",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 30,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Fountain Speed", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 69,
+    "order": 70,
+    "effect": "+{% Cook Mastery EXP",
+    "bonus": "Cook Mastery EXP",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 70,
+    "order": 71,
+    "effect": "+{% Kingdom Resources",
+    "bonus": "Kingdom Resources",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 6,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 71,
+    "order": 72,
+    "effect": "+{% Marble Drop Rate",
+    "bonus": "Marble Drop Rate",
+    "unit": "percent",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 3,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 72,
+    "order": 73,
+    "effect": "}x Jelly Bloodcells",
+    "bonus": "Jelly Bloodcells",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 5,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": [
+      {"build": "1.23", "effect": "+{% Jelly Bloodcells", "bonus": null, "unit": "percent"}
+    ]
+  },
+  {
+    "index": 73,
+    "order": 74,
+    "effect": "}x hourly Lumi Gain",
+    "bonus": "hourly Lumi Gain",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 40,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 74,
+    "order": 75,
+    "effect": "}x Mining EXP Gain",
+    "bonus": "Mining EXP Gain",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 50,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 75,
+    "order": 76,
+    "effect": "}x Mining Efficiency",
+    "bonus": "Mining Efficiency",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 100,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  },
+  {
+    "index": 76,
+    "order": 77,
+    "effect": "}x Ore Muncher EXP",
+    "bonus": "Ore Muncher EXP",
+    "unit": "multiplier",
+    "curve": {
+      "kind": "decay",
+      "per": 0,
+      "base": 0,
+      "every": 0,
+      "x1": 25,
+      "x2": 100,
+      "round": "",
+      "formula": ""
+    },
+    "maxLevel": 100,
+    "topLevel": 102,
+    "history": []
+  }
+]

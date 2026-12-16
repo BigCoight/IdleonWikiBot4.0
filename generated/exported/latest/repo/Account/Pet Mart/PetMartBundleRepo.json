@@ -1,0 +1,138 @@
+{
+  "9": {
+    "name": "CRYOLOGY PACK",
+    "pet": "Cryosnake",
+    "offered": 1,
+    "gems": 1000,
+    "crystals": 500,
+    "priceDollars": 4
+  },
+  "15": {
+    "name": "MAMA TROLL PACK",
+    "pet": "Mama Troll",
+    "offered": 2,
+    "gems": 5250,
+    "crystals": 2650,
+    "priceDollars": 25
+  },
+  "11": {
+    "name": "MANTA RAY PACK",
+    "pet": "Mantaray",
+    "offered": 3,
+    "gems": 4100,
+    "crystals": 2000,
+    "priceDollars": 19
+  },
+  "1": {
+    "name": "KOISOME PACK:",
+    "pet": "Koi Fish",
+    "offered": 4,
+    "gems": 3400,
+    "crystals": 1350,
+    "priceDollars": 13
+  },
+  "3": {
+    "name": "PIRATE PACK",
+    "pet": "Pirate Deckhand",
+    "offered": 5,
+    "gems": 5500,
+    "crystals": 3100,
+    "priceDollars": 30
+  },
+  "8": {
+    "name": "HIVEMIND PACK",
+    "pet": "Rift Hivemind",
+    "offered": 6,
+    "gems": 4700,
+    "crystals": 2500,
+    "priceDollars": 23
+  },
+  "10": {
+    "name": "MECHANIC PACK",
+    "pet": "Mechanical Mouse",
+    "offered": 7,
+    "gems": 1450,
+    "crystals": 700,
+    "priceDollars": 6
+  },
+  "7": {
+    "name": "NIGHTMARE PACK",
+    "pet": "Rift Stalker",
+    "offered": 8,
+    "gems": 6600,
+    "crystals": 3600,
+    "priceDollars": 35
+  },
+  "14": {
+    "name": "CLAMMIE PACK",
+    "pet": "Clammie",
+    "offered": 9,
+    "gems": 1250,
+    "crystals": 750,
+    "priceDollars": 5
+  },
+  "13": {
+    "name": "KING DOOT PACK",
+    "pet": "King Doot",
+    "offered": 10,
+    "gems": 2500,
+    "crystals": 1000,
+    "priceDollars": 10
+  },
+  "12": {
+    "name": "BABY TROLL PACK",
+    "pet": "Baby Troll",
+    "offered": 11,
+    "gems": 2600,
+    "crystals": 1100,
+    "priceDollars": 10
+  },
+  "0": {
+    "name": "JELLY JOY PACK:",
+    "pet": "Jellofish",
+    "offered": 12,
+    "gems": 2500,
+    "crystals": 800,
+    "priceDollars": 7
+  },
+  "2": {
+    "name": "NEONSCALE PACK",
+    "pet": "Neonscale",
+    "offered": 13,
+    "gems": 4200,
+    "crystals": 2100,
+    "priceDollars": 20
+  },
+  "5": {
+    "name": "DREADNAUGHT PACK",
+    "pet": "Dreadnaught Captain",
+    "offered": 14,
+    "gems": 10000,
+    "crystals": 5500,
+    "priceDollars": 50
+  },
+  "4": {
+    "name": "MAGNIFISH PACK",
+    "pet": "Magni Pufferfin",
+    "offered": null,
+    "gems": 8200,
+    "crystals": 4500,
+    "priceDollars": 40
+  },
+  "16": {
+    "name": "GLOWING PACK",
+    "pet": "Glowfish",
+    "offered": null,
+    "gems": 5300,
+    "crystals": 2500,
+    "priceDollars": 27
+  },
+  "17": {
+    "name": "ANCIENT PACK",
+    "pet": "Ancientfish",
+    "offered": null,
+    "gems": 5250,
+    "crystals": 3000,
+    "priceDollars": 34
+  }
+}

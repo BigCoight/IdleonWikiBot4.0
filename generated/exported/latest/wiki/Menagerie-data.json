@@ -414,6 +414,18 @@
       "counter": "claim"
      },
      "picture_file": "Menagerie Mission 33.png"
+    },
+    {
+     "slot": 34,
+     "number": 34,
+     "text": "Claim { Celestial Skulls from the Rift",
+     "requirement": {
+      "kind": "add",
+      "per": 15,
+      "base": 10,
+      "counter": "claim"
+     },
+     "picture_file": "Menagerie Mission 34.png"
     }
    ],
    "fields": [

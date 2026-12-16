@@ -1,0 +1,722 @@
+[
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [0],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [1],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [2],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [3],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [4],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [5],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [6],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [7],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [8],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [9],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [10],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [11],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [12],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [13],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [14],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [15],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [16],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [17],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [18],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [19],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [20],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [21],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [22],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [23],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [24],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [25],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [26],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [27],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [28],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [29],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [30],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [31],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [32],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [33],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [34],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [35],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [36],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [37],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [38],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [39],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [40],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [41],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [42],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [43],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [44],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [45],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [46],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [47],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [48],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [49],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [50],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [51],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [52],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [53],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [54],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [55],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [56],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [57],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [58],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [59],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [60],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [61],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [62],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [63],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [64],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [65],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [66],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [67],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [68],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [69],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [70],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [71],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [72],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [73],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [74],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [75],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [76],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [77],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [78],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [79],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [80],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [81],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [82],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [83],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [84],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [85],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [86],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [87],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [88],
+    "input": "L",
+    "named": null,
+    "page": {}
+  },
+  {
+    "fact": "summoning_cost_rules",
+    "rule": "VaultUpgCost",
+    "arguments": [89],
+    "input": "L",
+    "named": null,
+    "page": {}
+  }
+]

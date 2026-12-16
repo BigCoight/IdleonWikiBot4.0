@@ -12,7 +12,7 @@
         {"index": 4, "text": "{% Skill EXP gain", "base": 30},
         {"index": 5, "text": "{% more Coins", "base": 40}
       ],
-      "curve": {"cap": 1, "floor": 0.2, "scale": 1, "levelCap": 12000, "half": 3000},
+      "curve": {"cap": 1, "floor": 0.2, "scale": 1, "level_cap": 12000, "half": 3000},
       "offered": [0, 1, 2, 3, 4, 5],
       "offeredBy": null,
       "shares": [
@@ -34,7 +34,7 @@
         {"index": 5, "text": "{% more Coins", "base": 40},
         {"index": 6, "text": "{% Extra Kills", "base": 10}
       ],
-      "curve": {"cap": 1.5, "floor": 0.25, "scale": 1.5, "levelCap": 30000, "half": 12000},
+      "curve": {"cap": 1.5, "floor": 0.25, "scale": 1.5, "level_cap": 30000, "half": 12000},
       "offered": null,
       "offeredBy": "A_friendBons",
       "shares": [
@@ -56,7 +56,7 @@
         {"index": 5, "text": "{% more Coins", "base": 40},
         {"index": 6, "text": "{% Extra Kills", "base": 10}
       ],
-      "curve": {"cap": 1.5, "floor": 0.25, "scale": 1.5, "levelCap": 30000, "half": 12000},
+      "curve": {"cap": 1.5, "floor": 0.25, "scale": 1.5, "level_cap": 30000, "half": 12000},
       "offered": null,
       "offeredBy": "A_friendBons",
       "shares": [

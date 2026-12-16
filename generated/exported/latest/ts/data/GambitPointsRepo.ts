@@ -12,7 +12,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 0
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(1, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -20,7 +22,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 1
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(2, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -28,7 +32,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 2
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(3, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -36,7 +42,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 3
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(4, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -44,7 +52,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 4
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(5, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -52,7 +62,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 5
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(6, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -60,7 +72,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 6
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(7, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -68,7 +82,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 7
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(8, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -76,7 +92,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 8
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(9, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -84,7 +102,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 9
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(10, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -92,7 +112,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 10
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(11, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -100,7 +122,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 11
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(12, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -108,7 +132,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 12
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(13, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -116,7 +142,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 13
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(14, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -124,7 +152,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 14
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(15, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -132,7 +162,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 15
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(16, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -140,7 +172,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 16
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(17, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -148,7 +182,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 17
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         }),
         new RulePriceBase(18, <RulePriceModel>{
             "fact": "gambit_rules",
@@ -156,7 +192,9 @@ export const initGambitPointsRepo = () => {
             "arguments": [
                 18
             ],
-            "input": "gambitPoints"
+            "input": "gambitPoints",
+            "named": undefined,
+            "page": {}
         })    
 ]
 }

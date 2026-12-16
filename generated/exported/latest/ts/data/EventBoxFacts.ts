@@ -3,6 +3,7 @@ import { AccountSettingModel } from '../model/accountSettingModel';
 import { AccountTestModel } from '../model/accountTestModel';
 import { BoxCounterModel } from '../model/boxCounterModel';
 import { BoxRarePrizeModel } from '../model/boxRarePrizeModel';
+import { CardTestModel } from '../model/cardTestModel';
 import { EventBoxOutcomeModel } from '../model/eventBoxOutcomeModel';
 import { RollRangeModel } from '../model/rollRangeModel';
 import { SpawnedStatModel } from '../model/spawnedStatModel';
@@ -56,6 +57,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -121,6 +123,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -175,6 +178,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -235,6 +239,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -289,6 +294,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -343,6 +349,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -402,6 +409,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -450,6 +458,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -504,6 +513,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -563,6 +573,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -611,6 +622,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -665,6 +677,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -724,6 +737,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -772,6 +786,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -826,6 +841,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -885,6 +901,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -933,6 +950,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -987,6 +1005,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -1046,6 +1065,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1094,6 +1114,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1148,6 +1169,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -1207,6 +1229,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1255,6 +1278,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1309,6 +1333,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -1368,6 +1393,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1416,6 +1442,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1470,6 +1497,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -1529,6 +1557,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1577,6 +1606,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1631,6 +1661,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -1690,6 +1721,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1738,6 +1770,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1792,6 +1825,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -1851,6 +1885,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1899,6 +1934,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -1953,6 +1989,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2012,6 +2049,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2060,6 +2098,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2114,6 +2153,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2173,6 +2213,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2221,6 +2262,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2275,6 +2317,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2334,6 +2377,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2382,6 +2426,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2436,6 +2481,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2495,6 +2541,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2543,6 +2590,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2597,6 +2645,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2656,6 +2705,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2704,6 +2754,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2758,6 +2809,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2817,6 +2869,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2865,6 +2918,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -2919,6 +2973,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -2978,6 +3033,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3026,6 +3082,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3080,6 +3137,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -3139,6 +3197,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3187,6 +3246,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3241,6 +3301,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -3300,6 +3361,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3348,6 +3410,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3402,6 +3465,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -3461,6 +3525,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3509,6 +3574,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3563,6 +3629,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -3622,6 +3689,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3670,6 +3738,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3724,6 +3793,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -3783,6 +3853,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3831,6 +3902,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3885,6 +3957,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -3944,6 +4017,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -3992,6 +4066,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -4046,6 +4121,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -4105,6 +4181,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -4153,6 +4230,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest49",
             "trigger": "OpenSummerCooler",
@@ -4199,6 +4277,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest50",
             "trigger": "OpenSummerOyster",
@@ -4253,6 +4332,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest50",
             "trigger": "OpenSummerOyster",
@@ -4307,6 +4387,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest43",
             "trigger": "EasterCandyBunny",
@@ -4361,6 +4442,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest43",
             "trigger": "EasterCandyBunny",
@@ -4421,6 +4503,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
@@ -4470,6 +4553,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
@@ -4519,6 +4603,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
@@ -4568,6 +4653,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
@@ -4617,6 +4703,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
@@ -4666,6 +4753,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest44",
             "trigger": "EasterGoldEgg",
@@ -4711,6 +4799,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest39",
             "trigger": "OpenLoveLetter",
@@ -4767,6 +4856,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -4821,6 +4911,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -4875,6 +4966,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -4923,6 +5015,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -4971,6 +5064,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5019,6 +5113,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5067,6 +5162,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5115,6 +5211,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5163,6 +5260,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5211,6 +5309,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5259,6 +5358,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5307,6 +5407,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5355,6 +5456,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5403,6 +5505,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5451,6 +5554,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5499,6 +5603,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5547,6 +5652,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5595,6 +5701,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5643,6 +5750,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5691,6 +5799,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5739,6 +5848,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5787,6 +5897,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5835,6 +5946,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5883,6 +5995,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5931,6 +6044,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -5979,6 +6093,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6027,6 +6142,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6075,6 +6191,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6123,6 +6240,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6171,6 +6289,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6219,6 +6338,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6267,6 +6387,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6315,6 +6436,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6363,6 +6485,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6411,6 +6534,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6459,6 +6583,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6507,6 +6632,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6555,6 +6681,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6603,6 +6730,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6651,6 +6779,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6699,6 +6828,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6747,6 +6877,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6795,6 +6926,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest40",
             "trigger": "OpenChocoBox",
@@ -6844,6 +6976,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -6895,6 +7028,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -6934,6 +7068,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -6980,6 +7115,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7031,6 +7167,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7070,6 +7207,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7116,6 +7254,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7167,6 +7306,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7206,6 +7346,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7252,6 +7393,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7303,6 +7445,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7342,6 +7485,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7388,6 +7532,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7439,6 +7584,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7478,6 +7624,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7524,6 +7671,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7575,6 +7723,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7614,6 +7763,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7660,6 +7810,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7711,6 +7862,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7750,6 +7902,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7796,6 +7949,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7847,6 +8001,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7886,6 +8041,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -7932,6 +8088,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -7983,6 +8140,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -8022,6 +8180,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -8068,6 +8227,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -8119,6 +8279,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -8158,6 +8319,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -8204,6 +8366,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 67,
@@ -8255,6 +8418,7 @@ export const initEventBoxFacts = () => {
                     "value": 0.5
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -8294,6 +8458,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest70",
             "trigger": "iOSbox",
@@ -8331,6 +8496,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8368,6 +8534,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8405,6 +8572,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8442,6 +8610,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8479,6 +8648,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8516,6 +8686,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8553,6 +8724,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8590,6 +8762,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8627,6 +8800,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8664,6 +8838,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest64",
             "trigger": "Xmas2021",
@@ -8715,6 +8890,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -8780,6 +8956,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -8834,6 +9011,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -8900,6 +9078,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -8960,6 +9139,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9026,6 +9206,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9086,6 +9267,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9140,6 +9322,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -9199,6 +9382,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9247,6 +9431,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9301,6 +9486,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -9360,6 +9546,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9408,6 +9595,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9462,6 +9650,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -9521,6 +9710,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9569,6 +9759,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9623,6 +9814,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -9682,6 +9874,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9730,6 +9923,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9784,6 +9978,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -9843,6 +10038,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9891,6 +10087,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -9945,6 +10142,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10004,6 +10202,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10052,6 +10251,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10106,6 +10306,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10165,6 +10366,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10213,6 +10415,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10267,6 +10470,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10326,6 +10530,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10374,6 +10579,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10428,6 +10634,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10487,6 +10694,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10535,6 +10743,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10589,6 +10798,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10648,6 +10858,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10696,6 +10907,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10750,6 +10962,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10809,6 +11022,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10857,6 +11071,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -10911,6 +11126,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -10970,6 +11186,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11018,6 +11235,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11072,6 +11290,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -11131,6 +11350,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11179,6 +11399,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11233,6 +11454,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -11292,6 +11514,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11340,6 +11563,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11394,6 +11618,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -11453,6 +11678,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11501,6 +11727,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11555,6 +11782,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -11614,6 +11842,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11662,6 +11891,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11716,6 +11946,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -11775,6 +12006,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11823,6 +12055,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11877,6 +12110,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -11936,6 +12170,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -11984,6 +12219,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12038,6 +12274,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -12097,6 +12334,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12145,6 +12383,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12199,6 +12438,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -12258,6 +12498,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12306,6 +12547,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12360,6 +12602,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -12419,6 +12662,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12467,6 +12711,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest75",
             "trigger": "OpenSpringBox",
@@ -12521,6 +12766,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -12586,6 +12832,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -12640,6 +12887,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -12706,6 +12954,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -12766,6 +13015,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -12832,6 +13082,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -12892,6 +13143,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -12946,6 +13198,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13005,6 +13258,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13053,6 +13307,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13107,6 +13362,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13166,6 +13422,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13214,6 +13471,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13268,6 +13526,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13327,6 +13586,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13375,6 +13635,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13429,6 +13690,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13488,6 +13750,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13536,6 +13799,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13590,6 +13854,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13649,6 +13914,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13697,6 +13963,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13751,6 +14018,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13810,6 +14078,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13858,6 +14127,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -13912,6 +14182,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -13971,6 +14242,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14019,6 +14291,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14073,6 +14346,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -14132,6 +14406,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14180,6 +14455,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14234,6 +14510,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -14293,6 +14570,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14341,6 +14619,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14395,6 +14674,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -14454,6 +14734,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14502,6 +14783,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14556,6 +14838,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -14615,6 +14898,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14663,6 +14947,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14717,6 +15002,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -14776,6 +15062,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14824,6 +15111,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14878,6 +15166,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -14937,6 +15226,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -14985,6 +15275,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15039,6 +15330,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -15098,6 +15390,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15146,6 +15439,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15200,6 +15494,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -15259,6 +15554,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15307,6 +15603,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15361,6 +15658,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -15420,6 +15718,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15468,6 +15767,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15522,6 +15822,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -15581,6 +15882,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15629,6 +15931,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15683,6 +15986,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -15742,6 +16046,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15790,6 +16095,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15844,6 +16150,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -15903,6 +16210,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -15951,6 +16259,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16005,6 +16314,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -16064,6 +16374,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16112,6 +16423,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16166,6 +16478,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -16225,6 +16538,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16273,6 +16587,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16327,6 +16642,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -16386,6 +16702,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16434,6 +16751,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16488,6 +16806,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -16547,6 +16866,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16595,6 +16915,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16649,6 +16970,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -16708,6 +17030,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16756,6 +17079,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16810,6 +17134,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -16869,6 +17194,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16917,6 +17243,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest79",
             "trigger": "OpenSummerCooler2",
@@ -16971,6 +17298,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -17036,6 +17364,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17090,6 +17419,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17150,6 +17480,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17204,6 +17535,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17258,6 +17590,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -17317,6 +17650,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17365,6 +17699,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17419,6 +17754,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -17478,6 +17814,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17526,6 +17863,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17580,6 +17918,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -17639,6 +17978,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17687,6 +18027,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17741,6 +18082,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -17800,6 +18142,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17848,6 +18191,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -17902,6 +18246,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -17961,6 +18306,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18009,6 +18355,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18063,6 +18410,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -18122,6 +18470,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18170,6 +18519,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18224,6 +18574,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -18283,6 +18634,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18331,6 +18683,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18385,6 +18738,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -18444,6 +18798,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18492,6 +18847,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18546,6 +18902,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -18605,6 +18962,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18653,6 +19011,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18707,6 +19066,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -18766,6 +19126,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18814,6 +19175,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18868,6 +19230,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -18927,6 +19290,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -18975,6 +19339,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19029,6 +19394,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -19088,6 +19454,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19136,6 +19503,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19190,6 +19558,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -19249,6 +19618,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19297,6 +19667,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19351,6 +19722,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -19410,6 +19782,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19458,6 +19831,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19512,6 +19886,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -19571,6 +19946,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19619,6 +19995,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19673,6 +20050,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -19732,6 +20110,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19780,6 +20159,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19834,6 +20214,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -19893,6 +20274,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19941,6 +20323,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -19995,6 +20378,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -20054,6 +20438,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20102,6 +20487,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20156,6 +20542,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -20215,6 +20602,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20263,6 +20651,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20317,6 +20706,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -20376,6 +20766,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20424,6 +20815,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20478,6 +20870,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -20537,6 +20930,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20585,6 +20979,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20639,6 +21034,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -20698,6 +21094,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20746,6 +21143,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20800,6 +21198,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -20859,6 +21258,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20907,6 +21307,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -20961,6 +21362,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -21020,6 +21422,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -21068,6 +21471,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -21122,6 +21526,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -21181,6 +21586,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -21229,6 +21635,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -21283,6 +21690,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -21342,6 +21750,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -21390,6 +21799,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest85",
             "trigger": "3rdYearAnni",
@@ -21430,6 +21840,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21467,6 +21878,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21504,6 +21916,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21541,6 +21954,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21578,6 +21992,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21615,6 +22030,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21652,6 +22068,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21689,6 +22106,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21726,6 +22144,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21763,6 +22182,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21800,6 +22220,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21837,6 +22258,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21874,6 +22296,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest91",
             "trigger": "OpenGiftmasGold24",
@@ -21913,6 +22336,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -21963,6 +22387,7 @@ export const initEventBoxFacts = () => {
                     "value": 600
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22019,6 +22444,7 @@ export const initEventBoxFacts = () => {
                     "value": 300
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22075,6 +22501,7 @@ export const initEventBoxFacts = () => {
                     "value": 300
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22118,6 +22545,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22161,6 +22589,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22204,6 +22633,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22247,6 +22677,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22289,6 +22720,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22331,6 +22763,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22373,6 +22806,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22415,6 +22849,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22457,6 +22892,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22499,6 +22935,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22541,6 +22978,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22583,6 +23021,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22625,6 +23064,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22667,6 +23107,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22709,6 +23150,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22751,6 +23193,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22793,6 +23236,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22835,6 +23279,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22877,6 +23322,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22919,6 +23365,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -22961,6 +23408,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23003,6 +23451,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23045,6 +23494,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23087,6 +23537,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23129,6 +23580,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23171,6 +23623,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23221,6 +23674,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -23276,6 +23730,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -23331,6 +23786,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23381,6 +23837,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23431,6 +23888,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23481,6 +23939,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23531,6 +23990,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23581,6 +24041,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23631,6 +24092,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23681,6 +24143,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23731,6 +24194,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23781,6 +24245,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23831,6 +24296,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23881,6 +24347,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23931,6 +24398,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -23981,6 +24449,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24031,6 +24500,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24081,6 +24551,7 @@ export const initEventBoxFacts = () => {
                     "value": 1400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24123,6 +24594,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24165,6 +24637,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24207,6 +24680,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24249,6 +24723,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24291,6 +24766,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24333,6 +24809,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24375,6 +24852,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24417,6 +24895,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24459,6 +24938,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24501,6 +24981,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24543,6 +25024,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24585,6 +25067,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24627,6 +25110,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24669,6 +25153,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24711,6 +25196,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24753,6 +25239,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest92",
             "trigger": "OpenGiftmasPresent24",
@@ -24785,6 +25272,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest88",
             "trigger": "OpenSummerGoldenOyster",
@@ -24836,6 +25324,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -24901,6 +25390,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -24955,6 +25445,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25021,6 +25512,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25081,6 +25573,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25147,6 +25640,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25207,6 +25701,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25261,6 +25756,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -25320,6 +25816,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25368,6 +25865,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25422,6 +25920,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -25481,6 +25980,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25529,6 +26029,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25583,6 +26084,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -25642,6 +26144,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25690,6 +26193,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25744,6 +26248,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -25803,6 +26308,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25851,6 +26357,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -25905,6 +26412,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -25964,6 +26472,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26012,6 +26521,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26066,6 +26576,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -26125,6 +26636,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26173,6 +26685,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26227,6 +26740,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -26286,6 +26800,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26334,6 +26849,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26388,6 +26904,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -26447,6 +26964,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26495,6 +27013,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26549,6 +27068,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -26608,6 +27128,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26656,6 +27177,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26710,6 +27232,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -26769,6 +27292,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26817,6 +27341,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26871,6 +27396,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -26930,6 +27456,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -26978,6 +27505,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27032,6 +27560,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -27091,6 +27620,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27139,6 +27669,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27193,6 +27724,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -27252,6 +27784,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27300,6 +27833,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27354,6 +27888,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -27413,6 +27948,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27461,6 +27997,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27515,6 +28052,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -27574,6 +28112,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27622,6 +28161,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27676,6 +28216,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -27735,6 +28276,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27783,6 +28325,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27837,6 +28380,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -27896,6 +28440,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27944,6 +28489,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -27998,6 +28544,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -28057,6 +28604,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -28105,6 +28653,7 @@ export const initEventBoxFacts = () => {
                     "value": 400
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest109",
             "trigger": "OpenCropfallBasket",
@@ -28159,6 +28708,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -28224,6 +28774,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28278,6 +28829,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28344,6 +28896,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28404,6 +28957,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28470,6 +29024,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28530,6 +29085,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28584,6 +29140,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -28643,6 +29200,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28691,6 +29249,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28745,6 +29304,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -28804,6 +29364,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28852,6 +29413,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -28906,6 +29468,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -28965,6 +29528,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29013,6 +29577,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29067,6 +29632,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -29126,6 +29692,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29174,6 +29741,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29228,6 +29796,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -29287,6 +29856,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29335,6 +29905,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29389,6 +29960,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -29448,6 +30020,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29496,6 +30069,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29550,6 +30124,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -29609,6 +30184,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29657,6 +30233,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29711,6 +30288,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -29770,6 +30348,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29818,6 +30397,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29872,6 +30452,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -29931,6 +30512,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -29979,6 +30561,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30033,6 +30616,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -30092,6 +30676,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30140,6 +30725,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30194,6 +30780,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -30253,6 +30840,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30301,6 +30889,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30355,6 +30944,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -30414,6 +31004,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30462,6 +31053,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30516,6 +31108,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -30575,6 +31168,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30623,6 +31217,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30677,6 +31272,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -30736,6 +31332,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30784,6 +31381,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30838,6 +31436,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -30897,6 +31496,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30945,6 +31545,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -30999,6 +31600,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -31058,6 +31660,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31106,6 +31709,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31160,6 +31764,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -31219,6 +31824,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31267,6 +31873,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31321,6 +31928,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -31380,6 +31988,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31428,6 +32037,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31482,6 +32092,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -31541,6 +32152,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31589,6 +32201,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31643,6 +32256,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [
                 {
                     "slot": 25,
@@ -31702,6 +32316,7 @@ export const initEventBoxFacts = () => {
                     "value": 800
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31750,6 +32365,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest113",
             "trigger": "OpenGiftmasPresent25",
@@ -31798,6 +32414,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -31852,6 +32469,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -31906,6 +32524,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -31954,6 +32573,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32002,6 +32622,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32050,6 +32671,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32098,6 +32720,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32146,6 +32769,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32194,6 +32818,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32242,6 +32867,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32290,6 +32916,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32338,6 +32965,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32386,6 +33014,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32434,6 +33063,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32482,6 +33112,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32530,6 +33161,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32578,6 +33210,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32626,6 +33259,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32674,6 +33308,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32722,6 +33357,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32770,6 +33406,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32818,6 +33455,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32866,6 +33504,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32914,6 +33553,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -32962,6 +33602,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33010,6 +33651,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33058,6 +33700,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33106,6 +33749,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33154,6 +33798,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33202,6 +33847,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33250,6 +33896,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33298,6 +33945,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33346,6 +33994,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33394,6 +34043,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33442,6 +34092,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33490,6 +34141,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33538,6 +34190,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33586,6 +34239,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33634,6 +34288,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33682,6 +34337,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33730,6 +34386,7 @@ export const initEventBoxFacts = () => {
                     "value": 500
                 }
             ],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest117",
             "trigger": "GoldrushEventBox",
@@ -33770,6 +34427,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -33807,6 +34465,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -33844,6 +34503,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -33881,6 +34541,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -33918,6 +34579,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -33955,6 +34617,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -33992,6 +34655,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -34029,6 +34693,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -34066,6 +34731,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -34103,6 +34769,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -34140,6 +34807,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "Quest42",
             "trigger": "EasterEgg",
@@ -34188,6 +34856,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34236,6 +34905,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34284,6 +34954,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34332,6 +35003,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34380,6 +35052,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34428,6 +35101,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34476,6 +35150,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34524,6 +35199,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34572,6 +35248,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34620,6 +35297,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34668,6 +35346,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34716,6 +35395,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34764,6 +35444,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34812,6 +35493,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34860,6 +35542,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34908,6 +35591,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -34956,6 +35640,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35004,6 +35689,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35052,6 +35738,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35100,6 +35787,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35148,6 +35836,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35196,6 +35885,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35244,6 +35934,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35292,6 +35983,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35340,6 +36032,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35388,6 +36081,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35436,6 +36130,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35484,6 +36179,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35532,6 +36228,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35580,6 +36277,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35628,6 +36326,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35676,6 +36375,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35724,6 +36424,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35772,6 +36473,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35820,6 +36522,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35868,6 +36571,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35916,6 +36620,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -35964,6 +36669,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36012,6 +36718,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36058,6 +36765,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36104,6 +36812,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36150,6 +36859,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36196,6 +36906,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36242,6 +36953,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36288,6 +37000,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36334,6 +37047,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36380,6 +37094,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36426,6 +37141,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36472,6 +37188,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36518,6 +37235,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36564,6 +37282,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36610,6 +37329,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36656,6 +37376,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36702,6 +37423,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36748,6 +37470,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36794,6 +37517,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36840,6 +37564,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36886,6 +37611,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36932,6 +37658,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -36978,6 +37705,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37024,6 +37752,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37070,6 +37799,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37116,6 +37846,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37162,6 +37893,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37208,6 +37940,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37254,6 +37987,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37300,6 +38034,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37346,6 +38081,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37392,6 +38128,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37438,6 +38175,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37484,6 +38222,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37530,6 +38269,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack6",
             "trigger": "OpenW5Pack",
@@ -37578,6 +38318,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37626,6 +38367,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37674,6 +38416,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37722,6 +38465,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37770,6 +38514,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37818,6 +38563,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37866,6 +38612,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37914,6 +38661,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -37962,6 +38710,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38010,6 +38759,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38058,6 +38808,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38106,6 +38857,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38154,6 +38906,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38202,6 +38955,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38250,6 +39004,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38298,6 +39053,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38346,6 +39102,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38394,6 +39151,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38442,6 +39200,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38490,6 +39249,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38538,6 +39298,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38586,6 +39347,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38634,6 +39396,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38682,6 +39445,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38730,6 +39494,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38778,6 +39543,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38826,6 +39592,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38874,6 +39641,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38922,6 +39690,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -38970,6 +39739,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39018,6 +39788,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39066,6 +39837,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39114,6 +39886,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39162,6 +39935,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39210,6 +39984,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39258,6 +40033,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39306,6 +40082,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39354,6 +40131,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39402,6 +40180,7 @@ export const initEventBoxFacts = () => {
             ],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39448,6 +40227,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39494,6 +40274,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39540,6 +40321,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39586,6 +40368,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39632,6 +40415,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39678,6 +40462,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39724,6 +40509,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39770,6 +40556,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39816,6 +40603,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39862,6 +40650,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39908,6 +40697,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -39954,6 +40744,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40000,6 +40791,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40046,6 +40838,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40092,6 +40885,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40138,6 +40932,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40184,6 +40979,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40230,6 +41026,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40276,6 +41073,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40322,6 +41120,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40368,6 +41167,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40414,6 +41214,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40460,6 +41261,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40506,6 +41308,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40552,6 +41355,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40598,6 +41402,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40644,6 +41449,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40690,6 +41496,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40736,6 +41543,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40782,6 +41590,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40828,6 +41637,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40874,6 +41684,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
@@ -40920,6 +41731,7 @@ export const initEventBoxFacts = () => {
             "states": [],
             "grants": [],
             "accountTests": [],
+            "cardTests": [],
             "accountSettings": [],
             "box": "CardPack7",
             "trigger": "OpenW6Pack",
