@@ -69,7 +69,7 @@ class DartsShop(Combined[DartsShopRow]):
 class DartsPlayRepo(Repository[DartsPlay]):
     """One row, keyed `ONLY`: the wind's re-roll and chance from ``darts_rules``, and `DartsStreakFacts`."""
 
-    place = Place("Minigames")
+    place = Place("Minigames", plumbing=True)
 
     streaks: DartsStreakFacts
 

@@ -8,6 +8,7 @@ from idleonwikibot.models.world_3.worship.worship_rules import (
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_3.worship.worship_enemy_repo import WorshipScreenFacts
 from idleonwikibot.repos.world_3.worship.worship_rules_repo import WorshipRulesRepo
 
@@ -29,6 +30,7 @@ class WorshipRules(Combined[WorshipRulesRow]):
     """Worship's constants: prayer slot levels and the tower defence screen. One row, under the primary's key."""
 
     primary = WorshipRulesRepo
+    place = Place("Worship", plumbing=True)
     joins = (
         Join(WorshipScreenFacts, key=KEY),
     )

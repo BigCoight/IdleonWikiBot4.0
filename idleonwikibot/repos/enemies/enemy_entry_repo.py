@@ -106,7 +106,7 @@ class DropTableEntryRepo(Repository[DropEntry]):
     """Each shared drop table's drops with a chance above nothing (`DropTableRepo`), table by table, keyed
     ``<table>/<n>``: the same drops a monster's are (`DropNames`)."""
 
-    place = Place("Enemies")
+    place = Place("Enemies", plumbing=True)
 
     tables: DropTableRepo
     talents: TalentRepo
@@ -136,7 +136,7 @@ class EnemyEntryRepo(Repository[EnemyEntry]):
     - **Crystal**: for a monster whose world has one, the crystal's stats, the monster's times the multipliers.
     """
 
-    place = Place("Enemies")
+    place = Place("Enemies", plumbing=True)
 
     enemies: EnemyRepo
     cards: CardRepo

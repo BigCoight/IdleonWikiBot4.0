@@ -24,7 +24,7 @@ class CharacterSlotLineRepo(Repository[CharacterSlotLine]):
     before it then average that total over themselves, rounded up. The first slot has none before it.
     """
 
-    place = Place("Character Slots")
+    place = Place("Character Slots", plumbing=True)
 
     slots: CharacterSlotRepo
 

@@ -31,7 +31,7 @@ class MineheadRulesRepo(Repository[MineheadRules]):
     sections = ("Research",)
     research_lists = Section(Texts, "Research")
     columns_from = "_customblocks"
-    place = Place("Minehead")
+    place = Place("Minehead", plumbing=True)
 
     def build(self) -> None:
         found = self.fact(MINEHEAD_RULES)

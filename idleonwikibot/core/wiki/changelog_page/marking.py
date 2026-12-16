@@ -38,6 +38,10 @@ class Marking:
             or any(one in said for one in self.sentinel_phrases)
         )
 
+    def name_rule(self, repository: str) -> object:
+        """What a system's rows are called (its ``name`` rule), or ``None``."""
+        return self.readable.get(repository, {}).get("name")
+
     def hides(self, repository: str, label: str) -> bool:
         """Whether a field is left off every row of a system."""
         return (

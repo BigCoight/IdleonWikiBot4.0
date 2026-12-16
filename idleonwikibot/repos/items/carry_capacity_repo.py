@@ -17,7 +17,7 @@ class CarryCapacityRepo(Repository[CarryCapacityBag]):
     """
 
     bags = Section(Texts, "CarryCapItemNames")
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     def build(self) -> None:
         for index, carries in self.bags.items():

@@ -69,6 +69,7 @@ class ArcadeLevelStepRepo(Combined[ArcadeLevelStepRepoRow]):
     one rule names and the other does not, or a counter the currency file does not hold, is a problem**."""
 
     primary = ArcadeLevelBonusRepo
+    place = Place("Arcade", plumbing=True)
     joins = (
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", arguments=(FIRST,), page={"companion": OWNED}, mode=Mode.TESTED), drop=("level",),
              rename={"value": "with_companion"}, required=True),

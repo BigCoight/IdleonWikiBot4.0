@@ -7,6 +7,7 @@ from idleonwikibot.models.world_3.construction.construction_rules import (
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_3.construction.construction_rules_repo import (
     ConstructionRulesRepo,
 )
@@ -26,4 +27,5 @@ class ConstructionRules(Combined[ConstructionRulesRow]):
     """Construction's constants: cog shelves and builds, and the refinery's power caps. One row, under the primary's key."""
 
     primary = ConstructionRulesRepo
+    place = Place("Construction", plumbing=True)
     joins = (Join(RefineryRulesRepo, key=KEY),)

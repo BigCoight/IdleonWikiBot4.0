@@ -16,7 +16,7 @@ class SkeletonKeyPrizeRepo(Repository[SkeletonKeyPrize]):
     an account slot and how much it raises it, a stepped amount once per step (`SteppedDraw.amounts`).
     An outcome that raises no slot, or has no chance, is a problem, and so is a build where `KEY` gives none."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     outcomes: ItemUseOutcomeRepo
 

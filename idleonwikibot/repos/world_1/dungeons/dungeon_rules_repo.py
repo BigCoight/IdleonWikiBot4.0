@@ -19,7 +19,7 @@ class DungeonRulesRepo(RulesRepository[DungeonRules]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("Dungeons")
+    place = Place("Dungeons", plumbing=True)
 
     def build(self) -> None:
         self.add(

@@ -19,7 +19,7 @@ class JarRupieRepo(Repository[JarRupie]):
     """One row per rupie, in the order the game tests them."""
 
     sections = ()
-    place = Place("The Caverns", "Jar Collectibles")
+    place = Place("The Caverns", "Jar Collectibles", plumbing=True)
     source = "hand"
 
     def build(self) -> None:

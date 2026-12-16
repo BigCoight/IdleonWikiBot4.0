@@ -150,6 +150,15 @@ class TestRecipes:
         assert repo.contains("A")
         assert any("Recipe loop" in warning for warning in version.warnings)
 
+    def test_a_recipe_for_an_item_the_build_does_not_define_is_kept_and_marked(self, build: BuildVersion) -> None:
+        names: list[list[str]] = [["Helmet"]]
+        costs: list[list[list[list[str]]]] = [[[["Copper", "2"]]]]
+        levels: list[list[list[str]]] = [[["1", "1"]]]
+        undefined: dict[str, str] = {}
+        version = build(ItemToCraftNAME=names, ItemToCraftCostTYPE=costs, ItemToCraftEXP=levels,
+                        scripts__ItemDefinitions=undefined)
+        assert AnvilRecipeRepo.load(version).require("Helmet").defined is False
+
     def test_a_self_made_ingredient_ends_the_totals(self, build: BuildVersion) -> None:
         # The 6 July 2025 build lists `FillerMaterial` as an ingredient of
         # itself. A recipe that uses it is not on the loop, so only a stop on

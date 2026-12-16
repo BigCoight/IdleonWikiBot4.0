@@ -27,7 +27,7 @@ class ConstructionCogBoostAreaRepo(Repository[ConstructionCogBoostArea]):
     """
 
     matrices = Section(FigureRows, "CogMatrices")
-    place = Place("Construction")
+    place = Place("Construction", plumbing=True)
     facts_optional = True
 
     def build(self) -> None:

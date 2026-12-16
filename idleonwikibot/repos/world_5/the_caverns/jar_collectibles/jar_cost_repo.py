@@ -11,6 +11,6 @@ from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 class JarCostRepo(SteppedRepo):
     """What the next jar costs at each count of jar types owned, paid in the rupie of that count."""
 
-    place = Place("The Caverns", "Jar Collectibles")
+    place = Place("The Caverns", "Jar Collectibles", plumbing=True)
     declared = Rule(BUFF_CAVERN_RULES, "JarNewJar_Cost", shown="round", mode=Mode.STEPPED)
     bought_while = "CanWeAfford_Jar"

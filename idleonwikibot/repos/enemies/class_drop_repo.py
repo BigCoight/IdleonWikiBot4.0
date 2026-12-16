@@ -48,7 +48,7 @@ class ClassDropRepo(Repository[ClassDrop]):
     its spawner's when it appears, so it has only the Novadust, which does not follow the coins.
     """
 
-    place = Place("Enemies")
+    place = Place("Enemies", plumbing=True)
 
     enemies: EnemyRepo
     classes: ClassDropsFacts | None
@@ -130,7 +130,7 @@ class ClassRollDropsRepo(Repository[ClassRollDrops]):
     Bringer's bones, the Arcane Cultist's tachyons), keyed by its `ClassDrops` field: each fighting monster's
     first drop of it (`ClassDropRepo`), by the world of its map in the game's order, with its HP and coins."""
 
-    place = Place("Enemies")
+    place = Place("Enemies", plumbing=True)
 
     drops: ClassDropRepo
     enemies: EnemyRepo

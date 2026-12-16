@@ -36,7 +36,7 @@ class RoyalOutpostRepo(Repository[RoyalOutpost]):
     """
 
     sections = (DETAILS, KILLS_SET, SCREENS)
-    place = Place("Royal Armory")
+    place = Place("Royal Armory", plumbing=True)
 
     maps: MapRepo
     armory: ArmoryUpgradeRepo

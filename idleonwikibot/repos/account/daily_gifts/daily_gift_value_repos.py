@@ -45,14 +45,14 @@ class DailyGiftLevelCopiesRepo(ValuedRepo):
 class DailyGiftSetsOpenRepo(ValuedRepo):
     """`SetsAvailable`: how many sets the calendar draws from."""
 
-    place = Place("Daily Gifts")
+    place = Place("Daily Gifts", plumbing=True)
     declared = Rule(DAILY_GIFT_RULES, "SetsAvailable", mode=Mode.VALUED)
 
 
 class DailyGiftTopLevelRepo(ValuedRepo):
     """`PlushieLvMax`: a plushie's top level."""
 
-    place = Place("Daily Gifts")
+    place = Place("Daily Gifts", plumbing=True)
     declared = Rule(DAILY_GIFT_RULES, "PlushieLvMax", mode=Mode.VALUED)
 
 

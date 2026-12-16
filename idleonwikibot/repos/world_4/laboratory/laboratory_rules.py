@@ -7,6 +7,7 @@ from idleonwikibot.models.world_4.laboratory.jewel_rules import JewelRules
 from idleonwikibot.models.world_4.laboratory.lab_board import LabRing
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_4.laboratory.jewel_rules_facts import JewelRulesFacts
 from idleonwikibot.repos.world_4.laboratory.lab_board_facts import LabBoardFacts
 from idleonwikibot.repos.world_4.laboratory.lab_bubble_levels_record_facts import (
@@ -61,6 +62,7 @@ class LaboratoryRules(Combined[LaboratoryRulesRow]):
     """The Laboratory's constants: jewels, the board, bubble picks and the rotation. One row, under the primary's key."""
 
     primary = JewelRulesFacts
+    place = Place("Laboratory", plumbing=True)
     joins = (
         Join(LabBoardFacts, key=KEY),
         Join(LabBubbleLevelsRecordFacts, key=KEY, rename={"node": "bubble_node"}),

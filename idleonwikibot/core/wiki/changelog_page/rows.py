@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from collections.abc import Mapping
 from typing import Any
 
@@ -9,9 +10,10 @@ from idleonwikibot.core.diff.changelog.pages import Page, RowLine
 from idleonwikibot.core.diff.data import RepoDiff
 from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.cells import Cells, _curve, _fields, filled
-from idleonwikibot.core.wiki.changelog_page.marking import marking
+from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
 from idleonwikibot.core.wiki.part import with_breaks
 from idleonwikibot.views.picture_index import PictureIndex
 
@@ -101,13 +103,55 @@ def _own_name(row: RowLine, whole: Any) -> str:
     return next((str(whole[one]) for one in NAME_FIELDS if isinstance(whole.get(one), str) and whole[one]), "")
 
 
+#: A key that is itself a name: words with a space between (the game's text writes
+#: an underscore for one: ``COPPER_SET``), or one capitalised word.
+_WORDS = re.compile(r"[A-Za-z].*[ _]|^[A-Z][a-z]+$")
+
+
+def real_name(repository: str, key: str, row: Json, export: Mapping[str, Json]) -> str:
+    """A row's name as a player reads it, or ``""`` where only its internal key is known.
+
+    The system's ``name`` rule, the model's title field, the row's own ``name`` or
+    ``displayName``, or a key that is itself words, in that order.
+    """
+    said = _named(marking().name_rule(repository), row, key, export) or style_for(repository).name_of(row)
+    if not said and isinstance(row, dict):
+        said = next((value for one in NAME_FIELDS if isinstance(value := row.get(one), str) and value), "")
+    if said and said != key:
+        return said
+    return key if _WORDS.search(key) else ""
+
+
+def unnamed(export: Mapping[str, Json]) -> list[str]:
+    """The published repositories no row of which has a real name on a build.
+
+    Such a table is a lookup, a constant or a calculator's internals, and is
+    marked plumbing; or it is a real table and needs a ``name`` rule.
+
+    Args:
+        export: A build's exported rows, by ``<folder>/<Repository>``.
+    """
+    by_name: dict[str, Json] = {path.rpartition("/")[2]: rows for path, rows in export.items()}
+    return sorted(
+        name for name in gameplay()
+        if isinstance(rows := by_name.get(name), dict) and rows
+        and not any(real_name(name, key, row, export) for key, row in rows.items())
+    )
+
+def _undefined(row: Json) -> bool:
+    """Whether a row's model says the build does not define its thing yet: kept in
+    the export, left off the page."""
+    return isinstance(row, dict) and row.get("defined") is False
+
 def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, Any] | None:
     rule = marking().readable.get(page.slug, {})
     new = repo.rows.get(row.key)
     old = _old_row(repo, row.key) if row.kind == "changed" else new
     if row.kind == "removed":
         old, new = new, None
-    whole = new if new is not None else old
+    whole: Json = new if new is not None else old
+    if _undefined(whole):
+        return None
     name = (
         _named(rule.get("name"), whole, row.key, cells.export)
         or _own_name(row, whole)

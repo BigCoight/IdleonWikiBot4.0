@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Numeric
+from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
 class ForgeOre(Model):
@@ -16,11 +16,14 @@ class ForgeOre(Model):
 
     item: str
     bar: str
+    #: The bar's own name, from its item: ``Ore1Bar`` is Sparkie Bar.
+    bar_name: DisplayText
     ores_per_bar: Numeric
     seconds_per_bar: Numeric
 
     class Meta:
         match_on = "item"
+        hide = ("bar",)
 
     def render(self) -> str:
         return f"{self.ores_per_bar:g} {self.item} -> {self.bar}"

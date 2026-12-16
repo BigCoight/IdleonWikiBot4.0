@@ -64,7 +64,7 @@ class TournamentRaidSeasonsRepo(Repository[TournamentRaidSeasons]):
     """Each difficulty of `TournamentRaidDifficultyRepo`, keyed by its place, and the seasons (`raid_seasons`)
     whose recorded days held its newest loot and roster."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     difficulties: TournamentRaidDifficultyRepo
     loot: TournamentRaidLootHistoryRepo

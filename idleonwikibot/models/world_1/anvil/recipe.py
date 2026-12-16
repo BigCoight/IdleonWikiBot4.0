@@ -79,9 +79,14 @@ class Recipe(Model):
 
     detailed_recipe: DetailedRecipe | None = None
 
+    #: Whether the build defines the item the recipe makes. A recipe for an item
+    #: the item tables do not hold yet (a tab listed ahead of its items) is kept,
+    #: and left off the changelog and the Anvil tables until the item is defined.
+    defined: bool = True
+
     class Meta:
         match_on = "internal_name"
-        hide = ("internal_name",)
+        hide = ("internal_name", "defined")
 
     def render(self) -> str:
         cost = ", ".join(part.render() for part in self.components)

@@ -22,7 +22,7 @@ class TaskUnlockRepo(Repository[TaskUnlocks]):
     """
 
     worlds = Section(TextRows, "TaskUnlocks", grouped=True)
-    place = Place("Tasks")
+    place = Place("Tasks", plumbing=True)
 
     def build(self) -> None:
         for held in self.worlds:

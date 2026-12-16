@@ -35,7 +35,7 @@ class TesseractRulesRepo(Repository[TesseractRules]):
     sections = ("NinjaInfo",)
     barred_maps = Section(Texts, "NinjaInfo", entry=NO_ENERGY, one=True, optional=True)
     columns_from = "_customblocks"
-    place = Place("Tesseract")
+    place = Place("Tesseract", plumbing=True)
 
     def build(self) -> None:
         found = self.fact(TESSERACT_RULES)

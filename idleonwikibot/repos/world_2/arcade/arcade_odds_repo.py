@@ -106,7 +106,7 @@ class ArcadeOddsRepo(Repository[ArcadeOdds]):
     lands, solved as one linear system over the buckets. A portal is a ball,
     so it has no row of its own.
     """
-    place = Place("Arcade")
+    place = Place("Arcade", plumbing=True)
 
     buckets: ArcadeBucketRepo
 
@@ -149,5 +149,5 @@ class ArcadeOddsTotalRepo(GroupedRepo[ArcadeOddsTotal]):
     """Each reward's expected count per ball launched (`ArcadeOddsRepo`), totalled over its items; a reward that
     hands out one of several keeps each item's own."""
 
-    place = Place("Arcade")
+    place = Place("Arcade", plumbing=True)
     grouped = Grouped(ArcadeOddsRepo, by="reward", into="odds")

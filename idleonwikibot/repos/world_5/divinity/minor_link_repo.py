@@ -35,7 +35,7 @@ class MinorLinkRepo(Repository[MinorLink]):
     (each term the screen reads that the rule declares, by the rule's name for it), and the words of
     the upgrade the rule's ``coralKidUpgrade`` call names. A build without the facts holds nothing."""
 
-    place = Place("Divinity")
+    place = Place("Divinity", plumbing=True)
     upgrades: CoralKidUpgradeRepo
 
     def build(self) -> None:

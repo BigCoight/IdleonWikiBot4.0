@@ -32,7 +32,7 @@ class BraveryScriptRepo(Repository[BraveryScript]):
     """The story in one row, ``bravery``: a foe past the game's names named by `BraveryOverflowNameFacts`."""
 
     endings = Section(GameTexts, "HolesInfo", entries=(DEFEAT, FLED))
-    place = Place("The Caverns", "Monuments")
+    place = Place("The Caverns", "Monuments", plumbing=True)
 
     foes: BraveryEnemyRepo
     overflow: BraveryOverflowNameFacts

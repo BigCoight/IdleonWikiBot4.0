@@ -20,4 +20,4 @@ class SteamAchievementRewardRepo(Repository[SteamAchievementReward]):
     """
 
     rows = Section(SteamAchievementReward, "SteamAchieves", position="index")
-    place = Place("Achievements")
+    place = Place("Achievements", plumbing=True)

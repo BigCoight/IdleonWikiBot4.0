@@ -9,6 +9,7 @@ from idleonwikibot.models.world_6.compass.compass_rules import (
 from idleonwikibot.models.world_6.compass.windwalker_rules import WeaknessStep
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_6.compass.compass_rules_repo import CompassRulesRepo
 from idleonwikibot.repos.world_6.compass.windwalker_rules_facts import (
     WindwalkerRulesFacts,
@@ -46,6 +47,7 @@ class CompassRules(Combined[CompassRulesRow]):
     """The Compass's constants: coin monsters and the Wind Walker's rules. One row, under the primary's key."""
 
     primary = CompassRulesRepo
+    place = Place("Compass", plumbing=True)
     joins = (
         Join(WindwalkerRulesFacts, key=KEY),
     )

@@ -35,7 +35,7 @@ class ForgeCardDropRepo(Repository[ForgeCardDrop]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("Forge")
+    place = Place("Forge", plumbing=True)
 
     lists: RandoListRepo
 

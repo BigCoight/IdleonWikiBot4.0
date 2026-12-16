@@ -109,7 +109,7 @@ def _opened(entry: TaskUnlock | None) -> tuple[str | None, ItemId | int | None, 
 class TaskUnlockTierRepo(Repository[TaskUnlockTier]):
     """Each unlock tier of each anvil tab of `TaskUnlockRepo`, keyed ``set:tier``: its first two openings."""
 
-    place = Place("Tasks")
+    place = Place("Tasks", plumbing=True)
 
     unlocks: TaskUnlockRepo
 
@@ -146,6 +146,7 @@ class TaskUnlockTrophies(Combined[TaskUnlockTrophiesRow]):
     """Each unlock of `TaskUnlockStepRepo` with the task trophies it needs: ``UnlockPtsFORMULA`` at the unlock."""
 
     primary = TaskUnlockStepRepo
+    place = Place("Tasks", plumbing=True)
     joins = (Join(Rule(TASK_RULES, "UnlockPtsFORMULA", over=TaskUnlockStepRepo, args=("unlock",), mode=Mode.AT),
                   drop=("level",), rename={"value": "trophies"}),)
 
@@ -154,7 +155,7 @@ class TaskTrophyRepo(Repository[TaskTrophy]):
     """Each unlock of `TaskUnlockTrophies`, keyed by the unlock, with how many more trophies it needs than the
     unlock before it."""
 
-    place = Place("Tasks")
+    place = Place("Tasks", plumbing=True)
 
     trophies: TaskUnlockTrophies
 
@@ -170,7 +171,7 @@ class TaskTrophyRepo(Repository[TaskTrophy]):
 class TaskTabRepo(Repository[TaskTab]):
     """The unlocks each anvil tab from the second on needs (`UNLOCKS_FOR_TABS`), keyed by the tab."""
 
-    place = Place("Tasks")
+    place = Place("Tasks", plumbing=True)
 
     def build(self) -> None:
         for at, need in enumerate(UNLOCKS_FOR_TABS):

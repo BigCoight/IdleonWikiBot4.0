@@ -136,6 +136,7 @@ class ArcadeBucketRewardRepo(Combined[ArcadeBucketRewardRepoRow]):
     (`ArcadeGrantFacts`) on the reward's id. **A reward the panel lists and the draw never grants is a problem**."""
 
     primary = ArcadeDrawRepo
+    place = Place("Arcade", plumbing=True)
     joins = (
         Join(ArcadeRewardRepo, drop=("tier", "id"), rename={"chance": "panel_chance"}),
         Join(ArcadeGrantFacts, on="reward", into="grant"),

@@ -11,7 +11,7 @@ from idleonwikibot.repos.items.item_usage_repo import ItemUsageRepo
 class ItemUseEntryRepo(Repository[ItemUseEntry]):
     """`ItemUsageRepo`'s uses, one row each, keyed ``<item>:<n>``: an item's uses in its order, from 1."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     uses: ItemUsageRepo
 

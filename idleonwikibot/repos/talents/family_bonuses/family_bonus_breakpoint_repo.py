@@ -31,7 +31,7 @@ class FamilyBonusBreakpointRepo(Repository[FamilyBonusBreakpoint]):
     """
 
     sections = ()
-    place = Place("Family Bonuses")
+    place = Place("Family Bonuses", plumbing=True)
 
     classes: GameClassRepo
 

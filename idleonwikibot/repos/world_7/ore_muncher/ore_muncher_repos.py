@@ -101,7 +101,7 @@ class OreMuncherFirstRepo(Repository[OreMuncherRepoRow]):
     """The first Ore Muncher alone: the one whose rank `FIRST_RANK` names, for the EXP table."""
 
     munchers: OreMuncherRepo
-    place = Place("Ore Muncher")
+    place = Place("Ore Muncher", plumbing=True)
 
     def build(self) -> None:
         for key, one in self.munchers.items():
@@ -112,7 +112,7 @@ class OreMuncherFirstRepo(Repository[OreMuncherRepoRow]):
 class OreMuncherExpRepo(SteppedRepo):
     """`ExpReq` with the muncher's rank at each step: the EXP it needs there to reach the next."""
 
-    place = Place("Ore Muncher")
+    place = Place("Ore Muncher", plumbing=True)
     declared = Rule(ORE_MUNCH_RULES, "ExpReq", over=OreMuncherFirstRepo, args=("muncher", "muncher"), field=FIRST_RANK,
                     mode=Mode.STEPPED)
 
@@ -120,7 +120,7 @@ class OreMuncherExpRepo(SteppedRepo):
 class OreMuncherExpCalculatorRepo(Repository[OreMuncherExpFormula]):
     """One row, ``rank``: `ExpReq` written in the page's ``rank``. None on a build without it."""
 
-    place = Place("Ore Muncher")
+    place = Place("Ore Muncher", plumbing=True)
 
     def build(self) -> None:
         if self.fact(ORE_MUNCH_RULES) is None:

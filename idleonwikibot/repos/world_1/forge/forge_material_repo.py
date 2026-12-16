@@ -9,7 +9,7 @@ from idleonwikibot.models.world_1.forge.forge_material import ForgeOil, ForgeOre
 from idleonwikibot.repos._core.base import AnyRepository, Repository
 from idleonwikibot.repos._core.declared_sections import keyed_rows_of
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX
+from idleonwikibot.repos.items.item_detail_repo import ITEM_SECTION_PREFIX, ItemDetailRepo
 
 #: The forge names a bar ``<ore id>`` and this.
 BAR = "Bar"
@@ -39,13 +39,17 @@ class ForgeOreRepo(Repository[ForgeOre]):
     section_prefix = ITEM_SECTION_PREFIX
     place = Place("Forge")
 
+    details: ItemDetailRepo
+
     def build(self) -> None:
         ores = _consumables(self, TypeGen.bOre)
         bars = set(_bars(self))
         for item, block in ores.items():
             if item + BAR not in bars:
                 continue
-            self.add(item, ForgeOre(item=item, bar=item + BAR, ores_per_bar=block.amount, seconds_per_bar=block.cooldown))
+            bar = item + BAR
+            self.add(item, ForgeOre(item=item, bar=bar, bar_name=self.details.require(bar).display_name,
+                                    ores_per_bar=block.amount, seconds_per_bar=block.cooldown))
 
 
 def _bars(repo: AnyRepository) -> list[str]:

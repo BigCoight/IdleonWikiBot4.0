@@ -51,7 +51,7 @@ class SummoningStoneRepo(Repository[SummoningStone]):
 
     enemy_lists = Section(Texts, "SummonEnemies")
     deathnote_rows = Section(Texts, "DeathNoteMobs")
-    place = Place("Summoning")
+    place = Place("Summoning", plumbing=True)
     facts_optional = True
 
     #: The `SummonEnemies` positions that hold an opponent.

@@ -29,7 +29,7 @@ class ItemUseOutcomeRepo(Repository[ItemUseOutcome]):
     entry's items as its pool: `GemP19` gives one of `RANDOlist[77]`'s boss
     obols.
     """
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
     #: It reaches other repositories through the loader.
     source = "derived"
 

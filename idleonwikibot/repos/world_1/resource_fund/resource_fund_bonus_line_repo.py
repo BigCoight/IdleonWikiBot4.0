@@ -29,7 +29,7 @@ class ResourceFundBonusLineRepo(Repository[ResourceFundBonusLine]):
 
     entries = Section(GameTexts, "ResourceFundInfo")
     skills: SkillRepo
-    place = Place("Resource Fund")
+    place = Place("Resource Fund", plumbing=True)
 
     def build(self) -> None:
         for fund, entry in self.entries.items():
@@ -53,7 +53,7 @@ class ResourceFundCostRepo(Repository[ResourceFundCost]):
     """`ResourceFundInfo`'s cost entry, keyed by tier: an investment's `cost_tier` picks its cost."""
 
     entries = Section(Texts, "ResourceFundInfo")
-    place = Place("Resource Fund")
+    place = Place("Resource Fund", plumbing=True)
 
     def build(self) -> None:
         costs = self.entries.get(COSTS)

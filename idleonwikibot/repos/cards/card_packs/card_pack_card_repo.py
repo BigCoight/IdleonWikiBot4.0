@@ -22,7 +22,7 @@ class CardPackCardRepo(Repository[CardPackCard]):
     """
 
     sections = ()
-    place = Place("Card Packs")
+    place = Place("Card Packs", plumbing=True)
 
     packs: CardPackEntryRepo
     odds: CardPackOddsRepo

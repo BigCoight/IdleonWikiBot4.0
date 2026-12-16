@@ -16,7 +16,7 @@ class WorshipWaveRepo(Repository[WorshipWave]):
     """
 
     trials = Section(WorshipWave, "WorshipInfo", position="wave", group="trial", grouped=True)
-    place = Place("Worship")
+    place = Place("Worship", plumbing=True)
 
     def build(self) -> None:
         for trial in self.trials:

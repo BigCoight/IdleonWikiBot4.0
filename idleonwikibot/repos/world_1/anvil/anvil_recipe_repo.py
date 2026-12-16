@@ -88,6 +88,7 @@ class AnvilRecipeRepo(Repository[Recipe]):
                     exp_given=whole_of(level[1]) if level[1] else None,
                     craft_number=index + 1,
                     tab=tab + 1,
+                    defined=self.details.get(names[index]) is not None,
                     components=[
                         component_for(part, quantity)
                         for part, quantity in costs[index]

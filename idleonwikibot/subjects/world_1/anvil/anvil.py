@@ -91,6 +91,8 @@ def _tabs(source: Source) -> list[dict[str, Any]]:
     sources = source.repo(AnvilRecipeSourceRepo)
     tabs: dict[int, list[dict[str, Any]]] = defaultdict(list)
     for one in sorted(source.repo(AnvilRecipeRepo).as_list, key=lambda r: (r.tab, r.craft_number)):
+        if not one.defined:
+            continue
         found = sources.get(f"{one.tab - 1}:{one.craft_number - 1}")
         tabs[one.tab].append({
             "craft": one.craft_number, "item": source.item_name(one.internal_name),

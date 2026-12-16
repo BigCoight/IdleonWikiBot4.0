@@ -11,6 +11,6 @@ from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 class HarpNoteCostRepo(SteppedRepo):
     """What the next note costs at each count of notes owned, paid in the note before it."""
 
-    place = Place("The Caverns", "The Harp")
+    place = Place("The Caverns", "The Harp", plumbing=True)
     declared = Rule(BUFF_CAVERN_RULES, "HarpNewNote_Cost", mode=Mode.STEPPED)
     bought_while = "CanWeAfford_Harp"

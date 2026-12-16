@@ -19,7 +19,7 @@ class FriendBonusSummaryRepo(Repository[FriendBonusSummary]):
     """One row, keyed ``friends``, from the newest run of `FriendBonusHistoryRepo`; none where no build
     has friend bonuses. A share's companion is `CompanionDB`'s row at its index (`CompanionRepo`)."""
 
-    place = Place("Friends")
+    place = Place("Friends", plumbing=True)
 
     eras: FriendBonusHistoryRepo
     companions: CompanionRepo

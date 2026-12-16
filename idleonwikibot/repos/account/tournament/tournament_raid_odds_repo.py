@@ -34,7 +34,7 @@ class TournamentRaidOddsRepo(Repository[TournamentRaidOdds]):
     ``difficulty:power``, against its newest roster (`latest` of `TournamentRaidLineupHistoryRepo`, else
     `TournamentRaidLineupRepo`), each pet at its `CompanionRepo` tournament power."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     recorded: TournamentRaidLineupHistoryRepo
     reading: TournamentRaidLineupRepo

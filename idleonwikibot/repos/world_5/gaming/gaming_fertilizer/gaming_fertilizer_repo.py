@@ -55,7 +55,7 @@ class GamingFertilizerRepo(Repository[GamingFertilizerLevel]):
     """
 
     sections = (VARS,)
-    place = Place("Gaming", "Gaming Fertilizer")
+    place = Place("Gaming", "Gaming Fertilizer", plumbing=True)
 
     server: ServerVarRepo
 

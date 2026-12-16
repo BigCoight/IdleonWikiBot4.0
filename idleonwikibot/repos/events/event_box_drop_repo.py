@@ -22,7 +22,7 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
     `RunningEventFacts`'s names; a name the build does not give is reported and
     the item left empty.
     """
-    place = Place("Events")
+    place = Place("Events", plumbing=True)
 
     running: RunningEventFacts
 

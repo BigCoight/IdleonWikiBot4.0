@@ -30,7 +30,7 @@ from idleonwikibot.repos.items.item_repo import ItemRepo
 class ItemSetEntryRepo(Repository[ItemSetEntry]):
     """Every set membership, keyed ``<item>:<set key>``: each item's sets in the section's order."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
     #: None for a build older than equipment sets.
@@ -45,7 +45,7 @@ class ItemSetEntryRepo(Repository[ItemSetEntry]):
 class CardEntryRepo(Repository[CardEntry]):
     """Every card item holding its card's row and its chance."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
     chances: CardChanceRepo
@@ -59,7 +59,7 @@ class CardEntryRepo(Repository[CardEntry]):
 class StampEntryRepo(Repository[StampEntry]):
     """Every stamp."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
 
@@ -71,7 +71,7 @@ class StampEntryRepo(Repository[StampEntry]):
 class StatueEntryRepo(Repository[StatueEntry]):
     """Every statue."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
 
@@ -83,7 +83,7 @@ class StatueEntryRepo(Repository[StatueEntry]):
 class ToolkitEntryRepo(Repository[ToolkitEntry]):
     """Every fishing toolkit."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
 
@@ -95,7 +95,7 @@ class ToolkitEntryRepo(Repository[ToolkitEntry]):
 class GoldenFoodEntryRepo(Repository[GoldenFoodEntry]):
     """Every golden food."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
 
@@ -107,7 +107,7 @@ class GoldenFoodEntryRepo(Repository[GoldenFoodEntry]):
 class TrapBoxTierRepo(Repository[TrapBoxTier]):
     """Every trap box's times, keyed ``<item>:<n>``, each box's in its order from 1."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
 

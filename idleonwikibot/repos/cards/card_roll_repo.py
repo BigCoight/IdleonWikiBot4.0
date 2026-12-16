@@ -19,7 +19,7 @@ class CardRollRepo(Repository[CardRoll]):
     """
 
     sections = ()
-    place = Place("Cards")
+    place = Place("Cards", plumbing=True)
 
     def build(self) -> None:
         souls, traps = self.fact(CARD_SOUL_CHANCES), self.fact(CARD_TRAP_CHANCES)

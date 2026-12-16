@@ -19,7 +19,7 @@ class SlabRulesRepo(RulesRepository[SlabRules]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("The Slab")
+    place = Place("The Slab", plumbing=True)
 
     def build(self) -> None:
         self.add(

@@ -20,7 +20,7 @@ class JadeEmporiumRulesRepo(RulesRepository[JadeEmporiumRules]):
     """
 
     sections = ("NinjaInfo",)
-    place = Place("Sneaking", "Jade Emporium")
+    place = Place("Sneaking", "Jade Emporium", plumbing=True)
 
     def build(self) -> None:
         self.add(

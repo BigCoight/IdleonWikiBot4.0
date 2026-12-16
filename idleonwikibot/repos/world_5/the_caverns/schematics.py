@@ -59,6 +59,6 @@ class SchematicRepo(Combined[SchematicRepoRow]):
 class SchematicsOfferedRepo(SteppedRepo):
     """How many schematics Kaipu offers, by his level."""
 
-    place = Place("The Caverns")
+    place = Place("The Caverns", plumbing=True)
     declared = Rule(WORKSHOP_RULES, "SchematicsAvailable", arguments=(UNREAD, UNREAD), mode=Mode.STEPPED)
     steps = KAIPU_LEVELS

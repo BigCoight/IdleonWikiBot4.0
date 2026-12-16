@@ -23,7 +23,7 @@ class SneakingTwinRepo(Repository[SneakingTwin]):
     """
 
     twin_lists = Section(Texts, "NinjaInfo", entries=(START_FLOOR, UNTIE_REQUIRED, UNTIE_BAR_X_OFFSET))
-    place = Place("Sneaking")
+    place = Place("Sneaking", plumbing=True)
 
     def build(self) -> None:
         found = self.twin_lists

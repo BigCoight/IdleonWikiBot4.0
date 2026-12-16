@@ -37,7 +37,7 @@ class SpelunkingAmberRepo(Repository[SpelunkingAmber]):
     """
 
     sections = ("SpelunkUpg",)
-    place = Place("Spelunking")
+    place = Place("Spelunking", plumbing=True)
 
     upgrades: SpelunkingUpgradeRepo
 

@@ -19,7 +19,7 @@ class DungeonCurrencyMultiplierRepo(Repository[DungeonCurrencyMultiplier]):
     its pick-up multiplies it by (``dungeon_currency_pickup``). **A branch the rules fact does not
     read is a problem.**"""
 
-    place = Place("Dungeons")
+    place = Place("Dungeons", plumbing=True)
 
     def build(self) -> None:
         pickup = self.fact(DUNGEON_CURRENCY_PICKUP)

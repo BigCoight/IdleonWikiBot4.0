@@ -18,7 +18,7 @@ class FriendCurveRunRepo(Repository[FriendCurveRun]):
     holds), newest first, keyed by its first build; its formulas are its first build's bonuses. None where no
     history is held."""
 
-    place = Place("Friends")
+    place = Place("Friends", plumbing=True)
 
     eras: FriendBonusHistoryRepo
 

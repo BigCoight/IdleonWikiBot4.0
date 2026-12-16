@@ -18,7 +18,7 @@ class PetMartScreenRepo(Repository[PetMartScreen]):
     """One row, ``screen``: the newest day of `PetMartOfferRepo` and its date, and the screen's badges as percents
     off, its slots and when Pet Mart+ opens (`PetMartRulesRecordFacts`; None where the build has no rules)."""
 
-    place = Place("Pet Mart")
+    place = Place("Pet Mart", plumbing=True)
 
     offers: PetMartOfferRepo
     screen_rules: PetMartRulesRecordFacts
@@ -36,7 +36,7 @@ class PetMartScreenRepo(Repository[PetMartScreen]):
 class PetMartRecordRepo(Repository[PetMartRecord]):
     """One row, ``record``: how many days `PetMartOfferRepo` holds, and the first's and the last's date."""
 
-    place = Place("Pet Mart")
+    place = Place("Pet Mart", plumbing=True)
 
     offers: PetMartOfferRepo
 
