@@ -90,6 +90,26 @@ def test_an_item_a_reason_and_an_owner_are_recorded_as_such() -> None:
     assert out.problems == ["ShopCostRepo 9:0: its owner ShopRepo 9 is no row"]
 
 
+def test_an_owner_named_by_a_field_takes_the_row_whose_field_holds_the_value() -> None:
+    rules = {"SlotRepo": Rule("SlotRepo", picture="{name}.png"), "BuildingRepo": Rule("BuildingRepo", owner="SlotRepo|name={name}")}
+    out = built({"SlotRepo": {"0": {"name": "Book Of The Wise"}, "1": {"name": "Twin"}},
+                 "BuildingRepo": {"Twin": {"name": "Twin"}, "Gone": {"name": "Gone"}}}, rules)
+    assert out.rows["BuildingRepo"]["Twin"] == {"file": "Twin.png", "by": "owner"}
+    assert out.rows["BuildingRepo"]["Gone"] == {}
+    assert out.problems == ["BuildingRepo Gone: its owner SlotRepo name=Gone is no row"]
+
+
+def test_a_row_the_game_names_nowhere_is_pictured_by_the_wikis_name_for_it(monkeypatch: pytest.MonkeyPatch) -> None:
+    told = {("ReefRepo", 0): "Twin", ("ReefRepo", 1): "Not On The Wiki"}
+
+    def row_name(repository: str, place: int | None) -> str:
+        return told.get((repository, place or 0), "")
+
+    monkeypatch.setattr(pi, "row_name", row_name)
+    out = built({"ReefRepo": {"0": {"desc": "x"}, "1": {"desc": "y"}, "2": {"desc": "z"}}}, {})
+    assert out.rows["ReefRepo"] == {"0": {"file": "Twin.png", "by": "row name"}, "1": {}, "2": {}}
+
+
 def test_a_row_the_rule_names_takes_its_own_sprite_or_shares_a_rows_picture() -> None:
     rules = {"R": Rule("R", picture="{name}.png", rows={"x": "PachiShopICON0", "y": "R|z", "w": "Gone"})}
     out = built({"R": {"x": {"name": "X"}, "y": {}, "z": {"name": "Power Statue"}}}, rules)

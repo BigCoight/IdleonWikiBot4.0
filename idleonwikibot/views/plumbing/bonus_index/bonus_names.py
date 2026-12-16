@@ -31,7 +31,7 @@ from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.places import Place, place_of
 from idleonwikibot.repos._core.registry import by_name
-from idleonwikibot.repos._core.row_paths import cased
+from idleonwikibot.repos._core.row_paths import ABBREVIATIONS, cased
 from idleonwikibot.repos._core.view import View
 from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.items.worn_item_repo import WornItemRepo
@@ -123,7 +123,7 @@ class BonusRows(View[BonusName]):
         item = self.item_rows.get(entry.key) if entry.repository == ItemRepo.__name__ else None
         kind = str(item.specific.type) if item is not None and item.specific is not None else ""
         system = wiki.entry_for(entry.repository).system or place_of(by_name(entry.repository)).name
-        return kind, system, cased(label_of(loader.get(by_name(entry.repository)).get(entry.key)))
+        return kind, system, cased(label_of(loader.get(by_name(entry.repository)).get(entry.key)), ABBREVIATIONS)
 
     def _base(self, wiki: BonusSystemsFile, entry: BonusEntry) -> str:
         """The name the page lists the bonus by before it is told apart: an item's title, the wiki's name for a
@@ -203,7 +203,7 @@ def listed_name(system: BonusSystem, entry: BonusEntry) -> str:
     none, nothing where it gives ""), in the file's case."""
     own = entry.key if entry.name is None else entry.name
     name = (system.name.replace("{}", own) if "{}" in system.name else system.name).strip() or entry.key
-    return cased(name) if system.case == "title" else name
+    return cased(name, ABBREVIATIONS) if system.case == "title" else name
 
 
 def bonus_names(bases: Mapping[BonusKey, str], feeds: Feeds, words: Mapping[BonusKey, object] | None = None,

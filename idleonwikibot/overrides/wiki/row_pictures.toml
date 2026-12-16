@@ -12,7 +12,9 @@
 #   none    = "a step of a cost table"   # no picture: why the game draws none
 #   owner   = "AlchemyLiquidShopRepo|{item}"
 #                                        # the row it is a step of: repository|key,
-#                                        #   the key filled from the row
+#                                        #   the key filled from the row; or
+#                                        #   repository|field={field}, the owner row
+#                                        #   whose field holds that value
 #   asset   = "MenaIconY{#i}"            # the game's sprite for the row (a bare name
 #                                        #   under assets/data/, .png; scenery/<animation>
 #                                        #   for a map's scenery animation): the wiki file
@@ -67,8 +69,12 @@ picture = "{name} Achievement.png"
 [repository.StarSignRepo]
 picture = "{name}.png"
 
-[repository.HoleBuildingRepo]
+# The wiki names a schematic's picture by its place in Kaipu's list, not its building row.
+[repository.SchematicRepo]
 picture = "Schematic{position}.png"
+
+[repository.HoleBuildingRepo]
+owner = "SchematicRepo|name={name}"
 
 [repository.CompanionRepo]
 picture = "{displayName} Idle.gif"

@@ -23,6 +23,7 @@ from idleonwikibot.views.picture_index import (
     Rule,
     WikiFiles,
     forget_loaded,
+    row_name,
     rules,
 )
 
@@ -42,8 +43,11 @@ class Built:
 
 
 def _own_name(row: Mapping[str, Json], key: str, game: Mapping[str, str], sprites: frozenset[str],
-              wiki: WikiFiles) -> dict[str, str]:
+              wiki: WikiFiles, told: str = "") -> dict[str, str]:
     """A rule-less row's picture: the file its name gives, unless that file holds another sprite.
+
+    A row the game names nowhere is named by the wiki's name for it (``told``, ``bonus_systems.toml``
+    ``[names]``).
 
     The row's own sprite is the game's ``assets/data/<key>.png``. A name match whose bytes are
     another game sprite's (``Witch Hat.png`` for the second Witch Hat) is refused: the row takes
@@ -51,8 +55,7 @@ def _own_name(row: Mapping[str, Json], key: str, game: Mapping[str, str], sprite
     """
     sprite = f"{SPRITES}{key}.png"
     own = game.get(sprite, "")
-    for one in NAME_FIELDS:
-        value = filled(f"{{{one}}}", row, 0).strip()
+    for value in [filled(f"{{{one}}}", row, 0).strip() for one in NAME_FIELDS] + [told]:
         if not value:
             continue
         for name in (value,) if cased(value) == value else (value, cased(value)):
@@ -106,6 +109,15 @@ def _entry(rule: Rule, key: str, row: Mapping[str, Json], place: int, game: Mapp
     return {key: value for key, value in (("want", wanted[0] if wanted else ""), ("sprite", sprite)) if value}
 
 
+def _owner_key(rows: Mapping[str, Mapping[str, Json]], at: str) -> str:
+    """The key of the owner row ``at`` names: the key itself, or ``field=value`` for the row whose field holds the
+    value (a row keyed apart from the field the rule fills, as Kaipu's schematics by their place)."""
+    field, equals, value = at.partition("=")
+    if not equals:
+        return at
+    return next((key for key, row in rows.items() if str(row.get(field)) == value), at)
+
+
 def build(rows: Mapping[str, Mapping[str, Mapping[str, Json]]], game: Mapping[str, str], wiki: WikiFiles,
           rule_of: Mapping[str, Rule] | None = None, titles: Mapping[str, str] | None = None) -> Built:
     """The index of every row.
@@ -124,7 +136,7 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Json]]], game: Mapping[st
         rule = rule_of.get(repository)
         out[repository] = {
             key: (_entry(rule, key, row, place, game, wiki, problems, f"{repository} {key}", titles) if rule is not None
-                  else _own_name(row, key, game, sprites, wiki))
+                  else _own_name(row, key, game, sprites, wiki, row_name(repository, place)))
             for place, (key, row) in enumerate(held.items())
         }
     for repository, entries in out.items():
@@ -132,6 +144,7 @@ def build(rows: Mapping[str, Mapping[str, Mapping[str, Json]]], game: Mapping[st
             if "owner" not in entry:
                 continue
             of, _, at = entry["owner"].partition("|")
+            at = _owner_key(rows.get(of, {}), at)
             owned = out.get(of, {}).get(at)
             if owned is None:
                 problems.append(f"{repository} {key}: its owner {of} {at} is no row")
