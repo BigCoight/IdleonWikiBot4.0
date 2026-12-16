@@ -73,7 +73,7 @@
   "pet 1.20c": {
     "kind": "pet",
     "first": "1.20c",
-    "last": "1.23a",
+    "last": "1.23b",
     "published": null,
     "event": "CropFun",
     "wish": null,

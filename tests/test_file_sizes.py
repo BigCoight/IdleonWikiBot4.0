@@ -34,7 +34,7 @@ EXCEPTIONS: dict[str, int] = {
     "idleonwikibot/core/bonuses/places.py": 427,
     "idleonwikibot/core/bonuses/stacking.py": 401,
     "idleonwikibot/core/cli/sweep.py": 582,
-    "idleonwikibot/core/coverage/not_yet_read.py": 522,
+    "idleonwikibot/core/coverage/not_yet_read.py": 518,
     "idleonwikibot/core/diff/whole.py": 452,
     "idleonwikibot/core/export/images.py": 622,
     "idleonwikibot/core/export/ts_export.py": 526,
@@ -96,7 +96,7 @@ EXCEPTIONS: dict[str, int] = {
     "tests/test_scene_code.py": 467,
     "tests/test_simplify.py": 965,
     "tests/test_sprites.py": 854,
-    "tests/test_wiki_changed_only.py": 410,
+    "tests/test_wiki_changed_only.py": 409,
     "tests/test_wiki_upload.py": 1281,
 }
 

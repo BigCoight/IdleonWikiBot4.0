@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import inspect
+from collections import defaultdict
 from dataclasses import dataclass
 from functools import lru_cache
 
@@ -142,7 +144,36 @@ def section_index(section: str, name: str) -> int:
     found = [one.index for one in section_index_names() if one.section == section and one.name == name]
     if len(found) != 1:
         raise KeyError(f"{section!r} has {len(found)} entries named {name!r} in section_indexes")
+    _NAMED_BY[(section, found[0])].add(_caller())
     return found[0]
+
+
+#: Each ``(section, index)`` asked for by name, to the modules that asked.
+_NAMED_BY: defaultdict[tuple[str, int], set[str]] = defaultdict(set)
+
+
+def _caller() -> str:
+    """The module that asked for an entry: the first frame outside this one."""
+    frame = inspect.currentframe()
+    while frame is not None and frame.f_code.co_filename == __file__:
+        frame = frame.f_back
+    module = inspect.getmodule(frame) if frame is not None else None
+    return module.__name__ if module is not None else ""
+
+
+def named_by(section: str, index: int) -> frozenset[str]:
+    """The modules that read entry ``index`` of ``section`` by its name, among those imported so far.
+
+    A repository names the entries it reads at import (``section_indexes`` as a module
+    constant), so once every repository is imported this is who reads each named entry;
+    an entry read by its number alone is in no one's record.
+    """
+    return frozenset(_NAMED_BY.get((section, index), ()))
+
+
+def named_in(section: str) -> bool:
+    """Whether any imported module reads an entry of ``section`` by its name."""
+    return any(key[0] == section for key in _NAMED_BY)
 
 
 def section_indexes(section: str, *names: str) -> tuple[int, ...]:

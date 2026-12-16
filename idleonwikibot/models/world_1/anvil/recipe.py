@@ -62,8 +62,10 @@ class Recipe(Model):
     #: The crafted item's shipped name -- `Copper` is `Copper Ore`.
     display_name: ShippedName = None
 
-    level_req_to_craft: Count
-    exp_given: Count
+    #: None past the end of the tab's `ItemToCraftEXP` list: the game reads the level at the
+    #: recipe's own position and holds none there.
+    level_req_to_craft: Count | None = None
+    exp_given: Count | None = None
 
     #: Position within the anvil tab, from 1, as the game lays it out.
     craft_number: Count

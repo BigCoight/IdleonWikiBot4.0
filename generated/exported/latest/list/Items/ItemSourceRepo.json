@@ -10429,6 +10429,86 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest64",
+        "name": "2021 Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.05387205387205388,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2021"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.008417508417508417,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.03333333333333333,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -10457,54 +10537,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest64",
-        "name": "2021 Giftmas Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.05387205387205388,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.008417508417508417,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.03333333333333333,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -10579,6 +10611,86 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest64",
+        "name": "2021 Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.05387205387205388,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2021"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.008417508417508417,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.03333333333333333,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -10608,54 +10720,6 @@
         "runtime": false,
         "when": ["Giftmas 2025"],
         "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest64",
-        "name": "2021 Giftmas Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.05387205387205388,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.008417508417508417,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.03333333333333333,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
       }
     ]
   },
@@ -10663,6 +10727,22 @@
     "item": "CardsY10",
     "displayName": "Mr Blueberry Card",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.004419191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
+      },
       {
         "kind": "Drop",
         "reference": "crabcakeB",
@@ -10698,8 +10778,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2021", "Summer Break 2023", "Summer Break 2025", "Summer Break 2026"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.004419191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "Drop",
@@ -10736,8 +10832,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2021", "Summer Break 2023", "Summer Break 2025", "Summer Break 2026"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.004419191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       }
     ]
   },
@@ -10745,6 +10857,22 @@
     "item": "CardsY13",
     "displayName": "Plasti Doug Card",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.004419191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
+      },
       {
         "kind": "Drop",
         "reference": "shovelY",
@@ -10780,7 +10908,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -10796,7 +10924,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       }
     ]
@@ -10818,7 +10946,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       }
     ]
@@ -10840,8 +10968,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.015151515151515152,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
       }
     ]
   },
@@ -10862,8 +11006,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.015151515151515152,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
       }
     ]
   },
@@ -10871,6 +11031,22 @@
     "item": "CardsY18",
     "displayName": "Halloween Pumpkin Card",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.08080808080808081,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
       {
         "kind": "EventBox",
         "reference": "Quest109",
@@ -10885,22 +11061,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Cropfall 2025", "Cropfall 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.08080808080808081,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
         "available": true
       }
     ]
@@ -10922,7 +11082,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2025", "Anniversary 2026"],
         "available": true
       }
     ]
@@ -10931,6 +11091,86 @@
     "item": "CardsY2",
     "displayName": "Meaning of Giftmas Card",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest64",
+        "name": "2021 Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.05387205387205388,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2021"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.008417508417508417,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.03333333333333333,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
       {
         "kind": "EventBox",
         "reference": "Quest109",
@@ -10961,54 +11201,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest64",
-        "name": "2021 Giftmas Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.05387205387205388,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.008417508417508417,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.03333333333333333,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -11327,19 +11519,19 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest109",
-        "name": "Cropfall Basket",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
         "page": "",
-        "quantity": 1,
-        "chance": 0.01443001443001443,
+        "quantity": 5,
+        "chance": null,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Cropfall 2025", "Cropfall 2026"],
-        "available": true
+        "when": ["Summer Break 2021"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -11354,7 +11546,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest109",
+        "name": "Cropfall Basket",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.01443001443001443,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Cropfall 2025", "Cropfall 2026"],
         "available": true
       },
       {
@@ -11429,19 +11653,51 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest109",
-        "name": "Cropfall Basket",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
         "page": "",
-        "quantity": 1,
-        "chance": 0.01443001443001443,
+        "quantity": 5,
+        "chance": null,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Cropfall 2025", "Cropfall 2026"],
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.008417508417508417,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -11456,31 +11712,9 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.008417508417508417,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CardsY5",
-    "displayName": "Chocco Box Card",
-    "sources": [
       {
         "kind": "EventBox",
         "reference": "Quest109",
@@ -11496,6 +11730,60 @@
         "runtime": false,
         "when": ["Cropfall 2025", "Cropfall 2026"],
         "available": true
+      }
+    ]
+  },
+  {
+    "item": "CardsY5",
+    "displayName": "Chocco Box Card",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.008417508417508417,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -11510,31 +11798,9 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.008417508417508417,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      }
-    ]
-  },
-  {
-    "item": "CardsY6",
-    "displayName": "Floofie Card",
-    "sources": [
       {
         "kind": "EventBox",
         "reference": "Quest109",
@@ -11550,6 +11816,44 @@
         "runtime": false,
         "when": ["Cropfall 2025", "Cropfall 2026"],
         "available": true
+      }
+    ]
+  },
+  {
+    "item": "CardsY6",
+    "displayName": "Floofie Card",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -11564,7 +11868,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest109",
+        "name": "Cropfall Basket",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.01443001443001443,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Cropfall 2025", "Cropfall 2026"],
         "available": true
       },
       {
@@ -11623,6 +11943,38 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest85",
         "name": "Anniversary Box",
         "page": "",
@@ -11634,7 +11986,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -11661,19 +12013,19 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
         "page": "",
-        "quantity": 1,
-        "chance": 0.011363636363636364,
+        "quantity": 5,
+        "chance": null,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
+        "when": ["Summer Break 2021"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -11688,7 +12040,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.011363636363636364,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
       }
     ]
@@ -11699,19 +12083,19 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
         "page": "",
-        "quantity": 1,
-        "chance": 0.011363636363636364,
+        "quantity": 5,
+        "chance": null,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
+        "when": ["Summer Break 2021"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -11726,7 +12110,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 5,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.011363636363636364,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
       }
     ]
@@ -13392,6 +13808,28 @@
     ]
   },
   {
+    "item": "CatchingNet14",
+    "displayName": "Brimstone Netting",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:39",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "CatchingNet2",
     "displayName": "Copper Netted Net",
     "sources": [
@@ -13725,22 +14163,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101010962,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest75",
         "name": "Spring Baggie",
         "page": "",
@@ -13752,7 +14174,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010962,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010962,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       },
       {
@@ -17577,6 +18031,28 @@
     ]
   },
   {
+    "item": "EquipmentBows16",
+    "displayName": "Brimstone Launcher",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:31",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentBows3",
     "displayName": "Birch Longbow",
     "sources": [
@@ -18363,6 +18839,22 @@
     "displayName": "Giant Rose",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025"],
+        "available": false
+      },
+      {
         "kind": "LimitedSpecial",
         "reference": "",
         "name": "GIANT ROSE CAPE",
@@ -18981,7 +19473,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2024", "Anniversary 2026"],
         "available": true
       },
       {
@@ -19008,6 +19500,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010000000000000141,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest85",
         "name": "Anniversary Box",
         "page": "",
@@ -19020,22 +19528,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010000000000000141,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -19111,7 +19603,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -19138,6 +19630,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010000000000000141,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest113",
         "name": "Giftmas Gift",
         "page": "",
@@ -19150,22 +19658,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010000000000000141,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -19209,6 +19701,28 @@
     ]
   },
   {
+    "item": "EquipmentHats113",
+    "displayName": "Pink Beanie",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0009900990099010042,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025"],
+        "available": false
+      }
+    ]
+  },
+  {
     "item": "EquipmentHats114",
     "displayName": "True Crown",
     "sources": [
@@ -19247,7 +19761,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -19317,7 +19831,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -19344,6 +19858,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -19356,22 +19886,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Cropfall 2025", "Cropfall 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101010244,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
         "available": true
       },
       {
@@ -19507,7 +20021,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -19545,7 +20059,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -20329,6 +20843,28 @@
     ]
   },
   {
+    "item": "EquipmentHats151",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:25",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentHats152",
     "displayName": "Diggy Diggy Hat",
     "sources": [
@@ -20658,6 +21194,22 @@
     "item": "EquipmentHats24",
     "displayName": "Farmer Brimest",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2025"],
+        "available": false
+      },
       {
         "kind": "Drop",
         "reference": "anni4Event1",
@@ -21155,6 +21707,22 @@
     "displayName": "Smitty's Bubble Blowing Hat",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0007070707070706382,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023"],
+        "available": false
+      },
+      {
         "kind": "Drop",
         "reference": "fallEvent1",
         "name": "Halloween Pumpkin",
@@ -21189,8 +21757,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0007070707070707817,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023"],
+        "available": false
       },
       {
         "kind": "Drop",
@@ -21231,6 +21815,22 @@
     "displayName": "Paper Bag",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
+      },
+      {
         "kind": "LimitedSpecial",
         "reference": "",
         "name": "PAPER BAG HAT",
@@ -21252,6 +21852,38 @@
     "item": "EquipmentHats34",
     "displayName": "Parasite",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0009900990099010042,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025"],
+        "available": false
+      },
       {
         "kind": "LimitedSpecial",
         "reference": "",
@@ -21336,6 +21968,38 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -21369,7 +22033,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -21592,6 +22256,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest49",
         "name": "Summer Cooler",
         "page": "",
@@ -21603,7 +22283,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -21678,6 +22358,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest40",
         "name": "Choco Box",
         "page": "",
@@ -21689,8 +22385,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "Drop",
@@ -21732,6 +22444,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010000000000000141,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest40",
         "name": "Choco Box",
         "page": "",
@@ -21768,6 +22496,22 @@
     "item": "EquipmentHats49",
     "displayName": "The Classic",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
       {
         "kind": "LimitedSpecial",
         "reference": "",
@@ -22018,6 +22762,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest40",
         "name": "Choco Box",
         "page": "",
@@ -22029,7 +22789,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -22160,6 +22920,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest42",
+        "name": "Egg Capsule",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Easter 2021", "Easter 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest75",
         "name": "Spring Baggie",
         "page": "",
@@ -22171,7 +22947,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -22363,7 +23139,13 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": [
+          "Summer Break 2021",
+          "Summer Break 2023",
+          "Summer Break 2024",
+          "Summer Break 2025",
+          "Summer Break 2026"
+        ],
         "available": true
       },
       {
@@ -22640,6 +23422,54 @@
     "item": "EquipmentHats75",
     "displayName": "Apple Launch Hat",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
       {
         "kind": "LimitedSpecial",
         "reference": "",
@@ -22948,22 +23778,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest113",
-        "name": "Giftmas Gift",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101010244,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest79",
         "name": "Halloween Treat",
         "page": "",
@@ -22975,7 +23789,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Halloween 2026"],
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       },
       {
@@ -22991,7 +23805,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2025"],
         "available": true
       },
       {
@@ -23050,6 +23880,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -23063,22 +23909,6 @@
         "runtime": false,
         "when": ["Cropfall 2025"],
         "available": false
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101009526,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
       },
       {
         "kind": "Drop",
@@ -23120,6 +23950,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010962,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -23132,22 +23978,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101010962,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
         "available": true
       },
       {
@@ -23206,6 +24036,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010962,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest113",
         "name": "Giftmas Gift",
         "page": "",
@@ -23218,22 +24064,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101010962,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
         "available": true
       },
       {
@@ -23595,6 +24425,28 @@
         "runtime": false,
         "when": [],
         "available": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentHatsBeg1",
+    "displayName": "Ice Cream Sundae",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0009900990099009337,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025"],
+        "available": false
       }
     ]
   },
@@ -24843,6 +25695,22 @@
     "displayName": "3rd Anniversary IdleOn Nametag",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
+      {
         "kind": "EventMinigame",
         "reference": "",
         "name": "",
@@ -24880,6 +25748,22 @@
     "item": "EquipmentNametag11",
     "displayName": "Nightshade Nametag",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
       {
         "kind": "EventBox",
         "reference": "Quest113",
@@ -24950,6 +25834,22 @@
     "item": "EquipmentNametag12",
     "displayName": "Megafeather Nametag",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
       {
         "kind": "EventBox",
         "reference": "Quest109",
@@ -25044,6 +25944,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0019999999999999575,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest113",
         "name": "Giftmas Gift",
         "page": "",
@@ -25056,22 +25972,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0019999999999999575,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -25096,6 +25996,22 @@
     "item": "EquipmentNametag15",
     "displayName": "Frostyman Nametag",
     "sources": [
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.011388888888888952,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": false
+      },
       {
         "kind": "EventBox",
         "reference": "Quest113",
@@ -25163,7 +26079,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Kind",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": false
       },
       {
@@ -25205,6 +26121,22 @@
     "displayName": "Spectacular 4th Year Nametag",
     "sources": [
       {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.01803,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Anniversary 2025"],
+        "available": false
+      },
+      {
         "kind": "Code",
         "reference": "",
         "name": "",
@@ -25242,6 +26174,22 @@
     "item": "EquipmentNametag18",
     "displayName": "4th Anniversary IdleOn Nametag",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2025"],
+        "available": false
+      },
       {
         "kind": "EventMinigame",
         "reference": "",
@@ -25303,6 +26251,22 @@
     "displayName": "Deadbones Nametag",
     "sources": [
       {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.011080000000000001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Summer Break 2025"],
+        "available": false
+      },
+      {
         "kind": "Code",
         "reference": "",
         "name": "",
@@ -25353,7 +26317,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -25865,8 +26829,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
       },
       {
         "kind": "LimitedSpecial",
@@ -25947,7 +26927,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -25988,6 +26968,22 @@
     "item": "EquipmentNametag9",
     "displayName": "Falloween Nametag",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023"],
+        "available": false
+      },
       {
         "kind": "EventBox",
         "reference": "Quest109",
@@ -26657,6 +27653,28 @@
       {
         "kind": "Recipe",
         "reference": "7:3",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentPants33",
+    "displayName": "Brimstone Stronguards",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:27",
         "name": "",
         "page": "",
         "quantity": null,
@@ -27625,6 +28643,28 @@
     ]
   },
   {
+    "item": "EquipmentPunching13",
+    "displayName": "Brimstone Bruisers",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:29",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentPunching2",
     "displayName": "The Stingers",
     "sources": [
@@ -28448,6 +29488,22 @@
         "runtime": false,
         "when": [],
         "available": true
+      },
+      {
+        "kind": "Recipe",
+        "reference": "7:47",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
       }
     ]
   },
@@ -28544,6 +29600,22 @@
     "displayName": "Love Ring",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
         "kind": "GemShop",
         "reference": "",
         "name": "LOVERS CHAT RING",
@@ -28610,6 +29682,22 @@
     "displayName": "Leafy Ring",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
         "kind": "GemShop",
         "reference": "",
         "name": "ALL NATURAL CHAT RING",
@@ -28631,6 +29719,22 @@
     "item": "EquipmentRingsChat3",
     "displayName": "Wealth Ring",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
       {
         "kind": "GemShop",
         "reference": "",
@@ -28654,6 +29758,22 @@
     "displayName": "Bob Ring",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
         "kind": "GemShop",
         "reference": "",
         "name": "BANDIT BOB CHAT RING",
@@ -28676,6 +29796,22 @@
     "displayName": "Bubble Ring",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
         "kind": "GemShop",
         "reference": "",
         "name": "BUBBLE POP CHAT RING",
@@ -28697,6 +29833,22 @@
     "item": "EquipmentRingsChat6",
     "displayName": "Cthulu's Ring",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
       {
         "kind": "GemShop",
         "reference": "",
@@ -29734,6 +30886,28 @@
     ]
   },
   {
+    "item": "EquipmentShirts42",
+    "displayName": "Brimstone Armament",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:26",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentShirts5",
     "displayName": "Studded Hide",
     "sources": [
@@ -30460,6 +31634,28 @@
     ]
   },
   {
+    "item": "EquipmentShoes42",
+    "displayName": "Brimstone Battleboots",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:28",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentShoes5",
     "displayName": "Dementia Boots",
     "sources": [
@@ -30658,6 +31854,28 @@
       {
         "kind": "Recipe",
         "reference": "6:48",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentSmithingTabs8",
+    "displayName": "Anvil Tab 8",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:48",
         "name": "",
         "page": "",
         "quantity": null,
@@ -36148,6 +37366,28 @@
     ]
   },
   {
+    "item": "EquipmentSword11",
+    "displayName": "Brimstone Warraxe",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:30",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentSword2",
     "displayName": "The Ice Breaker",
     "sources": [
@@ -36532,6 +37772,28 @@
     ]
   },
   {
+    "item": "EquipmentTools17",
+    "displayName": "Brimstone Pickaxe",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:33",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentTools2",
     "displayName": "Copper Pickaxe",
     "sources": [
@@ -36802,6 +38064,28 @@
       {
         "kind": "Recipe",
         "reference": "7:11",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "EquipmentToolsHatchet14",
+    "displayName": "Brimstone Choppah",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:35",
         "name": "",
         "page": "",
         "quantity": null,
@@ -37148,6 +38432,28 @@
     ]
   },
   {
+    "item": "EquipmentWands15",
+    "displayName": "Brimstone Aegistaff",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:32",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "EquipmentWands2",
     "displayName": "Quarterstaff",
     "sources": [
@@ -37307,6 +38613,38 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.10101010101010101,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.024999999999999998,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -37335,38 +38673,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.10101010101010101,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 2,
-        "chance": 0.024999999999999998,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -37921,22 +39227,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.008754208754208759,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest79",
         "name": "Halloween Treat",
         "page": "",
@@ -37948,8 +39238,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Halloween 2026"],
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 4,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -37964,7 +39270,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.008754208754208759,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -38231,6 +39553,54 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 3,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest91",
+        "name": "Golden Gift",
+        "page": "",
+        "quantity": 3,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest113",
         "name": "Giftmas Gift",
         "page": "",
@@ -38259,38 +39629,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest91",
-        "name": "Golden Gift",
-        "page": "",
-        "quantity": 3,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -38960,6 +40298,28 @@
     ]
   },
   {
+    "item": "FishingRod14",
+    "displayName": "Brimstone Rod",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:37",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "FishingRod2",
     "displayName": "Copper Fish Rod",
     "sources": [
@@ -39196,7 +40556,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -39212,7 +40572,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -39287,22 +40647,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 10,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest64",
         "name": "2021 Giftmas Box",
         "page": "",
@@ -39314,7 +40658,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -39330,7 +40674,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 10,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -39346,7 +40706,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -39432,7 +40792,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -39448,7 +40808,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -39523,22 +40883,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 10,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest64",
         "name": "2021 Giftmas Box",
         "page": "",
@@ -39550,7 +40894,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -39566,7 +40910,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 10,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -39582,7 +40942,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -39668,7 +41028,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -39722,7 +41082,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -39776,7 +41136,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -39830,7 +41190,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -39917,18 +41277,18 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest117",
-        "name": "Edible Coin",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
-        "quantity": 1,
-        "chance": 0.018151815181518153,
+        "quantity": null,
+        "chance": 0.03838383838383838,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Goldrush 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -39944,24 +41304,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
         "quantity": null,
-        "chance": 0.03838383838383838,
+        "chance": 0.018518518518518517,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
-        "available": true
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -39976,7 +41336,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest117",
+        "name": "Edible Coin",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.018151815181518153,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Goldrush 2026"],
         "available": true
       },
       {
@@ -40832,7 +42208,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
       },
       {
@@ -40848,7 +42224,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -40864,7 +42240,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -41399,18 +42775,18 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest117",
-        "name": "Edible Coin",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
-        "quantity": 1,
-        "chance": 0.018151815181518153,
+        "quantity": null,
+        "chance": 0.03838383838383838,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Goldrush 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -41426,24 +42802,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
         "quantity": null,
-        "chance": 0.03838383838383838,
+        "chance": 0.018518518518518517,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
-        "available": true
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -41458,7 +42834,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest117",
+        "name": "Edible Coin",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.018151815181518153,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Goldrush 2026"],
         "available": true
       },
       {
@@ -41645,18 +43037,18 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest117",
-        "name": "Edible Coin",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
-        "quantity": 1,
-        "chance": 0.018151815181518153,
+        "quantity": null,
+        "chance": 0.03838383838383838,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Goldrush 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -41672,24 +43064,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
         "quantity": null,
-        "chance": 0.03838383838383838,
+        "chance": 0.018518518518518517,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
-        "available": true
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -41704,7 +43096,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest117",
+        "name": "Edible Coin",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.018151815181518153,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Goldrush 2026"],
         "available": true
       },
       {
@@ -42595,18 +44003,18 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest117",
-        "name": "Edible Coin",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
-        "quantity": 1,
-        "chance": 0.018151815181518153,
+        "quantity": null,
+        "chance": 0.03838383838383838,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Goldrush 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -42622,24 +44030,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
         "quantity": null,
-        "chance": 0.03838383838383838,
+        "chance": 0.018518518518518517,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
-        "available": true
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -42654,7 +44062,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest117",
+        "name": "Edible Coin",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.018151815181518153,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Goldrush 2026"],
         "available": true
       },
       {
@@ -44009,18 +45433,18 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest117",
-        "name": "Edible Coin",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
-        "quantity": 1,
-        "chance": 0.018151815181518153,
+        "quantity": null,
+        "chance": 0.03838383838383838,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Goldrush 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -44036,23 +45460,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
         "quantity": null,
-        "chance": 0.03838383838383838,
+        "chance": 0.018518518518518517,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest117",
+        "name": "Edible Coin",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.018151815181518153,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Goldrush 2026"],
         "available": true
       },
       {
@@ -44639,19 +46079,19 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest117",
-        "name": "Edible Coin",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
-        "quantity": 1,
-        "chance": 0.018151815181518153,
+        "quantity": null,
+        "chance": 0.018518518518518517,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Goldrush 2026"],
-        "available": true
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -44666,7 +46106,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest117",
+        "name": "Edible Coin",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.018151815181518153,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Goldrush 2026"],
         "available": true
       },
       {
@@ -52399,6 +53855,22 @@
     "displayName": "Funny 2hr Fishy",
     "sources": [
       {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 30,
+        "chance": 0.053540000000000004,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Summer Break 2025"],
+        "available": false
+      },
+      {
         "kind": "LimitedSpecial",
         "reference": "",
         "name": "2 HOURS OF FISH",
@@ -53360,6 +54832,86 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 5,
+        "chance": 0.06060606060606061,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.06060606060606061,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.06060606060606061,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.0019999999999999575,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 200,
+        "chance": 0.36634,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Summer Break 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -53388,70 +54940,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 2,
-        "chance": 0.06060606060606061,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 2,
-        "chance": 0.06060606060606061,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 5,
-        "chance": 0.06060606060606061,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 2,
-        "chance": 0.0019999999999999575,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -54924,6 +56412,38 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0030303030303030017,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0020202020202019773,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024", "Summer Break 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest92",
         "name": "Giftmas Present",
         "page": "",
@@ -54935,7 +56455,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -55239,6 +56759,28 @@
         "runtime": false,
         "when": [],
         "available": true
+      }
+    ]
+  },
+  {
+    "item": "InvBag112",
+    "displayName": "4th Anniversary Bag",
+    "sources": [
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.02452,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Anniversary 2025"],
+        "available": false
       }
     ]
   },
@@ -56799,6 +58341,50 @@
     ]
   },
   {
+    "item": "InvStorageH",
+    "displayName": "Holiday Chest",
+    "sources": [
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.03722222222222216,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": false
+      }
+    ]
+  },
+  {
+    "item": "InvStorageL",
+    "displayName": "Valenslime Chest",
+    "sources": [
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.06086111111111118,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025"],
+        "available": false
+      }
+    ]
+  },
+  {
     "item": "InvStorageN",
     "displayName": "Ninja Chest",
     "sources": [
@@ -56846,6 +58432,22 @@
     "item": "InvStorageZ",
     "displayName": "Buried Treasure Chest",
     "sources": [
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.01712,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Summer Break 2025"],
+        "available": false
+      },
       {
         "kind": "LimitedSpecial",
         "reference": "",
@@ -60467,6 +62069,28 @@
     ]
   },
   {
+    "item": "MaxCapBagB13",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:40",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "MaxCapBagB2",
     "displayName": "Small Bug Pouch",
     "sources": [
@@ -60709,6 +62333,28 @@
     ]
   },
   {
+    "item": "MaxCapBagF13",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:45",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "MaxCapBagF3",
     "displayName": "Average Food Pouch",
     "sources": [
@@ -60935,6 +62581,28 @@
       {
         "kind": "Recipe",
         "reference": "7:14",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "MaxCapBagFi13",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:38",
         "name": "",
         "page": "",
         "quantity": null,
@@ -61253,6 +62921,28 @@
     ]
   },
   {
+    "item": "MaxCapBagM14",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:46",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "MaxCapBagM2",
     "displayName": "Cramped Material Pouch",
     "sources": [
@@ -61495,6 +63185,28 @@
     ]
   },
   {
+    "item": "MaxCapBagMi13",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:34",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "MaxCapBagMi6",
     "displayName": "Large Mining Pouch",
     "sources": [
@@ -61633,6 +63345,28 @@
       {
         "kind": "Recipe",
         "reference": "7:20",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "MaxCapBagS12",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:44",
         "name": "",
         "page": "",
         "quantity": null,
@@ -61891,6 +63625,28 @@
     ]
   },
   {
+    "item": "MaxCapBagT13",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:36",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
     "item": "MaxCapBagT2",
     "displayName": "Miniature Mining Pouch",
     "sources": [
@@ -62117,6 +63873,28 @@
       {
         "kind": "Recipe",
         "reference": "7:18",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "MaxCapBagTr12",
+    "displayName": null,
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:42",
         "name": "",
         "page": "",
         "quantity": null,
@@ -77880,34 +79658,34 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
+        "reference": "Quest50",
+        "name": "Beach Oyster",
         "page": "",
-        "quantity": 25,
-        "chance": 0.07920792079207921,
+        "quantity": 1,
+        "chance": 0.303030303030303,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
+        "when": ["Summer Break 2021"],
+        "available": false
       },
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
-        "quantity": 10,
-        "chance": 0.050505050505050504,
+        "quantity": 25,
+        "chance": 0.03367003367003367,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
       },
       {
@@ -77923,7 +79701,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -77939,23 +79717,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Halloween 2026"],
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
-        "quantity": 25,
-        "chance": 0.03367003367003367,
+        "quantity": 10,
+        "chance": 0.050505050505050504,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 25,
+        "chance": 0.07920792079207921,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -77982,6 +79776,70 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest50",
+        "name": "Beach Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.40404040404040403,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 25,
+        "chance": 0.03367003367003367,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 10,
+        "chance": 0.03367003367003367,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 25,
+        "chance": 0.016835016835016835,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest40",
         "name": "Choco Box",
         "page": "",
@@ -77993,55 +79851,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 10,
-        "chance": 0.03367003367003367,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 25,
-        "chance": 0.016835016835016835,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 25,
-        "chance": 0.03367003367003367,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       }
     ]
@@ -78052,6 +79862,38 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest50",
+        "name": "Beach Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.24242424242424243,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 25,
+        "chance": 0.03367003367003367,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest49",
         "name": "Summer Cooler",
         "page": "",
@@ -78063,7 +79905,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -78079,23 +79921,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 25,
-        "chance": 0.03367003367003367,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       }
     ]
@@ -78104,6 +79930,134 @@
     "item": "Pearl4",
     "displayName": "Black Pearl",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest50",
+        "name": "Beach Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest64",
+        "name": "2021 Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.20202020202020202,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2021"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest42",
+        "name": "Egg Capsule",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Easter 2022", "Current Build 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.09595959595959595,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.04044444444444445,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.09595959595959595,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
       {
         "kind": "EventBox",
         "reference": "Quest40",
@@ -78117,7 +80071,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -78134,102 +80088,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.09595959595959595,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest42",
-        "name": "Egg Capsule",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Current Build 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest64",
-        "name": "2021 Giftmas Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.20202020202020202,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.09595959595959595,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -78368,19 +80226,35 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
         "page": "",
         "quantity": 1,
-        "chance": 0.010101010101010102,
+        "chance": 0.04040404040404041,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.04044444444444445,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -78395,7 +80269,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -78411,24 +80285,40 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Halloween 2026"],
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       },
       {
         "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
         "page": "",
         "quantity": 1,
-        "chance": 0.04040404040404041,
+        "chance": 0.010101010101010102,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
+      },
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 3,
+        "chance": 0.3215,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Giftmas 2024", "Valenslimes Day 2025", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "LimitedSpecial",
@@ -78673,7 +80563,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
         "available": true
       },
       {
@@ -79296,6 +81186,156 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": null,
+        "chance": 0.1919191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": [
+          "Summer Break 2021",
+          "Summer Break 2023",
+          "Summer Break 2024",
+          "Summer Break 2025",
+          "Summer Break 2026"
+        ],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest64",
+        "name": "2021 Giftmas Box",
+        "page": "",
+        "quantity": 5,
+        "chance": 0.1111111111111111,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2021"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest42",
+        "name": "Egg Capsule",
+        "page": "",
+        "quantity": 4,
+        "chance": 0.15151515151515152,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": null,
+        "chance": 0.1919191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.44488888888888883,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": null,
+        "chance": 0.1919191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": null,
+        "chance": 0.1919191919191919,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": null,
+        "chance": 0.18999999999999997,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": null,
+        "chance": 0.18811881188118812,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -79328,22 +81368,6 @@
       },
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
-        "page": "",
-        "quantity": null,
-        "chance": 0.18811881188118812,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -79356,118 +81380,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": null,
-        "chance": 0.1919191919191919,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": null,
-        "chance": 0.1919191919191919,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": null,
-        "chance": 0.1919191919191919,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest42",
-        "name": "Egg Capsule",
-        "page": "",
-        "quantity": 4,
-        "chance": 0.15151515151515152,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Current Build 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest64",
-        "name": "2021 Giftmas Box",
-        "page": "",
-        "quantity": 5,
-        "chance": 0.1111111111111111,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": null,
-        "chance": 0.1919191919191919,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": null,
-        "chance": 0.18999999999999997,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -90007,6 +91919,28 @@
     ]
   },
   {
+    "item": "Quest39",
+    "displayName": "Lovey Dovey Letter",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 10,
+        "chance": 0.12871287128712872,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025"],
+        "available": false
+      }
+    ]
+  },
+  {
     "item": "Quest4",
     "displayName": "Mustard Bottle",
     "sources": [
@@ -90223,7 +92157,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
         "available": true
       },
       {
@@ -90277,7 +92211,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
         "available": true
       },
       {
@@ -90483,7 +92417,13 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": [
+          "Summer Break 2021",
+          "Summer Break 2023",
+          "Summer Break 2024",
+          "Summer Break 2025",
+          "Summer Break 2026"
+        ],
         "available": true
       },
       {
@@ -91084,6 +93024,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.17188888888888887,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest40",
         "name": "Choco Box",
         "page": "",
@@ -91095,7 +93051,23 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Valenslimes Day 2026"],
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.027272727272727303,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2025", "Summer Break 2026"],
         "available": true
       },
       {
@@ -91112,22 +93084,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.027272727272727303,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
         "available": true
       },
       {
@@ -91746,6 +93702,38 @@
     "item": "Quest76",
     "displayName": "Silver Pocketwatch",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 3,
+        "chance": 0.025252525252525252,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 2,
+        "chance": 0.024999999999999998,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
       {
         "kind": "EventBox",
         "reference": "Quest117",
@@ -92389,6 +94377,22 @@
     "displayName": "Golden Oyster",
     "sources": [
       {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024", "Summer Break 2025"],
+        "available": false
+      },
+      {
         "kind": "LimitedSpecial",
         "reference": "",
         "name": "GOLDEN OYSTER",
@@ -92423,7 +94427,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026", "Current Build 2026"],
+        "when": ["Summer Break 2024", "Summer Break 2025", "Summer Break 2026", "Current Build 2026"],
         "available": true
       },
       {
@@ -92439,7 +94443,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -92569,7 +94573,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       }
     ]
@@ -93162,22 +95166,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101009526,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest75",
         "name": "Spring Baggie",
         "page": "",
@@ -93189,7 +95177,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       },
       {
@@ -93264,22 +95284,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101009526,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest75",
         "name": "Spring Baggie",
         "page": "",
@@ -93291,7 +95295,39 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101009526,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
         "available": true
       },
       {
@@ -93398,22 +95434,6 @@
     "sources": [
       {
         "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0010101010101010962,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest75",
         "name": "Spring Baggie",
         "page": "",
@@ -93425,8 +95445,56 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Spring Splendor 2023"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010000000000000141,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023", "Summer Break 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010962,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -93441,7 +95509,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -112885,7 +114953,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
         "available": true
       },
       {
@@ -112971,8 +115039,30 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": [
+          "Summer Break 2021",
+          "Summer Break 2023",
+          "Summer Break 2024",
+          "Summer Break 2025",
+          "Summer Break 2026"
+        ],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.055611111111111104,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
       },
       {
         "kind": "Drop",
@@ -113127,7 +115217,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -113143,7 +115233,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       }
     ]
@@ -114387,7 +116477,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2021"],
         "available": true
       },
       {
@@ -114403,7 +116493,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       }
     ]
@@ -114412,6 +116502,38 @@
     "item": "StoneT1eb",
     "displayName": "Summer Tool Upgrade Stone",
     "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.025252525252525252,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2021", "Summer Break 2023", "Summer Break 2024", "Summer Break 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.030333333333333334,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
       {
         "kind": "Drop",
         "reference": "crabcakeB",
@@ -115033,7 +117155,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
         "available": true
       },
       {
@@ -115963,7 +118085,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Current Build 2026"],
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
         "available": true
       },
       {
@@ -116049,8 +118171,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Summer Break 2026"],
+        "when": ["Summer Break 2021", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.015166666666666667,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
       },
       {
         "kind": "Drop",
@@ -120073,7 +122211,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -122030,6 +124168,156 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.15151515151515152,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": [
+          "Summer Break 2021",
+          "Summer Break 2023",
+          "Summer Break 2024",
+          "Summer Break 2025",
+          "Summer Break 2026"
+        ],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest42",
+        "name": "Egg Capsule",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.030303030303030304,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.15151515151515152,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.09100000000000001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": null,
+        "chance": 0.1414141414141414,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.1505050505050505,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.09,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.1188118811881188,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.47069000000000005,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Anniversary 2025"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -122062,22 +124350,6 @@
       },
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.1188118811881188,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -122090,102 +124362,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.1505050505050505,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.15151515151515152,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": null,
-        "chance": 0.1414141414141414,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest42",
-        "name": "Egg Capsule",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.030303030303030304,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Current Build 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.15151515151515152,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.09,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -122708,6 +124884,140 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": [
+          "Summer Break 2021",
+          "Summer Break 2023",
+          "Summer Break 2024",
+          "Summer Break 2025",
+          "Summer Break 2026"
+        ],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest42",
+        "name": "Egg Capsule",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Easter 2021", "Easter 2022", "Current Build 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.04044444444444445,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": null,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.06060606060606061,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.045,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.039603960396039604,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -122740,22 +125050,6 @@
       },
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.039603960396039604,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -122768,102 +125062,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.06060606060606061,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": null,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest42",
-        "name": "Egg Capsule",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Current Build 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.050505050505050504,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.045,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -123434,6 +125632,118 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.04040404040404041,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest70",
+        "name": "Phone Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.07077777777777777,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["iOS Release 2022"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.04040404040404041,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": null,
+        "chance": 0.04040404040404041,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.03535353535353535,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.02,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.034653465346534656,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -123466,22 +125776,6 @@
       },
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.034653465346534656,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -123494,86 +125788,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.03535353535353535,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.04040404040404041,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": null,
-        "chance": 0.04040404040404041,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.04040404040404041,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.02,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -124208,6 +126422,102 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": null,
+        "chance": 0.010101010101010102,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0070707070707071,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.007000000000000029,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0069306930693069585,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -124240,22 +126550,6 @@
       },
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0069306930693069585,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -124268,86 +126562,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0070707070707071,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": null,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.010101010101010102,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.007000000000000029,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -124838,6 +127052,134 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest75",
+        "name": "Spring Baggie",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.005050505050505051,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Spring Splendor 2023"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest49",
+        "name": "Summer Cooler",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.005050505050505051,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2023", "Summer Break 2024", "Summer Break 2025", "Summer Break 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest79",
+        "name": "Halloween Treat",
+        "page": "",
+        "quantity": null,
+        "chance": 0.005050505050505051,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Falloween 2023", "Halloween 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest85",
+        "name": "Anniversary Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0030303030303030017,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.08080808080808081,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest92",
+        "name": "Giftmas Present",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0029999999999999714,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest91",
+        "name": "Golden Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.08080808080808081,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest40",
+        "name": "Choco Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.002970297029702942,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Valenslimes Day 2025", "Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest109",
         "name": "Cropfall Basket",
         "page": "",
@@ -124870,22 +127212,6 @@
       },
       {
         "kind": "EventBox",
-        "reference": "Quest40",
-        "name": "Choco Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.002970297029702942,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Valenslimes Day 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
         "reference": "Quest117",
         "name": "Edible Coin",
         "page": "",
@@ -124898,102 +127224,6 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Goldrush 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest85",
-        "name": "Anniversary Box",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0030303030303030017,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Anniversary 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest49",
-        "name": "Summer Cooler",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.005050505050505051,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Summer Break 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest79",
-        "name": "Halloween Treat",
-        "page": "",
-        "quantity": null,
-        "chance": 0.005050505050505051,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": ["Halloween 2026"],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest75",
-        "name": "Spring Baggie",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.005050505050505051,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest91",
-        "name": "Golden Gift",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.08080808080808081,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "EventBox",
-        "reference": "Quest92",
-        "name": "Giftmas Present",
-        "page": "",
-        "quantity": 1,
-        "chance": 0.0029999999999999714,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "TimelySourceRepo",
-        "namedBy": "Item",
-        "runtime": false,
-        "when": [],
         "available": true
       },
       {
@@ -125431,8 +127661,24 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Anniversary 2026"],
+        "when": ["Anniversary 2024", "Anniversary 2025", "Anniversary 2026"],
         "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.020202020202020204,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
       },
       {
         "kind": "EventBox",
@@ -125447,7 +127693,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -125822,6 +128068,22 @@
     "sources": [
       {
         "kind": "EventBox",
+        "reference": "Quest88",
+        "name": "Golden Oyster",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.050505050505050504,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Summer Break 2024"],
+        "available": false
+      },
+      {
+        "kind": "EventBox",
         "reference": "Quest91",
         "name": "Golden Gift",
         "page": "",
@@ -125833,7 +128095,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": [],
+        "when": ["Giftmas 2024"],
         "available": true
       },
       {
@@ -126244,6 +128506,28 @@
       {
         "kind": "Recipe",
         "reference": "7:17",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "TrapBoxSet12",
+    "displayName": "Brimstone Traps",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:41",
         "name": "",
         "page": "",
         "quantity": null,
@@ -132876,6 +135160,28 @@
       {
         "kind": "Recipe",
         "reference": "7:19",
+        "name": "",
+        "page": "",
+        "quantity": null,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "AnvilRecipeRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  {
+    "item": "WorshipSkull13",
+    "displayName": "Brimstone Skull",
+    "sources": [
+      {
+        "kind": "Recipe",
+        "reference": "7:43",
         "name": "",
         "page": "",
         "quantity": null,

@@ -8,6 +8,7 @@ from typing import TypedDict
 
 from idleonwikibot.core.bonuses.branches import Bound
 from idleonwikibot.core.bonuses.code_keys import keyed_from_code
+from idleonwikibot.core.bonuses.display_blocks import stat_refusals
 from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.listed_places import listed_place, place_order
 from idleonwikibot.core.bonuses.places import (
@@ -134,8 +135,11 @@ class StatBonusRepo(Repository[StatBonus]):
         resolver = self.resolver({one.repository for one in sources} | {one.via_repository for one in sources}
                                  | {ItemRepo.__name__}, sources, working)
         self._check_worn(record)
-        for rule, reason in sorted(formulas.refused.items()):
+        refused, display = stat_refusals(formulas)
+        for rule, reason in sorted(refused.items()):
             self.version.problem(f"stat_formulas: {rule} was not read: {reason}")
+        for problem in display:
+            self.version.problem(problem)
         names = stat_names()
         direct = self.own_reads = {}
         bound_reads: dict[tuple[str, Bound], OwnReads] = {}

@@ -577,6 +577,24 @@ export const initItemUsageRepo = () => {
                     "quantity": 50000000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentShirts42",
+                    "quantity": 2000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "CatchingNet14",
+                    "quantity": 20000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagB13",
+                    "quantity": 50000000
+                },
+                {
                     "kind": UseKindEnum.Bubble,
                     "repository": "AlchemyBubbleRepo",
                     "key": "Power Cauldron: BONE BUBBLE",
@@ -1012,6 +1030,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "CatchingNet13",
+                    "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "CatchingNet14",
                     "quantity": 1
                 }
             ]
@@ -1801,6 +1825,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 1000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "TrapBoxSet12",
+                    "quantity": 1000
+                },
+                {
                     "kind": UseKindEnum.Jewel,
                     "repository": "LabJewelRepo",
                     "key": "Black Diamond Ulthurite",
@@ -1822,6 +1852,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagTr11",
+                    "quantity": 1500000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagTr12",
                     "quantity": 1500000
                 },
                 {
@@ -3215,6 +3251,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentBows15",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentBows16",
+                    "quantity": 1
                 }
             ]
         }),
@@ -3382,6 +3424,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentHats123",
+                    "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentHats151",
                     "quantity": 1
                 }
             ]
@@ -3749,6 +3797,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentPendant35",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSmithingTabs8",
+                    "quantity": 1
                 }
             ]
         }),
@@ -3941,6 +3995,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentPants32",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentPants33",
+                    "quantity": 1
                 }
             ]
         }),
@@ -4055,6 +4115,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentPendant35",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSmithingTabs8",
+                    "quantity": 1
                 }
             ]
         }),
@@ -4114,6 +4180,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentPunching12",
+                    "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentPunching13",
                     "quantity": 1
                 }
             ]
@@ -4260,6 +4332,12 @@ export const initItemUsageRepo = () => {
             "item": "EquipmentRings18",
             "displayName": "The Emperor's Opal",
             "uses": [
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentRings36",
+                    "quantity": 1
+                },
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
@@ -4715,6 +4793,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentShirts41",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentShirts42",
+                    "quantity": 1
                 }
             ]
         }),
@@ -5069,6 +5153,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentShoes41",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentShoes42",
+                    "quantity": 1
                 }
             ]
         }),
@@ -5255,6 +5345,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentSword10",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSword11",
+                    "quantity": 1
                 }
             ]
         }),
@@ -5302,6 +5398,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentTools16",
+                    "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentTools17",
                     "quantity": 1
                 }
             ]
@@ -5416,6 +5518,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentToolsHatchet13",
+                    "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentToolsHatchet14",
                     "quantity": 1
                 }
             ]
@@ -5590,6 +5698,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentWands14",
+                    "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentWands15",
                     "quantity": 1
                 }
             ]
@@ -5903,6 +6017,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagFi12",
                     "quantity": 50000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagFi13",
+                    "quantity": 50000000
                 }
             ]
         }),
@@ -5926,6 +6046,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "FishingRod13",
+                    "quantity": 100000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "FishingRod14",
                     "quantity": 100000000
                 },
                 {
@@ -6311,6 +6437,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "FishingRod13",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "FishingRod14",
+                    "quantity": 1
                 }
             ]
         }),
@@ -6503,6 +6635,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagF12",
                     "quantity": 5000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagF13",
+                    "quantity": 5000
                 }
             ]
         }),
@@ -6634,6 +6772,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagF12",
+                    "quantity": 2000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagF13",
                     "quantity": 2000000
                 }
             ]
@@ -9643,6 +9787,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 50000000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagMi13",
+                    "quantity": 50000000
+                },
+                {
                     "kind": UseKindEnum.Bubble,
                     "repository": "AlchemyBubbleRepo",
                     "key": "High-IQ Cauldron: DEEP DEPTH",
@@ -9688,6 +9838,36 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentTools16",
+                    "quantity": 50000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentHats151",
+                    "quantity": 150000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentShirts42",
+                    "quantity": 100000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentPants33",
+                    "quantity": 100000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentShoes42",
+                    "quantity": 100000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentTools17",
                     "quantity": 50000
                 },
                 {
@@ -11227,6 +11407,18 @@ export const initItemUsageRepo = () => {
                     "quantity": 10000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "TrapBoxSet12",
+                    "quantity": 10000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagTr12",
+                    "quantity": 10000
+                },
+                {
                     "kind": UseKindEnum.Vial,
                     "repository": "AlchemyVialRepo",
                     "key": "SHAVED ICE",
@@ -11416,6 +11608,18 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagS11",
+                    "quantity": 5000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "WorshipSkull13",
+                    "quantity": 5000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagS12",
                     "quantity": 5000
                 },
                 {
@@ -12715,6 +12919,36 @@ export const initItemUsageRepo = () => {
                     "quantity": 100000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSword11",
+                    "quantity": 2000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentBows16",
+                    "quantity": 2000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentWands15",
+                    "quantity": 2000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "WorshipSkull13",
+                    "quantity": 50000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagS12",
+                    "quantity": 100000
+                },
+                {
                     "kind": UseKindEnum.Bubble,
                     "repository": "AlchemyBubbleRepo",
                     "key": "Quicc Cauldron: DUST BUBBLE",
@@ -12748,6 +12982,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentShoes41",
+                    "quantity": 100000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentShoes42",
                     "quantity": 100000
                 },
                 {
@@ -12985,6 +13225,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 50
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSmithingTabs8",
+                    "quantity": 50
+                },
+                {
                     "kind": UseKindEnum.Jewel,
                     "repository": "LabJewelRepo",
                     "key": "Pure Opal Navette",
@@ -13115,6 +13361,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentPendant35",
                     "quantity": 10000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSmithingTabs8",
+                    "quantity": 10000000
                 }
             ]
         }),
@@ -13122,6 +13374,12 @@ export const initItemUsageRepo = () => {
             "item": "SpiD3",
             "displayName": "Royal Headpiece",
             "uses": [
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentRings36",
+                    "quantity": 10000000
+                },
                 {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
@@ -13577,6 +13835,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "TrapBoxSet11",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "TrapBoxSet12",
+                    "quantity": 1
                 }
             ]
         }),
@@ -13834,6 +14098,24 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagT12",
+                    "quantity": 50000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentPants33",
+                    "quantity": 5000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentToolsHatchet14",
+                    "quantity": 3000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagT13",
                     "quantity": 50000000
                 },
                 {
@@ -14237,6 +14519,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "WorshipSkull12",
                     "quantity": 1
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "WorshipSkull13",
+                    "quantity": 1
                 }
             ]
         }),
@@ -14357,6 +14645,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagM13",
                     "quantity": 1000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagM14",
+                    "quantity": 1000000
                 }
             ]
         }),
@@ -14368,6 +14662,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentPunching12",
+                    "quantity": 500000000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentPunching13",
                     "quantity": 500000000
                 },
                 {
@@ -14401,6 +14701,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 100000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentSword11",
+                    "quantity": 100000
+                },
+                {
                     "kind": UseKindEnum.Vial,
                     "repository": "AlchemyVialRepo",
                     "key": "WRIGGLE WATER",
@@ -14425,6 +14731,12 @@ export const initItemUsageRepo = () => {
                     "quantity": 100000
                 },
                 {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentBows16",
+                    "quantity": 100000
+                },
+                {
                     "kind": UseKindEnum.Bubble,
                     "repository": "AlchemyBubbleRepo",
                     "key": "High-IQ Cauldron: DMG OF THE SOUL",
@@ -14440,6 +14752,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "EquipmentWands14",
+                    "quantity": 100000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "EquipmentWands15",
                     "quantity": 100000
                 },
                 {
@@ -14465,6 +14783,12 @@ export const initItemUsageRepo = () => {
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagM13",
                     "quantity": 1000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagM14",
+                    "quantity": 1000
                 }
             ]
         }),
@@ -14488,6 +14812,12 @@ export const initItemUsageRepo = () => {
                     "kind": UseKindEnum.Recipe,
                     "repository": "AnvilRecipeRepo",
                     "key": "MaxCapBagM13",
+                    "quantity": 200000
+                },
+                {
+                    "kind": UseKindEnum.Recipe,
+                    "repository": "AnvilRecipeRepo",
+                    "key": "MaxCapBagM14",
                     "quantity": 200000
                 }
             ]

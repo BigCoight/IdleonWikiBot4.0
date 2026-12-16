@@ -28,6 +28,7 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 from typing import Any
 
+from idleonwikibot.core.coverage.changed_unread import between
 from idleonwikibot.core.coverage.column_reads import ColumnReads, record_reads
 from idleonwikibot.core.coverage.fact_reads import trace_facts
 from idleonwikibot.core.coverage.not_data import listed
@@ -140,6 +141,9 @@ class NotYetRead:
     refused: dict[str, str] = field(default_factory=dict)
     #: Repositories that raised while their reads were recorded.
     failed: dict[str, str] = field(default_factory=dict)
+    #: Entries of the sections repositories read whose raw value differs from the previous build's,
+    #: each to its readers: what the update report sorts into read and unread. Not read back.
+    changed: dict[str, list[str]] = field(default_factory=dict)
 
     def to_json(self) -> dict[str, Any]:
         return asdict(self)
@@ -203,16 +207,9 @@ def gather(
     previous = _previous(label, archive, exported_root)
     reads = record_reads(label, sections_root, workers)
     result = NotYetRead(label=label, previous=previous.label, failed=reads.failed)
-    result.compared = [
-        name
-        for name, held in (
-            ("sections", previous.sections),
-            ("columns", previous.columns),
-            ("rules", previous.rules),
-            ("handlers", previous.handlers),
-        )
-        if held is not None
-    ]
+    held = {"sections": previous.sections, "columns": previous.columns, "rules": previous.rules, "handlers": previous.handlers}
+    result.compared = [name for name, one in held.items() if one is not None]
+    result.changed = between(previous.label, version, reads)
     result.sections = _unread_sections(version, reads, handlers, rules, previous)
     kept = [one for one in result.sections if not listed().section(one.name)]
     result.not_data = len(result.sections) - len(kept)

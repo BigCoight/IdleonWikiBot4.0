@@ -1353,7 +1353,6 @@ evidence = "DailyGifts(\"BonusQtyTOTAL\", t, i): DailyGifts[0][4t+i] plus BonusQ
 [[source]]
 call = "OreMunch"
 dispatch = "UpgBonus"
-key = [1, 2]
 repository = "OreMunchFoodRepo"
 match = "#key"
 text = "effect"

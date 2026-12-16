@@ -2,10 +2,11 @@
 
 A file here claims how the wiki writes something this project already holds; only the wiki can contradict it.
 
-22 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
+23 files. Generated from each file's header by `python -m idleonwikibot.core.tools.reports.override_readmes`; edit the header, not this table.
 
 | File | What it controls | Read by | Written by code | Check |
 | --- | --- | --- | --- | --- |
+| `accepted_problems.toml` | Problems a repository records that may stand while the pages reading it are sent. | `core/wiki/send_holds.py` | no | CHECKED BY: `wiki-update` on every run: an entry whose problem the build being sent no longer records is named, to be taken out. |
 | `animation_files.toml` | The pictures the wiki names by its own words, by the exported path under exported/<build>/images/. | `core/wiki/animation_files.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `arcade_rotations.toml` | The first Gold Ball Shop rotation each build's arcade bonuses show from. | `core/wiki/override_claims.py`, `subjects/world_2/arcade.py` | no | CHECKED BY: `override_claims.rotation_claims` on every update: the build was captured at or after the first rotation its entry names (the server's `ArcadeRotation`). |
 | `asset_files.toml` | Which wiki file holds each game picture, by the asset's internal path. | `core/wiki/asset_files.py`, `views/picture_index.py` | yes | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
@@ -17,7 +18,7 @@ A file here claims how the wiki writes something this project already holds; onl
 | `glyphs.toml` | How the wiki draws the characters the game's text writes as pictures. | `core/wiki/glyphs.py`, `views/plumbing/glyph_rules.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `limited_specials.toml` | What the wiki draws beside the gem shop's Limited Specials lineups (`Module:LimitedSpecials/data.json`). | `subjects/account/gem_shop/limited_specials.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `number_templates.toml` | Which of the wiki's number templates a changelog field's value is written through, and which are deliberately written through none. | `core/wiki/numbers.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
-| `row_pictures.toml` | How each repository's rows are pictured on the wiki, under `[repository.<class name>]`. | `core/cli/wiki_files.py`, `views/picture_index.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
+| `row_pictures.toml` | How each repository's rows are pictured on the wiki, under `[repository.<class name>]`. | `core/cli/wiki_files.py`, `core/wiki/picture_stamp.py`, `views/picture_index.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `shop_cuts.toml` | The shops and Killroy, each cut from the map it stands in. | `core/tools/scenes/animated_crop.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `source_names.toml` | What the wiki calls a source the game leaves unnamed, and its page. | `subjects/items/item_source.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |
 | `table_pictures.toml` | The wiki file that pictures a row of a bot table, where it is not the file the table's rule names. | `core/wiki/subject_values.py` | no | NOT CHECKABLE: how the wiki writes or pictures something this project holds; a claim about the wiki, not the game. |

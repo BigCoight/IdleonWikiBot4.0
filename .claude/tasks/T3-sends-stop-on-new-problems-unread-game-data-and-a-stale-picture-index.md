@@ -42,4 +42,5 @@ On 1.26, three kinds of miss went unseen until a wiki editor reported them:
 
 - Each check has a test, and the three 1.26 cases above would each have been stopped.
 - A dry run on main for 1.26 reports cleanly: no new holds beyond the accepted list, and the index is current.
+- `export` reads no picture index, so only `wiki-update` refuses a stale one.
 - READY to the master session, with the branch and head.

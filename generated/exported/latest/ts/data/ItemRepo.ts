@@ -7096,7 +7096,26 @@ export const initItemRepo = () => {
                 "skillPower": 0
             },
             "recipe": undefined,
-            "sources": [],
+            "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0009900990099009337,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025"
+                    ],
+                    "available": false
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 366
         }),
@@ -11508,6 +11527,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.Drop,
                     "reference": "anni4Event1",
                     "name": "IdleOn 4th Anniversary",
@@ -12397,6 +12434,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010000000000000141,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest113",
                     "name": "Giftmas Gift",
                     "page": "",
@@ -12411,22 +12466,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Giftmas 2025"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010000000000000141,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -12529,6 +12568,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest40",
                     "name": "Choco Box",
                     "page": "",
@@ -12541,6 +12598,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -12675,6 +12733,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2024",
                         "Anniversary 2026"
                     ],
                     "available": true
@@ -12730,6 +12789,25 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest42",
+                    "name": "Egg Capsule",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Easter 2021",
+                        "Easter 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest75",
                     "name": "Spring Baggie",
                     "page": "",
@@ -12741,7 +12819,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
                     "available": true
                 },
                 {
@@ -12807,6 +12887,10 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -13310,6 +13394,60 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
@@ -17252,8 +17390,301 @@ export const initItemRepo = () => {
                 "speed": 10,
                 "reach": 96
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentPunching13",
+                "components": [
+                    {
+                        "item": "EquipmentPunching11",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "w7A12",
+                        "quantity": 500000000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Bruisers",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 29,
+                "tab": 7,
+                "sellPrice": 78154302327900,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentPunching11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentPunching10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentPunching9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentPunching8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentPunching7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentPunching6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentPunching5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "SnowA2a",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Critter5A",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Quest36",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Quest37",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 8,
+                            "item": "GoldBar",
+                            "quantity": 800
+                        },
+                        {
+                            "indent": 8,
+                            "item": "DesertC2b",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 7,
+                            "item": "PureWater2",
+                            "quantity": 15
+                        },
+                        {
+                            "indent": 6,
+                            "item": "CraftMat12",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery4",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "StarfireBar",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery6",
+                            "quantity": 5000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "FoodG10",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "LavaA5b",
+                            "quantity": 500
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart2",
+                            "quantity": 4
+                        },
+                        {
+                            "indent": 3,
+                            "item": "LavaC2",
+                            "quantity": 20000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Bug11",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiA2b",
+                            "quantity": 5000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "SpiB2b",
+                            "quantity": 100000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Refinery3",
+                            "quantity": 1000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 1000000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "w7A12",
+                            "quantity": 500000000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "w7A12",
+                            "quantity": 500000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiB2b",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery3",
+                            "quantity": 1000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 1000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug11",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiA2b",
+                            "quantity": 5000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart2",
+                            "quantity": 4,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaC2",
+                            "quantity": 20000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "FoodG10",
+                            "quantity": 1000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaA5b",
+                            "quantity": 500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 5000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CraftMat12",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SnowA2a",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter5A",
+                            "quantity": 50,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 15,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Quest37",
+                            "quantity": 10,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GoldBar",
+                            "quantity": 800,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DesertC2b",
+                            "quantity": 50,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:29",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 461
         }),
@@ -20525,8 +20956,381 @@ export const initItemRepo = () => {
                 "speed": 9,
                 "reach": 112
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentSword11",
+                "components": [
+                    {
+                        "item": "EquipmentSword9",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Soul8",
+                        "quantity": 2000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "w7A3",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Warraxe",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 30,
+                "tab": 7,
+                "sellPrice": 950518978285,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentSword9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentSword8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentSword7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentSword6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentSword5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentSword4",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentSword3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "EquipmentSword2",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "EquipmentSword1",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "DesertA3b",
+                            "quantity": 3
+                        },
+                        {
+                            "indent": 9,
+                            "item": "CraftMat9",
+                            "quantity": 2500
+                        },
+                        {
+                            "indent": 9,
+                            "item": "TestObj3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "ForestTree",
+                            "quantity": 1250
+                        },
+                        {
+                            "indent": 10,
+                            "item": "TestObj7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 11,
+                            "item": "Jungle1",
+                            "quantity": 125
+                        },
+                        {
+                            "indent": 11,
+                            "item": "CraftMat5",
+                            "quantity": 125
+                        },
+                        {
+                            "indent": 10,
+                            "item": "PureWater",
+                            "quantity": 8
+                        },
+                        {
+                            "indent": 8,
+                            "item": "SnowA2",
+                            "quantity": 25000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Refinery1",
+                            "quantity": 150
+                        },
+                        {
+                            "indent": 7,
+                            "item": "SnowC4a",
+                            "quantity": 2
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Critter6A",
+                            "quantity": 15
+                        },
+                        {
+                            "indent": 7,
+                            "item": "PureWater2",
+                            "quantity": 7
+                        },
+                        {
+                            "indent": 6,
+                            "item": "AlienTree",
+                            "quantity": 90000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery4",
+                            "quantity": 500
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Fish8",
+                            "quantity": 200000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "StarfireBar",
+                            "quantity": 3000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery6",
+                            "quantity": 750
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Tree10",
+                            "quantity": 500000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "LavaA5b",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart",
+                            "quantity": 30
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart2",
+                            "quantity": 4
+                        },
+                        {
+                            "indent": 3,
+                            "item": "LavaC1",
+                            "quantity": 3000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Bug12",
+                            "quantity": 1000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiA3",
+                            "quantity": 4000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Tree13",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 150000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Soul8",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "w7A3",
+                            "quantity": 100000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Soul8",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "w7A3",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree13",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 150000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug12",
+                            "quantity": 1000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiA3",
+                            "quantity": 4000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 30,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart2",
+                            "quantity": 4,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaC1",
+                            "quantity": 3000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree10",
+                            "quantity": 500000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaA5b",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish8",
+                            "quantity": 200000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 3000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 750,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "AlienTree",
+                            "quantity": 90000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SnowC4a",
+                            "quantity": 2,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter6A",
+                            "quantity": 15,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 7,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SnowA2",
+                            "quantity": 25000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 150,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DesertA3b",
+                            "quantity": 3,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CraftMat9",
+                            "quantity": 2500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "ForestTree",
+                            "quantity": 1250,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater",
+                            "quantity": 8,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Jungle1",
+                            "quantity": 125,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CraftMat5",
+                            "quantity": 125,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:30",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 475
         }),
@@ -24071,8 +24875,381 @@ export const initItemRepo = () => {
                 "speed": 10,
                 "reach": 370
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentBows16",
+                "components": [
+                    {
+                        "item": "EquipmentBows14",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Soul8",
+                        "quantity": 2000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "w7A4",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Launcher",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 31,
+                "tab": 7,
+                "sellPrice": 980498349550,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentBows14",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentBows13",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentBows12",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentBows11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentBows10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentBows9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentBows8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "EquipmentBows7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "EquipmentBows6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "EquipmentBows5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "EquipmentBows3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 11,
+                            "item": "Jungle1",
+                            "quantity": 125
+                        },
+                        {
+                            "indent": 11,
+                            "item": "BirchTree",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 10,
+                            "item": "GoldBar",
+                            "quantity": 250
+                        },
+                        {
+                            "indent": 10,
+                            "item": "PureWater",
+                            "quantity": 8
+                        },
+                        {
+                            "indent": 9,
+                            "item": "TreeInterior1b",
+                            "quantity": 3
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Fish4",
+                            "quantity": 1400
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Soul1",
+                            "quantity": 7000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Refinery1",
+                            "quantity": 150
+                        },
+                        {
+                            "indent": 7,
+                            "item": "SnowC4a",
+                            "quantity": 2
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Refinery3",
+                            "quantity": 350
+                        },
+                        {
+                            "indent": 7,
+                            "item": "PureWater2",
+                            "quantity": 7
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Fish5",
+                            "quantity": 110000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery4",
+                            "quantity": 500
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Critter10A",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 5,
+                            "item": "StarfireBar",
+                            "quantity": 3000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery6",
+                            "quantity": 750
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Tree10",
+                            "quantity": 500000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "LavaA5b",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart",
+                            "quantity": 30
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart2",
+                            "quantity": 4
+                        },
+                        {
+                            "indent": 3,
+                            "item": "LavaB6",
+                            "quantity": 4000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Bug12",
+                            "quantity": 1000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiA4",
+                            "quantity": 4000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Tree13",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 150000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Soul8",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "w7A4",
+                            "quantity": 100000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Soul8",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "w7A4",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree13",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 150000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug12",
+                            "quantity": 1000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiA4",
+                            "quantity": 4000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 30,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart2",
+                            "quantity": 4,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaB6",
+                            "quantity": 4000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree10",
+                            "quantity": 500000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaA5b",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter10A",
+                            "quantity": 10,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 3000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 750,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish5",
+                            "quantity": 110000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SnowC4a",
+                            "quantity": 2,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery3",
+                            "quantity": 350,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 7,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul1",
+                            "quantity": 7000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 150,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "TreeInterior1b",
+                            "quantity": 3,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish4",
+                            "quantity": 1400,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GoldBar",
+                            "quantity": 250,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater",
+                            "quantity": 8,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Jungle1",
+                            "quantity": 125,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "BirchTree",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:31",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 490
         }),
@@ -27344,8 +28521,381 @@ export const initItemRepo = () => {
                 "speed": 9,
                 "reach": 80
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentWands15",
+                "components": [
+                    {
+                        "item": "EquipmentWands13",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Soul8",
+                        "quantity": 2000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "w7A5",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Aegistaff",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 32,
+                "tab": 7,
+                "sellPrice": 970499190710,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentWands13",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentWands12",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentWands11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentWands10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentWands9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentWands8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentWands7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "EquipmentWands3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "EquipmentWands6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "EquipmentWands5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "EquipmentWands2",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 11,
+                            "item": "Jungle1",
+                            "quantity": 125
+                        },
+                        {
+                            "indent": 11,
+                            "item": "CopperBar",
+                            "quantity": 30
+                        },
+                        {
+                            "indent": 10,
+                            "item": "CraftMat7",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 10,
+                            "item": "PureWater",
+                            "quantity": 8
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Sewers1b",
+                            "quantity": 3
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Bug4",
+                            "quantity": 4000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "SaharanFoal",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Refinery1",
+                            "quantity": 150
+                        },
+                        {
+                            "indent": 7,
+                            "item": "SnowC4a",
+                            "quantity": 2
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Soul4",
+                            "quantity": 5000
+                        },
+                        {
+                            "indent": 7,
+                            "item": "PureWater2",
+                            "quantity": 7
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Critter7",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery4",
+                            "quantity": 500
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Soul5",
+                            "quantity": 15000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "StarfireBar",
+                            "quantity": 3000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery6",
+                            "quantity": 800
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Tree10",
+                            "quantity": 500000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "LavaA5b",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart",
+                            "quantity": 30
+                        },
+                        {
+                            "indent": 3,
+                            "item": "KrukPart2",
+                            "quantity": 4
+                        },
+                        {
+                            "indent": 3,
+                            "item": "LavaB4",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Bug12",
+                            "quantity": 1000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiA5",
+                            "quantity": 4000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Tree13",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 150000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Soul8",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "w7A5",
+                            "quantity": 100000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Soul8",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "w7A5",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree13",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 150000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug12",
+                            "quantity": 1000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiA5",
+                            "quantity": 4000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 30,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart2",
+                            "quantity": 4,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaB4",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree10",
+                            "quantity": 500000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaA5b",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul5",
+                            "quantity": 15000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 3000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 800,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter7",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SnowC4a",
+                            "quantity": 2,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul4",
+                            "quantity": 5000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 7,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SaharanFoal",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 150,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Sewers1b",
+                            "quantity": 3,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug4",
+                            "quantity": 4000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CraftMat7",
+                            "quantity": 1000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater",
+                            "quantity": 8,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Jungle1",
+                            "quantity": 125,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CopperBar",
+                            "quantity": 30,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:32",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 504
         }),
@@ -32866,8 +34416,236 @@ export const initItemRepo = () => {
                 "skill": "",
                 "skillPower": 0
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentShirts42",
+                "components": [
+                    {
+                        "item": "EquipmentShirts39",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Bug15",
+                        "quantity": 2000000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "PrehistriumBar",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Armament",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 26,
+                "tab": 7,
+                "sellPrice": 1525850536200,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentShirts39",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentShirts38",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentShirts37",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentShirts36",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentShirts35",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentShirts34",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "TrollPart",
+                            "quantity": 25
+                        },
+                        {
+                            "indent": 6,
+                            "item": "GalaxyC1b",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 6,
+                            "item": "StarfireBar",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery6",
+                            "quantity": 2800
+                        },
+                        {
+                            "indent": 5,
+                            "item": "LavaA3",
+                            "quantity": 900000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "DreadloBar",
+                            "quantity": 1200
+                        },
+                        {
+                            "indent": 4,
+                            "item": "KrukPart",
+                            "quantity": 30
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Fish10",
+                            "quantity": 2000000
+                        },
+                        {
+                            "indent": 3,
+                            "item": "MarbleBar",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Tree13",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiC1",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "GodshardBar",
+                            "quantity": 40000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EmpPart",
+                            "quantity": 25
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Bug15",
+                            "quantity": 2000000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "PrehistriumBar",
+                            "quantity": 100000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Bug15",
+                            "quantity": 2000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PrehistriumBar",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "EmpPart",
+                            "quantity": 25,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree13",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiC1",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 40000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish10",
+                            "quantity": 2000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "MarbleBar",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 30,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaA3",
+                            "quantity": 900000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DreadloBar",
+                            "quantity": 1200,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "TrollPart",
+                            "quantity": 25,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GalaxyC1b",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 2800,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:26",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 542
         }),
@@ -36901,8 +38679,236 @@ export const initItemRepo = () => {
                 "skill": "",
                 "skillPower": 0
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentPants33",
+                "components": [
+                    {
+                        "item": "EquipmentPants31",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Tree14",
+                        "quantity": 5000000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "PrehistriumBar",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Stronguards",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 27,
+                "tab": 7,
+                "sellPrice": 2284700359100,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentPants31",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentPants30",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentPants29",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentPants27",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentPants26",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentPants8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "TrollPart",
+                            "quantity": 15
+                        },
+                        {
+                            "indent": 6,
+                            "item": "GalaxyC4",
+                            "quantity": 333333
+                        },
+                        {
+                            "indent": 6,
+                            "item": "StarfireBar",
+                            "quantity": 5000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery6",
+                            "quantity": 1600
+                        },
+                        {
+                            "indent": 5,
+                            "item": "LavaA4",
+                            "quantity": 1000000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "DreadloBar",
+                            "quantity": 1600
+                        },
+                        {
+                            "indent": 4,
+                            "item": "KrukPart",
+                            "quantity": 20
+                        },
+                        {
+                            "indent": 3,
+                            "item": "SpiA1",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 3,
+                            "item": "MarbleBar",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Soul7",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiB4",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "GodshardBar",
+                            "quantity": 30000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EmpPart",
+                            "quantity": 20
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Tree14",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "PrehistriumBar",
+                            "quantity": 100000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Tree14",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PrehistriumBar",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "EmpPart",
+                            "quantity": 20,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul7",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiB4",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 30000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiA1",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "MarbleBar",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 20,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaA4",
+                            "quantity": 1000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DreadloBar",
+                            "quantity": 1600,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "TrollPart",
+                            "quantity": 15,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GalaxyC4",
+                            "quantity": 333333,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 5000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 1600,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:27",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 569
         }),
@@ -43082,8 +45088,236 @@ export const initItemRepo = () => {
                 "skill": "",
                 "skillPower": 0
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentShoes42",
+                "components": [
+                    {
+                        "item": "EquipmentShoes40",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Spelunking0",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "PrehistriumBar",
+                        "quantity": 100000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Battleboots",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 28,
+                "tab": 7,
+                "sellPrice": 1574057274000,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentShoes40",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentShoes38",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentShoes37",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentShoes36",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentShoes35",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentShoes34",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentShoes30",
+                            "quantity": 8
+                        },
+                        {
+                            "indent": 6,
+                            "item": "TrollPart",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 6,
+                            "item": "StarfireBar",
+                            "quantity": 3000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery6",
+                            "quantity": 750
+                        },
+                        {
+                            "indent": 5,
+                            "item": "LavaB3",
+                            "quantity": 1200000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "DreadloBar",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "KrukPart",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Tree12",
+                            "quantity": 2500000
+                        },
+                        {
+                            "indent": 3,
+                            "item": "MarbleBar",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Bug13",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "SpiB3",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "GodshardBar",
+                            "quantity": 30000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EmpPart",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Spelunking0",
+                            "quantity": 100000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "PrehistriumBar",
+                            "quantity": 100000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Spelunking0",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PrehistriumBar",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "EmpPart",
+                            "quantity": 10,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug13",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiB3",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 30000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree12",
+                            "quantity": 2500000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "MarbleBar",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "KrukPart",
+                            "quantity": 10,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LavaB3",
+                            "quantity": 1200000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DreadloBar",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "EquipmentShoes30",
+                            "quantity": 8,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "TrollPart",
+                            "quantity": 10,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 3000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 750,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:28",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 605
         }),
@@ -48271,6 +50505,22 @@ export const initItemRepo = () => {
                     "runtime": false,
                     "when": [],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:47",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
                 }
             ],
             "itemSet": {
@@ -48497,6 +50747,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.GemShop,
                     "reference": "",
                     "name": "LOVERS CHAT RING",
@@ -48545,6 +50813,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.GemShop,
                     "reference": "",
@@ -48595,6 +50881,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.GemShop,
                     "reference": "",
                     "name": "MONEY TALKS CHAT RING",
@@ -48643,6 +50947,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.GemShop,
                     "reference": "",
@@ -48693,6 +51015,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.GemShop,
                     "reference": "",
                     "name": "BUBBLE POP CHAT RING",
@@ -48741,6 +51081,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.GemShop,
                     "reference": "",
@@ -49494,6 +51852,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
@@ -64208,6 +66584,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
                     ],
                     "available": true
@@ -64316,9 +66694,30 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.015166666666666667,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.Drop,
@@ -65435,6 +67834,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
                     ],
                     "available": true
@@ -65543,9 +67944,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.055611111111111104,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.Drop,
@@ -67394,6 +69817,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
                     ],
                     "available": true
@@ -68406,7 +70831,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -68422,7 +70849,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 }
             ],
@@ -68451,6 +70880,45 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.025252525252525252,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.030333333333333334,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.Drop,
                     "reference": "crabcakeB",
@@ -69474,7 +71942,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -69490,7 +71960,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 }
             ],
@@ -73599,7 +76071,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -74453,6 +76927,179 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.15151515151515152,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest42",
+                    "name": "Egg Capsule",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.030303030303030304,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Easter 2021",
+                        "Easter 2022",
+                        "Current Build 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.15151515151515152,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.09100000000000001,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.1414141414141414,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.1505050505050505,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.09,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.1188118811881188,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.47069000000000005,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -74490,24 +77137,6 @@ export const initItemRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.1188118811881188,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Valenslimes Day 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -74522,110 +77151,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.1505050505050505,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.15151515151515152,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.1414141414141414,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest42",
-                    "name": "Egg Capsule",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.030303030303030304,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Current Build 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.15151515151515152,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.09,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -75192,6 +77717,160 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest42",
+                    "name": "Egg Capsule",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Easter 2021",
+                        "Easter 2022",
+                        "Current Build 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.04044444444444445,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.06060606060606061,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.045,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.039603960396039604,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -75229,24 +77908,6 @@ export const initItemRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.039603960396039604,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Valenslimes Day 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -75261,110 +77922,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.06060606060606061,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest42",
-                    "name": "Egg Capsule",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Current Build 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.045,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -75984,6 +78541,139 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.04040404040404041,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.07077777777777777,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.04040404040404041,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.04040404040404041,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.03535353535353535,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.02,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.034653465346534656,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -76021,24 +78711,6 @@ export const initItemRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.034653465346534656,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Valenslimes Day 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -76053,92 +78725,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.03535353535353535,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.04040404040404041,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.04040404040404041,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.04040404040404041,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.02,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -76827,6 +79413,121 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0070707070707071,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.007000000000000029,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0069306930693069585,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -76864,24 +79565,6 @@ export const initItemRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0069306930693069585,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Valenslimes Day 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -76896,92 +79579,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0070707070707071,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.007000000000000029,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -77531,6 +80128,157 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.005050505050505051,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.005050505050505051,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.005050505050505051,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0030303030303030017,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.08080808080808081,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0029999999999999714,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest91",
+                    "name": "Golden Gift",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.08080808080808081,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.002970297029702942,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -77568,24 +80316,6 @@ export const initItemRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.002970297029702942,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Valenslimes Day 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -77600,108 +80330,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0030303030303030017,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.005050505050505051,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.005050505050505051,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.005050505050505051,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest91",
-                    "name": "Golden Gift",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.08080808080808081,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0029999999999999714,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -78155,9 +80783,29 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
                         "Anniversary 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.020202020202020204,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -78172,7 +80820,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -78593,6 +81243,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest91",
                     "name": "Golden Gift",
                     "page": "",
@@ -78604,7 +81272,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -80048,7 +82718,26 @@ export const initItemRepo = () => {
                 "level": 1
             },
             "recipe": undefined,
-            "sources": [],
+            "sources": [
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.02452,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 1698
         }),
@@ -82163,7 +84852,26 @@ export const initItemRepo = () => {
                 "level": 1
             },
             "recipe": undefined,
-            "sources": [],
+            "sources": [
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.03722222222222216,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": false
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 1734
         }),
@@ -82183,7 +84891,26 @@ export const initItemRepo = () => {
                 "level": 1
             },
             "recipe": undefined,
-            "sources": [],
+            "sources": [
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.06086111111111118,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025"
+                    ],
+                    "available": false
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 1735
         }),
@@ -82204,6 +84931,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.01712,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
@@ -126306,6 +129051,178 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.1919191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest64",
+                    "name": "2021 Giftmas Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": 0.1111111111111111,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2021"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest42",
+                    "name": "Egg Capsule",
+                    "page": "",
+                    "quantity": 4,
+                    "chance": 0.15151515151515152,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Easter 2021",
+                        "Easter 2022",
+                        "Current Build 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.1919191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.44488888888888883,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.1919191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.1919191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.18999999999999997,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": 0.18811881188118812,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -126343,24 +129260,6 @@ export const initItemRepo = () => {
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.18811881188118812,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Valenslimes Day 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -126375,126 +129274,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.1919191919191919,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.1919191919191919,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.1919191919191919,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest42",
-                    "name": "Egg Capsule",
-                    "page": "",
-                    "quantity": 4,
-                    "chance": 0.15151515151515152,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Current Build 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest64",
-                    "name": "2021 Giftmas Box",
-                    "page": "",
-                    "quantity": 5,
-                    "chance": 0.1111111111111111,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.1919191919191919,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": undefined,
-                    "chance": 0.18999999999999997,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -128936,6 +131715,101 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": 0.06060606060606061,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.06060606060606061,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.06060606060606061,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.0019999999999999575,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 200,
+                    "chance": 0.36634,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -128969,76 +131843,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Giftmas 2025"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 2,
-                    "chance": 0.06060606060606061,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 2,
-                    "chance": 0.06060606060606061,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 5,
-                    "chance": 0.06060606060606061,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 2,
-                    "chance": 0.0019999999999999575,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -142383,8 +145187,281 @@ export const initItemRepo = () => {
                 "skillPower": 90,
                 "speed": 8
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentTools17",
+                "components": [
+                    {
+                        "item": "EquipmentTools15",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "PrehistriumBar",
+                        "quantity": 50000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Pickaxe",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 33,
+                "tab": 7,
+                "sellPrice": 750011761050,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentTools15",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentTools14",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentTools9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentTools12",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentTools8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentTools11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentTools7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "EquipmentTools6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "EquipmentTools5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "EquipmentTools3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "Iron",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 9,
+                            "item": "DesertA2",
+                            "quantity": 2500
+                        },
+                        {
+                            "indent": 9,
+                            "item": "GoldBar",
+                            "quantity": 400
+                        },
+                        {
+                            "indent": 8,
+                            "item": "PlatBar",
+                            "quantity": 800
+                        },
+                        {
+                            "indent": 8,
+                            "item": "DesertB3",
+                            "quantity": 10500
+                        },
+                        {
+                            "indent": 7,
+                            "item": "DementiaBar",
+                            "quantity": 275
+                        },
+                        {
+                            "indent": 7,
+                            "item": "SnowA3",
+                            "quantity": 15000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "VoidBar",
+                            "quantity": 400
+                        },
+                        {
+                            "indent": 6,
+                            "item": "PureWater2",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 5,
+                            "item": "LustreBar",
+                            "quantity": 250
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery4",
+                            "quantity": 600
+                        },
+                        {
+                            "indent": 4,
+                            "item": "StarfireBar",
+                            "quantity": 500
+                        },
+                        {
+                            "indent": 4,
+                            "item": "GalaxyC1b",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 3,
+                            "item": "DreadloBar",
+                            "quantity": 600
+                        },
+                        {
+                            "indent": 2,
+                            "item": "MarbleBar",
+                            "quantity": 7500
+                        },
+                        {
+                            "indent": 1,
+                            "item": "SpiD1",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "PrehistriumBar",
+                            "quantity": 50000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "PrehistriumBar",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiD1",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "MarbleBar",
+                            "quantity": 7500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DreadloBar",
+                            "quantity": 600,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "StarfireBar",
+                            "quantity": 500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GalaxyC1b",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "LustreBar",
+                            "quantity": 250,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 600,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "VoidBar",
+                            "quantity": 400,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DementiaBar",
+                            "quantity": 275,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SnowA3",
+                            "quantity": 15000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PlatBar",
+                            "quantity": 800,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DesertB3",
+                            "quantity": 10500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DesertA2",
+                            "quantity": 2500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GoldBar",
+                            "quantity": 400,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Iron",
+                            "quantity": 100,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:33",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 816
         }),
@@ -145191,8 +148268,291 @@ export const initItemRepo = () => {
                 "skillPower": 90,
                 "speed": 9
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentToolsHatchet14",
+                "components": [
+                    {
+                        "item": "EquipmentToolsHatchet10",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Tree14",
+                        "quantity": 3000000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Choppah",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 35,
+                "tab": 7,
+                "sellPrice": 1508054618950,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentToolsHatchet10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "EquipmentToolsHatchet12",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "EquipmentToolsHatchet9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "EquipmentToolsHatchet8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "EquipmentToolsHatchet6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "EquipmentToolsHatchet7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "EquipmentToolsHatchet5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "EquipmentToolsHatchet4",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "EquipmentToolsHatchet2",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "EquipmentToolsHatchet1",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "JungleTree",
+                            "quantity": 200
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Quest19",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 9,
+                            "item": "DesertA3",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "PalmTree",
+                            "quantity": 6500
+                        },
+                        {
+                            "indent": 8,
+                            "item": "CraftMat7",
+                            "quantity": 5000
+                        },
+                        {
+                            "indent": 7,
+                            "item": "SaharanFoal",
+                            "quantity": 15000
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Refinery1",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Tree7",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "PureWater2",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 5,
+                            "item": "AlienTree",
+                            "quantity": 110000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery4",
+                            "quantity": 600
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Tree8",
+                            "quantity": 100000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "GalaxyC1b",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Tree9",
+                            "quantity": 250000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Tree11",
+                            "quantity": 3000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "SpiD2",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Tree13",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 30000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Tree14",
+                            "quantity": 3000000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Tree14",
+                            "quantity": 3000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiD2",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree13",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 30000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree11",
+                            "quantity": 3000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree9",
+                            "quantity": 250000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree8",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GalaxyC1b",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "AlienTree",
+                            "quantity": 110000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 600,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Tree7",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SaharanFoal",
+                            "quantity": 15000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 50,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PalmTree",
+                            "quantity": 6500,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CraftMat7",
+                            "quantity": 5000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Quest19",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DesertA3",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "JungleTree",
+                            "quantity": 200,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:35",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 832
         }),
@@ -148011,8 +151371,306 @@ export const initItemRepo = () => {
                 "skillPower": 140,
                 "speed": 8
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "FishingRod14",
+                "components": [
+                    {
+                        "item": "FishingRod12",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Fish12",
+                        "quantity": 100000000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Rod",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 37,
+                "tab": 7,
+                "sellPrice": 128546403659,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "FishingRod12",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "FishingRod11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "FishingRod10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "FishingRod9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Fish7",
+                            "quantity": 40000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "GalaxyC1b",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 4,
+                            "item": "FishingRod8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Fish5",
+                            "quantity": 90000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "FishingRod7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Refinery3",
+                            "quantity": 200
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Critter5A",
+                            "quantity": 3
+                        },
+                        {
+                            "indent": 6,
+                            "item": "FishingRod6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "DementiaBar",
+                            "quantity": 300
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Refinery1",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 7,
+                            "item": "FishingRod5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Fish4",
+                            "quantity": 2000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "PlatBar",
+                            "quantity": 800
+                        },
+                        {
+                            "indent": 8,
+                            "item": "FishingRod4",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Fish2",
+                            "quantity": 2500
+                        },
+                        {
+                            "indent": 9,
+                            "item": "CraftMat9",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 9,
+                            "item": "FishingRod3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "IronBar",
+                            "quantity": 300
+                        },
+                        {
+                            "indent": 10,
+                            "item": "Fish2",
+                            "quantity": 650
+                        },
+                        {
+                            "indent": 10,
+                            "item": "PureWater",
+                            "quantity": 3
+                        },
+                        {
+                            "indent": 6,
+                            "item": "PureWater2",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery4",
+                            "quantity": 750
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Fish8",
+                            "quantity": 250000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Fish9",
+                            "quantity": 2000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Fish11",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 30000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Fish12",
+                            "quantity": 100000000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Fish12",
+                            "quantity": 100000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish11",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 30000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish9",
+                            "quantity": 2000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish8",
+                            "quantity": 250000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish7",
+                            "quantity": 40000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GalaxyC1b",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish5",
+                            "quantity": 90000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 750,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery3",
+                            "quantity": 200,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter5A",
+                            "quantity": 3,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "DementiaBar",
+                            "quantity": 300,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 50,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish4",
+                            "quantity": 2000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PlatBar",
+                            "quantity": 800,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Fish2",
+                            "quantity": 3150,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "CraftMat9",
+                            "quantity": 1000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "IronBar",
+                            "quantity": 300,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater",
+                            "quantity": 3,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:37",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 845
         }),
@@ -150772,8 +154430,296 @@ export const initItemRepo = () => {
                 "skillPower": 110,
                 "speed": 8
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "CatchingNet14",
+                "components": [
+                    {
+                        "item": "CatchingNet12",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Bug15",
+                        "quantity": 20000000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Netting",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 39,
+                "tab": 7,
+                "sellPrice": 8713971050,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "CatchingNet12",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "CatchingNet11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "CatchingNet10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "CatchingNet9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Bug8",
+                            "quantity": 100000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "GalaxyC1b",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 4,
+                            "item": "CatchingNet8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Bug7",
+                            "quantity": 130000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "CatchingNet7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Bug6",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "CatchingNet6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Bug5",
+                            "quantity": 15000
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Refinery1",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 7,
+                            "item": "CatchingNet5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Bug4",
+                            "quantity": 7000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Plat",
+                            "quantity": 3000
+                        },
+                        {
+                            "indent": 8,
+                            "item": "CatchingNet4",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Quest19",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 9,
+                            "item": "Bug2",
+                            "quantity": 2500
+                        },
+                        {
+                            "indent": 9,
+                            "item": "CatchingNet3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 10,
+                            "item": "ForestTree",
+                            "quantity": 800
+                        },
+                        {
+                            "indent": 10,
+                            "item": "Bug2",
+                            "quantity": 850
+                        },
+                        {
+                            "indent": 10,
+                            "item": "PureWater",
+                            "quantity": 3
+                        },
+                        {
+                            "indent": 6,
+                            "item": "PureWater2",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery4",
+                            "quantity": 750
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Bug9",
+                            "quantity": 250000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Bug11",
+                            "quantity": 2000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Bug13",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 40000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Bug15",
+                            "quantity": 20000000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Bug15",
+                            "quantity": 20000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug13",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 40000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug11",
+                            "quantity": 2000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug9",
+                            "quantity": 250000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug8",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GalaxyC1b",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug7",
+                            "quantity": 130000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 750,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug6",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug5",
+                            "quantity": 15000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 50,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug4",
+                            "quantity": 7000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Plat",
+                            "quantity": 3000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Quest19",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Bug2",
+                            "quantity": 3350,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "ForestTree",
+                            "quantity": 800,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater",
+                            "quantity": 3,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:39",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 858
         }),
@@ -153203,8 +157149,251 @@ export const initItemRepo = () => {
                     "displayName": "Royal Traps"
                 }
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "TrapBoxSet12",
+                "components": [
+                    {
+                        "item": "TrapBoxSet10",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Critter10A",
+                        "quantity": 1000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Refinery5",
+                        "quantity": 10000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Traps",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 41,
+                "tab": 7,
+                "sellPrice": 85167613,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "TrapBoxSet10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "TrapBoxSet9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "TrapBoxSet8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "TrapBoxSet7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Critter10",
+                            "quantity": 100000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "TrapBoxSet6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Critter8A",
+                            "quantity": 10
+                        },
+                        {
+                            "indent": 5,
+                            "item": "TrapBoxSet5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Critter6A",
+                            "quantity": 6
+                        },
+                        {
+                            "indent": 6,
+                            "item": "TrapBoxSet4",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Critter4A",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Refinery1",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 7,
+                            "item": "TrapBoxSet3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Critter2A",
+                            "quantity": 2
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Refinery1",
+                            "quantity": 20
+                        },
+                        {
+                            "indent": 6,
+                            "item": "PureWater2",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery4",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Critter10A",
+                            "quantity": 100
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Refinery6",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Critter5A",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Refinery2",
+                            "quantity": 250000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Critter2A",
+                            "quantity": 25000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Critter10A",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Refinery5",
+                            "quantity": 10000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Critter10A",
+                            "quantity": 1100,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery5",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter2A",
+                            "quantity": 25002,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter5A",
+                            "quantity": 1000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery2",
+                            "quantity": 250000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 10000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter10",
+                            "quantity": 100000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter8A",
+                            "quantity": 10,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 1000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter6A",
+                            "quantity": 6,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Critter4A",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 70,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:41",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 870
         }),
@@ -155259,8 +159448,256 @@ export const initItemRepo = () => {
                 "speed": 10,
                 "maxCharge": 6000
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "WorshipSkull13",
+                "components": [
+                    {
+                        "item": "WorshipSkull11",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Soul8",
+                        "quantity": 50000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "Refinery6",
+                        "quantity": 5000,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Brimstone Skull",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 43,
+                "tab": 7,
+                "sellPrice": 591238650,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "WorshipSkull11",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 1,
+                            "item": "WorshipSkull10",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 2,
+                            "item": "WorshipSkull9",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "WorshipSkull8",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 3,
+                            "item": "WorshipSkull7",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 4,
+                            "item": "Soul5",
+                            "quantity": 60000
+                        },
+                        {
+                            "indent": 4,
+                            "item": "WorshipSkull6",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Soul4",
+                            "quantity": 40000
+                        },
+                        {
+                            "indent": 5,
+                            "item": "WorshipSkull5",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 6,
+                            "item": "Soul4",
+                            "quantity": 8000
+                        },
+                        {
+                            "indent": 6,
+                            "item": "WorshipSkull4",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Soul3",
+                            "quantity": 7000
+                        },
+                        {
+                            "indent": 7,
+                            "item": "Refinery1",
+                            "quantity": 50
+                        },
+                        {
+                            "indent": 7,
+                            "item": "WorshipSkull3",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Soul2",
+                            "quantity": 1200
+                        },
+                        {
+                            "indent": 8,
+                            "item": "Refinery1",
+                            "quantity": 25
+                        },
+                        {
+                            "indent": 6,
+                            "item": "PureWater2",
+                            "quantity": 5
+                        },
+                        {
+                            "indent": 5,
+                            "item": "Refinery4",
+                            "quantity": 1000
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Soul6",
+                            "quantity": 125000
+                        },
+                        {
+                            "indent": 3,
+                            "item": "Refinery6",
+                            "quantity": 10000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Soul6",
+                            "quantity": 3000000
+                        },
+                        {
+                            "indent": 2,
+                            "item": "Refinery3",
+                            "quantity": 125000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "Soul7",
+                            "quantity": 5000000
+                        },
+                        {
+                            "indent": 1,
+                            "item": "GodshardBar",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Soul8",
+                            "quantity": 50000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "Refinery6",
+                            "quantity": 5000
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "Soul8",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery6",
+                            "quantity": 15000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul7",
+                            "quantity": 5000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "GodshardBar",
+                            "quantity": 50000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul6",
+                            "quantity": 3125000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery3",
+                            "quantity": 125000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "WorshipSkull8",
+                            "quantity": 1,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul5",
+                            "quantity": 60000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul4",
+                            "quantity": 48000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery4",
+                            "quantity": 1000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "PureWater2",
+                            "quantity": 5,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul3",
+                            "quantity": 7000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Refinery1",
+                            "quantity": 75,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "Soul2",
+                            "quantity": 1200,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:43",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 883
         }),
@@ -156985,6 +161422,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -159139,6 +163577,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -160444,6 +164883,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -160502,6 +164942,42 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest50",
+                    "name": "Beach Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.24242424242424243,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 25,
+                    "chance": 0.03367003367003367,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest49",
                     "name": "Summer Cooler",
                     "page": "",
@@ -160514,6 +164990,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -160532,24 +165011,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 25,
-                    "chance": 0.03367003367003367,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 }
             ],
@@ -160683,7 +165147,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -160699,7 +165165,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -160788,11 +165256,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
+                    "reference": "Quest50",
+                    "name": "Beach Oyster",
                     "page": "",
-                    "quantity": 25,
-                    "chance": 0.06930693069306931,
+                    "quantity": 1,
+                    "chance": 0.40404040404040403,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -160800,7 +165268,25 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Valenslimes Day 2026"
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 25,
+                    "chance": 0.03367003367003367,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -160818,6 +165304,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -160836,24 +165325,28 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest40",
+                    "name": "Choco Box",
                     "page": "",
                     "quantity": 25,
-                    "chance": 0.03367003367003367,
+                    "chance": 0.06930693069306931,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
                     "available": true
                 }
             ],
@@ -160960,24 +165453,6 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 10,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest64",
                     "name": "2021 Giftmas Box",
                     "page": "",
@@ -160989,7 +165464,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -161005,7 +165482,29 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 10,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -161021,7 +165520,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -161203,7 +165704,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -161219,7 +165722,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -161308,11 +165813,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest40",
-                    "name": "Choco Box",
+                    "reference": "Quest50",
+                    "name": "Beach Oyster",
                     "page": "",
-                    "quantity": 25,
-                    "chance": 0.07920792079207921,
+                    "quantity": 1,
+                    "chance": 0.303030303030303,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -161320,17 +165825,17 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Valenslimes Day 2026"
+                        "Summer Break 2021"
                     ],
-                    "available": true
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
-                    "quantity": 10,
-                    "chance": 0.050505050505050504,
+                    "quantity": 25,
+                    "chance": 0.03367003367003367,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -161338,7 +165843,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Anniversary 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -161356,6 +165861,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -161374,24 +165882,48 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
-                    "quantity": 25,
-                    "chance": 0.03367003367003367,
+                    "quantity": 10,
+                    "chance": 0.050505050505050504,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 25,
+                    "chance": 0.07920792079207921,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025",
+                        "Valenslimes Day 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -161514,24 +166046,6 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 10,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest64",
                     "name": "2021 Giftmas Box",
                     "page": "",
@@ -161543,7 +166057,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -161559,7 +166075,29 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 10,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -161575,7 +166113,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -162376,6 +166916,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -162549,11 +167090,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest117",
-                    "name": "Edible Coin",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.018151815181518153,
+                    "quantity": undefined,
+                    "chance": 0.03838383838383838,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -162561,7 +167102,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Goldrush 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -162579,25 +167120,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": undefined,
-                    "chance": 0.03838383838383838,
+                    "chance": 0.018518518518518517,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
-                    "available": true
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -162612,7 +167159,27 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest117",
+                    "name": "Edible Coin",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.018151815181518153,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Goldrush 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -162817,11 +167384,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest117",
-                    "name": "Edible Coin",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.018151815181518153,
+                    "quantity": undefined,
+                    "chance": 0.03838383838383838,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -162829,7 +167396,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Goldrush 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -162847,25 +167414,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": undefined,
-                    "chance": 0.03838383838383838,
+                    "chance": 0.018518518518518517,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
-                    "available": true
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -162880,7 +167453,27 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest117",
+                    "name": "Edible Coin",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.018151815181518153,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Goldrush 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -163085,11 +167678,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest117",
-                    "name": "Edible Coin",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.018151815181518153,
+                    "quantity": undefined,
+                    "chance": 0.03838383838383838,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -163097,7 +167690,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Goldrush 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -163115,25 +167708,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": undefined,
-                    "chance": 0.03838383838383838,
+                    "chance": 0.018518518518518517,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
-                    "available": true
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -163148,7 +167747,27 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest117",
+                    "name": "Edible Coin",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.018151815181518153,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Goldrush 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -164057,11 +168676,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest117",
-                    "name": "Edible Coin",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.018151815181518153,
+                    "quantity": undefined,
+                    "chance": 0.03838383838383838,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -164069,7 +168688,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Goldrush 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -164087,25 +168706,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": undefined,
-                    "chance": 0.03838383838383838,
+                    "chance": 0.018518518518518517,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
-                    "available": true
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -164120,7 +168745,27 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest117",
+                    "name": "Edible Coin",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.018151815181518153,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Goldrush 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -165493,11 +170138,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest117",
-                    "name": "Edible Coin",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.018151815181518153,
+                    "quantity": undefined,
+                    "chance": 0.03838383838383838,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -165505,7 +170150,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Goldrush 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
                 },
@@ -165523,24 +170168,48 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": undefined,
-                    "chance": 0.03838383838383838,
+                    "chance": 0.018518518518518517,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest117",
+                    "name": "Edible Coin",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.018151815181518153,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Goldrush 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -166145,11 +170814,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest117",
-                    "name": "Edible Coin",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.018151815181518153,
+                    "quantity": undefined,
+                    "chance": 0.018518518518518517,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -166157,9 +170826,10 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Goldrush 2026"
+                        "Anniversary 2024",
+                        "Anniversary 2025"
                     ],
-                    "available": true
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -166175,7 +170845,27 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest117",
+                    "name": "Edible Coin",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.018151815181518153,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Goldrush 2026"
                     ],
                     "available": true
                 },
@@ -169125,6 +173815,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
                         "Anniversary 2026"
                     ],
                     "available": true
@@ -169143,6 +173835,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -169160,7 +173854,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -174110,6 +178806,42 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest79",
                     "name": "Halloween Treat",
                     "page": "",
@@ -174122,24 +178854,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101009526,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -174305,6 +179022,43 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010962,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010000000000000141,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest79",
                     "name": "Halloween Treat",
                     "page": "",
@@ -174317,25 +179071,29 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": 1,
-                    "chance": 0.0010101010101010962,
+                    "chance": 0.0010101010101010244,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
-                    "available": true
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -174350,7 +179108,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -174454,6 +179214,42 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010962,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010962,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest79",
                     "name": "Halloween Treat",
                     "page": "",
@@ -174466,24 +179262,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101010962,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -174634,6 +179415,42 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest79",
                     "name": "Halloween Treat",
                     "page": "",
@@ -174646,24 +179463,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101009526,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -174751,6 +179553,44 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0030303030303030017,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0020202020202019773,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest92",
                     "name": "Giftmas Present",
                     "page": "",
@@ -174762,7 +179602,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -174872,6 +179714,43 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.10101010101010101,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.024999999999999998,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -174905,40 +179784,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Anniversary 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.10101010101010101,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 2,
-                    "chance": 0.024999999999999998,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -175506,24 +180351,6 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.008754208754208759,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest79",
                     "name": "Halloween Treat",
                     "page": "",
@@ -175536,9 +180363,28 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 4,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -175553,7 +180399,28 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008754208754208759,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
                     "available": true
                 },
                 {
@@ -175833,6 +180700,61 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 3,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest91",
+                    "name": "Golden Gift",
+                    "page": "",
+                    "quantity": 3,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest113",
                     "name": "Giftmas Gift",
                     "page": "",
@@ -175865,40 +180787,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Anniversary 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest91",
-                    "name": "Golden Gift",
-                    "page": "",
-                    "quantity": 3,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -178163,7 +183051,26 @@ export const initItemRepo = () => {
                 "description": "Hold down on a letter to spawn a Valenslime! "
             },
             "recipe": undefined,
-            "sources": [],
+            "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 10,
+                    "chance": 0.12871287128712872,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025"
+                    ],
+                    "available": false
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 1002
         }),
@@ -178417,6 +183324,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
                     ],
                     "available": true
@@ -178486,6 +183395,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
                     ],
                     "available": true
@@ -178780,6 +183691,10 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -178851,6 +183766,25 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
@@ -179011,6 +183945,157 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest50",
+                    "name": "Beach Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest64",
+                    "name": "2021 Giftmas Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.20202020202020202,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2021"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest42",
+                    "name": "Egg Capsule",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.050505050505050504,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Easter 2022",
+                        "Current Build 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.09595959595959595,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.04044444444444445,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
+                        "Summer Break 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.09595959595959595,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest40",
                     "name": "Choco Box",
                     "page": "",
@@ -179023,6 +184108,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -179043,110 +184129,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Goldrush 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.010101010101010102,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.09595959595959595,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest42",
-                    "name": "Egg Capsule",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.050505050505050504,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Current Build 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest64",
-                    "name": "2021 Giftmas Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.20202020202020202,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.09595959595959595,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -179298,11 +184280,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
                     "page": "",
                     "quantity": 1,
-                    "chance": 0.010101010101010102,
+                    "chance": 0.04040404040404041,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -179310,9 +184292,27 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Anniversary 2026"
+                        "Spring Splendor 2023"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.04044444444444445,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -179328,6 +184328,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -179346,25 +184349,50 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
                     "page": "",
                     "quantity": 1,
-                    "chance": 0.04040404040404041,
+                    "chance": 0.010101010101010102,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 3,
+                    "chance": 0.3215,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024",
+                        "Valenslimes Day 2025",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
@@ -179626,6 +184654,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -180622,6 +185651,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.17188888888888887,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest40",
                     "name": "Choco Box",
                     "page": "",
@@ -180634,7 +185681,27 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.027272727272727303,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2025",
+                        "Summer Break 2026"
                     ],
                     "available": true
                 },
@@ -180653,24 +185720,6 @@ export const initItemRepo = () => {
                     "runtime": false,
                     "when": [
                         "Goldrush 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest49",
-                    "name": "Summer Cooler",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.027272727272727303,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Summer Break 2026"
                     ],
                     "available": true
                 },
@@ -181360,6 +186409,42 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 3,
+                    "chance": 0.025252525252525252,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 2,
+                    "chance": 0.024999999999999998,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
@@ -182188,6 +187273,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026",
                         "Current Build 2026"
                     ],
@@ -182206,7 +187293,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 },
                 {
@@ -182340,7 +187429,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 }
             ],
@@ -184165,8 +189256,101 @@ export const initItemRepo = () => {
                 "craftCategory": undefined,
                 "description": "Unlocks the 8th tab of craftable items for all anvils! "
             },
-            "recipe": undefined,
-            "sources": [],
+            "recipe": {
+                "internalName": "EquipmentSmithingTabs8",
+                "components": [
+                    {
+                        "item": "EquipmentPendant23",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "EquipmentKeychain29",
+                        "quantity": 1,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "SpiD2",
+                        "quantity": 10000000,
+                        "kind": ComponentKindEnum.Item
+                    },
+                    {
+                        "item": "SpiB2b",
+                        "quantity": 50,
+                        "kind": ComponentKindEnum.Item
+                    }
+                ],
+                "displayName": "Anvil Tab 8",
+                "levelReqToCraft": undefined,
+                "expGiven": undefined,
+                "craftNumber": 48,
+                "tab": 7,
+                "sellPrice": 1500075000201,
+                "detailedRecipe": {
+                    "steps": [
+                        {
+                            "indent": 0,
+                            "item": "EquipmentPendant23",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 0,
+                            "item": "EquipmentKeychain29",
+                            "quantity": 1
+                        },
+                        {
+                            "indent": 0,
+                            "item": "SpiD2",
+                            "quantity": 10000000
+                        },
+                        {
+                            "indent": 0,
+                            "item": "SpiB2b",
+                            "quantity": 50
+                        }
+                    ],
+                    "totals": [
+                        {
+                            "item": "EquipmentPendant23",
+                            "quantity": 1,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "EquipmentKeychain29",
+                            "quantity": 1,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiD2",
+                            "quantity": 10000000,
+                            "kind": ComponentKindEnum.Item
+                        },
+                        {
+                            "item": "SpiB2b",
+                            "quantity": 50,
+                            "kind": ComponentKindEnum.Item
+                        }
+                    ]
+                }
+            },
+            "sources": [
+                {
+                    "kind": SourceKindEnum.Recipe,
+                    "reference": "7:48",
+                    "name": "",
+                    "page": "",
+                    "quantity": undefined,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "AnvilRecipeRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [],
+                    "available": true
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": undefined
         }),
@@ -198723,6 +203907,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 30,
+                    "chance": 0.053540000000000004,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
                     "name": "2 HOURS OF FISH",
@@ -207416,8 +212618,28 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
@@ -207582,6 +212804,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2023",
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -207655,6 +212880,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -207724,6 +212967,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.EventMinigame,
                     "reference": "",
                     "name": "",
@@ -207792,6 +213053,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.EventBox,
                     "reference": "Quest113",
@@ -207893,6 +213172,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest88",
+                    "name": "Golden Oyster",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.010101010101010102,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
@@ -208051,6 +213348,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0019999999999999575,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest113",
                     "name": "Giftmas Gift",
                     "page": "",
@@ -208065,22 +213380,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Giftmas 2025"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0019999999999999575,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -208132,6 +213431,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.011388888888888952,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.EventBox,
                     "reference": "Quest113",
@@ -208229,6 +213546,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Kind,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": false
@@ -208299,6 +213617,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.01803,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.Code,
                     "reference": "",
                     "name": "",
@@ -208363,6 +213699,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.EventMinigame,
                     "reference": "",
@@ -208482,6 +213836,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventMinigame,
+                    "reference": "",
+                    "name": "",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.011080000000000001,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Kind,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2025"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.Code,
                     "reference": "",
                     "name": "",
@@ -208560,6 +213932,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -211153,6 +216526,24 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0007070707070706382,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.Drop,
                     "reference": "fallEvent1",
                     "name": "Halloween Pumpkin",
@@ -211214,8 +216605,28 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0007070707070707817,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.Drop,
@@ -211283,6 +216694,25 @@ export const initItemRepo = () => {
             "recipe": undefined,
             "sources": [
                 {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
                     "name": "PAPER BAG HAT",
@@ -211333,6 +216763,43 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0009900990099010042,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
@@ -211557,6 +217024,42 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -211619,7 +217122,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
                     "available": true
                 },
                 {
@@ -211673,6 +217178,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest49",
                     "name": "Summer Cooler",
                     "page": "",
@@ -211685,6 +217208,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -211792,6 +217316,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2023"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest40",
                     "name": "Choco Box",
                     "page": "",
@@ -211804,9 +217346,28 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.Drop,
@@ -211875,6 +217436,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010000000000000141,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2024"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest40",
                     "name": "Choco Box",
                     "page": "",
@@ -211940,6 +217519,24 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.LimitedSpecial,
                     "reference": "",
@@ -212439,6 +218036,24 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010000000000000141,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest85",
                     "name": "Anniversary Box",
                     "page": "",
@@ -212453,22 +218068,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Anniversary 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010000000000000141,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -212647,24 +218246,6 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest113",
-                    "name": "Giftmas Gift",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101010244,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Giftmas 2025"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest79",
                     "name": "Halloween Treat",
                     "page": "",
@@ -212677,6 +218258,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Falloween 2023",
                         "Halloween 2026"
                     ],
                     "available": true
@@ -212694,7 +218276,27 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest113",
+                    "name": "Giftmas Gift",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2025"
+                    ],
                     "available": true
                 },
                 {
@@ -212780,6 +218382,25 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101009526,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -212795,24 +218416,6 @@ export const initItemRepo = () => {
                         "Cropfall 2025"
                     ],
                     "available": false
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101009526,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
-                    ],
-                    "available": true
                 },
                 {
                     "kind": SourceKindEnum.Drop,
@@ -212881,6 +218484,25 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010962,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest117",
                     "name": "Edible Coin",
                     "page": "",
@@ -212894,24 +218516,6 @@ export const initItemRepo = () => {
                     "runtime": false,
                     "when": [
                         "Goldrush 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101010962,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
                     ],
                     "available": true
                 },
@@ -212998,6 +218602,25 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010962,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest113",
                     "name": "Giftmas Gift",
                     "page": "",
@@ -213011,24 +218634,6 @@ export const initItemRepo = () => {
                     "runtime": false,
                     "when": [
                         "Giftmas 2025"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101010962,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
                     ],
                     "available": true
                 },
@@ -213981,6 +219586,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2024",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -214086,7 +219693,26 @@ export const initItemRepo = () => {
                 "skillPower": 0
             },
             "recipe": undefined,
-            "sources": [],
+            "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest40",
+                    "name": "Choco Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0009900990099010042,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Valenslimes Day 2025"
+                    ],
+                    "available": false
+                }
+            ],
             "itemSet": undefined,
             "slabOrder": 395
         }),
@@ -214182,6 +219808,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2025",
                         "Anniversary 2026"
                     ],
                     "available": true
@@ -214283,6 +219910,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2025",
                         "Anniversary 2026"
                     ],
                     "available": true
@@ -214338,6 +219966,25 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.0010101010101010244,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2025",
+                        "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -214352,24 +219999,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Cropfall 2025",
                         "Cropfall 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.0010101010101010244,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Anniversary 2026"
                     ],
                     "available": true
                 },
@@ -214522,6 +220151,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -214589,6 +220219,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
@@ -233634,6 +239265,96 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest64",
+                    "name": "2021 Giftmas Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.05387205387205388,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2021"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008417508417508417,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.03333333333333333,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -233667,54 +239388,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Giftmas 2025"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest64",
-                    "name": "2021 Giftmas Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.05387205387205388,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.008417508417508417,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.03333333333333333,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -233824,6 +239497,96 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest64",
+                    "name": "2021 Giftmas Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.05387205387205388,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2021"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008417508417508417,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.03333333333333333,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -233857,54 +239620,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Giftmas 2025"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest64",
-                    "name": "2021 Giftmas Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.05387205387205388,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.008417508417508417,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.03333333333333333,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 }
             ],
@@ -233950,6 +239665,96 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest64",
+                    "name": "2021 Giftmas Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.05387205387205388,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2021"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008417508417508417,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest92",
+                    "name": "Giftmas Present",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.03333333333333333,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Giftmas 2024"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -233983,54 +239788,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Giftmas 2025"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest64",
-                    "name": "2021 Giftmas Box",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.05387205387205388,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.008417508417508417,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest92",
-                    "name": "Giftmas Present",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.03333333333333333,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -234236,6 +239993,60 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008417508417508417,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -234251,22 +240062,6 @@ export const initItemRepo = () => {
                         "Cropfall 2025",
                         "Cropfall 2026"
                     ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.008417508417508417,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [],
                     "available": true
                 },
                 {
@@ -234376,11 +240171,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest109",
-                    "name": "Cropfall Basket",
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.01443001443001443,
+                    "quantity": 5,
+                    "chance": undefined,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -234388,10 +240183,45 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Cropfall 2025",
-                        "Cropfall 2026"
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008417508417508417,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -234407,24 +240237,28 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest109",
+                    "name": "Cropfall Basket",
                     "page": "",
                     "quantity": 1,
-                    "chance": 0.008417508417508417,
+                    "chance": 0.01443001443001443,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Cropfall 2025",
+                        "Cropfall 2026"
+                    ],
                     "available": true
                 }
             ],
@@ -234470,11 +240304,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest109",
-                    "name": "Cropfall Basket",
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.01443001443001443,
+                    "quantity": 5,
+                    "chance": undefined,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -234482,10 +240316,45 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Cropfall 2025",
-                        "Cropfall 2026"
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest75",
+                    "name": "Spring Baggie",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.008417508417508417,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Spring Splendor 2023"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -234501,24 +240370,28 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest75",
-                    "name": "Spring Baggie",
+                    "reference": "Quest109",
+                    "name": "Cropfall Basket",
                     "page": "",
                     "quantity": 1,
-                    "chance": 0.008417508417508417,
+                    "chance": 0.01443001443001443,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Cropfall 2025",
+                        "Cropfall 2026"
+                    ],
                     "available": true
                 }
             ],
@@ -234564,11 +240437,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest109",
-                    "name": "Cropfall Basket",
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.01443001443001443,
+                    "quantity": 5,
+                    "chance": undefined,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -234576,10 +240449,27 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Cropfall 2025",
-                        "Cropfall 2026"
+                        "Summer Break 2021"
                     ],
-                    "available": true
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -234595,7 +240485,28 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
                         "Anniversary 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest109",
+                    "name": "Cropfall Basket",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.01443001443001443,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Cropfall 2025",
+                        "Cropfall 2026"
                     ],
                     "available": true
                 },
@@ -234690,6 +240601,42 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Summer Break 2021"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest85",
                     "name": "Anniversary Box",
                     "page": "",
@@ -234702,6 +240649,8 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
                         "Anniversary 2026"
                     ],
                     "available": true
@@ -234765,11 +240714,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.011363636363636364,
+                    "quantity": 5,
+                    "chance": undefined,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -234777,9 +240726,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Anniversary 2026"
+                        "Summer Break 2021"
                     ],
-                    "available": true
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -234795,7 +240744,47 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.011363636363636364,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
                     ],
                     "available": true
                 }
@@ -234842,11 +240831,11 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest85",
-                    "name": "Anniversary Box",
+                    "reference": "Quest49",
+                    "name": "Summer Cooler",
                     "page": "",
-                    "quantity": 1,
-                    "chance": 0.011363636363636364,
+                    "quantity": 5,
+                    "chance": undefined,
                     "table": "",
                     "rolls": undefined,
                     "condition": "",
@@ -234854,9 +240843,9 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
-                        "Anniversary 2026"
+                        "Summer Break 2021"
                     ],
-                    "available": true
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.EventBox,
@@ -234872,7 +240861,47 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Easter 2021",
+                        "Easter 2022",
                         "Current Build 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest70",
+                    "name": "Phone Box",
+                    "page": "",
+                    "quantity": 5,
+                    "chance": undefined,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "iOS Release 2022"
+                    ],
+                    "available": false
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.011363636363636364,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025",
+                        "Anniversary 2026"
                     ],
                     "available": true
                 }
@@ -234917,6 +240946,25 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.004419191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.Drop,
                     "reference": "crabcakeB",
@@ -234988,9 +241036,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.004419191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 },
                 {
                     "kind": SourceKindEnum.Drop,
@@ -235063,9 +241133,31 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Summer Break 2021",
+                        "Summer Break 2023",
+                        "Summer Break 2025",
                         "Summer Break 2026"
                     ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.004419191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
                 }
             ],
             "itemSet": undefined,
@@ -235108,6 +241200,25 @@ export const initItemRepo = () => {
             },
             "recipe": undefined,
             "sources": [
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.004419191919191919,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024",
+                        "Anniversary 2025"
+                    ],
+                    "available": false
+                },
                 {
                     "kind": SourceKindEnum.Drop,
                     "reference": "shovelY",
@@ -235178,7 +241289,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2021"
+                    ],
                     "available": true
                 },
                 {
@@ -235194,7 +241307,9 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Giftmas 2024"
+                    ],
                     "available": true
                 }
             ],
@@ -235252,6 +241367,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Valenslimes Day 2025",
                         "Valenslimes Day 2026"
                     ],
                     "available": true
@@ -235310,8 +241426,28 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.015151515151515152,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
                 }
             ],
             "itemSet": undefined,
@@ -235367,8 +241503,28 @@ export const initItemRepo = () => {
                     "origin": "TimelySourceRepo",
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
-                    "when": [],
+                    "when": [
+                        "Spring Splendor 2023"
+                    ],
                     "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest85",
+                    "name": "Anniversary Box",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.015151515151515152,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Anniversary 2024"
+                    ],
+                    "available": false
                 }
             ],
             "itemSet": undefined,
@@ -235413,6 +241569,25 @@ export const initItemRepo = () => {
             "sources": [
                 {
                     "kind": SourceKindEnum.EventBox,
+                    "reference": "Quest79",
+                    "name": "Halloween Treat",
+                    "page": "",
+                    "quantity": 1,
+                    "chance": 0.08080808080808081,
+                    "table": "",
+                    "rolls": undefined,
+                    "condition": "",
+                    "origin": "TimelySourceRepo",
+                    "namedBy": SourceNamedByEnum.Item,
+                    "runtime": false,
+                    "when": [
+                        "Falloween 2023",
+                        "Halloween 2026"
+                    ],
+                    "available": true
+                },
+                {
+                    "kind": SourceKindEnum.EventBox,
                     "reference": "Quest109",
                     "name": "Cropfall Basket",
                     "page": "",
@@ -235427,24 +241602,6 @@ export const initItemRepo = () => {
                     "when": [
                         "Cropfall 2025",
                         "Cropfall 2026"
-                    ],
-                    "available": true
-                },
-                {
-                    "kind": SourceKindEnum.EventBox,
-                    "reference": "Quest79",
-                    "name": "Halloween Treat",
-                    "page": "",
-                    "quantity": 1,
-                    "chance": 0.08080808080808081,
-                    "table": "",
-                    "rolls": undefined,
-                    "condition": "",
-                    "origin": "TimelySourceRepo",
-                    "namedBy": SourceNamedByEnum.Item,
-                    "runtime": false,
-                    "when": [
-                        "Halloween 2026"
                     ],
                     "available": true
                 }
@@ -235503,6 +241660,7 @@ export const initItemRepo = () => {
                     "namedBy": SourceNamedByEnum.Item,
                     "runtime": false,
                     "when": [
+                        "Anniversary 2025",
                         "Anniversary 2026"
                     ],
                     "available": true
