@@ -30,8 +30,7 @@ class CardRollRepo(Repository[CardRoll]):
         if traps is not None:
             for group, trapped in traps.groups.items():
                 for at, roll in enumerate(trapped):
-                    self._add(at, CardRoll(kind=SourceKind.Trapping.value, group=group, per_hour=roll.per_hour, times=roll.times,
-                                        power=roll.power, percent=roll.percent))
+                    self._add(at, CardRoll(kind=SourceKind.Trapping.value, group=group, trap=roll))
 
     def _add(self, at: int, roll: CardRoll) -> None:
         self.add(f"{roll.kind}.{roll.group}.{at}", roll)
@@ -41,5 +40,6 @@ class CardRollRepo(Repository[CardRoll]):
         distinct: dict[tuple[float | None, ...], CardRoll] = {}
         for _key, one in self.items():
             if one.kind == kind:
-                distinct.setdefault((one.chance, one.per_hour, one.times, one.power, one.percent), one)
+                trap = one.trap
+                distinct.setdefault((one.chance, *(() if trap is None else (trap.per_hour, trap.times, trap.power, trap.percent))), one)
         return list(distinct.values())

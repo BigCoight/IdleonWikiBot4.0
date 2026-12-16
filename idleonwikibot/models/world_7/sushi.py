@@ -7,6 +7,7 @@ from typing import ClassVar
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -47,7 +48,7 @@ class Sushi(Model):
         return str(self.name)
 
 
-class SushiStationUpgrade(BonusCurved):
+class SushiStationUpgrade(BonusCurved, WordsInDescription):
     """One upgrade to the station itself.
 
     **Every column here is named by a rule the game runs, and none of them by

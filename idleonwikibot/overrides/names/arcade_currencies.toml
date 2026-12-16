@@ -1,4 +1,4 @@
-# CHECKED BY: `ArcadeBeyondView` on every run (each counter the `arcade_level_currencies` fact reads has an entry, and its item is in the build) and `override_claims.evidence_claims` on every update (the evidence item's field still says the quoted text).
+# CHECKED BY: `ArcadeLevelStepRepo` on every run (its `JoinOverride`: each counter the `arcade_level_currencies` fact reads has an entry, and each entry a counter), `override_claims.table_claims` on every update (each item is in the build) and `override_claims.evidence_claims` on every update (the evidence item's field still says the quoted text).
 #
 # The Arcade Shop's currencies past its gold balls, and the arcade balls a gift box's Misc reward
 # gives, by `OptionsListAccount` counter.

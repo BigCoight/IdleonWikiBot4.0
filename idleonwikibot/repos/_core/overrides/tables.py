@@ -56,9 +56,10 @@ def world_named(name: str) -> str:
 
 
 @lru_cache(maxsize=1)
-def card_sets() -> tuple[str, ...]:
-    """The card sets, in the order ``CardStuff`` lists them; a world's set is its world's name."""
-    return tuple(world_named(name) for name in _items().card_sets)
+def card_sets() -> dict[str, str]:
+    """Each card set's name by the monster of its first card in ``CardStuff``, in the card album's order;
+    a world's set is its world's name."""
+    return {first: world_named(name) for first, name in _items().card_sets.items()}
 
 
 @lru_cache(maxsize=1)
@@ -71,10 +72,10 @@ def obol_families() -> dict[str, str]:
 def wiki_names() -> dict[str, str]:
     """`namespace:id` -> what the wiki calls it, where that differs.
 
-    **Read by the renderer, never by a repository.** `DisplayNameRepo` holds
-    what the game calls a thing and the exported data keeps saying that; a wiki
-    has one page per title and the game ships the same name twice, so the
-    disambiguation happens on the way out.
+    **Read by `ItemTitleRepo` only.** `DisplayNameRepo` holds what the game calls
+    a thing and the exported data keeps saying that; a wiki has one page per title
+    and the game ships the same name twice, so the titles are a repository of their
+    own, applied on the way out (`Source.named`).
 
     Keyed by namespace and id together, the way the resolver keys a row: 52 ids
     are in both the item and monster tables, and keying by the name instead

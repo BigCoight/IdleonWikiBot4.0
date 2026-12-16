@@ -8,9 +8,9 @@ from idleonwikibot.models.world_6.farming.land_ranks.farming_land_rank_upgrade i
     FarmingLandRankUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Entries
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The `NinjaInfo` entries holding the upgrades, one field each, by position.
 NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED = section_indexes(
@@ -29,7 +29,7 @@ class FarmingLandRankUpgradeRepo(Repository[FarmingLandRankUpgrade]):
     is reported and left out rather than published with a field missing.
     """
 
-    upgrade_lists = Entries(Texts, "NinjaInfo", NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED)
+    upgrade_lists = Section(Texts, "NinjaInfo", entries=(NAMES, DESCRIPTIONS, VALUES, RANKS_REQUIRED))
     place = Place("Farming", "Land Ranks")
     facts_optional = True
 

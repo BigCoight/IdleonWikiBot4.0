@@ -23,10 +23,10 @@ from idleonwikibot.models.world_7.jelly_operation.jelly_upgrade_fill import (
     JellyUpgradeFill,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import FORMATTING, fitted, number_part
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_boost_repo import (
     MenagerieBoostRepo,
 )

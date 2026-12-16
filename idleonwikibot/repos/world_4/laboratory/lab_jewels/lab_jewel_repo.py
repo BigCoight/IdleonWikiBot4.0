@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.common.component import component_for
+from idleonwikibot.models._core.common.component import Component, component_for
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.laboratory.lab_jewels.lab_jewel import LabJewel
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Where the three item-then-quantity cost pairs start, and how many there are.
 FIRST_COST = section_column(5)
@@ -29,7 +29,7 @@ class LabJewelRepo(Repository[LabJewel]):
     def build(self) -> None:
         for index, entry in self.jewels.items():
             row = entry.values
-            costs = []
+            costs: list[Component] = []
             for pair in range(COST_PAIRS):
                 at = FIRST_COST + pair * 2
                 item, quantity = row[at], row[at + 1]

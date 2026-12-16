@@ -18,28 +18,24 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo import (
     BolaiaStudyRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo import CoveUpgradeRepo
+from idleonwikibot.repos.world_5.the_caverns.cove_upgrade_repo import CoveUpgradeRepo
 from idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo import (
     GambitBonusRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.hole_building_repo import HoleBuildingRepo
 from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_collectible_repo import (
     JarCollectibleRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.jar_collectibles.jar_type_repo import (
     JarTypeRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.measurements.hole_measurement_repo import (
-    HoleMeasurementRepo,
-)
-from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_enemy_repo import (
+from idleonwikibot.repos.world_5.the_caverns.measurements.measurements import Measurement
+from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_script import (
     BraveryEnemyRepo,
+    BraveryScriptRepo,
 )
-from idleonwikibot.repos.world_5.the_caverns.monuments.bravery_line_repo import (
-    BraveryLineRepo,
-)
-from idleonwikibot.repos.world_5.the_caverns.monuments.justice_case_repo import (
+from idleonwikibot.repos.world_5.the_caverns.monuments.justice_cases import (
     JusticeCaseRepo,
+    JusticeCases,
 )
 from idleonwikibot.repos.world_5.the_caverns.monuments.monument_reward_repo import (
     MonumentRewardRepo,
@@ -47,6 +43,7 @@ from idleonwikibot.repos.world_5.the_caverns.monuments.monument_reward_repo impo
 from idleonwikibot.repos.world_5.the_caverns.monuments.monument_unlock_repo import (
     MonumentUnlockRepo,
 )
+from idleonwikibot.repos.world_5.the_caverns.schematics import SchematicRepo
 from idleonwikibot.repos.world_5.the_caverns.the_bell.bell_method_repo import (
     BellMethodRepo,
 )
@@ -112,9 +109,9 @@ class TestOnTheGame:
         enemies = BraveryEnemyRepo.load(v122).as_list
         assert len(enemies) == 25
         assert enemies[-1].name is None
-        lines = BraveryLineRepo.load(v122)
-        assert len(lines.as_list) == 30
-        assert raw(lines.require("fled:0").text).startswith("Maybe_when_I_was_younger")
+        script = BraveryScriptRepo.load(v122).require("bravery")
+        assert (len(script.defeat), len(script.fled)) == (10, 20)
+        assert str(script.fled[0]).startswith("Maybe when I was younger")
 
     def test_harp_strings(self, v122: Version) -> None:
         strings = HarpStringRepo.load(v122).as_list
@@ -124,9 +121,9 @@ class TestOnTheGame:
         assert strings[0].level_bonus_per_level == 10
 
     def test_measurements(self, v122: Version) -> None:
-        first = HoleMeasurementRepo.load(v122).as_list[0]
+        first = Measurement.load(v122).as_list[0]
         # The wiki: "+% Villager EXP Gain || Tome Score || Mythril".
-        assert (raw(first.stat), first.cost_resource) == ("TOME_SCORE", 3)
+        assert (str(first.stat), first.cost_resource) == ("TOME SCORE", 3)
         assert (first.base_bonus, first.approaches_cap) == (45, True)
 
     def test_bell_methods(self, v122: Version) -> None:
@@ -136,9 +133,9 @@ class TestOnTheGame:
         assert raw(methods[1].description) == "+{%_Bell_Clean/hr"
 
     def test_justice_cases(self, v122: Version) -> None:
-        cases = JusticeCaseRepo.load(v122).as_list
+        cases = JusticeCases.load(v122).as_list
         assert len(cases) == 90
-        assert raw(cases[0].npc) == "Little_Timmy"
+        assert str(cases[0].npc) == "Little Timmy"
         assert (cases[0].approve_effects, cases[0].approve_check) == ("c-1.h2", "coincheck")
 
     def test_jars(self, v122: Version) -> None:
@@ -152,12 +149,10 @@ class TestOnTheGame:
             20,
         )
 
-    def test_bolaia_keeps_the_unmade_caverns_in_order_only(self, v122: Version) -> None:
+    def test_bolaia_studies_only_the_made_caverns(self, v122: Version) -> None:
         studies = BolaiaStudyRepo.load(v122)
-        assert len(studies.as_list) == 20
-        assert len(studies.by_key) == 18
-        assert studies.as_list[-1].description is None
-
+        assert len(studies.as_list) == len(studies.by_key) == 18
+        assert all(one.description is not None for one in studies.as_list)
     def test_gambit_bonuses(self, v122: Version) -> None:
         bonuses = GambitBonusRepo.load(v122).as_list
         assert len(bonuses) == 19
@@ -174,7 +169,7 @@ class TestOnTheGame:
         self, v122: Version
     ) -> None:
         # `Cavern_'Porting` is row 2 and `HolesInfo[40]` names row 2 at 4.
-        porting = HoleBuildingRepo.load(v122).require("Cavern 'Porting")
+        porting = next(one for one in SchematicRepo.load(v122).as_list if str(one.name) == "Cavern 'Porting")
         assert porting.position == 4
         assert (porting.flat_cost_applies, porting.flat_cost) == (True, 60)
 
@@ -214,7 +209,7 @@ class TestRules:
         # Reading whatever sits at the index now would publish another table.
         version = tmp_build(HolesInfo=[[] for _ in range(20)])
         assert len(WellSedimentRepo.load(version)) == 0
-        assert any("layout may have changed" in problem for problem in version.warnings)
+        assert any("stops short of" in problem for problem in version.warnings)
 
     def test_monument_blocks_are_eight_and_ten(self, tmp_build: BuildVersion) -> None:
         version = tmp_build(
@@ -238,16 +233,19 @@ class TestRules:
 def test_each_gambit_bonus_is_its_rule_at_the_pages_points(cut: Callable[..., Version]) -> None:
     from idleonwikibot.core.wiki.cost_formula import at
     from idleonwikibot.core.wiki.source import Source
-    from idleonwikibot.subjects.world_5.the_caverns.buff_caverns import gambit_rows
+    from idleonwikibot.subjects.world_5.caverns import Caverns
 
-    rows = gambit_rows(Source.for_version(cut(1)))
-    needs = [one["points"] for one in rows]
+    build = cut(0)
+    subject = Caverns(Source.for_version(build), build.version)
+    published = subject.declare("gambit", subject.tables()["gambit"])
+    assert isinstance(published, dict) and isinstance(published["rows"], list)
+    rows = [one for one in published["rows"] if isinstance(one, dict)]
+    needs = [float(str(one["points"])) for one in rows]
     assert needs == sorted(needs) and len(set(needs)) == len(needs)
-    for one in rows:
-        below, reached, far = (at(one["atPoints"], 0, {"gambitPoints": points})
-                               for points in (one["points"] - 1, one["points"], one["points"] * 100))
+    for one, need in zip(rows, needs, strict=True):
+        below, reached, far = (at(str(one["atPoints"]), 0, {"gambitPoints": points}) for points in (need - 1, need, need * 100))
         assert below == 0 and reached > 0
-        assert (far > reached) if one["grows"] or one["bonus"] == 0 else (far == reached)
+        assert (far > reached) if one.get("growsWithPoints") or one["value"] == 0 else (far == reached)
 
 
 def test_a_gambit_bonus_keeps_its_choosable_flag_out_of_its_words(newest: Callable[[], Version]) -> None:

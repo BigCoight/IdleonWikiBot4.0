@@ -15,7 +15,10 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.core.logic.series import geometric
 from idleonwikibot.core.wiki import handover
+from idleonwikibot.core.wiki.numbers import price
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.tiered_upgrade import ArmoryUpgrade
 from idleonwikibot.repos._core.version import Version
@@ -27,9 +30,8 @@ from idleonwikibot.repos.world_7.sushi_station.sushi_repo import SushiRepo
 from idleonwikibot.repos.world_7.sushi_station.sushi_station_upgrade_repo import (
     UPGRADE_ORDER,
 )
-from idleonwikibot.subjects._core import shared
 from idleonwikibot.subjects.world_6.royal_armory import royal_armory
-from idleonwikibot.subjects.world_7.sushi_station import sushi_station
+from idleonwikibot.subjects.world_7 import sushi_station
 
 
 def _armory_row(name: str, cost_type: int, requires: int) -> list[str]:
@@ -105,11 +107,20 @@ class TestTheSushiSentence:
         assert levels == [1, 6, 11, 15, 19, 21]
 
 
+def _research(source: Source, entry: int) -> list[Json]:
+    """Entry ``entry`` of the build's ``Research`` section."""
+    section = source.version.section("Research")
+    assert isinstance(section, list)
+    found = section[entry]
+    assert isinstance(found, list)
+    return found
+
+
 class TestOnTheLatestBuild:
     """Pinned to 1.22, where the numbers in the decision record were measured."""
 
     def test_the_armory_is_drawn_in_research_43s_order(self, cut_source: Source) -> None:
-        order = [int(one) for one in cut_source.version.section("Research")[SHELF_ORDER]]
+        order = [int(str(one)) for one in _research(cut_source, SHELF_ORDER)]
         rows = royal_armory.royal_armory_rows(cut_source)
         shelved = [row["row"] for row in rows if row["shelf"] is not None]
         assert shelved == order
@@ -131,16 +142,14 @@ class TestOnTheLatestBuild:
         assert (first["resource"], first["requires"]) == (0, 0)
 
     def test_the_station_upgrades_follow_research_32(self, cut_source: Source) -> None:
-        order = [
-            int(one) for one in cut_source.version.section("Research")[UPGRADE_ORDER]
-        ]
+        order = [int(str(one)) for one in _research(cut_source, UPGRADE_ORDER)]
         rows = sushi_station.sushi_upgrade_rows(cut_source)
         assert [row["row"] for row in rows] == order
 
     def test_the_sushi_past_the_category_list_take_the_first_type(
         self, cut_source: Source
     ) -> None:
-        categories = cut_source.version.section("Research")[33]
+        categories = _research(cut_source, 33)
         sushi = cut_source.repo(SushiRepo).as_list
         past = [one for one in sushi if int(one.index) >= len(categories)]
         assert len(past) == 5
@@ -192,16 +201,16 @@ class TestThePrices:
     def test_a_price_is_whole_above_a_hundred_and_to_the_cent_below(self) -> None:
         from fractions import Fraction
 
-        assert shared.price(Fraction(2051)) == "2051"
-        assert shared.price(Fraction(1049, 100)) == "10.49"
-        assert shared.price(Fraction(205, 2)) == "103"
-        assert shared.price(Fraction(8)) == "8"
+        assert price(Fraction(2051)) == "2051"
+        assert price(Fraction(1049, 100)) == "10.49"
+        assert price(Fraction(205, 2)) == "103"
+        assert price(Fraction(8)) == "8"
 
     def test_a_geometric_run_sums_every_level(self) -> None:
         from fractions import Fraction
 
-        assert shared.geometric(Fraction(2), Fraction(3), 3) == 2 + 6 + 18
-        assert shared.geometric(Fraction(5), Fraction(1), 4) == 20
+        assert geometric(Fraction(2), Fraction(3), 3) == 2 + 6 + 18
+        assert geometric(Fraction(5), Fraction(1), 4) == 20
 
 
 def test_the_armorys_flat_opening_prices_are_applied(

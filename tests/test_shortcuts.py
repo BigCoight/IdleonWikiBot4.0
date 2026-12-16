@@ -18,7 +18,7 @@ class Shop(Subject):
 DECLARED_REPOSITORIES = '''
 class ShopPriceRepo(PricedRepo):
     place = Place("The Caverns")
-    priced = Priced(SHOP, "Cost", over=ShopRowRepo)
+    declared = Rule(SHOP, "Cost", over=ShopRowRepo, mode=Mode.PRICED)
 
 
 class ShopRow(Combined[ShopModel]):
@@ -65,7 +65,7 @@ class Declared(PricedRepo):
 
 
 def test_the_proofs_repositories_run_no_rule_by_hand() -> None:
-    proof = ("fountain_price_repo", "cove_price_repo", "measurement_price_repo", "gambit_points_repo",
+    proof = ("fountain_price_repo", "cove_upgrade_repo", "measurements", "gambit",
              "well_opal_cost_repo", "villager_exp_repo")
     found = shortcuts.scan_repositories()
     assert not [path for path in found if any(path.endswith(f"{one}.py") for one in proof)]

@@ -2,8 +2,18 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
+
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count, DisplayText
+
+
+class ArenaReading(StrEnum):
+    """Which arena bonuses a stat formula's term reads: the arena's own, or the crucible's."""
+
+    ARENA = "arena"
+    CRUCIBLE = "crucible"
 
 
 class BreedingArenaBonus(Model):
@@ -32,3 +42,9 @@ class BreedingArenaBonus(Model):
 
     def render(self) -> str:
         return f"{self.rank}: {self.description}"
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The bonus by its rank, where it is the named arena's."""
+        if self.crucible != (ArenaReading(reading) is ArenaReading.CRUCIBLE):
+            return None
+        return TermRead(keys=[(self.rank, None)], words=[str(self.description)])

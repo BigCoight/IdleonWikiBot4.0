@@ -73,25 +73,31 @@ def overrides_hash() -> str:
     return files_digest([one for one in paths.OVERRIDES_DIR.rglob("*") if one.is_file()])
 
 
-def module_hash(module_name: str) -> str:
-    """The code of one subject or repository module: its file, or its package's files."""
+def _module_file(module_name: str) -> Path | None:
+    """The file a module is loaded from, or None when it cannot be imported or has none."""
     try:
         module = sys.modules.get(module_name) or importlib.import_module(module_name)
     except ImportError:
-        return ""
+        return None
     file = getattr(module, "__file__", None)
-    if not file:
+    return Path(file) if file else None
+
+
+def module_hash(module_name: str) -> str:
+    """The code of one subject or repository module: its file, or its package's files."""
+    path = _module_file(module_name)
+    if path is None:
         return ""
-    path = Path(file)
     return files_digest(_py_under(path.parent) if path.name == "__init__.py" else [path])
 
 
-def subject_unit(module_name: str) -> str:
-    """The module a subject's code lives in: its package when it is one (``subjects.caverns``)."""
-    parts = module_name.split(".")
-    if len(parts) > 3 and parts[:2] == ["idleonwikibot", "subjects"]:
-        return ".".join(parts[:3])
-    return module_name
+def subject_hash(module_name: str) -> str:
+    """The code a subject's page is built by: its module and the modules beside it in its folder
+    (the helpers it keeps there), or its package's files when the subject is a package."""
+    path = _module_file(module_name)
+    if path is None or path.name == "__init__.py":
+        return module_hash(module_name) if path else ""
+    return files_digest(sorted(path.parent.glob("*.py")))
 
 
 @dataclass
@@ -100,7 +106,7 @@ class ReadsMap:
 
     framework: str = ""
     overrides: str = ""
-    #: A page's title to the subject module it was built by.
+    #: A page's title to the subject module it was built by (its own module, not its folder).
     modules: dict[str, str] = field(default_factory=dict)
     #: A module's name to its hash, for the subjects' modules and the repositories' alike.
     hashes: dict[str, str] = field(default_factory=dict)
@@ -179,9 +185,8 @@ class ReadsMap:
 def record_code(map_: ReadsMap, title: str, build: object, repository_classes: Mapping[str, type]) -> None:
     """Note the code that built a page and the modules of the repositories it touched."""
     module = getattr(build, "__module__", "")
-    unit = subject_unit(module)
-    map_.modules[title] = unit
-    map_.hashes[unit] = module_hash(unit) or module_hash(module)
+    map_.modules[title] = module
+    map_.hashes[module] = subject_hash(module)
     for name, cls in repository_classes.items():
         map_.repository_modules[name] = cls.__module__
         map_.hashes[cls.__module__] = module_hash(cls.__module__)
@@ -242,7 +247,7 @@ def must_build(map_: ReadsMap, titles: Collection[str], changed: Changed) -> dic
 
 def _reason(map_: ReadsMap, title: str, deep: Reads, changed: Changed) -> str:
     unit = map_.modules.get(title, "")
-    if unit and map_.hashes.get(unit) != module_hash(unit):
+    if unit and map_.hashes.get(unit) != subject_hash(unit):
         return f"its own code ({unit.rsplit('.', 1)[-1]}) changed"
     for name in sorted(deep.repositories):
         owner = map_.repository_modules.get(name, "")

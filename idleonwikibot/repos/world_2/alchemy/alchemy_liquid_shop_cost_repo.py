@@ -12,8 +12,8 @@ from idleonwikibot.models.world_2.alchemy.alchemy_liquid_shop_cost import (
 )
 from idleonwikibot.overrides.constants import bot_parameter
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 RULE = "CauldronCosts"
 
@@ -39,7 +39,7 @@ class AlchemyLiquidShopCostRepo(Repository[AlchemyLiquidShopCost]):
     purchases already made, ``CauldronInfo[10][item]``.
     """
 
-    descriptions = GroupedSection(Texts, SECTION)
+    descriptions = Section(Texts, SECTION, grouped=True)
     place = Place("Alchemy")
 
     def build(self) -> None:

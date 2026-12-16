@@ -11,11 +11,12 @@ from idleonwikibot.core.diff.changelog.common import ABSENT, PATH
 from idleonwikibot.core.diff.changelog.pages import FieldLine
 from idleonwikibot.core.diff.presentation.words import words
 from idleonwikibot.core.diff.subjects import UNRESOLVED, Names
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.changelog_page.marking import marking
 from idleonwikibot.core.wiki.part import said, with_breaks
-from idleonwikibot.core.wiki.picture_index import PictureIndex, RowPicture
-from idleonwikibot.subjects._core.shared import without_phrases
+from idleonwikibot.core.wiki.readouts import without_phrases
+from idleonwikibot.views.picture_index import PictureIndex, RowPicture
 
 #: A field name that says its value may be a probability.
 CHANCE_WORDS = re.compile(r"\b(chance|odds|probability|rate)\b", re.IGNORECASE)
@@ -48,7 +49,7 @@ def _number(text: str) -> float | None:
 PER_LEVEL = ("bonusPerLevel", "perLevel")
 
 
-def _curve(row: Any) -> curves.PerLevel | None:
+def _curve(row: Json) -> curves.PerLevel | None:
     """The row's one bonus curve, or ``None`` where it has none or several.
 
     A row with no curve but a bonus a level (``bonusPerLevel``) has the curve that adds it.
@@ -68,8 +69,8 @@ def _curve(row: Any) -> curves.PerLevel | None:
         if isinstance(inner, dict) and inner.get("kind") in curves.CURVES and inner not in found
     ]
     if not found:
-        per = next((row[one] for one in PER_LEVEL if isinstance(row.get(one), (int, float))), None)
-        return None if per is None or isinstance(per, bool) else curves.curve("add", per=per)
+        per = next((value for one in PER_LEVEL if isinstance(value := row.get(one), int | float)), None)
+        return None if not isinstance(per, int | float) or isinstance(per, bool) else curves.curve("add", per=per)
     return curves.PerLevel.from_entry(found[0]) if len(found) == 1 else None
 
 

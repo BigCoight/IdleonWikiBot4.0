@@ -25,6 +25,7 @@ class ResourceFundInvestment(Model):
     unread_column_5: DisplayText = column(5, asked=True)
 
     class Meta:
+        hide = ("index",)
         title = "name"
 
     def render(self) -> str:

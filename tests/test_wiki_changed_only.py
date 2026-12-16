@@ -87,7 +87,7 @@ def _map() -> reads_map.ReadsMap:
         framework=reads_map.framework_hash(),
         overrides=reads_map.overrides_hash(),
         modules={"Module:A/data.json": here, "Module:B/data.json": here},
-        hashes={here: reads_map.module_hash(here)},
+        hashes={here: reads_map.subject_hash(here)},
         pages={
             "Module:A/data.json": Reads({"RepoA"}, set(), {}),
             "Module:B/data.json": Reads({"RepoB"}, {"DirectSection"}, {"direct_fact": True}),
@@ -186,9 +186,9 @@ def test_the_facts_a_page_reads_that_the_build_lacks_are_named() -> None:
 
 
 def test_a_builders_page_is_named_by_the_literal_in_its_module() -> None:
-    from idleonwikibot.subjects.enemies import enemy
+    from idleonwikibot.subjects.npcs import quest
 
-    assert reads_map.builder_title(enemy.enemy_data) == "Module:Enemy/data.json"
+    assert reads_map.builder_title(quest.quest_data) == "Module:Quest/data.json"
 
 
 # ----------------------------------------------------------------------

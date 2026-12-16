@@ -33,7 +33,7 @@ class MinorLinkCalculator(Shown[MinorLink]):
     note: str | None = None
 
     @classmethod
-    def of(cls, one: MinorLink, source: Source) -> Self:
+    def of(cls, one: MinorLink, source: Source, **given: object) -> Self:
         upgrade = spaced(one.upgrade).split(" @ ", 1)[0]
         labels = {LEVEL: "Divinity level", UPGRADE: "Coral Kid upgrade level", BIG_P: "Big P bubble",
                   GOD: "the divine's minor bonus"}

@@ -292,11 +292,11 @@ class RuleWriter(_Terms):
         return self._indices[key]
 
     def depends(self, node: Node) -> bool:
-        """Whether ``node`` reads the level, or a local computed from it."""
+        """Whether ``node`` reads the level, or a local computed from it (an attribute's local read whole)."""
         found = self.name(node)
         if found is not None and (found == self.level or found in self.symbols):
             return True
-        if node.type == "identifier" and nodes.own_text(node) in self.aliases:
+        if node.type == "identifier" and nodes.own_text(node) in self.aliases and not nodes.read_into(node):
             return True
         return any(self.depends(child) for child in node.named_children)
 

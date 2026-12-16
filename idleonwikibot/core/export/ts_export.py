@@ -29,7 +29,14 @@ from pydantic.fields import FieldInfo
 from idleonwikibot.core.extract.errors import Carried
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.subclasses import descendants
-from idleonwikibot.models._core.types import GameText, ItemId, TwoForms, writes_as_integer
+from idleonwikibot.models._core.types import (
+    GameText,
+    ItemId,
+    MonsterId,
+    TwoForms,
+    writes_as_integer,
+)
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.repos._core.base import AnyRepository
 
 #: The class the export ships so a consumer gets both forms of the game's text
@@ -39,13 +46,8 @@ TEXT_CLASS = "GameText"
 #: `Literal` as a plain object, so an origin compares against it as a value.
 _LITERAL: object = typing.Literal
 
-SCALARS: dict[Any, str] = {
-    str: "string",
-    ItemId: "string",
-    int: "number",
-    float: "number",
-    bool: "boolean",
-}
+SCALARS: dict[Any, str] = {str: "string", ItemId: "string", MonsterId: "string", Percent: "number", int: "number",
+                           float: "number", bool: "boolean"}
 
 
 #: The `GameText` class, shipped with every export: the rule from the game's text to readable text,
@@ -270,7 +272,8 @@ def _render_imports(imports: set[str], from_dir: str) -> str:
 def _interface_body(model: type[Model], imports: set[str]) -> str:
     """The interface declaration, recording the imports it needs as it goes."""
     lines = []
-    for name, field in model.model_fields.items():
+    # A field the export excludes is never written, so the interface does not declare it.
+    for name, field in ((name, field) for name, field in model.model_fields.items() if not field.exclude):
         alias = field.alias or name
         _, optional = _split_optional(field.annotation)
         # pydantic keeps a field's annotation and its metadata apart, so the

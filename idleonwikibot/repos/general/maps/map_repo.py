@@ -6,9 +6,9 @@ from idleonwikibot.facts.enemies.enemy_rules import ENEMY_RULES
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.general.maps.map import Map
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.overrides import ignored_enemies, maps_per_world, worlds
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.enemies.map_scene_repo import MapSceneRepo
 from idleonwikibot.repos.general.maps.map_name_repo import MapNameRepo
 from idleonwikibot.repos.general.maps.map_portal_repo import MapPortalRepo
@@ -40,7 +40,7 @@ class MapRepo(Repository[Map]):
     a reader has one or the other in hand.
     """
 
-    targets = Value(Texts, "MapAFKtarget")
+    targets = Section(Texts, "MapAFKtarget", one=True)
     place = Place("Maps")
     ts_keyed = True
 

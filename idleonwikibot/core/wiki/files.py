@@ -24,7 +24,7 @@ import json
 from dataclasses import dataclass
 from enum import StrEnum
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 from PIL import Image
 
@@ -360,3 +360,15 @@ def png_bytes(picture: Image.Image, optimize: bool = False) -> bytes:
     out = io.BytesIO()
     picture.save(out, format="PNG", optimize=optimize)
     return out.getvalue()
+
+
+class Indexed(Protocol):
+    """A row that holds its index."""
+
+    @property
+    def index(self) -> int: ...
+
+
+def index_number(_subject: object, one: Indexed) -> int:
+    """A row's number, as its picture is named: its index. A subject's ``number``."""
+    return one.index

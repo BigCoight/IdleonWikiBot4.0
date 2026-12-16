@@ -17,6 +17,6 @@ def test_each_bar_names_an_upgrade_and_fills(newest: Callable[[], Version]) -> N
     build = newest()
     upgrades = FountainUpgradeRepo.load(build)
     for key, bar in FountainBarFills.load(build).items():
-        assert f"{bar.water}:{bar.index}" in upgrades.by_key, key
+        assert bar.upgrade in upgrades.by_key, key
         assert bar.needs is not None and bar.needs > 0, key
         assert bar.per_second is not None and bar.per_second > 0, key

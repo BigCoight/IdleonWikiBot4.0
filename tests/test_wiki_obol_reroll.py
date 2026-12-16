@@ -20,7 +20,7 @@ def test_reroll_chances_by_shape(cut: Callable[..., Version]) -> None:
     assert math.isclose(rows["Str"]["chances"]["Circle"], 1 / 5)
     assert math.isclose(rows["Str"]["chances"]["Hexagon"], 10 / 11 / 5)
     # The top of a stat roll is 1 + the obol's tier (ID, from 0 at Bronze).
-    assert rows["Str"]["highCurve"] == {"kind": "add", "per": 1, "base": 1, "counter": "tier"}
+    assert rows["Str"]["highCurve"].published() == {"kind": "add", "per": 1, "base": 1, "counter": "tier"}
     assert rows["Weapon Power"]["high"] == "1"
     # What falls through: all of it to an obol's one misc bonus.
     assert math.isclose(rows["Misc (an obol with one misc bonus)"]["chances"]["Circle"], 4 / 15)

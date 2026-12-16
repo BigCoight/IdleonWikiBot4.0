@@ -24,9 +24,12 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+from collections.abc import Mapping
 from dataclasses import dataclass, field
 from http.cookiejar import CookieJar
 from typing import Any
+
+from idleonwikibot.core.extract.game_values import Json
 
 # Re-exported: callers catch the client's errors from the client.
 from idleonwikibot.core.wiki.errors import Refused as Refused
@@ -103,6 +106,17 @@ class Wiki(WriteCalls, RenderCalls, FileCalls, SandboxCalls):
                 urllib.request.HTTPCookieProcessor(CookieJar())
             )
 
+    def _listed(self, asked: Mapping[str, str]) -> list[Mapping[str, Json]]:
+        """Every row of a ``list=`` query, its continuations followed."""
+        params = {"action": "query", **asked}
+        found: list[Mapping[str, Json]] = []
+        while True:
+            rows, more = _listed_page(self._call(params), asked["list"])
+            found += rows
+            if more is None:
+                return found
+            params = {**params, **more}
+
     def _call(
         self,
         data: dict[str, str],
@@ -141,7 +155,7 @@ class Wiki(WriteCalls, RenderCalls, FileCalls, SandboxCalls):
                     with self._opener.open(
                         request, timeout=WRITE_TIMEOUT if post or upload else TIMEOUT
                     ) as answer:
-                        body: dict[str, Any] = json.loads(answer.read().decode("utf-8"))
+                        body: dict[str, Json] = json.loads(answer.read().decode("utf-8"))
                     break
                 except urllib.error.HTTPError as error:
                     if error.code < 500 or not waits:
@@ -156,8 +170,16 @@ class Wiki(WriteCalls, RenderCalls, FileCalls, SandboxCalls):
             # its record, and an `OSError` climbing past the handler leaves
             # neither -- which is how six pages went up with nothing saying so.
             raise WikiError(f"{self.api}: {error}") from error
-        if "error" in body:
-            raise WikiError(str(body["error"].get("info", body["error"])))
+        refused = body.get("error")
+        if refused is not None:
+            raise WikiError(str(refused.get("info", refused) if isinstance(refused, dict) else refused))
         return body
 
 
+def _listed_page(body: Mapping[str, Json], listed: str) -> tuple[list[Mapping[str, Json]], dict[str, str] | None]:
+    """One answer of a ``list=`` query: its rows, and the continuation it asks for, if any."""
+    query = body.get("query")
+    rows = query.get(listed) if isinstance(query, dict) else None
+    more = body.get("continue")
+    return ([one for one in rows if isinstance(one, dict)] if isinstance(rows, list) else [],
+            {key: str(value) for key, value in more.items()} if isinstance(more, dict) else None)

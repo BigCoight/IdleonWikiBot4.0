@@ -12,18 +12,23 @@ from typing import Any
 
 import pytest
 
+from idleonwikibot.core.bonuses.formulas import Formulas
 from idleonwikibot.core.bonuses.places import Place, rule_places
-from idleonwikibot.core.bonuses.resolve import Resolver, Source, Working, bonus_terms
-from idleonwikibot.core.bonuses.terms import Formulas, Term, code_terms, rule_code
+from idleonwikibot.core.bonuses.resolve import Resolver, Source, bonus_terms
+from idleonwikibot.core.bonuses.terms import Term, code_terms
+from idleonwikibot.core.bonuses.vocabulary import Working
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     STAT_FORMULAS,
+    StatFormulasRecord,
+    StatRule,
     block_rules,
     function_bodies,
 )
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.facts.world_1.star_signs.star_sign_keys import STAR_SIGN_KEYS
+from idleonwikibot.models.world_6.sneaking.sneaking_item import SneakingGemstone
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.world_3.worship.prayers.worship_prayer_repo import (
@@ -80,15 +85,14 @@ def test_a_save_read_keeps_its_literal_indexes() -> None:
 
 
 def _formulas() -> Formulas:
-    return Formulas.from_record({"blocks": {
+    return Formulas.from_record(StatFormulasRecord(blocks={
         "SkillStats": {
-            "MiningEfficiency": {"inputs": [], "statements": [], "expression":
-                'x._customBlock_SkillStats("AllEfficiencies")*k._customBlock_GetTalentNumber(1,85)'},
-            "AllEfficiencies": {"inputs": [], "statements": [], "expression":
-                'w._customBlock_EtcBonuses("48")'},
+            "MiningEfficiency": StatRule(inputs=[], statements=[], expression=
+                'x._customBlock_SkillStats("AllEfficiencies")*k._customBlock_GetTalentNumber(1,85)'),
+            "AllEfficiencies": StatRule(inputs=[], statements=[], expression='w._customBlock_EtcBonuses("48")'),
         },
-        "Holes": {"B_UPG": {"inputs": ["t", "i"], "statements": [], "expression": "t"}},
-    }, "refused": {}})
+        "Holes": {"B_UPG": StatRule(inputs=["t", "i"], statements=[], expression="t")},
+    }, refused={}))
 
 
 def test_a_stat_reads_another_stat_as_a_reference_and_the_chain_is_kept() -> None:
@@ -113,9 +117,8 @@ def test_a_dispatch_the_resolver_knows_is_not_followed_as_a_stat() -> None:
 
 
 def test_a_stored_rule_reads_back_as_the_code_it_was_stored_from() -> None:
-    rule = {"inputs": [], "statements": ["a=1"], "expression": "a"}
-    assert rule_code(rule) == "function _(){a=1;return a}"
-    assert rule_code({"statements": ["a=1"], "expression": None}) == "function _(){a=1}"
+    assert StatRule(inputs=[], statements=["a=1"], expression="a").code == "function _(){a=1;return a}"
+    assert StatRule(inputs=[], statements=["a=1"], expression=None).code == "function _(){a=1}"
 
 
 # ----------------------------------------------------------------------
@@ -499,7 +502,7 @@ def test_the_repositories_hold_the_bonus_curves(cut: Callable[..., Version]) -> 
     assert prayer.bonus_curve is not None and prayer.curse_curve is not None
     assert abs(prayer.bonus_curve.at(11) - prayer.base_quantity * 2) < 1e-9
     gem = loader.get(SneakingItemRepo).by_key["NjGem0"]
-    assert gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
+    assert isinstance(gem, SneakingGemstone) and gem.bonus_curve is not None and gem.bonus_curve.kind == "decay"
     assert all(one.bonus_curve is not None for one in loader.get(CompassUpgradeRepo).as_list)
 
 
@@ -554,9 +557,8 @@ def test_a_block_chosen_by_a_number_has_one_rule_per_number() -> None:
 
 
 def test_a_call_with_a_number_names_the_branch_it_asks_for() -> None:
-    from idleonwikibot.core.bonuses.terms import Formulas, Term
 
-    formulas = Formulas(rules={"ExpMulti.5": {"statements": [], "expression": "1"}})
+    formulas = Formulas(rules={"ExpMulti.5": StatRule(inputs=[], statements=[], expression="1")})
     assert formulas.reference(Term("call", "ExpMulti", (5.0,))) == "ExpMulti.5"
     assert formulas.reference(Term("call", "ExpMulti", (None,))) is None
 
@@ -592,6 +594,7 @@ def test_what_every_skills_away_gain_shares_is_a_stat_of_its_own(cut: Callable[.
 
 
 def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callable[..., Version]) -> None:
+    from idleonwikibot.models.items.worn_stat import WornTotal
     from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 
     repo = StatBonusRepo.load(cut())
@@ -599,9 +602,8 @@ def test_what_the_game_sums_over_what_is_worn_is_one_bonus_per_item(cut: Callabl
     names = {one.name for one in strength}
     assert {"Farmer Brim", "Demon Horns"} <= names
     assert all(one.equipment == "STR" and one.stacks for one in strength)
-    # Bags and obols are not worn in the rows the loop sums; the obols have a
-    # list of their own.
+    # Bags and obols are not worn in the rows the loop sums; the obols have a list of their own.
     assert not {one.key for one in strength} & {"InvBag1", "ObolBronzeEXP"}
-    # The stat that is the equipment total alone reads only that term.
-    power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.equipment]
-    assert len(power) > 300 and all(one.stacks == ["multiplier"] for one in power)
+    # Weapon Power's worn total holds no dungeon item (Dung Power's) and no cosmetic replica.
+    power = [one for one in repo.require("TotalStats.Weapon_Power").grants if one.term.startswith(f"{WornTotal.WORN}[")]
+    assert power and all(one.stacks == ["multiplier"] and "Dung" not in one.key and "Replica" not in one.key for one in power)

@@ -78,7 +78,7 @@ class Equinox(Subject):
             return None
         bits = self.source.repo(GamingSuperbit).as_list
         index = one.max_super_bit[0]
-        return spaced(bits[index].name) if index < len(bits) else None
+        return spaced(bits[index].name, joined=True) if index < len(bits) else None
 
     def max_super_bit_levels(self, one: Any) -> int | None:
         return one.max_super_bit[1] if one.max_super_bit else None

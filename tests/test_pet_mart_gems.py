@@ -41,11 +41,11 @@ def test_every_day_from_the_first_is_dated_by_its_pacific_start(cut: Callable[[]
     version = cut()
     repo = _repo(version)
     rows = repo.as_list
-    lines = {line.day: line for line in repo.days.values()}
+    lines = {line.shop_day: line for line in repo.days.values()}
     newest = lines[max(lines)]
-    assert [row.shop_day for row in rows] == list(range(1, newest.day + 1))
-    assert newest.upd is not None
-    opens = datetime.fromisoformat(newest.upd)
+    assert [row.shop_day for row in rows] == list(range(1, newest.shop_day + 1))
+    assert newest.updated is not None
+    opens = datetime.fromisoformat(newest.updated)
     assert rows[-1].date == opens.date().isoformat()
     assert rows[-2].date == (opens - timedelta(days=1)).date().isoformat()
     assert {row.multiplier_from for row in rows} <= {MultiplierFrom.RECORDED, MultiplierFrom.CURRENT}

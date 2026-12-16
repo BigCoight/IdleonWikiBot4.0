@@ -23,9 +23,9 @@ def test_row_0_reads_as_labelled(tmp_path: Path) -> None:
 
     assert len(rows) == 1
     row = rows[0]
-    assert row.shop_item == 52
-    assert row.lower_number == 2500
-    assert row.upper_number == 800
+    assert row.companion == 52
+    assert row.gems == 2500
+    assert row.pet_crystals == 800
     assert row.price_dollars == 7
     assert row.code == "bin_a"
-    assert row.name.raw == "JELLY_JOY_PACK:"
+    assert str(row.name) == "JELLY JOY PACK:"

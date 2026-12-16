@@ -9,8 +9,8 @@ from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.paths import REPO_ROOT, SECTIONS_ROOT
-from idleonwikibot.repos._core.declared_sections import declared_sections, value_of
-from idleonwikibot.repos._core.registry import all_repositories
+from idleonwikibot.repos._core.declared_sections import value_of
+from idleonwikibot.repos._core.registry import section_readers
 from idleonwikibot.repos._core.section_kinds import fit_of, shape_of
 from idleonwikibot.repos._core.version import Version
 
@@ -28,13 +28,8 @@ def newest(root: Path = SECTIONS_ROOT) -> Version | None:
 
 
 def readers() -> dict[str, list[str]]:
-    """Each section's reading repositories, by class name, from what each declares or lists."""
-    found: dict[str, set[str]] = {}
-    for repository in all_repositories():
-        names = {name for name, _optional in declared_sections(repository)} | set(repository.sections)
-        for name in names:
-            found.setdefault(name, set()).add(repository.__name__)
-    return {name: sorted(held) for name, held in found.items()}
+    """Each section's reading repositories, by class name (`section_readers`)."""
+    return {name: list(held) for name, held in section_readers().items()}
 
 
 def _row(version: Version, name: str, reading: list[str]) -> str:

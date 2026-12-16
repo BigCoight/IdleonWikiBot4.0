@@ -7,8 +7,8 @@ from idleonwikibot.models._core.types import spaced
 from idleonwikibot.models.world_3.worship.prayers.worship_prayer import WorshipPrayer
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: The `RANDOlist` entry naming the Wave Arenas a prayer unlocks in: the row gives

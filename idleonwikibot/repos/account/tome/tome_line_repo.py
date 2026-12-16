@@ -7,9 +7,9 @@ from idleonwikibot.models.account.tome.tome_line import TomeLine
 from idleonwikibot.models.account.tome.tome_scaling import BY_INDEX
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Columns of a `Tome` row.
 NAME = section_column(0)
@@ -56,7 +56,7 @@ class TomeLineRepo(Repository[TomeLine]):
     """
 
     lines = Section(Texts, "Tome")
-    ui_order = Value(Texts, "NinjaInfo", entry=UI_ORDER)
+    ui_order = Section(Texts, "NinjaInfo", entry=UI_ORDER, one=True)
     place = Place("Tome")
 
     def build(self) -> None:
@@ -69,6 +69,7 @@ class TomeLineRepo(Repository[TomeLine]):
                 name,
                 TomeLine(
                     name=name,
+                    index=index,
                     key_quantity=whole_of(row[KEY_QUANTITY]),
                     scaling=scaling,
                     scaling_id=which,

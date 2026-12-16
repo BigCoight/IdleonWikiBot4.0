@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import TextsByKey
 from idleonwikibot.models.items.item_equip_note import ItemEquipNote
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ItemEquipNoteRepo(Repository[ItemEquipNote]):
@@ -21,7 +21,7 @@ class ItemEquipNoteRepo(Repository[ItemEquipNote]):
     after a monster on data that looks perfectly well behaved.
     """
 
-    notes = Value(TextsByKey, "ItemEquipDesc")
+    notes = Section(TextsByKey, "ItemEquipDesc", one=True)
     place = Place("Items")
     names_from = NameSource.ITEM
 

@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_1.dungeons.dungeon_trait import DungeonTraitSet
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class DungeonTraitRepo(Repository[DungeonTraitSet]):
@@ -23,7 +23,7 @@ class DungeonTraitRepo(Repository[DungeonTraitSet]):
     `DungeonEnhancementRepo` are.
     """
 
-    descriptions = Value(Texts, "TraitDescriptions")
+    descriptions = Section(Texts, "TraitDescriptions", one=True)
     place = Place("Dungeons")
 
     def build(self) -> None:

@@ -7,19 +7,21 @@ the first hands the keys it does not hold.
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import Any
 
 import pytest
 from conftest import MakesBuild
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, read_facts
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.core.logic.new_account import build_profile
+from idleonwikibot.core.logic.recorded import Recorded, run_recorded
 from idleonwikibot.core.logic.rule_environment import (
     Build,
     Environment,
     GameValue,
-    build_profile,
 )
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.core.wiki import rule_pricing
@@ -34,17 +36,13 @@ from idleonwikibot.facts.plumbing.rules.rule_calls import RULE_CALLS, CalledRule
 from idleonwikibot.models._core.rule_price import RulePrice, RuleValue
 from idleonwikibot.models.world_5.the_caverns.camp_row import CampEntry
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos._core.declared import (
-    Priced,
-    PricedRepo,
-    Stepped,
-    SteppedRepo,
-    Valued,
-    ValuedRepo,
-)
+from idleonwikibot.repos._core.bound_rules import ValuedRepo
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.declared import PricedRepo, SteppedRepo
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.loader import Loader
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 
 BUNDLE = b"""
 var Q={};
@@ -106,7 +104,8 @@ class TestReads:
 
     def test_a_page_input_the_rule_does_not_read_refuses_the_fact(self) -> None:
         wrong = rules_fact("test_wrong", "Shop", ("Scene",), "x", page_inputs={"Scene": {"L": "Shop[9]"}}, place=Place("Rules"))
-        assert not _read(wrong, refused="no longer reads its page input Shop[9]")
+        with pytest.raises(AssertionError, match=r"no longer reads its page input Shop\[9\]"):
+            _read(wrong)
 
     def test_the_value_after_a_load_is_the_last_update(self) -> None:
         assert _read(ONE_TIME_UPDATES)[ONE_TIME_UPDATES.name] == {"after_load": 395.1}
@@ -117,6 +116,17 @@ class TestRuns:
         cost = shop.rule("Cost")
         assert cost.at(environment, 1) == 1  # 3 ** 0: a new account's level
         assert cost.at(environment, 1, L=2) == 9
+
+    def test_a_fresh_call_answers_a_new_accounts_value_not_its_stored_branch(self, environment: Environment) -> None:
+        stored = {"RunCodeOfTypeXforThingY.CardLv": Recorded("unbound_actor_list.length")}
+        test = '2>x._customBlock_RunCodeOfTypeXforThingY("CardLv","wolfC")'
+        with pytest.raises(RuleRefused):
+            run_recorded(test, environment.with_calls(stored))
+        # No card is held: its level is 0, below 2.
+        assert run_recorded(test, environment.with_calls(stored).with_fresh(frozenset(stored))) is True
+
+    def test_a_recorded_test_reads_the_pages_input(self, environment: Environment) -> None:
+        assert [run_recorded("3!=s", environment, {"s": at}) for at in (2, 3)] == [True, False]
 
     def test_a_named_slot_is_read_by_the_rule_it_calls(self, shop: Rules, environment: Environment) -> None:
         discounted = environment.with_slots({("Shop", (3,)): 50})
@@ -161,10 +171,10 @@ class ShopRowRepo(Repository[CampEntry]):
 
 
 class ShopPriceRepo(PricedRepo):
-    """Priced by the rows its rule's argument picks: no fields named."""
+    """Priced (Mode.PRICED) by the rows its rule's argument picks: no fields named."""
 
     place = Place("The Caverns")
-    priced = Priced(SHOP, "Cost", over=ShopRowRepo)
+    declared = Rule(SHOP, "Cost", over=ShopRowRepo, mode=Mode.PRICED)
 
 
 def test_a_priced_rows_arguments_are_its_key_where_the_rule_picks_the_row(tmp_build: MakesBuild) -> None:
@@ -175,17 +185,17 @@ def test_a_priced_rows_arguments_are_its_key_where_the_rule_picks_the_row(tmp_bu
 
 
 class ShopStepRepo(SteppedRepo):
-    """Stepped by the one save slot its rule reads: no slot named."""
+    """Stepped (Mode.STEPPED) by the one save slot its rule reads: no slot named."""
 
     place = Place("The Caverns")
-    stepped = Stepped(SHOP, "Discount", over=ShopRowRepo, args=("index",))
+    declared = Rule(SHOP, "Discount", over=ShopRowRepo, args=("index",), mode=Mode.STEPPED)
 
 
 class ShopCostStepRepo(SteppedRepo):
     """A rule reading two save slots by number, with neither named."""
 
     place = Place("The Caverns")
-    stepped = Stepped(SHOP, "Cost", over=ShopRowRepo, args=("index",))
+    declared = Rule(SHOP, "Cost", over=ShopRowRepo, args=("index",), mode=Mode.STEPPED)
 
 
 def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: MakesBuild) -> None:
@@ -198,7 +208,7 @@ def test_the_page_chooses_how_far_a_stepped_rule_runs(tmp_build: MakesBuild) -> 
 def test_a_rule_reading_several_slots_names_the_one_a_step_sets(tmp_build: MakesBuild) -> None:
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     assert not Loader(version).get(ShopCostStepRepo).as_list
-    assert any("declare slot=" in one for one in version.problems_by_repository()[""])
+    assert any("declare field=" in one for one in version.problems_by_repository()[""])
 
 
 class ShopRowRow(CampEntry):
@@ -226,44 +236,41 @@ def test_a_combined_row_holds_a_priced_rule_as_one_column(tmp_build: MakesBuild)
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
     row = Loader(version).get(ShopRow).get("1")
     assert row is not None
-    assert row.model_dump()["cost"] == {"fact": SHOP.name, "rule": "Cost", "arguments": [1], "input": "L"}
+    assert row.model_dump()["cost"] == {"fact": SHOP.name, "rule": "Cost", "arguments": [1], "input": "L",
+                                         "named": None, "page": {}}
+
+
+def _at(value: Json, *path: str) -> Json:
+    """The value at ``path`` down a page's nested objects."""
+    for key in path:
+        assert isinstance(value, dict), key
+        value = value[key]
+    return value
 
 
 def test_a_page_writes_a_priced_column_as_its_formula_and_a_range_as_values(
         tmp_build: MakesBuild, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setattr(rule_pricing, "every_rules_fact", lambda: [SHOP])
     version = tmp_build(ShopCosts=SECTIONS["ShopCosts"], _customblocks=_read(SHOP, ONE_TIME_UPDATES, CALLS))
-    tables = ShopPage(Source.for_version(version), "1.00").payload()["_tables"]
-    assert [(_at(tables, "costs", "rows", at, "index"), _at(tables, "costs", "rows", at, "cost")) for at in range(3)] == [
-        (0, "pow(2, L)"), (1, "pow(3, L)"), (2, "pow(4, L)")]
-    discounts = _at(tables, "values", "values", "grids", "discounts", "0")
-    assert discounts == {"steps": [{"at": 1, "values": [0]}, {"at": 2, "values": [1]}]}
-
-
-def _at(held: object, *path: str | int) -> object:
-    """The value at ``path`` in a published page: a key of a mapping, or a place in a list."""
-    for step in path:
-        if isinstance(step, int):
-            assert isinstance(held, list)
-            held = cast("list[object]", held)[step]
-        else:
-            assert isinstance(held, dict)
-            held = cast("dict[str, object]", held)[step]
-    return held
+    tables: Json = ShopPage(Source.for_version(version), "1.00").payload()["_tables"]
+    rows = _at(tables, "costs", "rows")
+    assert isinstance(rows, list)
+    assert [(_at(one, "index"), _at(one, "cost")) for one in rows] == [(0, "pow(2, L)"), (1, "pow(3, L)"), (2, "pow(4, L)")]
+    assert _at(tables, "values", "values", "grids", "discounts", "0") == {"steps": [{"at": 1, "values": [0]}, {"at": 2, "values": [1]}]}
 
 
 class ShopTotalRepo(ValuedRepo):
     """The sum of the costs before each row: a number per row, its argument bound to a field."""
 
     place = Place("The Caverns")
-    valued = Valued(SHOP, "Total", over=ShopRowRepo, terms=(("t", "index"),))
+    declared = Rule(SHOP, "Total", over=ShopRowRepo, terms=(("t", "index"),), mode=Mode.VALUED)
 
 
 class ShopOnceRepo(ValuedRepo):
     """A rule of no row: one value, keyed by the rule."""
 
     place = Place("The Caverns")
-    valued = Valued(SHOP, "Once")
+    declared = Rule(SHOP, "Once", mode=Mode.VALUED)
 
 
 def test_a_valued_rule_runs_on_each_row_and_once_with_no_source(tmp_build: MakesBuild) -> None:

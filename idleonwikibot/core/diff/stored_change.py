@@ -100,6 +100,12 @@ def from_json(payload: Mapping[str, Any]) -> Stored:
     )
 
 
+def stored_before(root: Path, new: str) -> str | None:
+    """The build whose stored change ends at ``new``: none where no stored change does, or more than one."""
+    found = sorted(root.glob(file_name("*", new)))
+    return found[0].name.removesuffix(file_name("", new)) if len(found) == 1 else None
+
+
 def load(root: Path, old: str, new: str) -> Stored | None:
     """The pair's stored change, or ``None`` where none is stored."""
     path = root / file_name(old, new)

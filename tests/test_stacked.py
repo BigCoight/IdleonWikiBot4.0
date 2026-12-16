@@ -7,7 +7,7 @@ from collections.abc import Callable
 import pytest
 
 from idleonwikibot.models.general.maps.map import Map
-from idleonwikibot.repos._core.combined import source_names
+from idleonwikibot.repos._core.combined_captures import source_names
 from idleonwikibot.repos._core.stacked import Stacked, stacked_repositories
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.general.maps.area_features.area_enemy_repo import AreaEnemyRepo

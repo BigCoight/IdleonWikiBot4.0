@@ -9,8 +9,8 @@ from idleonwikibot.models.items.equipment_sets.equipment_set import EquipmentSet
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.items.equipment_sets import META_WIDTH
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import RandoListRepo
 
 #: A set's four lists, in the order the section holds them.
@@ -38,7 +38,7 @@ class EquipmentSetRepo(Repository[EquipmentSet]):
     first time.
     """
 
-    set_lists = KeyedSection(TextRows, "EquipmentSets")
+    set_lists = Section(TextRows, "EquipmentSets", keyed=True)
     place = Place("Equipment Sets")
 
     rando: RandoListRepo

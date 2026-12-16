@@ -7,9 +7,9 @@ from idleonwikibot.facts.world_7.jelly_operation.jelly_screen import JELLY_SCREE
 from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.jelly_operation.jelly_cell import JellyCell
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entry of `Research` holding each cell's shape: its slots as offsets from
 #: its core on a grid 18 slots wide, comma-joined.

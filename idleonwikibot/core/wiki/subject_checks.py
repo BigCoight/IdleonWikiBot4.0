@@ -69,11 +69,13 @@ class _Checks(_Declaring):
         On the build the subject is published from, a column with nothing in
         any row is a declaration naming the wrong field, or a field the build
         never fills; either way the table would draw an empty column. A column
-        whose value is a note's argument (``noted=``) is the notes page's to fill.
+        whose value is a note's argument (``noted=``), or a field the table declares
+        ``written``, is the notes page's to fill.
         """
         empty = []
         for name, table in self.tables().items():
             rows = self.rows_of(table)
+            written = table.written if isinstance(table, Table) else ()
             for part in table.parts():
                 found = False
                 for at, row in enumerate(rows, 1):
@@ -82,8 +84,9 @@ class _Checks(_Declaring):
                     if any(value not in (None, "", [], {}) for value in published.values()):
                         found = True
                         break
-                # A column the notes fill, or one left out where no row fills it, may be empty.
+                # A column the notes fill (a note's argument, or a field the table declares ``written``), or
+                # one left out where no row fills it, may be empty.
                 if (not found and (part.field or list(part.parts())) and part.common.get("noted") is None
-                        and not part.common.get("trim")):
+                        and part.field not in written and not part.common.get("trim")):
                     empty.append(f"{name}.{part.id}")
         return empty

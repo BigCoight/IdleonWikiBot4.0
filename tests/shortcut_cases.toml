@@ -1,26 +1,5 @@
 # Per layer, per file, per shortcut: today's counts (tests/test_shortcuts_by_file.py). Only shrink.
 
-["subjects"."subjects/_core/bonus_curves.py"]
-"lambda" = 1
-"lookup" = 9
-"method" = 3
-"rounding" = 3
-"untyped read" = 9
-
-["subjects"."subjects/_core/bonus_entries.py"]
-"formula" = 7
-"lambda" = 1
-"lookup" = 14
-"method" = 10
-"rounding" = 8
-"untyped read" = 10
-
-["subjects"."subjects/_core/bonus_systems.py"]
-"formula" = 2
-"lookup" = 5
-"method" = 3
-"untyped read" = 6
-
 ["subjects"."subjects/_core/boxes.py"]
 "formula" = 4
 "lookup" = 7
@@ -37,13 +16,6 @@
 "rounding" = 1
 "untyped read" = 4
 
-["subjects"."subjects/_core/shared.py"]
-"formula" = 14
-"lookup" = 3
-"method" = 14
-"rounding" = 6
-"untyped read" = 11
-
 ["subjects"."subjects/_core/uses.py"]
 "formula" = 4
 "lookup" = 1
@@ -51,207 +23,14 @@
 "rounding" = 1
 "untyped read" = 2
 
-["subjects"."subjects/account/character_slots/mechanics.py"]
-"formula" = 8
-"lookup" = 6
-"method" = 7
-"rounding" = 3
-"untyped read" = 1
-
-["subjects"."subjects/account/friends/friend_bonuses.py"]
-"formula" = 8
-"lambda" = 1
-"lookup" = 6
-"method" = 9
-"rounding" = 13
-"untyped read" = 8
-
-["subjects"."subjects/account/gem_shop/gemshop.py"]
-"formula" = 2
+["subjects"."subjects/account/upgrade_vault.py"]
 "lookup" = 3
-"method" = 9
+"method" = 4
 "rounding" = 2
-"untyped read" = 7
 
-["subjects"."subjects/account/gem_shop/limited_specials.py"]
-"formula" = 9
-"lambda" = 1
-"lookup" = 8
-"method" = 8
-"rounding" = 2
-"untyped read" = 2
-
-["subjects"."subjects/account/guild_bonuses/guilds.py"]
-"lookup" = 10
-"method" = 8
-"pending" = 1
-"rounding" = 6
-"untyped read" = 3
-
-["subjects"."subjects/account/minigames/minigames.py"]
-"formula" = 10
-"game code" = 2
-"game table" = 1
-"lookup" = 6
-"method" = 11
-"rounding" = 2
-"untyped read" = 3
-
-["subjects"."subjects/account/pack_mule/pack_mule.py"]
+["subjects"."subjects/enemies/boss.py"]
 "formula" = 3
-"lambda" = 5
-"lookup" = 6
-"method" = 13
-"rounding" = 2
-"untyped read" = 2
-
-["subjects"."subjects/account/pack_mule/pack_mule_hard.py"]
-"formula" = 4
-"method" = 2
-
-["subjects"."subjects/account/pack_mule/pack_mule_search.py"]
-"lambda" = 3
-"lookup" = 3
-"method" = 10
-"rounding" = 1
-
-["subjects"."subjects/account/pet_mart/pet_mart.py"]
-"formula" = 1
-"lambda" = 5
-"lookup" = 14
-"method" = 13
-"rounding" = 14
-"untyped read" = 6
-
-["subjects"."subjects/account/pets/companion.py"]
-"lambda" = 1
-"lookup" = 1
-"method" = 6
-"rounding" = 2
-"untyped read" = 3
-
-["subjects"."subjects/account/pets/event_pets.py"]
-"formula" = 3
-"lookup" = 5
-"method" = 3
-"rounding" = 4
-"untyped read" = 2
-
-["subjects"."subjects/account/tasks/tasks.py"]
-"formula" = 9
-"lambda" = 3
-"lookup" = 24
-"method" = 19
-"pending" = 2
-"rounding" = 20
-"untyped read" = 8
-
-["subjects"."subjects/account/tome/tome.py"]
-"formula" = 6
-"game code" = 1
-"game table" = 1
-"lambda" = 1
-"lookup" = 12
-"method" = 9
-"rounding" = 5
-"untyped read" = 8
-
-["subjects"."subjects/account/tournament/leaderboards.py"]
-"formula" = 9
-"lambda" = 2
-"lookup" = 8
-"method" = 13
-
-["subjects"."subjects/account/tournament/raid_odds.py"]
-"method" = 1
-
-["subjects"."subjects/account/tournament/tournament.py"]
-"formula" = 6
-"lambda" = 2
-"lookup" = 25
-"method" = 16
-"rounding" = 12
-"untyped read" = 10
-
-["subjects"."subjects/account/upgrade_vault/upgrade_vault.py"]
-"formula" = 4
-"game code" = 3
-"lookup" = 15
-"method" = 20
-"rounding" = 8
-"untyped read" = 2
-
-["subjects"."subjects/all_systems/bonus_list.py"]
-"formula" = 9
-"game code" = 1
-"lookup" = 8
-"method" = 8
 "rounding" = 3
-"untyped read" = 2
-
-["subjects"."subjects/all_systems/bonuses.py"]
-"lookup" = 4
-"method" = 2
-"rounding" = 2
-
-["subjects"."subjects/all_systems/royal_guardian.py"]
-"formula" = 11
-"lambda" = 1
-"lookup" = 12
-"method" = 12
-"rounding" = 9
-"untyped read" = 4
-
-["subjects"."subjects/cards/card_packs/card_pack.py"]
-"formula" = 25
-"game code" = 3
-"game table" = 1
-"lambda" = 4
-"lookup" = 22
-"method" = 20
-"rounding" = 10
-"untyped read" = 1
-
-["subjects"."subjects/enemies/bosses/boss.py"]
-"formula" = 8
-"lookup" = 15
-"method" = 15
-"rounding" = 19
-"untyped read" = 7
-
-["subjects"."subjects/enemies/enemy.py"]
-"formula" = 3
-"lookup" = 20
-"method" = 3
-"rounding" = 15
-"untyped read" = 14
-
-["subjects"."subjects/enemies/enemy_drops.py"]
-"formula" = 3
-"lookup" = 6
-"method" = 9
-"rounding" = 2
-"untyped read" = 13
-
-["subjects"."subjects/enemies/enemy_places.py"]
-"formula" = 2
-"lookup" = 7
-"method" = 7
-"rounding" = 2
-"untyped read" = 14
-
-["subjects"."subjects/enemies/enemy_stats.py"]
-"formula" = 2
-"lookup" = 7
-"method" = 3
-"rounding" = 5
-"untyped read" = 1
-
-["subjects"."subjects/enemies/masterclass_drops.py"]
-"lookup" = 2
-"method" = 3
-"rounding" = 1
-"untyped read" = 2
 
 ["subjects"."subjects/events/birthday_card.py"]
 "lookup" = 3
@@ -303,53 +82,20 @@
 "method" = 10
 "untyped read" = 5
 
-["subjects"."subjects/items/equipment_sets/set_bonuses.py"]
-"formula" = 1
-"lambda" = 1
-"lookup" = 1
-"method" = 3
-"untyped read" = 2
-
 ["subjects"."subjects/items/item.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 1
-"untyped read" = 1
+"formula" = 1
+"lookup" = 2
 
 ["subjects"."subjects/items/item_extras.py"]
-"formula" = 1
-"lookup" = 30
-"method" = 2
+"lookup" = 2
 "rounding" = 1
-"untyped read" = 8
 
 ["subjects"."subjects/items/item_source.py"]
-"formula" = 6
-"lambda" = 1
-"lookup" = 12
-"method" = 11
-"rounding" = 4
-"untyped read" = 12
-
-["subjects"."subjects/items/item_uses.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 1
-"untyped read" = 2
-
-["subjects"."subjects/items/skeleton_key.py"]
-"formula" = 2
-"lookup" = 3
-"method" = 2
-"rounding" = 2
-"untyped read" = 1
-
-["subjects"."subjects/items/vendors/vendors.py"]
-"formula" = 2
-"lookup" = 8
-"method" = 2
-"rounding" = 2
-"untyped read" = 2
+"formula" = 5
+"lookup" = 4
+"method" = 7
+"rounding" = 3
+"untyped read" = 3
 
 ["subjects"."subjects/npcs/npc.py"]
 "formula" = 1
@@ -365,16 +111,11 @@
 "method" = 3
 "untyped read" = 4
 
-["subjects"."subjects/npcs/quests/quest.py"]
+["subjects"."subjects/npcs/quest.py"]
 "formula" = 1
 "lookup" = 3
 "method" = 3
 "untyped read" = 7
-
-["subjects"."subjects/plumbing/text/glyphs.py"]
-"lookup" = 3
-"method" = 2
-"untyped read" = 1
 
 ["subjects"."subjects/talents/classes/classes.py"]
 "formula" = 2
@@ -480,11 +221,7 @@
 "rounding" = 17
 "untyped read" = 5
 
-["subjects"."subjects/world_2/arcade/arcade.py"]
-"copied row" = 8
-"method" = 2
-
-["subjects"."subjects/world_2/bonus_ballot/bonus_ballot.py"]
+["subjects"."subjects/world_2/bonus_ballot.py"]
 "lookup" = 1
 "method" = 1
 "pending" = 1
@@ -685,71 +422,12 @@
 
 ["subjects"."subjects/world_5/sailing/sailing.py"]
 "formula" = 10
-"lambda" = 4
+"lambda" = 1
 "lookup" = 11
 "method" = 26
 "pending" = 7
 "rounding" = 5
 "untyped read" = 10
-
-["subjects"."subjects/world_5/the_caverns/buff_caverns.py"]
-"formula" = 2
-"game code" = 3
-"lambda" = 1
-"lookup" = 14
-"method" = 10
-"rounding" = 10
-"untyped read" = 4
-
-["subjects"."subjects/world_5/the_caverns/camp.py"]
-"formula" = 1
-"game code" = 2
-"game table" = 1
-"lookup" = 7
-"method" = 5
-"rounding" = 1
-"untyped read" = 1
-
-["subjects"."subjects/world_5/the_caverns/layers.py"]
-"game code" = 1
-"method" = 4
-"pending" = 1
-"rounding" = 2
-
-["subjects"."subjects/world_5/the_caverns/monuments.py"]
-"formula" = 5
-"game code" = 1
-"lambda" = 3
-"lookup" = 19
-"method" = 16
-"pending" = 2
-"rounding" = 3
-"untyped read" = 3
-
-["subjects"."subjects/world_5/the_caverns/page.py"]
-"method" = 20
-
-["subjects"."subjects/world_5/the_caverns/scaling.py"]
-"lambda" = 6
-"method" = 7
-"rounding" = 2
-
-["subjects"."subjects/world_5/the_caverns/villagers.py"]
-"game code" = 1
-"lambda" = 4
-"method" = 2
-"rounding" = 1
-
-["subjects"."subjects/world_5/the_caverns/workshop.py"]
-"formula" = 1
-"game code" = 10
-"game table" = 1
-"lambda" = 2
-"lookup" = 6
-"method" = 10
-"pending" = 3
-"rounding" = 11
-"untyped read" = 7
 
 ["subjects"."subjects/world_6/compass/windwalker.py"]
 "formula" = 8
@@ -770,7 +448,7 @@
 "rounding" = 3
 "untyped read" = 4
 
-["subjects"."subjects/world_6/grimoire/grimoire.py"]
+["subjects"."subjects/world_6/grimoire.py"]
 "formula" = 1
 "game code" = 3
 "game table" = 1
@@ -820,7 +498,7 @@
 "method" = 7
 "rounding" = 1
 
-["subjects"."subjects/world_6/tesseract/tesseract.py"]
+["subjects"."subjects/world_6/tesseract.py"]
 "formula" = 8
 "game code" = 5
 "game table" = 1
@@ -851,7 +529,7 @@
 "lookup" = 2
 "method" = 2
 
-["subjects"."subjects/world_7/jelly_operation/jelly_operator.py"]
+["subjects"."subjects/world_7/jelly_operator.py"]
 "formula" = 3
 "lambda" = 2
 "lookup" = 17
@@ -875,7 +553,7 @@
 "method" = 8
 "rounding" = 6
 
-["subjects"."subjects/world_7/meritocracy/multi_meritocracy.py"]
+["subjects"."subjects/world_7/multi_meritocracy.py"]
 "lookup" = 1
 "method" = 1
 "pending" = 1
@@ -889,7 +567,7 @@
 "rounding" = 11
 "untyped read" = 3
 
-["subjects"."subjects/world_7/research/research.py"]
+["subjects"."subjects/world_7/research.py"]
 "formula" = 5
 "lambda" = 1
 "lookup" = 10
@@ -927,7 +605,7 @@
 "rounding" = 1
 "untyped read" = 14
 
-["subjects"."subjects/world_7/sushi_station/sushi_station.py"]
+["subjects"."subjects/world_7/sushi_station.py"]
 "formula" = 4
 "game code" = 8
 "game table" = 1
@@ -955,9 +633,6 @@
 "method" = 5
 "rounding" = 2
 
-["repositories"."repos/account/gem_shop/gem_shop_item_repo.py"]
-"hand join" = 2
-
 ["repositories"."repos/account/merit_shops/task_shop_upgrade_repo.py"]
 "game table" = 1
 "untyped read" = 1
@@ -977,14 +652,11 @@
 ["repositories"."repos/account/tasks/task_repo.py"]
 "game table" = 1
 
-["repositories"."repos/account/tome/tome_rules_facts.py"]
-"hand join" = 1
-
 ["repositories"."repos/cards/card_drop_chance_repo.py"]
 "hand join" = 1
 
 ["repositories"."repos/enemies/drop_count_facts.py"]
-"number formatting" = 2
+"number formatting" = 1
 
 ["repositories"."repos/enemies/giant_monster_chance_repo.py"]
 "hand rule" = 1
@@ -1005,9 +677,6 @@
 
 ["repositories"."repos/events/event_box_drop_repo.py"]
 "hand join" = 1
-
-["repositories"."repos/events/event_box_facts.py"]
-"re-keyed rows" = 1
 
 ["repositories"."repos/events/event_box_rules.py"]
 "untyped read" = 1
@@ -1061,13 +730,6 @@
 
 ["repositories"."repos/plumbing/assets/asset_repo.py"]
 "hand join" = 2
-
-["repositories"."repos/plumbing/bonus_index/named_bonus_repo.py"]
-"hand join" = 1
-
-["repositories"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"number formatting" = 1
-"untyped read" = 1
 
 ["repositories"."repos/plumbing/game_lists/game_attribute_repo.py"]
 "untyped read" = 4
@@ -1130,28 +792,6 @@
 
 ["repositories"."repos/world_2/alchemy/alchemy_liquid_shop_cost_repo.py"]
 "hand rule" = 1
-
-["repositories"."repos/world_2/arcade/arcade_bonus_repo.py"]
-"re-keyed rows" = 1
-
-["repositories"."repos/world_2/arcade/arcade_bucket_draw_repo.py"]
-"hand join" = 2
-"number formatting" = 1
-
-["repositories"."repos/world_2/arcade/arcade_level_step_repo.py"]
-"hand rule" = 1
-
-["repositories"."repos/world_2/arcade/arcade_odds_repo.py"]
-"hand join" = 1
-
-["repositories"."repos/world_2/arcade/arcade_page_views.py"]
-"hand join" = 1
-"hand rule" = 1
-"number formatting" = 4
-"untyped read" = 2
-
-["repositories"."repos/world_2/arcade/arcade_reward_repo.py"]
-"re-keyed rows" = 1
 
 ["repositories"."repos/world_2/fishing/fishing_toolkit_repo.py"]
 "re-keyed rows" = 1
@@ -1251,16 +891,6 @@
 
 ["repositories"."repos/world_5/sailing/sailing_slot_cost_facts.py"]
 "hand rule" = 1
-
-["repositories"."repos/world_5/the_caverns/fountain/fountain_upgrade_fill_repo.py"]
-"hand join" = 1
-"untyped read" = 2
-
-["repositories"."repos/world_5/the_caverns/holes_info.py"]
-"untyped read" = 1
-
-["repositories"."repos/world_5/the_caverns/the_lamp/lamp_wish_repo.py"]
-"hand join" = 1
 
 ["repositories"."repos/world_6/compass/compass_titan_repo.py"]
 "re-keyed rows" = 1
@@ -1379,9 +1009,6 @@
 ["raw sections"."repos/_core/repository_sections.py"]
 "raw section" = 1
 
-["repository text"."repos/account/gem_shop/limited_specials_history_repo.py"]
-"text by hand" = 1
-
 ["repository text"."repos/account/tome/tome_line_repo.py"]
 "text by hand" = 2
 
@@ -1432,9 +1059,6 @@
 
 ["repository text"."repos/plumbing/assets/asset_naming.py"]
 "text by hand" = 3
-
-["repository text"."repos/plumbing/bonus_index/stat_bonus_repo.py"]
-"text by hand" = 1
 
 ["repository text"."repos/plumbing/text/text_mark_readout_repo.py"]
 "text by hand" = 1
@@ -1487,9 +1111,6 @@
 ["repository text"."repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
 "text by hand" = 2
 
-["repository text"."repos/world_5/the_caverns/the_bell/bell_action_repo.py"]
-"text by hand" = 2
-
 ["repository text"."repos/world_6/royal_armory/outpost_command_rank_facts.py"]
 "text by hand" = 3
 
@@ -1519,3 +1140,247 @@
 
 ["wiki overrides"."repos/talents/talent_detail_repo.py"]
 "wiki override" = 1
+
+["hand rebuilds"."models/_core/common/level_curve.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."models/world_7/spelunking/auto_mode.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/account/guild_bonuses/guild_bonus_screen_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/account/minigames/arcane_crystal_step_facts.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/enemies/drop_table_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/enemies/monster_drop_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/events/event_box_drop_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/events/event_minigame_prize_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/general/maps/map_exit_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/general/maps/map_layout_repo.py"]
+"copied fields" = 5
+
+["hand rebuilds"."repos/items/opened.py"]
+"copied fields" = 2
+
+["hand rebuilds"."repos/items/timely_source_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/npcs/npc_head_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/npcs/npc_repo.py"]
+"copied fields" = 2
+
+["hand rebuilds"."repos/plumbing/game_lists/behaviour_repo.py"]
+"copied fields" = 4
+
+["hand rebuilds"."repos/plumbing/server/leaderboard_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/plumbing/server/tournament_raid_history_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/plumbing/server/tournament_raid_repo.py"]
+"copied fields" = 2
+
+["hand rebuilds"."repos/talents/talent_bonus_rule_facts.py"]
+"fact lookup" = 3
+
+["hand rebuilds"."repos/world_1/dungeons/passive_stats/dungeon_passive_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_1/forge/forge_card_drop_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_1/forge/forge_material_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_1/star_signs/star_sign_repo.py"]
+"fact lookup" = 2
+
+["hand rebuilds"."repos/world_2/killroy/skull_shop/killroy_skull_shop_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_3/bubba/bubba_fills_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_3/construction/basic_cog_repo.py"]
+"fact lookup" = 4
+
+["hand rebuilds"."repos/world_3/construction/boost_cog_tier_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_3/construction/construction_cog_boost_area_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_3/equinox/equinox_upgrade_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_3/worship/worship_enemy_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_4/breeding/breeding_upgrade_effect_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_4/breeding/shiny_pets/breeding_pet_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_4/cooking/cooking_mastery/cooking_mastery_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_4/laboratory/lab_board_repo.py"]
+"fact lookup" = 2
+
+["hand rebuilds"."repos/world_4/rift/rift_level_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_4/rift/skill_mastery/rift_skill_mastery_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_5/divinity/divinity_god_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_5/gaming/gaming_palette/gaming_palette_rule_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_5/gaming/gaming_shop_upgrade_repo.py"]
+"fact lookup" = 3
+
+["hand rebuilds"."repos/world_5/gaming/msa_bonus_facts.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_5/sailing/artifacts/sailing_artifact_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/compass/compass_upgrade_fill_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/farming/farming_crop_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/orblet_market/orblet_glorification_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_6/sneaking/beanstalk_food_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_6/sneaking/sneaking_mastery_scaling_facts.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/sneaking/sneaking_upgrade_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/tesseract/tesseract_rules_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_7/jelly_operation/jelly_cell_repo.py"]
+"fact lookup" = 4
+
+["hand rebuilds"."repos/world_7/legend_talents/legend_talent_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_7/luminous_menagerie/menagerie_jelly_repo.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."repos/world_7/minehead/minehead_rules_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/world_7/research/research_shape_repo.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."repos/world_7/spelunking/spelunking_auto_mode_repo.py"]
+"copied fields" = 1
+"fact lookup" = 2
+
+["hand rebuilds"."repos/world_7/the_clamworks/clamworks_scurge_upgrade_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."subjects/_core/editions.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/talents/talent_book_library/talent_book_library.py"]
+"unit scaling" = 3
+
+["hand rebuilds"."subjects/world_1/dungeons/dungeon.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_2/weekly_battles/weekly_battles.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_3/construction/construction.py"]
+"unit scaling" = 5
+
+["hand rebuilds"."subjects/world_3/trapping/trapping.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_4/cooking/cooking.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."subjects/world_4/laboratory/laboratory.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_5/divinity/divinity.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_5/gaming/gaming.py"]
+"unit scaling" = 4
+
+["hand rebuilds"."subjects/world_5/gaming/palette.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_6/royal_armory/fills.py"]
+"unit scaling" = 8
+
+["hand rebuilds"."subjects/world_6/sneaking/beanstalk.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/big_fish/big_fish.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/coral_reef/coral_reef.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/jelly_operator.py"]
+"unit scaling" = 2
+
+["hand rebuilds"."subjects/world_7/research.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/spelunking/auto.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/spelunking/rocks.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/sushi_station.py"]
+"unit scaling" = 5
+
+["hand rebuilds"."subjects/world_7/the_button/button.py"]
+"unit scaling" = 1
+
+["hand rebuilds"."subjects/world_7/the_clamworks/clamworks.py"]
+"unit scaling" = 3
+
+["hand rebuilds"."models/general/maps/area_feature.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/general/maps/area_features/area_node_repo.py"]
+"copied fields" = 1
+
+["hand rebuilds"."repos/general/maps/map_station_repo.py"]
+"fact lookup" = 1
+
+["hand rebuilds"."repos/world_6/summoning/summoning_stone_repo.py"]
+"fact lookup" = 1

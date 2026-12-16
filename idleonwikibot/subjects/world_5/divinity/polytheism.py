@@ -27,7 +27,7 @@ class PolytheismCalculator(Shown[Polytheism]):
     talent: str
 
     @classmethod
-    def of(cls, one: Polytheism, source: Source) -> Self:
+    def of(cls, one: Polytheism, source: Source, **given: object) -> Self:
         level, bonus = " ".join((one.name, "level")), " ".join((one.name, "bonus %"))
         by_level = curve_formula(one.bonus)
         return cls(

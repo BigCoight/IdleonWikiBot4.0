@@ -19,7 +19,7 @@ def test_every_repository_has_an_entry_with_its_source_stamp() -> None:
 def test_bonus_finds_the_stat_bonus_repository_first() -> None:
     found = catalogue.search("bonus")
     assert found[0].name == "StatBonusRepo"
-    assert "subjects/all_systems/bonuses.py" in found[0].wiki
+    assert "core/wiki/max_levels.py" in found[0].wiki
 
 
 def test_a_search_reads_descriptions_after_names() -> None:

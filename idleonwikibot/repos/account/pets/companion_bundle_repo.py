@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import TextsByKey, whole_of
 from idleonwikibot.models.account.pets.companion_bundle import CompanionBundle
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class CompanionBundleRepo(Repository[CompanionBundle]):
@@ -20,7 +20,7 @@ class CompanionBundleRepo(Repository[CompanionBundle]):
 
     # A build from before this screen existed ships neither section, and a companion with no way to be
     # come by is the truthful answer for it.
-    bundles = OptionalValue(TextsByKey, "PetIDtoBundle")
+    bundles = Section(TextsByKey, "PetIDtoBundle", one=True, optional=True)
     place = Place("Pets")
 
     def build(self) -> None:

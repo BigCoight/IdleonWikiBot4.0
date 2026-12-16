@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from idleonwikibot.models.enemies.monster import Monster
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection, Reads
+from idleonwikibot.repos._core.declared_sections import Reads
 from idleonwikibot.repos._core.membership import Membership
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import rando_list_names
 
 #: The `RANDOlist` entry naming the monsters drawn with a boss health bar.
@@ -34,7 +35,11 @@ class MonsterRepo(Repository[Monster]):
     #: Each definition keyed by its registration name. ``boss_hp_bar`` is not in a definition: it is joined from
     #: `boss_bars`, the list's answer for the row's key put into the row before it is validated: `True` where
     #: the list names the monster, `False` where it does not, `None` on a build without the list.
-    definitions = KeyedSection(
-        Monster, "scripts.MonsterDefinitions", position="internal_name", joined={"boss_hp_bar": boss_bars}
-    )
+    definitions = Section(
+        Monster, "scripts.MonsterDefinitions", position="internal_name", joined={"boss_hp_bar": boss_bars}, keyed=True)
     place = Place("Enemies")
+
+    def name_of(self, key: str) -> str:
+        """A monster's name as it reads, or its key where none is defined."""
+        one = self.get(key)
+        return str(one.name) if one is not None else key

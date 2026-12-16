@@ -13,6 +13,7 @@ from idleonwikibot.facts.world_2.alchemy.liquid_shop_book_levels import (
 from idleonwikibot.models._core.plain_values import Plain, Record
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.models._core.source_named_by import SourceNamedBy
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.talents.talent_book_library.talent_book import (
     TalentBook,
     book_level,
@@ -177,7 +178,7 @@ class TalentBookCodeBooks:
         fact = self.fact(LIQUID_SHOP_BOOK_LEVELS)
         if fact is None:
             return []
-        climb, top = fact.climb_chance / 100, fact.top_chance / 100
+        climb, top = Percent.to_fraction(fact.climb_chance), Percent.to_fraction(fact.top_chance)
         dream = fact.dream + 1
 
         def book(reference: str, low: int, high: int, chance: float | None = None) -> TalentBook:

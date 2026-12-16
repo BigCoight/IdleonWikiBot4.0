@@ -25,29 +25,22 @@ from idleonwikibot.core.wiki.rule_formula import CostRead, RuleRefused, reads, r
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts._core.rules import GameRule
-from idleonwikibot.facts.world_2.arcade.arcade_cost_rule import ARCADE_COST
 from idleonwikibot.paths import SECTIONS_ROOT
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world_2.arcade.arcade_page_views import ArcadeShopBonusView
-from idleonwikibot.subjects.account.minigames import minigames
-from idleonwikibot.subjects.account.upgrade_vault import upgrade_vault
 from idleonwikibot.subjects.world_1.dungeons import dungeon_items
 from idleonwikibot.subjects.world_1.orion import orion
-from idleonwikibot.subjects.world_2.arcade import arcade
 from idleonwikibot.subjects.world_2.poppy import poppy
 from idleonwikibot.subjects.world_3.atom_collider import atom_collider
 from idleonwikibot.subjects.world_3.bubba import bubba
 from idleonwikibot.subjects.world_4.breeding import breeding_tables
-from idleonwikibot.subjects.world_5.the_caverns import camp, workshop
+from idleonwikibot.subjects.world_6 import grimoire, tesseract
 from idleonwikibot.subjects.world_6.compass import windwalker
 from idleonwikibot.subjects.world_6.farming import farming
-from idleonwikibot.subjects.world_6.grimoire import grimoire
 from idleonwikibot.subjects.world_6.royal_armory import royal_armory
 from idleonwikibot.subjects.world_6.sneaking import sneaking
-from idleonwikibot.subjects.world_6.tesseract import tesseract
+from idleonwikibot.subjects.world_7 import sushi_station
 from idleonwikibot.subjects.world_7.minehead import minehead
 from idleonwikibot.subjects.world_7.spelunking import shop
-from idleonwikibot.subjects.world_7.sushi_station import sushi_station
 
 
 def rule(expression: str, inputs: tuple[str, ...] = ("t",), statements: tuple[str, ...] = ()) -> GameRule:
@@ -110,8 +103,9 @@ def test_locals_computed_from_the_level_are_written_in() -> None:
 
 
 def test_an_unbound_term_is_refused() -> None:
+    unheard = rule('k._customBlock_Unheard("X")+c.asNumber(a.engine.getGameAttribute("ArcadeUpg")[0|t])')
     with pytest.raises(RuleRefused):
-        rule_cost(STEPPED, [0], LEVEL, {})
+        rule_cost(unheard, [0], LEVEL, {})
 
 
 def test_a_rule_naming_its_choice_gives_the_name() -> None:
@@ -127,7 +121,7 @@ def test_exact_levels_names_the_levels_a_rule_treats_on_its_own() -> None:
 
 
 def test_a_read_refuses_its_page_when_the_rule_is_missing() -> None:
-    read = CostRead(ARCADE_COST, "ArcadeCost", LEVEL)
+    read = CostRead(sushi_station.COST.fact, sushi_station.COST.key, sushi_station.COST.level)
     with pytest.raises(FactMissing):
         read.cost(None, [0])
     assert read in reads()
@@ -158,15 +152,10 @@ def _levels(row: dict[str, Any], levels: str | int) -> int:
 
 
 PAGES = (
-    CostPage(arcade.ARCADE_COST_READ, lambda source: [
-        {"costFormula": arcade.ArcadeBonusRow.of(one, source).cost_formula, "costToMax": one.cost_to_max,
-         "maxLevel": one.max_level} for one in source.repo(ArcadeShopBonusView).as_list],
-             "costFormula", "costToMax", "maxLevel"),
     CostPage(dungeon_items.COST, dungeon_items._items, "costFormula", None, "maxLevel"),
     CostPage(bubba.COST, lambda source: bubba.Bubba(source, "").upgrade_rows(), "cost_formula", None, "max_level"),
     CostPage(minehead.COST, lambda source: minehead.Minehead(source, "").upgrade_rows(), "cost_formula", None,
              "cost_max"),
-    CostPage(camp.MEASUREMENT_COST_READ, camp.measurement_rows, "costFormula", None, UNCAPPED),
     CostPage(sushi_station.COST, sushi_station.sushi_upgrade_rows, "costFormula", "costToMax", "maxLevel"),
     CostPage(grimoire.COST, grimoire._upgrades, "costFormula", None, "maxLevel"),
     CostPage(tesseract.COST, tesseract._upgrades, "costFormula", None, "maxLevel"),
@@ -175,21 +164,13 @@ PAGES = (
     CostPage(poppy.TAR_PIT, lambda source: poppy.Poppy(source, "").upgrade_rows(), "cost_formula", None, UNCAPPED),
     CostPage(royal_armory.COST, royal_armory.royal_armory_rows, "costFormula", "costToMax", "maxLevel"),
     CostPage(shop.COST, shop.spelunking_upgrade_rows, "costFormula", None, UNCAPPED),
-    CostPage(minigames.COSTS["Hoops"], lambda source: minigames.Minigames(source, "").hoops_rows(), "cost_formula",
-             None, UNCAPPED),
     CostPage(atom_collider.COST, atom_collider._atoms, "costFormula", None, UNCAPPED),
     CostPage(farming.MARKET_COST, lambda source: farming._payload(source, "")["markets"], "costFormula", None,
              "maxLevel"),
     CostPage(breeding_tables.COST, breeding_tables.upgrades, "dnaCostFormula", "dna", "max"),
     CostPage(sneaking.COST, lambda source: sneaking._payload(source, "")["upgrades"], "costFormula", None, UNCAPPED),
-    CostPage(workshop.FOUNTAIN_COST, lambda source: [one for water in workshop.fountain_rows(source) for one in water],
-             "costFormula", None, UNCAPPED),
-    CostPage(workshop.COVE_COST, workshop.cove_rows, "costFormula", None, UNCAPPED),
     CostPage(windwalker.COMPASS, lambda source: windwalker._lists(source)["compass"], "costFormula", "costToMax",
              "maxLevel"),
-    CostPage(minigames.COSTS["Darts"], lambda source: minigames.Minigames(source, "").darts_rows(), "cost_formula",
-             None, UNCAPPED),
-    CostPage(upgrade_vault.GLIMBO_COST_READ, upgrade_vault._glimbo, "cost_formula", None, UNCAPPED),
 )
 
 

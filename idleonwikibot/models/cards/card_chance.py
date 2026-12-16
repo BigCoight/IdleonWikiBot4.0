@@ -20,5 +20,9 @@ class CardChance(Model):
     #: The source's reference, as the item's sources list keys it; empty for the card's own monster.
     source: str = ""
 
+    class Meta:
+        #: The source a card list names beside the chance.
+        show = ("source",)
+
     def render(self) -> str:
         return f"{self.chance} ({self.kind} {self.source})" if self.kind else f"{self.chance}"

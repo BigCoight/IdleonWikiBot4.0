@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -24,3 +25,7 @@ class RiftConstructMastery(Model):
 
     def render(self) -> str:
         return f"{self.level_required}: {self.bonus}"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A line by the total level it is granted at."""
+        return BonusFace(name=str(self.level_required), text=text)

@@ -8,8 +8,9 @@ from idleonwikibot.models.plumbing.server.server_documents import TournamentRead
 from idleonwikibot.models.plumbing.server.tournament_shop_item import TournamentShopItem
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value, rows_of
+from idleonwikibot.repos._core.declared_sections import rows_of
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos._core.version import Version
 
 #: The section the server pass writes the tournament document as.
@@ -50,7 +51,7 @@ class TournamentShopItemRepo(Repository[TournamentShopItem]):
     """
 
     sections = ("CompanionDB",)
-    reading = Value(TournamentReading, TOURNAMENT)
+    reading = Section(TournamentReading, TOURNAMENT, one=True)
     place = Place("Server")
 
     def build(self) -> None:

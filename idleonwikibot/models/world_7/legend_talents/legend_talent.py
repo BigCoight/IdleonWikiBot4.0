@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, MaybeNumeric
 
 
-class LegendTalent(BonusCurved):
+class LegendTalent(BonusCurved, WordsInDescription):
     """One row of the game's LegendTalents data."""
 
     name: DisplayText = column(0)

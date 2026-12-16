@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column, held
@@ -9,7 +10,19 @@ from idleonwikibot.models._core.columns import column as at
 from idleonwikibot.models._core.common.component import Component
 from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.term_row import TermRead
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+
+
+class BubbleReading(StrEnum):
+    """How a stat formula's term reads the alchemy rows: a cauldron's bubbles, or the vials."""
+
+    BUBBLES = "bubbles"
+    VIALS = "vials"
+
+
+#: The cauldron the game files its vials under.
+VIALS = "Vials"
 
 
 class AlchemyBubble(BonusCurved):
@@ -75,8 +88,18 @@ class AlchemyBubble(BonusCurved):
         title = "name"
         hide = ("bonus_key", "index")
 
+    def row_label(self) -> str:
+        """The cauldron that brews it: two bubbles of one name are told apart by it."""
+        return self.cauldron
+
     def render(self) -> str:
         return str(self.name)
 
     #: The bubble's scaling.
     scaled_by: ClassVar[str] = "scaling"
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The row by its bonus key, as a bubble or as a vial: the other's rows do not count."""
+        if (BubbleReading(reading) is BubbleReading.VIALS) != (self.cauldron == VIALS):
+            return None
+        return TermRead(keys=[(self.bonus_key, None)], words=[str(self.description)])

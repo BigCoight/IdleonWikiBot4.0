@@ -2,17 +2,17 @@
 
 from __future__ import annotations
 
-from idleonwikibot.core.bonuses.terms import code_terms, rule_code
+from idleonwikibot.core.bonuses.terms import code_terms
+from idleonwikibot.core.extract.rule_expressions import function_body
 from idleonwikibot.facts.world_5.the_caverns.fountain.fountain_rules import FOUNTAIN_RULES
 from idleonwikibot.models._core.rule_price import RULE_NAMED
-from idleonwikibot.models.world_5.the_caverns.fountain.fountain_bar import (
-    FountainBar,
-    FountainBarFill,
-)
+from idleonwikibot.models.world_5.the_caverns.fountain.fountain_bar import FountainBar
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos._core.declared import Valued, ValuedRepo
+from idleonwikibot.repos._core.bound_rules import ValuedRepo
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo import StatBonusRepo
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo import (
     FountainUpgradeRepo,
@@ -42,18 +42,15 @@ class FountainBarRepo(Repository[FountainBar]):
         rule = self.rule(FOUNTAIN_RULES, "FountainBar_DoWeHave")
         if rule is None:
             return
-        record: dict[str, object] = {"statements": list(rule.statements), "expression": rule.expression}
-        code = rule_code(record)
         speed = self.stats.by_key.get(SPEED)
         grants = [] if speed is None else speed.grants
         bar, before = 0, None
-        while (terms := code_terms(code, (("t", float(bar)),))) != before:
+        while (terms := code_terms(function_body(rule.statements, rule.expression), (("t", float(bar)),))) != before:
             adds = [term.args[1:] for term in terms if (term.name, *term.args[:1]) == UPGRADE_TOTAL]
-            upgrade = self.upgrades.by_key.get(":".join(f"{one}" for one in adds[0])) if adds else None
-            if upgrade is not None:
+            upgrade = ":".join(f"{one}" for one in adds[0]) if adds else None
+            if upgrade is not None and upgrade in self.upgrades.by_key:
                 read = {f"{term}" for term in self.stats.formulas.terms(SPEED, (("t", float(bar)),))}
-                self.add(f"{bar}", FountainBar(bar=bar, water=upgrade.group, index=upgrade.index, name=upgrade.name,
-                                               sources=[one for one in grants if one.term in read]))
+                self.add(f"{bar}", FountainBar(bar=bar, upgrade=upgrade, sources=[one for one in grants if one.term in read]))
             bar, before = bar + 1, terms
 
 
@@ -61,17 +58,25 @@ class FountainBarNeedsRepo(ValuedRepo):
     """`FountainBar_REQ(bar)`: what a bar needs to fill."""
 
     place = Place("The Caverns", "Fountain")
-    valued = Valued(FOUNTAIN_RULES, "FountainBar_REQ", over=FountainBarRepo, terms=(("t", "bar"),))
+    declared = Rule(FOUNTAIN_RULES, "FountainBar_REQ", over=FountainBarRepo, terms=(("t", "bar"),), mode=Mode.VALUED)
 
 
 class FountainBarSpeedRepo(ValuedRepo):
     """`FountainBar_Speed(bar)`: what a bar fills by each second, on a fresh account."""
 
     place = Place("The Caverns", "Fountain")
-    valued = Valued(FOUNTAIN_RULES, "FountainBar_Speed", over=FountainBarRepo, terms=(("t", "bar"),))
+    declared = Rule(FOUNTAIN_RULES, "FountainBar_Speed", over=FountainBarRepo, terms=(("t", "bar"),), mode=Mode.VALUED)
 
 
-class FountainBarFills(Combined[FountainBarFill]):
+class FountainBarFillsRow(FountainBar):
+    """A Fountain bar with what it needs to fill (`FountainBar_REQ`) and its fill per second on a fresh account
+    (`FountainBar_Speed`): the screen adds the speed to the bar each second, a fifth each 200 ms."""
+
+    needs: float | None = None
+    per_second: float | None = None
+
+
+class FountainBarFills(Combined[FountainBarFillsRow]):
     """Each upgrade-added Fountain bar with what it needs and fills by."""
 
     primary = FountainBarRepo

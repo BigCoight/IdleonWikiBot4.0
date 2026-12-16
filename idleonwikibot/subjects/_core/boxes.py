@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.numbers import whole_or_float
 from idleonwikibot.core.wiki.source import Source
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.models.events.event_box_table import (
     BoxAmount,
     BoxCounts,

@@ -2,8 +2,25 @@
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count
+
+
+@dataclass(frozen=True, slots=True)
+class BonusKey:
+    """One bonus: a row, the effect of it a formula reads (``slot``), and the game's words for that effect."""
+
+    repository: str
+    key: str
+    slot: int | None
+    text: str
+
+    @property
+    def listed(self) -> str:
+        """The bonus's key in the bonus index: its row, the slot the grant reads and the game's words."""
+        return " | ".join((self.repository, self.key, "" if self.slot is None else str(self.slot), self.text))
 
 
 class StatBonusGrant(Model):
@@ -30,6 +47,9 @@ class StatBonusGrant(Model):
     term: str
     #: The game's words for the effect, marks and all; "" where the row has none.
     text: str = ""
+    #: The game's words for the key the term reads through another table (an ``IDforETCbonus`` row's);
+    #: "" where it reads through none.
+    term_words: str = ""
     #: The term sits inside a ``1 + (…)/100`` factor of the formula: it scales
     #: the stat by a percentage instead of adding to it (``% AGI`` against
     #: ``Base AGI``). Read from the formula's arithmetic, never from the text.
@@ -61,6 +81,11 @@ class StatBonusGrant(Model):
     #: The number the formula multiplies the term by where it reads it: 0.4 for
     #: ``.4 * VaultUpgBonus(10)``. 1 where none, or where its places differ.
     scale: float = 1.0
+
+    @property
+    def bonus(self) -> BonusKey:
+        """The bonus the grant reads."""
+        return BonusKey(self.repository, self.key, self.slot, self.text)
     #: The stat this row's amount is part of the equipment total of (``STR``):
     #: the row carries the stat as a field, and the game sums that field over
     #: what the character wears; "" for any other grant.
@@ -80,6 +105,38 @@ class StatBonusGrant(Model):
 
     def render(self) -> str:
         return f"{self.name} ({self.repository})"
+
+    def through(self, via: str, argument: str, inside: bool, where: str, target: str) -> StatBonusGrant:
+        """The grant as a stat reads it through the unnamed rule ``via`` of its formula (with ``argument``):
+        a percentage where either reads it inside one, in ``where`` and against ``target`` where the
+        stat says, else where the rule does."""
+        changed: dict[str, object] = {"via": via, "via_argument": argument, "percent": self.percent or inside,
+                                       "where": where or self.where, "target": target or self.target}
+        return self.model_copy(update=changed)
+
+    def placed(self, where: str, target: str, stacks: list[str], group: str, divides: bool,
+               scale: float = 1.0) -> StatBonusGrant:
+        """The grant where its term counts, the monsters it counts against, how it stacks there, and the number
+        the formula multiplies it by."""
+        changed: dict[str, object] = {"where": where, "target": target, "stacks": stacks, "group": group,
+                                       "divides": divides, "scale": scale}
+        return self.model_copy(update=changed)
+
+    def stored_in(self, into: str) -> StatBonusGrant:
+        """The grant as a value the rule stores into ``into`` rather than returns."""
+        changed: dict[str, object] = {"into": into, "stacks": ["stored"]}
+        return self.model_copy(update=changed)
+
+    def named_into(self, name: str) -> StatBonusGrant:
+        """The grant with the game's name for what its ``into`` names."""
+        changed: dict[str, object] = {"into_name": name}
+        return self.model_copy(update=changed)
+
+    def stored_index(self, store: str) -> str | None:
+        """The index the grant stores into within ``store`` (``SkillLevelsMAX[10]`` gives ``10``); None for
+        another store's."""
+        prefix = f"{store}["
+        return self.into[len(prefix):-1] if self.into.startswith(prefix) and self.into.endswith("]") else None
 
 
 class StatBonusTerm(Model):

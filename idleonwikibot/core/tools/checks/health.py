@@ -25,7 +25,7 @@ from idleonwikibot.core.tools.checks import (
     shortcuts,
 )
 from idleonwikibot.core.tools.checks import known_failures as known_failures_list
-from idleonwikibot.core.tools.move_places.plan import READER
+from idleonwikibot.core.tools.move_places.plan import READER, one_module_folders
 from idleonwikibot.paths import PACKAGE_ROOT, REPO_ROOT
 
 RATCHETS = Path(__file__).with_name("ratchets.toml")
@@ -156,6 +156,7 @@ def held_rows() -> list[Row]:
     out = [
         Row(f"functions over {function_limit} lines", long_functions(function_limit), held["long_functions"]),
         Row("pending constants", pending_constants(), held["pending_constants"]),
+        Row("folders holding one module", len(one_module_folders()), held["one_module_folders"]),
         Row("ported formulas", ported_formulas(), held["ported_formulas"]),
         Row("hand-written fact readers", hand_readers(), held["hand_readers"]),
         Row("known failures on main", known_failures(), held["known_failures"]),

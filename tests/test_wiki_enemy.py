@@ -11,13 +11,13 @@ import pytest
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.enemies.enemy import enemy_data
-from idleonwikibot.subjects.items.item_source import item_source_data
+from idleonwikibot.subjects.enemies.enemy import Enemy
+from idleonwikibot.subjects.items.item_source import ItemSource
 
 
 @pytest.fixture(scope="module")
 def page(cut: Callable[..., Version]) -> dict[str, Any]:
-    built = enemy_data(Source.for_version(build := cut()), build.version)
+    built = Enemy(Source.for_version(build := cut()), build.version).page()
     assert built.title == "Module:Enemy/data.json"
     loaded: dict[str, Any] = json.loads(built.text)
     return loaded
@@ -93,7 +93,7 @@ def test_class_drops_follow_the_game_s_rules(page: dict[str, Any]) -> None:
 
 
 def test_an_item_source_says_what_it_waits_on(cut: Callable[..., Version]) -> None:
-    rows = json.loads(item_source_data(Source.for_version(build := cut()), build.version).text)["sources"]
+    rows = json.loads(ItemSource(Source.for_version(build := cut()), build.version).page().text)["sources"]
 
     def said(item: str, source: str) -> str:
         return str(next(one.get("condition", "") for one in rows if one["item"] == item and one.get("name") == source))

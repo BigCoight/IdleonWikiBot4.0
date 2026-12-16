@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from idleonwikibot.models._core.stepped_draw import SteppedDraw
 from idleonwikibot.models._core.types import Count, Numeric
 from idleonwikibot.models.account.guild_bonuses.roll_outcome import RollOutcome
 
@@ -22,6 +23,8 @@ class ItemUseOutcome(RollOutcome):
     times_low: Numeric | None = None
     times_high: Numeric | None = None
     times_computed: str | None = None
+    #: Where the quantity is stepped by a power of a uniform draw, its four numbers.
+    quantity_stepped: SteppedDraw | None = None
     #: Where the item given is one picked at random from a `RANDOlist` entry,
     #: that entry's items: `item_computed` names the entry, this lists it.
     item_pool: list[str] = []

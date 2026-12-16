@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.account.pets.companion_pool import BANDS, CompanionPool
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: What separates one pulled pool from the next inside the single string the
 #: game writes them all into.

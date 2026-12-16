@@ -11,9 +11,9 @@ from idleonwikibot.models._core.plain_values import (
 )
 from idleonwikibot.models.world_6.summoning.summoning_battle import SummoningBattle
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The `SummonEnemies` sub-lists holding one value per opponent.
 ENEMY_ID, PICTURE_X_OFFSET, PICTURE_Y_OFFSET, _UNIT_LIST_VALUE, NAME, WIN_BONUS = (

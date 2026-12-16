@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class RoyalStatue(BonusCurved):
+class RoyalStatue(BonusCurved, WordsInDescription, KeyedByIndex):
     """A Royal Statue of the Armory: what it boosts, how its bonus grows, and what it takes.
 
     Read from entries 40, 41, 42 of the ragged ``Research`` list, in step, with

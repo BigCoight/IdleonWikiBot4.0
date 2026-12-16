@@ -54,7 +54,7 @@ from idleonwikibot.models._core.columns import (
     CURVE_KEY,
     LATE_KEY,
 )
-from idleonwikibot.models._core.field_reads import dumped, field_value
+from idleonwikibot.models._core.field_reads import RecordParts, dumped, field_value
 from idleonwikibot.models._core.model_options import META_KEYS as OPTION_KEYS
 from idleonwikibot.models._core.model_options import Options, options_of
 
@@ -281,10 +281,11 @@ class Model(BaseModel):
         return cls.model_validate(values)
 
     @classmethod
-    def from_record(cls, record: BaseModel) -> Self:
+    def from_record(cls, record: BaseModel, /, **given: object) -> Self:
         """Build from a code fact's record model (``facts/``), or a part of one, read by field
-        name as ``from_attributes`` reads an object: the record's fields this model declares."""
-        return cls.model_validate(record)
+        name as ``from_attributes`` reads an object: the record's fields this model declares, and
+        ``given`` for those the record does not hold (a glyph's font, from the font holding it)."""
+        return cls.model_validate(RecordParts(record, given) if given else record)
 
     @classmethod
     def from_record_or_none(cls, record: BaseModel | None) -> Self | None:

@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
-from idleonwikibot.models._core.types import Count, Numeric
+from idleonwikibot.models._core.common.scaling import Scaling
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models.world_4.tome_epilogue.tome_epilogue_bonus import (
+    TomeEpilogueBonus,
+)
 
 
 class TomeBonusRule(Model):
@@ -27,6 +31,8 @@ class TomeBonusRule(Model):
     bubble: str | None = None
     #: The bonus the Tome screen draws this one beside, as its multiplier.
     beside: Count | None = None
+    #: The label the screen draws it with (`TomeBonusRepo`): its own, or that of the bonus it sits beside.
+    label: Count = 0
 
     class Meta:
         hide = ("slot",)
@@ -51,3 +57,22 @@ class TomeRules(Model):
 
     def render(self) -> str:
         return f"{len(self.bonuses)} bonuses"
+
+
+class TomeBubble(Model):
+    """An Alchemy bubble a Tome bonus is, or whose text counts Tome Completion Points: its place, text and curve."""
+
+    name: DisplayText
+    cauldron: str
+    #: Its number in its cauldron, from 1.
+    number: Count
+    text: DisplayText
+    scaling: Scaling
+
+
+class TomeEpilogueRow(TomeEpilogueBonus):
+    """An epilogue bonus with the epilogue's shared shape (`TomeEpilogueShape`)."""
+
+    step: Numeric
+    power: Numeric
+    half: Numeric

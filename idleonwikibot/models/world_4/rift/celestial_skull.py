@@ -21,14 +21,6 @@ class CelestialSkull(Model):
         return f"skull {self.number}: {self.monster}"
 
 
-class CelestialSkullTasks(CelestialSkull):
-    """A skull with its tasks' numbers: the Deathnote kills, the Crystal Skulls to find, and one
-    in how many a Crystal Skull drops at no Drop Rarity bonus."""
-
-    kills: float | None = None
-    crystal_skulls: float | None = None
-    drop_odds: float | None = None
-
 
 class CelestialSkullFormulas(Model):
     """The skull rules, each written in the skulls claimed so far (the page's ``skullsClaimed``)."""

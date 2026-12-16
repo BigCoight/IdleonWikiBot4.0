@@ -183,13 +183,13 @@ class Minehead(Subject):
         for at, (_key, one) in enumerate(source.repo(MineheadUpgradeRepo).items()):
             found = _dollar(fills.get(at))
             words, unit = found.get("dollarWords"), found.get("dollarUnit") or ""
-            dollar = "curve" if "dollarCurve" in found else "words" if words else None
             # A most past 998 is no limit a player reaches: no To Max line.
             out.append({
                 "name": spaced(one.name), "max_level": one.max_level,
                 "text": found.get("text", spaced(one.description)),
                 "curve": curve("add", per=float(one.bonus_per_level)),
-                "dollar": dollar, "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
+                "dollar": "curve" if "dollarCurve" in found else "words" if words else None,
+                "dollar_curve": found.get("dollarCurve"), "dollar_unit": found.get("dollarUnit"),
                 "dollar_note": found.get("dollarNote"),
                 "dollar_words": f"{words[1]}{unit} → {words[-1]}{unit}" if words else None,
                 # The next level's price by level, and the first level's, shown until a level is typed.

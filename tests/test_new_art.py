@@ -8,9 +8,7 @@ from pathlib import Path
 
 from idleonwikibot.core.wiki import new_art
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.core.wiki.picture_index import PictureIndex, Rule
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.wiki_file_list import WikiFiles
 from idleonwikibot.models.overrides.wiki.row_pictures import (
     ArtPart,
     NewArt,
@@ -21,6 +19,7 @@ from idleonwikibot.models.plumbing.assets.asset_kind import AssetKind, NamedBy
 from idleonwikibot.repos._core.overrides.files import override_file
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.plumbing.assets.asset_repo import AssetRepo
+from idleonwikibot.views.picture_index import PictureIndex, Rule, WikiFiles
 
 
 def asset(name: str, display: str | None = None, by: NamedBy = NamedBy.Unnamed) -> Asset:

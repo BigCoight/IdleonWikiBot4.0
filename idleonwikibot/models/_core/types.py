@@ -23,6 +23,8 @@ from pydantic import (
 )
 from pydantic_core import core_schema
 
+from idleonwikibot.models._core.units import Percent
+
 
 def despace(text: str) -> str:
     """Turn ``Quick_Ref_Access`` into ``Quick Ref Access``.
@@ -61,6 +63,14 @@ def _numeric(value: object) -> object:
     return value
 
 
+def _percent_as_fraction(value: object) -> object:
+    """A percent the game ships (``5``) as the fraction it is (``0.05``); anything not a number as it came."""
+    number = _numeric(value)
+    if isinstance(number, int | float) and not isinstance(number, bool):
+        return Percent.to_fraction(number)
+    return number
+
+
 def _flag(value: object) -> object:
     """The game writes booleans as ``"0"``/``"1"``.
 
@@ -95,6 +105,7 @@ BLANK_WORDS = frozenset(
         "filler",
         "blank",
         "none",
+        "no",
         "null",
         "n/a",
         "na",
@@ -116,6 +127,13 @@ def _maybe_numeric(value: object) -> object:
     if isinstance(value, str) and value.strip().lower() in BLANK_WORDS:
         return None
     return _numeric(value)
+
+
+def _maybe_text(value: object) -> object:
+    """A text field's blank word (``no``, ``filler``) as nothing; any other text as it ships."""
+    if isinstance(value, str) and value.strip().lower() in BLANK_WORDS:
+        return None
+    return value
 
 
 #: The largest magnitude a float carries every integer up to. Past it the
@@ -148,6 +166,12 @@ def writes_as_integer(value: object) -> bool:
 def _plain_number(value: float) -> float | int:
     """Serialise 1000.0 as 1000 so versions do not diff over formatting."""
     return int(value) if writes_as_integer(value) else value
+
+
+def whole_or_float(value: object) -> int | float:
+    """A number as an int where it is whole, else as the float it is."""
+    number = float(value)  # type: ignore[arg-type]
+    return int(number) if number.is_integer() else number
 
 
 def titlecase(text: str) -> str:
@@ -223,6 +247,11 @@ def spaced(text: object, joined: bool = False) -> str:
     return " ".join(raw.replace("|", " ").split()) if joined else raw
 
 
+def spaced_words(text: object) -> list[str]:
+    """The game's ``|``-separated words (one per level of a task or a purchase), each :func:`spaced`."""
+    return spaced(text).split("|")
+
+
 class TwoForms:
     """Marks a field as carrying both forms of the game's text.
 
@@ -240,7 +269,12 @@ class TwoForms:
 #: Annotated as ``str`` and validated into a :class:`GameText`, so a caller
 #: assigns and compares it as the string it is while the raw form stays
 #: reachable to whatever needs it.
-DisplayText = Annotated[str, AfterValidator(GameText), TwoForms()]
+def _as_shipped(value: object) -> object:
+    """A :class:`GameText` as the text it shipped as, so a field it is handed again keeps its raw form."""
+    return value.raw if isinstance(value, GameText) else value
+
+
+DisplayText = Annotated[str, BeforeValidator(_as_shipped), AfterValidator(GameText), TwoForms()]
 
 #: A short category label, title-cased. For labels, never for prose.
 TitleText = Annotated[str, BeforeValidator(_titlecase)]
@@ -258,6 +292,9 @@ TitleText = Annotated[str, BeforeValidator(_titlecase)]
 #: is stated on the repository -- see :mod:`repos.names` for why guessing is not
 #: an option.
 ShippedName = DisplayText | None
+
+#: Game text where the game may write a blank word instead (a Gambit bonus's ``no`` note): nothing there.
+MaybeText = Annotated[DisplayText | None, BeforeValidator(_maybe_text)]
 
 #: A number the game may have written as a string.
 Numeric = Annotated[
@@ -278,7 +315,7 @@ Flag = Annotated[bool, BeforeValidator(_flag)]
 #: says which of the two it is. The fraction is the form that composes.
 Fraction = Annotated[
     float,
-    BeforeValidator(lambda one: _numeric(one) / 100),
+    BeforeValidator(_percent_as_fraction),
     PlainSerializer(_plain_number, return_type=float),
 ]
 
@@ -298,23 +335,40 @@ __all__ = [
     "GameText",
     "TwoForms",
     "MaybeNumeric",
+    "MaybeText",
     "Numeric",
     "TitleText",
     "despace",
     "spaced",
+    "spaced_words",
     "writes_as_integer",
     "titlecase",
 ]
 
 
-class ItemId(str):
-    """An item's id as the game writes it (``ArcBallOmega``). A page publishes the item's name in
-    its place, read through the item data, so no layer below the page spells an item's name."""
+class GameId(str):
+    """An id as the game writes it, validated as text and kept as its own type, so the page's writer
+    knows what it names."""
 
     @classmethod
     def __get_pydantic_core_schema__(cls, source: type[object], handler: GetCoreSchemaHandler) -> core_schema.CoreSchema:
         return core_schema.no_info_after_validator_function(cls, core_schema.str_schema())
 
+
+class ItemId(GameId):
+    """An item's id as the game writes it (``ArcBallOmega``). A page publishes the item's name in
+    its place, read through the item data, so no layer below the page spells an item's name."""
+
+
+
+class MonsterId(GameId):
+    """A monster's id as the game writes it (``babaMummy``): a companion, a boss. A page publishes the
+    monster's name in its place, so no layer below the page spells a monster's name."""
+
+
+class QuestKey(str):
+    """A quest's key, ``<NPC>: <quest>``, the NPC by its spaced game name. A page publishes it with the NPC
+    named by the title of its page."""
 
 #: A probability already written as a fraction, 0 to 1: a draw's chance, an item's share of one.
 Chance = Annotated[float, Field(ge=0, le=1)]

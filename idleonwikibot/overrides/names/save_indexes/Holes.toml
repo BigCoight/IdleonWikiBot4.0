@@ -309,3 +309,19 @@ name = "Amplifier levels"
 verdict = "proposed"
 source = "rule"
 evidence = "`Holes.AmpMulti`: `(11 * Holes[12][0] + (9 * Holes[12][1] + ... + 7 * Holes[12][7])) / 100 + 1`: each amplifier's level, times its score per level; `AmpDebuff` reads `Holes[12][t]` as amplifier `t`'s level."
+
+[[entry]]
+container = "Holes"
+index = 31
+name = "Fountain upgrade levels"
+verdict = "confirmed"
+source = "rule"
+evidence = "`Cost_FountainUPG` prices an upgrade by its level at `Holes[31][t][i]`, group `t` and upgrade `i` (the caverns_shop_cost_rules fact's page input)."
+
+[[entry]]
+container = "Holes"
+index = 32
+name = "Fountain upgrade marbles"
+verdict = "confirmed"
+source = "rule"
+evidence = "`Fountain_MarbleBon` multiplies upgrade `i` of group `t` by `1.5 + 0.5 * Holes[32][t][i]` where that is past 0 (the rule_calls fact's stored branch)."

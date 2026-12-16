@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, number_of
 from idleonwikibot.models.world_3.bubba.bubba_gift import BubbaGift
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entries of `Spelunky` holding the gifts, in step. The game's own logic
 #: annotates the third `GiftPassiveBonus`.
@@ -23,9 +23,9 @@ class BubbaGiftRepo(Repository[BubbaGift]):
     """
 
     sections = ("Spelunky",)
-    names = OptionalValue(Texts, "Spelunky", entry=NAMES)
-    descriptions = OptionalValue(Texts, "Spelunky", entry=DESCRIPTIONS)
-    bonuses = OptionalValue(Texts, "Spelunky", entry=BONUSES)
+    names = Section(Texts, "Spelunky", entry=NAMES, one=True, optional=True)
+    descriptions = Section(Texts, "Spelunky", entry=DESCRIPTIONS, one=True, optional=True)
+    bonuses = Section(Texts, "Spelunky", entry=BONUSES, one=True, optional=True)
     place = Place("Bubba")
 
     def build(self) -> None:

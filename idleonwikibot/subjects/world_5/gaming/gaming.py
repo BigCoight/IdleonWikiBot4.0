@@ -125,7 +125,6 @@ SHOP_CURRENCY = {"acorn": " Acorns", "rat": " King Tokens"}
 
 
 def import_picture(row: Mapping[str, Json]) -> str:
-    """An import's picture on the wiki, by its name."""
     return IMPORT_PICTURES.get(row["name"], f"Gaming Imports {row['name']}.png")
 
 

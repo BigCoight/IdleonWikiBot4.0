@@ -1,17 +1,17 @@
 """``Module:Guilds/data.json``: the guild bonuses.
 
-- **Bonuses** (`GuildBonusRepo`): each bonus in the game's order, with its text,
+- **Bonuses** (`GuildBonusListingRepo`): each bonus in the game's order, with its text,
   its growth (the game's function and two coefficients), highest level, the
   bonus and level it needs first (by name), and its GP cost and increase.
   ``curve`` is its ``{`` as a curve of the level; where the guild screen
   (`GuildBonusScreenRepo`) writes more, ``inverseCurve`` is its ``}`` (a number
   less the value), ``membersCurve`` its ``]`` (the level plus a number), and
   ``screenText`` the text with the screen's second line joined to it, as one text.
-- **Tasks** (`GuildTaskRepo`): each task's name, objective and the guild points
+- **Tasks** (`GuildTaskListingRepo`): each task's name, objective and the guild points
   it pays, in the game's order. **A weekly task pays 30 GP, a daily one 10**:
   that is how the game's list tells them apart, and ``kind`` says which. The
   list's ``Filler`` rows are no task and are left out.
-- **Giftbox** (`GuildGiftboxFacts`): each outcome of opening a Guild Giftbox, in
+- **Giftbox** (`GuildGiftboxListingRepo`): each outcome of opening a Guild Giftbox, in
   the code's order: the item, its type, how many (one figure, or a range), and
   its chance.
 
@@ -22,137 +22,67 @@ bonus's calculator box stays drawn by ``Module:Guilds``, which reads
 
 from __future__ import annotations
 
-from typing import Any
-
-from idleonwikibot.core.text import continued
-from idleonwikibot.core.wiki.curves import curve, fitted_curve
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.curves import (
+    PerLevel,
+    inverse_curve,
+    members_curve,
+    scaling_curve,
+)
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.models._core.common.level_curve import LevelCurve
-from idleonwikibot.models._core.types import spaced
-from idleonwikibot.overrides.constants import pending
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.account.guild_bonuses.guild_bonus import GuildBonus
-from idleonwikibot.repos.account.guild_bonuses.guild_bonus_screen_repo import (
-    GuildBonusScreenRepo,
-)
-from idleonwikibot.repos.account.guild_bonuses.guild_giftbox_facts import (
-    GuildGiftboxFacts,
-)
-from idleonwikibot.repos.account.guild_bonuses.guild_task_repo import GuildTaskRepo
-from idleonwikibot.repos.items.item_repo import ItemRepo
-
-#: The guild points a weekly task pays; a daily one pays less.
-WEEKLY_GP = pending(30)
-
-#: The name the game gives a row of its task list that is no task.
-FILLER = "Filler"
+from idleonwikibot.core.wiki.words import screen_text
+from idleonwikibot.models._core.types import Numeric
+from idleonwikibot.repos.account.guild_bonuses import index as guild
 
 
-def _giftbox(source: Source) -> list[dict[str, Any]]:
-    items = source.repo(ItemRepo).by_key
-    out = []
-    for one in source.repo(GuildGiftboxFacts).as_list:
-        item = items.get(str(one.item))
-        specific = item.specific if item is not None else None
-        out.append({
-            "item": source.item_name(str(one.item)),
-            "type": getattr(specific, "type", None),
-            "quantity": one.quantity,
-            "low": one.quantity_low,
-            "high": one.quantity_high,
-            "chance": one.chance,
-        })
-    return out
+class BonusShown(d.Shown[guild.GuildBonusListing]):
+    """A bonus's growth as the game holds it (``form`` and its two coefficients, as a bubble's are published), its
+    fills as curves of the level (``{`` its value, ``}`` the screen's number less it, ``]`` the members it allows),
+    its text joined to the screen's second line where it cuts it, and the effect the screen shows."""
+
+    x1: Numeric | None = None
+    x2: Numeric | None = None
+    form: str = ""
+    curve: PerLevel | None = None
+    inverse_curve: PerLevel | None = None
+    members_curve: PerLevel | None = None
+    screen_text: str | None = None
+    effect_text: str
+
+    @classmethod
+    def of(cls, one: guild.GuildBonusListing, source: Source, **given: object) -> BonusShown:
+        joined = screen_text(one.text, one.continued)
+        return super().of(one, source, x1=one.scaling.x1, x2=one.scaling.x2, form=one.scaling.func,
+                          curve=scaling_curve(one.scaling),
+                          inverse_curve=inverse_curve(one.scaling, one.inverse_of),
+                          members_curve=members_curve(one.members_from), screen_text=joined,
+                          effect_text=joined or one.text)
 
 
-def _screen(text: str, scaling: Any, screen: Any) -> dict[str, Any]:
-    """A bonus's fills as curves, and its text joined to the screen's second line as one text."""
-    if scaling is None:
-        return {}
-    out: dict[str, Any] = {}
-    drawn = fitted_curve(LevelCurve.of(scaling))
-    if drawn is not None:
-        out["curve"] = drawn
-    if screen is None:
-        return out
-    if screen.inverse_of is not None and scaling.func == "decay":
-        out["inverseCurve"] = curve("decay", x1=-scaling.x1, x2=scaling.x2, base=float(screen.inverse_of))
-    if screen.members_from is not None:
-        out["membersCurve"] = curve("add", per=1, base=float(screen.members_from))
-    if screen.continued:
-        out["screenText"] = continued(text, screen.continued)
-    return out
+#: The listing's fields only the screen's curves and text read.
+SCREEN = ("scaling", "continued", "inverse_of", "members_from")
 
 
-def _bonuses(source: Source) -> list[dict[str, Any]]:
-    guild = source.repo(GuildBonus)
-    bonuses = guild.as_list
-    names = [spaced(one.name) for one in bonuses]
-    out: list[dict[str, Any]] = []
-    for one in bonuses:
-        scaling = one.scaling
-        out.append(
-            {
-                "name": spaced(one.name),
-                "text": spaced(one.bonus),
-                "x1": scaling.x1 if scaling is not None else None,
-                "x2": scaling.x2 if scaling is not None else None,
-                "form": scaling.func if scaling is not None else None,
-                "maxLevel": one.max_level,
-                # A bonus needing level 0 of another needs nothing.
-                "needs": names[one.req_index]
-                if one.req_level > 0 and one.req_index < len(names)
-                else None,
-                "needsLevel": one.req_level,
-                "baseCost": one.gp_base_cost,
-                "costIncrease": one.gp_increase,
-                **_screen(spaced(one.bonus), scaling, guild.part(one, GuildBonusScreenRepo)),
-            }
-        )
-    return out
-
-
-def _tasks(source: Source) -> list[dict[str, Any]]:
-    return [
-        {"name": spaced(one.name), "objective": one.quantity, "gp": one.guild_points,
-         "kind": "weekly" if one.guild_points >= WEEKLY_GP else "daily"}
-        for one in source.repo(GuildTaskRepo).as_list
-        if spaced(one.name) != FILLER
-    ]
-
-
-class Guilds(Subject):
+class Guilds(d.Subject):
     """The guild bonuses, tasks and Giftbox."""
 
-    place = Place("Guild Bonuses")
+    place = d.Place("Guild Bonuses")
 
     # Every guild bonus in the game's order. The effect is the text the screen
     # shows, its second line joined where it cuts the first; { is the bonus, }
     # the number the screen takes it from, ] the members it allows, each by level.
-    summary = Table("bonus_rows", key="name", files={"icon_file": "{name}.png"})
+    summary = d.Table(
+        guild.GuildBonusListingRepo, key="name", row=BonusShown, files={"icon_file": "{name}.png"},
+        hidden=("text", "x1", "x2", "form", "needs_level", "gp_base_cost", "gp_increase", "screen_text", *SCREEN),
+        names={"required_level": "needs_level", "max_level": "max_level", "effect_text": "effect_text",
+               "inverse_curve": "inverse_curve", "members_curve": "members_curve"}, written=("curve", "inverse_curve", "members_curve", "required_level"))
     # A kind's tasks (kind=daily or weekly): the guild points each pays, and the
     # wiki's notes and rotation.
-    tasks = Table("task_rows", key="name", filters=("kind",))
+    tasks = d.Table(guild.GuildTaskListingRepo, key="name", filters=("kind",),
+                    names={"quantity": "objective", "guild_points": "gp"})
     # What a Guild Giftbox rolls, in the code's order.
-    giftbox = Table("giftbox_rows", key="position")
-    bonuses = Table("bonus_list", key="name", notes=False)
-
-    def bonus_rows(self) -> list[dict[str, Any]]:
-        return [
-            {"name": one["name"], "max_level": one["maxLevel"], "effect_text": one.get("screenText") or one["text"],
-             "curve": one.get("curve"), "inverse_curve": one.get("inverseCurve"),
-             "members_curve": one.get("membersCurve"), "needs": one["needs"],
-             "needs_level": one["needsLevel"] if one["needs"] else None}
-            for one in _bonuses(self.source)
-        ]
-
-    def task_rows(self) -> list[dict[str, Any]]:
-        return _tasks(self.source)
-
-    def giftbox_rows(self) -> list[dict[str, Any]]:
-        return [one | {"quantity_kind": "one" if one["quantity"] else "range"} for one in _giftbox(self.source)]
-
-    def bonus_list(self) -> list[dict[str, Any]]:
-        """The bonuses `Module:Guilds`'s calculator boxes read."""
-        return _bonuses(self.source)
+    giftbox = d.Table(guild.GuildGiftboxListingRepo, key="position", written=("low", "high", "type"),
+                      names={"quantity_kind": "quantity_kind"})
+    bonuses = d.Table(
+        guild.GuildBonusListingRepo, key="name", row=BonusShown, notes=False, hidden=("required_level", "effect_text", *SCREEN),
+        names={"gp_base_cost": "baseCost", "gp_increase": "costIncrease"})

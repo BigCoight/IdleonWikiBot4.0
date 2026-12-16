@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_5.the_caverns.jar_collectibles.jar_collectible_pages import (
+from idleonwikibot.facts.world_5.the_caverns.jar_collectible_pages import (
     JAR_COLLECTIBLE_PAGES,
 )
 from idleonwikibot.models.world_5.the_caverns.jar_collectibles.jar_collectible_page import (

@@ -13,18 +13,17 @@ import pytest
 
 from idleonwikibot.core.extract.facts import FactNotFound
 from idleonwikibot.core.extract.locate import parse
+from idleonwikibot.core.wiki import cost_formula
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import FactMissing
 from idleonwikibot.facts.account.upgrade_vault.upgrade_vault_rules import (
     UPGRADE_VAULT_RULES,
 )
+from idleonwikibot.models._core.tiered_upgrade import VaultUpgrade
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo import VaultUpgradeRepo
 from idleonwikibot.repos.plumbing.rules.vault_most_facts import VaultMostFacts
-from idleonwikibot.subjects.account.upgrade_vault.upgrade_vault import (
-    UpgradeVault,
-    total_cost,
-)
+from idleonwikibot.subjects.account.upgrade_vault import UpgradeVault
 
 LV = 'c.asNumber(a.engine.getGameAttribute("UpgVault")[Math.round(t)])'
 UV = 'c.asNumber(a.engine.getGameAttribute("CustomLists").h.UpgradeVault[0|t][5])'
@@ -63,7 +62,7 @@ def test_a_test_that_is_not_a_position_is_refused() -> None:
 
 def test_draws_every_cost_and_mastery(cut: Callable[..., Version]) -> None:
     version = cut()
-    rows = VaultUpgradeRepo.load(version).as_list
+    rows = [one for one in VaultUpgradeRepo.load(version).as_list if isinstance(one, VaultUpgrade)]
     # Blue, green and red: the upgrades Vault Mastery I, II and III boost.
     assert [sum(1 for one in rows if one.mastery == m) for m in (32, 61, 89)] == [26, 17, 18]
     payload = json.loads(UpgradeVault(Source.for_version(version), version.version).page().text)
@@ -71,8 +70,8 @@ def test_draws_every_cost_and_mastery(cut: Callable[..., Version]) -> None:
     # Every level of Bigger Damage to its own most is the wiki's figure; the page's total runs to the
     # most the Potluck bundle raises it to (its own 500, and 10).
     assert (upgrades[0]["own_max_level"], upgrades[0]["max_level"]) == (500, 510)
-    own_total = total_cost(VaultUpgradeRepo.load(version).as_list[0])
-    assert own_total is not None and round(own_total) == 4298553191
+    own_total = cost_formula.total(upgrades[0]["cost_formula"], 0, upgrades[0]["own_max_level"])
+    assert round(own_total) == 4298553191
     assert round(upgrades[0]["total_cost"]) == 5620304580
     assert (upgrades[0]["mastery"], upgrades[16]["second"]) == (32, "Target, and Shield Stamps")
 

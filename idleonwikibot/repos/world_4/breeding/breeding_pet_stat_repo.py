@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_4.breeding.breeding_pet_stat import BreedingPetStat
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The `RANDOlist` entry `BaseBreedChance` reads at a pet's unlock order.
@@ -28,7 +28,7 @@ class BreedingPetStatRepo(Repository[BreedingPetStat]):
     it is left unread and asked about rather than forced into this model.
     """
 
-    worlds = GroupedSection(Texts, "PetStats")
+    worlds = Section(Texts, "PetStats", grouped=True)
     place = Place("Breeding")
     names_from = NameSource.MONSTER
 

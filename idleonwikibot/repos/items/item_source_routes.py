@@ -65,9 +65,7 @@ if TYPE_CHECKING:
     from idleonwikibot.repos.world_2.alchemy.alchemy_rules_facts import (
         AlchemyShopRewardFacts,
     )
-    from idleonwikibot.repos.world_2.arcade.arcade_bucket_draw_repo import (
-        ArcadeBucketDrawRepo,
-    )
+    from idleonwikibot.repos.world_2.arcade.arcade_buckets import ArcadeBucketRepo
     from idleonwikibot.repos.world_2.arcade.arcade_grant_facts import ArcadeGrantFacts
     from idleonwikibot.repos.world_2.arcade.arcade_odds_repo import ArcadeOddsRepo
     from idleonwikibot.repos.world_2.fishing.fishing_pool_repo import FishingPoolRepo
@@ -101,7 +99,7 @@ class ItemSourceRoutes:
         def _monster(self, reference: str) -> tuple[str, SourceNamedBy]: ...
         def _world(self, shop: int) -> tuple[str, SourceNamedBy]: ...
         anvil: AnvilProductionRepo
-        arcade_draws: ArcadeBucketDrawRepo | None
+        arcade_buckets: ArcadeBucketRepo | None
         arcade_grants: ArcadeGrantFacts | None
         arcade_odds: ArcadeOddsRepo | None
         box_drops: EventBoxDropRepo | None
@@ -278,7 +276,7 @@ class ItemSourceRoutes:
 
     def _arcade(self, found: dict[str, list[ItemSource]]) -> None:
         if self.arcade_odds is not None and self.arcade_grants is not None:
-            rewards.arcade(self.arcade_odds, self.arcade_grants, self.arcade_draws, found)
+            rewards.arcade(self.arcade_odds, self.arcade_grants, self.arcade_buckets, found)
 
     def _crossover(self, found: dict[str, list[ItemSource]]) -> None:
         rewards.crossover(self.crossover, found)

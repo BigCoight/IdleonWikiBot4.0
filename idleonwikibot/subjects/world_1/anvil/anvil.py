@@ -25,6 +25,7 @@ from collections import defaultdict
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
+from idleonwikibot.core.wiki.numbers import chance_text
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table
 from idleonwikibot.core.wiki.world_titles import world_name, world_title
@@ -46,7 +47,6 @@ from idleonwikibot.repos.world_1.anvil.anvil_recipe_source_repo import (
     RECIPE_ITEM,
     AnvilRecipeSourceRepo,
 )
-from idleonwikibot.subjects._core.shared import chance_text
 
 #: The suffix the recipe items' names carry: ``Beginner Recipe``.
 RECIPE = " Recipe"

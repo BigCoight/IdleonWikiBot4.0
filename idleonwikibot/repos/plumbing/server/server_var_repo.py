@@ -5,14 +5,14 @@ from __future__ import annotations
 from idleonwikibot.models.plumbing.server.server_documents import VARS, ServerReading
 from idleonwikibot.models.plumbing.server.server_var import ServerVar, server_value
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class ServerVarRepo(Repository[ServerVar]):
     """Every server variable, keyed by its name, as the server last held it for this build."""
 
-    reading = Value(ServerReading, VARS)
+    reading = Section(ServerReading, VARS, one=True)
     place = Place("Server")
 
     def build(self) -> None:

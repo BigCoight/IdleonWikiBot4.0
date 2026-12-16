@@ -41,8 +41,8 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "whole or float",
         r"int\((\w+)\) if \1\.is_integer\(\) else \1",
-        ("core/wiki/numbers.py",),
-        "a whole number as an int: `numbers.whole_or_float(value)` (core/wiki/numbers.py)",
+        ("models/_core/types.py",),
+        "a whole number as an int: `whole_or_float(value)` (models/_core/types.py)",
     ),
     (
         "js_round",
@@ -53,8 +53,9 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
     (
         "subject helpers",
         r"def _?(index_number|monster_name|cost_item|tournament_shop_update)\(",
-        ("subjects/_core/shared.py",),
-        "the subjects' shared readers: subjects/_core/shared.py",
+        ("core/wiki/files.py", "core/wiki/schedule.py", "repos/enemies/monster_repo.py", "repos/items/item_repo.py"),
+        "the library's readers: `files.index_number`, `MonsterRepo.name_of`, "
+        "`ItemRepo.cost_item`",
     ),
     (
         "generated path by hand",
@@ -95,7 +96,7 @@ BANNED: tuple[tuple[str, str, tuple[str, ...], str], ...] = (
         r"\bbindings\s*=|\bextra\s*=\s*\{|\banswer(?:ed|ing)\(",
         ("core/logic/run_rule.py",),
         "a rule reads the build, the save profile and other rules itself; only the page's input is passed "
-        "(a declared Priced / Stepped / Sampled source, context/decisions/subject-pipeline.md)",
+        "(a declared Rule / Sampled source, context/decisions/subject-pipeline.md)",
     ),
     (
         "rounding or blank fallback outside the writer",
@@ -189,6 +190,7 @@ def test_no_banned_pattern_beyond_the_listed() -> None:
     assert not wrong, "written out again, a helper exists:\n" + "\n".join(wrong)
 
 
+@pytest.mark.lists
 def test_a_listed_case_that_was_fixed_leaves_the_list() -> None:
     loose: list[str] = []
     for name, pattern, allowed, _use in BANNED:
@@ -205,6 +207,7 @@ def test_a_listed_case_that_was_fixed_leaves_the_list() -> None:
 ENTRY_HOMES = ("models/", "repos/_core/declared_sections.py")
 
 
+@pytest.mark.scan
 def test_from_entry_is_given_game_data() -> None:
     """``from_entry`` validates game data still in its JSON form. A dict written out in the call is a model made
     from values the code already holds, so it goes through the constructor, which the type checker reads field by

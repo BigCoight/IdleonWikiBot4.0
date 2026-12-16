@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.types import Count
+from idleonwikibot.models.world_7.jelly_operation.jelly_slot_source import JellySlotSource
 
 
 class JellySlotPurchase(Model):
@@ -26,8 +27,11 @@ class JellySlotPurchase(Model):
 
     class Meta:
         match_on = "reference"
-        title = "kind"
         hide = ("reference",)
 
     def render(self) -> str:
         return self.kind
+
+    def by_level(self, title: str) -> JellySlotSource:
+        """The term as a source named ``title`` whose level counts: one plot per ``per`` levels, at most ``cap``."""
+        return JellySlotSource(kind=self.kind, title=title, how="levels", per=self.per, cap=self.cap)

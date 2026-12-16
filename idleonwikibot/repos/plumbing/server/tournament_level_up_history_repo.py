@@ -7,8 +7,8 @@ from idleonwikibot.models.plumbing.server.tournament_level_up_history import (
     TournamentLevelUpHistory,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.tournament_shop_history_repo import HISTORY
 from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import companion_ids
 
@@ -32,19 +32,12 @@ class TournamentLevelUpHistoryRepo(Repository[TournamentLevelUpHistory]):
                 known = companions.get(index)
                 if known is None:
                     self.version.problem(
-                        f"{HISTORY} day {line.day}: no CompanionDB row {index!r}"
+                        f"{HISTORY} day {line.shop_day}: no CompanionDB row {index!r}"
                     )
                 companion_id = known or str(index)
                 self.add(
-                    f"{line.day}:{companion_id}",
-                    TournamentLevelUpHistory(
-                        shop_day=line.day,
-                        companion=index,
-                        companion_id=known,
-                        base_price=base,
-                        price=price,
-                        discounted=price < base,
-                        taken=line.at,
-                        updated=line.upd,
+                    f"{line.shop_day}:{companion_id}",
+                    TournamentLevelUpHistory.from_record(
+                        line, companion=index, companion_id=known, base_price=base, price=price, discounted=price < base
                     ),
                 )

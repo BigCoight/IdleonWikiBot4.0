@@ -2,8 +2,6 @@
 
 from __future__ import annotations
 
-from typing import Self
-
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.rule_notation import rule_in_words
 from idleonwikibot.core.wiki.source import Source
@@ -21,5 +19,6 @@ class SpelunkingDropChance(Shown[SpelunkingMiscDrop]):
     chance_words: str
 
     @classmethod
-    def of(cls, one: SpelunkingMiscDrop, source: Source) -> Self:
-        return cls(chance_words=rule_in_words(one.chance, source, {SHOP_BONUS: one.upgrade}, COUNTER, times=one.share))
+    def of(cls, one: SpelunkingMiscDrop, source: Source, **given: object) -> SpelunkingDropChance:
+        words = rule_in_words(one.chance, source, {SHOP_BONUS: one.upgrade}, COUNTER, times=one.share)
+        return super().of(one, source, chance_words=words, **given)

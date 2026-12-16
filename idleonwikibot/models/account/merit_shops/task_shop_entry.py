@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column as at
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.types import Count, DisplayText, Numeric, spaced
 
 
 class TaskShopEntry(Model):
@@ -55,5 +55,15 @@ class TaskShopEntry(Model):
         width = 12
         match_on = "description_1"
 
+    def shown_text(self, second_line: bool) -> str:
+        """The purchase's text as the shop writes it, edge spaces kept: the first line, then the second where
+        ``second_line`` (the shop draws it only where the purchase needs no task)."""
+        lines = [spaced(self.description_1), *([spaced(self.description_2)] if second_line else [])]
+        return " ".join(part for part in lines if part)
+
     def render(self) -> str:
         return f"{self.description_1} {self.description_2}".strip()
+
+    def term_text(self, slot: int | None) -> str:
+        """The upgrade's words, which the game writes over two lines."""
+        return " ".join(str(one) for one in (self.description_1, self.description_2) if one).strip()

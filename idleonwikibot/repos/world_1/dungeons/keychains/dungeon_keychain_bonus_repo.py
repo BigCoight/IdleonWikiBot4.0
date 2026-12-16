@@ -10,9 +10,9 @@ from idleonwikibot.models.world_1.dungeons.keychains.dungeon_keychain_bonuses im
     DungeonKeychainBonuses,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 
 #: The `RANDOlist` entries listing, per keychain tier, the `DungKEYCHAINS` rows

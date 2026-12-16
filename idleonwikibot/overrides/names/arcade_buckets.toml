@@ -1,4 +1,4 @@
-# CHECKED BY: `ArcadeBucketDrawRepo` on every run: each name is a bucket tier the build's panel draws, and each tier is named.
+# CHECKED BY: `ArcadeBucketRepo` on every run (its `Join` of this file): each name is a bucket tier the build's code draws, and each tier is named.
 #
 # The Arcade's buckets, by tier, as the wiki names them.
 #
@@ -14,7 +14,7 @@
 #   name   what the wiki calls it.
 #
 # A tier the build has with no entry, or an entry for a tier the build lacks,
-# is a problem on `ArcadeBucketDrawRepo`.
+# is a problem on `ArcadeBucketRewardRepo`.
 
 [[bucket]]
 tier = 0

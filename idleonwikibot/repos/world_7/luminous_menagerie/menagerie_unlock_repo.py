@@ -11,10 +11,10 @@ from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.items.obol_item import ObolItem
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie import MenagerieUnlock
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_indexes
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.items.specific_item_repo import SpecificItemRepo
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_rules import (
     INPUTS,

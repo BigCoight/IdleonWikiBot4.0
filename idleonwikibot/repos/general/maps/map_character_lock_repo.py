@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import FiguresByKey, whole_of
 from idleonwikibot.models.general.maps.map_character_lock import MapCharacterLock
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class MapCharacterLockRepo(Repository[MapCharacterLock]):
@@ -14,7 +14,7 @@ class MapCharacterLockRepo(Repository[MapCharacterLock]):
     index to the number of characters that must each clear the map before its
     first exit (portal 0) opens."""
 
-    requirements = Value(FiguresByKey, "MapMulticharReq")
+    requirements = Section(FiguresByKey, "MapMulticharReq", one=True)
     place = Place("Maps", plumbing=True)
 
     def build(self) -> None:

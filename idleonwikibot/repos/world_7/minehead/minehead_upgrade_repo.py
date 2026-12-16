@@ -4,9 +4,9 @@ from __future__ import annotations
 
 from idleonwikibot.models.world_7.sushi import SushiStationUpgrade
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.screen_fill import curves_from_fills
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo import (
     MineheadUpgradeFillRepo,
 )

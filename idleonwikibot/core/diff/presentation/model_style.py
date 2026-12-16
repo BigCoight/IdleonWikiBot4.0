@@ -35,8 +35,11 @@ def _exported_key(model: type[Model], name: str) -> str:
     return info.alias or info.serialization_alias or to_camel(name)
 
 
-def style_of_model(model: type[Model], title: str, category: str = "") -> RowStyle:
-    """One model's presentation: what its fields are called, and in what order.
+def style_of_model(model: type[Model], title: str, category: str = "", within: frozenset[type[Model]] = frozenset()
+                   ) -> RowStyle:
+    """One model's presentation: what its fields are called, and in what order. ``within`` are the models whose
+    styles hold this one: a held model that holds one of them back (a row's subclass holding its holder) is not
+    styled again.
 
     Split from :func:`style_of` so the declaration can be exercised without a
     repository around it -- the thing being declared is the model's, and a test
@@ -70,11 +73,11 @@ def style_of_model(model: type[Model], title: str, category: str = "") -> RowSty
         hidden=frozenset(keys[name] for name in hidden if name in keys),
         nested={
             keys[name]: replace(
-                style_of_model(held, title_of(held.__name__, held.__name__)),
+                style_of_model(held, title_of(held.__name__, held.__name__), within=within | {model}),
                 by_key=get_origin(one.model_fields[name].annotation) is dict,
             )
             for one in kin
-            for name, held in _held_models(one).items()
+            for name, held in _held_models(one).items() if held not in within | {model}
         },
         reported_by={
             keys[name]: where for name, where in deferred.items() if name in keys

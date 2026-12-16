@@ -4,8 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from idleonwikibot.core.wiki.numbers import exact, figure
-from idleonwikibot.subjects._core.shared import chance_text
+from idleonwikibot.core.wiki.numbers import chance_text, exact, figure
 
 
 def box_item(name: str) -> str:

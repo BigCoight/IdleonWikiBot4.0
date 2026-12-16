@@ -6,7 +6,8 @@ from idleonwikibot.models.world_2.alchemy.alchemy_rules import AlchemyGiftBand
 from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
     AlchemyRules as AlchemyRulesModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_2.alchemy.alchemy_level_up_gift_facts import (
     AlchemyLevelUpGiftFacts,
 )

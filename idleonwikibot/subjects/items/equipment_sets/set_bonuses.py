@@ -1,61 +1,39 @@
-"""``Module:SetBonuses/data.json``: every equipment set and the bonus it gives.
-
-`EquipmentSetRepo` holds each set in the game's display order: its armour (all
-worn), its tools and weapons with how many of each the set needs, and its
-bonus text with the value its mark stands for.
-
-The keys the unconverted ``Module:SetBonuses`` reads (sets) are published
-beside the declared table until nothing reads them.
-"""
+"""``Module:SetBonuses/data.json``: every equipment set and the bonus it gives (`SetNeedsRepo`): its armour
+(all worn), so many of its tools and weapons (``1 tool`` of the choices listed), and its bonus's words with
+the value its mark stands for."""
 
 from __future__ import annotations
 
-from typing import Any
-
+from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.items.equipment_sets.equipment_set_repo import EquipmentSetRepo
+from idleonwikibot.core.wiki.words import counted
+from idleonwikibot.models._core.types import ItemId
+from idleonwikibot.models.items.equipment_sets.set_needs import SetChoice, SetNeed
+from idleonwikibot.repos.items.equipment_sets import index as sets
 
 
-def _sets(source: Source) -> list[dict[str, Any]]:
-    sets = sorted(source.repo(EquipmentSetRepo).as_list, key=lambda one: one.display_order)
-    return [
-        {
-            "name": " ".join(word.capitalize() for word in str(one.name).split("_")),
-            "armour": [source.item_name(item) for item in one.armour],
-            "tools": [source.item_name(item) for item in one.tools],
-            "toolsRequired": one.tools_required,
-            "weapons": [source.item_name(item) for item in one.weapons],
-            "weaponsRequired": one.weapons_required,
-            "bonus": one.bonus_value,
-            "text": str(one.description).replace("_", " "),
-        }
-        for one in sets
-    ]
+class NeedShown(d.Shown[SetNeed]):
+    """A need with its heading: ``1 tool`` over a set's choices, none over an armour piece."""
+
+    kind: str
+    name: ItemId | None
+    head: str | None
+    choices: list[SetChoice]
+
+    @classmethod
+    def of(cls, one: SetNeed, source: Source, **given: object) -> NeedShown:
+        return super().of(one, source, head=counted(one.count, one.of))
 
 
-def _some(count: int, choices: list[str], word: str) -> dict[str, Any] | None:
-    """``1 tool of:`` a set's tools or weapons, the choices listed after it."""
-    if not count or not choices:
-        return None
-    return {"kind": "some", "name": None, "head": f"{int(count)} {word}{'' if count == 1 else 's'}",
-            "choices": [{"name": name} for name in choices]}
+class SetShown(d.Shown[sets.SetNeeds]):
+    """A set, each need headed."""
+
+    needs: list[NeedShown]
 
 
-class SetBonuses(Subject):
+class SetBonuses(d.Subject):
     """Each set's pieces, the tools and weapons it needs, and its bonus."""
 
-    place = Place("Equipment Sets")
+    place = d.Place("Equipment Sets")
 
-    sets = Table("set_rows", key="name", notes=False)
-
-    def set_rows(self) -> list[dict[str, Any]]:
-        out = []
-        for one in _sets(self.source):
-            needs: list[dict[str, Any]] = [{"kind": "item", "name": name, "head": None, "choices": []}
-                                           for name in one["armour"]]
-            needs += [found for found in (_some(one["toolsRequired"], one["tools"], "tool"),
-                                          _some(one["weaponsRequired"], one["weapons"], "weapon")) if found]
-            out.append({"name": one["name"], "text": one["text"], "bonus": one["bonus"], "needs": needs})
-        return out
+    sets = d.Table(sets.SetNeedsRepo, key="name", row=SetShown, notes=False)

@@ -2,11 +2,21 @@
 
 from __future__ import annotations
 
+from enum import StrEnum
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermKey, TermRead
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+
+
+class CardReading(StrEnum):
+    """How a stat formula's term finds a card: by the bonus its effect keys, or by its monster (its level)."""
+
+    BONUS = "bonus"
+    LEVEL = "level"
 
 
 class Card(BonusCurved):
@@ -78,3 +88,16 @@ class Card(BonusCurved):
 
     #: The bonus is the tier times this.
     level_times: ClassVar[str] = "bonus"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A card grows with its tier."""
+        return BonusFace(name=str(self.display_name), text=text, curve=counted(self.bonus_curve, "tier"))
+
+    def term_read(self, reading: str) -> TermRead | None:
+        """The card by its effect (the card bonus the effect's text keys) or by its monster (its level)."""
+        match CardReading(reading):
+            case CardReading.BONUS:
+                keys: list[tuple[TermKey, int | None]] = [(str(self.effect), None)]
+            case CardReading.LEVEL:
+                keys = [(str(self.monster), None)]
+        return TermRead(keys=keys, words=[str(self.effect)])

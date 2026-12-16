@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class ZenithMarketUpgrade(BonusCurved):
+class ZenithMarketUpgrade(BonusCurved, WordsInDescription):
     """One Zenith Market upgrade.
 
     The four columns between the name and the description were read off the

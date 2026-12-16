@@ -16,6 +16,8 @@ from idleonwikibot.core.wiki import template
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.drop_kind import DropKind
 from idleonwikibot.models.enemies.drop import Drop
+from idleonwikibot.models.enemies.drop import talent_index as talent_index
+from idleonwikibot.models.enemies.enemy_entry import DropEntry
 from idleonwikibot.models.enemies.numbers import positional as number
 
 #: Kinds whose row may carry the table it belongs to. A sub-table reference is
@@ -30,17 +32,6 @@ TAKES_TABLE = frozenset(
         DropKind.Coin,
     }
 )
-
-
-def talent_index(quantity: int) -> int:
-    """Which talent a talent book drop grants.
-
-    The game packs the number into the quantity: the first digit says how many
-    digits after it are the index itself.
-    """
-    packed = str(quantity)
-    width = int(packed[0]) if packed[:1].isdigit() else 0
-    return int(packed[1 : width + 1] or 0)
 
 
 def row(drop: Drop, source: Source, table: str = "", kind: str = "") -> str:
@@ -128,3 +119,20 @@ def table_page(name: str, drops: list[Drop], source: Source) -> str:
         if one.kind is not DropKind.Coin
     ]
     return header + template.inline("DropTable/head") + "\n" + "".join(rows)
+
+
+def drop_name(source: Source, drop: DropEntry) -> str | None:
+    """A drop's name as the page writes it: an item's or a card's by the wiki's naming, a talent book's talent's or a
+    recipe's item's as the game names it; none for coins or a shared table."""
+    return source.item_name(drop.item) if drop.item is not None else drop.named
+
+
+def drop_gate(source: Source, drop: DropEntry) -> dict[str, str] | None:
+    """What a drop waits on: the NPC and quest that offer it (else the game's words for it), and its condition."""
+    gate: dict[str, str] = {}
+    if drop.quest_link:
+        found = source.quest(drop.quest_link)
+        gate = {"text": drop.quest_link} if found is None else {"npc": found[0], "quest": found[1]}
+    if drop.condition:
+        gate["condition"] = drop.condition
+    return gate or None

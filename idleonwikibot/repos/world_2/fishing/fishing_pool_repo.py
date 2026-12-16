@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models.world_2.fishing.fish_pool import FishingPoolEntry
 from idleonwikibot.models.world_2.fishing.fish_pool_lists import FishPoolLists
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import KeyedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The six parallel lists a pool is made of, in the order the section holds them.
 
@@ -29,7 +29,7 @@ class FishingPoolRepo(Repository[FishingPoolEntry]):
     the last fish of every pool.
     """
 
-    pools = KeyedSection(FishPoolLists, "FishPools")
+    pools = Section(FishPoolLists, "FishPools", keyed=True)
     place = Place("Fishing", plumbing=True)
 
     def build(self) -> None:

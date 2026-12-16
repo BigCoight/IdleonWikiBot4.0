@@ -159,7 +159,6 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
     crops = source.repo(FarmingCropRepo).as_list
     caps = upgrade_caps(source, *EXOTIC, row_tops(source, *EXOTIC, 0))
     first = {one.seed: one.evolve_chance for one in crops if one.place == 0}
-    medal = _medal_lore(source)
     picker = source.repo(MedalSeedsFacts).row()
     return {
         "_generated": {"by": "IdleonWikiBot", "from": version, "notice": NOTICE},
@@ -172,7 +171,7 @@ def _payload(source: Source, version: str) -> dict[str, Any]:
                 # Medal seed it opens on a Spelunking lore boss alone (MEDAL_SEEDS).
                 "level": one.level_req if _levelled(picker, one.seed_id) else None,
                 "evolve": first.get(str(one.name), one.next_crop_chance),
-                "lore": medal if picker is not None and one.seed_id == picker.medal else None,
+                "lore": _medal_lore(source) if picker is not None and one.seed_id == picker.medal else None,
             }
             for _key, one in source.repo(FarmingSeedRepo).items()
         ],

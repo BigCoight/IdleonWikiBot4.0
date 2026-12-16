@@ -21,9 +21,9 @@ from idleonwikibot.models.events.event_shop_history import (
 )
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import load
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class EventShopHistoryRepo(Repository[EventShopHistory]):

@@ -9,9 +9,9 @@ from idleonwikibot.models.world_5.gaming.gaming_fertilizer.gaming_upgrade import
     GamingUpgrade,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.rule_text import level_formula
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_5.gaming.gaming_fertilizer.gaming_fertilizer_repo import (
     EFFECTS,
 )

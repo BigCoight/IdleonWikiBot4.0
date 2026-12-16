@@ -17,7 +17,7 @@ from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.facts.items.vendors.shop_task_purchases import SHOP_TASK_PURCHASES
 from idleonwikibot.facts.shapes.values import table
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.subjects.account.tasks.tasks import Tasks
+from idleonwikibot.repos.account.tasks.task_board_repo import TaskTierRepo
 
 
 def read(body: str) -> dict[str, Json]:
@@ -39,7 +39,6 @@ def test_no_counted_purchase_is_refused() -> None:
 def test_each_tier_of_a_buying_task_costs_its_count_at_the_shop_s_price(
     cut: Callable[..., Version],
 ) -> None:
-    build = cut()
-    rows = [row for row in Tasks(Source.for_version(build), build.version).task_rows() if "tier_cost" in row]
-    assert [(row["world"], row["position"]) for row in rows[:1]] == [(1, 2)]
-    assert (rows[0]["tier_cost"], rows[1]["total_cost"]) == (70000.0, 350000.0)
+    rows = [one for one in Source.for_version(cut()).repo(TaskTierRepo).as_list if one.tier_cost is not None]
+    assert [(one.world, one.position) for one in rows[:1]] == [(1, 2)]
+    assert (rows[0].tier_cost, rows[1].total_cost) == (70000.0, 350000.0)

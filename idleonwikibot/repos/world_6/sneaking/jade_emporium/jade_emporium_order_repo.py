@@ -10,9 +10,9 @@ from idleonwikibot.models.world_6.sneaking.jade_emporium.jade_emporium_slot impo
     JadeEmporiumSlot,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_6.sneaking.jade_emporium.jade_emporium_upgrade_repo import (
     JadeEmporiumUpgradeRepo,
 )
@@ -32,7 +32,7 @@ class JadeEmporiumOrderRepo(Repository[JadeEmporiumSlot]):
     # The prices are read with `code_fact`, not declared: a build extracted
     # before the facts pass still has the order, and its prices are None.
     sections = ("NinjaInfo",)
-    order = OptionalValue(Texts, "NinjaInfo", entry=ORDER)
+    order = Section(Texts, "NinjaInfo", entry=ORDER, one=True, optional=True)
     place = Place("Sneaking", "Jade Emporium")
     facts_optional = True
 

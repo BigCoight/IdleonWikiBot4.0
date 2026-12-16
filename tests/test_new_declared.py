@@ -20,24 +20,24 @@ def test_a_price_is_written_as_its_declaration_alone() -> None:
     declared = new_declared.resolved(_args("idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG", FOUNTAIN))
     source = new_declared.repository_source(declared)
     assert 'place = Place("The Caverns", "Fountain")' in source
-    assert 'priced = Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo)' in source
+    assert 'declared = Rule(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, mode=Mode.PRICED)' in source
     compile(source, "drafted_repo.py", "exec")
     compile(new_declared.test_source(declared), "test_drafted_repo.py", "exec")
 
 
 def test_a_price_in_another_page_input_names_it() -> None:
-    declared = new_declared.resolved(_args("idleonwikibot.facts.world_5.the_caverns.gambit.gambit_rules:GAMBIT_RULES.GambitBonuses", GAMBIT))
-    assert 'over=GambitBonusRepo, input="gambitPoints")' in new_declared.repository_source(declared)
+    declared = new_declared.resolved(_args("idleonwikibot.facts.world_5.the_caverns.gambit_rules:GAMBIT_RULES.GambitBonuses", GAMBIT))
+    assert 'over=GambitBonusRepo, input="gambitPoints", mode=Mode.PRICED)' in new_declared.repository_source(declared)
 
 
 def test_a_stepped_rule_is_written_as_stepped() -> None:
     declared = new_declared.resolved(_args("idleonwikibot.facts.world_5.the_caverns.cavern_rules:CAVERN_RULES.WellOpal_cost", FOUNTAIN, True))
-    assert 'stepped = Stepped(CAVERN_RULES, "WellOpal_cost", over=FountainUpgradeRepo)' in new_declared.repository_source(declared)
+    assert 'declared = Rule(CAVERN_RULES, "WellOpal_cost", over=FountainUpgradeRepo, mode=Mode.STEPPED)' in new_declared.repository_source(declared)
 
 
 @pytest.mark.parametrize(("rule", "over"), [
     ("idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.NoSuchBranch", FOUNTAIN),
-    ("idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG", "idleonwikibot.repos._core.declared:Priced"),
+    ("idleonwikibot.facts.world_5.the_caverns.caverns_shop_cost_rules:CAVERNS_SHOP_COSTS.Cost_FountainUPG", "idleonwikibot.repos._core.rule_declaration:Rule"),
     ("no_module_here", FOUNTAIN),
 ])
 def test_a_rule_or_source_that_names_nothing_stops_the_run(rule: str, over: str) -> None:

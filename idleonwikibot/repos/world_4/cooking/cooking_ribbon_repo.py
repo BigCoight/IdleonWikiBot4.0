@@ -5,6 +5,7 @@ from __future__ import annotations
 import math
 
 from idleonwikibot.facts.world_4.cooking.ribbon_rules import RIBBON_RULES
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.world_4.cooking.cooking_ribbon import CookingRibbon
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.places import Place
@@ -60,7 +61,7 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
         }
         emperor = float(found.bonus_value) / rules.emperor_share
         jelly = float(obstruction.bonus_amount)
-        self.bonus_values = {"emperor": 1 + float(found.bonus_value) / 100, "jelly": jelly}
+        self.bonus_values = {"emperor": Percent.to_factor(float(found.bonus_value)), "jelly": jelly}
         for rank in range(1, rules.max_rank + 1):
             base = math.floor(rules.base * rank + rank // rules.pair
                               * (rules.pair_base + rules.pair_step * (rank // rules.step)))
@@ -69,10 +70,10 @@ class CookingRibbonRepo(Repository[CookingRibbon]):
             extra_jelly = rank // rules.jelly_every * jelly
             self.add(str(rank), CookingRibbon(
                 rank=rank,
-                base=1 + base / 100,
-                with_emperor=1 + (base + extra_emperor) / 100,
-                with_equinox=1 + (base + extra_dream) / 100,
-                with_both=1 + (base + extra_emperor + extra_dream) / 100,
-                with_all=1 + (base + extra_emperor + extra_dream + extra_jelly) / 100,
+                base=Percent.to_factor(base),
+                with_emperor=Percent.to_factor(base + extra_emperor),
+                with_equinox=Percent.to_factor(base + extra_dream),
+                with_both=Percent.to_factor(base + extra_emperor + extra_dream),
+                with_all=Percent.to_factor(base + extra_emperor + extra_dream + extra_jelly),
                 rank_ones=2 ** (rank - 1),
             ))

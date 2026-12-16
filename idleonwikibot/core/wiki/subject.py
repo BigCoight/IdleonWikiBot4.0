@@ -46,14 +46,21 @@ from types import ModuleType
 from typing import ClassVar, Protocol, runtime_checkable
 
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.wiki.blocks import Keyed, Values, rows_from, values_table
+from idleonwikibot.core.wiki.blocks import (
+    Keyed,
+    Values,
+    rows_from,
+    values_tables,
+    with_values,
+)
 from idleonwikibot.core.wiki.curves import PerLevel
 from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
+from idleonwikibot.core.wiki.listed import Listed
 from idleonwikibot.core.wiki.part import (
     UnknownField,
 )
-from idleonwikibot.core.wiki.row import published, shown_row
+from idleonwikibot.core.wiki.row import Derives, Shown, published
 from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject_checks import _Checks
@@ -150,10 +157,10 @@ class Subject(_Checks):
         return found
 
     @classmethod
-    def keyed(cls) -> dict[str, Keyed]:
-        """Every keyed map the subject declares, in the order written."""
+    def blocks(cls) -> dict[str, Keyed | Listed]:
+        """Every keyed map and top-level list the subject declares, in the order written."""
         return {name: value for klass in reversed(cls.__mro__) for name, value in own_attributes(klass).items()
-                if isinstance(value, Keyed)}
+                if isinstance(value, (Keyed, Listed))}
 
     @classmethod
     def page_values(cls) -> dict[str, Values]:
@@ -167,12 +174,19 @@ class Subject(_Checks):
 
     def payload(self) -> dict[str, Json]:
         """The data page's content."""
-        out: dict[str, Json] = {"_generated": {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}}
-        out |= {name: keyed.published(self.source) for name, keyed in self.keyed().items()}
+        generated: dict[str, Json] = {"by": "IdleonWikiBot", "from": self.version, "notice": NOTICE}
+        out: dict[str, Json] = {"_generated": generated}
+        for name, block in self.blocks().items():
+            if isinstance(block, Listed):
+                rows = block.published(self.source)
+                out[block.under or name] = rows
+                generated |= block.counted(self.source, rows)
+            else:
+                out[block.under or name] = block.published(self.source)
         out |= self.module_keys()
         declared: dict[str, Json] = {name: self.declare(name, table) for name, table in self.tables().items()}
-        if self.page_values():
-            declared["values"] = values_table(self.source, self.page_values(), declared.get("values"))
+        for name, entry in values_tables(self.source, self.page_values()).items():
+            declared[name] = with_values(declared[name], entry, name) if name in declared else entry
         if declared:
             out["_tables"] = declared
         return out
@@ -186,8 +200,9 @@ class Subject(_Checks):
         )
 
     def read(self, row: Drawn, name: str) -> object:
-        """A field of a row: this subject's method of that name, else the row's own; an item's
-        id (`ItemId`) as the item's name on the wiki.
+        """A field of a row: this subject's method of that name, else the row's own, its derived values included;
+        an item's id (`ItemId`) as the item's name on the wiki; a `Shown` row's source row's field where the
+        display row has none of that name.
 
         Raises:
             UnknownField: Naming the field, when neither has it. A column that
@@ -204,6 +219,11 @@ class Subject(_Checks):
         elif hasattr(row, name):
             found: object = getattr(row, name)
             return self.source.item_name(found) if isinstance(found, ItemId) else found
+        elif isinstance(row, Derives) and name in (derived := row.derived()):
+            return derived[name]
+        if isinstance(row, Shown) and (held := row.source_row()) is not None:
+            # A display row's column reads its source row's field where it declares none of that name.
+            return self.read(held, name)
         raise UnknownField(f"{type(self).__name__}: no method or row field {name!r} ({type(row).__name__})")
 
     def rows_of(self, table: Declared) -> list[Drawn]:
@@ -239,8 +259,8 @@ class Subject(_Checks):
         found = rows_from(self.source, _loaded(source), table.where, table.order)
         if table.columns:
             return [table.row.of(one, self.source) for one in found] if table.row is not None else [*found]
-        shown = shown_row(table.row)
-        return [table.renamed(published(one, shown, self.source)) for one in found]
+        shown = table.row if table.row is not None and table.row.shown else None
+        return [table.renamed(published(one, shown, self.source, table.written)) for one in found]
 
 
 def discover(package: ModuleType) -> list[type[Subject]]:

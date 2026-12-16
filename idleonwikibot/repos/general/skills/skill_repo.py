@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, values_of
 from idleonwikibot.models.general.skills.skill import Skill
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The game's blank, used for a statistic slot a skill does not fill.
 BLANK = "_"
@@ -26,7 +26,7 @@ class SkillRepo(Repository[Skill]):
     Mining, and `ExpType` reserves 0 for the class level, which is not a skill.
     """
 
-    skill_names = Value(Texts, "SkillNames")
+    skill_names = Section(Texts, "SkillNames", one=True)
     descriptions = Section(Texts, "SkillDescriptions")
     columns_from = "SkillNames"
     place = Place("Skills", plumbing=True)

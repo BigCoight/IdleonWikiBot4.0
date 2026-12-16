@@ -29,10 +29,11 @@ def roll_formula(roll: CardRoll) -> str:
     """
     if roll.chance is not None:
         return f"{number(roll.chance)} * {MULTI}"
-    if roll.per_hour is None or roll.times is None or roll.power is None or roll.percent is None:
+    trap = roll.trap
+    if trap is None:
         raise FactMissing(f"the {roll.group} card roll states neither a chance nor a trap's parts")
-    timed = f"{SECONDS} / {number(roll.per_hour)} * {number(roll.times)}"
-    return f"pow({timed}, {number(roll.power)}) * {MULTI} / {number(roll.percent)}"
+    timed = f"{SECONDS} / {number(trap.per_hour)} * {number(trap.times)}"
+    return f"pow({timed}, {number(trap.power)}) * {MULTI} / {number(trap.percent)}"
 
 
 def rolls_in_words(rolls: Sequence[PlacedRoll]) -> str:

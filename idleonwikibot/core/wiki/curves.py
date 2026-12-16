@@ -18,6 +18,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.wiki.cost_formula import folded
 from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.common.scaling import Scaling
 
 #: The shapes a per-level fill takes (:data:`CURVES` names the fields each needs).
 CurveKind = Literal["add", "addDecay", "decay", "decayMulti", "double", "ceil", "cheaper", "power",
@@ -321,6 +322,30 @@ def curve_text(one: PerLevel, form: str = "value") -> str:
     if one.round == "down":
         return "{floor(" + _expression(one) + ")}"
     return "{" + _expression(one) + "}"
+
+
+def scaling(one: Scaling | None) -> dict[str, str | float | None]:
+    """One scaling as its three fields, ``form``, ``x1`` and ``x2``, or three blanks where there is none."""
+    if one is None:
+        return {"form": "", "x1": None, "x2": None}
+    return {"form": one.func, "x1": one.x1, "x2": one.x2}
+
+
+def scaling_curve(scaling: Scaling | None) -> PerLevel | None:
+    """A game scaling as a curve of the level (:func:`fitted_curve`); None for none or a constant."""
+    return fitted_curve(LevelCurve.of(scaling))
+
+
+def inverse_curve(scaling: Scaling | None, of: float | None) -> PerLevel | None:
+    """A screen's ``}`` over a decaying scaling: ``of`` less the bonus, by level; None where it writes none."""
+    if scaling is None or of is None or scaling.func != "decay" or scaling.x1 is None:
+        return None
+    return curve("decay", x1=-scaling.x1, x2=scaling.x2, base=float(of))
+
+
+def members_curve(start: float | None) -> PerLevel | None:
+    """A screen's ``]``: the level plus ``start``; None where it writes none."""
+    return None if start is None else curve("add", per=1, base=float(start))
 
 
 def _powered(found: re.Match[str]) -> str:

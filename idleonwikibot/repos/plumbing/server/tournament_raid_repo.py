@@ -11,8 +11,8 @@ from idleonwikibot.models.plumbing.server.tournament_raid_lineup import (
 )
 from idleonwikibot.models.plumbing.server.tournament_raid_loot import TournamentRaidLoot
 from idleonwikibot.repos._core.base import AnyRepository, Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.server.tournament_shop_item_repo import (
     TOURNAMENT,
     companion_ids,
@@ -123,7 +123,7 @@ class TournamentRaidLootRepo(Repository[TournamentRaidLoot]):
     """
 
     sections = ("CompanionDB",)
-    reading = Value(TournamentReading, TOURNAMENT)
+    reading = Section(TournamentReading, TOURNAMENT, one=True)
     place = Place("Server")
 
     def build(self) -> None:
@@ -137,7 +137,7 @@ class TournamentRaidLineupRepo(Repository[TournamentRaidLineup]):
     """
 
     sections = ("CompanionDB",)
-    reading = Value(TournamentReading, TOURNAMENT)
+    reading = Section(TournamentReading, TOURNAMENT, one=True)
     place = Place("Server")
 
     def build(self) -> None:

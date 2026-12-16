@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
-from idleonwikibot.models._core.types import Count, DisplayText, Numeric
+from idleonwikibot.models._core.types import Count, DisplayText
+from idleonwikibot.models._core.units import PercentFigure
 
 
 class ArcadeReward(Model):
@@ -28,7 +29,7 @@ class ArcadeReward(Model):
     #: How much one payout gives. A number on most rows and a phrase on a few.
     amount: str = column(1)
     #: Percentage chance of this reward, out of the tier's own total.
-    chance: Numeric = column(2)
+    chance: PercentFigure = column(2)
 
     class Meta:
         width = 3
@@ -38,7 +39,3 @@ class ArcadeReward(Model):
     def render(self) -> str:
         return f"{self.tier}: {self.id} x{self.amount} ({self.chance}%)"
 
-
-def picture_number(reward: str) -> int:
-    """The number of a reward's picture on the wiki: its id's stem, counted from 1 (``a7`` is 8)."""
-    return int(reward[1:]) + 1

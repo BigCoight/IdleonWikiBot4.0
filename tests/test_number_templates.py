@@ -13,8 +13,9 @@ from __future__ import annotations
 import pytest
 
 from idleonwikibot.core.wiki import numbers
-from idleonwikibot.core.wiki.numbers import Template, Unwritable, figure, whole_or_float
+from idleonwikibot.core.wiki.numbers import Template, Unwritable, figure, to_places
 from idleonwikibot.core.wiki.values import reading
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: The range the changelog actually publishes, measured over every consecutive
@@ -171,3 +172,8 @@ class TestPositionalWriter:
         assert whole_or_float("160.0") == 160
         assert isinstance(whole_or_float(160.0), int)
         assert whole_or_float(0.5) == 0.5
+
+
+def test_a_figure_to_places_keeps_that_many_decimals() -> None:
+    assert to_places(10 / 3, 1) == 3.3
+    assert to_places(3.0, 1) == 3.0

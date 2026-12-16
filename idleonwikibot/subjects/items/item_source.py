@@ -1,210 +1,80 @@
-"""``Module:ItemSource/data.json``: every way the game gives out an item."""
+"""``Module:ItemSource/data.json``: every way the game gives out an item (`ItemSourceEntryRepo`), as the wiki
+names and links it.
+
+- **A drop is named as the wiki spells its monster** (`Source.enemy_name`: ``Dewdrop Bronze Chest`` for the
+  game's ``Bronze Chest(W1)``); a monster nothing names, or named by a placeholder, is left unnamed, never
+  published by its id. A skilling node is labelled with its skill (``Mining Copper``) and links the skill's
+  Drops section, the skill being the game's (`EnemyArticleRepo`).
+- **A quest's reference is its NPC's page**; a condition naming a quest links the NPC's section offering it.
+- **A Gem Shop or Limited Special offer keeps its title only where it says more than the item's name**,
+  capitalised as a title; a Liquid Shop purchase is capitalised too. A bubble links its cauldron's page at its
+  own heading; a vendor its town's section of the vendors page. A drop or dungeon the game leaves unnamed
+  takes the name and page ``overrides/wiki/source_names.toml`` gives its reference.
+- ``when`` is the editions or periods a time-limited source ran in; ``gone`` is 1 where the current build no
+  longer gives the item that way; ``runtime`` is 1 where the game picks the item when it runs.
+
+A source no route reads from the game is written on the item's own page (``{{ItemWrittenSourceStore}}``).
+"""
 
 from __future__ import annotations
 
-import json
 import string
-from typing import Any
 
-from idleonwikibot.core.wiki.data_page import JSON_MODEL, NOTICE, DataPage
+from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
+from idleonwikibot.models.items.item_source import ItemSource as SourceRow
 from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.overrides import load, placeholder_names
-from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.cards.card_repo import CardRepo
-from idleonwikibot.repos.enemies.enemy_repo import EnemyRepo
-from idleonwikibot.repos.items.item_source_repo import ItemSourceRepo
+from idleonwikibot.repos.items import index as items
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
-from idleonwikibot.subjects._core.shared import item_field
-
-#: The place this page is filed under: ``places.toml``'s system.
-PLACE = Place("Items")
-
-#: What one source row carries, in the order the declaration lists it. `name`
-#: is published as `SourceName`: a query joining this to `ItemData` has both
-#: tables' names in scope, and two columns called `Name` is how the wrong one
-#: gets drawn.
-SOURCE_FIELDS: tuple[str, ...] = (
-    "kind",
-    "reference",
-    "name",
-    "page",
-    "quantity",
-    "chance",
-    "table",
-    "rolls",
-    "namedBy",
-    "origin",
-    "runtime",
-    "condition",
-    "when",
-    "gone",
-)
-
-
-def _skill_drops() -> dict[str, tuple[str, str]]:
-    """The game's `afkType` to the wiki's page and label for that skill."""
-    return {
-        str(one["afk_type"]): (str(one["page"]), str(one["label"]))
-        for one in load("skill_drops")["skill"]
-    }
-
-
-def _skilling(source: Source, one: Any) -> tuple[str, str] | None:
-    """The page and label a skilling node's drops link to, or None.
-
-    A node is not a monster and the wiki gives it no page of its own: it links
-    the skill's Drops section and labels it with the skill and the node, so
-    `Copper` is written ``[[Mining#Drops|Mining Copper]]``. That holds even
-    where the node does have a page -- `Copper Vein` exists and the drop tables
-    do not use it.
-
-    **Which skill is the game's answer, not ours.** `MonsterDetails.afkType`
-    says MINING, CHOPPIN, CATCHING, FISHING or SPELUNKING on the 60 nodes and
-    FIGHTING on everything else, so a forge or a bug nest is not swept in by a
-    name that looks like a node's. `overrides/tables/skill_drops.toml` holds
-    only the wiki's half of it.
-    """
-    if one.kind != SourceKind.Drop or not one.reference:
-        return None
-    enemy = source.repo(EnemyRepo).get(one.reference)
-    if enemy is None or enemy.details is None:
-        return None
-    return _skill_drops().get(str(enemy.details.afk_type))
-
-
-def _source_name(source: Source, one: Any) -> str:
-    """A drop's source as the wiki spells it, and every other kind unchanged.
-
-    `ItemSourceRepo` stores what the game calls a monster, which is right for the
-    repository and wrong on a page: the game says ``Bronze Chest(W1)`` where
-    the wiki has always written ``Dewdrop Bronze Chest``, naming the colosseum
-    rather than the world. Applying the wiki's own naming is the renderer's
-    job and this is the renderer, so it happens on the way out and the
-    repository keeps saying what the game says.
-
-    **Only a drop is renamed.** Its `reference` is a monster and
-    `Source.enemy_name` knows what to do with one. A quest's reference is an
-    NPC and its name is the quest; a vendor's is a map index and its name is
-    the town. Neither is a monster and neither would survive the lookup.
-
-    **An id is never published as a name.** `enemy_name` answers with the
-    internal id where nothing spells one out, which is the right answer to
-    `what is this` and the wrong one to print on a page -- `GrasslandsBoss` on
-    46 rows reads as a typo rather than as the gap it is. Where that is all the
-    resolver has, the name stays empty and `NamedBy` goes on saying so.
-
-    **A name the repository never found is filled where the resolver has one.**
-    103 drop rows arrive unnamed and the resolver names 28 of them -- the
-    fishing spots, which the drop tables reference but do not spell out. Those
-    are a real name from the game, not a guess, and leaving them empty would
-    hide a source the bot can see.
-    """
-    was = (one.name or "").strip()
-    if one.kind != SourceKind.Drop or not one.reference:
-        return was
-    # `resolved` is the question, `enemy_name` is the answer. Asking whether
-    # the name came back equal to the id would blank the mining nodes, whose
-    # name is their id: `Copper` names the vein on 15 rows and is not a
-    # fallback. `resolved` says None where nothing names one, which is the
-    # thing actually being asked.
-    known = source.repo(DisplayNameRepo).resolved(NameSource.MONSTER, one.reference)
-    if known is None or known.strip().lower() in placeholder_names():
-        return ""
-    found = source.enemy_name(one.reference).strip() or was
-    skill = _skilling(source, one)
-    # `Mining Copper`, not `Copper`: the label the wiki writes beside the
-    # skill's Drops section, and the node alone would read as an ore.
-    return f"{skill[1]} {found}" if skill and found else found
-
-
-def _condition(source: Source, condition: str) -> str:
-    """What a source waits on, as the page shows it.
-
-    A quest is linked to the NPC's section that offers it, as the enemy pages
-    link it; the game's own words for any other condition are kept as they are.
-    """
-    if not condition:
-        return ""
-    found = source.quest(condition)
-    if found is None:
-        return condition
-    npc, title = found
-    return f"([[{npc}#{title}|{npc}]])"
-
+from idleonwikibot.views.enemies.enemy_articles import EnemyArticleRepo
 
 #: The kinds named by an offer title the game writes in capitals.
 SHOP_TITLED = frozenset({SourceKind.GemShop, SourceKind.LimitedSpecial})
-
 #: The shop's own name, which a title adds nothing to.
 SHOP_WORDS = frozenset({"gem", "shop"})
-
 #: Where a bubble's cauldron page lives: ``Alchemy/<cauldron>``.
 CAULDRON_PAGE = "Alchemy/{cauldron}"
 #: The wiki's page of every town's shop; each town is a section of it, under the town's name.
 VENDOR_PAGE = "Vendors"
 
 
+def _skilling(source: Source, one: SourceRow) -> tuple[str, str] | None:
+    """The page and label a skilling node's drops link to, or None."""
+    if one.kind != SourceKind.Drop or not one.reference:
+        return None
+    article = source.repo(EnemyArticleRepo).get(one.reference)
+    if article is None or article.skill_page is None or article.skill_label is None:
+        return None
+    return article.skill_page, article.skill_label
+
+
+def _source_name(source: Source, one: SourceRow) -> str:
+    """A drop's source as the wiki spells it, and every other kind's name unchanged."""
+    was = one.name.strip()
+    if one.kind != SourceKind.Drop or not one.reference:
+        return was
+    known = source.repo(DisplayNameRepo).resolved(NameSource.MONSTER, one.reference)
+    if known is None or known.strip().lower() in placeholder_names():
+        return ""
+    found = source.enemy_name(one.reference).strip() or was
+    skill = _skilling(source, one)
+    return f"{skill[1]} {found}" if skill and found else found
+
+
+def _condition(source: Source, condition: str) -> str:
+    """What a source waits on: a quest linked to the NPC's section offering it, other words as the game wrote them."""
+    found = source.quest(condition) if condition else None
+    if found is None:
+        return condition
+    npc, title = found
+    return f"([[{npc}#{title}|{npc}]])"
+
+
 def _words(text: str) -> set[str]:
     """A label's words, lowercased, punctuation dropped."""
     return {"".join(c for c in word if c.isalnum()) for word in text.lower().split()} - {""}
-
-
-def _capitalised(text: str) -> str:
-    """The game's capitals as a title: ``JUST ONE, PLEASE`` is ``Just One, Please``."""
-    return string.capwords(text)
-
-
-def _presented(source: Source, item: str, one: Any, said: dict[str, Any]) -> None:
-    """Apply the wiki's naming to one row, in place.
-
-    - **A Gem Shop or Limited Special row keeps its offer title only where the
-      title says more than the item's name.** The game writes every offer in
-      capitals, and many Limited Specials are titled with the item's own name;
-      such a title is dropped, and a kept one is capitalised as a title.
-      The module draws the shop's link before it.
-    - **A Liquid Shop purchase's title** is capitalised the same way.
-    - **A bubble links its cauldron's page at its own heading**:
-      ``Alchemy/Kazam Cauldron#Level_Up_Gift``, the heading being the bubble's
-      name capitalised. The bubble's reference is its cauldron.
-    - **A vendor** links its town's section of the vendors page.
-    - **A drop or a dungeon the game leaves unnamed** takes the name and page
-      `overrides/wiki/source_names.toml` gives its reference.
-    """
-    name = str(one.name or "")
-    if one.kind in SHOP_TITLED:
-        title = _capitalised(name)
-        mine, theirs = _words(title), _words(source.item_name(item))
-        said["name"] = (
-            "" if not mine or mine <= SHOP_WORDS or mine <= theirs or theirs <= mine else title
-        )
-    elif one.kind == SourceKind.LiquidShop:
-        said["name"] = _capitalised(name)
-    elif one.kind == SourceKind.Bubble and one.reference:
-        heading = _capitalised(name)
-        said["name"] = heading
-        said["page"] = CAULDRON_PAGE.format(cauldron=one.reference) + "#" + heading.replace(" ", "_")
-    elif one.kind == SourceKind.Vendor and name:
-        said["page"] = VENDOR_PAGE + "#" + name.replace(" ", "_")
-    elif one.kind in (SourceKind.Drop, SourceKind.Dungeon) and one.reference in _unnamed_sources():
-        said["name"], said["page"] = _unnamed_sources()[one.reference]
-
-
-def published_name(source: Source, item: str, one: Any) -> str:
-    """A source's name as the item's sources list publishes it."""
-    said: dict[str, Any] = {"name": _source_name(source, one)}
-    _presented(source, item, one, said)
-    return str(said.get("name") or "")
-
-
-def _own_monster_first(source: Source, item: str, held: list[Any]) -> list[Any]:
-    """A card's list with its own monster's drop row first, the rest in order."""
-    card = source.repo(CardRepo).get(item.removeprefix("Cards")) if item.startswith("Cards") else None
-    if card is None:
-        return held
-    monster = str(card.monster)
-    return sorted(held, key=lambda one: not (one.kind == SourceKind.Drop and one.reference == monster))
 
 
 def _unnamed_sources() -> dict[str, tuple[str, str]]:
@@ -215,76 +85,56 @@ def _unnamed_sources() -> dict[str, tuple[str, str]]:
     }
 
 
-#: Kinds the bot works out but does not publish. A `Code` source names the
-#: handler that granted the item, which reads as `Killing a monster` at best and
-#: as nothing at all on a third of them.
-NOT_PUBLISHED = frozenset({SourceKind.Code})
+def presented(source: Source, item: str, one: SourceRow) -> tuple[str, str]:
+    """A source's name and page as the item's sources list publishes them (module docstring)."""
+    skill = _skilling(source, one)
+    return _presented(source, item, one, _source_name(source, one), one.page or (skill[0] if skill else ""))
 
 
-def item_source_data(source: Source, version: str) -> DataPage:
-    """Every way the game gives out an item, one row per way.
+def _presented(source: Source, item: str, one: SourceRow, name: str, page: str) -> tuple[str, str]:
+    """A shop offer's, bubble's, vendor's or unnamed source's name and page, over its ``name`` and ``page``."""
+    if one.kind in SHOP_TITLED:
+        title = string.capwords(one.name)
+        mine, theirs = _words(title), _words(source.item_name(item))
+        name = "" if not mine or mine <= SHOP_WORDS or mine <= theirs or theirs <= mine else title
+    elif one.kind == SourceKind.LiquidShop:
+        name = string.capwords(one.name)
+    elif one.kind == SourceKind.Bubble and one.reference:
+        name = string.capwords(one.name)
+        page = CAULDRON_PAGE.format(cauldron=one.reference) + "#" + name.replace(" ", "_")
+    elif one.kind == SourceKind.Vendor and one.name:
+        page = VENDOR_PAGE + "#" + one.name.replace(" ", "_")
+    elif one.kind in (SourceKind.Drop, SourceKind.Dungeon) and one.reference in _unnamed_sources():
+        name, page = _unnamed_sources()[one.reference]
+    return name, page
 
-    6,284 rows over 1,977 items, against the wiki's own cache of 2,041 rendered
-    blobs. **Ours is structured where theirs is a sentence**, so a page can ask
-    for drops above a rate, or every item a vendor sells, which the blob cannot
-    answer at all.
 
-    `ordering` is the source's place in that item's list, published so a page
-    can draw them in the order the bot found them rather than whatever order
-    Cargo hands back. A card's own monster's drop row comes first.
+class SourceShown(d.Shown[items.ItemSourceEntry]):
+    """A source's reference, name, page and condition as the page writes them, and its editions and flags as
+    Cargo holds them."""
 
-    `origin` says **which part of the bot claimed this**, and it is the one
-    column here that is not about the game: a row saying `DropTableRepo` is a
-    row whose evidence can be found again. It is what makes a disagreement with
-    the wiki's own tables a question somebody can answer.
+    reference: str | None = None
+    name: str | None = None
+    page: str | None = None
+    condition: str | None = None
+    runtime: int | None = None
+    when: str | None = None
+    gone: int | None = None
 
-    **Not every kind the bot finds is worth a row.** `Code` is where the game
-    hands an item over from its own code rather than from a table, and what it
-    can be told about the occasion is `Killing a monster` or nothing at all.
-    That is not a source a reader can act on, so those rows are not published.
+    @classmethod
+    def of(cls, one: items.ItemSourceEntry, source: Source, **given: object) -> SourceShown:
+        it = one.source
+        name, page = presented(source, one.item, it)
+        reference = source.npc_name(it.reference) if it.kind == SourceKind.Quest and it.reference else it.reference
+        return super().of(one, source, reference=reference or None, name=name or None, page=page or None,
+                          condition=_condition(source, it.condition) or None, runtime=1 if it.runtime else None,
+                          when=", ".join(it.when) or None, gone=None if it.available else 1)
 
-    A source no route reads from the game is written on the item's own page
-    (`{{ItemWrittenSourceStore}}`), not here.
-    """
-    rows: list[dict[str, Any]] = []
-    for item, held in source.repo(ItemSourceRepo).items():
-        # Filtered before numbering: `ordering` is the source's place in the
-        # item's list, and skipping mid-count would leave gaps in it.
-        from_game = _own_monster_first(
-            source, item, [one for one in held.sources if one.kind not in NOT_PUBLISHED])
-        for at, one in enumerate(from_game, start=1):
-            said = one.model_dump(by_alias=True)
-            said["name"] = _source_name(source, one)
-            # A quest's reference is its NPC, linked by the page's title.
-            if one.kind == SourceKind.Quest and one.reference:
-                said["reference"] = source.npc_name(str(one.reference))
-            # A skilling node's page, where the source has none of its own.
-            skill = _skilling(source, one)
-            if skill and not said.get("page"):
-                said["page"] = skill[0]
-            said["condition"] = _condition(source, one.condition)
-            _presented(source, item, one, said)
-            # The editions or periods a time-limited source ran in, and whether
-            # the current build no longer gives the item that way.
-            said["when"] = ", ".join(one.when)
-            said["gone"] = not one.available
-            row: dict[str, Any] = {"item": item, "ordering": at}
-            for field in SOURCE_FIELDS:
-                row.update(item_field(field, said.get(field)))
-            rows.append(row)
-    payload = {
-        "_generated": {
-            "by": "IdleonWikiBot",
-            "from": version,
-            "notice": NOTICE,
-            "items": len(source.repo(ItemSourceRepo).items()),
-            "sources": len(rows),
-        },
-        "sources": rows,
-    }
-    return DataPage(
-        title="Module:ItemSource/data.json",
-        text=json.dumps(payload, ensure_ascii=False, indent=1) + "\n",
-        content_model=JSON_MODEL,
-        filename="ItemSource-data.json",
-    )
+
+class ItemSource(d.Subject):
+    """Every source of every item, for the Cargo store ``ItemSource``."""
+
+    place = d.Place("Items")
+
+    sources = d.Listed(items.ItemSourceEntryRepo, row=SourceShown,
+                       counts={"items": items.ItemSourceRepo, "sources": None})

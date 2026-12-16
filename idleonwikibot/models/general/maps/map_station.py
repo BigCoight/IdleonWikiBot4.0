@@ -35,6 +35,9 @@ class MapStation(Model):
     #: The NPC whose station it is (its picture, the NPC's internal name); none for a station of its own.
     npc: str | None = None
 
+    class Meta:
+        hide = ("key",)
+
     def render(self) -> str:
         opened = f" opens {self.menu}/{self.menu2}" if self.menu is not None or self.menu2 is not None else ""
         return f"map {self.map}: {self.picture} ({self.handler or 'clicked'}){opened}"

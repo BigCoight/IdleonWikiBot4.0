@@ -29,7 +29,8 @@ def test_every_hat_is_taken_with_its_bonus_slots_both_ways(cut: Callable[[], Ver
     assert hats.get("EquipmentHats136") is None
     for one in hats.as_list:
         slots = [(slot.value, slot.words) for slot in one.bonuses]
-        both = [(one.bonus1_value, one.bonus1_words), (one.bonus2_value, one.bonus2_words)]
+        given = one.derived()
+        both = [(given["bonus1_value"], given["bonus1_words"]), (given["bonus2_value"], given["bonus2_words"])]
         assert slots == [pair for pair in both if pair[0] is not None]
 
 

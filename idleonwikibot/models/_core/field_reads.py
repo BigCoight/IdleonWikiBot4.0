@@ -36,6 +36,21 @@ def is_class(value: object) -> TypeIs[type[object]]:
     return found
 
 
+def is_map(value: object) -> TypeIs[Mapping[object, object]]:
+    """Whether ``value`` is a mapping, its keys and values read as objects: a bare ``isinstance`` leaves them unknown."""
+    return isinstance(value, Mapping)
+
+
+def is_list(value: object) -> TypeIs[list[object]]:
+    """Whether ``value`` is a list, its entries read as objects: a bare ``isinstance`` leaves them unknown."""
+    return isinstance(value, list)
+
+
+def is_items(value: object) -> TypeIs[list[object] | tuple[object, ...]]:
+    """Whether ``value`` is a list or a tuple, its entries read as objects."""
+    return isinstance(value, list | tuple)
+
+
 def is_model(value: object) -> TypeIs[BaseModel]:
     """Whether ``value`` is a pydantic model; the class read bare carries its constructor's ``**data: Any``."""
     model: type[BaseModel] = BaseModel
@@ -92,6 +107,31 @@ class JoinedParts:
         return field_value(self._primary, name)
 
 
+def fields_of(record: BaseModel, without: Collection[str] = ()) -> dict[str, object]:
+    """A record's fields by name, as a model's ``from_record`` takes them as ``given``, but those ``without``
+    names: one row's fields laid over another record."""
+    return {name: field_value(record, name) for name in type(record).model_fields if name not in without}
+
+
+class RecordParts:
+    """A record read with further values, as ``model_validate(from_attributes=True)`` reads it: each of
+    ``given`` by its name, else the record's own field.
+
+    Args:
+        record: The record whose fields a model declares.
+        given: Values for fields the record does not hold, or holds under another name, by name.
+    """
+
+    def __init__(self, record: BaseModel, given: Mapping[str, object]) -> None:
+        self._record = record
+        self._given = given
+
+    def __getattr__(self, name: str) -> object:
+        if name in self._given:
+            return self._given[name]
+        return field_value(self._record, name)
+
+
 class RowParts:
     """A source row read under a published row's field names, as ``model_validate(from_attributes=True)``
     reads it: each of ``names`` the source holds, through ``made`` (a nested row made by its own ``of``).
@@ -100,16 +140,21 @@ class RowParts:
         source: The row a table draws.
         names: The published row's fields; any other name is absent.
         made: The field's name and the source's value -> the value the published row takes.
+        given: Values for fields the source does not hold, by name.
     """
 
-    def __init__(self, source: BaseModel, names: Collection[str], made: Made) -> None:
+    def __init__(self, source: BaseModel, names: Collection[str], made: Made,
+                 given: Mapping[str, object] | None = None) -> None:
         self._source = source
         self._names = names
         self._made = made
+        self._given = given or {}
 
     def __getattr__(self, name: str) -> object:
         if name not in self._names:
             raise AttributeError(name)
+        if name in self._given:
+            return self._given[name]
         return self._made(name, field_value(self._source, name))
 
 

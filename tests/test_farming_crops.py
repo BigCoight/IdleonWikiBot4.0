@@ -56,7 +56,7 @@ def test_growing_time_and_exp_follow_cropcalcs(crops: dict[int, FarmingCrop]) ->
 
 def test_the_depot_shows_two_event_stickers(cut_build: Version) -> None:
     stickers = FarmingEventStickerRepo.load(cut_build).as_list
-    assert [(one.event_shop, one.name.raw, one.sprite) for one in stickers] == [
+    assert [(one.event_shop, str(one.name), one.sprite) for one in stickers] == [
         (37, "Rift Guy Sticker", "FarmStickerSrift"),
         (49, "Doggie Sticker", "FarmStickerSdog"),
     ]

@@ -6,9 +6,9 @@ from idleonwikibot.facts.world_6.tesseract.tesseract_rules import TESSERACT_RULE
 from idleonwikibot.models._core.plain_values import Texts
 from idleonwikibot.models.world_6.tesseract.tesseract_rules import TesseractRules
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The one row: the screen has one set of rules.
 ONLY = "tesseract"
@@ -33,7 +33,7 @@ class TesseractRulesRepo(Repository[TesseractRules]):
     """
 
     sections = ("NinjaInfo",)
-    barred_maps = OptionalValue(Texts, "NinjaInfo", entry=NO_ENERGY)
+    barred_maps = Section(Texts, "NinjaInfo", entry=NO_ENERGY, one=True, optional=True)
     columns_from = "_customblocks"
     place = Place("Tesseract")
 

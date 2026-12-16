@@ -11,7 +11,7 @@ from idleonwikibot.repos._core.version import Version
 from idleonwikibot.subjects.account.character_slots.mechanics import Mechanics
 from idleonwikibot.subjects.general.skills import skilling
 from idleonwikibot.subjects.world_1.star_signs import star_signs
-from idleonwikibot.subjects.world_7.research.research import Research
+from idleonwikibot.subjects.world_7.research import Research
 from idleonwikibot.subjects.world_7.the_clamworks.clamworks import Clamworks
 
 

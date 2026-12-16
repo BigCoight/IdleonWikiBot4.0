@@ -29,8 +29,7 @@ class EventBoxFacts(Repository[EventBoxOutcome]):
         rows, problems = outcomes_of(found)
         for problem in problems:
             self.version.problem(problem)
-        for key, outcome in rows:
-            self.add(key, outcome)
+        self.add_rows(dict(rows))
 
 
 def outcomes_of(found: EventBoxesRecord) -> tuple[list[tuple[str, EventBoxOutcome]], list[str]]:
@@ -40,11 +39,9 @@ def outcomes_of(found: EventBoxesRecord) -> tuple[list[tuple[str, EventBoxOutcom
     for box in found.boxes:
         for index, leaf in enumerate(box.outcomes):
             try:
-                outcome = EventBoxOutcome(
+                outcome = EventBoxOutcome.from_record(
+                    box,
                     index=index,
-                    box=box.box,
-                    trigger=box.trigger,
-                    opens_with=box.opens_with,
                     **outcome_fields(leaf),
                     counter=BoxCounter.from_record_or_none(box.counter),
                     rare=BoxRarePrize.from_record_or_none(box.rules.rare if box.rules else None),

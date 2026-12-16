@@ -11,8 +11,8 @@ from idleonwikibot.models._core.plain_values import (
 from idleonwikibot.models.world_2.alchemy.alchemy_vial import AlchemyVial
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The group of `AlchemyDescription` holding the vials' names and text. The
 #: cauldrons come first; see `overrides/tables/cauldrons.toml` for the order.
@@ -36,10 +36,10 @@ class AlchemyVialRepo(Repository[AlchemyVial]):
     holds them as rows.
     """
 
-    items_of = Value(Texts, "AlchemyVialItems")
-    chances = Value(Numbers, "AlchemyVialItemsPCT")
-    levels = Value(Figures, "AlchemyVialQTYreq")
-    descriptions = GroupedSection(Texts, "AlchemyDescription")
+    items_of = Section(Texts, "AlchemyVialItems", one=True)
+    chances = Section(Numbers, "AlchemyVialItemsPCT", one=True)
+    levels = Section(Figures, "AlchemyVialQTYreq", one=True)
+    descriptions = Section(Texts, "AlchemyDescription", grouped=True)
     columns_from = "AlchemyVialItems"
     place = Place("Alchemy")
 

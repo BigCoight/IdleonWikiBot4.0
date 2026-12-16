@@ -1,18 +1,5 @@
 # Subject modules not yet in the shape, per departure kind (tests/test_subject_shape.py). Only fall.
 
-["subjects/_core/bonus_curves.py"]
-"cast" = 6
-"hand code" = 49
-
-["subjects/_core/bonus_entries.py"]
-"cast" = 1
-"hand code" = 178
-"regex" = 2
-
-["subjects/_core/bonus_systems.py"]
-"hand code" = 23
-"validation" = 2
-
 ["subjects/_core/boxes.py"]
 "cast" = 2
 "hand code" = 53
@@ -23,149 +10,14 @@
 "hand code" = 66
 "validation" = 8
 
-["subjects/_core/shared.py"]
-"cast" = 3
-"hand code" = 85
-"regex" = 3
-
 ["subjects/_core/uses.py"]
 "cast" = 1
 "hand code" = 28
 "validation" = 4
 
-["subjects/account/character_slots/mechanics.py"]
+["subjects/account/upgrade_vault.py"]
 "cast" = 2
-"hand code" = 17
-"regex" = 1
-"string rows" = 4
-
-["subjects/account/friends/friend_bonuses.py"]
-"cast" = 2
-"hand code" = 74
-"string rows" = 1
-
-["subjects/account/gem_shop/gemshop.py"]
-"cast" = 2
-"hand code" = 36
-"string rows" = 1
-
-["subjects/account/gem_shop/limited_specials.py"]
-"cast" = 4
-"hand code" = 45
-"regex" = 1
-"string rows" = 1
-
-["subjects/account/guild_bonuses/guilds.py"]
-"cast" = 2
-"hand code" = 37
-"string rows" = 4
-
-["subjects/account/minigames/minigames.py"]
-"cast" = 10
-"hand code" = 39
-"string rows" = 4
-
-["subjects/account/pack_mule/pack_mule.py"]
-"cast" = 6
-"hand code" = 82
-"string rows" = 3
-
-["subjects/account/pack_mule/pack_mule_hard.py"]
-"hand code" = 17
-"regex" = 1
-
-["subjects/account/pack_mule/pack_mule_search.py"]
-"hand code" = 83
-
-["subjects/account/pet_mart/pet_mart.py"]
-"cast" = 1
-"hand code" = 84
-"string rows" = 6
-
-["subjects/account/pets/companion.py"]
-"hand code" = 17
-"string rows" = 1
-
-["subjects/account/pets/event_pets.py"]
-"hand code" = 28
-"string rows" = 1
-"validation" = 1
-
-["subjects/account/tasks/tasks.py"]
-"cast" = 8
-"hand code" = 120
-"string rows" = 6
-
-["subjects/account/tome/tome.py"]
-"cast" = 4
-"hand code" = 45
-"string rows" = 5
-
-["subjects/account/tournament/leaderboards.py"]
-"cast" = 1
-"hand code" = 46
-"string rows" = 5
-
-["subjects/account/tournament/raid_odds.py"]
-"hand code" = 16
-
-["subjects/account/tournament/tournament.py"]
-"cast" = 4
-"hand code" = 93
-"string rows" = 8
-
-["subjects/account/upgrade_vault/upgrade_vault.py"]
-"cast" = 10
-"hand code" = 101
-"regex" = 4
-"string rows" = 3
-
-["subjects/all_systems/bonus_list.py"]
-"hand code" = 106
-"regex" = 1
-"validation" = 1
-
-["subjects/all_systems/bonuses.py"]
-"hand code" = 30
-
-["subjects/all_systems/royal_guardian.py"]
-"cast" = 14
-"hand code" = 56
-"string rows" = 4
-"validation" = 1
-
-["subjects/cards/card_packs/card_pack.py"]
-"cast" = 10
-"hand code" = 162
-"regex" = 6
-"string rows" = 3
-
-["subjects/enemies/bosses/boss.py"]
-"cast" = 21
-"hand code" = 78
-"string rows" = 3
-
-["subjects/enemies/enemy.py"]
-"cast" = 13
-"hand code" = 73
-
-["subjects/enemies/enemy_drops.py"]
-"cast" = 20
-"hand code" = 102
-
-["subjects/enemies/enemy_places.py"]
-"cast" = 3
-"hand code" = 68
-"validation" = 4
-
-["subjects/enemies/enemy_stats.py"]
-"cast" = 5
-"hand code" = 30
-
-["subjects/enemies/masterclass_drops.py"]
-"cast" = 3
-"hand code" = 22
-"string rows" = 1
+"hand code" = 15
 
 ["subjects/events/birthday_card.py"]
 "hand code" = 6
@@ -203,36 +55,9 @@
 "hand code" = 21
 "string rows" = 3
 
-["subjects/items/equipment_sets/set_bonuses.py"]
-"cast" = 1
-"hand code" = 12
-"string rows" = 1
-
-["subjects/items/item.py"]
-"cast" = 1
-"hand code" = 22
-
-["subjects/items/item_extras.py"]
-"hand code" = 77
-
 ["subjects/items/item_source.py"]
-"hand code" = 81
-"validation" = 2
-
-["subjects/items/item_uses.py"]
-"hand code" = 14
-
-["subjects/items/skeleton_key.py"]
-"cast" = 4
-"hand code" = 24
-"regex" = 1
-"string rows" = 1
-"validation" = 2
-
-["subjects/items/vendors/vendors.py"]
-"cast" = 3
-"hand code" = 13
-"string rows" = 1
+"hand code" = 45
+"validation" = 1
 
 ["subjects/npcs/npc.py"]
 "cast" = 1
@@ -241,11 +66,8 @@
 ["subjects/npcs/npc_dialogue.py"]
 "hand code" = 26
 
-["subjects/npcs/quests/quest.py"]
+["subjects/npcs/quest.py"]
 "hand code" = 18
-
-["subjects/plumbing/text/glyphs.py"]
-"hand code" = 14
 
 ["subjects/talents/classes/classes.py"]
 "cast" = 1
@@ -323,10 +145,7 @@
 "hand code" = 114
 "string rows" = 5
 
-["subjects/world_2/arcade/arcade.py"]
-"hand code" = 4
-
-["subjects/world_2/bonus_ballot/bonus_ballot.py"]
+["subjects/world_2/bonus_ballot.py"]
 "hand code" = 2
 "string rows" = 1
 
@@ -395,8 +214,8 @@
 "string rows" = 3
 
 ["subjects/world_3/worship/worship.py"]
-"cast" = 2
 "hand code" = 37
+"cast" = 2
 "string rows" = 4
 "validation" = 1
 
@@ -460,7 +279,7 @@
 
 ["subjects/world_5/gaming/palette.py"]
 "cast" = 12
-"hand code" = 25
+"hand code" = 24
 "validation" = 1
 
 ["subjects/world_5/gaming/superbits.py"]
@@ -468,47 +287,14 @@
 "hand code" = 10
 
 ["subjects/world_5/gaming/upgrades.py"]
-"hand code" = 23
-"regex" = 6
+"hand code" = 19
+"regex" = 4
 
 ["subjects/world_5/sailing/sailing.py"]
 "cast" = 6
 "hand code" = 100
 "regex" = 8
 "string rows" = 8
-
-["subjects/world_5/the_caverns/buff_caverns.py"]
-"cast" = 7
-"hand code" = 61
-"validation" = 2
-
-["subjects/world_5/the_caverns/camp.py"]
-"cast" = 2
-"hand code" = 25
-
-["subjects/world_5/the_caverns/layers.py"]
-"hand code" = 8
-
-["subjects/world_5/the_caverns/monuments.py"]
-"cast" = 5
-"hand code" = 103
-"regex" = 3
-
-["subjects/world_5/the_caverns/page.py"]
-"hand code" = 23
-"string rows" = 17
-
-["subjects/world_5/the_caverns/scaling.py"]
-"cast" = 6
-"hand code" = 19
-
-["subjects/world_5/the_caverns/villagers.py"]
-"cast" = 1
-"hand code" = 8
-
-["subjects/world_5/the_caverns/workshop.py"]
-"cast" = 19
-"hand code" = 67
 
 ["subjects/world_6/compass/windwalker.py"]
 "cast" = 9
@@ -521,7 +307,7 @@
 "hand code" = 56
 "string rows" = 9
 
-["subjects/world_6/grimoire/grimoire.py"]
+["subjects/world_6/grimoire.py"]
 "cast" = 2
 "hand code" = 9
 "regex" = 2
@@ -550,7 +336,7 @@
 "hand code" = 19
 "string rows" = 4
 
-["subjects/world_6/tesseract/tesseract.py"]
+["subjects/world_6/tesseract.py"]
 "cast" = 2
 "hand code" = 33
 "string rows" = 1
@@ -571,10 +357,10 @@
 "hand code" = 2
 "string rows" = 2
 
-["subjects/world_7/jelly_operation/jelly_operator.py"]
+["subjects/world_7/jelly_operator.py"]
+"hand code" = 103
 "cast" = 19
-"hand code" = 130
-"string rows" = 5
+"string rows" = 3
 
 ["subjects/world_7/legend_talents/legend_talents.py"]
 "cast" = 11
@@ -584,10 +370,10 @@
 
 ["subjects/world_7/luminous_menagerie/menagerie.py"]
 "cast" = 9
-"hand code" = 41
+"hand code" = 39
 "string rows" = 1
 
-["subjects/world_7/meritocracy/multi_meritocracy.py"]
+["subjects/world_7/multi_meritocracy.py"]
 "hand code" = 2
 "string rows" = 1
 
@@ -597,7 +383,7 @@
 "regex" = 2
 "string rows" = 2
 
-["subjects/world_7/research/research.py"]
+["subjects/world_7/research.py"]
 "cast" = 8
 "hand code" = 54
 "string rows" = 1
@@ -625,7 +411,7 @@
 "hand code" = 32
 "regex" = 1
 
-["subjects/world_7/sushi_station/sushi_station.py"]
+["subjects/world_7/sushi_station.py"]
 "cast" = 11
 "hand code" = 58
 "string rows" = 2

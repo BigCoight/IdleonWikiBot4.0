@@ -6,16 +6,18 @@ from idleonwikibot.facts.world_7.ore_muncher.ore_munch_cost_item import (
     ORE_MUNCH_COST_ITEM,
 )
 from idleonwikibot.facts.world_7.ore_muncher.ore_munch_rules import ORE_MUNCH_RULES
-from idleonwikibot.models._core.rule_price import RULE_NAMED
+from idleonwikibot.models._core.rule_price import RULE_NAMED, RulePrice
 from idleonwikibot.models._core.types import ItemId
-from idleonwikibot.models.world_7.ore_muncher.ore_munch_food import (
+from idleonwikibot.models.world_7.ore_munch_food import (
+    OreMunchFood,
     OreMunchFoodItem,
-    OreMunchFoodRow,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos._core.declared import Valued, ValuedRepo
+from idleonwikibot.repos._core.bound_rules import ValuedRepo
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
 from idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo import OreMunchPriceRepo
 
@@ -24,14 +26,14 @@ class OreMunchRankRepo(ValuedRepo):
     """`RankREQ_forBonus(food)`: the Ore Muncher rank a food's bonus needs."""
 
     place = Place("Ore Muncher")
-    valued = Valued(ORE_MUNCH_RULES, "RankREQ_forBonus", over=OreMunchFoodRepo, terms=(("t", "food"),))
+    declared = Rule(ORE_MUNCH_RULES, "RankREQ_forBonus", over=OreMunchFoodRepo, terms=(("t", "food"),), mode=Mode.VALUED)
 
 
 class OreMunchCostTypeRepo(ValuedRepo):
     """`CostType(muncher, food)`: the cost type a food's levels are paid in."""
 
     place = Place("Ore Muncher")
-    valued = Valued(ORE_MUNCH_RULES, "CostType", over=OreMunchFoodRepo, terms=(("t", "muncher"), ("i", "food")))
+    declared = Rule(ORE_MUNCH_RULES, "CostType", over=OreMunchFoodRepo, terms=(("t", "muncher"), ("i", "food")), mode=Mode.VALUED)
 
 
 class OreMunchCostItemRepo(Repository[OreMunchFoodItem]):
@@ -51,7 +53,15 @@ class OreMunchCostItemRepo(Repository[OreMunchFoodItem]):
             self.add(key, OreMunchFoodItem(item=ItemId(f"{named.prefix}{int(one.value)}")))
 
 
-class OreMunchFoods(Combined[OreMunchFoodRow]):
+class OreMunchFoodsRow(OreMunchFood):
+    """A food with its price by level, the rank its bonus needs, and the item it is paid in."""
+
+    cost: RulePrice | None = None
+    rank: float | None = None
+    cost_item: ItemId | None = None
+
+
+class OreMunchFoods(Combined[OreMunchFoodsRow]):
     """Each food with its price, the rank its bonus needs and the item it is paid in."""
 
     primary = OreMunchFoodRepo

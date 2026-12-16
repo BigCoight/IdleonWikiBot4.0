@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInText
 from idleonwikibot.models._core.types import Numeric
 
 
-class CookingMasteryFlavour(Model):
+class CookingMasteryFlavour(Model, KeyedByIndex, WordsInText):
     """One flavour: its name, what a level adds, the rank that unlocks it, and
     the game's hover for it (``{`` is the amount at the flavour's level)."""
 

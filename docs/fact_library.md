@@ -10,6 +10,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `operator` (`core.extract.nodes`): The type of a node's operator, empty where it has none
 - `call_arguments` (`core.extract.nodes`): The argument expressions of a call or a ``new``, comments left out
 - `unwrapped` (`core.extract.nodes`): The node inside any parentheses around it
+- `read_into` (`core.extract.nodes`): Whether ``node``, past the parentheses around it, is what a member or subscript reads into (``i`` of ``i.h``)
 - `walk` (`core.extract.nodes`): The node, then every node under it, each parent before its children in order
 - `every_node` (`core.extract.nodes`): The node and every node under it, for a search that needs each once and no order
 - `conjoined` (`core.extract.nodes`): The tests an ``&&`` chain joins, each on its own and out of its parentheses
@@ -262,6 +263,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `PushedAt` (`facts.shapes.scratch`): The slot of ``list`` the picture ``picture`` is pushed into: how many times the function holding this literal pushes onto ``list`` before it
 - `site_rules_fact` (`facts.shapes.site_rules`): A fact holding the rules written at ``sites``: per key, an anchor and the pattern of the rule's site, or the :class:`SiteRule` itself where it takes more
 - class `SiteRulesRead` (`facts.shapes.site_rules`): A site rules fact's reader: ``{"block": "", "rules": {key: rule}}``, each rule with what it reads and the page inputs declared for it
+- `as_written` (`facts.shapes.site_rules`): ``declared`` with each term on a local of the site's scope written as this build writes it
 - class `CallSites` (`facts.shapes.sites`): Every call ``receiver.name(...)`` in the bundle, in the code's order, with at least as many arguments as ``arguments`` names: each a row of its arguments read by ``holes`` (by the names ``arguments`` gives them, in order), and its receiver by ``receiver`` where one is given
 - class `Spent` (`facts.shapes.spent`): ``read``'s record, and ``spends``: for each ``key`` its ``rows`` name, the targets the counter ``_customBlock_<via>``'s branch for it adds to is spent on, in the code's order
 - class `Callers` (`facts.shapes.spent`): ``{into: [place, ...]}``: each ``<behaviour>.<method>`` or block calling ``_customBlock_<block>``, sorted; its definition is not a call
@@ -314,3 +316,4 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `parsed_statements` (`core.logic.run_rule`): A rule's statements as one block node, with the tree that owns it; parsed once
 - `exact_levels` (`core.logic.run_rule`): Every whole number ``expression`` tests the term ``level`` equal to
 - `run_rule` (`core.logic.run_rule`): What ``expression`` returns, with its inputs and terms bound
+- `geometric` (`core.logic.series`): ``first * ratio**level`` summed over levels 0 to ``count - 1``

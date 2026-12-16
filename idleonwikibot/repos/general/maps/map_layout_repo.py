@@ -21,8 +21,8 @@ from idleonwikibot.models.general.maps.map_layout import (
     MapRegion,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: What the map's own behaviour turns a terrain number into, and what the
 #: `StaticBG` turns the parallax number into.
@@ -50,7 +50,7 @@ class MapLayoutRepo(Repository[MapLayout]):
     dropped.
     """
 
-    files = Value(MapFiles, "_maps")
+    files = Section(MapFiles, "_maps", one=True)
     place = Place("Maps")
 
     def build(self) -> None:

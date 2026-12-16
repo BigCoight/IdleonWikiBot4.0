@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Figures, Texts, values_of, whole_of
 from idleonwikibot.models.items.vendors.vendor import Vendor, VendorStock
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 
 class VendorRepo(Repository[Vendor]):
@@ -20,7 +20,7 @@ class VendorRepo(Repository[Vendor]):
 
     shop_names = Section(Texts, "ShopNames")
     shop_quantities = Section(Texts, "ShopQTY")
-    shop_locations = Value(Figures, "ShopLocations")
+    shop_locations = Section(Figures, "ShopLocations", one=True)
     columns_from = "ShopNames"
     place = Place("Vendors")
 

@@ -68,7 +68,7 @@ from idleonwikibot.core.wiki import (
     data_pages,
     data_tables,
     pacing,
-    picture_index,
+    picture_stamp,
     reads_map,
     send_holds,
     update_checks,
@@ -220,7 +220,7 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         run = build_run(args)
         data_pages.only_data(run.pages)
         exported = exported_of(args)
-        indexed = picture_index.current(run.label, exported)
+        indexed = picture_stamp.current(run.label, exported)
         report, fresh = load_report(run.label, exported), fresh_problems(run.label, exported)
     except (
         MissingArtefact,

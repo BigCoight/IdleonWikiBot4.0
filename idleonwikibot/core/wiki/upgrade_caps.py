@@ -8,9 +8,10 @@ import math
 from typing import TypedDict
 
 from idleonwikibot.core.wiki.curves import curve, curve_text
-from idleonwikibot.core.wiki.numbers import figure, whole_or_float
+from idleonwikibot.core.wiki.numbers import figure
 from idleonwikibot.core.wiki.part import shown_name
 from idleonwikibot.core.wiki.words import listed
+from idleonwikibot.models._core.types import whole_or_float
 from idleonwikibot.models.overrides.wiki.upgrade_cap_parts import (
     UpgradeCapPartsFile,
     UpgradeCapPartsPart,

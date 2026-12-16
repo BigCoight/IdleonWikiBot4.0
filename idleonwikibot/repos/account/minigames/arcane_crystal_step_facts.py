@@ -8,6 +8,7 @@ from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.facts._core.rules import GameRule, RuleRefused
 from idleonwikibot.facts.plumbing.rules.log_rules import LOG_RULES
 from idleonwikibot.facts.world_6.tesseract.arcane_rules import ARCANE_RULES
+from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.account.minigames.arcane_crystal_step import ArcaneCrystalStep
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.code_rules import least_whole
@@ -50,7 +51,7 @@ class ArcaneCrystalStepFacts(Repository[ArcaneCrystalStep]):
         for step in STEPS:
 
             def reaches(kills: int, step: float = step) -> bool:
-                return 1 + _percent(rule, kills, bindings) / 100 >= step
+                return Percent.to_factor(_percent(rule, kills, bindings)) >= step
 
             try:
                 kills = least_whole(reaches, 0, MOST_KILLS)

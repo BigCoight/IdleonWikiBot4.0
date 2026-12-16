@@ -3,10 +3,11 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.term_row import KeyedByPosition, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class SpelunkingElixir(Model):
+class SpelunkingElixir(Model, KeyedByPosition, WordsInDescription):
     """An elixir's effect and the number that fills it in.
 
     Two entries of the ragged ``Spelunky`` array describe the twelve between

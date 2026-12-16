@@ -111,7 +111,7 @@ def watch_pictures() -> None:
     The index is read by path, not through a build, so its loader and lookups
     are wrapped for the run; ``write`` keeps only what they were asked.
     """
-    from idleonwikibot.core.wiki import picture_index
+    from idleonwikibot.views import picture_index
 
     built: dict[int, str] = {}
     loaded, of, named = picture_index._loaded, picture_index.PictureIndex.of, picture_index.PictureIndex.named
@@ -148,7 +148,7 @@ def watch_pictures() -> None:
 
 def _cut_pictures(label: str, asked: Pictures, exported_root: Path) -> Path:
     """The rows and files asked of a build's index, added to its cut."""
-    from idleonwikibot.core.wiki.picture_index import INDEX
+    from idleonwikibot.views.picture_index import INDEX
 
     whole = json.loads((exported_root / label / INDEX).read_text(encoding="utf-8"))
     target = EXPORTED / label / INDEX

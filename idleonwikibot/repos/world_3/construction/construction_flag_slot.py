@@ -6,7 +6,8 @@ from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_3.construction.construction_flag_slot import (
     ConstructionFlagSlot as ConstructionFlagSlotModel,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_3.construction.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )

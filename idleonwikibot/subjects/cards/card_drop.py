@@ -58,7 +58,7 @@ class CardDropCalculator(Shown[CardDropRules]):
     outputs: list[CalculatorOutput]
 
     @classmethod
-    def of(cls, one: CardDropRules, source: Source) -> Self:
+    def of(cls, one: CardDropRules, source: Source, **given: object) -> Self:
         labels = {**LABELS, **OUTPUT_LABELS}
         table, kill = written_formula(one.table, source), written_formula(one.kill, source)
         table_unfound = worded(table, {BASE: UNFOUND})

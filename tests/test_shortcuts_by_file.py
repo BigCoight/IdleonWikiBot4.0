@@ -26,7 +26,8 @@ LISTED: dict[str, dict[str, dict[str, int]]] = tomllib.loads((Path(__file__).par
 def found() -> dict[str, dict[str, Counter[str]]]:
     return {"subjects": shortcuts.scan_subjects(), "repositories": shortcuts.scan_repositories(), "models": shortcuts.scan_models(),
             "raw sections": shortcuts.scan_raw_sections(), "repository text": shortcuts.scan_repository_text(),
-            "wiki overrides": shortcuts.scan_wiki_overrides(), "views": shortcuts.scan_views()}
+            "wiki overrides": shortcuts.scan_wiki_overrides(), "hand rebuilds": shortcuts.scan_hand_rebuilds(),
+            "views": shortcuts.scan_views()}
 
 
 def test_no_file_gains_a_shortcut() -> None:
@@ -40,6 +41,7 @@ def test_no_file_gains_a_shortcut() -> None:
     assert not wrong, "a shortcut where a declaration belongs:\n" + "\n".join(wrong)
 
 
+@pytest.mark.lists
 def test_a_listed_shortcut_that_went_leaves_the_list() -> None:
     now = found()
     loose = [

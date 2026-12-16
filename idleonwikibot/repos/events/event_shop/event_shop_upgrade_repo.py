@@ -6,9 +6,9 @@ from idleonwikibot.models._core.plain_values import Texts, whole_of
 from idleonwikibot.models.events.event_shop.event_shop_upgrade import EventShopUpgrade
 from idleonwikibot.overrides.constants.events.event_shop import WIDTH
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import OptionalValue
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The entry of `NinjaInfo` holding the upgrades, two values to an upgrade.
 UPGRADES = section_index("NinjaInfo", "EventShopUpgradeUpgrades")
@@ -26,7 +26,7 @@ class EventShopUpgradeRepo(Repository[EventShopUpgrade]):
     """
 
     sections = ("NinjaInfo",)
-    upgrade_values = OptionalValue(Texts, "NinjaInfo", entry=UPGRADES)
+    upgrade_values = Section(Texts, "NinjaInfo", entry=UPGRADES, one=True, optional=True)
     place = Place("Event Shop")
 
     def build(self) -> None:

@@ -17,12 +17,13 @@ from idleonwikibot.models._core.rule_price import RULE_NAMED, RuleFormula
 from idleonwikibot.models.world_4.rift.celestial_skull import (
     CelestialSkull,
     CelestialSkullFormulas,
-    CelestialSkullTasks,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.combined import Combined, Join
-from idleonwikibot.repos._core.declared import Valued, ValuedRepo
+from idleonwikibot.repos._core.bound_rules import ValuedRepo
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from idleonwikibot.repos.enemies.deathnote.death_note_monster_repo import (
     DeathNoteMonsterRepo,
 )
@@ -52,24 +53,39 @@ class CelestialSkullKillsRepo(ValuedRepo):
     """`Celestial_KillsREQ`: the Deathnote kills a skull's first task asks."""
 
     place = Place("Rift")
-    valued = Valued(CELESTIAL_SKULL_RULES, "Celestial_KillsREQ", over=CelestialSkullRepo, terms=BY_ROW)
+    declared = Rule(CELESTIAL_SKULL_RULES, "Celestial_KillsREQ", over=CelestialSkullRepo, terms=BY_ROW, mode=Mode.VALUED)
 
 
 class CelestialSkullFindsRepo(ValuedRepo):
     """`Celestial_SkullsReq`: the Crystal Skulls a skull's last task asks."""
 
     place = Place("Rift")
-    valued = Valued(CELESTIAL_SKULL_RULES, "Celestial_SkullsReq", over=CelestialSkullRepo, terms=BY_ROW)
+    declared = Rule(CELESTIAL_SKULL_RULES, "Celestial_SkullsReq", over=CelestialSkullRepo, terms=BY_ROW, mode=Mode.VALUED)
 
 
 class CelestialSkullOddsRepo(ValuedRepo):
     """`Celestial_SkullDR`: one in how many a Crystal Skull drops, before Drop Rarity divides it."""
 
     place = Place("Rift")
-    valued = Valued(CELESTIAL_SKULL_RULES, "Celestial_SkullDR", over=CelestialSkullRepo, terms=BY_ROW)
+    declared = Rule(CELESTIAL_SKULL_RULES, "Celestial_SkullDR", over=CelestialSkullRepo, terms=BY_ROW, mode=Mode.VALUED)
 
 
-class CelestialSkullTaskRepo(Combined[CelestialSkullTasks]):
+class CelestialSkullTaskRepoRow(CelestialSkull):
+    """A skull with its tasks' numbers: the Deathnote kills, the Crystal Skulls to find, and one
+    in how many a Crystal Skull drops at no Drop Rarity bonus."""
+
+    kills: float | None = None
+    crystal_skulls: float | None = None
+    drop_odds: float | None = None
+
+    @property
+    def drop_chance(self) -> float | None:
+        """The chance a kill drops a Crystal Skull at no Drop Rarity bonus: the game draws it as one in
+        ``drop_odds``; None where the rule was refused (the repository records why)."""
+        return 1 / self.drop_odds if self.drop_odds else None
+
+
+class CelestialSkullTaskRepo(Combined[CelestialSkullTaskRepoRow]):
     """Each skull with what its tasks ask."""
 
     primary = CelestialSkullRepo

@@ -9,8 +9,8 @@ from idleonwikibot.models.plumbing.server.server_documents import (
     LeaderboardPlace,
 )
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section, Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: The section the server pass writes the recorded lines as.
 HISTORY = "_server_leaderboard_history"
@@ -32,7 +32,7 @@ class LeaderboardHistoryRepo(Repository[LeaderboardHistory]):
     """
 
     lines = Section(LeaderboardLine, HISTORY, entry="lines")
-    pets = Value(TextsByKey, HISTORY, entry="pets")
+    pets = Section(TextsByKey, HISTORY, entry="pets", one=True)
     place = Place("Server")
 
     def build(self) -> None:

@@ -4,11 +4,13 @@ from __future__ import annotations
 
 from typing import ClassVar
 
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class MonumentReward(BonusCurved):
+class MonumentReward(BonusCurved, WordsInDescription):
     """One reward a monument's run can roll, and the number its bonus uses.
 
     `HolesInfo[32]` holds ten rewards per monument, monument ``m``'s at
@@ -44,3 +46,7 @@ class MonumentReward(BonusCurved):
     def own_curve(self) -> LevelCurve | None:
         """Its value a level below 30, else ``0.1 × ceil(level ÷ (250 + level) × 10 × value)`` (``MonumentROGbonuses``), drawn without the tenth's rounding."""
         return LevelCurve.decayed(self.value, self.DECAY_HALF) if self.value >= self.DECAYS_FROM else LevelCurve.per_level(self.value)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A reward by its monument's name."""
+        return BonusFace(name=self.monument_name, text=text, curve=counted(self.bonus_curve))

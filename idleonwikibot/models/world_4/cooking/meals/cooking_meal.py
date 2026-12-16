@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermKey
 from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
@@ -29,3 +30,11 @@ class CookingMeal(BonusCurved):
 
     #: ``level × MealINFO[r][2]`` (``TalentCalc(-6)``).
     level_times: ClassVar[str] = "bonus_qty"
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the row by: its ``bonus_key``."""
+        return [(str(self.bonus_key), None)]
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``bonus_text``."""
+        return str(self.bonus_text)

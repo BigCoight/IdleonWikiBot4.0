@@ -5,9 +5,9 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Texts, values_by_position
 from idleonwikibot.models.world_7.big_fish.big_fish_bonus import BigFishBonus
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 
 #: Which entry of the ragged Spelunky array holds these, and how it is delimited.
 SPELUNKY_ROW = section_index("Spelunky", "BigFishCost")

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, without_marks
+from idleonwikibot.models._core.term_row import KeyedByIndex
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class Achievement(Model):
+class Achievement(Model, KeyedByIndex):
     """One achievement.
 
     The row does not say which world it belongs to -- the game groups them in
@@ -39,3 +41,11 @@ class Achievement(Model):
 
     def render(self) -> str:
         return self.name
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An achievement's reward, its display marks dropped."""
+        return BonusFace(name=str(self.name), text=without_marks(text, "*{&"))
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the row: its ``rewards``."""
+        return str(self.rewards)

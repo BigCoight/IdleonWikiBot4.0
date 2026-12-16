@@ -7,7 +7,8 @@ from idleonwikibot.models._core.types import Numeric
 from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth import (
     MenagerieCostGrowthGroup,
 )
-from idleonwikibot.repos._core.combined import Combined, Join
+from idleonwikibot.repos._core.combined import Combined
+from idleonwikibot.repos._core.join import Join
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_cost_growth_facts import (
     MenagerieCostGrowthFacts,
 )

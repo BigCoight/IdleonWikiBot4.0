@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import LevelCurve
+from idleonwikibot.models._core.term_row import TermKey, WordsInDescription
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 from idleonwikibot.models.world_2.killroy.skull_shop.bonus_reading import BonusReading
 
@@ -93,7 +95,7 @@ class KillroyShopBonus(Model):
         hide = ("index", "slot")
 
 
-class KillroySkullShopOffer(Model):
+class KillroySkullShopOffer(Model, WordsInDescription):
     """One ``SkullShopDesc`` row and the shop's code around it.
 
     The price never changes: the shop compares the skulls held with it and
@@ -131,3 +133,11 @@ class KillroySkullShopOffer(Model):
 
     def render(self) -> str:
         return f"{self.offer}: {self.description} ({self.price} skulls)"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """An offer grows with each purchase."""
+        return BonusFace(text=text, curve=counted(self.bonus.bonus_curve if self.bonus else None, "purchase"))
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the offer by: its bonus's index."""
+        return [] if self.bonus is None else [(self.bonus.index, None)]

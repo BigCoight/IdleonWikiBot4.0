@@ -6,15 +6,21 @@ What the package already holds, by need. Search this and the other catalogues (`
 
 - `despace` (`models._core.types`): Turn ``Quick_Ref_Access`` into ``Quick Ref Access``
 - `writes_as_integer` (`models._core.types`): Whether this number should be *written out* as an integer
+- `whole_or_float` (`models._core.types`): A number as an int where it is whole, else as the float it is
 - `titlecase` (`models._core.types`): Title-case a short category name: ``ORE`` becomes ``Ore``
 - class `GameText` (`models._core.types`): The game's text, in both the form it ships and the form it reads in
 - `shipped` (`models._core.types`): The game's text as it ships, underscores and marks kept: a :class:`GameText`'s ``raw``
 - `spaced` (`models._core.types`): The game's text with its underscores made spaces, and nothing else
+- `spaced_words` (`models._core.types`): The game's ``|``-separated words (one per level of a task or a purchase), each :func:`spaced`
 - class `TwoForms` (`models._core.types`): Marks a field as carrying both forms of the game's text
+- class `GameId` (`models._core.types`): An id as the game writes it, validated as text and kept as its own type, so the page's writer knows what it names
 - class `ItemId` (`models._core.types`): An item's id as the game writes it (``ArcBallOmega``)
+- class `MonsterId` (`models._core.types`): A monster's id as the game writes it (``babaMummy``): a companion, a boss
+- class `QuestKey` (`models._core.types`): A quest's key, ``<NPC>: <quest>``, the NPC by its spaced game name
 - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
 - `nth` (`core.text`): ``values[index]``, or ``None`` past the end
+- `distinct` (`core.text`): ``values`` without repeats, each where it first comes
 - `mention` (`core.text`): The first of ``texts`` that names ``name``, and how it words it: its position, and as many of its words as ``name`` has from where ``name``'s first word stands (``Jelly Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``)
 - `words` (`core.text`): ``HatRack`` as words: ``Hat Rack`` (``gamingPC`` ``gaming PC``, ``LAB`` ``LAB``, ``Research_Desk`` ``Research Desk``)
 - `continued` (`core.text`): Two lines the game splits one text over (``...`` ending the first and starting the second) as one text: a space between them where the first breaks mid-sentence, on a word that carries on, and a full stop where it ends one
@@ -28,13 +34,68 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `chosen` (`core.wiki.numbers`): Which template one field's values go through
 - `positional` (`core.wiki.numbers`): One published number as digits the templates can read
 - `figure` (`core.wiki.numbers`): A number to ``digits`` significant figures, written positionally
-- `whole_or_float` (`core.wiki.numbers`): A number as an int where it is whole, else as the float it is
+- `to_places` (`core.wiki.numbers`)
+- `to_places` (`core.wiki.numbers`)
+- `to_places` (`core.wiki.numbers`)
+- `to_places` (`core.wiki.numbers`): A figure as a page shows it to ``places`` decimal places: ``3.333`` to one place is ``3.3`` (Python's rounding of the float, a half to the even neighbour where the float holds it exactly); None stays None
+- `nonzero` (`core.wiki.numbers`): A count, or None where it is 0: a cell left empty where nothing is needed
+- `places_then_commas` (`core.wiki.numbers`): A figure to ``places`` decimal places below ``whole_from``, and whole with commas from there: ``2.01``, ``2,000,000``
+- class `Labelled` (`core.wiki.numbers`): An amount with the label a page writes after it (``5`` ``STR``)
+- `signed_amounts` (`core.wiki.numbers`): Amounts with their labels, each signed: ``+5 STR, -1 AGI``
 - `wrapped` (`core.wiki.numbers`): One side of a changelog line, through the template its field takes
 - `readable` (`core.wiki.numbers`): Whether two values come out of the template as one string
 - `exact` (`core.wiki.numbers`): An exact figure in full, with separators: a price the reader pays
+- `price` (`core.wiki.numbers`): A price as a string a page formats exactly
+- `multiplier` (`core.wiki.numbers`): A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it
+- `chance_text` (`core.wiki.numbers`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
 - `colour_code` (`core.wiki.numbers`): A colour as the page writes one: ``#959494`` for 149, 148, 148
 - `and_beyond` (`core.wiki.numbers`): A number (:func:`figure`), written ``26+`` where what it holds holds past it too
 - `listed` (`core.wiki.words`): ``a``, ``a and b``, ``a, b and c``
+- `name_key` (`core.wiki.words`): A name in a form a Cargo query can carry: its apostrophes removed, not escaped
+- `screen_text` (`core.wiki.words`): A text the screen cuts over two lines, as one text (:func:`core.text.continued`); None where it shows the text whole
+- class `Scored` (`core.wiki.words`): A player's place: their name and score
+- `with_score` (`core.wiki.words`): ``Bo (1,234)``: a player and their score, whole and with commas; blank where nobody held the place
+- `with_commas` (`core.wiki.words`): ``5, 6, 7``: each value written out, between commas; None for none
+- `counted` (`core.wiki.words`): ``1 tool``, ``2 tools``: so many of a word; None for a thing that stands alone (no word)
+- `long_day` (`core.wiki.words`): ``2026-09-18`` as ``September 18, 2026``
+- `dated` (`core.wiki.words`): A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known
+- `span` (`core.wiki.words`): From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``
+- `capitalised` (`core.wiki.words`): The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's
+- `yes_no` (`core.wiki.words`): A flag as a table cell says it: ``Yes`` or ``No``
+- `blank_if_none` (`core.wiki.words`): ``text``, or the empty text a page tests for where there is none
+- `with_added` (`core.wiki.words`): ``text``, then ``label`` and ``added`` on a line of their own; ``label`` and ``added`` alone where ``text`` is ``no_text`` (a placeholder, not text); ``text`` where nothing is added
+- `ordinal` (`core.wiki.words`): An ordinal: 1st, 2nd, 3rd, 9th, 26th
+- `after_or_never` (`core.wiki.words`): ``what`` after the ``count``-th (``A miss after the 10th scoring hit``); ``Never`` with no count
+- `off_straight` (`core.wiki.words`): An angle as its size off ``straight`` and which way (``° up`` below it, ``° down`` above); none and no words where it is straight
+- class `Percent` (`models._core.units`): A figure the game writes as a percent: ``25`` is one in four (a bucket panel's ``25%``)
+- class `Milliseconds` (`models._core.units`): A time the game writes in milliseconds (a timer's delay)
+- `says` (`core.wiki.readouts`): One description split into what it does and what the game reads out
+- `without_phrases` (`core.wiki.readouts`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
+- `item_field` (`core.wiki.cargo_fields`): One field of an item's row, or nothing where it holds nothing
+- `nested` (`core.wiki.cargo_fields`): An item block's nested object ``name`` (a card's ``cardData``, a stamp's ``scaling``), or nothing where it holds none: each nested object is a Cargo table of its own
+- `nested_entries` (`core.wiki.cargo_fields`): An item block's list of objects ``name`` (a trap box's ``times``), each a row of its own table
+- class `PerLevel` (`core.wiki.curves`): A per-level curve as ``Module:PerLevel`` and the Calculator gadget read it: what :func:`curve` and :func:`fitted_curve` make and a row carries
+- `whole` (`core.wiki.curves`)
+- `whole` (`core.wiki.curves`)
+- `whole` (`core.wiki.curves`): A price as a number rather than as a float
+- `per_level` (`core.wiki.curves`): A game mark filled per level: ``{10 per level}``, or ``{50 + 10 per level}`` over a base
+- `curve` (`core.wiki.curves`): A per-level fill as data: the curve a table publishes in place of its text
+- `notation_figure` (`core.wiki.curves`): A number as a per-level fill writes it
+- `fitted_curve` (`core.wiki.curves`): A curve from a fit of the game's own expression (``models.common.level_curve``)
+- `curve_text` (`core.wiki.curves`): The notation of a curve from :func:`curve`, as ``Module:PerLevel`` writes it
+- `scaling` (`core.wiki.curves`): One scaling as its three fields, ``form``, ``x1`` and ``x2``, or three blanks where there is none
+- `scaling_curve` (`core.wiki.curves`): A game scaling as a curve of the level (:func:`fitted_curve`); None for none or a constant
+- `inverse_curve` (`core.wiki.curves`): A screen's ``}`` over a decaying scaling: ``of`` less the bonus, by level; None where it writes none
+- `members_curve` (`core.wiki.curves`): A screen's ``]``: the level plus ``start``; None where it writes none
+- `readable` (`core.wiki.curves`): A formula in the gadget's language as a reader follows it: ``pow(a, b)`` of two plain terms is ``a^b`` (each in brackets where it is a sum), ``*``, ``/`` and ``-`` are ``×``, ``÷`` and ``−``, ``jsround`` is ``round`` and ``L`` the counter
+- `curve_formula` (`core.wiki.curves`): A curve as a calculator formula of the level ``L``: ``70 * L / (200 + L)`` for ``decay`` 70, 200
+- `power_of_ten` (`core.wiki.curves`): ``10^(base + per × count)`` as a fill: an amount the game counts in digits, as the amount
+- class `ReadingSchedule` (`core.wiki.schedule`): What a page says about its readings (``Module:Update Schedule``'s values)
+- class `UnreadSchedule` (`core.wiki.schedule`): The workflow's cron is not one this reader understands
+- `cron` (`core.wiki.schedule`): The workflow's one ``schedule`` cron line
+- `hours_and_minute` (`core.wiki.schedule`): The UTC hours and the minute a daily cron runs at
+- `update_values` (`core.wiki.schedule`): What a page says about its readings: the UTC hours and minute they run at, the hours between them where they are evenly spaced, and the newest reading (``taken``: ISO 8601 UTC moments) in Pacific time and as a moment
+- class `ReadingShown` (`core.wiki.schedule`): What a page says about a history's readings (``Module:Update Schedule``'s values): the UTC hours and minute they run at, the hours between them, and the newest reading in Pacific time and as a moment
 
 ## Places, worlds and names
 
@@ -55,10 +116,13 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `folder_by_name` (`repos._core.places`): The folder today's repository of that class name is filed under, if it exists
 - `key_of` (`repos._core.places`): Today's export key of a repository, ``Folder/Name``: how a keyed export read through ``renamed.current_keyed`` holds it
 - `faults` (`repos._core.places`): Every repository with no place or one not in the taxonomy, and every system no repository sits in
-- `is_dungeon_copy` (`core.wiki.name_rules`): Whether the game marks ``detail`` as an item of the dungeons
-- `dungeon_copies` (`core.wiki.name_rules`): ``item:<id>`` to ``<name> (Dungeon)``, for each dungeon copy one ordinary item shares its name with
-- `typed_items` (`core.wiki.name_rules`): ``item:<id>`` to ``<name> (<type>)``, for each item of a type in :data:`TYPED` a monster's name matches
-- `titles` (`core.wiki.name_rules`): ``namespace:id`` to the wiki's title, where it is not the game's name: the rules, then ``[wiki_names]``
+- class `TitledBy` (`views.item_titles`): Which rule gave a title: a dungeon copy's suffix, a hat's type, or the wiki's own choice
+- class `ItemTitle` (`views.item_titles`): One id and its title, keyed by namespace and id together (``item:Fish1D``): 52 ids are in two namespaces
+- `is_dungeon_copy` (`views.item_titles`): Whether the game marks ``detail`` as an item of the dungeons
+- `dungeon_copies` (`views.item_titles`): ``item:<id>`` to ``<name> (Dungeon)``, for each dungeon copy one ordinary item shares its name with
+- `typed_items` (`views.item_titles`): ``item:<id>`` to ``<name> (<type>)``, for each item of a type in :data:`TYPED` a monster's name matches
+- class `ItemTitleRepo` (`views.item_titles`): ``namespace:id`` to the wiki's title, where it is not the game's name: the rules, then ``[wiki_names]``
+- `title_of` (`views.item_titles`): What the wiki calls one id: its title, else the game's name, else the id itself (a real reference a person can look up, visibly wrong on a page where an invented name would not be)
 - `slab_names` (`core.wiki.shared_names`): Each wiki name held by more than one item in the Slab, with those items' ids in Slab order
 - `problems` (`core.wiki.shared_names`): One line per name two Slab items still share, naming the item that should take another
 - `renamed` (`core.wiki.shared_names`): Each item the wiki titles otherwise (``Source.titles``), by its id, with the name the game gives it
@@ -82,20 +146,23 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `open_picture` (`core.wiki.files`): An exported picture by its asset path, as RGBA
 - `picture_bytes` (`core.wiki.files`): An exported picture's file, by its asset path, as it is on disk
 - `png_bytes` (`core.wiki.files`): A picture as PNG bytes
-- class `MissingIndex` (`core.wiki.picture_index`): A build has no picture index yet
-- class `StaleIndex` (`core.wiki.picture_index`): A build's picture index was built from another build or other picture rules
-- `rules_digest` (`core.wiki.picture_index`): One hash of what decides a row's picture besides its build: the rule files the index reads (``row_pictures``, and ``item_tables`` for the wiki's names) and the code that reads them
-- class `Rule` (`core.wiki.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
-- `rules` (`core.wiki.picture_index`): Each repository's rule, by class name
-- `game_hashes` (`core.wiki.picture_index`): Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``), to its file's SHA-1
-- class `Built` (`core.wiki.picture_index`): The index of one build: each repository's rows, and what the build contradicted
-- `build` (`core.wiki.picture_index`): The index of every row
-- class `RowPicture` (`core.wiki.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
-- class `PictureIndex` (`core.wiki.picture_index`): A build's index, as ``wiki-pictures`` wrote it
-- `current` (`core.wiki.picture_index`): When the wiki's file list the build's index read was taken, the index being current
-- `write` (`core.wiki.picture_index`): Write a build's index beside its export; ``listed_at`` is when the wiki's file list was read
+- class `Indexed` (`core.wiki.files`): A row that holds its index
+- `index_number` (`core.wiki.files`): A row's number, as its picture is named: its index
+- class `MissingIndex` (`views.picture_index`): A build has no picture index yet
+- class `Rule` (`views.picture_index`): How one repository's rows are pictured (``row_pictures.toml``)
+- `loose` (`views.picture_index`): A file name with case and everything but letters and digits dropped
+- class `WikiFiles` (`views.picture_index`): The files the wiki holds: each SHA-1 to the files holding those bytes, and file redirects
+- `rules` (`views.picture_index`): Each repository's rule, by class name
+- class `RowPicture` (`views.picture_index`): A row's picture: a file the wiki holds, or an item drawn by ``{{ItemDisplay}}``
+- class `PictureIndex` (`views.picture_index`): A build's index, as ``wiki-pictures`` wrote it
+- `forget_loaded` (`views.picture_index`): Drop the indexes read so far: a build's index was written anew
+- class `RowPictureFile` (`views.picture_index`): A row's picture as the index holds it: a file the wiki holds, or an item ``{{ItemDisplay}}`` draws
+- class `RowPictures` (`views.picture_index`): Every row's picture, keyed ``Repository|key``, for a view to join (``Join(RowPictures, on="{repository}|{key}")``)
+- `asset_files_held` (`views.picture_index`): Each game picture, by its internal path, to the wiki file holding the same bytes (``overrides/wiki/asset_files.toml``, written by ``core/wiki/asset_files.py``)
+- class `AssetFile` (`views.picture_index`): The wiki file holding a game picture's bytes
+- class `AssetFiles` (`views.picture_index`): Each game picture the wiki holds, keyed by its internal path, for a view to join by a sprite field
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
-- `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, to its file's SHA-1
+- `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``), to its file's SHA-1
 - `render` (`core.wiki.asset_files`)
 - `asset_file` (`core.wiki.asset_files`): The wiki file holding the game's picture ``asset`` (an internal path), or None
 - `item_picture` (`core.wiki.asset_files`): The wiki file holding an item's own picture, as the game draws it (``assets/data/<internal>.png``), or None
@@ -105,39 +172,47 @@ What the package already holds, by need. Search this and the other catalogues (`
 ## Declared repositories
 
 - class `Rows` (`repos._core.declared`): What a declared repository reads of its source: each row by its key, and the sections it reads
-- class `Priced` (`repos._core.declared`): A rule priced on each row of ``over``; ``args`` only where its arguments pick no section row
-- class `Stepped` (`repos._core.declared`): A rule run with one save slot at a step; how far is the page's (``Sampled``)
-- class `Picked` (`repos._core.declared`): A rule that picks one of the game's named choices, run on each row of ``over``
-- class `Tested` (`repos._core.declared`): A yes-or-no rule run on each row of ``over``, on a fresh account
-- class `Valued` (`repos._core.declared`): A rule's number on each row of ``over``, on a fresh account; with no ``over``, once
+- class `Answered` (`repos._core.declared`): Every pair of arguments a rule answers, each on the row of ``over`` whose own save slot its run reads
+- class `Declared` (`repos._core.declared`): A repository built from one :class:`Rule` over the rows of another; each kind builds one :class:`Mode`
 - class `RuleReader` (`repos._core.declared`): Reads rules facts and the build's environment for a page's writer; it builds no rows
-- class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (:class:`Priced`)
-- class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
-- class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
-- class `TestedRepo` (`repos._core.declared`): A yes-or-no rule's answer on each row of another repository (:class:`Tested`)
-- class `ValuedRepo` (`repos._core.declared`): A rule's number on each row of another repository, or once (:class:`Valued`); run with the save slots :meth:`given` sets, none by default (a case a page shows, such as an item owned)
+- class `PricedRepo` (`repos._core.declared`): A rule priced on each row of another repository (a :class:`Rule`, ``Mode.PRICED``)
+- class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (a :class:`Rule`, ``Mode.STEPPED``)
+- class `AnsweredRepo` (`repos._core.declared`): A rule's answers, each on the row of another repository whose save slot its run reads (:class:`Answered`)
+- class `SummedRepo` (`repos._core.levelled`): A rule summed over its page input on each row of another repository (a :class:`Rule`, ``Mode.SUMMED``)
+- class `TestedRepo` (`repos._core.levelled`): A rule at each value its code tests its page input equal to (a :class:`Rule`, ``Mode.TESTED``)
+- class `AtRepo` (`repos._core.levelled`): A rule on each row of another repository at a level the row holds (a :class:`Rule`, ``Mode.AT``)
+- class `Grouped` (`repos._core.grouped`): ``over``'s rows grouped by their field ``by``, each group's rows held under ``into``
+- class `GroupedRepo` (`repos._core.grouped`): A grouping of another repository's rows (:class:`Grouped`), one row per value, in first-seen order
+- `named_in` (`repos._core.override_joins`): A joined field ``name`` under the combined row's name for it: ``rename``'s, else its own
+- class `JoinOverride` (`repos._core.override_joins`): The rows of ``file``'s ``table``, each joined onto the row it names
+- class `ReadsFacts` (`repos._core.fact_groups`): What reads a fact's rows: a repository, which reads its build's facts
+- class `FactGroups` (`repos._core.fact_groups`): The groups ``groups`` reads of ``fact``'s record (a map of lists of ``E``), as ``model`` rows tagged with their key under ``group``
+- class `FactEntries` (`repos._core.fact_groups`): The entries ``entries`` reads of ``fact``'s record (a map of ``E`` by key, a reward's grant by its id), as ``model`` rows with the key under ``key``; an entry that does not fit is reported and left out
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 
-- class `Fit` (`repos._core.section_kinds`): The declaration that reads a section: its kind and the model its rows become
+- class `Fit` (`repos._core.section_kinds`): The declaration that reads a section: its shape's option on `Section` (a key of :data:`OPTION_OF`) and the model its rows become
 - `shape_of` (`repos._core.section_kinds`): A section's raw shape in words: ``list[list[text]]``, ``map[number|text]``
 - `fit_of` (`repos._core.section_kinds`): The kind that reads ``value``, its rows named ``row``; None where no kind fits
 - class `Reads` (`repos._core.declared_sections`): What reads a declared section: a repository, with the build it reads
 - class `PerKey` (`repos._core.declared_sections`): A value for each row of a section, by the row's key (a :class:`~idleonwikibot.repos._core.membership.Membership`)
 - class `Joined` (`repos._core.declared_sections`): What a declared section joins onto each row: worked out once per read, from the repository reading it
 - class `RowSection` (`repos._core.declared_sections`): A declared section of rows, as the default build reads it: its rows by position or key
-- class `Section` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
+- class `DeclaredSection` (`repos._core.declared_sections`): What every declared section holds: its model, the section's name and the entry the rows sit in
+- class `PositionalSection` (`repos._core.declared_sections`): A declared section of rows by position, read once per repository: a kind says how in ``_rows``
+- class `SectionRows` (`repos._core.declared_sections`): A section's rows by position, each read into ``M``; a row that does not fit is reported and left out
 - class `KeyedSection` (`repos._core.declared_sections`): A map section's entries by key, each read into ``M``; an entry that does not fit is reported and left out
 - class `GroupedSection` (`repos._core.declared_sections`): A section of groups of rows, each row read into ``M``: a row that does not fit is reported and left out, and its group stays
 - class `Value` (`repos._core.declared_sections`): The whole section, or its entry, as one ``M``
 - class `OptionalValue` (`repos._core.declared_sections`): As :class:`Value`, for a section or an entry a later patch added: ``None`` on a build without it
 - class `Entries` (`repos._core.declared_sections`): Several entries of a ragged section, in the order named, each one ``M``: ``None`` on a build whose section stops short of one (the repository reports it in its own words)
-- `rows_of` (`repos._core.declared_sections`): ``name``'s rows read into ``model``, as a declared :class:`Section` reads them, for a helper several repositories share (each still lists the section it reads)
+- `rows_of` (`repos._core.declared_sections`): ``name``'s rows read into ``model``, as a declared :class:`SectionRows` reads them, for a helper several repositories share (each still lists the section it reads)
 - `groups_of` (`repos._core.declared_sections`): ``name``'s groups of rows read into ``model``, as a declared :class:`GroupedSection` reads them, for a check outside the repositories
 - `keyed_rows_of` (`repos._core.declared_sections`): A map section's entries read into ``model``, as a declared :class:`KeyedSection` reads them, for a repository that reads every section of a prefix (``ItemDefinitions1`` on)
 - `value_of` (`repos._core.declared_sections`): ``name`` whole as ``model``, as a declared :class:`Value` reads it, for a repository that reads sections named in data rather than declared (each still lists the sections it reads)
 - `entry_of` (`repos._core.declared_sections`): Entry ``entry`` of ``name`` as ``model``, as a declared :class:`OptionalValue` reads it: ``None`` where the section stops short of it
 - `declared_sections` (`repos._core.declared_sections`): Every section ``owner`` declares, its ancestors' first: each name, and whether it is optional
+- `declare_rows` (`repos._core.declared_sections`): Name ``section`` as one of ``owner``'s declared sections of rows, for the default build: a declaration that is not a game section (a fact's rows) joins the list this way
 - `row_sections` (`repos._core.declared_sections`): ``owner``'s declared sections of rows, its bases' first
 - class `PlainValues` (`models._core.plain_values`): A list of plain values the game ships as one entry; built with :meth:`of`
 - class `Recorded` (`models._core.plain_values`): A list a coverage run records the reads of (`core/coverage/column_reads.py`): a plain-value model built from it is read through it, so a read of ``values[2]`` is a read of the game's column 2
@@ -170,6 +245,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `numbers_of` (`models._core.plain_values`): Each of ``values`` as :func:`number_of` reads it
 - `wholes_of` (`models._core.plain_values`): Each of ``values`` as :func:`whole_of` reads it
 - class `Group` (`models._core.group`): A group of rows, as :class:`~idleonwikibot.repos._core.declared_sections.GroupedSection` reads it
+- `group_row` (`models._core.group`): One ``model`` row of a grouping: ``value`` under ``by`` and its ``rows`` under ``into``, as the model types them
+- `tagged_row` (`models._core.group`): ``entry``'s fields (nested records as their fields) with ``value`` under ``field`` (the group or key it was read under), as ``model``
 
 ## Overrides
 
@@ -183,28 +260,21 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `Model` (`models._core.base`): Base for every game data model
 - class `AnyRepository` (`repos._core.base`): Builds models for one kind of game data: a repository of any model, as a mixed collection holds one
 - class `Repository` (`repos._core.base`): A repository of ``T`` rows
+- `classes_in` (`repos._core.registry`): Every subclass of ``base`` defined in a module under ``paths`` (the package ``prefix`` names), but those ``skipped`` (by the module name's end), in the order of the walk and of each module's names
 - `all_repositories` (`repos._core.registry`): Every concrete repository, sorted by its export folder then name
 - `by_name` (`repos._core.registry`): Find a repository by class name
 - `builds_rows` (`repos._core.registry`): Whether ``repository`` builds rows: by a build of its own, or by the default over its one declared row section
-- `scaling` (`subjects._core.shared`): One scaling as three fields, or three blanks where there is none
-- `name_key` (`subjects._core.shared`): A talent's name in a form a Cargo query can carry
-- `says` (`subjects._core.shared`): One description split into what it does and what the game reads out
-- `price` (`subjects._core.shared`): A price as a string a page formats exactly
-- `multiplier` (`subjects._core.shared`): A multiplier as the game's ``NotateNumber(..., "MultiplierInfo")`` writes it
-- `geometric` (`subjects._core.shared`): ``first * ratio**level`` summed over levels 0 to ``count - 1``
-- `item_field` (`subjects._core.shared`): One field of an item's row, or nothing where it holds nothing
-- `without_phrases` (`subjects._core.shared`): The game's text with each phrase cut from where it starts to the end of its ``@``-separated line, and a line left empty dropped
-- `chance_text` (`subjects._core.shared`): A chance as a table draws it: ``{{Chancedisplay}}`` of its figure, a dash for none
-- `index_number` (`subjects._core.shared`): A row's number, as its picture is named: its index
-- `monster_name` (`subjects._core.shared`): A monster's name with its words spaced, or its key where the repository has none
-- `cost_item` (`subjects._core.shared`): The item an upgrade costs, named ``<prefix><cost type>``: its id and the game's name for it
-- `tournament_shop_update` (`subjects._core.shared`): How often the Tournament shop's readings are taken and the newest one (:mod:`core.wiki.schedule`)
+- `section_readers` (`repos._core.registry`): Each section's reading repositories, by class name, from what each declares or lists
 
 ## Wiki tables
 
 - class `Subject` (`core.wiki.subject`): A wiki subject: its declared tables, published to ``Module:<name>/data.json``
 - `discover` (`core.wiki.subject`): Every `Subject` subclass defined in a module under ``package``, by page title
 - class `RowMethod` (`core.wiki.subject`): A subject's method that reads one field of a row
+- class `Sample` (`core.wiki.sampled`): One step: the step as the page numbers it, then each rule's figure there
+- class `Series` (`core.wiki.sampled`): One row's steps, keyed as the repositories' rows
+- `page_rows` (`core.wiki.sampled`): The steps a page lists of a quantity the game sets no end to (``range(start, stop)``), with the page's reason: what it lists and why there
+- class `Sampled` (`core.wiki.sampled`): Stepped rules run at every step of a range the page chose
 - class `DataPage` (`core.wiki.data_page`): One page this project owns, and where it goes
 - `layouts` (`core.wiki.module_layout`): Each table's layout: its declaration without the data, in the module's names
 - `headings_from_data` (`core.wiki.module_layout`): The ids of a table's columns whose heading the subject computes from its rows: written into a first version as the build had it, to be read from the table's values instead

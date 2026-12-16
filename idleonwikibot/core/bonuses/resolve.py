@@ -18,48 +18,30 @@ means.
 **A term this file does not know is reported, not dropped.** It is either a
 source nobody has written down yet or something that is not a bonus at all --
 a logarithm, the player's level -- and ``bonus_terms.toml`` lists the second
-kind under ``[[working]]`` so the two can be told apart.
+kind in ``vocabulary.WORKING`` so the two can be told apart.
 """
 
 from __future__ import annotations
 
-import re
-from collections.abc import Callable, Iterable, Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import Any
 
+from idleonwikibot.core.bonuses.row_reads import (
+    NORMALISE,
+    Rows,
+    dispatches,
+    keeps,
+    same_key,
+    values_at,
+)
 from idleonwikibot.core.bonuses.terms import Argument, Term
-from idleonwikibot.core.bonuses.working import Working, dispatches, field_values
-from idleonwikibot.core.bonuses.working import as_key as _same
+from idleonwikibot.core.bonuses.vocabulary import WORKING, Working
+from idleonwikibot.core.extract.game_values import JsonLike
+from idleonwikibot.models._core.term_row import KeyedTerm, WordedTerm, at_slot, read_of
+from idleonwikibot.models.plumbing.bonus_index.stat_bonus import BonusKey, StatBonusGrant
 from idleonwikibot.repos._core.overrides import load
-
-
-#: How a key is compared with the field it indexes. Numbers are compared as the
-#: game writes them, so 10 and "10" are one key.
-def _misc_text(value: Any) -> str:
-    """An item's misc stat as the game keys it: the text without its number.
-
-    ``"10% Mining Efficincy"`` is ``"% MINING EFFICINCY"``, the key
-    ``IDforETCbonus`` holds for bonus 10.
-    """
-    text = re.sub(r"^\s*[-+]?\d+(\.\d+)?", "", str(value))
-    return " ".join(text.replace("_", " ").upper().split())
-
-
-#: The comparisons a source may ask for, by name.
-NORMALISE: dict[str, Callable[[Any], str]] = {"same": _same, "misc": _misc_text}
-
-
-def keeps_where(where: str, row: Mapping[str, Any]) -> bool:
-    """Whether ``row`` meets every condition of ``where``: ``path=a|b``, or
-    ``path!=a|b`` for all but those, conditions joined with ``&``."""
-    for condition in filter(None, (one.strip() for one in where.split("&"))):
-        negate = "!=" in condition
-        path, _, value = condition.partition("!=" if negate else "=")
-        held = {_same(str(one)) for one, _ in field_values(row, path.strip())}
-        if any(one.strip() in held for one in value.split("|")) == negate:
-            return False
-    return True
 
 
 @dataclass(frozen=True, slots=True)
@@ -80,7 +62,8 @@ class Source:
     #: reads monument 0's reward 1, the repository's key ``0:1``). With
     #: ``prefix``, -1 in the list stands for the rest of the first argument:
     #: ``RiftStuff("RiftSkillBonus,0", 1)`` with ``key = [-1, 1]`` is ``0:1``.
-    key: int | list[int] = 0
+    #: None where the file leaves it to the code (`code_keys`); a source reading no key reads 0.
+    key: int | list[int] | None = None
     #: Only keys from ``key_min`` up to, not including, ``key_max``, less
     #: ``key_offset``: ``MainframeBonus(e)`` is lab bonus ``e`` below 100 and
     #: jewel ``e - 100`` from 100. Unset bounds are open.
@@ -115,7 +98,11 @@ class Source:
     #: ``#all`` for every row ``where`` keeps, whatever the key (a key computed
     #: from the row, as the forge's is from the item in its slot).
     #: Paths joined with ``|`` are each compared (an item's ``misc1`` or ``misc2``).
-    match: str = "#position"
+    #: How a row is found: ``#position``, ``#key``, ``#all``, a field path; left empty, the row's model
+    #: finds it by its own keys (`KeyedTerm`), else by its position.
+    match: str = ""
+    #: The model's reading (`ReadTerm`) the term reads a row read several ways by; "" for its one.
+    reading: str = ""
     #: Where the key first finds another repository's row whose ``via_value``
     #: is then matched against ``match``.
     via_repository: str = ""
@@ -139,7 +126,7 @@ class Source:
 
     def keeps(self, row: Mapping[str, Any]) -> bool:
         """Whether ``row`` is in the table this source reads."""
-        return keeps_where(self.where, row)
+        return keeps(self.where, row)
 
     def reads(self, term: Term, rule: str = "") -> bool:
         """Whether this source describes ``term``, read in ``rule``."""
@@ -175,7 +162,7 @@ class Source:
             found = found * self.key_times - self.key_offset
         if found is None or not self.key_prefix:
             return found
-        return self.key_prefix + _same(found)
+        return self.key_prefix + same_key(found)
 
     def _key_of(self, term: Term) -> Argument:
         rest: Argument = None
@@ -184,14 +171,14 @@ class Source:
             rest = (first[len(self.prefix):] if isinstance(first, str) else "") or None
             if not isinstance(self.key, list):
                 return rest
-        positions = self.key if isinstance(self.key, list) else [self.key]
+        positions = self.key if isinstance(self.key, list) else [self.key or 0]
         parts = [rest if one == -1 else (term.args[one] if one < len(term.args) else None)
                  for one in positions]
         if any(one is None for one in parts):
             return None
         if len(parts) == 1:
             return parts[0]
-        return ":".join(_same(one) for one in parts)
+        return ":".join(same_key(one) for one in parts)
 
     def slot_of(self, term: Term) -> Argument:
         if self.slot is None or self.slot >= len(term.args):
@@ -200,34 +187,11 @@ class Source:
         return (int(found) - self.slot_from) // self.slot_per if isinstance(found, int | float) else found
 
 
-@dataclass(frozen=True, slots=True)
-class Total:
-    """A total the game builds before a stat's rule runs (``TotalStatsDN``, summed from what is
-    worn): each row carrying the field is one bonus to the stat."""
-
-    #: The rule that reads the total back (``TotalStats.STR``).
-    rule: str
-    repository: str
-    #: The field the loop adds, as the repository's export writes it.
-    field: str
-    #: The stat's name in the row's words, for the row's text (``STR``).
-    label: str
-    #: The ``DNSM`` field the total is kept in.
-    total: str = "TotalStatsDN"
-    into: str = ""  #: The total the rule adds this one into, whose stacking it takes.
-    where: str = ""  #: Which rows count, in :func:`keeps_where`' grammar.
-    #: The term that multiplies this total alone, not the whole stat.
-    factor: str = ""
-    evidence: str = ""
-
-
 _SOURCE_FIELDS = frozenset(Source.__dataclass_fields__)
-_TOTAL_FIELDS = frozenset(Total.__dataclass_fields__)
-_WORKING_FIELDS = frozenset(Working.__dataclass_fields__)
 
 
 def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
-    """The sources and the working terms in ``overrides/names/bonus_terms.toml``.
+    """The sources in ``overrides/names/bonus_terms.toml``, and the working terms (:data:`vocabulary.WORKING`).
 
     Raises:
         ValueError: If an entry names a field the file does not define, has no
@@ -247,47 +211,7 @@ def bonus_terms() -> tuple[tuple[Source, ...], tuple[Working, ...]]:
         if source.normalise not in NORMALISE:
             raise ValueError(f"bonus_terms source {entry}: normalise must be one of {sorted(NORMALISE)}")
         sources.append(source)
-    working: list[Working] = []
-    for entry in raw.get("working", []):
-        unknown = set(entry) - _WORKING_FIELDS
-        if unknown:
-            raise ValueError(f"bonus_terms working {entry}: unknown field(s) {sorted(unknown)}")
-        one = Working(**entry)
-        if not (one.call or one.table or one.save) or not one.reason:
-            raise ValueError(f"bonus_terms working {entry}: needs call, table or save, and a reason")
-        working.append(one)
-    return tuple(sources), tuple(working)
-
-
-def equipment_totals() -> tuple[Total, ...]:
-    """The ``[[total]]`` entries in ``overrides/names/bonus_terms.toml``.
-
-    Raises:
-        ValueError: If an entry names a field the file does not define or has
-            no evidence.
-    """
-    found: list[Total] = []
-    for entry in load("bonus_terms").get("total", []):
-        unknown = set(entry) - _TOTAL_FIELDS
-        if unknown:
-            raise ValueError(f"bonus_terms total {entry}: unknown field(s) {sorted(unknown)}")
-        one = Total(**entry)
-        if not (one.rule and one.repository and one.field and one.label and one.evidence):
-            raise ValueError(f"bonus_terms total {entry}: needs rule, repository, field, label, evidence")
-        found.append(one)
-    return tuple(found)
-
-
-@dataclass(frozen=True, slots=True)
-class Row:
-    """One game row a term reads, and the game's words for what it gives."""
-
-    repository: str
-    #: The row's key in its repository.
-    key: str
-    #: Which of the row's effects, where it holds several; None where one.
-    slot: int | None = None
-    text: str = ""
+    return tuple(sources), WORKING
 
 
 def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any) -> str:
@@ -300,17 +224,16 @@ def _text(source: Source, row: Mapping[str, Any], slot: int | None, matched: Any
         return "" if matched is None else str(matched)
     # Fields joined with "+" are one text the game writes over several lines (a merit's two).
     if "+" in path:
-        parts = [field_values(row, one.strip()) for one in path.split("+")]
+        parts = [values_at(row, one.strip()) for one in path.split("+")]
         return " ".join(str(found[0][0]) for found in parts if found and found[0][0] not in (None, "")).strip()
-    values = field_values(row, path)
+    values = values_at(row, path)
     if "[]" in path and slot is not None:
         values = [pair for pair in values if pair[1] == slot] or values
     return str(values[0][0]) if values and values[0][0] is not None else ""
 
 
-#: A repository's rows, ``key -> the row as its export writes it``.
-Rows = Mapping[str, Mapping[str, Any]]
-
+#: A resolver over exported rows alone: no row answers for itself.
+NO_MODELS: Mapping[str, Mapping[str, object]] = MappingProxyType({})
 
 #: The field of a row holding its place in the repository's ordered view, the
 #: game's index. The keyed rows leave out placeholders (``FILLER``, ``Name``),
@@ -334,11 +257,15 @@ class Resolver:
         repositories: Mapping[str, Rows],
         sources: Iterable[Source],
         working: Iterable[Working],
+        models: Mapping[str, Mapping[str, object]] = NO_MODELS,
     ) -> None:
         self.repositories = repositories
+        #: Each repository's rows as their models, by key: a row's model answers for its keys and words
+        #: where it implements `KeyedTerm` or `WordedTerm`.
+        self.models = models
         self.sources = tuple(sources)
         self.working = tuple(working)
-        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, Any]]]] = {}
+        self._indexes: dict[tuple[str, str, str, str], dict[str, list[tuple[str, int | None, JsonLike]]]] = {}
 
     def source_of(self, term: Term, rule: str = "") -> Source | None:
         """The first source that describes ``term`` read in ``rule``, or None."""
@@ -354,23 +281,32 @@ class Resolver:
 
     def _index(
         self, repository: str, match: str, normalise: str, where: Source | None = None
-    ) -> dict[str, list[tuple[str, int | None, Any]]]:
-        wanted = (repository, match, normalise, where.where if where else "")
+    ) -> dict[str, list[tuple[str, int | None, JsonLike]]]:
+        reading = where.reading if where else ""
+        wanted = (repository, match, normalise, f"{where.where if where else ''}|{reading}")
         if wanted not in self._indexes:
             rows = self.repositories.get(repository, {})
             compare = NORMALISE[normalise]
-            index: dict[str, list[tuple[str, int | None, Any]]] = {}
+            index: dict[str, list[tuple[str, int | None, JsonLike]]] = {}
             for position, (key, row) in enumerate(rows.items()):
                 if where is not None and not where.keeps(row):
                     continue
+                model = self.models.get(repository, {}).get(key)
+                read = read_of(model, reading)
+                if reading and read is None:
+                    continue
                 if match == "#all":
-                    pairs: list[tuple[Any, int | None]] = [("*", None)]
-                elif match == "#position":
+                    pairs: list[tuple[JsonLike, int | None]] = [("*", None)]
+                elif match == "" and read is not None:
+                    pairs = list(read.keys)
+                elif match == "" and isinstance(model, KeyedTerm):
+                    pairs = list(model.term_keys())
+                elif match in ("#position", ""):
                     pairs = [(row.get(POSITION, position), None)]
                 elif match == "#key":
                     pairs = [(key, None)]
                 else:
-                    pairs = [pair for path in match.split("|") for pair in field_values(row, path)]
+                    pairs = [pair for path in match.split("|") for pair in values_at(row, path)]
                 for value, slot in pairs:
                     if value is None or value == "":
                         continue
@@ -378,7 +314,28 @@ class Resolver:
             self._indexes[wanted] = index
         return self._indexes[wanted]
 
-    def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[Row]]:
+    def grant(self, term: Term, row: BonusKey, percent: bool) -> StatBonusGrant:
+        """The grant of ``row`` by ``term``, named as a player sees the row."""
+        held = self.repositories[row.repository][row.key]
+        shown = held.get("displayName") or held.get("name") or row.key
+        return StatBonusGrant(repository=row.repository, key=row.key, name=str(shown),
+                              slot=row.slot, term=str(term), text=row.text, percent=percent,
+                              term_words=self.term_words(term))
+
+    def term_words(self, term: Term) -> str:
+        """The game's words for the key ``term`` reads through another table (``EtcBonuses('92')``: its
+        ``IDforETCbonus`` row's); "" where it reads through none."""
+        for source in self.sources_of(term):
+            key = source.key_of(term)
+            if not source.via_repository or key is None:
+                continue
+            for found, _, _ in self._index(source.via_repository, source.via_match, "same").get(same_key(key), []):
+                held = self.models.get(source.via_repository, {}).get(found)
+                if isinstance(held, WordedTerm):
+                    return held.term_text(None)
+        return ""
+
+    def rows(self, term: Term, rule: str = "") -> tuple[Source | None, list[BonusKey]]:
         """The first source that describes ``term`` and the rows every
         describing source reads.
 
@@ -386,47 +343,44 @@ class Resolver:
         row that can be named, and adds none.
         """
         sources = self.sources_of(term, rule)
-        found: list[Row] = []
+        found: list[BonusKey] = []
         for source in sources:
             found.extend(self._rows_of(source, term))
         return (sources[0] if sources else None), list(dict.fromkeys(found))
 
-    def carriers(self, total: Total) -> list[tuple[str, float]]:
-        """The rows of ``total``'s repository that carry its field, each with the
-        amount: a row whose field is a nonzero number and that meets ``where``."""
-        found: list[tuple[str, float]] = []
-        for key, row in self.repositories.get(total.repository, {}).items():
-            if not keeps_where(total.where, row):
-                continue
-            amount = next((value for value, _ in field_values(row, total.field)
-                           if isinstance(value, int | float) and not isinstance(value, bool)), 0)
-            if amount:
-                found.append((key, float(amount)))
-        return found
-
-    def _rows_of(self, source: Source, term: Term) -> list[Row]:
+    def _rows_of(self, source: Source, term: Term) -> list[BonusKey]:
         key = "*" if source.match == "#all" else source.key_of(term)
         if key is None:
             return []
         slot = source.slot_of(term)
         if source.key_divisor and isinstance(key, int | float):
             key, slot = int(key) // source.key_divisor, int(key) % source.key_divisor
-        keys: list[str] = [_same(key)]
+        keys: list[str] = [same_key(key)]
         if source.via_repository:
-            via = self._index(source.via_repository, source.via_match or "#position", "same")
+            via = self._index(source.via_repository, source.via_match, "same")
             via_rows = self.repositories.get(source.via_repository, {})
             keys = []
-            for found, _, _ in via.get(_same(key), []):
-                values = field_values(via_rows[found], source.via_value)
-                keys.extend(NORMALISE[source.normalise](value) for value, _ in values)
+            for found, _, _ in via.get(same_key(key), []):
+                held = self.models.get(source.via_repository, {}).get(found)
+                if isinstance(held, WordedTerm) and not source.via_value:
+                    keys.append(NORMALISE[source.normalise](held.term_text(None)))
+                else:
+                    keys.extend(NORMALISE[source.normalise](value) for value, _ in values_at(via_rows[found], source.via_value))
         index = self._index(source.repository, source.match, source.normalise, source)
         rows = self.repositories.get(source.repository, {})
-        found_rows: list[Row] = []
+        found_rows: list[BonusKey] = []
         for one in keys:
             for row_key, row_slot, matched in index.get(one, []):
                 chosen = row_slot if row_slot is not None else (
                     int(slot) if isinstance(slot, int | float) else None
                 )
-                text = _text(source, rows[row_key], chosen, matched)
-                found_rows.append(Row(source.repository, row_key, chosen, text))
+                model = self.models.get(source.repository, {}).get(row_key)
+                read = read_of(model, source.reading)
+                if read is not None and not source.text:
+                    text = at_slot(read.words, chosen)
+                elif isinstance(model, WordedTerm) and not source.text:
+                    text = model.term_text(chosen)
+                else:
+                    text = _text(source, rows[row_key], chosen, matched)
+                found_rows.append(BonusKey(source.repository, row_key, chosen, text))
         return found_rows

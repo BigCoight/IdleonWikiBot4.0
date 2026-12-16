@@ -19,9 +19,9 @@
 #   * for `pouches`, `stamps` and `card_sets`, the wiki. These are the labels a
 #     player sees, and the only authority on them is someone who plays the game.
 #
-# Order is significant in `stamps` and `card_sets`: both are indexed by
-# position, so an entry appended in the wrong place renames every later one.
-# Adding to the *end* is safe; inserting in the middle is not.
+# Order is significant in `stamps`: it is indexed by position, so an entry
+# appended in the wrong place renames every later one. Adding to the *end* is
+# safe; inserting in the middle is not.
 #
 # The bare arrays come first and the [tables] after, because TOML gives every
 # key after a table header to that table -- a `stamps` list written below
@@ -50,27 +50,6 @@ stamps = [
   "Combat Stamp",
   "Skills Stamp",
   "Misc Stamp",
-]
-
-# The fourteen card sets, in the order `CardStuff` lists them. The set is not
-# written on the card -- only its position in the outer array says which one it
-# belongs to. A world's set is `World N`, read as that world's name from
-# `overrides/layout/places.toml`.
-card_sets = [
-  "World 1",
-  "World 2",
-  "Easy Resources",
-  "Medium Resources",
-  "World 3",
-  "Hard Resources",
-  "World 4",
-  "World 5",
-  "World 6",
-  "World 7",
-  "Extreme Resources",
-  "Dungeons",
-  "Bosses",
-  "Event",
 ]
 
 # Which skill each tool type belongs to. The game gives every tool the same
@@ -138,7 +117,7 @@ EXP = "Experience"
 [wiki_names]
 
 # A DUNGEON COPY is renamed by rule, not here: where one ordinary item and one
-# dungeon copy share a name, the copy takes `(Dungeon)` (`core.wiki.name_rules`).
+# dungeon copy share a name, the copy takes `(Dungeon)` (`views/item_titles.py`).
 # A line here stands over the rule.
 
 # THE RULE for two items that both have a page: the one in the Slab earlier
@@ -149,7 +128,7 @@ EXP = "Experience"
 "item:EquipmentHats145" = "Witch Hat (Halloween 2026)"
 
 # A HAT SHARING A MONSTER'S NAME takes its type by rule
-# (`core.wiki.name_rules.TYPED`): `Halloween Pumpkin (Premium Helmet)`,
+# (`item_titles.TYPED`): `Halloween Pumpkin (Premium Helmet)`,
 # `Snowman (Premium Helmet)`.
 
 # `Wooden Spear` is the ninth collision of this shape and takes no entry.
@@ -177,3 +156,27 @@ EXP = "Experience"
 
 # The game abbreviates the NPC's name; the wiki's page spells it out.
 "npc:D._Coral" = "Dancing Coral"
+
+# The card sets, in the card album's order, each by the monster of its first
+# card in `CardStuff`. The game writes no set's name, and a set is not written on
+# its cards: only the group a card sits in says which set it is in. Keying by the
+# first card names a group whatever groups a build has before it (a build before
+# a set was added has one group fewer, and no later set is renamed); a group
+# whose first card is not here is recorded as a problem and left unnamed. A
+# world's set is `World N`, read as that world's name from
+# `overrides/layout/places.toml`.
+[card_sets]
+mushG = "World 1"
+jarSand = "World 2"
+Copper = "Easy Resources"
+Plat = "Medium Resources"
+sheep = "World 3"
+Starfire = "Hard Resources"
+mushP = "World 4"
+w5a1 = "World 5"
+w6a1 = "World 6"
+w7a1 = "World 7"
+Ore1 = "Extreme Resources"
+frogP = "Dungeons"
+slimeB = "Bosses"
+ghost = "Event"

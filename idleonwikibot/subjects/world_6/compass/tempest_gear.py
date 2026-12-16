@@ -49,7 +49,7 @@ class TempestGearRow(Shown[TempestGear]):
     on_maps: list[TempestMap]
 
     @classmethod
-    def of(cls, one: TempestGear, source: Source) -> Self:
+    def of(cls, one: TempestGear, source: Source, **given: object) -> Self:
         power = at_map(one.base_power, one.power_roll)
         stoned = at_map(one.base_power, one.power_roll, one.slots * one.stone_power)
         return cls(

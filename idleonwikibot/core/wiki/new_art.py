@@ -35,11 +35,10 @@ from pydantic import TypeAdapter
 
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.wiki.files import ImageIndex
-from idleonwikibot.core.wiki.picture_index import PictureIndex, Rule
-from idleonwikibot.core.wiki.wiki_file_list import WikiFiles, loose
 from idleonwikibot.models.overrides.wiki.row_pictures import NewArt
 from idleonwikibot.models.plumbing.assets.asset import Asset
 from idleonwikibot.models.plumbing.assets.asset_kind import NamedBy
+from idleonwikibot.views.picture_index import PictureIndex, Rule, WikiFiles, loose
 
 #: The list of a build's arrivals, beside its export.
 ARRIVALS = Path("new") / "new.json"

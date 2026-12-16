@@ -5,7 +5,9 @@ from __future__ import annotations
 from typing import ClassVar
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import TermKey
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric, ShippedName
 
 
@@ -66,3 +68,15 @@ class BreedingPet(Model):
 
     def render(self) -> str:
         return str(self.pet_id)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A pet's shiny bonus."""
+        return BonusFace(name=self.display_name, text=text, curve=counted(self.shiny_bonus.bonus_curve if self.shiny_bonus else None))
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The key a stat formula's term finds the pet by: its shiny bonus's index."""
+        return [] if self.shiny_bonus is None else [(self.shiny_bonus.index, None)]
+
+    def term_text(self, slot: int | None) -> str:
+        """The words a stat formula's term reads of the pet: its shiny bonus's."""
+        return "" if self.shiny_bonus is None else str(self.shiny_bonus.description)

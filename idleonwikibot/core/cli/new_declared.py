@@ -93,15 +93,16 @@ def resolved(args: argparse.Namespace) -> Declared:
 
 def repository_source(declared: Declared) -> str:
     """The declared repository's module."""
-    kind, field, declaration = ("SteppedRepo", "stepped", "Stepped") if declared.stepped else ("PricedRepo", "priced", "Priced")
+    kind, mode = ("SteppedRepo", "STEPPED") if declared.stepped else ("PricedRepo", "PRICED")
     extra = f', input="{declared.input}"' if declared.input not in (None, "L") and not declared.stepped else ""
     return f'''"""{declared.rule}, on each row of `{declared.over}`."""
 
 from __future__ import annotations
 
 from {declared.fact_module} import {declared.fact}
-from idleonwikibot.repos._core.declared import {declaration}, {kind}
+from idleonwikibot.repos._core.declared import {kind}
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 from {declared.over_module} import {declared.over}
 
 
@@ -109,7 +110,7 @@ class {declared.name}Repo({kind}):
     """TODO: what the rule gives each row, in the game's words."""
 
     place = {declared.place}
-    {field} = {declaration}({declared.fact}, "{declared.rule}", over={declared.over}{extra})
+    declared = Rule({declared.fact}, "{declared.rule}", over={declared.over}{extra}, mode=Mode.{mode})
 '''
 
 

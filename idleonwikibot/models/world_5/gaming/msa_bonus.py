@@ -5,7 +5,9 @@ from __future__ import annotations
 import re
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace, counted
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.term_row import KeyedByIndex, WordsInText
 from idleonwikibot.models._core.types import Count, Numeric
 
 #: A Superbit's amount and what it raises, up to how many waves it counts by:
@@ -13,7 +15,7 @@ from idleonwikibot.models._core.types import Count, Numeric
 COUNTED = re.compile(r"(\d+(?:\.\d+)?)(.*?)\s+per\s+\d+\b")
 
 
-class MsaBonus(BonusCurved, Model):
+class MsaBonus(BonusCurved, Model, KeyedByIndex, WordsInText):
     """What an MSA bonus adds per ten total waves, and what turns it on.
 
     Its words are the gating upgrade's: a Superbit (`GamingSuperbitRepo`) or a
@@ -42,6 +44,10 @@ class MsaBonus(BonusCurved, Model):
 
     def render(self) -> str:
         return f"{self.index}: +{self.per_ten_waves:g} per 10 waves past {self.waves_before}"
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """Its words, its curve growing with the total waves."""
+        return BonusFace(text=text, curve=counted(self.bonus_curve, "total waves"))
 
 
 def marked(words: str) -> tuple[str, float | None]:

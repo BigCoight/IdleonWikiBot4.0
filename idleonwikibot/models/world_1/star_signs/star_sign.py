@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.term_row import TermKey, at_slot
 from idleonwikibot.models._core.types import Count, DisplayText
 
 
@@ -59,3 +60,12 @@ class StarSign(Model):
 
     def render(self) -> str:
         return f"{self.name}: {', '.join(str(b) for b in self.bonuses)}"
+
+    def term_keys(self) -> list[tuple[TermKey, int | None]]:
+        """The keys a stat formula's term finds the sign by: each bonus's key with the bonus it names, and
+        the sign's index."""
+        return [*((key, at) for at, key in enumerate(self.keys)), (self.index, None)]
+
+    def term_text(self, slot: int | None) -> str:
+        """The words of the sign's bonus ``slot``."""
+        return at_slot(self.bonuses, slot)

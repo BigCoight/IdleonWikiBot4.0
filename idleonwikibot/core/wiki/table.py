@@ -22,7 +22,8 @@ from idleonwikibot.core.wiki.sampled import Sampled
 from idleonwikibot.models._core.base import Model
 
 if TYPE_CHECKING:
-    from idleonwikibot.core.wiki.source import Source
+    from idleonwikibot.core.wiki.row import Published
+from idleonwikibot.core.wiki.source import Source
 
 
 class RowSource[R](Protocol):
@@ -31,14 +32,13 @@ class RowSource[R](Protocol):
     def items(self) -> Sequence[tuple[str, R]]: ...
 
 
-class Published(Protocol):
-    """A row model's row as a table publishes it (``core/wiki/row.py``'s ``Row``)."""
-
-    def published(self, item_name: Callable[[str], str]) -> dict[str, Json]: ...
-
-
 class RowOf[R](Protocol):
     """A row model a table's rows are made into (``core/wiki/row.py``): ``Row.of`` over each source row."""
+
+    #: Whether its rows add display columns over the source's row (`Shown`).
+    shown: bool
+
+    def columns(self) -> frozenset[str]: ...
 
     def of(self, one: R, source: Source, /) -> Published: ...
 
@@ -176,11 +176,6 @@ class PageInput:
     most: int | None = None
 
 
-#: The fields a row must hold to be kept: one, or several that must all hold; each may be a dotted path
-#: into a held model (``detail.real``).
-type Where = str | tuple[str, ...]
-
-
 @dataclass
 class Table[R: PageRow = Mapping[str, Json]]:
     """One table a subject declares.
@@ -206,11 +201,10 @@ class Table[R: PageRow = Mapping[str, Json]]:
             (``"{name} Walking.gif"``; ``{position}`` the row's place, from 1)
             or a function of the row. The bot checks each file before it
             publishes.
-        names: For a data-only table: a row field's key on the page where it is not the
-            repository's (``{"rocks_to_clear": "rocks"}``), kept while the page's module reads it.
-        where, order: Only the rows whose field of that name holds (several: all of them; a dotted
-            path reads a held model's field, ``detail.real``); the field (or fields) the rows
-            are ordered by, where it is not the source's order.
+        names, hidden, written: For a data-only table: a row field's key on the page where it is not the
+            repository's (``{"rocks_to_clear": "rocks"}``); fields left out; fields written at their default too.
+        where, order: Only the rows whose field holds (several: all; a dotted path into a held model,
+            ``detail.real``); the field (or fields) they are ordered by.
         computed: For a data-only table: fields worked out from the row, each
             by a function of the row.
         records: For a data-only table: a list field whose entries are the
@@ -271,6 +265,17 @@ class Table[R: PageRow = Mapping[str, Json]]:
             options give (a converted table keeping its live order).
         highlight: Each row's attributes, by a field's value (`Highlight`).
         across, wide, style, attrs: As ``T.draw`` takes them.
+
+    Reads:
+        A repository or view (or a `Sampled`, or a method's rows), and how the page draws it.
+    Gives:
+        One table of the data page: its rows published by the writer, keyed, with notes and columns.
+    Use when:
+        A module draws rows as a table.
+    Not when:
+        A module reads rows by key with no table (`Keyed`) or reads one block of values (`Values`).
+    Example:
+        ``bonuses = d.Table(arcade.ArcadeShop, key="order", row=ShopBonus)`` (`Arcade`).
     """
 
     rows: type[RowSource[R]] | str | Sampled
@@ -282,7 +287,9 @@ class Table[R: PageRow = Mapping[str, Json]]:
     files: Mapping[str, str | Callable[[R], str | None]] = dataclasses.field(default_factory=dict)
     computed: Mapping[str, Callable[[R], JsonLike]] = dataclasses.field(default_factory=dict)
     names: Mapping[str, str] = dataclasses.field(default_factory=dict)
-    where: Where | None = None
+    hidden: Sequence[str] = ()
+    written: Sequence[str] = ()
+    where: str | tuple[str, ...] | None = None
     order: str | tuple[str, ...] | None = None
     records: Mapping[str, Sequence[str]] = dataclasses.field(default_factory=dict)
     pictures: Sequence[str] = ()
@@ -342,13 +349,18 @@ class Table[R: PageRow = Mapping[str, Json]]:
         yield from self.columns
 
     def declared_rows(self) -> bool:
-        """Whether its rows are a declared source's (a `Sampled`, ``where``, ``order``, ``names``), published as they stand."""
-        return isinstance(self.rows, Sampled) or bool(self.where or self.order or self.names)
+        """Whether its rows are a declared source's, published as they stand: a `Sampled`, ``where``, ``order`` or
+        ``names``, or a repository with no row model (a `Shown` row adds columns to it), columns or fields of its own."""
+        own_row = self.row is not None and not self.row.shown
+        plain = not isinstance(self.rows, Sampled) and not (own_row or self.columns or self.fields or self.computed
+                                                            or (self.files and self.row is None))
+        return isinstance(self.rows, Sampled) or plain or bool(self.where or self.order or self.names or self.hidden)
 
     def renamed(self, row: dict[str, Json]) -> dict[str, Json]:
-        """A published row with each field in ``names`` under the page's key for it."""
+        """A published row with each field in ``names`` under the page's key for it, the ``hidden`` ones left out."""
         page = {to_camel(field): key for field, key in self.names.items()}
-        return {page.get(key, key): value for key, value in row.items()}
+        dropped = {to_camel(one) for one in self.hidden}
+        return {page.get(key, key): value for key, value in row.items() if key not in dropped}
 
 
 @dataclass

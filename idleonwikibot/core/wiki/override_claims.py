@@ -26,7 +26,11 @@ from idleonwikibot.models.overrides.tables.enemy_pages import EnemyPagesFile
 from idleonwikibot.models.overrides.tables.enemy_tables import EnemyTablesFile
 from idleonwikibot.models.overrides.tables.flurbo_keychains import FlurboKeychainsFile
 from idleonwikibot.models.overrides.tables.gem_shop import GemShopFile
+from idleonwikibot.models.overrides.tables.pack_mule_hard_items import (
+    PackMuleHardItemsFile,
+)
 from idleonwikibot.models.overrides.tables.skill_drops import SkillDropsFile
+from idleonwikibot.models.overrides.wiki.arcade_rotations import ArcadeRotationsFile
 from idleonwikibot.models.overrides.wiki.talent_names import TalentNamesFile
 from idleonwikibot.overrides.constants import Check
 from idleonwikibot.paths import ARCHIVE_ROOT
@@ -39,7 +43,9 @@ from idleonwikibot.repos.items.item_repo import ItemRepo
 from idleonwikibot.repos.plumbing.server.server_var_repo import ServerVarRepo
 from idleonwikibot.repos.plumbing.text.display_name_repo import DisplayNameRepo
 from idleonwikibot.repos.talents.talent_repo import TalentRepo
-from idleonwikibot.repos.world_2.arcade.arcade_overrides import arcade_rotations
+from idleonwikibot.repos.world_2.arcade.arcade_levels import (
+    ArcadeLevelCounterRepo,
+)
 
 
 def index_claims(version: Version) -> list[str]:
@@ -116,6 +122,13 @@ def table_claims(version: Version) -> list[str]:
     for insert in override_file(DropInsertsFile).insert:
         if items.get(insert.item) is None:
             out.append(f"drop_inserts: {insert.item} (into {insert.table or insert.monster}) is not an item of the build")
+    counters = {one.counter for one in source.repo(ArcadeLevelCounterRepo).as_list}
+    for counted in override_file(ArcadeCurrenciesFile).currency:
+        if counted.counter in counters and counted.currency.item is not None and items.get(counted.currency.item) is None:
+            out.append(f"arcade_currencies: counter {counted.counter} names {counted.currency.item}, not an item of the build")
+    for hard in override_file(PackMuleHardItemsFile).item:
+        if items.get(hard.item) is None:
+            out.append(f"pack_mule_hard_items: {hard.item} ({hard.name}) is not an item of the build")
     for dice in override_file(FlurboKeychainsFile).dice:
         if items.get(dice.item) is None:
             out.append(f"flurbo_keychains: {dice.item} is not an item of the build")
@@ -168,7 +181,7 @@ def rotation_claims(version: Version) -> list[str]:
     """``arcade_rotations``' entry for this build where the rotation the build was captured at is
     before the first rotation the entry says it shows (the server's ``ArcadeRotation``)."""
     out: list[str] = []
-    for rotation in arcade_rotations():
+    for rotation in override_file(ArcadeRotationsFile).build:
         if rotation.build != version.version:
             continue
         shown = Source.for_version(version).repo(ServerVarRepo).get("ArcadeRotation")

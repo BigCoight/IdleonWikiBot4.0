@@ -5,8 +5,8 @@ from __future__ import annotations
 from idleonwikibot.models._core.plain_values import Wholes
 from idleonwikibot.models.account.achievements.steam_achievement import SteamAchievement
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Value
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.account.achievements.achievement_repo import AchievementRepo
 
 
@@ -23,7 +23,7 @@ class SteamAchievementRepo(Repository[SteamAchievement]):
     disagree.
     """
 
-    entries = Value(Wholes, "AchSteam2Reg")
+    entries = Section(Wholes, "AchSteam2Reg", one=True)
     place = Place("Achievements")
 
     achievements: AchievementRepo

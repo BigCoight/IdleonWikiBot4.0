@@ -21,8 +21,8 @@ class JellyFreeSlots(Model):
 
     class Meta:
         match_on = "number"
-        title = "source"
         hide = ("number",)
+        show = ("source",)
 
     def render(self) -> str:
         return self.source

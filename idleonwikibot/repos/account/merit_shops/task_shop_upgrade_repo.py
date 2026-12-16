@@ -7,8 +7,8 @@ from idleonwikibot.facts.account.merit_shops.merit_recipe_unlocks import (
 )
 from idleonwikibot.models.account.merit_shops.task_shop_entry import TaskShopEntry
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.plumbing.game_lists.rando_list_repo import listed
 from idleonwikibot.repos.world_1.anvil.anvil_recipe_repo import AnvilRecipeRepo
 
@@ -35,7 +35,7 @@ class TaskShopUpgradeRepo(Repository[TaskShopEntry]):
     six.
     """
 
-    shops = GroupedSection(TaskShopEntry, "TaskShopDesc", group="shop")
+    shops = Section(TaskShopEntry, "TaskShopDesc", group="shop", grouped=True)
     place = Place("Merit Shops")
     facts_optional = True
     anvil: AnvilRecipeRepo | None

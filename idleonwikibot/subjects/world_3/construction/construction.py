@@ -113,12 +113,10 @@ def _tiny_cogs(source: Source) -> dict[str, Any]:
     base = roll.tier_chances()
     # Where the unlock changes nothing without a start bonus (a higher cap no climb reaches),
     # its chances are not published and the table leaves their column out.
-    if not roll.unlock_changes():
-        unlocked = []
     return {
         "kinds": roll.kinds,
         "tiers": [{"tier": at, "chance": base[at - 1] if at <= len(base) else 0.0,
-                   "chanceUnlocked": unlocked[at - 1] if unlocked else None, "chanceMost": most[at - 1]}
+                   "chanceUnlocked": unlocked[at - 1] if unlocked and roll.unlock_changes() else None, "chanceMost": most[at - 1]}
                   for at in range(1, len(most) + 1)],
         "start": {**_tiny_cog_start(source, roll), "unlockRaises": roll.unlock_raises},
         "unlock": None if unlock is None else {"text": str(unlock.text), "details": unlock.hover, "rank": unlock.rank},

@@ -13,6 +13,17 @@ from idleonwikibot.models.enemies.numbers import positional
 NO_QUEST = "N/A"
 
 
+def talent_index(quantity: int) -> int:
+    """Which talent a talent book drop grants.
+
+    The game packs the number into the quantity: the first digit says how many
+    digits after it are the index itself.
+    """
+    packed = str(quantity)
+    width = int(packed[0]) if packed[:1].isdigit() else 0
+    return int(packed[1 : width + 1] or 0)
+
+
 class Drop(Model):
     """One thing a table can drop.
 

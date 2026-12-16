@@ -6,10 +6,11 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved, LevelCurve
+from idleonwikibot.models._core.term_row import WordsInDescription
 from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
-class BigFishBonus(BonusCurved):
+class BigFishBonus(BonusCurved, WordsInDescription):
     """One Big Fish bonus.
 
     These do not live in a section of their own. They are entry 18 of the ragged

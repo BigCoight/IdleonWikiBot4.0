@@ -18,6 +18,7 @@ from idleonwikibot.facts.shapes.anchors import Literal
 from idleonwikibot.facts.shapes.collect import Collect, Method
 from idleonwikibot.facts.shapes.holes import Number
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models.cards.card_roll import TrapRoll
 from idleonwikibot.repos._core.places import Place
 
 
@@ -37,19 +38,10 @@ class CardSoulChancesRecord(Model):
     groups: dict[str, list[SoulCardChance]]
 
 
-class TrapCardChance(Model):
-    """One place's critter card roll: ``pow(seconds / per_hour * times, power) * multi > percent * random``."""
-
-    per_hour: float
-    times: float
-    power: float
-    percent: float
-
-
 class CardTrapChancesRecord(Model):
     """The ``card_trap_chances`` record: each place's rolls, by ``<behaviour>.<method>``."""
 
-    groups: dict[str, list[TrapCardChance]]
+    groups: dict[str, list[TrapRoll]]
 
 
 CARD_SOUL_CHANCES = Fact(

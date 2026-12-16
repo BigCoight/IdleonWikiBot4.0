@@ -7,8 +7,8 @@ from idleonwikibot.models.world_2.weekly_battles.weekly_boss import WeeklyBoss
 from idleonwikibot.overrides.constants import section_column
 from idleonwikibot.overrides.constants.world_2.weekly_battles import FIRST_TASK
 from idleonwikibot.repos._core.base import Repository
-from idleonwikibot.repos._core.declared_sections import Section
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.world_2.weekly_battles.weekly_task_repo import WeeklyTaskRepo
 
 #: The three columns holding indices into `WeeklyTASK`.

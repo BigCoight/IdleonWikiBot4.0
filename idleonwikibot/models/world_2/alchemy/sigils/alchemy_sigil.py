@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.base import Model
+from idleonwikibot.models._core.bonus_face import BonusFace
 from idleonwikibot.models._core.columns import column
+from idleonwikibot.models._core.term_row import WordsInDesc
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
-class AlchemySigil(Model):
+class AlchemySigil(Model, WordsInDesc):
     """One row of the game's SigilDesc data."""
 
     name: DisplayText = column(0)
@@ -37,3 +39,9 @@ class AlchemySigil(Model):
 
     def render(self) -> str:
         return str(self.name)
+
+    def bonus_face(self, slot: int | None, text: str) -> BonusFace:
+        """A sigil's bonus at each of its five tiers."""
+        held = [self.unlock_bonus, self.boost_bonus, self.level2_bonus, self.level3_bonus, self.level4_bonus]
+        tiers = [float(one) for one in held if one is not None]
+        return BonusFace(name=str(self.name), text=text, tiers=tiers if len(tiers) == len(held) else [])
