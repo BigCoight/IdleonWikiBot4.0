@@ -2,13 +2,13 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models.world_2.resource_fund.resource_fund_investment import (
+from idleonwikibot.models.world_1.resource_fund.resource_fund_investment import (
     ResourceFundInvestment,
 )
 from idleonwikibot.repos._core.base import Repository
 from idleonwikibot.repos._core.declared_sections import GroupedSection
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.repos.world_2.resource_fund.resource_fund_tabs_facts import (
+from idleonwikibot.repos.world_1.resource_fund.resource_fund_tabs_facts import (
     closed_funds,
 )
 

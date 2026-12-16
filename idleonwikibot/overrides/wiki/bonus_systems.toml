@@ -590,7 +590,7 @@ name = "Plushies"
 
 [[system]]
 repository = "OreMunchFoodRepo"
-page = "Ore Munch"
+page = "Ore Muncher"
 
 [[system]]
 repository = "ResourceFundBonusLineRepo"

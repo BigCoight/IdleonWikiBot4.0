@@ -39,7 +39,7 @@ from idleonwikibot.core.extract.code_literals import matches, text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import Definition
-from idleonwikibot.core.extract.rule_expressions import rule_of_branch
+from idleonwikibot.core.extract.rule_expressions import function_body, rule_of_branch
 from idleonwikibot.core.extract.shared_statements import shared_for, shared_statements
 from idleonwikibot.core.logic.dispatch import Branch, scan
 from idleonwikibot.facts.shapes.rules import function_rule
@@ -358,8 +358,7 @@ class StatRule(Model):
     @property
     def code(self) -> str:
         """The rule's statements and expression, joined as the bundle runs them."""
-        returned = [] if self.expression is None else [f"return {self.expression}"]
-        return "function _(){" + ";".join([*self.statements, *returned]) + "}"
+        return function_body(self.statements, self.expression)
 
 
 class StatFormulasRecord(Model):
@@ -379,6 +378,10 @@ class StatFormulasRecord(Model):
         name, _, one = found.partition(".")
         return self.blocks[name][one]
 
+
+    def inputs(self) -> dict[str, list[str]]:
+        """Each rule's inputs, by ``<block>.<key>``."""
+        return {f"{block}.{key}": rule.inputs for block, rules in self.blocks.items() for key, rule in rules.items()}
 
 
 STAT_FORMULAS = Fact(

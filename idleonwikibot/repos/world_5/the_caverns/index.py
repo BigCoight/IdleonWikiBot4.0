@@ -5,6 +5,7 @@ from __future__ import annotations
 from idleonwikibot.models._core.rule_price import RulePrice as RulePrice
 from idleonwikibot.models._core.rule_price import RuleStep as RuleStep
 from idleonwikibot.models._core.rule_price import RuleTested as RuleTested
+from idleonwikibot.models._core.rule_price import RuleValue as RuleValue
 from idleonwikibot.models.world_5.the_caverns.bolaia_study import (
     BolaiaStudy as BolaiaStudy,
 )
@@ -18,6 +19,9 @@ from idleonwikibot.models.world_5.the_caverns.cosmo_upgrade import (
 )
 from idleonwikibot.models.world_5.the_caverns.cove_upgrade import (
     CoveUpgrade as CoveUpgrade,
+)
+from idleonwikibot.models.world_5.the_caverns.fountain.fountain_bar import (
+    FountainBar as FountainBar,
 )
 from idleonwikibot.models.world_5.the_caverns.fountain.fountain_upgrade import (
     FountainUpgrade as FountainUpgrade,
@@ -150,6 +154,18 @@ from idleonwikibot.repos.world_5.the_caverns.cosmo_upgrade_repo import (
 from idleonwikibot.repos.world_5.the_caverns.cove_upgrade_repo import Cove as Cove
 from idleonwikibot.repos.world_5.the_caverns.cove_upgrade_repo import (
     CoveUpgradeRepo as CoveUpgradeRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo import (
+    FountainBarFills as FountainBarFills,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo import (
+    FountainBarNeedsRepo as FountainBarNeedsRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo import (
+    FountainBarRepo as FountainBarRepo,
+)
+from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo import (
+    FountainBarSpeedRepo as FountainBarSpeedRepo,
 )
 from idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo import (
     FountainUpgradeFillRepo as FountainUpgradeFillRepo,

@@ -13,7 +13,7 @@ Declares and fills the '''CardData''' Cargo table — one row per card. [[Data:I
 Run '''Create data''' after changing the declaration: [[Special:RecreateCargoData/CardDataStore]].
 
 === About this table ===
-273 cards. `CardId` is the game's own short id -- `A0` -- and `Item` is the item id the card is held as, `CardsA0`. Both exist because the game uses both. `DropChance` lives here rather than on `ItemData` because a drop chance is a fact about a card, not about every item.
+273 cards. `CardId` is the game's own short id -- `A0` -- and `Item` is the item id the card is held as, `CardsA0`. Both exist because the game uses both. `DropChance` lives here rather than on `ItemData` because a drop chance is a fact about a card, not about every item. `DropFormula` is the chance in words where the game rolls it on what the player does (a Worship trial, a trap) and states no number.
 
 <code>Item</code> is the item's internal name, which is what [[Template:ItemDataStore|ItemData]] is keyed by, so the two join on it.
 
@@ -29,6 +29,7 @@ Run '''Create data''' after changing the declaration: [[Special:RecreateCargoDat
  |Ordering=Integer
  |DropChance=Float
  |DropSource=String
+ |DropFormula=String
 }}</noinclude><includeonly>{{#cargo_store:_table=CardData
  |Item={{{item|}}}
  |CardId={{{cardId|}}}
@@ -40,4 +41,5 @@ Run '''Create data''' after changing the declaration: [[Special:RecreateCargoDat
  |Ordering={{{order|}}}
  |DropChance={{{dropChance|}}}
  |DropSource={{{dropSource|}}}
+ |DropFormula={{{dropFormula|}}}
 }}</includeonly>

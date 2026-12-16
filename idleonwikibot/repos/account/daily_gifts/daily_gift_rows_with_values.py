@@ -18,22 +18,32 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_row_repos import (
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
     DailyGiftLevelCopiesRepo,
+    DailyGiftOddsCapeOwnedRepo,
+    DailyGiftOddsHatOwnedRepo,
+    DailyGiftOddsNametagOwnedRepo,
     DailyGiftOddsRepo,
     DailyGiftQuantityRepo,
 )
 
 
 class DailyGiftRewardChancesRow(DailyGiftReward):
-    """A set's reward with its chance in a gift box, on a fresh account."""
+    """A set's reward with its chance in a gift box, on a fresh account, and once the set's hat, cape
+    or nametag (at the copies the rule asks for) is owned."""
 
     chance: float | None = None
+    chance_hat_owned: float | None = None
+    chance_cape_owned: float | None = None
+    chance_nametag_owned: float | None = None
 
 
 class DailyGiftRewardChances(Combined[DailyGiftRewardChancesRow]):
     """Each set's rewards with their chances."""
 
     primary = DailyGiftRewardRepo
-    joins = (Join(DailyGiftOddsRepo, drop=RULE_NAMED, rename={"value": "chance"}),)
+    joins = (Join(DailyGiftOddsRepo, drop=RULE_NAMED, rename={"value": "chance"}),
+             Join(DailyGiftOddsHatOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_hat_owned"}),
+             Join(DailyGiftOddsCapeOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_cape_owned"}),
+             Join(DailyGiftOddsNametagOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_nametag_owned"}))
 
 
 class DailyGiftBoxQuantitiesRow(DailyGiftBox):

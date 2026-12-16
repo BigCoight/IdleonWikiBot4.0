@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from idleonwikibot.facts.world_2.resource_fund.resource_fund_tabs import (
+from idleonwikibot.facts.world_1.resource_fund.resource_fund_tabs import (
     RESOURCE_FUND_TABS,
     ResourceFundTabs,
 )

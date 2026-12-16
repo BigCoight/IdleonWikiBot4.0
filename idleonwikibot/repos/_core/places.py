@@ -164,6 +164,18 @@ def world_names() -> tuple[str, ...]:
     return tuple(one.title for one in areas() if one.name.startswith("World "))
 
 
+def named_openings() -> dict[str, str]:
+    """``[opened_by]``: system -> the map station whose screen opens it, where that station is
+    named otherwise (the Resource Fund opens from ``Stamps``)."""
+    return dict(override_file(PlacesFile).opened_by)
+
+
+def opening_station(system: str) -> str:
+    """The name of the map station whose screen opens ``system``: its ``[opened_by]`` entry,
+    else the system's own name (the station ``Hat Rack`` opens the Hat Rack)."""
+    return named_openings().get(system, system)
+
+
 def resolve(place: Place) -> Placed:
     """``place`` against the taxonomy.
 

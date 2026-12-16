@@ -150,8 +150,10 @@ MULTIPLIES_REWARDS = "its sum multiplies the other rewards"
 
 def stacking_words(line: MonumentRewardLine) -> str:
     """How a reward stacks as its card says it: each way and the stat it feeds ("Additive (Mining
-    Efficiency)"); for the reward the monument's own rule reads, the way it multiplies the others."""
-    ways = sorted({(STACKING_WORDS[one.kind], one.stat) for one in line.stacking if one.kind in STACKING_WORDS},
+    Efficiency)"); for the reward the monument's own rule reads, the way it multiplies the others. A way read
+    in an unnamed rule says no more than the same way in a named stat, and is left out beside one."""
+    found = {(STACKING_WORDS[one.kind], one.stat) for one in line.stacking if one.kind in STACKING_WORDS}
+    ways = sorted((one for one in found if one[1] or not any(word == one[0] and stat for word, stat in found)),
                   key=_way_order)
     if ways:
         return "; ".join(f"{word} ({stat})" if stat else word for word, stat in ways)

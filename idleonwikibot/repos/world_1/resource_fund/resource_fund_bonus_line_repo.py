@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from idleonwikibot.models._core.plain_values import GameTexts, Texts, number_of
-from idleonwikibot.models.world_2.resource_fund.resource_fund_bonus_line import (
+from idleonwikibot.models.world_1.resource_fund.resource_fund_bonus_line import (
     ResourceFundBonusLine,
     ResourceFundCost,
 )
@@ -12,7 +12,7 @@ from idleonwikibot.repos._core.overrides import section_index
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos._core.section import Section
 from idleonwikibot.repos.general.skills.skill_repo import SkillRepo
-from idleonwikibot.repos.world_2.resource_fund.resource_fund_tabs_facts import (
+from idleonwikibot.repos.world_1.resource_fund.resource_fund_tabs_facts import (
     closed_funds,
 )
 

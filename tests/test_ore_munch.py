@@ -6,7 +6,7 @@ import json
 from pathlib import Path
 
 from idleonwikibot.repos._core.version import Version
-from idleonwikibot.repos.world_7.ore_munch_food_repo import OreMunchFoodRepo
+from idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo import OreMunchFoodRepo
 
 MUNCH = [[["Sparkie_Bites", "100", "1.15", "5", "Multiplies_your_Mining_EXP_Gain_by_}x"],
           ["Bauble_Brownie_Sundae_with_Sprinkles", "5000", "1.14", "0", "Munch_munch_munch..._hmmm?"]]]

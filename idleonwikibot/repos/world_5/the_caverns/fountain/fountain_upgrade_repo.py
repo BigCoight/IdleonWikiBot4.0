@@ -53,6 +53,8 @@ class FountainRow(FountainUpgrade):
     """A Fountain upgrade with its price by level and what the screen fills its ``$`` with."""
 
     cost: RulePrice | None = None
+    #: The Marble cost of marbleizing it once more, by its marble level (``Fount_MarbleizeCost``).
+    marble_cost: RulePrice | None = None
     dollar_curve: LevelCurve | None = None
     dollar_shows: str | None = None
 
@@ -69,10 +71,13 @@ class FountainUpgradeRepo(Repository[FountainUpgrade]):
 
 
 class Fountain(Combined[FountainRow]):
-    """`FountainUpgradeRepo`'s upgrades with ``Cost_FountainUPG`` by level as ``cost`` and the screen's ``$``."""
+    """`FountainUpgradeRepo`'s upgrades with ``Cost_FountainUPG`` by level as ``cost``, ``Fount_MarbleizeCost`` by
+    marble level as ``marble_cost``, and the screen's ``$``."""
 
     primary = FountainUpgradeRepo
     joins = (
         Join(Rule(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo, args=("group", "index"), mode=Mode.PRICED), into="cost"),
+        Join(Rule(CAVERNS_SHOP_COSTS, "Fount_MarbleizeCost", over=FountainUpgradeRepo, args=("group", "index"),
+                  mode=Mode.PRICED), into="marble_cost"),
         Join(FountainUpgradeFillRepo, drop=("water", "index"), rename={"curve": "dollar_curve", "shows": "dollar_shows"}),
     )

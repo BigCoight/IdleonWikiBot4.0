@@ -2,23 +2,27 @@
 cards, stamps, statues, fishing toolkits, golden foods and trap box times.
 
 A card's ``dropSource`` names where its chance comes from where that is not its own monster: the name that
-source carries in the item's sources list (``Module:ItemSource/data.json``). A stamp's ``effectText`` is the
+source carries in the item's sources list (``Module:ItemSource/data.json``); its ``dropFormula``, each place the
+game rolls the card and the chance there, in words. A stamp's ``effectText`` is the
 bonus a reader sees, ``effectCode`` the game's code for it.
 """
 
 from __future__ import annotations
 
 from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.card_rolls import rolls_in_words
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.source_kind import SourceKind
 from idleonwikibot.repos.items import index as items
 from idleonwikibot.subjects.items.item_source import presented
+from idleonwikibot.views.card_rolls import card_rolls
 
 
 class CardShown(d.Shown[items.CardEntry]):
-    """A card's row and where its chance comes from."""
+    """A card's row, where its chance comes from, and each place the game rolls it."""
 
     drop_source: str = ""
+    drop_formula: str = ""
 
     @classmethod
     def of(cls, one: items.CardEntry, source: Source, **given: object) -> CardShown:
@@ -28,7 +32,8 @@ class CardShown(d.Shown[items.CardEntry]):
         named = [presented(source, one.item, source_row)[0] for source_row in held
                  if block.drop_source_kind == SourceKind.Dungeon.value and source_row.kind == SourceKind.Dungeon
                  or source_row.kind == SourceKind.Drop and source_row.reference == block.drop_source]
-        return super().of(one, source, drop_source=next(iter(named), ""))
+        return super().of(one, source, drop_source=next(iter(named), ""),
+                          drop_formula=rolls_in_words(card_rolls(source.loader, one.item)))
 
 
 class ItemExtras(d.Subject):

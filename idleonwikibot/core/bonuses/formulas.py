@@ -5,6 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass, field
 
+from idleonwikibot.core.bonuses.branches import Bound, call_bindings
 from idleonwikibot.core.bonuses.terms import Term, code_percent, code_terms
 from idleonwikibot.facts.plumbing.bonus_index.stat_formulas import (
     StatFormulasRecord,
@@ -33,7 +34,7 @@ class Formulas:
     refused: dict[str, str] = field(default_factory=dict)
     #: Each block that hands a key it has no branch for on to another block (``Holes`` to ``Holes2``).
     hands_on: dict[str, str] = field(default_factory=dict)
-    _terms: dict[str, list[Term]] = field(default_factory=dict, repr=False)
+    _terms: dict[tuple[str, Bound], list[Term]] = field(default_factory=dict, repr=False)
 
     @classmethod
     def from_record(cls, record: StatFormulasRecord) -> Formulas:
@@ -75,11 +76,16 @@ class Formulas:
         """The stat's terms that only multiply it by a percentage."""
         return code_percent(self.code(stat))
 
-    def terms(self, stat: str) -> list[Term]:
-        """The stat's own terms, other stats included as calls."""
-        if stat not in self._terms:
-            self._terms[stat] = code_terms(self.code(stat))
-        return self._terms[stat]
+    def terms(self, stat: str, bound: Bound = ()) -> list[Term]:
+        """The stat's own terms, other stats included as calls; with ``bound``, those of the branches it runs."""
+        if (stat, bound) not in self._terms:
+            self._terms[stat, bound] = code_terms(self.code(stat), bound)
+        return self._terms[stat, bound]
+
+    def bound(self, term: Term, target: str) -> Bound:
+        """``target``'s inputs ``term`` passes numbers, where that rules out a branch (``Sailing("SlabboBonus", 6)``: t=6)."""
+        found = call_bindings(term.name, term.args, target, self.rules[target].inputs)
+        return found if found and self.terms(target, found) != self.terms(target) else ()
 
     def reference(self, term: Term) -> str | None:
         """The stat a call term asks for, or None if it is not a stat.

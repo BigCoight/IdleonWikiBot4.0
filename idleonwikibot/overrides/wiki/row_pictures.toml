@@ -243,9 +243,11 @@ picture = "Bubba Megaflesh {index+1}.png"
 [repository.JadeEmporiumOrderRepo]
 owner = "JadeEmporiumUpgrade|{upgrade}"
 
-# A purchase of a liquid shop item: drawn with the item's picture.
+# A purchase of a liquid shop item: drawn with the item's picture, the shop's own sprite
+# (a shop item named for a liquid is not that liquid's picture).
 
 [repository.AlchemyLiquidShopCostRepo]
+asset = "aShopItems{item}"
 picture = "{name}.png"
 case = "title"
 

@@ -6,9 +6,13 @@ from typing import Any
 
 from idleonwikibot.core.wiki.data_page import NOTICE
 from idleonwikibot.core.wiki.source import Source
-from idleonwikibot.core.wiki.subject import Subject, Table
+from idleonwikibot.core.wiki.subject import Subject, Table, Values
 from idleonwikibot.repos._core.places import Place
+from idleonwikibot.repos.world_7.spelunking.spelunking_misc_drop_repo import (
+    SpelunkingMiscDropRepo,
+)
 from idleonwikibot.subjects.world_7.spelunking.auto import spelunking_auto_rows
+from idleonwikibot.subjects.world_7.spelunking.misc_drops import SpelunkingDropChance
 from idleonwikibot.subjects.world_7.spelunking.rocks import (
     spelunking_rows,
     spelunking_tunnel_rows,
@@ -79,6 +83,7 @@ class Spelunking(Subject):
     amber = Table("_amber_rows", key="tier", notes=False)
     chapters = Table("_chapters_rows", key="position", notes=False)
     values = Table("_no_rows", key="key", notes=False, values="_page_values")
+    miscDrops = Values(SpelunkingMiscDropRepo, key="haul", row=SpelunkingDropChance)  # noqa: N815 - the module's name for the table
 
     built_by = _payload
 

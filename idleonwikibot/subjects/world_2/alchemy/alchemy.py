@@ -61,6 +61,7 @@ from idleonwikibot.repos.world_2.alchemy.alchemy_vial_level_repo import (
 )
 from idleonwikibot.repos.world_2.alchemy.alchemy_vial_repo import AlchemyVialRepo
 from idleonwikibot.repos.world_2.alchemy.sigils.alchemy_sigil_repo import AlchemySigilRepo
+from idleonwikibot.views.picture_index import PictureIndex
 
 #: A gift band's own keys; the rest are its named conditions.
 BAND_KEYS = {"below", "items", "pick", "per", "bands", "otherwise", "below_then"}
@@ -149,6 +150,7 @@ def shop(source: Source) -> list[dict[str, Any]]:
             "text": spaced(one.description),
             "costs": [{"liquid": int(need.item), "base": need.quantity} for need in one.requirements],
             "growth": one.cost_growth,
+            "picture": PictureIndex.for_version(source.version).first_step("AlchemyLiquidShopCostRepo", one.index).file,
         }
         reward = rewards.get(str(one.index))
         if reward is not None and reward.steps:

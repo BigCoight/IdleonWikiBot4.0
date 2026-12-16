@@ -7,6 +7,8 @@ picked choice (:mod:`repos._core.picked`).
 
 from __future__ import annotations
 
+from collections.abc import Mapping
+
 from idleonwikibot.core.logic.rule_environment import GameValue
 from idleonwikibot.core.logic.run_rule import RuleRefused
 from idleonwikibot.models._core.base import Model
@@ -52,7 +54,8 @@ class HoldsRepo(Declared[RuleTest]):
 
 class ValuedRepo(Declared[RuleValue]):
     """A rule's number on each row of another repository, or once with no ``over`` (a :class:`Rule`,
-    ``Mode.VALUED``), keyed by the row or by the rule's name."""
+    ``Mode.VALUED``), keyed by the row or by the rule's name; run with the save slots :meth:`given` sets,
+    none by default (a case a page shows, such as an item owned)."""
 
     mode = Mode.VALUED
 
@@ -61,7 +64,7 @@ class ValuedRepo(Declared[RuleValue]):
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
-        built = environment(self)
+        built = environment(self).with_slots(self.given())
         none: dict[str, GameValue] = {}
         rows = [(declared.rule, none)] if declared.over is None else [
             (key, terms) for key, row in self.over.items() if (terms := bound(row, declared.terms)) is not None]
@@ -72,3 +75,6 @@ class ValuedRepo(Declared[RuleValue]):
                 self.refused(f"row {key}", error)
                 continue
             self.add(key, RuleValue(fact=declared.fact.name, rule=declared.rule, row=key, value=value))
+
+    def given(self) -> Mapping[tuple[str, tuple[int | str, ...]], GameValue]:
+        return {}

@@ -64,6 +64,15 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
     DailyGiftLevelCopiesRepo as DailyGiftLevelCopiesRepo,
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
+    DailyGiftOddsCapeOwnedRepo as DailyGiftOddsCapeOwnedRepo,
+)
+from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
+    DailyGiftOddsHatOwnedRepo as DailyGiftOddsHatOwnedRepo,
+)
+from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
+    DailyGiftOddsNametagOwnedRepo as DailyGiftOddsNametagOwnedRepo,
+)
+from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
     DailyGiftOddsRepo as DailyGiftOddsRepo,
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (

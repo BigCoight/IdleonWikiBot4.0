@@ -24,3 +24,5 @@ class PlacesFile(OverrideFile):
     stem: ClassVar[str] = "places"
 
     area: list[PlacesArea] = []
+    #: System -> the map station whose screen opens it, where the station is named otherwise.
+    opened_by: dict[str, str] = {}

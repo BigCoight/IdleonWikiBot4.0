@@ -225,15 +225,21 @@ def values_tables(source: Source, blocks: Mapping[str, Values[Model]]) -> dict[s
 
 def with_values(table: Json, entry: Json, name: str) -> dict[str, Json]:
     """A declared table with a values-only entry's ``values`` where the table's own would sit: before the first
-    of `AFTER_VALUES` it holds, else last.
+    of `AFTER_VALUES` it holds, else last. Where the table declares values of its own, the blocks' sit beside them.
 
     Raises:
-        ValueError: If the table declares values of its own.
+        ValueError: If a block's path is one the table's own values already hold.
     """
     if not isinstance(table, dict) or not isinstance(entry, dict):
         raise TypeError(f"{name}: a table and its values are each a map")
-    if table.get("values") is not None:
-        raise ValueError(f"{name}: the table declares its own values, and a block names it too")
+    held, given = table.get("values"), entry["values"]
+    if held is not None:
+        if not isinstance(held, dict) or not isinstance(given, dict):
+            raise TypeError(f"{name}: the table's values and its blocks' are each a map")
+        clash = sorted(set(held) & set(given))
+        if clash:
+            raise ValueError(f"{name}: the page's values already hold {', '.join(clash)}")
+        return {**table, "values": {**held, **given}}
     out: dict[str, Json] = {}
     for key, value in table.items():
         if key in AFTER_VALUES and "values" not in out:

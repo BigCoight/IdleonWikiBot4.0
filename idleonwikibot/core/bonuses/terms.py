@@ -37,6 +37,7 @@ from dataclasses import dataclass
 
 from tree_sitter import Node
 
+from idleonwikibot.core.bonuses.branches import Bound, is_untaken, untaken
 from idleonwikibot.core.bonuses.vocabulary import DNSM_NAMES
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.locate import parse
@@ -249,8 +250,8 @@ def _in_percent(node: Node, source: bytes) -> bool:
     return False
 
 
-def code_terms(code: str) -> list[Term]:
-    """Every term of one rule's code, in source order, each once.
+def code_terms(code: str, bound: Bound = ()) -> list[Term]:
+    """Every term of one rule's code, in source order, each once, none in a branch ``bound`` rules out.
 
     ``code`` is the rule's statements and expression joined as the bundle runs
     them. A table field the code writes is its working, and reads of it are not
@@ -259,22 +260,22 @@ def code_terms(code: str) -> list[Term]:
     source = code.encode()
     terms: list[Term] = []
     seen: set[Term] = set()
-    for term, _ in term_nodes(parse(source).root_node, source):
+    for term, _ in term_nodes(parse(source).root_node, source, bound):
         if term not in seen:
             seen.add(term)
             terms.append(term)
     return terms
 
 
-def term_nodes(root: Node, source: bytes) -> Iterator[tuple[Term, Node]]:
-    """Every place a term is read in the parsed rule, in source order."""
-    aliases = _aliases(root, source)
+def term_nodes(root: Node, source: bytes, bound: Bound = ()) -> Iterator[tuple[Term, Node]]:
+    """Every place a term is read in the parsed rule, in source order, outside the branches ``bound`` rules out."""
+    aliases, skipped = _aliases(root, source), untaken(root, source, bound)
     written: set[str] = set()
     for node in walk(root):
         found = _table_field(node, source, aliases)
         if found is not None and _is_written(node):
             written.add(found[0])
-    for node in walk(root):
+    for node in (one for one in walk(root) if not is_untaken(one, skipped)):
         if node.type == "call_expression":
             function = node.child_by_field_name("function")
             arguments = node.child_by_field_name("arguments")

@@ -24,7 +24,7 @@ sum it names. A branch that returns nothing is refused.
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -234,3 +234,9 @@ def checked_inputs(
 def set_by_page(declared: tuple[tuple[str, str, str], ...], key: str) -> set[str]:
     """The terms a page sets for the rule ``key``, of the ``(key, page input, term)`` ``declared``."""
     return {term for at, _name, term in declared if at == key}
+
+
+def function_body(statements: Sequence[str], expression: str | None) -> str:
+    """A rule's statements and expression joined as the bundle runs them, as one function's source."""
+    returned = [] if expression is None else [f"return {expression}"]
+    return "function _(){" + ";".join([*statements, *returned]) + "}"

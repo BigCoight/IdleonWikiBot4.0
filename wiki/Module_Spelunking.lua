@@ -694,4 +694,22 @@ function p.objects(frame)
     return table.concat(out, '\n')
 end
 
+--- What a broken rock's misc drop gives: each drop's chance per object, the shop upgrade the roll
+--- needs, and how many one drop gives. haul= keeps the one drop of that name
+--- ({{#invoke:Spelunking|miscDrops|haul=Snail Mail}}).
+function p.miscDrops(frame)
+    local wanted = mw.text.trim(frame.args.haul or '')
+    local rows = {}
+    for name, one in pairs(T.values('Spelunking', 'values').miscDrops or {}) do
+        if wanted == '' or wanted == name then
+            rows[#rows + 1] = { key = name, cells = { drop = '[[' .. name .. ']]', chance = one.chanceWords,
+                needs = '[[Spelunking#' .. one.upgrade .. '|' .. one.upgrade .. ']]', count = tostring(one.count or 1) } }
+        end
+    end
+    table.sort(rows, function(a, b) return a.key < b.key end)
+    return T.draw(frame, { name = 'miscDrops', class = 'wikitable', caption = frame.args.caption, rows = rows,
+        columns = { { id = 'drop', head = 'Drop' }, { id = 'chance', head = 'Chance per object', role = 'long' },
+            { id = 'needs', head = 'Needs' }, { id = 'count', head = 'Per drop' } } })
+end
+
 return p

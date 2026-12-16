@@ -15,6 +15,9 @@ from idleonwikibot.models.world_7.spelunking.elixirs.elixir import (
     SpelunkingElixir as SpelunkingElixir,
 )
 from idleonwikibot.models.world_7.spelunking.haul import SpelunkingHaul as SpelunkingHaul
+from idleonwikibot.models.world_7.spelunking.misc_drop import (
+    SpelunkingMiscDrop as SpelunkingMiscDrop,
+)
 from idleonwikibot.models.world_7.spelunking.page_read import (
     PageReadLevels as PageReadLevels,
 )
@@ -47,6 +50,9 @@ from idleonwikibot.repos.world_7.spelunking.spelunking_haul_repo import (
 )
 from idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo import (
     SpelunkingChapterRepo as SpelunkingChapterRepo,
+)
+from idleonwikibot.repos.world_7.spelunking.spelunking_misc_drop_repo import (
+    SpelunkingMiscDropRepo as SpelunkingMiscDropRepo,
 )
 from idleonwikibot.repos.world_7.spelunking.spelunking_page_read_facts import (
     SpelunkingPageReadFacts as SpelunkingPageReadFacts,

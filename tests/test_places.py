@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -12,11 +13,15 @@ import pytest
 from idleonwikibot import paths
 from idleonwikibot import subjects as subjects_package
 from idleonwikibot.core.wiki.data_pages import BUILDERS, declared
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.repos._core import places
 from idleonwikibot.repos._core.places import ALL_SYSTEMS, Place, PlaceError, resolve
 from idleonwikibot.repos._core.registry import all_repositories, by_name, classes_in
 from idleonwikibot.repos._core.renamed import current_key
+from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos._core.view import View
+from idleonwikibot.repos.general.maps.map_repo import MapRepo
+from idleonwikibot.repos.general.maps.map_station_repo import MapStationRepo
 from idleonwikibot.views.place_index import all_views
 
 
@@ -63,6 +68,28 @@ def test_an_archived_key_is_read_under_todays_folder() -> None:
         f"{places.folder_of(repository)}/{repository.__name__}"
     )
     assert current_key("Old/Folder/NoSuchRepo") == "Old/Folder/NoSuchRepo"
+
+
+def test_a_system_a_station_opens_sits_in_a_world_one_of_its_stations_stands_in(newest: Callable[[], Version]) -> None:
+    """A world is read from the station a player clicks, never from a save array's or a code
+    container's name; an area that is no world (Account) holds what every world opens."""
+    source = Source.for_version(newest())
+    world_of_map = {int(one.id): one.world for one in source.repo(MapRepo).as_list}
+    stood: dict[str, set[str]] = {}
+    for station in source.repo(MapStationRepo).as_list:
+        stood.setdefault(station.name, set()).add(world_of_map[int(station.map)])
+    misplaced = {
+        system: (one.title, sorted(stood[places.opening_station(system)]))
+        for one in places.areas() if one.name.startswith("World ")
+        for system in one.systems
+        if places.opening_station(system) in stood and one.title not in stood[places.opening_station(system)]
+    }
+    assert misplaced == {}
+
+
+def test_every_named_opening_station_is_a_station(newest: Callable[[], Version]) -> None:
+    names = {one.name for one in Source.for_version(newest()).repo(MapStationRepo).as_list}
+    assert {system: station for system, station in places.named_openings().items() if station not in names} == {}
 
 
 def _traces() -> list[Path]:

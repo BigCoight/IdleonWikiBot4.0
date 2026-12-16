@@ -11,5 +11,5 @@ ORE_MUNCH_RULES = rules_fact(
      "EXP_perHR"),
     "an Ore Muncher food's cost and bonus by its level, and what a rank needs",
     page_inputs={"CostQTY": {"L": "Research[20][Math.round(5*t+i)]"}},
-    place=Place("Ore Munch"),
+    place=Place("Ore Muncher"),
 )

@@ -12,7 +12,7 @@ class OreMunchFoodRepo(Repository[OreMunchFood]):
     """`OreMunch`, keyed `muncher:food`: group `muncher` is the Ore Muncher, row `food` its food."""
 
     foods = GroupedSection(OreMunchFood, "OreMunch", position="food", group="muncher")
-    place = Place("Ore Munch")
+    place = Place("Ore Muncher")
 
     def is_placeholder(self, key: str, value: OreMunchFood) -> bool:
         """A food that gives nothing at any level is the game's teaser for one not out yet."""

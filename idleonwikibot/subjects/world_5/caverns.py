@@ -86,6 +86,7 @@ class Caverns(d.Subject):
     harp_notes = d.Values(d.Sampled((the_caverns.HarpNoteCostRepo,)), under="grids.harpNotes")
     jar_costs = d.Values(d.Sampled((the_caverns.JarCostRepo,)), under="grids.jarCosts")
     fountain = d.Values(the_caverns.Fountain, group="group", order=("group", "unlocked_by", "index"))
+    fountain_bars = d.Values(the_caverns.FountainBarFills)
     lamp_costs = d.Values(d.Sampled((the_caverns.LampWishCostStepRepo,), LAMP_WISHES), under="grids.lampCosts")
     lamp_cost_curves = d.Values(the_caverns.LampWishCostFacts)
     harp_strings = d.Values(the_caverns.HarpStringRepo, under="harp.strings")
