@@ -37,9 +37,9 @@ class DailyGiftMiscReward(Model):
     second_most: int
     second_counter: int
 
-    def drawn(self, second: Currency) -> DailyGiftMiscDraw:
-        """The reward's two outcomes, ``second`` the currency its counter names."""
-        return DailyGiftMiscDraw(chance=self.chance, first=Currency(item=self.first), first_least=self.first_least,
+    def drawn(self, second: Currency, name: str) -> DailyGiftMiscDraw:
+        """The reward's two outcomes, ``second`` the currency its counter names, ``name`` both outcomes'."""
+        return DailyGiftMiscDraw(name=name, chance=self.chance, first=Currency(item=self.first), first_least=self.first_least,
                                  first_most=self.first_most, second=second, second_least=self.second_least,
                                  second_most=self.second_most)
 

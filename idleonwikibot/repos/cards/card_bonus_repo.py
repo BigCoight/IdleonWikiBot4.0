@@ -14,6 +14,7 @@ class CardBonusRepo(BonusMapRepo):
     level, which lives on the card, so the join belongs where both are in hand.
     """
 
-    place = Place("Cards")
+    #: An id-to-bonus index a card points at: its card's row carries the bonus to the changelog.
+    place = Place("Cards", plumbing=True)
 
     sections = ("IDforCardBonus",)

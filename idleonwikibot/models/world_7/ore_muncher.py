@@ -12,6 +12,10 @@ class OreMuncher(Model):
 
     muncher: Count
 
+    class Meta:
+        #: Its place on the screen, from 0: the key, never a value.
+        hide = ("muncher",)
+
     def render(self) -> str:
         return f"muncher {self.muncher}"
 

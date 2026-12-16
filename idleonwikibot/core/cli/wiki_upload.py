@@ -33,8 +33,8 @@ from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import MissingArtefact
 from idleonwikibot.core.store.report import AT_THE_TIME
 from idleonwikibot.core.wiki import changelog_history, changes, upload
+from idleonwikibot.core.wiki.changelog_page import hub
 from idleonwikibot.core.wiki.changelog_page.page import written
-from idleonwikibot.core.wiki.changelog_page.titles import data_title
 from idleonwikibot.core.wiki.client import Wiki, WikiError
 from idleonwikibot.core.wiki.trees import Tree, root_of, title_of
 
@@ -267,6 +267,9 @@ def run_wiki_upload(args: argparse.Namespace) -> int:
 
     wiki = Wiki(api_for(args.api))
     try:
+        oversized = hub.oversized(wiki, resolved.label, pages) if tree is Tree.CHANGES else []
+        if oversized:
+            return fail("would not render; split it with an online `wiki-changes`:\n    " + "\n    ".join(oversized))
         run = _planned(wiki, root, tree, resolved.label, pages, args.adopt)
     except WikiError as error:
         return fail(error)
@@ -321,20 +324,11 @@ def _planned(
     Raises:
         WikiError: When the wiki does not answer.
     """
-    hub = changes.hub_title(label) if tree is Tree.CHANGES else ""
-    data = data_title(label) if tree is Tree.CHANGES else ""
     run = upload.Run()
     omitted = upload.omitted_pages(root)
-    # Every JSON page (the build's data page, the History's slices and index)
-    # is data: a marker comment would make it invalid JSON.
-    ownership = {
-        title: upload.Ownership.CREATED
-        if title == hub
-        else upload.Ownership.DATA
-        if title == data or title.endswith(".json")
-        else upload.Ownership.OWNED
-        for title, _text in pages
-    }
+    # A JSON page (the data page, the History's slices) is data: a marker would make it invalid JSON.
+    changelog = tree is Tree.CHANGES
+    ownership = {title: hub.ownership(title, label) if changelog else upload.Ownership.OWNED for title, _text in pages}
     for title, text in pages:
         why = omitted.get(title, "")
         sent = upload.last_sent(root, title)
@@ -347,7 +341,7 @@ def _planned(
             else wiki.read(title)
         )
         run.plans.append(
-            upload.plan_page(
+            hub.switch_plan(title, text, current, label) or upload.plan_page(
                 title,
                 text,
                 current,

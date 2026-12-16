@@ -49,6 +49,8 @@ class DailyGiftMiscDraw(Model):
     """What a gift box's ``Misc`` reward gives: ``first`` at ``chance``, else ``second``, each with
     the fewest and most it gives (`daily_gift_misc_reward`)."""
 
+    #: What it gives, by the game's names: "Gem or Arcade Ball".
+    name: str
     chance: float
     first: Currency
     first_least: int
@@ -57,5 +59,8 @@ class DailyGiftMiscDraw(Model):
     second_least: int
     second_most: int
 
+    class Meta:
+        title = "name"
+
     def render(self) -> str:
-        return "Misc"
+        return self.name

@@ -13,6 +13,7 @@ class EtcBonusRepo(BonusMapRepo):
     transposition in the reader's name, not in the game's.
     """
 
-    place = Place("Items")
+    #: An id-to-bonus index an item points at: its item's row carries the bonus to the changelog.
+    place = Place("Items", plumbing=True)
 
     sections = ("IDforETCbonus",)

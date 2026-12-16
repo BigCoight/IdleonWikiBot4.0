@@ -91,7 +91,8 @@ class LeaderboardPlaceRepo(Repository[LeaderboardPlace]):
     """Each place of every board's newest recorded day, keyed ``board:place``, its pets named by their
     `CompanionRepo` row."""
 
-    place = Place("Tournament")
+    #: Players' names, scores and pets from the server: not game content, so off the changelog.
+    place = Place("Tournament", plumbing=True)
 
     boards: LeaderboardBoardRepo
     companions: CompanionRepo
@@ -120,7 +121,8 @@ class LeaderboardPlaceRepo(Repository[LeaderboardPlace]):
 class LeaderboardPlayerRepo(Repository[LeaderboardPlayer]):
     """Each player of each board (`players`), keyed ``board:name``."""
 
-    place = Place("Tournament")
+    #: Players' names, scores and pets from the server: not game content, so off the changelog.
+    place = Place("Tournament", plumbing=True)
 
     boards: LeaderboardBoardRepo
 

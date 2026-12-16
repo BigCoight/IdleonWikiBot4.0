@@ -43,7 +43,7 @@
 [[area]]
 name = "World 1"
 title = "Blunder Hills"
-systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Orion", "Stamps", "Star Signs", "Statues", "Resource Fund", "Dungeons"]
+systems = ["Anvil", "Bribes", "Colosseum", "Forge", "Orion", "Stamps", "Star Signs", "Statues", "Resource Fund", "Dungeons", "Ore Muncher"]
 [area.subsystems]
 "Dungeons" = ["Flurbo Shop", "Passive Stats", "RNG Items", "Keychains"]
 
@@ -94,7 +94,7 @@ systems = ["Compass", "Emperor", "Farming", "Grimoire", "Orblet Market", "Royal 
 [[area]]
 name = "World 7"
 title = "Shimmerfin Deep"
-systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Ore Muncher", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
+systems = ["Big Fish", "The Button", "Coral Reef", "Gallery", "Jelly Operation", "Legend Talents", "Luminous Menagerie", "Meritocracy", "Minehead", "Research", "Spelunking", "Sushi Station", "The Clamworks", "Zenith Market"]
 [area.subsystems]
 "Coral Reef" = ["Coral Kid", "Dancing Coral"]
 "Spelunking" = ["Spelunking Lore", "Spelunking Shop", "Elixirs"]

@@ -405,6 +405,9 @@ function p.build(frame)
 	local found = {}
 	local index = {}
 	local areas = {}
+	-- Where an area's list of system or part pages goes: inside its box, so the
+	-- box's toggle folds something.
+	local holder = root
 	for _, area in ipairs(data.areas) do
 		if only == '' or area.name == only then
 			table.insert(areas, area)
@@ -416,6 +419,9 @@ function p.build(frame)
 		local box = (paged and mw.html.create('div') or root:tag('div')):addClass('cl-area mw-collapsible'):attr('id', id)
 		local head = box:tag('div'):addClass('cl-head mw-collapsible-toggle')
 		local content = box:tag('div'):addClass('mw-collapsible-content')
+		if only ~= '' then
+			holder = content
+		end
 		local listed = { name = area.name, id = id, systems = {}, new = 0, changed = 0, removed = 0 }
 		local tables = 0
 		for _, system in ipairs(area.systems) do
@@ -452,7 +458,7 @@ function p.build(frame)
 	end
 	-- An area or a system drawn a page each: the list of those pages.
 	if units_paged then
-		local list = root:tag('ul')
+		local list = holder:tag('ul')
 		for _, area in ipairs(areas) do
 			for _, unit in ipairs(units_of(area)) do
 				local a, c, r = tally(unit.item)
@@ -461,7 +467,7 @@ function p.build(frame)
 			end
 		end
 	elseif parts then
-		local list = root:tag('ul')
+		local list = holder:tag('ul')
 		for k = 1, parts do
 			list:tag('li'):wikitext('[[' .. area_page .. '/' .. only_unit .. '/' .. k .. '|' .. only_unit
 				.. ', rows ' .. ((k - 1) * PART_ROWS + 1) .. ' to ' .. (k * PART_ROWS) .. ']]')
