@@ -173,3 +173,5 @@ class VaultUpgrade(TieredUpgrade):
     class Meta:
         width = 11
         match_on = "name"
+        # Game code, renamed by every re-minified bundle: not a value a reader compares.
+        hide = ("reads",)
