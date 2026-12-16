@@ -1,0 +1,78 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Items",
+ "system": "Equipment Sets",
+ "builds": [
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "EMPEROR_SET",
+       "key": "EMPEROR_SET",
+       "fields": [
+        {
+         "label": "Armour 6",
+         "after": "{{ItemDisplay|Bramble of the Emperor}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "PREHISTORIC_SET",
+       "key": "PREHISTORIC_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats123 · 2) EquipmentShirts41 · 3) EquipmentPants32 · 4) EquipmentShoes41"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools16 · 2) EquipmentToolsHatchet13 · 3) FishingRod13 · 4) CatchingNet13 · 5) TrapBoxSet11 · 6) WorshipSkull12"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching12 · 2) EquipmentSword10 · 3) EquipmentBows15 · 4) EquipmentWands14"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Description",
+         "after": "xx EXP Gain in all World 7 Skills"
+        },
+        {
+         "label": "Description wide",
+         "after": "xx EXP Gain in all World 7 Skills"
+        }
+       ]
+      }
+     ],
+     "table": "Equipment Set",
+     "place": [
+      "Items",
+      "Equipment Sets"
+     ],
+     "repository": "EquipmentSetRepo"
+    }
+   ],
+   "size": 5425
+  }
+ ]
+}

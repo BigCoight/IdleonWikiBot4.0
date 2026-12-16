@@ -1,0 +1,117 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 1",
+ "system": "Stamps",
+ "builds": [
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions 41",
+         "before": "+x% New Pet Chance",
+         "after": "+x% New Mob Chance"
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 1460
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "43",
+           "after": "+x% Total Damage"
+          },
+          {
+           "label": "44",
+           "after": "+x% Class EXP Multi"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "55",
+           "after": "+x% Spelunking Amber gain"
+          },
+          {
+           "label": "56",
+           "after": "+x% Spelunking Efficiency"
+          },
+          {
+           "label": "57",
+           "after": "+x% Spelunking EXP Gain"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "26",
+           "after": "+x daily Kattlekruk bubble LVs"
+          },
+          {
+           "label": "27",
+           "after": "+x% Daily Coral gain for the Coral Reef"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 4105
+  }
+ ]
+}

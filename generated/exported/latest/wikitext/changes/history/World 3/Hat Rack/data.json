@@ -1,0 +1,4534 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 3",
+ "system": "Hat Rack",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Hat",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Diggy Diggy Hat}}",
+       "key": "EquipmentHats152",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Extra Mining Eff"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% EXTRA MINING EFF"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|400}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Extra Mining Eff"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Hat Rack Hat",
+     "place": [
+      "World 3",
+      "Hat Rack"
+     ],
+     "repository": "HatRackHatRepo"
+    }
+   ],
+   "size": 3010
+  },
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Hat",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Witch Hat}}",
+       "key": "EquipmentHats145",
+       "fields": [
+        {
+         "label": "Item",
+         "after": "{{ItemDisplay|Witch Hat (Halloween 2026)}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Stiltmole Mask}}",
+       "key": "EquipmentHats146",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Warlock Hat}}",
+       "key": "EquipmentHats147",
+       "fields": [
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% DAMAGE MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|50}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Damage Multi"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% CLASS EXP MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|50}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Class Exp Multi"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Hat Rack Hat",
+     "place": [
+      "World 3",
+      "Hat Rack"
+     ],
+     "repository": "HatRackHatRepo"
+    }
+   ],
+   "size": 10260
+  },
+  {
+   "build": "1.20c",
+   "old": "1.20b",
+   "tables": [
+    {
+     "name": "Hat",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Fudd Hat}}",
+       "key": "EquipmentHats141",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Hat Rack Hat",
+     "place": [
+      "World 3",
+      "Hat Rack"
+     ],
+     "repository": "HatRackHatRepo"
+    }
+   ],
+   "size": 2875
+  },
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Hat",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Legion Commander Bicorne}}",
+       "key": "EquipmentHats140",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Marble Drop"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MARBLE DROP"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Marble Drop"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Hat Rack Hat",
+     "place": [
+      "World 3",
+      "Hat Rack"
+     ],
+     "repository": "HatRackHatRepo"
+    }
+   ],
+   "size": 3465
+  },
+  {
+   "build": "1.19",
+   "old": "1.18c",
+   "tables": [
+    {
+     "name": "Hat",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Ice Cream Sundae}}",
+       "key": "EquipmentHatsBeg1",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Money"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MONEY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|25}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Money"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pink Headband}}",
+       "key": "EquipmentHats10",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Masterclass Drops"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MASTERCLASS DROPS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Masterclass Drops"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|The Crow Perch}}",
+       "key": "EquipmentHats84",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Birthday Hat}}",
+       "key": "EquipmentHats21",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Farmer Brimest}}",
+       "key": "EquipmentHats24",
+       "fields": [
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Shiny Bored Beanie}}",
+       "key": "EquipmentHats107",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Santa Hat}}",
+       "key": "EquipmentHats42",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Epic Santa Hat}}",
+       "key": "EquipmentHats111",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Big Pretty Bow}}",
+       "key": "EquipmentHats51",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Steam Cap}}",
+       "key": "EquipmentHats55",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|3rd Anniversary Ice Cream Topper}}",
+       "key": "EquipmentHats108",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% XP FROM MONSTERS"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Words",
+             "after": "% XP From Monsters"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% DROP RATE"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Drop Rate"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bunny Ears}}",
+       "key": "EquipmentHats56",
+       "fields": [
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Summer Shell}}",
+       "key": "EquipmentHats63",
+       "fields": [
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Nuget Cake Fedora}}",
+       "key": "EquipmentHats64",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Multikill"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MULTIKILL"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Multikill"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Honker Hat}}",
+       "key": "EquipmentHats66",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Money"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MONEY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|20}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Money"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Acorn Topper}}",
+       "key": "EquipmentHats67",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Exp"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EXP"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Exp"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Apple Launch Hat}}",
+       "key": "EquipmentHats75",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Funny Hat}}",
+       "key": "EquipmentHats76",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Efficiency"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EFFICIENCY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|6}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Efficiency"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Meteorhead}}",
+       "key": "EquipmentHats78",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ice Guard Helmet}}",
+       "key": "EquipmentHats79",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Smitty's Bubble Blowing Hat}}",
+       "key": "EquipmentHats31",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Efficiency"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EFFICIENCY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Efficiency"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bandit Bob Mask}}",
+       "key": "EquipmentHats32",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Paper Bag}}",
+       "key": "EquipmentHats33",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bonus Money"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BONUS MONEY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bonus Money"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Parasite}}",
+       "key": "EquipmentHats34",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Diamond Horns}}",
+       "key": "EquipmentHats35",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|8}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Halloween Pumpkin}}",
+       "key": "EquipmentHats36",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pardoned Turkey}}",
+       "key": "EquipmentHats40",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Hotdog Hero}}",
+       "key": "EquipmentHats37",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Efficiency"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EFFICIENCY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Efficiency"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Invisible Hat}}",
+       "key": "EquipmentHats38",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Strawbiggy}}",
+       "key": "EquipmentHats46",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pop Cat}}",
+       "key": "EquipmentHats47",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dairy Dunk}}",
+       "key": "EquipmentHats48",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Efficiency"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EFFICIENCY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Efficiency"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|The Classic}}",
+       "key": "EquipmentHats49",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Afk Gains Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% AFK GAINS MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Afk Gains Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Green Beanie}}",
+       "key": "EquipmentHats50",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Snowman}}",
+       "key": "EquipmentHats43",
+       "fields": [
+        {
+         "label": "Item",
+         "after": "{{ItemDisplay|Snowman (Premium Helmet)}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giftmas Tree}}",
+       "key": "EquipmentHats45",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Big Bunny}}",
+       "key": "EquipmentHats57",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|11}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Fluffy Ramsy}}",
+       "key": "EquipmentHats62",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|11}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|The Red Boaty}}",
+       "key": "EquipmentHats65",
+       "fields": [
+        {
+         "label": "Weapon power",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Giftmas Snoozy Cap}}",
+       "key": "EquipmentHats69",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Afk Gain"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL AFK GAIN"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Afk Gain"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Corgi Topper}}",
+       "key": "EquipmentHats80",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Husky Hat}}",
+       "key": "EquipmentHats109",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Siege Captain Cap}}",
+       "key": "EquipmentHats81",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Ele Sorcerer Pointed Hat}}",
+       "key": "EquipmentHats82",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Stats"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL STATS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Stats"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bedsheet with Holes}}",
+       "key": "EquipmentHats85",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bonus Kills"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BONUS KILLS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bonus Kills"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Carrotman Mask}}",
+       "key": "EquipmentHats86",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Glublin Mask}}",
+       "key": "EquipmentHats87",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bloque Mask}}",
+       "key": "EquipmentHats88",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bonus Kills"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BONUS KILLS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bonus Kills"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Borzoi Topper}}",
+       "key": "EquipmentHats89",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Straw Hat}}",
+       "key": "EquipmentHats90",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Wig Bandana}}",
+       "key": "EquipmentHats91",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Efficiency"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EFFICIENCY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Efficiency"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Funky Hat}}",
+       "key": "EquipmentHats92",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Afk Gains Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% AFK GAINS MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Afk Gains Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Reinforced Headband}}",
+       "key": "EquipmentHats93",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Shogun Helmet}}",
+       "key": "EquipmentHats94",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Divinity Exp"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DIVINITY EXP"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Divinity Exp"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gilded Headband}}",
+       "key": "EquipmentHats95",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bamboo Hat}}",
+       "key": "EquipmentHats96",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Festive Beast Mask}}",
+       "key": "EquipmentHats97",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bonus Money"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BONUS MONEY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bonus Money"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Heiress Headdress}}",
+       "key": "EquipmentHats98",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Masterclass Drops"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MASTERCLASS DROPS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Masterclass Drops"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Spirited Mane}}",
+       "key": "EquipmentHats99",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Afk Gains Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% AFK GAINS MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Afk Gains Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Fiery Mane}}",
+       "key": "EquipmentHats100",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Guardian Mane}}",
+       "key": "EquipmentHats101",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Fanned Blossomage}}",
+       "key": "EquipmentHats102",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dainty Brim}}",
+       "key": "EquipmentHats103",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Masterclass Drops"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% MASTERCLASS DROPS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Masterclass Drops"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Charcoal Hat}}",
+       "key": "EquipmentHats104",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Yellow Beanie}}",
+       "key": "EquipmentHats110",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bonus Kills"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BONUS KILLS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bonus Kills"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Deathbringer Hood of Death}}",
+       "key": "EquipmentHats112",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Extra Bones"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% EXTRA BONES"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|25}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Extra Bones"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pink Beanie}}",
+       "key": "EquipmentHats113",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% XP From Monsters"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% XP FROM MONSTERS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "Words",
+           "after": "% XP From Monsters"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|True Crown}}",
+       "key": "EquipmentHats114",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|150}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Celebration Mane}}",
+       "key": "EquipmentHats115",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Goldberry}}",
+       "key": "EquipmentHats116",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Orange Beanie}}",
+       "key": "EquipmentHats117",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% All Stats"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% ALL STATS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% All Stats"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Windwalker Hood}}",
+       "key": "EquipmentHats118",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Dust Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DUST MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|25}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Dust Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Umbrella Brim}}",
+       "key": "EquipmentHats120",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Bonus Money"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% BONUS MONEY"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Bonus Money"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bloo Creamer}}",
+       "key": "EquipmentHats121",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Exp"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EXP"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Exp"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Arcanist Crown}}",
+       "key": "EquipmentHats122",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Extra Tachyons"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% EXTRA TACHYONS"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|25}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Extra Tachyons"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Alpine Beanie}}",
+       "key": "EquipmentHats124",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Rudolph Antlers}}",
+       "key": "EquipmentHats125",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Helper Elf Hat}}",
+       "key": "EquipmentHats126",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Divinity Exp"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DIVINITY EXP"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Divinity Exp"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Seal Team Skipper Hat}}",
+       "key": "EquipmentHats127",
+       "fields": [
+        {
+         "label": "Strength",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Wisdom",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|100}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lovely Top Hat}}",
+       "key": "EquipmentHats128",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Polkadot Beanie}}",
+       "key": "EquipmentHats129",
+       "fields": [
+        {
+         "label": "Agility",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Leprechaun Hat}}",
+       "key": "EquipmentHats130",
+       "fields": [
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Lucky Ducky Brim}}",
+       "key": "EquipmentHats131",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Damage Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DAMAGE MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Damage Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Time Traveler Top Hat}}",
+       "key": "EquipmentHats132",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonus2 value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus2 words",
+         "after": "% Bonus Kills"
+        },
+        {
+         "label": "Bonuses",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% CLASS EXP MULTI"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|30}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Class Exp Multi"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Bonus",
+             "after": "% BONUS KILLS"
+            },
+            {
+             "label": "Value",
+             "after": "{{Numdisplay|30}}"
+            },
+            {
+             "label": "Words",
+             "after": "% Bonus Kills"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Native Headdress}}",
+       "key": "EquipmentHats133",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Skill Exp"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% SKILL EXP"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Skill Exp"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Starry Hairpins}}",
+       "key": "EquipmentHats134",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Drop Rate"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% DROP RATE"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Drop Rate"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Blonde Hairpiece}}",
+       "key": "EquipmentHats135",
+       "fields": [
+        {
+         "label": "Luck",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sun Hat}}",
+       "key": "EquipmentHats139",
+       "fields": [
+        {
+         "label": "Bonus1 value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus1 words",
+         "after": "% Class Exp Multi"
+        },
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Hat Rack Hat",
+     "place": [
+      "World 3",
+      "Hat Rack"
+     ],
+     "repository": "HatRackHatRepo",
+     "arrived": true
+    }
+   ],
+   "size": 252120,
+   "arrived": true
+  }
+ ]
+}

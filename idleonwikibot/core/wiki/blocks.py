@@ -121,9 +121,11 @@ class Values:
         return listed
 
 
-def values_table(source: Source, blocks: dict[str, Values]) -> dict[str, Json]:
-    """Every `Values` block of a subject, each at its path, as the page's ``values`` table."""
-    out: dict[str, Json] = {}
+def values_table(source: Source, blocks: dict[str, Values], held: Json = None) -> dict[str, Json]:
+    """Every `Values` block of a subject, each at its path, as the page's ``values`` table, beside the
+    values a declared ``values`` table (``held``) already publishes; a block at a path it holds refuses."""
+    kept = held.get("values") if isinstance(held, dict) else None
+    out: dict[str, Json] = dict(kept) if isinstance(kept, dict) else {}
     for name, block in blocks.items():
         *parents, last = (block.under or to_camel(name)).split(".")
         at = out
@@ -132,6 +134,8 @@ def values_table(source: Source, blocks: dict[str, Values]) -> dict[str, Json]:
             if not isinstance(inner, dict):
                 raise TypeError(f"{name}: {one} is a value, not a block, on this page")
             at = inner
+        if last in at:
+            raise ValueError(f"{name}: the page's values already hold {block.under or to_camel(name)}")
         at[last] = block.published(source)
     return {"key": "key", "values": out, "rows": [], "fields": []}
 

@@ -28,8 +28,10 @@ SKILLS = {"MINING": "MiningOreValue", "CHOPPIN": "ChoppinOreValue", "CATCHING": 
 #: The yields of more than one item a hit the table gives.
 MORE_ITEMS = section_column((2, 3, 4))
 
-#: The highest efficiency searched, many times any node's defence.
-MOST = 10**15
+#: The highest efficiency searched, as a multiple of the node's defence: four
+#: items a hit take about 2,560 times it, so a node's every column is found
+#: however large its defence grows.
+MOST = 10**6
 
 #: The bonuses a yield takes beyond efficiency, at nothing: a skill's prowess and
 #: Choppin's buff (`GetBuffBonuses(460, 2)`).
@@ -106,13 +108,14 @@ class SkillingNodeRepo(Repository[SkillingNode]):
                 continue
             node, defence = str(monster.internal_name), float(monster.defence)
             chance, items = _chance(rules[CHANCE], defence), _items(rules[ore], node, defence)
+            most = MOST * max(1, int(defence))
             try:
                 row = SkillingNode(
                     id=node, skill=str(monster.afk_type), name=str(monster.name).replace("_", " "),
                     defence=defence, exp=monster.exp_given,
-                    first_chance=least_whole(_reaches(chance, 0, strictly=True), 0, MOST),
-                    every_hit=least_whole(_reaches(chance, 1), 0, MOST),
-                    more_items=[least_whole(_reaches(items, n), 0, MOST) for n in MORE_ITEMS],
+                    first_chance=least_whole(_reaches(chance, 0, strictly=True), 0, most),
+                    every_hit=least_whole(_reaches(chance, 1), 0, most),
+                    more_items=[least_whole(_reaches(items, n), 0, most) for n in MORE_ITEMS],
                     areas=list(dict.fromkeys(areas.get(node, []))),
                 )
             except (RuleRefused, ValueError) as error:

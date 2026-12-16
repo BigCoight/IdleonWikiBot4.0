@@ -1,0 +1,111 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "events": {
+   "key": "event",
+   "notes": {
+    "page": "Data:Random Events Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "event": 1,
+     "boss": "Fallen Meteor",
+     "rewards": [
+      {
+       "item": "Meteorhead",
+       "chance": 0.0125
+      },
+      {
+       "item": "Meteorite Ring",
+       "chance": 0.01
+      }
+     ],
+     "credit_chance": null,
+     "credit_quantity": null,
+     "flurbo_chance": null,
+     "flurbo_quantity": null,
+     "picture_file": "RE - Fallen Meteor.png"
+    },
+    {
+     "event": 2,
+     "boss": "Grumblo",
+     "rewards": [
+      {
+       "item": "Grumbie the Hatchet Hammer",
+       "chance": 0.008333333333333333
+      }
+     ],
+     "credit_chance": 0.016,
+     "credit_quantity": 1,
+     "flurbo_chance": 0.0025,
+     "flurbo_quantity": 1,
+     "picture_file": "RE - Grumblo.png"
+    },
+    {
+     "event": 3,
+     "boss": "Ice Guard",
+     "rewards": [
+      {
+       "item": "Ice Guard Helmet",
+       "chance": 0.016666666666666666
+      },
+      {
+       "item": "Vigilant Obol of Ice Guard",
+       "chance": 0.016666666666666666
+      }
+     ],
+     "credit_chance": 0.2,
+     "credit_quantity": 1,
+     "flurbo_chance": 0.08,
+     "flurbo_quantity": 1,
+     "picture_file": "RE - Ice Guard.png"
+    },
+    {
+     "event": 4,
+     "boss": "Snakenhotep",
+     "rewards": [
+      {
+       "item": "Skewered Snek",
+       "chance": 0.008333333333333333
+      }
+     ],
+     "credit_chance": 0.8,
+     "credit_quantity": 1,
+     "flurbo_chance": 0.8,
+     "flurbo_quantity": 1,
+     "picture_file": "RE - Snakenhotep.png"
+    },
+    {
+     "event": 5,
+     "boss": "Grandfrogger",
+     "rewards": [
+      {
+       "item": "Grumpy Obol of the Grandfrogger",
+       "chance": 0.016666666666666666
+      }
+     ],
+     "credit_chance": 0.8,
+     "credit_quantity": 1,
+     "flurbo_chance": 0.8,
+     "flurbo_quantity": 1,
+     "picture_file": "RE - Grandfrogger.png"
+    }
+   ],
+   "fields": [
+    "boss",
+    "credit_chance",
+    "credit_quantity",
+    "event",
+    "flurbo_chance",
+    "flurbo_quantity",
+    "picture_file",
+    "rewards"
+   ]
+  }
+ }
+}

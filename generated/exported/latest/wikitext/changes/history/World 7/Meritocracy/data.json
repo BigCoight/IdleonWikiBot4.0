@@ -1,0 +1,475 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 7",
+ "system": "Meritocracy",
+ "builds": [
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "{{Numdisplay|900}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "table": "Meritocracy Bonus",
+     "place": [
+      "World 7",
+      "Meritocracy"
+     ],
+     "repository": "MeritocracyBonusRepo"
+    }
+   ],
+   "size": 1305
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "All of your Statue give xx higher bonuses than normal",
+         "after": "All of your Statues give xx higher bonuses than normal"
+        }
+       ]
+      }
+     ],
+     "table": "Meritocracy Bonus",
+     "place": [
+      "World 7",
+      "Meritocracy"
+     ],
+     "repository": "MeritocracyBonusRepo"
+    }
+   ],
+   "size": 1690
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies everything in the game by 1.00x"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies all Gaming Bits gained by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|700}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies your chance to get Double Snail Mail each day by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Kattlekruk gives xx more Bubble LVs than normal each day"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies how many Shiny Critters you get from Trapping by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|400}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies your Total Damage dealt to monsters by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies all the Jade your ninja twins find by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|900}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies your Monument Reward Multi by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies your total Palette Luck in Gaming by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "The Bonus Ballo... ugh, THAT guy... the Bonus Ballot's stuff is like xx more or whatever..."
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies Skill EXP gain by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|125}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You get xx more Ribbons added to your Ribbon Shelf every day"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies Feather and Fish production Rate by xx for your friends Orion and Poppy"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|9900}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Your Beryllium atom creates xx more PO Boxes each day while still using up just 1 Silver Pen"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All material costs for upgrading Stamp Max LV are xx lower"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "You're guaranteed xx more Crystal Mobs than normal to start each day"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|900}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get xx more Worship PTS while playing Tower Defence"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Stamina Regeneration Rate in Spelunking is xx faster"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies the chance for Killroy Skulls to drop by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "When you claim 48hrs or less of AFK gains on a Masterclass, you get xx more AFK items"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All of your Vials give xx higher bonuses than normal"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All of your Sigils give xx higher bonuses than normal"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All of your Starsigns give xx higher bonuses than normal"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All of your Slab give xx higher bonuses than normal"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Your Brain Coral gives xx more daily LVs for your Grind Time bubble"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All masterclasses find xx more Bones, Dust, and Tachyons"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All of your Statue give xx higher bonuses than normal"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Multiplies Class EXP gain by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      }
+     ],
+     "table": "Meritocracy Bonus",
+     "place": [
+      "World 7",
+      "Meritocracy"
+     ],
+     "repository": "MeritocracyBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 26715,
+   "arrived": true
+  }
+ ]
+}

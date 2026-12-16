@@ -40,9 +40,13 @@ class DailyGiftPlushieLevel(Model):
 
 
 class DailyGiftRewardChance(DailyGiftReward):
-    """A set's reward with its chance in a gift box, on a fresh account."""
+    """A set's reward with its chance in a gift box, on a fresh account, and once the set's hat, cape
+    or nametag (at the copies the rule asks for) is owned."""
 
     chance: float | None = None
+    chance_hat_owned: float | None = None
+    chance_cape_owned: float | None = None
+    chance_nametag_owned: float | None = None
 
 
 class DailyGiftBoxQuantity(DailyGiftBox):

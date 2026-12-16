@@ -1,0 +1,659 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Account",
+ "system": "Tasks",
+ "builds": [
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Task",
+     "new": [
+      {
+       "name": "Marathon Delver",
+       "key": "Marathon Delver",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Use up x or more Stamina in a single Spelunking Delve"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "2 0 Ok, now go use up IRL Stamina on a real marathon!"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 100 · 2) 500 · 3) 3100 · 4) 8000 · 5) 20000 · 6) 40000 · 7) 80000 · 8) 150000 · 9) 250000 · 10) 500000"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Record Depths",
+       "key": "Record Depths",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Have a total Best Depth of x across all tunnels, including Manic Mode!"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "2 0 Quit while you're ahead... or, below? I guess?"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 50 · 2) 300 · 3) 1000 · 4) 2500 · 5) 5000 · 6) 10000 · 7) 25000 · 8) 50000 · 9) 100000 · 10) 10000"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Minehead 1HKO",
+       "key": "Minehead 1HKO",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Deal x Damage in a single round of Minehead's Depth Charge!"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "1 0 Aw shucks, I knew you liked minehead all along!"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 5000 · 2) 20000 · 3) 100000 · 4) 500000 · 5) 2500000 · 6) 10000000 · 7) 50000000 · 8) 250000000 · 9) 1000000000 · 10) 2000000000"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Smarti Sushi",
+       "key": "Smarti Sushi",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Reach a total Knowledge LV across all your Sushi of x"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "2 0 It's not real knowledge ya know, it's just pixellated sushi."
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 100 · 2) 200 · 3) 300 · 4) 500 · 5) 750 · 6) 1000 · 7) 1300 · 8) 1600 · 9) 2000 · 10) 2500"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Undisclosed Task",
+       "key": "Undisclosed Task",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "To be revealed in World 7 Part 3!"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "1 0 Essentially speaking, you have a lot of unspent essence."
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 4 · 2) 10 · 3) 15 · 4) 20 · 5) 30 · 6) 45 · 7) 60 · 8) 80 · 9) 100 · 10) 125"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Sinking the Nautilus!",
+       "key": "Sinking the Nautilus!",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "x"
+        },
+        {
+         "label": "Level text",
+         "after": "Defeat the World 7 boss! Reach Showdown 3 by defeating the Emperor twice Defeat the Emperor on 3 players, in order, starting with the 1st Reach Showdown 5 by defeating the Emperor twice. Reach Showdown 10 by defeating the Emperor nine times. Reach Showdown 15 by defeating the Emperor fourteen times. Reach Showdown 21 by defeating the Emperor twenty times Reach Showdown 50 by defeating the Emperor fourty nine times Reach Showdown 75 by defeating the Emperor seventy four times Reach Showdown 100 by defeating the Emperor ninety nine times"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "2 1 Kattlekruk's demeanor gives you the feeling there are powers greater than the Gods"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 1 · 2) 1 · 3) 3 · 4) 1 · 5) 1 · 6) 1 · 7) 1 · 8) 1 · 9) 1 · 10) 1"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Achievement Diver",
+       "key": "Achievement Diver",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Complete x Shimmerfin Achievements, not that you can yet!"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "2 0 Filler haha"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 5 · 2) 10 · 3) 15 · 4) 20 · 5) 25 · 6) 30 · 7) 40 · 8) 50 · 9) 60 · 10) 70"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Task",
+     "place": [
+      "Account",
+      "Tasks"
+     ],
+     "repository": "TaskRepo"
+    }
+   ],
+   "size": 20610
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "Cracking Eggs",
+       "key": "Cracking Eggs",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Breed a x pet x times.",
+         "after": "Breed a x Mob x times."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Here Friend!",
+       "key": "Here Friend!",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Send a bonus to a friend! Easily done through the Friends Tab in the Codex!"
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Second line",
+         "after": "{{Numdisplay|0}}"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 1 · 2) -- · 3) -- · 4) -- · 5) -- · 6) -- · 7) -- · 8) -- · 9) -- · 10) --"
+        }
+       ]
+      },
+      {
+       "name": "Mob Bullet Bursting",
+       "key": "Mob Bullet Bursting",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Deal x dmg in a Mob Battle within a 5sec timeframe."
+        },
+        {
+         "label": "Points base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "after": "2 1 Wow that was a KILLER team you used just now!"
+        },
+        {
+         "label": "Thresholds",
+         "after": "1) 200 · 2) 1250 · 3) 4000 · 4) 15000 · 5) 80000 · 6) 400000 · 7) 2500000 · 8) 10000000 · 9) 75000000 · 10) 300000000"
+        },
+        {
+         "label": "Group",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Hello Friend!",
+       "key": "Hello Friend!",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Send a private message to a friend! Easily done through the Friends Tab in the Codex!"
+        },
+        {
+         "label": "Points base",
+         "before": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Second line",
+         "before": "{{Numdisplay|0}}"
+        },
+        {
+         "label": "Thresholds",
+         "before": "1) 1 · 2) -- · 3) -- · 4) -- · 5) -- · 6) -- · 7) -- · 8) -- · 9) -- · 10) --"
+        }
+       ]
+      },
+      {
+       "name": "Pet Bullet Bursting",
+       "key": "Pet Bullet Bursting",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Deal x dmg in a Pet Battle within a 5sec timeframe."
+        },
+        {
+         "label": "Points base",
+         "before": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Second line",
+         "before": "2 1 Wow that was a KILLER team you used just now!"
+        },
+        {
+         "label": "Thresholds",
+         "before": "1) 200 · 2) 1250 · 3) 4000 · 4) 15000 · 5) 80000 · 6) 400000 · 7) 2500000 · 8) 10000000 · 9) 75000000 · 10) 300000000"
+        },
+        {
+         "label": "Group",
+         "before": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Task",
+     "place": [
+      "Account",
+      "Tasks"
+     ],
+     "repository": "TaskRepo"
+    }
+   ],
+   "size": 10850
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Unlock",
+     "changed": [
+      {
+       "name": "Smolderin' Plateau",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Tiers",
+         "inside": [
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|10}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|15}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|20}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|25}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Spirited Valley",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Tiers",
+         "inside": [
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|10}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|15}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|20}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|25}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|30}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|35}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Shimmerfin Deep",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Tiers",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "{{ItemDisplay|Gem}}",
+             "inside": [
+              {
+               "label": "Gems",
+               "after": "{{Numdisplay|5}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Task Unlock",
+     "place": [
+      "Account",
+      "Tasks"
+     ],
+     "repository": "TaskUnlockRepo"
+    }
+   ],
+   "size": 13530
+  }
+ ]
+}

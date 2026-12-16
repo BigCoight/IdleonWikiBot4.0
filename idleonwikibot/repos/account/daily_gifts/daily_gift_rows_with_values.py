@@ -17,6 +17,9 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_row_repos import (
 )
 from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
     DailyGiftLevelCopiesRepo,
+    DailyGiftOddsCapeOwnedRepo,
+    DailyGiftOddsHatOwnedRepo,
+    DailyGiftOddsNametagOwnedRepo,
     DailyGiftOddsRepo,
     DailyGiftQuantityRepo,
 )
@@ -26,7 +29,10 @@ class DailyGiftRewardChances(Combined[DailyGiftRewardChance]):
     """Each set's rewards with their chances."""
 
     primary = DailyGiftRewardRepo
-    joins = (Join(DailyGiftOddsRepo, drop=RULE_NAMED, rename={"value": "chance"}),)
+    joins = (Join(DailyGiftOddsRepo, drop=RULE_NAMED, rename={"value": "chance"}),
+             Join(DailyGiftOddsHatOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_hat_owned"}),
+             Join(DailyGiftOddsCapeOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_cape_owned"}),
+             Join(DailyGiftOddsNametagOwnedRepo, drop=RULE_NAMED, rename={"value": "chance_nametag_owned"}))
 
 
 class DailyGiftBoxQuantities(Combined[DailyGiftBoxQuantity]):

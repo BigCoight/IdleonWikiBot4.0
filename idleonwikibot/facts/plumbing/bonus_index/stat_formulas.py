@@ -310,6 +310,10 @@ class StatFormulasRecord(Model):
     blocks: dict[str, dict[str, StatRule]]
     refused: dict[str, str]
 
+    def inputs(self) -> dict[str, list[str]]:
+        """Each rule's inputs, by ``<block>.<key>``."""
+        return {f"{block}.{key}": rule.inputs for block, rules in self.blocks.items() for key, rule in rules.items()}
+
 
 STAT_FORMULAS = Fact(
     name="stat_formulas",

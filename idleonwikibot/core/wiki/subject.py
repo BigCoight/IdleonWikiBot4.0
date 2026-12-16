@@ -172,7 +172,7 @@ class Subject(_Checks):
         out |= self.module_keys()
         declared: dict[str, Json] = {name: self.declare(name, table) for name, table in self.tables().items()}
         if self.page_values():
-            declared["values"] = values_table(self.source, self.page_values())
+            declared["values"] = values_table(self.source, self.page_values(), declared.get("values"))
         if declared:
             out["_tables"] = declared
         return out

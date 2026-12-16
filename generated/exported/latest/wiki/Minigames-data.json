@@ -1,0 +1,241 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "hoops": {
+   "key": "number",
+   "notes": {
+    "page": "Data:Minigames Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "number": 1,
+     "text": "+{% Damage to Monsters",
+     "cost_formula": "floor(1 + L / 20)"
+    },
+    {
+     "number": 2,
+     "text": "+{% Coins dropped by monsters",
+     "cost_formula": "floor(1 + L / 20)"
+    },
+    {
+     "number": 3,
+     "text": "+{% Class EXP when killing monsters",
+     "cost_formula": "floor(3 + L / 8)"
+    },
+    {
+     "number": 4,
+     "text": "+{% Efficiency for all Skills, like Mining and Choppin!",
+     "cost_formula": "floor(1 + L / 20)"
+    }
+   ],
+   "constant": {
+    "per_level": 1
+   },
+   "fields": [
+    "cost_formula",
+    "number",
+    "per_level",
+    "text"
+   ]
+  },
+  "darts": {
+   "key": "number",
+   "notes": {
+    "page": "Data:Minigames Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "number": 1,
+     "text": "+{% Extra Damage against Monsters!",
+     "cost_formula": "floor(2 + L / 12)"
+    },
+    {
+     "number": 2,
+     "text": "+{ Talent PTS for the first page!",
+     "cost_formula": "floor(3 + L / 0.25)"
+    },
+    {
+     "number": 3,
+     "text": "All Vault upgrades are }x Cheaper!",
+     "cost_formula": "floor(2 + L / 12)"
+    },
+    {
+     "number": 4,
+     "text": "+{% Movement Speed, so you can run faster!",
+     "cost_formula": "floor(5 + L / 0.05)"
+    }
+   ],
+   "constant": {
+    "per_level": 1
+   },
+   "fields": [
+    "cost_formula",
+    "number",
+    "per_level",
+    "text"
+   ]
+  },
+  "rings": {
+   "key": "ring",
+   "notes": {
+    "page": "Data:Minigames Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "footer": "* Every 3rd bullseye in a row: +1 life and +5 points.\n* Every 9th bullseye in a row: +2 lives, +20 points and the {{ItemDisplay|Nine Dart Finish}} trophy.\n* A run that is a multiple of more than one of these is paid each."
+   },
+   "rows": [
+    {
+     "ring": 1,
+     "ring_name": "Ring 1 (outermost)",
+     "points": 1,
+     "stops": "A miss after the 10th scoring hit"
+    },
+    {
+     "ring": 2,
+     "ring_name": "Ring 2",
+     "points": 2,
+     "stops": "A miss after the 26th scoring hit"
+    },
+    {
+     "ring": 3,
+     "ring_name": "Ring 3",
+     "points": 3,
+     "stops": "Never"
+    },
+    {
+     "ring": 4,
+     "ring_name": "Ring 4 (bullseye)",
+     "points": 5,
+     "stops": "Never"
+    }
+   ],
+   "fields": [
+    "points",
+    "ring",
+    "ring_name",
+    "stops"
+   ]
+  },
+  "wind": {
+   "key": "hits",
+   "values": {
+    "intro": "The wind changes after every 6th scoring hit. While it blows, a change brings new wind 60% of the time and calm otherwise; a calm always gives way to new wind."
+   },
+   "rows": [
+    {
+     "hits": 6,
+     "low": 3,
+     "high": 4,
+     "to_off": 79
+    },
+    {
+     "hits": 12,
+     "low": 5,
+     "high": 7,
+     "to_off": 71
+    },
+    {
+     "hits": 18,
+     "low": 6,
+     "high": 10,
+     "to_off": 65
+    },
+    {
+     "hits": 24,
+     "low": 7,
+     "high": 12,
+     "to_off": 60
+    },
+    {
+     "hits": 30,
+     "low": 8,
+     "high": 13,
+     "to_off": 55
+    },
+    {
+     "hits": 36,
+     "low": 9,
+     "high": 15,
+     "to_off": 52
+    },
+    {
+     "hits": 42,
+     "low": 10,
+     "high": 16,
+     "to_off": 49
+    },
+    {
+     "hits": 48,
+     "low": 10,
+     "high": 17,
+     "to_off": 46
+    },
+    {
+     "hits": 54,
+     "low": 11,
+     "high": 18,
+     "to_off": 44
+    },
+    {
+     "hits": 60,
+     "low": 11,
+     "high": 18,
+     "to_off": 42
+    },
+    {
+     "hits": 90,
+     "low": 13,
+     "high": 21,
+     "to_off": 34
+    },
+    {
+     "hits": 120,
+     "low": 14,
+     "high": 23,
+     "to_off": 30
+    },
+    {
+     "hits": 180,
+     "low": 15,
+     "high": 25,
+     "to_off": 24
+    },
+    {
+     "hits": 240,
+     "low": 16,
+     "high": 26,
+     "to_off": 21
+    },
+    {
+     "hits": 300,
+     "low": 16,
+     "high": 27,
+     "to_off": 19
+    }
+   ],
+   "constant": {
+    "from_off": 60,
+    "from_way": "° up",
+    "to_way": "° down",
+    "to_kind": "angle"
+   },
+   "fields": [
+    "from_off",
+    "from_way",
+    "high",
+    "hits",
+    "low",
+    "to_kind",
+    "to_off",
+    "to_way"
+   ]
+  }
+ }
+}

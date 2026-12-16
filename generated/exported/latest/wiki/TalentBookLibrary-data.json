@@ -1,0 +1,183 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "levels": {
+   "key": "key",
+   "values": {
+    "least": {
+     "base": 101,
+     "sources": {
+      "bribe": {
+       "name": "Library Double Agent",
+       "each": 4,
+       "times": 1
+      },
+      "gem": {
+       "name": "BURNING BAD BOOKS",
+       "each": 5,
+       "times": 4
+      },
+      "atom": {
+       "each": 1,
+       "times": null
+      }
+     },
+     "total": 125
+    },
+    "most": {
+     "base": 125,
+     "sources": {
+      "merit": {
+       "each": 2,
+       "times": 5
+      },
+      "salt": {
+       "name": "Spontaneity Salts",
+       "each": 2,
+       "times": 10
+      },
+      "achievement": {
+       "name": "Checkout Takeout",
+       "each": 5,
+       "times": 1
+      },
+      "atom": {
+       "each": 10,
+       "times": 1
+      },
+      "artifact": {
+       "name": "Fury Relic",
+       "each": 25,
+       "times": 7
+      }
+     },
+     "winner": {
+      "battles": 4,
+      "alone": 14,
+      "most": 96.09599999999999,
+      "charm": "Crystal Comb",
+      "charm_bonus": 30,
+      "gem": "KING OF ALL WINNERS",
+      "gem_bonus": 50,
+      "parts": {
+       "artifact": 175,
+       "merit": 10,
+       "achievements": 2,
+       "set": 15,
+       "bundle": 50
+      }
+     },
+     "total": 441
+    }
+   },
+   "rows": [],
+   "fields": []
+  },
+  "max_levels": {
+   "key": "key",
+   "values": {
+    "least": {
+     "base": 101,
+     "adds": null,
+     "most": null,
+     "sources": [
+      {
+       "name": "Library Double Agent",
+       "system": "Bribes",
+       "page": "Bribes",
+       "text": "+4 minimum Lv for all Talent Books from the library, so you get more of the goood stuff.",
+       "fixed": 4,
+       "most": 4
+      },
+      {
+       "name": "Burning Bad Books",
+       "system": "Gem Shop",
+       "page": "Gem Shop",
+       "text": "Raises the minimum level of books from the Talent Book Library by +5. This means it's more likely for you to get the highest possible level books!",
+       "perLevel": 5,
+       "mostLevels": 4,
+       "per": "purchase",
+       "most": 20
+      },
+      {
+       "name": "Oxygen - Library Booker",
+       "system": "Atom Collider",
+       "page": "Atom Collider",
+       "picture": "Oxygen - Library Booker.png",
+       "perLevel": 1,
+       "most": null
+      }
+     ]
+    },
+    "most": {
+     "base": 125,
+     "adds": 316.096,
+     "most": 441,
+     "sources": [
+      {
+       "name": "Merit Shop",
+       "system": "Merit Shops",
+       "page": "Tasks",
+       "text": "+{ Max possible Lv of Talent books from the Talent Book Library.",
+       "perLevel": 2,
+       "mostLevels": 5,
+       "most": 10
+      },
+      {
+       "name": "Spontaneity Salts",
+       "system": "Salt Lick",
+       "page": "Salt Lick",
+       "text": "+{ Max level for talent books from the library. RNG be with you!",
+       "picture": "Spontaneity Salts.png",
+       "perLevel": 2,
+       "mostLevels": 10,
+       "most": 20
+      },
+      {
+       "name": "Checkout Takeout",
+       "system": "Achievements",
+       "page": "Achievements",
+       "text": "5 Book Max LV 30% Library charge rate",
+       "picture": "Checkout Takeout Achievement.png",
+       "fixed": 5,
+       "most": 5
+      },
+      {
+       "name": "Oxygen - Library Booker",
+       "system": "Atom Collider",
+       "page": "Atom Collider",
+       "picture": "Oxygen - Library Booker.png",
+       "fixed": 10,
+       "most": 10
+      },
+      {
+       "name": "Fury Relic",
+       "system": "Artifacts",
+       "page": "Sailing",
+       "text": "+{ Max Talent Book LV at the library.",
+       "picture": "Fury Relic.png",
+       "perLevel": 25,
+       "mostLevels": 7,
+       "per": "tier",
+       "most": 175
+      },
+      {
+       "name": "Winner Bonus",
+       "system": "Summoning",
+       "page": "Summoning",
+       "text": "+{ Library Max",
+       "fixed": 96.09599999999999,
+       "most": 96.09599999999999
+      }
+     ]
+    }
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

@@ -387,6 +387,30 @@
   "source": "table",
   "folder": "Items"
  },
+ "CelestialSkullCalculatorRepo": {
+  "source": "code",
+  "folder": "World 4/Rift"
+ },
+ "CelestialSkullFindsRepo": {
+  "source": "derived",
+  "folder": "World 4/Rift"
+ },
+ "CelestialSkullKillsRepo": {
+  "source": "derived",
+  "folder": "World 4/Rift"
+ },
+ "CelestialSkullOddsRepo": {
+  "source": "derived",
+  "folder": "World 4/Rift"
+ },
+ "CelestialSkullRepo": {
+  "source": "derived",
+  "folder": "World 4/Rift"
+ },
+ "CelestialSkullTaskRepo": {
+  "source": "derived",
+  "folder": "World 4/Rift"
+ },
  "CharacterSlotRepo": {
   "source": "table",
   "folder": "Account/Character Slots"
@@ -594,6 +618,70 @@
  "DailyDigFacts": {
   "source": "code",
   "folder": "Events"
+ },
+ "DailyGiftBoxQuantities": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftBoxRepo": {
+  "source": "code",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftCalendarFacts": {
+  "source": "code",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftCodeRepo": {
+  "source": "table",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftLevelCopiesRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftMiscRewardRepo": {
+  "source": "code",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftOddsRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftPlushieLevelRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftPlushieLevelsCopies": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftPlushieRepo": {
+  "source": "table",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftQuantityRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftRewardChances": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftRewardRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftSetRepo": {
+  "source": "table",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftSetsOpenRepo": {
+  "source": "hand",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftTopLevelRepo": {
+  "source": "hand",
+  "folder": "Account/Daily Gifts"
  },
  "DancingCoralUpgradeRepo": {
   "source": "table",
@@ -1523,6 +1611,30 @@
   "source": "table",
   "folder": "World 6/Orblet Market"
  },
+ "OreMunchCostItemRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Munch"
+ },
+ "OreMunchCostTypeRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Munch"
+ },
+ "OreMunchFoodRepo": {
+  "source": "table",
+  "folder": "World 7/Ore Munch"
+ },
+ "OreMunchFoods": {
+  "source": "derived",
+  "folder": "World 7/Ore Munch"
+ },
+ "OreMunchPriceRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Munch"
+ },
+ "OreMunchRankRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Munch"
+ },
  "OrganicLabelsFacts": {
   "source": "code",
   "folder": "Plumbing/Rules"
@@ -1670,6 +1782,22 @@
  "ResearchShapeRepo": {
   "source": "derived",
   "folder": "World 7/Research"
+ },
+ "ResourceFundBonusLineRepo": {
+  "source": "derived",
+  "folder": "World 2/Resource Fund"
+ },
+ "ResourceFundCostRepo": {
+  "source": "table",
+  "folder": "World 2/Resource Fund"
+ },
+ "ResourceFundInvestmentRepo": {
+  "source": "table",
+  "folder": "World 2/Resource Fund"
+ },
+ "ResourceFundTabsFacts": {
+  "source": "code",
+  "folder": "World 2/Resource Fund"
  },
  "RiftBonus": {
   "source": "derived",
@@ -2111,6 +2239,18 @@
   "source": "code",
   "folder": "Account/Tome"
  },
+ "TomeTierRepo": {
+  "source": "code",
+  "folder": "Account/Tome"
+ },
+ "TomeTierWishes": {
+  "source": "derived",
+  "folder": "Account/Tome"
+ },
+ "TomeWishChanceRepo": {
+  "source": "derived",
+  "folder": "Account/Tome"
+ },
  "TournamentDivisionPointsRepo": {
   "source": "server",
   "folder": "Plumbing/Server"
@@ -2212,7 +2352,7 @@
   "folder": "World 2/Weekly Battles"
  },
  "WeeklyBossShopRepo": {
-  "source": "table",
+  "source": "derived",
   "folder": "World 2/Weekly Battles"
  },
  "WeeklyDigitTasksFacts": {

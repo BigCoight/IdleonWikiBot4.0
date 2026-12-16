@@ -56,6 +56,9 @@ SITES: dict[str, tuple[Anchor, str]] = {
     # The Arcade's Gold Balls from one pachinko hole: the hole's balls and the Slime's, times the
     # extra percent and the server's multiplier, added to the balls owned.
     "GoldBallGain": (Literal("ArcGballPCT"), '$_ + Companions(7)'),
+    # The Snail Mail each daily reset gives once Gaming is unlocked: a roll raised by the snail's
+    # level, times the vote, the Gambit bonus and a chance to double.
+    "SnailMailDaily": (Literal("GambitBonuses"), 'Holes("GambitBonuses", 10, 0)'),
 }
 
 #: Rules whose site is one step of a comma sequence: the rule is the whole sequence.

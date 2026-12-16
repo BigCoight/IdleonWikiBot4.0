@@ -7,5 +7,8 @@ export interface WeeklyBossShopModel {
     internalName: string,
     description: GameText,
     grantsNamedItem: number,
-    section?: WeeklyShopSectionEnum
+    section?: WeeklyShopSectionEnum,
+    bookTalent?: number,
+    bookLeastLevel?: number,
+    bookMostLevel?: number
 }

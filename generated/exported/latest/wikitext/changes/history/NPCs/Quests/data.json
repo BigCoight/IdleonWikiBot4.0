@@ -1,0 +1,1179 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "NPCs",
+ "system": "Quests",
+ "builds": [
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Jelly",
+       "key": "Jelly",
+       "picture": "Jelly.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    }
+   ],
+   "size": 1685
+  },
+  {
+   "build": "1.21",
+   "old": "1.20d",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Wavey Wayne",
+       "key": "Wavey Wayne",
+       "picture": "Wavey Wayne.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -6 · 2) 20"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Briny Tasks",
+       "key": "Wavey Wayne2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Wavey Wayne"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3115
+  },
+  {
+   "build": "1.11",
+   "old": "1.10",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "The Button",
+       "key": "The Button",
+       "picture": "The Button.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    }
+   ],
+   "size": 1760
+  },
+  {
+   "build": "1.10",
+   "old": "1.09a",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Sushi Station",
+       "key": "Sushi Station",
+       "picture": "Sushi Station.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    }
+   ],
+   "size": 1805
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Toobus Goobus",
+       "key": "Toobus Goobus",
+       "picture": "Toobus Goobus.gif",
+       "fields": [
+        {
+         "label": "Main story 4",
+         "after": "{{Numdisplay|13}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Coral Kid",
+       "key": "Coral Kid",
+       "picture": "Coral Kid.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Musselini",
+       "key": "Musselini",
+       "picture": "Musselini.png",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Forest Soul",
+       "key": "Forest Soul",
+       "picture": "Forest Soul.png",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Dune Soul",
+       "key": "Dune Soul",
+       "picture": "Dune Soul.png",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Root Soul",
+       "key": "Root Soul",
+       "picture": "Root Soul.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Frigid Soul",
+       "key": "Frigid Soul",
+       "picture": "Frigid Soul.png",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Squish Soul",
+       "key": "Squish Soul",
+       "picture": "Squish Soul.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Oozie Soul",
+       "key": "Oozie Soul",
+       "picture": "Oozie Soul.png",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Brezy Soul",
+       "key": "Brezy Soul",
+       "picture": "Brezy Soul.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Deeps Soul",
+       "key": "Deeps Soul",
+       "picture": "Deeps Soul.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Keymaster",
+       "key": "Keymaster",
+       "picture": "Keymaster.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Pet Dog",
+       "key": "Pet Dog",
+       "picture": "Pet Dog.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Minehead",
+       "key": "Minehead",
+       "picture": "Minehead.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "D. Coral",
+       "key": "D. Coral",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Glimbo",
+       "key": "Glimbo",
+       "picture": "Glimbo.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Intense Mob Fighting",
+       "key": "Gobo6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Intense Pet Fighting",
+         "after": "Intense Mob Fighting"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "RESEARCH STUDIES",
+       "key": "Toobus Goobus13",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toobus Goobus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 21035
+  },
+  {
+   "build": "1.04",
+   "old": "1.03c",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Filling the Menu",
+       "key": "Oinkin2",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Diner Deliverer",
+       "key": "Oinkin5",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Recipe for Fattening Pastry",
+       "key": "Oinkin8",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Right side wrong side!",
+       "key": "Capital P2",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "No room on the Dance Floor!",
+       "key": "Capital P5",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Everybody move it move it!",
+       "key": "Capital P8",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Bring me the Booty",
+       "key": "Pirate Porkchop2",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Sailing for some Sparks",
+       "key": "Pirate Porkchop5",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Seeking Treasure Shrooms",
+       "key": "Pirate Porkchop8",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Ye finest treasure at once!",
+       "key": "Pirate Porkchop11",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Think twice speak once",
+       "key": "Poigu1",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Speak from the heart not the mind",
+       "key": "Poigu4",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Sneak Dropout",
+       "key": "Hoov2",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Stealth Check 1 2 3",
+       "key": "Hoov5",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Lost Possum",
+       "key": "Snootie2",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Lost Amber",
+       "key": "Snootie5",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "To Guide a Shypig",
+       "key": "Bloo Radley1",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "The Hero's Journey",
+       "key": "Bloo Radley4",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 12210
+  },
+  {
+   "build": "1.02",
+   "old": "1.01a",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Lost Doll",
+       "key": "Snootie8",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1150
+  },
+  {
+   "build": "1.01",
+   "old": "1.00f",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Promotheus",
+       "key": "Promotheus",
+       "picture": "Promotheus.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|-7}}",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|-5}}",
+           "after": "{{Numdisplay|10}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Speccius",
+       "key": "Speccius",
+       "picture": "Speccius.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|-7}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|-5}}",
+           "after": "{{Numdisplay|8}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Eliteus",
+       "key": "Eliteus",
+       "picture": "Eliteus.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|-7}}",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|-5}}",
+           "after": "{{Numdisplay|4}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Monolith",
+       "key": "Monolith",
+       "picture": "Monolith.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|-7}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|-5}}",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|7}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Masterius",
+       "key": "Masterius",
+       "picture": "Masterius.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|-7}}",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|-5}}",
+           "after": "{{Numdisplay|4}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Zenelith",
+       "key": "Zenelith",
+       "picture": "Zenelith.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -17 · 2) -8"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 1"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "1 Million Statues",
+       "key": "Zenelith1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Zenelith"
+        },
+        {
+         "label": "Reclaimable",
+         "after": "True"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 10290
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Snootie",
+       "key": "Snootie",
+       "picture": "Snootie.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -20 · 2) -325"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Bloo Radley",
+       "key": "Bloo Radley",
+       "picture": "Bloo Radley.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 1000 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Toobus Goobus",
+       "key": "Toobus Goobus",
+       "picture": "Toobus Goobus.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -9 · 2) -20"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 4 · 2) 7 · 3) 10"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Urie Wants to be a Millionaire",
+       "key": "Sad Urie4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Sad Urie"
+        },
+        {
+         "label": "Reclaimable",
+         "after": "True"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Lost Possum",
+       "key": "Snootie2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snootie"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Lost Amber",
+       "key": "Snootie5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snootie"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Lost Doll",
+       "key": "Snootie8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snootie"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "To Guide a Shypig",
+       "key": "Bloo Radley1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bloo Radley"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "The Hero's Journey",
+       "key": "Bloo Radley4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bloo Radley"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "TUNNEL EXPLORING",
+       "key": "Toobus Goobus4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toobus Goobus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "FEAR HOLE! FEAR HOLE!",
+       "key": "Toobus Goobus7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toobus Goobus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "READING CHALLENGE",
+       "key": "Toobus Goobus10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toobus Goobus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 12175
+  }
+ ]
+}

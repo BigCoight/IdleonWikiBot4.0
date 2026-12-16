@@ -1,0 +1,8317 @@
+{
+ "Dreadlo Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Dreadlo",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Marble Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Marble",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Godshard Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Godshard",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Prehistrium Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Prehistrium",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Armor Upgrade Stone I": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|24}}x for {{Numdisplay|400}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Basketball": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Promotheus",
+    "build": "1.00",
+    "side": "new",
+    "after": "Three Right Answers: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Bottled Town Teleport": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|50}}x for {{Numdisplay|200}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.02}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Promotheus",
+    "build": "1.00",
+    "side": "new",
+    "after": "I'm Ready, Promotion!: {{Numdisplay|5}}x"
+   }
+  ]
+ },
+ "Bummo Bag": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|96}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Cheezy Pizza": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|750}}x for {{Numdisplay|80}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|3}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Crude Oil": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1000}}x for {{Numdisplay|32}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Cue Tape": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|5000}}x for {{Numdisplay|12}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Darts": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4000}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Funguy",
+    "build": "1.00",
+    "side": "new",
+    "after": "Mushroom Munchies: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Hot Dog": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|750}}x for {{Numdisplay|28}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "plank",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.02}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Mana Stamp": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|6000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Nomwich": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|750}}x for {{Numdisplay|8}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Power Statue": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|3}}x for {{Numdisplay|40}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.12}})"
+   }
+  ]
+ },
+ "Pugilist Demise": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|16000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Sculpting Tools": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4}}x for {{Numdisplay|1600}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Shield Stamp": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1600}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Small Life Potion": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400}}x for {{Numdisplay|16}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Small Mana Potion": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|500}}x for {{Numdisplay|20}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Small Speed Potion": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400}}x for {{Numdisplay|28}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Small Strength Potion": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400}}x for {{Numdisplay|20}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.002}})"
+   }
+  ]
+ },
+ "Storage Chest 2": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|800}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Storage Chest 6": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|3200}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Storage Chest 7": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|14000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Talent Point Reset Fragment": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|800}}x {{ItemDisplay|COIN}}"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Target Stamp": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Tool Upgrade Stone I": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|16}}x for {{Numdisplay|440}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Weapon Upgrade Stone I": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|12}}x for {{Numdisplay|500}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Armor Upgrade Stone VII": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4}}x for {{Numdisplay|24000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Fishbowl": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4000000000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Kruker Stamp": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|40000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Loot Luggage": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1000000000000000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Replica Nametag": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|10}}x for {{Numdisplay|2000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Replica Trophy": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|10}}x for {{Numdisplay|40000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Saltwater Taffy": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|9000000}}x for {{Numdisplay|240000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Storage Chest 29": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|2800000000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Storage Chest 30": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|28000000000000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Sugar Cookie": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|9000000}}x for {{Numdisplay|120000000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Tool Upgrade Stone VII": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4}}x for {{Numdisplay|24000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Unstable Reliquarium": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400000000000000000000000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Weapon Upgrade Stone VII": {
+  "Items/Vendors": [
+   {
+    "repo": "VendorRepo",
+    "key": "300",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4}}x for {{Numdisplay|24000000000000}}x {{ItemDisplay|COIN}}"
+   }
+  ]
+ },
+ "Anvil Zoomer Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0012}})"
+   }
+  ]
+ },
+ "Bronze Obol of Experience": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Bronze STR Obol": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001155}})"
+   }
+  ]
+ },
+ "Cloudsound Follower": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|3}}x ({{Chancedisplay|0.5}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|4}}x ({{Chancedisplay|0.5}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|6}}x ({{Chancedisplay|0.5}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable34",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|8}}x ({{Chancedisplay|0.5}})"
+   }
+  ]
+ },
+ "Give Up On Life Pants": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.02}})"
+   }
+  ]
+ },
+ "Golden Nomwich": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Lucky Lad": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Mystery Upgrade Stone I": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Silver Obol of Little Damage": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Silver Obol of Pocket Change": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Silver Pen": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "White Headband": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Average Strength Potion": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|10}}x ({{Chancedisplay|0.2}})"
+   }
+  ]
+ },
+ "Bronze AGI Obol": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001155}})"
+   }
+  ]
+ },
+ "Tattered Cloth": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Time Thingy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})"
+   }
+  ]
+ },
+ "Bronze WIS Obol": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001155}})"
+   }
+  ]
+ },
+ "Health Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.12}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3c",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.09}})"
+   }
+  ]
+ },
+ "Tool Upgrade Stone II": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.03}})"
+   }
+  ]
+ },
+ "1 HR Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.6}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Desert Davey",
+    "build": "1.00",
+    "side": "new",
+    "after": "U Cool?: {{Numdisplay|3}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "No Country for One Character: {{Numdisplay|3}}x"
+   }
+  ]
+ },
+ "12 HR Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.03}})"
+   }
+  ]
+ },
+ "2 HR Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.4}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "Time Crime Episode 1: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "24 HR Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.005}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "Time Crime Season Finale: {{Numdisplay|1}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Tomb Raid: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "4 HR Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "Time Crime Episode 2: {{Numdisplay|1}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Desert Davey",
+    "build": "1.00",
+    "side": "new",
+    "after": "U Cool?: {{Numdisplay|2}}x"
+   }
+  ]
+ },
+ "72 HR Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.10",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.14",
+    "side": "removed"
+   }
+  ]
+ },
+ "Small Experience Balloon": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable13",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.5}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Promotheus",
+    "build": "1.00",
+    "side": "new",
+    "after": "The Witcher, but not Really: {{Numdisplay|2}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "No Stone Unturned: {{Numdisplay|2}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Say Goodbye to your Dubloon!: {{Numdisplay|5}}x, The Notorious B.O.B: {{Numdisplay|2}}x, The Worst Trade Deal in History: {{Numdisplay|3}}x"
+   }
+  ]
+ },
+ "Corporatube Sub": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable34",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|3}}x ({{Chancedisplay|0.2}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "poopSmall",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.23}}) ×3"
+   }
+  ]
+ },
+ "Golden Saltwater Taffy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable34",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0004}})"
+   }
+  ]
+ },
+ "Luckiest Lad": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable34",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Reef Coral Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable34",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Spelunky Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable34",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0008}})"
+   }
+  ]
+ },
+ "Bolt Cutters": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Green Mushroom Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.005}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.12",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.005}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.002}})"
+   }
+  ]
+ },
+ "Spore Cap": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.22}})"
+   }
+  ]
+ },
+ "Spore Tee": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00035}})"
+   }
+  ]
+ },
+ "Weapon Upgrade Stone II": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Alchemial Apprentice: {{Numdisplay|2}}x"
+   }
+  ]
+ },
+ "Dank Paypay Chest": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Frog Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.12",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.003}})"
+   }
+  ]
+ },
+ "Frog Leg": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.21}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "BugNest15",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|2}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7c3",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Green Headband": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00025}})"
+   }
+  ]
+ },
+ "Ketchup Bottle": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.5}})"
+   }
+  ]
+ },
+ "Mustard Bottle": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})"
+   }
+  ]
+ },
+ "Armor Upgrade Stone II": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "beanG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Alchemial Apprentice: {{Numdisplay|3}}x"
+   }
+  ]
+ },
+ "Bean Slices": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "beanG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.2}})"
+   }
+  ]
+ },
+ "Bored Bean Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "beanG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "beanG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.03}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "beanG",
+    "build": "1.12",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.03}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.004}})"
+   }
+  ]
+ },
+ "Bored Beanie": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "beanG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000035}})"
+   }
+  ]
+ },
+ "Slime Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0395}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0395}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.025}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeG",
+    "build": "1.12",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.025}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Slime Sludge": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.19}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Toxic Sludge": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|10}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Baby Boa Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0294}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0294}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.023}})"
+   }
+  ]
+ },
+ "Longsword Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Snake Skin": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.18}})"
+   }
+  ]
+ },
+ "Snakeskinventory Bag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00008}})"
+   }
+  ]
+ },
+ "Strange Rock": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.2}})"
+   }
+  ]
+ },
+ "Carrot Cube": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "carrotO",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.17}})"
+   }
+  ]
+ },
+ "Carrot Launcher": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "carrotO",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00004}})"
+   }
+  ]
+ },
+ "Carrotman Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "carrotO",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.019}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "carrotO",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.019}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.02}})"
+   }
+  ]
+ },
+ "Glublin Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "goblinG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0186}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "goblinG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0186}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.018}})"
+   }
+  ]
+ },
+ "Glublin Ear": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "goblinG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Helmet Upgrade Stone I": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "goblinG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00015}})"
+   }
+  ]
+ },
+ "Plank": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "plank",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.15}})"
+   }
+  ]
+ },
+ "Planktop": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "plank",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Wode Board Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "plank",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.018}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "plank",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.018}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.02}})"
+   }
+  ]
+ },
+ "Wood Board Bone": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "plank",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})"
+   }
+  ]
+ },
+ "Average Life Potion": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|5}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Battleaxe Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00003}})"
+   }
+  ]
+ },
+ "Bronze Obol of Pop": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Bullfrog Horn": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.14}})"
+   }
+  ]
+ },
+ "Gigafrog Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.007}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.007}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Kapow Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "frogBIG",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Stick": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "branch",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.21}})"
+   }
+  ]
+ },
+ "Walking Stick Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "branch",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00006}})"
+   }
+  ]
+ },
+ "Woodular Circle": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "branch",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "mushW",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000075}})"
+   }
+  ]
+ },
+ "Acorn": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "acorn",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.23}})"
+   }
+  ]
+ },
+ "Nutto Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "acorn",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Red Frisbee": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushW",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Wood Mushroom Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushW",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Corn Kernels": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "poopSmall",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.24}})"
+   }
+  ]
+ },
+ "Golden Plop": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "poopSmall",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Poop Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "poopSmall",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00006}})"
+   }
+  ]
+ },
+ "Employment Statistics": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ratB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})"
+   }
+  ]
+ },
+ "Instablab Follower": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ratB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}}) ×2"
+   }
+  ]
+ },
+ "Rat Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ratB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Rats Tail": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ratB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.19}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "fm_rat",
+    "build": "1.20",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Bonemeal": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "poopD",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.5}})"
+   }
+  ]
+ },
+ "Boop Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "poopD",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0015}})"
+   }
+  ]
+ },
+ "Glass Shard": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "jarSand",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Pocket Sand": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "jarSand",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.22}})"
+   }
+  ]
+ },
+ "Sandy Pot Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "jarSand",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "jarSand",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Yellow Headband": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "jarSand",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Casual Confidante": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mimicA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})"
+   }
+  ]
+ },
+ "Megalodon Tooth": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mimicA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.212}})"
+   }
+  ]
+ },
+ "Mimic Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mimicA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "mimicA",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.009}})"
+   }
+  ]
+ },
+ "Totally Normal and not fake Bag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mimicA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000025}})"
+   }
+  ]
+ },
+ "Crabby Cakey": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "crabcake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.205}})"
+   }
+  ]
+ },
+ "Crabcake Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "crabcake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "crabcake",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.008}})"
+   }
+  ]
+ },
+ "Nuget Cake": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "crabcake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Coconotnotto": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "coconut",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.2}})"
+   }
+  ]
+ },
+ "Mafioso Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "coconut",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "coconut",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.007}})"
+   }
+  ]
+ },
+ "Triumphant Treason": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "coconut",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.075}})"
+   }
+  ]
+ },
+ "Claiming Cashe": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sandcastle",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Furled Flag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sandcastle",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.19}})"
+   }
+  ]
+ },
+ "Sand Castle Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sandcastle",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "sandcastle",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.006}})"
+   }
+  ]
+ },
+ "Pincer Arm": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "pincermin",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.18}})"
+   }
+  ]
+ },
+ "Pincermin Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "pincermin",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "pincermin",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.005}})"
+   }
+  ]
+ },
+ "Mashed Potato Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "potato",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "potato",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.004}})"
+   }
+  ]
+ },
+ "Potato Remains": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "potato",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.17}})"
+   }
+  ]
+ },
+ "High Steaks": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "steak",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.18}})"
+   }
+  ]
+ },
+ "Tyson Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "steak",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "steak",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.002}})"
+   }
+  ]
+ },
+ "Baseball Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "moonman",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000015}})"
+   }
+  ]
+ },
+ "Ghost": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "moonman",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Loomi's Room Key": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "moonman",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Moonmoon Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "moonman",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "moonman",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Wakka Cherry": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "moonman",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.165}})"
+   }
+  ]
+ },
+ "Sand Giant Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sandgiant",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "sandgiant",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Singlecle": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sandgiant",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.152}})"
+   }
+  ]
+ },
+ "Fuscismatia": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snailZ",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000002}})"
+   }
+  ]
+ },
+ "Shrapshell": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snailZ",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.14}})"
+   }
+  ]
+ },
+ "Snelbie Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snailZ",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "snailZ",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Box Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sheep",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0002}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "penguin",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Floof Ploof": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sheep",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Sheepie Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sheep",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "sheep",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Twin Ores Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "sheep",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00008}})"
+   }
+  ]
+ },
+ "Duplogs Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "flake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00006}})"
+   }
+  ]
+ },
+ "Frost Flake Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "flake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "flake",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.008}})"
+   }
+  ]
+ },
+ "Melty Cube": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "flake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Yellow Snowflake": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "flake",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Decent Speed Potion": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "stache",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.002}})"
+   }
+  ]
+ },
+ "Moustache Comb": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "stache",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Sir Stache Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "stache",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "stache",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.004}})"
+   }
+  ]
+ },
+ "Twosoul Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "stache",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0002}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "glass",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Dedotated Ram Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ram",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Grey Beret": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ram",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000015}})"
+   }
+  ]
+ },
+ "Neutron Ice Ring": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ram",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Ram Wool": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "ram",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Bloque Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "bloque",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "bloque",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.002}})"
+   }
+  ]
+ },
+ "Decent Mana Potion": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "bloque",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0025}})"
+   }
+  ]
+ },
+ "Seesaw Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "bloque",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0002}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Sticky Stick": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "bloque",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Ice Age 3": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mamoth",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Mamooth Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mamoth",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "mamoth",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Mamooth Hide Bag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mamoth",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000008}})"
+   }
+  ]
+ },
+ "Mamooth Tusk": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mamoth",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Cool Diggy Tool Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snowball",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000025}})"
+   }
+  ]
+ },
+ "Mountain Bread": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snowball",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.009}})"
+   }
+  ]
+ },
+ "Snow Ball": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snowball",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Snowman Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snowball",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "snowball",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Pen": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "penguin",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Penguin Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "penguin",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "penguin",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Cracked Glass": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "thermostat",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Swag Swingy Tool Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "thermostat",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Thermister Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "thermostat",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Quenchie Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "glass",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Sippy Straw": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "glass",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Cryosnake Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Cryosnake Skin": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "snakeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Audio Cord": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "speaker",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Bop Box Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "speaker",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Yeti Ham": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "speaker",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.007}})"
+   }
+  ]
+ },
+ "Black Lense": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "eye",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00005}})"
+   }
+  ]
+ },
+ "Contact Lense": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "eye",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Neyeptune Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "eye",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Cooking Clogs": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushP",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000006}})"
+   }
+  ]
+ },
+ "Purp Mushroom Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushP",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "Purple Mush Cap": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushP",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Its a Boy Celebration": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000022}})"
+   }
+  ]
+ },
+ "Lost Batteries": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "Storage Chest 22": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000008}})"
+   }
+  ]
+ },
+ "TV Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "TV Remote": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Donut Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "Half Eaten Donut": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Laboratory Scrubs": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4a3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000006}})"
+   }
+  ]
+ },
+ "Demon Genie Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "demonP",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "Genie Lamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "demonP",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Lab Ring": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "demonP",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000004}})"
+   }
+  ]
+ },
+ "Basic Bobber": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4b2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000019}})"
+   }
+  ]
+ },
+ "Bottle Cap": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4b2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Soda Can Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4b2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "Flying Worm Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4b1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00002}})"
+   }
+  ]
+ },
+ "Gilded Axe Stamp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4b1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000038}})"
+   }
+  ]
+ },
+ "Wurm Tail": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w4b1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Leafy Droplet": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7d1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.16}})"
+   }
+  ]
+ },
+ "Sprout Spirit Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7d1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000025}})"
+   }
+  ]
+ },
+ "Amarok Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.04}})"
+   }
+  ]
+ },
+ "Amarok Slab": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})"
+   }
+  ]
+ },
+ "Desert Topaz": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Forest Villa Key": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.04}})"
+   }
+  ]
+ },
+ "Grandma Disguise": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Granite Obol of Amarok's Stare": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0007}})"
+   }
+  ]
+ },
+ "Magic Meatloaf": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "wolfA",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Efaunt Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.025}})"
+   }
+  ]
+ },
+ "Efaunt's Tomb Key": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.04}})"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Djonnut",
+    "build": "1.00",
+    "side": "new",
+    "after": "I'm Blue Dabadedada: {{Numdisplay|5}}x, Genie Dieting: {{Numdisplay|5}}x, The Blue New World: {{Numdisplay|5}}x"
+   }
+  ]
+ },
+ "Glacier Quartz": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Midnight Cookie": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.07}})"
+   }
+  ]
+ },
+ "Ripped Tunic": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})"
+   }
+  ]
+ },
+ "Royal Turban": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000667}})"
+   }
+  ]
+ },
+ "Skeletal Obol of Efaunt's Gaze": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss2A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Chaotic Emperor Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Emperor Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Emperor Ribbon": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.04}})"
+   }
+  ]
+ },
+ "Gem to W7": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Gilded Emperor Wings": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000025}})"
+   }
+  ]
+ },
+ "Gilded Obol of the Emperor": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00004}})"
+   }
+  ]
+ },
+ "Sovereign Emperor Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Boss6A",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Glunko The Massive Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.99}})"
+   }
+  ]
+ },
+ "Goo Galoshes": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.3}})"
+   }
+  ]
+ },
+ "Slimy Necklace": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "slimeB",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Armor Upgrade Stone C": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mini4a",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.04}})"
+   }
+  ]
+ },
+ "Cooking Ladle": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mini4a",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|3}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Mob Egg": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mini4a",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.6}})"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/8",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ],
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Gobo",
+    "build": "1.05",
+    "side": "changed",
+    "before": "Breeding in Outer Space: {{Numdisplay|3}}x, Intense Pet Fighting: {{Numdisplay|3}}x, Lab Experimentation, Ft. You: {{Numdisplay|5}}x, Spicy Cooking: {{Numdisplay|4}}x, Squirrel Tactics: {{Numdisplay|3}}x",
+    "after": "Breeding in Outer Space: {{Numdisplay|3}}x, Intense Mob Fighting: {{Numdisplay|3}}x, Lab Experimentation, Ft. You: {{Numdisplay|5}}x, Spicy Cooking: {{Numdisplay|4}}x, Squirrel Tactics: {{Numdisplay|3}}x"
+   }
+  ]
+ },
+ "Mutated Mush Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mini4a",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.2}})"
+   }
+  ]
+ },
+ "Troll's Enclave Key": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mini4a",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.5}})"
+   }
+  ]
+ },
+ "Gold Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Gold",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00011}})"
+   }
+  ]
+ },
+ "Butter Bar": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Bug2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01}})"
+   }
+  ]
+ },
+ "Butterfly Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Bug2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0003}})"
+   }
+  ]
+ },
+ "Deepsea Soul": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SoulCard8",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Tuttle": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "CritterCard11",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.015}})"
+   }
+  ]
+ },
+ "Crystal Cuttlefish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Crystal6",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Crystallin": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Crystal6",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})"
+   }
+  ]
+ },
+ "Equinox Broadbass Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Equinox Flesh": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Doodlefins": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0009}})"
+   }
+  ]
+ },
+ "Doodlefish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000006}})"
+   }
+  ]
+ },
+ "Eamsy Earl Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000025}})"
+   }
+  ]
+ },
+ "Earl Tail": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0008}})"
+   }
+  ]
+ },
+ "Cracked Shell": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a4",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00075}})"
+   }
+  ]
+ },
+ "Shellslug Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a4",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000015}})"
+   }
+  ]
+ },
+ "Vibrant Coral": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a4",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00004}})"
+   }
+  ]
+ },
+ "Balloonfish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a5",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Scaled Fragment": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a5",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0007}})"
+   }
+  ]
+ },
+ "Clammy Chunk": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a6",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Noble Clam Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a6",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Glowing Coral": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a7",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000002}})"
+   }
+  ]
+ },
+ "Litterfish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a7",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000005}})"
+   }
+  ]
+ },
+ "Plastic Litter": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a7",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00055}})"
+   }
+  ]
+ },
+ "Pufferblob Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a8",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000004}})"
+   }
+  ]
+ },
+ "Pufferflesh": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a8",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Fishfork": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a10",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0004}})"
+   }
+  ]
+ },
+ "Spearfish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a10",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000002}})"
+   }
+  ]
+ },
+ "Demonblub Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a9",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000003}})"
+   }
+  ]
+ },
+ "Demonflesh": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a9",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00045}})"
+   }
+  ]
+ },
+ "Char Coral": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a11",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Coralcave Crab Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a11",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000015}})"
+   }
+  ]
+ },
+ "Crabclaw": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a11",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00033}})"
+   }
+  ]
+ },
+ "Coralcave Guardian Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a12",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Guardian Mace": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7a12",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00025}})"
+   }
+  ]
+ },
+ "Prehistrium Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Prehistrium",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Seaweed Logs Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Tree14",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000001}})"
+   }
+  ]
+ },
+ "Fractal Fly Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Bug15",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Fearful Tunnel Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0002}})"
+   }
+  ]
+ },
+ "Decaying Crevasse Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00008}})"
+   }
+  ]
+ },
+ "Buried Church Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00003}})"
+   }
+  ]
+ },
+ "One Way Opening Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000005}})"
+   }
+  ]
+ },
+ "Chapter One 'The Fear Within'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Sentient Cereal Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard0",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard4",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard5",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard6",
+    "build": "1.23",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   }
+  ]
+ },
+ "Chapter Two 'Decay Surrounds'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Chapter Three 'This is Gospel'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Chapter Four 'No Escape'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Alien Headband": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Promotheus",
+    "build": "1.00",
+    "side": "new",
+    "after": "Slovakian Scare: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Inventory Bag D": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Promotheus",
+    "build": "1.00",
+    "side": "new",
+    "after": "The Witcher, but not Really: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Talent Point Reset Potion": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Promotheus",
+    "build": "1.00",
+    "side": "new",
+    "after": "Slovakian Scare: {{Numdisplay|1}}x, Three Right Answers: {{Numdisplay|2}}x"
+   }
+  ]
+ },
+ "Carrot Horror": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "Investigator by Day, Prankster by Night: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Scouting Report": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "Investigator by Day, Prankster by Night: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Speed Statue": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "No Stone Unturned: {{Numdisplay|5}}x, Outta the Way Slimes: {{Numdisplay|5}}x"
+   }
+  ]
+ },
+ "Stiltzcho Token": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Stiltzcho",
+    "build": "1.00",
+    "side": "new",
+    "after": "Time Crime Season Finale: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Funguy Token": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Funguy",
+    "build": "1.00",
+    "side": "new",
+    "after": "Wicked Party Cleanup: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Silver Stopwatch": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Funguy",
+    "build": "1.00",
+    "side": "new",
+    "after": "Partycrastination: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Small Food Pouch": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Funguy",
+    "build": "1.00",
+    "side": "new",
+    "after": "Mushroom Munchies: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Warped Weapon Upgrade Stone": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Funguy",
+    "build": "1.00",
+    "side": "new",
+    "after": "Wicked Party Cleanup: {{Numdisplay|4}}x"
+   }
+  ]
+ },
+ "Djonnut Token": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Djonnut",
+    "build": "1.00",
+    "side": "new",
+    "after": "The Blue New World: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Cowbo Galloneer": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "A Hat in Crime: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Cowbo Jones Token": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Tomb Raid: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Inventory Bag E": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Bake Him Away, Toys: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Inventory Bag F": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Commence Criminal Crimes!: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Inventory Bag H": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Oh No, not the Elderly!: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Medium Experience Balloon": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Children? What'd they ever do for Me...: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Silver Obol of Experience": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "Tomb Raid: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Storage Chest 4": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "The Hatless Howerhouse!: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Warped Helmet Upgrade Stone": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "A Hat in Crime: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "YumYum Sheriff": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Cowbo Jones",
+    "build": "1.00",
+    "side": "new",
+    "after": "The New Sheriff: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Urie's Special Childhood Rock": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Sad Urie",
+    "build": "1.00",
+    "side": "new",
+    "after": "Urie Wants to be a Millionaire: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Amber Stamp": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Snootie",
+    "build": "1.00",
+    "side": "new",
+    "after": "Lost Amber: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Gud EXP Stamp": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Snootie",
+    "build": "1.00",
+    "side": "new",
+    "after": "Lost Doll: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Little Rock Stamp": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Snootie",
+    "build": "1.00",
+    "side": "new",
+    "after": "Lost Possum: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Corale Stamp": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Bloo Radley",
+    "build": "1.00",
+    "side": "new",
+    "after": "The Hero's Journey: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Hardhat Stamp": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Bloo Radley",
+    "build": "1.00",
+    "side": "new",
+    "after": "To Guide a Shypig: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Stamina Battery": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Toobus Goobus",
+    "build": "1.00",
+    "side": "new",
+    "after": "FEAR HOLE! FEAR HOLE!: {{Numdisplay|4}}x, READING CHALLENGE: {{Numdisplay|4}}x, TUNNEL EXPLORING: {{Numdisplay|3}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Wavey Wayne",
+    "build": "1.21",
+    "side": "new",
+    "after": "Briny Tasks: {{Numdisplay|2}}x"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.02",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.02",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/6",
+    "build": "1.07",
+    "side": "new",
+    "after": "{{Numdisplay|595}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.23",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Premium STR Stone": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|200}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/1 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/1",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|200}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/1 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Premium AGI Stone": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|200}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/2 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/2",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|200}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/2 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Premium WIS Stone": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|200}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/3 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/3",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|200}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/3 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Premium LUK Stone": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/4",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|175}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/4 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/4",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|175}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/4 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Hat Premiumifier": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/6",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|250}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/6",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|250}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/6",
+    "build": "1.03",
+    "side": "removed",
+    "before": "{{Numdisplay|250}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Premium Bonus Swapper": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/7",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|25}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/7 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/7",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|25}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/7",
+    "build": "1.03",
+    "side": "removed",
+    "before": "{{Numdisplay|25}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Megafeather Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.02",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.09",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.10",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.24",
+    "side": "new"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Balling Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.02",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.06",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.18",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.19",
+    "side": "removed"
+   }
+  ]
+ },
+ "Infinite Forge": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/1",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/1",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/2",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/3",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/4",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/5",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/6",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/7",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/8",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/1",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/2",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/3",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/4",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/5",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/6",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/7",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/1",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/3",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/5",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/6",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/7",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/1 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/1 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/2 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/3 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/4 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/5 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/7 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 4/8 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/1 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/2 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/3 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/4 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/5 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 5/7 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/1 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/3 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/5 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/8",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Quality Obol Stack": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/6",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Marvelous Obol Stack": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/7",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 3/7 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Premium Stone Refunder": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/8",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|30}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 1&2/8 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/8",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|30}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/8",
+    "build": "1.03",
+    "side": "removed",
+    "before": "{{Numdisplay|30}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Bottled Wind": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|140}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/2 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/1",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|140}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/1 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/1",
+    "build": "1.23",
+    "side": "changed",
+    "before": "{{Numdisplay|140}}x {{ItemDisplay|PremiumGem}}",
+    "after": "{{Numdisplay|240}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Gaming Fertilizer": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|110}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 6/7 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/2",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|110}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/2 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/2",
+    "build": "1.05",
+    "side": "changed",
+    "before": "{{Numdisplay|110}}x {{ItemDisplay|PremiumGem}}",
+    "after": "{{Numdisplay|290}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Sand of Time": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/3",
+    "build": "1.00",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 7/4 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/3",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/3 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Compost Bag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/4",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|85}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 7/7",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/4",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|85}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/4 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/4",
+    "build": "1.05",
+    "side": "changed",
+    "before": "{{Numdisplay|85}}x {{ItemDisplay|PremiumGem}}",
+    "after": "{{Numdisplay|295}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Summoner Stone": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/5",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|95}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Bonuses/World 7/8",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/5",
+    "build": "1.03",
+    "side": "new",
+    "after": "{{Numdisplay|95}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Premium Stones/5",
+    "build": "1.03",
+    "side": "removed",
+    "before": "{{Numdisplay|95}}x {{ItemDisplay|PremiumGem}}"
+   }
+  ]
+ },
+ "Love Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/1",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|300}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/1 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Leafy Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/2",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|250}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/2 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Bob Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/3",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|350}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/3 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Bubble Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/4",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|325}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/4 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Cthulu's Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/5",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|400}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/5",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Wealth Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/6",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|2500}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "HONK Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Chat Rings/7",
+    "build": "1.00",
+    "side": "new",
+    "after": "{{Numdisplay|300}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Oddities/Time Skips/7 (before)",
+    "build": "1.00",
+    "side": "removed"
+   }
+  ]
+ },
+ "Emerald Bling Pendant": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.22",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.23",
+    "side": "removed"
+   }
+  ]
+ },
+ "Deathbringer Hood of Death": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.05",
+    "side": "removed"
+   }
+  ]
+ },
+ "Windwalker Hood": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.00",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7 (before)",
+    "build": "1.05",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5",
+    "build": "1.18",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5 (before)",
+    "build": "1.19",
+    "side": "removed"
+   }
+  ]
+ },
+ "Prehistrium Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Prehistrium",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Seaweed Logs": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Tree14",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Litterbug": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Bug15",
+    "build": "1.00",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Gold Pocketwatch": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5",
+    "build": "1.00a",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5 (before)",
+    "build": "1.02",
+    "side": "removed"
+   }
+  ],
+  "World 2/Weekly Battles": [
+   {
+    "repo": "WeeklyBossShopRepo",
+    "key": "Gold Pocketwatch",
+    "build": "1.12",
+    "side": "changed",
+    "before": "{{Numdisplay|30}}x [[File:Trophie.png|24px|link=]] Trophy",
+    "after": "{{Numdisplay|50}}x [[File:Trophie.png|24px|link=]] Trophy"
+   },
+   {
+    "repo": "WeeklyBossShopRepo",
+    "key": "Gold Pocketwatch",
+    "build": "1.23",
+    "side": "changed",
+    "before": "{{Numdisplay|50}}x [[File:Trophie.png|24px|link=]] Trophy",
+    "after": "{{Numdisplay|60}}x [[File:Trophie.png|24px|link=]] Trophy"
+   }
+  ]
+ },
+ "Straw Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000005}})"
+   }
+  ]
+ },
+ "Wig Bandana": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000034}})"
+   }
+  ]
+ },
+ "Charcoal Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a2",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000004}})"
+   }
+  ]
+ },
+ "Funky Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a3",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000002312}})"
+   }
+  ]
+ },
+ "Reinforced Headband": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a4",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000157216}})"
+   }
+  ]
+ },
+ "Shogun Helmet": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a4",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000010690688}})"
+   }
+  ]
+ },
+ "Gilded Headband": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6a5",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000000726966784}})"
+   }
+  ]
+ },
+ "Bamboo Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6b1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000004943374131}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent1",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Festive Beast Mask": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6b2",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000003361494409}})"
+   }
+  ]
+ },
+ "Heiress Headdress": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6b3",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000002285816198}})"
+   }
+  ]
+ },
+ "Spirited Mane": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6b4",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000001554355015}})"
+   }
+  ]
+ },
+ "Fiery Mane": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6c1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000000105696141}})"
+   }
+  ]
+ },
+ "Fanned Blossomage": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6d1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000000488738956}})"
+   }
+  ]
+ },
+ "Dainty Brim": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6d2",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000003323424901}})"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "Guardian Mane": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w6d3",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000007187337589}})"
+   }
+  ]
+ },
+ "Royal Headpiece": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "caveD",
+    "build": "1.18",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   }
+  ]
+ },
+ "Winter Candle": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Celebration Mane": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "Meaning of Giftmas Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent1",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent2",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   }
+  ]
+ },
+ "Orange Beanie": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Pop Cat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Spooky Time Candy": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni4Event1",
+    "build": "1.00e",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})"
+   }
+  ]
+ },
+ "Carrotman Mask": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.20c",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Engineer Helmet": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Falloween Nametag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.20c",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Gold Food Coupon": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.5}})"
+   }
+  ]
+ },
+ "Cropfall Basket": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.00e",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.04",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.20c",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.24",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Bullseye Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable3c",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5b",
+    "build": "1.01",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.02}})"
+   }
+  ]
+ },
+ "Lumberbob Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable4",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.27}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5b",
+    "build": "1.01",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Mining Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.32}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5b",
+    "build": "1.01",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Ol Reliable Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable9",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.102}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5c",
+    "build": "1.01",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Thicc Skin Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable11",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5c",
+    "build": "1.01",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Oceanman Statue": {
+  "Enemies/Enemies": [
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable12",
+    "build": "1.01",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.085}})"
+   },
+   {
+    "repo": "DropTableRepo",
+    "key": "DropTable5c",
+    "build": "1.01",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Zenith Tools": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Zenelith",
+    "build": "1.01",
+    "side": "new",
+    "after": "1 Million Statues: {{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Blubbery Icecream": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.02",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Cosmic Time Candy": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.02",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.06",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.20",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.22",
+    "side": "removed"
+   }
+  ]
+ },
+ "Dragon Warrior Statue": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.02",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.03",
+    "side": "removed"
+   }
+  ]
+ },
+ "Spirit Killer Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.02",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.06",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.20",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.22",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Diamond Horns": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7",
+    "build": "1.02",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.19",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.20",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Hyper Obol Stack Square Edition": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.02",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.03",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.22",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.23",
+    "side": "removed"
+   }
+  ]
+ },
+ "Pardoned Turkey": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.05",
+    "side": "removed"
+   }
+  ]
+ },
+ "Steam Cap": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.05",
+    "side": "removed"
+   }
+  ]
+ },
+ "Apple Launch Hat": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.05",
+    "side": "removed"
+   }
+  ]
+ },
+ "Siege Captain Cap": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.05",
+    "side": "removed"
+   }
+  ]
+ },
+ "Ele Sorcerer Pointed Hat": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5 (before)",
+    "build": "1.05",
+    "side": "removed"
+   }
+  ]
+ },
+ "Arcanist Crown": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.03",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.05",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.19",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.20",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.22",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.23",
+    "side": "removed"
+   }
+  ]
+ },
+ "Bedsheet with Holes": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Big Ol Giftmas Box Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0}})"
+   }
+  ]
+ },
+ "Bloque Mask": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Epic Santa Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Helper Elf Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Nightshade Nametag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "Rudolph Antlers": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Santa Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Snowflake Nametag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "xmasEvent4",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Giftmas Gift": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Glimmerwick Candle": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.04",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.09",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.20c",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Eye of Koi": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b1",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Immaculate Eye": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b1",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Trench Fish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b1",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00001}})"
+   }
+  ]
+ },
+ "Boomy Mine Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b2",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000007}})"
+   }
+  ]
+ },
+ "Bubble N Chains": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b2",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Pirate Emblem I": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b3",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Pirate Underling Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b3",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000005}})"
+   }
+  ]
+ },
+ "Caviar": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b4",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Eggroll Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b4",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000003}})"
+   }
+  ]
+ },
+ "Neon Coral": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b4",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000004}})"
+   }
+  ]
+ },
+ "Jellofish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b5",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000015}})"
+   }
+  ]
+ },
+ "Jelly Cube": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b5",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Kelpfish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b6",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000007}})"
+   }
+  ]
+ },
+ "Tuft of Kelp": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b6",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b6",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Mantacakes": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b7",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b7",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Mantaray Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b7",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000005}})"
+   }
+  ]
+ },
+ "Glowfish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b8",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000003}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b8",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000003}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000002}})"
+   }
+  ]
+ },
+ "Glowfish Tail": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b8",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b8",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0002}})"
+   }
+  ]
+ },
+ "Ancient Scales": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b9",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b9",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0002}})"
+   }
+  ]
+ },
+ "Ancientfish Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b9",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000002}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b9",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000002}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000015}})"
+   }
+  ]
+ },
+ "Magmaspike": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b10",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b10",
+    "build": "1.19",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b10",
+    "build": "1.23",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000001}})"
+   }
+  ]
+ },
+ "Magni Pufferfin Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b10",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7c3",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Pirate Deckhand Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b11",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Pirate Mark II": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b11",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Dreadnaught Captain Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b12",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b12",
+    "build": "1.15",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000003}})"
+   }
+  ]
+ },
+ "Pirate Mark III": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b12",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b12",
+    "build": "1.15",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0001}})"
+   }
+  ]
+ },
+ "Plunder Cranny Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking4",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000001}})"
+   }
+  ]
+ },
+ "Kelp Forest Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking5",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000003}})"
+   }
+  ]
+ },
+ "Chapter Five 'Sunken Plunder'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard4",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Chapter Six 'Kelp Primeval'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard5",
+    "build": "1.05",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Half Finished Research Papers": {
+  "NPCs/NPCs": [
+   {
+    "repo": "NpcRepo",
+    "key": "Toobus Goobus",
+    "build": "1.05",
+    "side": "new",
+    "after": "RESEARCH STUDIES: {{Numdisplay|2}}x"
+   },
+   {
+    "repo": "NpcRepo",
+    "key": "Wavey Wayne",
+    "build": "1.21",
+    "side": "new",
+    "after": "Briny Tasks: {{Numdisplay|4}}x"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.06",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7 (before)",
+    "build": "1.06",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8",
+    "build": "1.18",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/8 (before)",
+    "build": "1.19",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Hyper Obol Stack": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.06",
+    "side": "removed"
+   }
+  ]
+ },
+ "Deathbloom Flower Pendant": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5",
+    "build": "1.05",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5 (before)",
+    "build": "1.06",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7",
+    "build": "1.19",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7 (before)",
+    "build": "1.20",
+    "side": "removed"
+   }
+  ]
+ },
+ "Big Pretty Bow": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Cherry Choco": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|3}}x ({{Chancedisplay|0.25}})"
+   }
+  ]
+ },
+ "Choco Box": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ],
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.06",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.09",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "Dairy Dunk": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Lemony Choco": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|3}}x ({{Chancedisplay|0.25}})"
+   }
+  ]
+ },
+ "Lovely Top Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Milk Choco": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|2}}x ({{Chancedisplay|0.25}})"
+   }
+  ]
+ },
+ "Minto Choco": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "removed",
+    "before": "{{Numdisplay|2}}x ({{Chancedisplay|0.25}})"
+   }
+  ]
+ },
+ "Polkadot Beanie": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "loveEvent2",
+    "build": "1.06",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Giant Rose": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "Giant Violet": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "3rd Anniversary IdleOn Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ]
+ },
+ "Strawbiggy": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5",
+    "build": "1.06",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5 (before)",
+    "build": "1.09",
+    "side": "removed"
+   }
+  ],
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.20c",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Pirate Anchor": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b11",
+    "build": "1.08",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Red Mushroom Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "mushR",
+    "build": "1.08",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.1}})"
+   }
+  ]
+ },
+ "Glublin Mask": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent1",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Green Beanie": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent1",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Leprechaun Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent1",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Lucky Ducky Brim": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent1",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Emerald Nametag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent2",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0336}})"
+   }
+  ]
+ },
+ "Event Point": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent2",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Pot of Gold Nametag": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent2",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.01804}})"
+   }
+  ]
+ },
+ "Statue Coupon": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "luckEvent2",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Edible Coin": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.13",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   }
+  ],
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.09",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.10",
+    "side": "removed"
+   }
+  ]
+ },
+ "Lucky Candle": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.09",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.19",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.20c",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Aethermoon Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.09",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.10",
+    "side": "removed"
+   }
+  ]
+ },
+ "Spring Flowers Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.09",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.10",
+    "side": "removed"
+   }
+  ]
+ },
+ "Blonde Hairpiece": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Corgi Topper": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Husky Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Native Headdress": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Starry Hairpins": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "anni5Event1",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Anniversary Box": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.13",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   },
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.19",
+    "side": "removed",
+    "before": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Blinding Lantern": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.14",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.14",
+    "side": "new",
+    "after": "{{Numdisplay|56}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.14",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.14",
+    "side": "new",
+    "after": "{{Numdisplay|95}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4",
+    "build": "1.18",
+    "side": "changed",
+    "before": "{{Numdisplay|95}}x {{ItemDisplay|PremiumGem}}",
+    "after": "{{Numdisplay|1}}x {{ItemDisplay|PremiumGem}}"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.18",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.18",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.18",
+    "side": "removed"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/4 (before)",
+    "build": "1.19",
+    "side": "removed"
+   }
+  ]
+ },
+ "Pirate Ship Figurine": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b12",
+    "build": "1.15",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000001}})"
+   }
+  ]
+ },
+ "Crystal Glunko Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "caveD",
+    "build": "1.18",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.05}})"
+   }
+  ]
+ },
+ "Pet Bonus Token": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.19",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Buried Treasure Chest": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.19",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.20",
+    "side": "removed"
+   }
+  ]
+ },
+ "Summer Shovel Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.19",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.20",
+    "side": "removed"
+   }
+  ]
+ },
+ "Summer Cooler": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3",
+    "build": "1.19",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/3 (before)",
+    "build": "1.20",
+    "side": "removed"
+   }
+  ]
+ },
+ "Verminous Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "fm_rat",
+    "build": "1.20",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Legion Commander Bicorne": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1",
+    "build": "1.20",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/1 (before)",
+    "build": "1.22",
+    "side": "removed"
+   }
+  ]
+ },
+ "Aegean Coral": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b9",
+    "build": "1.20c",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000002}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b9",
+    "build": "1.23",
+    "side": "changed",
+    "before": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000002}})",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000001}})"
+   }
+  ]
+ },
+ "Fudd Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "cropfallEvent1",
+    "build": "1.20c",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Virtuoso Recipe": {
+  "Account/Merit Shops": [
+   {
+    "repo": "TaskShopUpgradeRepo",
+    "key": "6:5",
+    "build": "1.21",
+    "side": "new",
+    "after": "{{Numdisplay|2}}x Merit"
+   }
+  ]
+ },
+ "Relic Chain": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.22",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.23",
+    "side": "removed"
+   }
+  ]
+ },
+ "Gilded Coral": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "w7b10",
+    "build": "1.23",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000004}})"
+   },
+   {
+    "repo": "EnemyRepo",
+    "key": "w7c3",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000004}})"
+   }
+  ]
+ },
+ "Burned Tunnel Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Spelunking6",
+    "build": "1.23",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000002}})"
+   }
+  ]
+ },
+ "Chapter Seven 'Burning Crusade'": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "SpelunkingCard6",
+    "build": "1.23",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|1}})"
+   }
+  ]
+ },
+ "Timeless Nametag": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/2 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Tundra Killer Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/5 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Nebula Killer Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/6 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Magma Killer Ring": {
+  "Account/Gem Shop": [
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7",
+    "build": "1.23",
+    "side": "new"
+   },
+   {
+    "repo": "GemShopItemRepo",
+    "key": "Usables/Limited Specials/7 (before)",
+    "build": "1.24",
+    "side": "removed"
+   }
+  ]
+ },
+ "Halloween Pumpkin": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0005}})"
+   }
+  ]
+ },
+ "Stiltmole Mask": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Witch Hat": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "fallEvent2",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.001}})"
+   }
+  ]
+ },
+ "Halloween Treat": {
+  "Events/Events": [
+   {
+    "repo": "EventBoxDropRepo",
+    "key": "drop",
+    "build": "1.24",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x"
+   }
+  ]
+ },
+ "Sparkie Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore1",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Flintil Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore2",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Lunarite Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore3",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Celestium Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore4",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Faberge Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore5",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Vampirium Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore6",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Glausse Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore7",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Evermere Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore8",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Molt Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore9",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Bauble Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore10",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Gemerald Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore11",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Topazium Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore12",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Quartz Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore13",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Behemoure Bar": {
+  "World 1/Forge": [
+   {
+    "repo": "ForgeOreRepo",
+    "key": "Ore14",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Sparkie Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore1",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000001}})"
+   }
+  ]
+ },
+ "Flintil Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore2",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000006}})"
+   }
+  ]
+ },
+ "Lunarite Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore3",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000004}})"
+   }
+  ]
+ },
+ "Celestium Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore4",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000002}})"
+   }
+  ]
+ },
+ "Faberge Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore5",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000001}})"
+   }
+  ]
+ },
+ "Vampirium Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore6",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000005}})"
+   }
+  ]
+ },
+ "Glausse Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore7",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000002}})"
+   }
+  ]
+ },
+ "Evermere Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore8",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000000008}})"
+   }
+  ]
+ },
+ "Molt Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore9",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000000005}})"
+   }
+  ]
+ },
+ "Bauble Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore10",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.0000000001}})"
+   }
+  ]
+ },
+ "Gemerald Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore11",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000000002}})"
+   }
+  ]
+ },
+ "Topazium Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore12",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.00000000001}})"
+   }
+  ]
+ },
+ "Quartz Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore13",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000000007}})"
+   }
+  ]
+ },
+ "Behemoure Ore Card": {
+  "Enemies/Enemies": [
+   {
+    "repo": "EnemyRepo",
+    "key": "Ore14",
+    "build": "1.26",
+    "side": "new",
+    "after": "{{Numdisplay|1}}x ({{Chancedisplay|0.000000000003}})"
+   }
+  ]
+ },
+ "Sparkie Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore1",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Flintil Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore2",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Lunarite Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore3",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Celestium Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore4",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Faberge Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore5",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Vampirium Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore6",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Glausse Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore7",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Evermere Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore8",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Molt Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore9",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Bauble Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore10",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Gemerald Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore11",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Topazium Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore12",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Quartz Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore13",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ },
+ "Behemoure Ore": {
+  "General/Skills": [
+   {
+    "repo": "SkillingNodeRepo",
+    "key": "Ore14",
+    "build": "1.26",
+    "side": "new",
+    "after": ""
+   }
+  ]
+ }
+}

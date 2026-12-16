@@ -1,0 +1,411 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "plushies": {
+   "key": "plushie",
+   "rows": [
+    {
+     "plushie": 0,
+     "name": "Mushie",
+     "rarity": 3
+    },
+    {
+     "plushie": 1,
+     "name": "Shroom",
+     "rarity": 2
+    },
+    {
+     "plushie": 2,
+     "name": "Coco",
+     "rarity": 2
+    },
+    {
+     "plushie": 3,
+     "name": "Mashed",
+     "rarity": 1
+    },
+    {
+     "plushie": 4,
+     "name": "Moonmoon",
+     "rarity": 0
+    }
+   ],
+   "constant": {
+    "set": 0
+   },
+   "fields": [
+    "name",
+    "plushie",
+    "rarity",
+    "set"
+   ]
+  },
+  "values": {
+   "key": "key",
+   "values": {
+    "sets": {
+     "0": {
+      "topPlushie": "Plushie4",
+      "nametag": "Evermine Nametag",
+      "cape": "Haven Pickaxe",
+      "hat": "Diggy Diggy Hat",
+      "plushie3": "Plushie3",
+      "plushie2": "Plushie2",
+      "plushie1": "Plushie1",
+      "plushie0": "Plushie0",
+      "misc": "Misc",
+      "bonus0": {
+       "stat": "Mining Efficiency",
+       "kind": "pct"
+      },
+      "bonus1": {
+       "stat": "Mining EXP Gain",
+       "kind": "multi"
+      },
+      "bonus2": {
+       "stat": "Ore Carry Cap",
+       "kind": "base"
+      },
+      "bonus3": {
+       "stat": "Mining AFK Rate",
+       "kind": "pct"
+      },
+      "colourStep0": 1000,
+      "colourStep1": 500,
+      "colourStep2": 100,
+      "colourStep3": 25
+     },
+     "1": {
+      "topPlushie": "Plushie4",
+      "nametag": "Lovely Day Nametag",
+      "cape": "Phoenix Wings",
+      "hat": "Warlock Hat",
+      "plushie3": "Plushie3",
+      "plushie2": "Plushie2",
+      "plushie1": "Plushie1",
+      "plushie0": "Plushie0",
+      "misc": "Misc",
+      "bonus0": {
+       "stat": "Choppin Efficiency",
+       "kind": "pct"
+      },
+      "bonus1": {
+       "stat": "Choppin EXP Gain",
+       "kind": "multi"
+      },
+      "bonus2": {
+       "stat": "Log Carry Capacity",
+       "kind": "base"
+      },
+      "bonus3": {
+       "stat": "AFK Gains Rate",
+       "kind": "pct"
+      },
+      "colourStep0": 1000,
+      "colourStep1": 500,
+      "colourStep2": 100,
+      "colourStep3": 10
+     }
+    },
+    "rewards": {
+     "0": [
+      {
+       "slot": 0,
+       "chance": 0.03
+      },
+      {
+       "slot": 1,
+       "chance": 0.02
+      },
+      {
+       "slot": 2,
+       "chance": 0.01
+      },
+      {
+       "slot": 3,
+       "chance": 0.01
+      },
+      {
+       "slot": 4,
+       "chance": 0.07
+      },
+      {
+       "slot": 5,
+       "chance": 0.09
+      },
+      {
+       "slot": 6,
+       "chance": 0.09
+      },
+      {
+       "slot": 7,
+       "chance": 0.13
+      },
+      {
+       "slot": 8,
+       "chance": 0.55
+      }
+     ],
+     "1": [
+      {
+       "slot": 0,
+       "chance": 0.03
+      },
+      {
+       "slot": 1,
+       "chance": 0.02
+      },
+      {
+       "slot": 2,
+       "chance": 0.01
+      },
+      {
+       "slot": 3,
+       "chance": 0.01
+      },
+      {
+       "slot": 4,
+       "chance": 0.07
+      },
+      {
+       "slot": 5,
+       "chance": 0.09
+      },
+      {
+       "slot": 6,
+       "chance": 0.09
+      },
+      {
+       "slot": 7,
+       "chance": 0.13
+      },
+      {
+       "slot": 8,
+       "chance": 0.55
+      }
+     ]
+    },
+    "boxes": {
+     "0": {
+      "quantity": 1
+     },
+     "1": {
+      "quantity": 5
+     }
+    },
+    "plushieLevels": {
+     "0": [
+      {
+       "level": 0,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 0,
+        "amount": 200
+       },
+       "copies": 1
+      },
+      {
+       "level": 1,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 0,
+        "amount": 500
+       },
+       "copies": 2
+      },
+      {
+       "level": 2,
+       "bonus": {
+        "text": "+{ $ (Daily)",
+        "bonus": 0,
+        "amount": 100
+       },
+       "copies": 3
+      }
+     ],
+     "1": [
+      {
+       "level": 0,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 1,
+        "amount": 100
+       },
+       "copies": 1
+      },
+      {
+       "level": 1,
+       "bonus": {
+        "text": "+{ $ (Daily)",
+        "bonus": 1,
+        "amount": 25
+       },
+       "copies": 2
+      },
+      {
+       "level": 2,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 1,
+        "amount": 500
+       },
+       "copies": 3
+      }
+     ],
+     "2": [
+      {
+       "level": 0,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 2,
+        "amount": 100
+       },
+       "copies": 1
+      },
+      {
+       "level": 1,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 2,
+        "amount": 1000
+       },
+       "copies": 2
+      },
+      {
+       "level": 2,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 2,
+        "amount": 3000
+       },
+       "copies": 3
+      }
+     ],
+     "3": [
+      {
+       "level": 0,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 3,
+        "amount": 25
+       },
+       "copies": 1
+      },
+      {
+       "level": 1,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 3,
+        "amount": 100
+       },
+       "copies": 2
+      },
+      {
+       "level": 2,
+       "bonus": {
+        "text": "+{ $ (Daily)",
+        "bonus": 3,
+        "amount": 10
+       },
+       "copies": 3
+      }
+     ],
+     "4": [
+      {
+       "level": 0,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 1,
+        "amount": 300
+       },
+       "copies": 1
+      },
+      {
+       "level": 1,
+       "bonus": {
+        "text": "+{ $",
+        "bonus": 0,
+        "amount": 5000
+       },
+       "copies": 2
+      },
+      {
+       "level": 2,
+       "bonus": {
+        "text": "All Mining Plushies give 2x Daily Bonus"
+       },
+       "copies": 3
+      }
+     ]
+    },
+    "codes": {
+     "0": {
+      "code": "DOGGIEFTW",
+      "reward": "10 Event PTS & 5 Arcade Cosmic Balls & 2 Arcade Omega Balls"
+     },
+     "1": {
+      "code": "DIGDUGWOW",
+      "reward": "5 Mining Gifts"
+     },
+     "2": {
+      "code": "IREADGOOD",
+      "reward": "5 Mining Gifts"
+     },
+     "3": {
+      "code": "GRIFFYBIT",
+      "reward": "5 Mining Gifts & 300 Gems & 10 Event PTS"
+     },
+     "4": {
+      "code": "QPZRYUIOG",
+      "reward": "Hey code digger lets keep these codes between us aight homie"
+     }
+    },
+    "calendar": [
+     {
+      "scale": 43758.5453,
+      "frequency": 12.9898,
+      "dayStart": 28800,
+      "dayLength": 86400,
+      "weekLength": 7,
+      "weekShift": 4,
+      "mostType": 1,
+      "skillShift": 1723
+     }
+    ],
+    "setsOpen": [
+     {
+      "fact": "daily_gift_rules",
+      "rule": "SetsAvailable",
+      "row": "SetsAvailable",
+      "value": 1
+     }
+    ],
+    "topLevel": [
+     {
+      "fact": "daily_gift_rules",
+      "rule": "PlushieLvMax",
+      "row": "PlushieLvMax",
+      "value": 2
+     }
+    ],
+    "misc": [
+     {
+      "chance": 0.5,
+      "first": "Gem",
+      "firstLeast": 10,
+      "firstMost": 5000,
+      "second": "Arcade Ball",
+      "secondLeast": 1,
+      "secondMost": 1000
+     }
+    ]
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

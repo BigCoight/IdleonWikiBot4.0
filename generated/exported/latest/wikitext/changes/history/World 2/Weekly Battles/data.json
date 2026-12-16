@@ -1,0 +1,69 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 2",
+ "system": "Weekly Battles",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Boss Shop",
+     "changed": [
+      {
+       "name": "Gold Pocketwatch",
+       "key": "Gold Pocketwatch",
+       "picture": "Gold Pocketwatch.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Boss Shop",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBossShopRepo"
+    }
+   ],
+   "size": 1625
+  },
+  {
+   "build": "1.12",
+   "old": "1.11a",
+   "tables": [
+    {
+     "name": "Boss Shop",
+     "changed": [
+      {
+       "name": "Gold Pocketwatch",
+       "key": "Gold Pocketwatch",
+       "picture": "Gold Pocketwatch.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|30}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Boss Shop",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBossShopRepo"
+    }
+   ],
+   "size": 1625
+  }
+ ]
+}

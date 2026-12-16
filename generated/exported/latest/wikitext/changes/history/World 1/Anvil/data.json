@@ -1,0 +1,2557 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 1",
+ "system": "Anvil",
+ "builds": [
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Recipe",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Prehistoric Netting}}",
+       "key": "CatchingNet13",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Wrangler of the Qoxzul",
+         "after": "Prehistoric Netting"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Skull}}",
+       "key": "WorshipSkull12",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Crystal Skull of Esquire Vnoze",
+         "after": "Prehistoric Skull"
+        }
+       ]
+      }
+     ],
+     "table": "Anvil Recipe",
+     "place": [
+      "World 1",
+      "Anvil"
+     ],
+     "repository": "AnvilRecipeRepo"
+    }
+   ],
+   "size": 2435
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Recipe",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Torn Jeans}}",
+       "key": "EquipmentPants1",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Thread}}",
+           "before": "10x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Flip Flops}}",
+       "key": "EquipmentShoes9",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Grass Leaf}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Thread}}",
+           "after": "10x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Pickaxe}}",
+       "key": "EquipmentTools2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "before": "10x",
+           "after": "8x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Chopper}}",
+       "key": "EquipmentToolsHatchet3",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Thread}}",
+           "before": "5x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Leather Cap}}",
+       "key": "EquipmentHats15",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Frog Leg}}",
+           "before": "30x",
+           "after": "20x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cramped Material Pouch}}",
+       "key": "MaxCapBagM2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Trusty Nails}}",
+           "before": "80x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Thread}}",
+           "after": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Platelegs}}",
+       "key": "EquipmentPants2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "before": "30x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "before": "150x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Oak Logs}}",
+           "after": "150x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Boots}}",
+       "key": "EquipmentShoes1",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "75x",
+           "after": "30x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Top Hat}}",
+       "key": "EquipmentHats16",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Oak Logs}}",
+           "before": "150x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "after": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Steel Axe}}",
+       "key": "TestObj7",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Boring Brick}}",
+           "before": "125x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Trusty Nails}}",
+           "after": "125x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Iron Pickaxe}}",
+       "key": "EquipmentTools3",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Ore}}",
+           "after": "100x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Carrot Cube}}",
+           "before": "150x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Iron Hatchet}}",
+       "key": "EquipmentToolsHatchet1",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Boring Brick}}",
+           "before": "100x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Iron Helmet}}",
+       "key": "EquipmentHats18",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "40x",
+           "after": "20x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Glublin Ear}}",
+           "before": "300x",
+           "after": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Iron Platebody}}",
+       "key": "EquipmentShirts12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "50x",
+           "after": "25x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Jungle Logs}}",
+           "before": "600x",
+           "after": "60x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Iron Platelegs}}",
+       "key": "EquipmentPants3",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "70x",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Boring Brick}}",
+           "before": "225x",
+           "after": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Anvil Tab 2}}",
+       "key": "EquipmentSmithingTabs2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Chain Link}}",
+           "before": "200x",
+           "after": "100x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Jungle Logs}}",
+           "before": "400x",
+           "after": "100x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Bullfrog Horn}}",
+           "before": "250x",
+           "after": "100x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Anvil Recipe",
+     "place": [
+      "World 1",
+      "Anvil"
+     ],
+     "repository": "AnvilRecipeRepo"
+    }
+   ],
+   "size": 22095
+  },
+  {
+   "build": "1.03",
+   "old": "1.02",
+   "tables": [
+    {
+     "name": "Recipe",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Prehistoric Pickaxe}}",
+       "key": "EquipmentTools16",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Prehistoric Pixckaxe",
+         "after": "Prehistoric Pickaxe"
+        }
+       ]
+      }
+     ],
+     "table": "Anvil Recipe",
+     "place": [
+      "World 1",
+      "Anvil"
+     ],
+     "repository": "AnvilRecipeRepo"
+    }
+   ],
+   "size": 1515
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Recipe",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Wooden Spear}}",
+       "key": "TestObj1",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bean Slices}}",
+           "after": "1x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Wooden Bow}}",
+       "key": "EquipmentBows1",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Frog Leg}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bean Slices}}",
+           "after": "1x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Gnarled Wand}}",
+       "key": "EquipmentWands1",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bean Slices}}",
+           "before": "10x",
+           "after": "1x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|The Stingers}}",
+       "key": "EquipmentPunching2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "20x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "20x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cramped Food Pouch}}",
+       "key": "MaxCapBag8",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "10x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Helmet}}",
+       "key": "EquipmentHats17",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "20x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "20x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Platebody}}",
+       "key": "EquipmentShirts11",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "25x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "25x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Platelegs}}",
+       "key": "EquipmentPants2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "30x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "30x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Birch Longbow}}",
+       "key": "EquipmentBows3",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "before": "250x",
+           "after": "100x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Quarterstaff}}",
+       "key": "EquipmentWands2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "100x",
+           "after": "30x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Copper Band}}",
+       "key": "EquipmentRings2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "300x",
+           "after": "100x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Studded Hide}}",
+       "key": "EquipmentShirts5",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Megalodon Tooth}}",
+           "before": "4000x",
+           "after": "2000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Feral Leathering}}",
+       "key": "EquipmentShirts23",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Stick}}",
+           "before": "3000x",
+           "after": "2000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Skullfish Pendant}}",
+       "key": "EquipmentPendant27",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Distilled Water}}",
+           "before": "60x",
+           "after": "30x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Luckier Lad}}",
+       "key": "Trophy20",
+       "fields": [
+        {
+         "label": "Level req to craft",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Exp given",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Souped Lab Ring}}",
+       "key": "EquipmentRings30",
+       "fields": [
+        {
+         "label": "Level req to craft",
+         "before": "{{Numdisplay|60}}",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Craft number",
+         "before": "{{Numdisplay|57}}",
+         "after": "{{Numdisplay|51}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crown of the Gods}}",
+       "key": "EquipmentHats106",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Godshard Bar}}",
+           "before": "150000x",
+           "after": "50000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Robe of the Gods}}",
+       "key": "EquipmentShirts38",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Godshard Bar}}",
+           "before": "120000x",
+           "after": "40000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Tatters of the Gods}}",
+       "key": "EquipmentPants30",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Godshard Bar}}",
+           "before": "100000x",
+           "after": "30000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Drip of the Gods}}",
+       "key": "EquipmentShoes38",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Godshard Bar}}",
+           "before": "100000x",
+           "after": "30000x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Anvil Tab 7}}",
+       "key": "EquipmentSmithingTabs7",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Godshard Bar}}",
+           "after": "100000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Effervescent Logs}}",
+           "after": "25000000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Firefly}}",
+           "after": "25000000x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Emperor Ribbon}}",
+           "after": "50x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Emperor Kabuto}}",
+       "key": "EquipmentHats119",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Emperor Ribbon}}",
+           "before": "50x",
+           "after": "40x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Emperor Sokutai Ho}}",
+       "key": "EquipmentShirts39",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Emperor Ribbon}}",
+           "before": "30x",
+           "after": "25x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Charred Pendant}}",
+       "key": "EquipmentPendant34",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Cedar Pendant}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "after": "25x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|71}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Rare drop from Baby Boas"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Cauldrunners}}",
+       "key": "EquipmentShoes14",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Goo Galoshes}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Coconotnotto}}",
+           "after": "1000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "after": "500x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|16000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Rare drop from Sandcastles in World 2"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mining Overalls}}",
+       "key": "EquipmentShirts40",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Orange Tee}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Gold Ore}}",
+           "after": "2000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Nuget Cake}}",
+           "after": "1x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Rare drop from Gold Ore"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Butterfly Pendant}}",
+       "key": "EquipmentPendant36",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Butterfly}}",
+           "after": "600x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Distilled Water}}",
+           "after": "20x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1200}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Rare drop from Butterfly Bug Catching"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Starstrut Ring}}",
+       "key": "EquipmentRings38",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bejeweled Ring}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Wakka Cherry}}",
+           "after": "1500x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Fruitfly}}",
+           "after": "300x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Distilled Water}}",
+           "after": "40x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Rare drop from Tysons deep in World 2"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|2 HR Time Candy}}",
+       "key": "Timecandy2",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|1 HR Time Candy}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found in the 'Unlocks' Tab in Tasks"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|4 HR Time Candy}}",
+       "key": "Timecandy3",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|2 HR Time Candy}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found in the 'Unlocks' Tab in Tasks"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|12 HR Time Candy}}",
+       "key": "Timecandy4",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|4 HR Time Candy}}",
+           "after": "3x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|59}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found in the 'Unlocks' Tab in Tasks"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|24 HR Time Candy}}",
+       "key": "Timecandy5",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|12 HR Time Candy}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found in the 'Unlocks' Tab in Tasks"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bramble of the Emperor}}",
+       "key": "EquipmentPendant35",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Persephones Bouquet}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Spiritlord Horn Chain}}",
+           "after": "1x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Royal Fabric}}",
+           "after": "10000000x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Dark Lantern}}",
+           "after": "50x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found in the 'Unlocks' Tab in Tasks"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Battlehair}}",
+       "key": "EquipmentHats123",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Emperor Kabuto}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Prehistrium Bar}}",
+           "after": "150000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|81}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Equinox Broadbass monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Parka}}",
+       "key": "EquipmentShirts41",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Emperor Sokutai Ho}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Litterbug}}",
+           "after": "2000000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Prehistrium Bar}}",
+           "after": "100000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|82}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Litterfish monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Pantaloons}}",
+       "key": "EquipmentPants32",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Emperor Zubon}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Seaweed Logs}}",
+           "after": "5000000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Prehistrium Bar}}",
+           "after": "100000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Balloonfish monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Bracers}}",
+       "key": "EquipmentShoes41",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Emperor Geta}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Chapter One 'The Fear Within'}}",
+           "after": "100000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Prehistrium Bar}}",
+           "after": "100000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Coralcave Crab monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Talon of the Hawk}}",
+       "key": "EquipmentPunching12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Mittens of the Gods}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Guardian Mace}}",
+           "after": "500000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Coralcave Guardian monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Sabertoothed Gorehacker}}",
+       "key": "EquipmentSword10",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Massive Godbreaker}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "2000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Earl Tail}}",
+           "after": "100000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Doodlefish monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Raptor Shardslinger}}",
+       "key": "EquipmentBows15",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Doublestring Godshooter}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "2000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Cracked Shell}}",
+           "after": "100000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Eamsy Earl Spirit monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Beastly Orblauncher}}",
+       "key": "EquipmentWands14",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Magnifique Godcaster}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "2000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Scaled Fragment}}",
+           "after": "100000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Unlock hint",
+         "after": "Found from Shellslug monster rare drop"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Pixckaxe}}",
+       "key": "EquipmentTools16",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Destroyer of the Mollo Gomme}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Prehistrium Bar}}",
+           "after": "50000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Mining Pouch}}",
+       "key": "MaxCapBagMi12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Prehistrium Ore}}",
+           "after": "50000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|82}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Choppah}}",
+       "key": "EquipmentToolsHatchet13",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Annihilator of the Yggdrasil}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Seaweed Logs}}",
+           "after": "3000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Chopping Pouch}}",
+       "key": "MaxCapBagT12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Seaweed Logs}}",
+           "after": "50000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Rod}}",
+       "key": "FishingRod13",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Angler of the Iliunne}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Caulifish}}",
+           "after": "100000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Fish Pouch}}",
+       "key": "MaxCapBagFi12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Jumbo Shrimp}}",
+           "after": "50000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Wrangler of the Qoxzul}}",
+       "key": "CatchingNet13",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Wrangler of the Qoxzul}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Litterbug}}",
+           "after": "20000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Bug Pouch}}",
+       "key": "MaxCapBagB12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Litterbug}}",
+           "after": "50000000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Prehistoric Traps}}",
+       "key": "TrapBoxSet11",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Containment of the Zrgyios}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Voodofish}}",
+           "after": "1000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Purple Salt}}",
+           "after": "10000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Critta Pouch}}",
+       "key": "MaxCapBagTr11",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Tuttle}}",
+           "after": "1500000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Purple Salt}}",
+           "after": "10000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crystal Skull of Esquire Vnoze}}",
+       "key": "WorshipSkull12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Crystal Skull of Esquire Vnoze}}",
+           "after": "1x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "50000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Nullo Salt}}",
+           "after": "5000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Soul Pouch}}",
+       "key": "MaxCapBagS11",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Deepsea Soul}}",
+           "after": "100000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Nullo Salt}}",
+           "after": "5000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Food Pouch}}",
+       "key": "MaxCapBagF12",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Sugar Cookie}}",
+           "after": "2000000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Golden Saltwater Taffy}}",
+           "after": "5000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Enormous Matty Pouch}}",
+       "key": "MaxCapBagM13",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Crabclaw}}",
+           "after": "1000000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Demonflesh}}",
+           "after": "200000x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Clammy Chunk}}",
+           "after": "1000x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Exp given",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Craft number",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "{{ItemDisplay|Not Yet}}",
+       "key": "FillerMaterial",
+       "fields": [
+        {
+         "label": "Components",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "before": "1x"
+          }
+         ]
+        },
+        {
+         "label": "Level req to craft",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp given",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Craft number",
+         "before": "{{Numdisplay|71}}"
+        },
+        {
+         "label": "Tab",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock hint",
+         "before": "Not Available yet"
+        }
+       ]
+      }
+     ],
+     "table": "Anvil Recipe",
+     "place": [
+      "World 1",
+      "Anvil"
+     ],
+     "repository": "AnvilRecipeRepo"
+    },
+    {
+     "name": "Recipe Source",
+     "new": [
+      {
+       "name": "6:0",
+       "key": "6:0",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:1",
+       "key": "6:1",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "6:2",
+       "key": "6:2",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "6:3",
+       "key": "6:3",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "6:4",
+       "key": "6:4",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "6:5",
+       "key": "6:5",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "6:6",
+       "key": "6:6",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "6:7",
+       "key": "6:7",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "6:8",
+       "key": "6:8",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "6:9",
+       "key": "6:9",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "6:10",
+       "key": "6:10",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "6:11",
+       "key": "6:11",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      },
+      {
+       "name": "6:12",
+       "key": "6:12",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      },
+      {
+       "name": "6:13",
+       "key": "6:13",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|13}}"
+        }
+       ]
+      },
+      {
+       "name": "6:14",
+       "key": "6:14",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|14}}"
+        }
+       ]
+      },
+      {
+       "name": "6:15",
+       "key": "6:15",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "6:16",
+       "key": "6:16",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|16}}"
+        }
+       ]
+      },
+      {
+       "name": "6:17",
+       "key": "6:17",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|17}}"
+        }
+       ]
+      },
+      {
+       "name": "6:18",
+       "key": "6:18",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "6:19",
+       "key": "6:19",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|19}}"
+        }
+       ]
+      },
+      {
+       "name": "6:20",
+       "key": "6:20",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "6:21",
+       "key": "6:21",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|21}}"
+        }
+       ]
+      },
+      {
+       "name": "6:22",
+       "key": "6:22",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|22}}"
+        }
+       ]
+      },
+      {
+       "name": "6:23",
+       "key": "6:23",
+       "fields": [
+        {
+         "label": "Tab",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Recipe",
+         "after": "{{Numdisplay|23}}"
+        }
+       ]
+      }
+     ],
+     "table": "Anvil Recipe Source",
+     "place": [
+      "World 1",
+      "Anvil"
+     ],
+     "repository": "AnvilRecipeSourceRepo"
+    }
+   ],
+   "size": 139210
+  }
+ ]
+}

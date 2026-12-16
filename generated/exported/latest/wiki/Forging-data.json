@@ -1,0 +1,320 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "cards": {
+   "key": "tab",
+   "values": {
+    "moreThanBars": 3,
+    "fewestBars": 4,
+    "exponent": 0.6,
+    "perLevel": 2,
+    "maxLevel": 60,
+    "maxBonus": 120
+   },
+   "rows": [
+    {
+     "tab": 1,
+     "slots": "1&ndash;4",
+     "card": "Fire Forge Card",
+     "roll": 100
+    },
+    {
+     "tab": 2,
+     "slots": "5&ndash;8",
+     "card": "Cinder Forge Card",
+     "roll": 400
+    },
+    {
+     "tab": 3,
+     "slots": "9&ndash;12",
+     "card": "Cinder Forge Card",
+     "roll": 100000
+    },
+    {
+     "tab": 4,
+     "slots": "13&ndash;16",
+     "card": "Cinder Forge Card",
+     "roll": 100000
+    }
+   ],
+   "fields": [
+    "card",
+    "roll",
+    "slots",
+    "tab"
+   ]
+  },
+  "multipliers": {
+   "key": "levels",
+   "rows": [
+    {
+     "levels": "0",
+     "multiplier": "1"
+    },
+    {
+     "levels": "1&ndash;50",
+     "multiplier": "2"
+    },
+    {
+     "levels": "51&ndash;60",
+     "multiplier": "3"
+    }
+   ],
+   "fields": [
+    "levels",
+    "multiplier"
+   ]
+  },
+  "chances": {
+   "key": "key",
+   "values": {
+    "r_heads": [
+     "0",
+     "1",
+     "2",
+     "3",
+     "4",
+     "5"
+    ],
+    "head_rows": [
+     "! rowspan=\"2\" | Bars taken\n! colspan=\"2\" | Tab 1\n! colspan=\"2\" | Tab 2\n! colspan=\"2\" | Tabs 3&ndash;4",
+     "! &times;{{Numdisplay|1}}\n! &times;{{Numdisplay|3}}\n! &times;{{Numdisplay|1}}\n! &times;{{Numdisplay|3}}\n! &times;{{Numdisplay|1}}\n! &times;{{Numdisplay|3}}"
+    ]
+   },
+   "rows": [
+    {
+     "key": "4",
+     "row_kind": "example",
+     "bars_text": "4",
+     "cells": [
+      {
+       "kind": "chance",
+       "text": "0.02",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.06",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.005",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.015",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.00002",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.00006",
+       "bars": null
+      }
+     ]
+    },
+    {
+     "key": "100",
+     "row_kind": "example",
+     "bars_text": "100",
+     "cells": [
+      {
+       "kind": "chance",
+       "text": "0.15",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.47",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.0375",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.1175",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.00015",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.00047",
+       "bars": null
+      }
+     ]
+    },
+    {
+     "key": "1000",
+     "row_kind": "example",
+     "bars_text": "1000",
+     "cells": [
+      {
+       "kind": "chance",
+       "text": "0.63",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.1575",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.4725",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.00063",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.00189",
+       "bars": null
+      }
+     ]
+    },
+    {
+     "key": "1000000",
+     "row_kind": "example",
+     "bars_text": "1000000",
+     "cells": [
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.03981",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.11943",
+       "bars": null
+      }
+     ]
+    },
+    {
+     "key": "100000000",
+     "row_kind": "example",
+     "bars_text": "100000000",
+     "cells": [
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      },
+      {
+       "kind": "chance",
+       "text": "0.63095",
+       "bars": null
+      },
+      {
+       "kind": "certain",
+       "text": "Certain",
+       "bars": null
+      }
+     ]
+    },
+    {
+     "key": "certain",
+     "row_kind": "certain",
+     "bars_text": "Certain from",
+     "cells": [
+      {
+       "kind": "bars",
+       "text": null,
+       "bars": 2155
+      },
+      {
+       "kind": "bars",
+       "text": null,
+       "bars": 346
+      },
+      {
+       "kind": "bars",
+       "text": null,
+       "bars": 21716
+      },
+      {
+       "kind": "bars",
+       "text": null,
+       "bars": 3480
+      },
+      {
+       "kind": "bars",
+       "text": null,
+       "bars": 215443470
+      },
+      {
+       "kind": "bars",
+       "text": null,
+       "bars": 34524806
+      }
+     ]
+    }
+   ],
+   "fields": [
+    "bars_text",
+    "cells",
+    "key",
+    "row_kind"
+   ]
+  }
+ }
+}

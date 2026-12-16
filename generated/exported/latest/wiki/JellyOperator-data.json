@@ -1,0 +1,2059 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "upgrades": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Jelly Operator Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Amoeba Cell Cultivation",
+     "order": 1,
+     "row": 0,
+     "max_level": 1,
+     "effect": "Unlock the Amoeba Cell! Drag it from the Petri Dish onto any Jelly Slot, and it'll automatically attack during the Operation! @ Its passive effect of +10% Cell DMG affects all cells!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Amoeba]] cell.",
+     "researchLevel": 15,
+     "firstCost": "0",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "0",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Plasmid Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Mitochondria Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Plasmid Cell Cultivation, Ribosome Cell Cultivation, Organelle Cell Cultivation, Immunoid Cell Cultivation, Virus Cell Cultivation, Mitochondria Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg0.png"
+    },
+    {
+     "name": "Bloodcell Coagulation",
+     "order": 2,
+     "row": 23,
+     "max_level": null,
+     "effect": "You now get +$ Bloodcells every 1 DMG dealt! @ This is currency, spend them on upgrades! @ This upgrade gives +{% Bloodcell Gain.",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollarCurve": null,
+     "dollarNote": "The game shows the operation's currency multiplier here.",
+     "offers": null,
+     "researchLevel": 17,
+     "firstCost": "13.71",
+     "cost_formula": "13.714285714285714 * pow(1.1, L)",
+     "growth": 1.1,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg23.png"
+    },
+    {
+     "name": "Operational Bonuses",
+     "order": 3,
+     "row": 39,
+     "max_level": 1,
+     "effect": "Each successful operation gives a new IdleOn bonus for the REST of the game! Check them out in the BONUS tap, top right corner.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 19,
+     "firstCost": "25.71",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "25.71",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg39.png"
+    },
+    {
+     "name": "Plasmid Cell Cultivation",
+     "order": 4,
+     "row": 1,
+     "max_level": 1,
+     "effect": "Unlock the Plasmid Cell! It's bigger than the Amoeba, but has better stats and a different Passive Effect, which boosts all Cell SPD by +15%",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Plasmid]] cell.",
+     "researchLevel": 21,
+     "firstCost": "85.71",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "85.71",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Mitochondria Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Ribosome Cell Cultivation, Organelle Cell Cultivation, Immunoid Cell Cultivation, Virus Cell Cultivation, Mitochondria Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg1.png"
+    },
+    {
+     "name": "Cell Destruction I",
+     "order": 5,
+     "row": 18,
+     "max_level": null,
+     "effect": "Boost the damage of all Cells by +{% during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 23,
+     "firstCost": "66",
+     "cost_formula": "66 * pow(1.15, L)",
+     "growth": 1.15,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg18.png"
+    },
+    {
+     "name": "Slot Unlocking",
+     "order": 6,
+     "row": 9,
+     "max_level": 1,
+     "effect": "You can now unlock more slots to place Cells in! ",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": "The game shows the slots the operation has left to buy here.",
+     "offers": null,
+     "researchLevel": 25,
+     "firstCost": "141",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "141",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg9.png"
+    },
+    {
+     "name": "Another Unlock",
+     "order": 7,
+     "row": 8,
+     "max_level": 25,
+     "effect": "Gives you +1 more 'slot unlocks' to use!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 27,
+     "firstCost": "2106",
+     "cost_formula": "2106 * pow(11.5, L)",
+     "growth": 11.5,
+     "costToMax": "66026013540263864970667160307",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg8.png"
+    },
+    {
+     "name": "Bloodletting I",
+     "order": 8,
+     "row": 24,
+     "max_level": null,
+     "effect": "Earn +{% more Bloodcells during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 29,
+     "firstCost": "649",
+     "cost_formula": "648.9066666666666 * pow(1.15, L)",
+     "growth": 1.15,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg24.png"
+    },
+    {
+     "name": "Ribosome Cell Cultivation",
+     "order": 9,
+     "row": 2,
+     "max_level": 1,
+     "effect": "Unlock the Ribosome Cell! Tall, slender, with a massive +50% all Cell DMG passive effect!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Ribosome]] cell.",
+     "researchLevel": 31,
+     "firstCost": "4260",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "4260",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Plasmid Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Mitochondria Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Plasmid Cell Cultivation, Organelle Cell Cultivation, Immunoid Cell Cultivation, Virus Cell Cultivation, Mitochondria Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg2.png"
+    },
+    {
+     "name": "DPS Biometrics",
+     "order": 10,
+     "row": 12,
+     "max_level": 1,
+     "effect": "Adds the DPS Biometer! Get a permanent multiplier to Bloodcell gain based on your best ever DPS!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 33,
+     "firstCost": "4746",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "4746",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg12.png"
+    },
+    {
+     "name": "Cell Destruction II",
+     "order": 11,
+     "row": 19,
+     "max_level": null,
+     "effect": "Boost the damage of all Cells by an extra +{% during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 35,
+     "firstCost": "7193",
+     "cost_formula": "7193.238028032922 * pow(1.22, L)",
+     "growth": 1.22,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg19.png"
+    },
+    {
+     "name": "Daily Transfusion",
+     "order": 12,
+     "row": 38,
+     "max_level": 20,
+     "effect": "Automatically get +$ Bloodcells each day you login! @ This amount is equal to {% of the most Bloodcells you've ever earned in a single operation!",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollarCurve": null,
+     "dollarNote": "The game shows the blood cells the operation gains a day here.",
+     "offers": null,
+     "researchLevel": 36,
+     "firstCost": "2508",
+     "cost_formula": "2507.716049382716 * pow(2.5, L)",
+     "growth": 2.5,
+     "costToMax": "152050295692",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg38.png"
+    },
+    {
+     "name": "Cell Biology",
+     "order": 13,
+     "row": 10,
+     "max_level": null,
+     "effect": "Cells now gain +$ EXP every time they attack! @ Each LV boosts that cell's damage permanently by 1.01x @ Also this upgrade gives +{% Cell EXP gain, why not right?",
+     "curve": {
+      "kind": "add",
+      "per": 20
+     },
+     "dollarCurve": null,
+     "dollarNote": "The game shows the operation's EXP multiplier here.",
+     "offers": null,
+     "researchLevel": 38,
+     "firstCost": "39762",
+     "cost_formula": "39761.8174137 * pow(1.21, L)",
+     "growth": 1.21,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg10.png"
+    },
+    {
+     "name": "Cell Dialysis",
+     "order": 14,
+     "row": 33,
+     "max_level": 25,
+     "effect": "Boost Bloodcell gain by +{% for every LV of all Cells. @ Total bonus: +$% Bloodcell gain",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": "The game shows the operation's cell levels added up here.",
+     "offers": null,
+     "researchLevel": 40,
+     "firstCost": "96846",
+     "cost_formula": "96846.06906214512 * pow(5.5, L)",
+     "growth": 5.5,
+     "costToMax": "69492305653719408880256",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg33.png"
+    },
+    {
+     "name": "Organelle Cell Cultivation",
+     "order": 15,
+     "row": 3,
+     "max_level": 1,
+     "effect": "Unlock the Organelle Cell! This oddly shaped unit multiplies the attack SPD of all nearby cells it touches by 1.50x, not to mention its passive effect of +25% all Cell SPD!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Organelle]] cell.",
+     "researchLevel": 42,
+     "firstCost": "314181",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "314181",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Plasmid Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Mitochondria Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Plasmid Cell Cultivation, Ribosome Cell Cultivation, Immunoid Cell Cultivation, Virus Cell Cultivation, Mitochondria Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg3.png"
+    },
+    {
+     "name": "Cell Mutilation",
+     "order": 16,
+     "row": 17,
+     "max_level": 20,
+     "effect": "Cells now get a +$% DMG multi per Cell LV!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": {
+      "kind": "add",
+      "per": 1,
+      "base": 1
+     },
+     "dollarNote": "The game doubles this upgrade's bonus while one of the Menagerie's Jelly Operator Upgrade Doublers is on it.",
+     "offers": null,
+     "researchLevel": 45,
+     "firstCost": "123616",
+     "cost_formula": "123615.6961866828 * pow(40, L)",
+     "growth": 40,
+     "costToMax": "348504859827905356259717327050546281",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg17.png"
+    },
+    {
+     "name": "Immuno Weakening",
+     "order": 17,
+     "row": 28,
+     "max_level": 1,
+     "effect": "Each individual hit from Amoeba Cell attacks weakens the obstruction, increasing all DMG by 1.01x for the rest of the operation! This is shown in the top-left.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 47,
+     "firstCost": "1620142",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "1620142",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg28.png"
+    },
+    {
+     "name": "Critical Status",
+     "order": 18,
+     "row": 36,
+     "max_level": 1,
+     "effect": "When you run out of time during the Operation, instead of immediate failure, the Jelly goes into 'Critical Condition' wherein your cells die one by one until they're all gone.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 49,
+     "firstCost": "4352761",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "4352761",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg36.png"
+    },
+    {
+     "name": "Feverizer",
+     "order": 19,
+     "row": 16,
+     "max_level": 6,
+     "effect": "Unlock the Fever Inducer tool, allowing you to freely select from { different effects which last for the whole Operation!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 51,
+     "firstCost": "1198510",
+     "cost_formula": "1198510.0286743261 * pow(250, L)",
+     "growth": 250,
+     "costToMax": "1175120431603681594",
+     "caps": null,
+     "capNote": null,
+     "fevers": [
+      {
+       "level": 1,
+       "name": "COLD",
+       "effect": "1.01x DMG every second"
+      },
+      {
+       "level": 2,
+       "name": "RASH",
+       "effect": "2.00x DMG"
+      },
+      {
+       "level": 3,
+       "name": "SEPSIS",
+       "effect": "4.00x all Bloodcell gains"
+      },
+      {
+       "level": 4,
+       "name": "NAUSEA",
+       "effect": "2.00x EXP gains for all Cells"
+      },
+      {
+       "level": 5,
+       "name": "RABIES",
+       "effect": "1.50x DMG and 1.25x SPD"
+      },
+      {
+       "level": 6,
+       "name": "PLAGUE",
+       "effect": "1.40x SPD"
+      }
+     ],
+     "image_file": "JellyUpg16.png"
+    },
+    {
+     "name": "Bloodletting II",
+     "order": 20,
+     "row": 25,
+     "max_level": null,
+     "effect": "Earn an extra +{% more Bloodcells during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 53,
+     "firstCost": "33815699",
+     "cost_formula": "33815698.77122391 * pow(1.32, L)",
+     "growth": 1.32,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg25.png"
+    },
+    {
+     "name": "Immunoid Cell Cultivation",
+     "order": 21,
+     "row": 4,
+     "max_level": 1,
+     "effect": "Unlock the Immunoid Cell! It takes aggro during Critical Condition, while also inflicting a stun effect on the obstruction, delaying its next attack further!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Immunoid]] cell.",
+     "researchLevel": 55,
+     "firstCost": "488740531",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "488740531",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Plasmid Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Mitochondria Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Plasmid Cell Cultivation, Ribosome Cell Cultivation, Organelle Cell Cultivation, Virus Cell Cultivation, Mitochondria Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg4.png"
+    },
+    {
+     "name": "Cells of Three, Better They Be!",
+     "order": 22,
+     "row": 14,
+     "max_level": 1,
+     "effect": "Every 3rd, 6th, 9th, 12th, etc, of a specific cell type placed in the Jelly gives 2x more passive effect than normal! @ For example, the 3rd Amoeba gives +20% not +10% DMG!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 57,
+     "firstCost": "376229069",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "376229069",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg14.png"
+    },
+    {
+     "name": "Cell Destruction III",
+     "order": 23,
+     "row": 20,
+     "max_level": null,
+     "effect": "Boost the damage of all Cells by a further +{% during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 25
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 58,
+     "firstCost": "1482833395",
+     "cost_formula": "1482833394.5774777 * pow(1.51, L)",
+     "growth": 1.51,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg20.png"
+    },
+    {
+     "name": "Stronkroid",
+     "order": 24,
+     "row": 29,
+     "max_level": 150,
+     "effect": "Unlock the Steroid button! When pressed during the Operation, all cells attack $x faster for 5 seconds",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1.5
+     },
+     "dollarNote": "The game doubles this upgrade's bonus while one of the Menagerie's Jelly Operator Upgrade Doublers is on it.",
+     "offers": null,
+     "researchLevel": 60,
+     "firstCost": "5982805567",
+     "cost_formula": "5982805566.551312 * pow(1.3, L)",
+     "growth": 1.3,
+     "costToMax": "2461991109790391573295337609",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg29.png"
+    },
+    {
+     "name": "Cell Adaptation II",
+     "order": 25,
+     "row": 31,
+     "max_level": null,
+     "effect": "Boost the EXP gain of all cells by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 62,
+     "firstCost": "24703589945",
+     "cost_formula": "24703589944.779865 * pow(1.18, L)",
+     "growth": 1.18,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg31.png"
+    },
+    {
+     "name": "Virus Cell Cultivation",
+     "order": 26,
+     "row": 5,
+     "max_level": 1,
+     "effect": "Unlock the Virus Cell! These infect every slot of nearby cells, with each infected slot multiplying all unit damage by 1.10x",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Virus]] cell.",
+     "researchLevel": 64,
+     "firstCost": "2087149679664",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "2087149679664",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Plasmid Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Mitochondria Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Plasmid Cell Cultivation, Ribosome Cell Cultivation, Organelle Cell Cultivation, Immunoid Cell Cultivation, Mitochondria Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg5.png"
+    },
+    {
+     "name": "Viral Injection",
+     "order": 27,
+     "row": 15,
+     "max_level": 4,
+     "effect": "Increases the total number of Virus Cells you can place in the Jelly! Currently, you can only place $ Virus Cells.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": {
+      "kind": "add",
+      "per": 1,
+      "base": 1
+     },
+     "dollarNote": "The game doubles this upgrade's bonus while one of the Menagerie's Jelly Operator Upgrade Doublers is on it.",
+     "offers": null,
+     "researchLevel": 66,
+     "firstCost": "450877211252",
+     "cost_formula": "450877211251.6474 * pow(10000, L)",
+     "growth": 10000,
+     "costToMax": "450922303481995576958193",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg15.png"
+    },
+    {
+     "name": "Cell Metabolism",
+     "order": 28,
+     "row": 32,
+     "max_level": 10,
+     "effect": "Boost the DMG of all cells by +{% for every 10 combined LVs of all Cells! @ Total bonus: +$% all Cell DMG",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": "The game shows the operation's cell levels added up here.",
+     "offers": null,
+     "researchLevel": 68,
+     "firstCost": "1991706105607",
+     "cost_formula": "1991706105606.5269 * pow(65, L)",
+     "growth": 65,
+     "costToMax": "41896606433923478277982224290",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg32.png"
+    },
+    {
+     "name": "Cell Desolation I",
+     "order": 29,
+     "row": 21,
+     "max_level": null,
+     "effect": "Multiply the damage of all Cells by }x during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 70,
+     "firstCost": "8992592688842",
+     "cost_formula": "8992592688842.33 * pow(1.35, L)",
+     "growth": 1.35,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg21.png"
+    },
+    {
+     "name": "Blood Tribunal II",
+     "order": 30,
+     "row": 27,
+     "max_level": null,
+     "effect": "Multiply all Bloodcells gained during the Operation by }x",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 72,
+     "firstCost": "41485636081815",
+     "cost_formula": "41485636081814.58 * pow(1.85, L)",
+     "growth": 1.85,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg27.png"
+    },
+    {
+     "name": "Mitochondria Cell Cultivation",
+     "order": 31,
+     "row": 6,
+     "max_level": 1,
+     "effect": "Unlock the Mitochondria Cell! Their passive effect is a massive 1.50x all Cell SPD multiplier!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Mitochondria]] cell.",
+     "researchLevel": 75,
+     "firstCost": "5864704255968333",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "5864704255968333",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Plasmid Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Gigacyst Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Plasmid Cell Cultivation, Ribosome Cell Cultivation, Organelle Cell Cultivation, Immunoid Cell Cultivation, Virus Cell Cultivation and Gigacyst Cell Cultivation.",
+     "image_file": "JellyUpg6.png"
+    },
+    {
+     "name": "Proximity Stimulus",
+     "order": 32,
+     "row": 13,
+     "max_level": 5,
+     "effect": "During the Operation, cells whose core are in any slot next to the obstruction deal }x DMG and SPD. This is designated by the green symbol!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 77,
+     "firstCost": "940650935726093",
+     "cost_formula": "940650935726092.6 * pow(2000, L)",
+     "growth": 2000,
+     "costToMax": "15057943943589275528010937564",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg13.png"
+    },
+    {
+     "name": "Cell Adaptation I",
+     "order": 33,
+     "row": 30,
+     "max_level": null,
+     "effect": "Boost the EXP gain of all cells by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 79,
+     "firstCost": "4620323537925134",
+     "cost_formula": "4620323537925134 * pow(1.12, L)",
+     "growth": 1.12,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg30.png"
+    },
+    {
+     "name": "Lower Cholesterol",
+     "order": 34,
+     "row": 34,
+     "max_level": null,
+     "effect": "Reduce the cost of all upgrades by $%",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": {
+      "kind": "cheaper",
+      "per": 1
+     },
+     "dollarNote": "The game doubles this upgrade's bonus while one of the Menagerie's Jelly Operator Upgrade Doublers is on it.",
+     "offers": null,
+     "researchLevel": 80,
+     "firstCost": "23159121760019178",
+     "cost_formula": "23159121760019180 * pow(1.45, L)",
+     "growth": 1.45,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg34.png"
+    },
+    {
+     "name": "Gigacyst Cell Cultivation",
+     "order": 35,
+     "row": 7,
+     "max_level": 1,
+     "effect": "Unlock the Gigacyst Cell! Their passive effect is a gigantic 3x all Cell DMG multiplier!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": "<br>Offers the [[#Cells|Gigacyst]] cell.",
+     "researchLevel": 82,
+     "firstCost": "5921273757054650721",
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": "5921273757054650721",
+     "caps": [
+      {
+       "cap": 8,
+       "shared": [
+        "Amoeba Cell Cultivation",
+        "Plasmid Cell Cultivation",
+        "Ribosome Cell Cultivation",
+        "Organelle Cell Cultivation",
+        "Immunoid Cell Cultivation",
+        "Virus Cell Cultivation",
+        "Mitochondria Cell Cultivation"
+       ]
+      }
+     ],
+     "capNote": "Shares a limit of {{Numdisplay|8}} with Amoeba Cell Cultivation, Plasmid Cell Cultivation, Ribosome Cell Cultivation, Organelle Cell Cultivation, Immunoid Cell Cultivation, Virus Cell Cultivation and Mitochondria Cell Cultivation.",
+     "image_file": "JellyUpg7.png"
+    },
+    {
+     "name": "Revival Shots",
+     "order": 36,
+     "row": 35,
+     "max_level": 5,
+     "effect": "You can now click on dead cells during 'Critical Condition' of the Operation to revive them, up to { times!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 84,
+     "firstCost": "617605665142460738",
+     "cost_formula": "617605665142460800 * pow(1500, L)",
+     "growth": 1500,
+     "costToMax": "3128714489443335966025296357484",
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg35.png"
+    },
+    {
+     "name": "Cell Desolation II",
+     "order": 37,
+     "row": 22,
+     "max_level": null,
+     "effect": "Multiply the damage of all Cells by }x during the Operation",
+     "curve": {
+      "kind": "add",
+      "per": 15
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 86,
+     "firstCost": "3283919734976995917",
+     "cost_formula": "3283919734976995840 * pow(2.1, L)",
+     "growth": 2.1,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg22.png"
+    },
+    {
+     "name": "Blood Tribunal I",
+     "order": 38,
+     "row": 26,
+     "max_level": null,
+     "effect": "Multiply all Bloodcells gained during the Operation by }x",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 88,
+     "firstCost": "17797678754769019604",
+     "cost_formula": "17797678754769018880 * pow(1.4, L)",
+     "growth": 1.4,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg26.png"
+    },
+    {
+     "name": "Cell Evolution",
+     "order": 39,
+     "row": 11,
+     "max_level": null,
+     "effect": "Multiply the EXP gain for all cells by }x when dealing damage!",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 90,
+     "firstCost": "98288036380883726410",
+     "cost_formula": "98288036380883730432 * pow(1.65, L)",
+     "growth": 1.65,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg11.png"
+    },
+    {
+     "name": "Rift Guy's Upgrade",
+     "order": 40,
+     "row": 37,
+     "max_level": 0,
+     "effect": "Huh? What?? ME again??? Get real, OF COURSE I'm here!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollarCurve": null,
+     "dollarNote": null,
+     "offers": null,
+     "researchLevel": 92,
+     "firstCost": null,
+     "cost_formula": null,
+     "growth": null,
+     "costToMax": null,
+     "caps": null,
+     "capNote": null,
+     "image_file": "JellyUpg37.png"
+    }
+   ],
+   "fields": [
+    "capNote",
+    "caps",
+    "costToMax",
+    "cost_formula",
+    "curve",
+    "dollarCurve",
+    "dollarNote",
+    "effect",
+    "fevers",
+    "firstCost",
+    "growth",
+    "image_file",
+    "max_level",
+    "name",
+    "offers",
+    "order",
+    "researchLevel",
+    "row"
+   ]
+  },
+  "obstructions": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Jelly Operator Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Longbone",
+     "number": 1,
+     "index": 0,
+     "hp": 100,
+     "seconds": 30,
+     "killEvery": 2,
+     "bonus": "1.50x multiplier to Research EXP gain @ Also, +2 Jelly Operator slots!",
+     "image_file": "JellyOp0.png"
+    },
+    {
+     "name": "Jawbone",
+     "number": 2,
+     "index": 1,
+     "hp": 200,
+     "seconds": 30,
+     "killEvery": 1.9444,
+     "bonus": "All Rank EXP gain is 1.35x higher for all of your Royal Guardian's Outposts @ Also, +2 Jelly Operator slots!",
+     "image_file": "JellyOp1.png"
+    },
+    {
+     "name": "Spine",
+     "number": 3,
+     "index": 2,
+     "hp": 400,
+     "seconds": 30,
+     "killEvery": 1.8889,
+     "bonus": "All forms of Clearing Mobs in order to build Outposts on your Royal Guardian is 1.25x higher",
+     "image_file": "JellyOp2.png"
+    },
+    {
+     "name": "Antler",
+     "number": 4,
+     "index": 3,
+     "hp": 1000,
+     "seconds": 30,
+     "killEvery": 1.8333,
+     "bonus": "All Royal Guardian Outposts in World 1 get +5 PTS",
+     "image_file": "JellyOp3.png"
+    },
+    {
+     "name": "Vertebrae",
+     "number": 5,
+     "index": 4,
+     "hp": 2000,
+     "seconds": 30,
+     "killEvery": 1.7778,
+     "bonus": "+1 Research Point",
+     "image_file": "JellyOp4.png"
+    },
+    {
+     "name": "Skull",
+     "number": 6,
+     "index": 5,
+     "hp": 4000,
+     "seconds": 30,
+     "killEvery": 1.7222,
+     "bonus": "+1 Yellow PTS for Cooking Mastery",
+     "image_file": "JellyOp5.png"
+    },
+    {
+     "name": "Mawbone",
+     "number": 7,
+     "index": 6,
+     "hp": 6000,
+     "seconds": 30,
+     "killEvery": 1.6667,
+     "bonus": "+15 Talent PTS specifically for the Royal Guardian Masterclass",
+     "image_file": "JellyOp6.png"
+    },
+    {
+     "name": "Reintler",
+     "number": 8,
+     "index": 7,
+     "hp": 10000,
+     "seconds": 30,
+     "killEvery": 1.6111,
+     "bonus": "All Optical Monocles generate 1.40x more Insight for your Research Observations!",
+     "image_file": "JellyOp7.png"
+    },
+    {
+     "name": "Fatbone",
+     "number": 9,
+     "index": 8,
+     "hp": 15000,
+     "seconds": 30,
+     "killEvery": 1.5556,
+     "bonus": "+25% Crystal Monster spawn chance @ Also, 1.25x Minehead Currency gain",
+     "image_file": "JellyOp8.png"
+    },
+    {
+     "name": "Invertedbrae",
+     "number": 10,
+     "index": 9,
+     "hp": 30000,
+     "seconds": 30,
+     "killEvery": 1.5,
+     "bonus": "Boost your Damage dealt during Mr. Minehead's Depth Charge by 1.30x",
+     "image_file": "JellyOp9.png"
+    },
+    {
+     "name": "Spinine",
+     "number": 11,
+     "index": 10,
+     "hp": 50000,
+     "seconds": 30,
+     "killEvery": 1.4444,
+     "bonus": "+100% total Golden Food bonus",
+     "image_file": "JellyOp10.png"
+    },
+    {
+     "name": "Demonicle",
+     "number": 12,
+     "index": 11,
+     "hp": 100000,
+     "seconds": 30,
+     "killEvery": 1.3889,
+     "bonus": "The first 5 upgrades in the Royal Armory are 50% cheaper",
+     "image_file": "JellyOp11.png"
+    },
+    {
+     "name": "Ruby Ring",
+     "number": 13,
+     "index": 12,
+     "hp": 165000,
+     "seconds": 35,
+     "killEvery": 1.3333,
+     "bonus": "+1 maximum possible roll when rolling for new Observations",
+     "image_file": "JellyOp12.png"
+    },
+    {
+     "name": "Starry Bling",
+     "number": 14,
+     "index": 13,
+     "hp": 272249.99999999994,
+     "seconds": 35,
+     "killEvery": 1.2778,
+     "bonus": "+1 Purple PTS for Cooking Mastery",
+     "image_file": "JellyOp13.png"
+    },
+    {
+     "name": "Gold Bangle",
+     "number": 15,
+     "index": 14,
+     "hp": 449212.49999999994,
+     "seconds": 35,
+     "killEvery": 1.2222,
+     "bonus": "1.05x Drop Rate",
+     "image_file": "JellyOp14.png"
+    },
+    {
+     "name": "Emerald Broach",
+     "number": 16,
+     "index": 15,
+     "hp": 741200.6249999999,
+     "seconds": 35,
+     "killEvery": 1.1667,
+     "bonus": "All Royal Guardian Outposts in World 2 get +4 PTS",
+     "image_file": "JellyOp15.png"
+    },
+    {
+     "name": "Gildrose",
+     "number": 17,
+     "index": 16,
+     "hp": 1222981.0312499995,
+     "seconds": 35,
+     "killEvery": 1.1111,
+     "bonus": "3.00x more Stealth for all your Ninja Twins in Sneaking",
+     "image_file": "JellyOp16.png"
+    },
+    {
+     "name": "Opal Pendant",
+     "number": 18,
+     "index": 17,
+     "hp": 2017918.7015624994,
+     "seconds": 35,
+     "killEvery": 1.0556,
+     "bonus": "Unlocks a new Atom, which boosts Bloodcell gain",
+     "image_file": "JellyOp17.png"
+    },
+    {
+     "name": "Crescent Bling",
+     "number": 19,
+     "index": 18,
+     "hp": 3329565.857578124,
+     "seconds": 35,
+     "killEvery": 1,
+     "bonus": "All Sushi upgrades are 25% cheaper",
+     "image_file": "JellyOp18.png"
+    },
+    {
+     "name": "Sapphire Ring",
+     "number": 20,
+     "index": 19,
+     "hp": 5493783.665003904,
+     "seconds": 35,
+     "killEvery": 0.9444,
+     "bonus": "1.20x artifact find chance",
+     "image_file": "JellyOp19.png"
+    },
+    {
+     "name": "Stud Pendant",
+     "number": 21,
+     "index": 20,
+     "hp": 9064743.047256442,
+     "seconds": 35,
+     "killEvery": 0.8889,
+     "bonus": "2.50x Bluefin Fish gains from Poppy",
+     "image_file": "JellyOp20.png"
+    },
+    {
+     "name": "Wiltrose",
+     "number": 22,
+     "index": 21,
+     "hp": 14956826.027973128,
+     "seconds": 35,
+     "killEvery": 0.8333,
+     "bonus": "1.30x Spelunking POW",
+     "image_file": "JellyOp21.png"
+    },
+    {
+     "name": "Morning Glory",
+     "number": 23,
+     "index": 22,
+     "hp": 24678762.946155656,
+     "seconds": 35,
+     "killEvery": 0.7778,
+     "bonus": "All Spelunk Shop upgrades are permanently 10% off",
+     "image_file": "JellyOp22.png"
+    },
+    {
+     "name": "Tiger Eye",
+     "number": 24,
+     "index": 23,
+     "hp": 77367921.83619799,
+     "seconds": 35,
+     "killEvery": 0.7222,
+     "bonus": "1.40x multiplier to Research EXP gain",
+     "image_file": "JellyOp23.png"
+    },
+    {
+     "name": "Apol",
+     "number": 25,
+     "index": 24,
+     "hp": 127657071.02972665,
+     "seconds": 40,
+     "killEvery": 0.6667,
+     "bonus": "Multiplies Bloodcell gain by 1.30x",
+     "image_file": "JellyOp24.png"
+    },
+    {
+     "name": "Blubbury",
+     "number": 26,
+     "index": 25,
+     "hp": 210634167.19904897,
+     "seconds": 40,
+     "killEvery": 0.6111,
+     "bonus": "All your Kaleidoscopes multiply surrounding Magnifiers and Monocles by +1% more than before",
+     "image_file": "JellyOp25.png"
+    },
+    {
+     "name": "Pair",
+     "number": 27,
+     "index": 26,
+     "hp": 347546375.8784308,
+     "seconds": 40,
+     "killEvery": 0.5556,
+     "bonus": "The first 10 upgrades in the Royal Armory are an extra 30% cheaper",
+     "image_file": "JellyOp26.png"
+    },
+    {
+     "name": "Mongo",
+     "number": 28,
+     "index": 27,
+     "hp": 573451520.1994108,
+     "seconds": 40,
+     "killEvery": 0.5,
+     "bonus": "All Summoning upgrades are 200% cheaper",
+     "image_file": "JellyOp27.png"
+    },
+    {
+     "name": "Strabbury",
+     "number": 29,
+     "index": 28,
+     "hp": 946195008.3290278,
+     "seconds": 40,
+     "killEvery": 0.4444,
+     "bonus": "All earned Emperor Bonuses are 1.02x bigger than before!",
+     "image_file": "JellyOp28.png"
+    },
+    {
+     "name": "Cosmico",
+     "number": 30,
+     "index": 29,
+     "hp": 1561221763.7428956,
+     "seconds": 40,
+     "killEvery": 0.3889,
+     "bonus": "When getting a new Tiny Cog, there's a 20% chance it'll be +1 Tier higher, up to T10.",
+     "image_file": "JellyOp29.png"
+    },
+    {
+     "name": "Surrage",
+     "number": 31,
+     "index": 30,
+     "hp": 2576015910.175778,
+     "seconds": 40,
+     "killEvery": 0.3333,
+     "bonus": "1.20x Class EXP gain",
+     "image_file": "JellyOp30.png"
+    },
+    {
+     "name": "Big Nut",
+     "number": 32,
+     "index": 31,
+     "hp": 4250426251.7900324,
+     "seconds": 40,
+     "killEvery": 0.2778,
+     "bonus": "1.25x Grand Discovery Chance in Spelunking",
+     "image_file": "JellyOp31.png"
+    },
+    {
+     "name": "Splega",
+     "number": 33,
+     "index": 32,
+     "hp": 7013203315.453554,
+     "seconds": 40,
+     "killEvery": 0.2222,
+     "bonus": "All Royal Guardian Outposts in World 3 get +3 PTS",
+     "image_file": "JellyOp32.png"
+    },
+    {
+     "name": "Onyx Apple",
+     "number": 34,
+     "index": 33,
+     "hp": 11571785470.498365,
+     "seconds": 40,
+     "killEvery": 0.1667,
+     "bonus": "+1% higher Multi Meritocracy bonus",
+     "image_file": "JellyOp33.png"
+    },
+    {
+     "name": "Rassbury",
+     "number": 35,
+     "index": 34,
+     "hp": 19093446026.3223,
+     "seconds": 40,
+     "killEvery": 0.1667,
+     "bonus": "+1 more weekly Exotic Market purchases for Farming",
+     "image_file": "JellyOp34.png"
+    },
+    {
+     "name": "Diamapair",
+     "number": 36,
+     "index": 35,
+     "hp": 46427221390.320526,
+     "seconds": 40,
+     "killEvery": 0.1667,
+     "bonus": "+1 Regal Mob spawned from your Royal Guardian's 'Regal Intervention' effect!",
+     "image_file": "JellyOp35.png"
+    },
+    {
+     "name": "Bowling Pin",
+     "number": 37,
+     "index": 36,
+     "hp": 76604915294.02887,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "All your Prisma Bubbles give a 0.01x higher bonus than before",
+     "image_file": "JellyOp36.png"
+    },
+    {
+     "name": "Broken Ball",
+     "number": 38,
+     "index": 37,
+     "hp": 126398110235.14764,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "1.10x Total DMG",
+     "image_file": "JellyOp37.png"
+    },
+    {
+     "name": "Sody Can",
+     "number": 39,
+     "index": 38,
+     "hp": 208556881887.9936,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "1.35x Spelunking POW",
+     "image_file": "JellyOp38.png"
+    },
+    {
+     "name": "Balloon",
+     "number": 40,
+     "index": 39,
+     "hp": 344118855115.1894,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "1.75x Tartar Fish gains from Poppy",
+     "image_file": "JellyOp39.png"
+    },
+    {
+     "name": "Arcade Ticket",
+     "number": 41,
+     "index": 40,
+     "hp": 567796110940.0625,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "Verminous rats in the Royal Castle have a +15% higher chance to drop Parchments of Enchantment",
+     "image_file": "JellyOp40.png"
+    },
+    {
+     "name": "Proball",
+     "number": 42,
+     "index": 41,
+     "hp": 936863583051.103,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "Your Royal Guardian's Support Camps provide +5% higher bonuses to connected Outposts",
+     "image_file": "JellyOp41.png"
+    },
+    {
+     "name": "Empty Can",
+     "number": 43,
+     "index": 42,
+     "hp": 1545824912034.3198,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "1.25x higher odds of getting new crowns for the Rat King in Gaming",
+     "image_file": "JellyOp42.png"
+    },
+    {
+     "name": "Ceramic Ball",
+     "number": 44,
+     "index": 43,
+     "hp": 2550611104856.6274,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "All Royal Guardian Outposts in World 4 get +3 PTS",
+     "image_file": "JellyOp43.png"
+    },
+    {
+     "name": "Loveloon",
+     "number": 45,
+     "index": 44,
+     "hp": 4208508323013.436,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "+1 slot unlock to use right here in Jelly Operator",
+     "image_file": "JellyOp44.png"
+    },
+    {
+     "name": "Mangled Ball",
+     "number": 46,
+     "index": 45,
+     "hp": 6944038732972.169,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "+1 Golden Tile for Mr. Minehead's Depth Charge game",
+     "image_file": "JellyOp45.png"
+    },
+    {
+     "name": "Golden Ticket",
+     "number": 47,
+     "index": 46,
+     "hp": 11457663909404.08,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "1.30x multiplier to Research EXP gain",
+     "image_file": "JellyOp46.png"
+    },
+    {
+     "name": "Angelpin",
+     "number": 48,
+     "index": 47,
+     "hp": 24981799345325.676,
+     "seconds": 45,
+     "killEvery": 0.1667,
+     "bonus": "+6% Multi Page Drop Chance while Spelunking for all characters",
+     "image_file": "JellyOp47.png"
+    },
+    {
+     "name": "Cool Gem",
+     "number": 49,
+     "index": 48,
+     "hp": 41219968919787.36,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "All Royal Guardian Outposts in World 5 get +3 PTS",
+     "image_file": "JellyOp48.png"
+    },
+    {
+     "name": "Pointed Prism",
+     "number": 50,
+     "index": 49,
+     "hp": 68012948717649.15,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "+25 Max LV for all Divinity Blessings",
+     "image_file": "JellyOp49.png"
+    },
+    {
+     "name": "Fancy Facet",
+     "number": 51,
+     "index": 50,
+     "hp": 112221365384121.1,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "All your Exalted Stamps give a 0.01x higher bonus than before",
+     "image_file": "JellyOp50.png"
+    },
+    {
+     "name": "Smooth Stone",
+     "number": 52,
+     "index": 51,
+     "hp": 185165252883799.78,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "+200% total Golden Food bonus",
+     "image_file": "JellyOp51.png"
+    },
+    {
+     "name": "Funky Rock",
+     "number": 53,
+     "index": 52,
+     "hp": 305522667258269.7,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "All Royal Guardian Outposts in World 6 get +3 PTS",
+     "image_file": "JellyOp52.png"
+    },
+    {
+     "name": "Quirky Quartz",
+     "number": 54,
+     "index": 53,
+     "hp": 504112400976144.9,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "All Symbols in Sneaking have a 1.20x higher chance of being successful",
+     "image_file": "JellyOp53.png"
+    },
+    {
+     "name": "Janky Jewel",
+     "number": 55,
+     "index": 54,
+     "hp": 831785461610639,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "1.60x multiplier to Research EXP gain",
+     "image_file": "JellyOp54.png"
+    },
+    {
+     "name": "Jaguar Shard",
+     "number": 56,
+     "index": 55,
+     "hp": 1372446011657554.2,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "+5% Burger",
+     "image_file": "JellyOp55.png"
+    },
+    {
+     "name": "Slick Sphere",
+     "number": 57,
+     "index": 56,
+     "hp": 2264535919234964.5,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "+0.1% Chance for Royal Guardian 'Royal Intervention' effect to trigger",
+     "image_file": "JellyOp56.png"
+    },
+    {
+     "name": "Barbed Ball",
+     "number": 58,
+     "index": 57,
+     "hp": 3736484266737690.5,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "+1 Research Point",
+     "image_file": "JellyOp57.png"
+    },
+    {
+     "name": "Jagged Mineral",
+     "number": 59,
+     "index": 58,
+     "hp": 6165199040117190,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "Bubba now produces 2.50x more Meat Slices",
+     "image_file": "JellyOp58.png"
+    },
+    {
+     "name": "Conical Crystal",
+     "number": 60,
+     "index": 59,
+     "hp": 12646989382294450,
+     "seconds": 50,
+     "killEvery": 0.1667,
+     "bonus": "+20 Talent PTS specifically for the Royal Guardian Masterclass",
+     "image_file": "JellyOp59.png"
+    },
+    {
+     "name": "Soldier Shiv",
+     "number": 61,
+     "index": 60,
+     "hp": 20867532480785840,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": "Ribbons that are Tier 20 or above now give a +5% higher multiplier to meal bonus!",
+     "image_file": "JellyOp60.png"
+    },
+    {
+     "name": "Knightly Rapier",
+     "number": 62,
+     "index": 61,
+     "hp": 34431428593296636,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": "All Royal Guardian Outposts in World 7 get +3 PTS",
+     "image_file": "JellyOp61.png"
+    },
+    {
+     "name": "Tribunal Helmet",
+     "number": 63,
+     "index": 62,
+     "hp": 56811857178939448,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": "1.25x Class EXP gain",
+     "image_file": "JellyOp62.png"
+    },
+    {
+     "name": "Sharpened Axe",
+     "number": 64,
+     "index": 63,
+     "hp": 93739564345250080,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": "+25 Max LV for all Divinity Blessings",
+     "image_file": "JellyOp63.png"
+    },
+    {
+     "name": "Hotforge Mace",
+     "number": 65,
+     "index": 64,
+     "hp": 154670281169662624,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp64.png"
+    },
+    {
+     "name": "Lord Shield",
+     "number": 66,
+     "index": 65,
+     "hp": 255205963929943296,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp65.png"
+    },
+    {
+     "name": "Molten Shiv",
+     "number": 67,
+     "index": 66,
+     "hp": 421089840484406464,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp66.png"
+    },
+    {
+     "name": "Damascus Axe",
+     "number": 68,
+     "index": 67,
+     "hp": 694798236799270528,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp67.png"
+    },
+    {
+     "name": "Coldsteel Mace",
+     "number": 69,
+     "index": 68,
+     "hp": 1146417090718796544,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp68.png"
+    },
+    {
+     "name": "Radiant Shield",
+     "number": 70,
+     "index": 69,
+     "hp": 1891588199686014208,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp69.png"
+    },
+    {
+     "name": "Eloquent Rapier",
+     "number": 71,
+     "index": 70,
+     "hp": 3121120529481923072,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp70.png"
+    },
+    {
+     "name": "Centurion Helmet",
+     "number": 72,
+     "index": 71,
+     "hp": 6157428001097489408,
+     "seconds": 55,
+     "killEvery": 0.1667,
+     "bonus": null,
+     "image_file": "JellyOp71.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "hp",
+    "image_file",
+    "index",
+    "killEvery",
+    "name",
+    "number",
+    "seconds"
+   ]
+  },
+  "cells": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Jelly Operator Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Amoeba",
+     "index": 0,
+     "upgrade": "Amoeba Cell Cultivation",
+     "slots": 1,
+     "damage": 5,
+     "attackEvery": 3.625,
+     "dps": 1.3793,
+     "passive": "+10% All DMG",
+     "special": null,
+     "image_file": "JellyUnit0.png"
+    },
+    {
+     "name": "Plasmid",
+     "index": 1,
+     "upgrade": "Plasmid Cell Cultivation",
+     "slots": 2,
+     "damage": 6,
+     "attackEvery": 1.5,
+     "dps": 4,
+     "passive": "+15% All SPD",
+     "special": null,
+     "image_file": "JellyUnit1.png"
+    },
+    {
+     "name": "Ribosome",
+     "index": 2,
+     "upgrade": "Ribosome Cell Cultivation",
+     "slots": 3,
+     "damage": 60,
+     "attackEvery": 10,
+     "dps": 6,
+     "passive": "+50% All DMG",
+     "special": null,
+     "image_file": "JellyUnit2.png"
+    },
+    {
+     "name": "Organelle",
+     "index": 3,
+     "upgrade": "Organelle Cell Cultivation",
+     "slots": 5,
+     "damage": 30,
+     "attackEvery": 4,
+     "dps": 7.5,
+     "passive": "+25% All SPD",
+     "special": "Boosts SPD of Adjacent Cells by 1.5x",
+     "image_file": "JellyUnit3.png"
+    },
+    {
+     "name": "Immunoid",
+     "index": 4,
+     "upgrade": "Immunoid Cell Cultivation",
+     "slots": 4,
+     "damage": 100,
+     "attackEvery": 18.75,
+     "dps": 5.3333,
+     "passive": null,
+     "special": "Takes Aggro during Critical Condition",
+     "image_file": "JellyUnit4.png"
+    },
+    {
+     "name": "Virus",
+     "index": 5,
+     "upgrade": "Virus Cell Cultivation",
+     "slots": 1,
+     "damage": 5,
+     "attackEvery": 5,
+     "dps": 1,
+     "passive": null,
+     "special": "Each 狙 multiplies all DMG by +0.1x",
+     "image_file": "JellyUnit5.png"
+    },
+    {
+     "name": "Mitochondria",
+     "index": 6,
+     "upgrade": "Mitochondria Cell Cultivation",
+     "slots": 16,
+     "damage": 10,
+     "attackEvery": 0.25,
+     "dps": 40,
+     "passive": "1.5x All SPD",
+     "special": null,
+     "image_file": "JellyUnit6.png"
+    },
+    {
+     "name": "Gigacyst",
+     "index": 7,
+     "upgrade": "Gigacyst Cell Cultivation",
+     "slots": 13,
+     "damage": 20,
+     "attackEvery": 0.5,
+     "dps": 40,
+     "passive": "3x All DMG",
+     "special": null,
+     "image_file": "JellyUnit7.png"
+    }
+   ],
+   "fields": [
+    "attackEvery",
+    "damage",
+    "dps",
+    "image_file",
+    "index",
+    "name",
+    "passive",
+    "slots",
+    "special",
+    "upgrade"
+   ]
+  },
+  "cellLevels": {
+   "key": "level",
+   "notes": {
+    "page": "Data:Jelly Operator Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "exp_to_next_lv": "20 * pow(1.3, L)",
+    "exp_from_lv_0": "sumlevels(0, L, 20 * pow(1.3, L))",
+    "damage_bonus": "L * 100 / 100"
+   },
+   "rows": [
+    {
+     "level": 0,
+     "expToNext": 20,
+     "expFromZero": 0,
+     "damageBonus": 0
+    },
+    {
+     "level": 1,
+     "expToNext": 26,
+     "expFromZero": 20,
+     "damageBonus": 1
+    },
+    {
+     "level": 2,
+     "expToNext": 33.8,
+     "expFromZero": 46,
+     "damageBonus": 2
+    },
+    {
+     "level": 3,
+     "expToNext": 43.94,
+     "expFromZero": 79.8,
+     "damageBonus": 3
+    },
+    {
+     "level": 4,
+     "expToNext": 57.12,
+     "expFromZero": 123.74,
+     "damageBonus": 4
+    },
+    {
+     "level": 5,
+     "expToNext": 74.26,
+     "expFromZero": 180.86,
+     "damageBonus": 5
+    },
+    {
+     "level": 6,
+     "expToNext": 96.54,
+     "expFromZero": 255.12,
+     "damageBonus": 6
+    },
+    {
+     "level": 7,
+     "expToNext": 125.5,
+     "expFromZero": 351.66,
+     "damageBonus": 7
+    },
+    {
+     "level": 8,
+     "expToNext": 163.15,
+     "expFromZero": 477.15,
+     "damageBonus": 8
+    },
+    {
+     "level": 9,
+     "expToNext": 212.09,
+     "expFromZero": 640.3,
+     "damageBonus": 9
+    },
+    {
+     "level": 10,
+     "expToNext": 275.72,
+     "expFromZero": 852.39,
+     "damageBonus": 10
+    },
+    {
+     "level": 15,
+     "expToNext": 1023.72,
+     "expFromZero": 3345.73,
+     "damageBonus": 15
+    },
+    {
+     "level": 20,
+     "expToNext": 3800.99,
+     "expFromZero": 12603.31,
+     "damageBonus": 20
+    },
+    {
+     "level": 25,
+     "expToNext": 14112.82,
+     "expFromZero": 46976.07,
+     "damageBonus": 25
+    },
+    {
+     "level": 30,
+     "expToNext": 52399.91,
+     "expFromZero": 174599.71,
+     "damageBonus": 30
+    },
+    {
+     "level": 35,
+     "expToNext": 194557.21,
+     "expFromZero": 648457.36,
+     "damageBonus": 35
+    },
+    {
+     "level": 40,
+     "expToNext": 722377.3,
+     "expFromZero": 2407857.65,
+     "damageBonus": 40
+    },
+    {
+     "level": 45,
+     "expToNext": 2682136.33,
+     "expFromZero": 8940387.78,
+     "damageBonus": 45
+    },
+    {
+     "level": 50,
+     "expToNext": 9958584.46,
+     "expFromZero": 33195214.87,
+     "damageBonus": 50
+    }
+   ],
+   "fields": [
+    "damageBonus",
+    "expFromZero",
+    "expToNext",
+    "level"
+   ]
+  }
+ }
+}

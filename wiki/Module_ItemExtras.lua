@@ -29,7 +29,7 @@ local BLOCKS = {
                  'weaponsNeeded', 'bonus', 'effect' } },
     { key = 'cards', template = 'CardDataStore',
       fields = { 'item', 'cardId', 'monster', 'tierRequirement', 'effect',
-                 'bonus', 'category', 'order', 'dropChance', 'dropSource' } },
+                 'bonus', 'category', 'order', 'dropChance', 'dropSource', 'dropFormula' } },
     { key = 'stamps', template = 'StampDataStore',
       fields = { 'item', 'itemId', 'effectText', 'effectCode', 'scalingFunc',
                  'scalingX1', 'scalingX2', 'materialItem', 'materialCostBase',

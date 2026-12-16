@@ -1,0 +1,1835 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 3",
+ "system": "Worship",
+ "builds": [
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Totem",
+     "changed": [
+      {
+       "name": "Frosty Firefight",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Monster hp multiplier",
+         "before": "{{Numdisplay|18}}",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Clash of Cans",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Monster hp multiplier",
+         "before": "{{Numdisplay|34}}",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Citric Conflict",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Efficiency requirement",
+         "before": "{{Numdisplay|25000}}",
+         "after": "{{Numdisplay|20000}}"
+        }
+       ]
+      },
+      {
+       "name": "Breezy Battle",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Charge cost",
+         "before": "{{Numdisplay|700}}",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Efficiency requirement",
+         "before": "{{Numdisplay|250000}}",
+         "after": "{{Numdisplay|150000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Monster hp multiplier",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Monster hue",
+         "after": "{{Numdisplay|210}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a8"
+        },
+        {
+         "label": "Totem frame",
+         "after": "{{Numdisplay|126}}"
+        },
+        {
+         "label": "Portal x",
+         "after": "{{Numdisplay|109}}"
+        },
+        {
+         "label": "Portal y",
+         "after": "{{Numdisplay|508}}"
+        },
+        {
+         "label": "Charge cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Efficiency requirement",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Level requirement",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "table": "Worship Totem",
+     "place": [
+      "World 3",
+      "Worship"
+     ],
+     "repository": "WorshipTotemRepo"
+    },
+    {
+     "name": "Trial",
+     "changed": [
+      {
+       "name": "Frosty Firefight",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Totem",
+         "inside": [
+          {
+           "label": "Monster hp multiplier",
+           "before": "{{Numdisplay|18}}",
+           "after": "{{Numdisplay|15}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Clash of Cans",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Totem",
+         "inside": [
+          {
+           "label": "Monster hp multiplier",
+           "before": "{{Numdisplay|34}}",
+           "after": "{{Numdisplay|30}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tower Defence 6",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Totem",
+         "inside": [
+          {
+           "label": "Efficiency requirement",
+           "before": "{{Numdisplay|25000}}",
+           "after": "{{Numdisplay|20000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Tower Defence 7",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Totem",
+         "inside": [
+          {
+           "label": "Charge cost",
+           "before": "{{Numdisplay|700}}",
+           "after": "{{Numdisplay|500}}"
+          },
+          {
+           "label": "Efficiency requirement",
+           "before": "{{Numdisplay|250000}}",
+           "after": "{{Numdisplay|150000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Totem",
+         "inside": [
+          {
+           "label": "Monster hp multiplier",
+           "after": "{{Numdisplay|250}}"
+          },
+          {
+           "label": "Monster hue",
+           "after": "{{Numdisplay|210}}"
+          },
+          {
+           "label": "Monster",
+           "after": "w7a8"
+          },
+          {
+           "label": "Totem frame",
+           "after": "{{Numdisplay|126}}"
+          },
+          {
+           "label": "Portal X",
+           "after": "{{Numdisplay|109}}"
+          },
+          {
+           "label": "Portal Y",
+           "after": "{{Numdisplay|508}}"
+          },
+          {
+           "label": "Charge cost",
+           "after": "{{Numdisplay|1000}}"
+          },
+          {
+           "label": "Efficiency requirement",
+           "after": "{{Numdisplay|2500000}}"
+          },
+          {
+           "label": "Level requirement",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        },
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|6}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|18}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "9",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|9}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "10",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|9}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "11",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|25}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "12",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|11}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "13",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|12}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "14",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "15",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|14}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|11}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "16",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "17",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|16}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|30}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "18",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|17}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "19",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|18}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|32}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "20",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|19}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "21",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "22",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|21}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "23",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|22}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "24",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|23}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|3}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "25",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|24}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "26",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|25}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|14}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            }
+           ]
+          },
+          {
+           "label": "27",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|26}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|30}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "28",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|27}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|40}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          },
+          {
+           "label": "29",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|28}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          },
+          {
+           "label": "30",
+           "inside": [
+            {
+             "label": "Trial",
+             "after": "{{Numdisplay|7}}"
+            },
+            {
+             "label": "Wave",
+             "after": "{{Numdisplay|29}}"
+            },
+            {
+             "label": "Count",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Rank",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Size",
+             "after": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Colour",
+             "after": "{{Numdisplay|3}}"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Path nodes",
+         "after": "1) 11 · 2) 12 · 3) 13"
+        },
+        {
+         "label": "Path node flags",
+         "after": "1) 0 · 2) 0 · 3) 0"
+        }
+       ]
+      }
+     ],
+     "table": "Worship Trial",
+     "place": [
+      "World 3",
+      "Worship"
+     ],
+     "repository": "WorshipTrialRepo"
+    },
+    {
+     "name": "Wave",
+     "new": [
+      {
+       "name": "7:0",
+       "key": "7:0",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:1",
+       "key": "7:1",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:2",
+       "key": "7:2",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:3",
+       "key": "7:3",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:4",
+       "key": "7:4",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:5",
+       "key": "7:5",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:6",
+       "key": "7:6",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:7",
+       "key": "7:7",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:8",
+       "key": "7:8",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:9",
+       "key": "7:9",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:10",
+       "key": "7:10",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:11",
+       "key": "7:11",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:12",
+       "key": "7:12",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:13",
+       "key": "7:13",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:14",
+       "key": "7:14",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:15",
+       "key": "7:15",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:16",
+       "key": "7:16",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:17",
+       "key": "7:17",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:18",
+       "key": "7:18",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:19",
+       "key": "7:19",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:20",
+       "key": "7:20",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:21",
+       "key": "7:21",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:22",
+       "key": "7:22",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:23",
+       "key": "7:23",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:24",
+       "key": "7:24",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:25",
+       "key": "7:25",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "7:26",
+       "key": "7:26",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:27",
+       "key": "7:27",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "7:28",
+       "key": "7:28",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "7:29",
+       "key": "7:29",
+       "fields": [
+        {
+         "label": "Trial",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Wave",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Count",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Size",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Colour",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Worship Wave",
+     "place": [
+      "World 3",
+      "Worship"
+     ],
+     "repository": "WorshipWaveRepo"
+    }
+   ],
+   "size": 102215
+  }
+ ]
+}

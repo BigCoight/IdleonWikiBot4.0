@@ -454,7 +454,6 @@
 "subjects/all_systems/royal_guardian.py" = 1
 "subjects/cards/card_packs/card_pack.py" = 1
 "subjects/enemies/enemy.py" = 2
-"subjects/items/item_extras.py" = 1
 "subjects/items/item_source.py" = 3
 "subjects/npcs/npc.py" = 5
 "subjects/world_1/anvil/anvil.py" = 1
@@ -871,7 +870,7 @@
 "subjects/general/skills/skilling.py" = 12
 "subjects/items/equipment_sets/set_bonuses.py" = 5
 "subjects/items/item.py" = 3
-"subjects/items/item_extras.py" = 10
+"subjects/items/item_extras.py" = 9
 "subjects/items/item_source.py" = 9
 "subjects/items/item_uses.py" = 3
 "subjects/items/skeleton_key.py" = 3

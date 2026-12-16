@@ -1,0 +1,723 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "challenges": {
+   "key": "level",
+   "notes": {
+    "page": "Data:The Rift Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "level": 1,
+     "monster": "Slime",
+     "health": 5000000,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "Slime Idle.gif"
+    },
+    {
+     "level": 2,
+     "monster": "Frog",
+     "health": 5560000.000000001,
+     "task": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE { SO FAR...",
+     "task_text": "Collect 3 Rift Tear Drops From Mobs Within 60 Minutes.",
+     "picture_file": "Frog Idle.gif"
+    },
+    {
+     "level": 3,
+     "monster": "Mr Blueberry",
+     "health": 6204980.000000001,
+     "task": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat All Mobs Before They Respawn On 3 Characters.",
+     "picture_file": "Mr Blueberry Idle.gif"
+    },
+    {
+     "level": 4,
+     "monster": "Mashed Potato",
+     "health": 6949644.480000002,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "Mashed Potato Idle.gif"
+    },
+    {
+     "level": 5,
+     "monster": "Rift Spooker",
+     "health": 7811550.028880003,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Rift Spooker Idle.gif"
+    },
+    {
+     "level": 6,
+     "monster": "Bloque",
+     "health": 8811708.416000003,
+     "task": "GET 1000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 1000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Bloque Idle.gif"
+    },
+    {
+     "level": 7,
+     "monster": "Quenchie",
+     "health": 9975327.10816876,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Quenchie Idle.gif"
+    },
+    {
+     "level": 8,
+     "monster": "Baby Boa",
+     "health": 11332720.633476583,
+     "task": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
+     "task_text": "Get An Orb Score Of 180 On Your Divine Knight.",
+     "picture_file": "Baby Boa Idle.gif"
+    },
+    {
+     "level": 9,
+     "monster": "Soda Can",
+     "health": 12920434.788825355,
+     "task": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Wormhole Score Of 60 On Your Elemental Sorcerer.",
+     "picture_file": "Soda Can Idle.gif"
+    },
+    {
+     "level": 10,
+     "monster": "Rift Slug",
+     "health": 14782636.611686725,
+     "task": "KILL 200000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 200,000 Monsters While Afk.",
+     "picture_file": "Rift Slug Idle.gif"
+    },
+    {
+     "level": 11,
+     "monster": "Mamooth",
+     "health": 16972836.94961113,
+     "task": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE { SO FAR...",
+     "task_text": "Collect 3 Rift Tear Drops From Mobs Within 60 Minutes.",
+     "picture_file": "Mamooth Idle.gif"
+    },
+    {
+     "level": 12,
+     "monster": "Suggma",
+     "health": 19939469.727906752,
+     "task": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 5000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Suggma Idle.gif"
+    },
+    {
+     "level": 13,
+     "monster": "Sand Castle",
+     "health": 23587241.25100469,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "Sand Castle Idle.gif"
+    },
+    {
+     "level": 14,
+     "monster": "Gigafrog",
+     "health": 28095020.619197227,
+     "task": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat All Mobs Before They Respawn On 3 Characters.",
+     "picture_file": "Gigafrog Idle.gif"
+    },
+    {
+     "level": 15,
+     "monster": "Rift Spooker",
+     "health": 33694161.346321,
+     "task": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 1,000,000 Monsters While Afk.",
+     "picture_file": "Rift Spooker Idle.gif"
+    },
+    {
+     "level": 16,
+     "monster": "Sandy Pot",
+     "health": 40685308.14581172,
+     "task": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Pirate Flag Score Of 75 On Your Siege Breaker.",
+     "picture_file": "Sandy Pot Idle.gif"
+    },
+    {
+     "level": 17,
+     "monster": "Frost Flake",
+     "health": 49461006.01255254,
+     "task": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 5000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Frost Flake Idle.gif"
+    },
+    {
+     "level": 18,
+     "monster": "Octodar",
+     "health": 60536249.92978099,
+     "task": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
+     "task_text": "Get An Orb Score Of 180 On Your Divine Knight.",
+     "picture_file": "Octodar Idle.gif"
+    },
+    {
+     "level": 19,
+     "monster": "Neyeptune",
+     "health": 74589948.84634334,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Neyeptune Idle.gif"
+    },
+    {
+     "level": 20,
+     "monster": "Rift Jocund",
+     "health": 92521456.80442667,
+     "task": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 1,000,000 Monsters While Afk.",
+     "picture_file": "Rift Jocund Idle.gif"
+    },
+    {
+     "level": 21,
+     "monster": "Molti",
+     "health": 115527995.81824854,
+     "task": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat All Mobs Before They Respawn On 3 Characters.",
+     "picture_file": "Molti Idle.gif"
+    },
+    {
+     "level": 22,
+     "monster": "Floofie",
+     "health": 166953304.26178175,
+     "task": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Pirate Flag Score Of 75 On Your Siege Breaker.",
+     "picture_file": "Floofie Idle.gif"
+    },
+    {
+     "level": 23,
+     "monster": "Moonmoon",
+     "health": 245630027.90127695,
+     "task": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 5000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Moonmoon Idle.gif"
+    },
+    {
+     "level": 24,
+     "monster": "Carrotman",
+     "health": 367820398.5938999,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "Carrotman Idle.gif"
+    },
+    {
+     "level": 25,
+     "monster": "Rift Slug",
+     "health": 560467147.1911659,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Slug Idle.gif"
+    },
+    {
+     "level": 26,
+     "monster": "Clammie",
+     "health": 868799007.5383245,
+     "task": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE { SO FAR...",
+     "task_text": "Collect 3 Rift Tear Drops From Mobs Within 60 Minutes.",
+     "picture_file": "Clammie Idle.gif"
+    },
+    {
+     "level": 27,
+     "monster": "Bored Bean",
+     "health": 1369748125.4859018,
+     "task": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Wormhole Score Of 60 On Your Elemental Sorcerer.",
+     "picture_file": "Bored Bean Idle.gif"
+    },
+    {
+     "level": 28,
+     "monster": "Snowman",
+     "health": 2195908963.365249,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Snowman Idle.gif"
+    },
+    {
+     "level": 29,
+     "monster": "Sand Giant",
+     "health": 3578842530.350407,
+     "task": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
+     "task_text": "Get An Orb Score Of 180 On Your Divine Knight.",
+     "picture_file": "Sand Giant Idle.gif"
+    },
+    {
+     "level": 30,
+     "monster": "Rift Hivemind",
+     "health": 5928301434.779775,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Hivemind Idle.gif"
+    },
+    {
+     "level": 31,
+     "monster": "Green Mushroom",
+     "health": 9978941306.084757,
+     "task": "GET 1000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 1000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Green Mushroom Idle.gif"
+    },
+    {
+     "level": 32,
+     "monster": "Cryosnake",
+     "health": 15510590955.429903,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "Cryosnake Idle.gif"
+    },
+    {
+     "level": 33,
+     "monster": "Dedotated Ram",
+     "health": 24373963479.664547,
+     "task": "KILL 200000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 200,000 Monsters While Afk.",
+     "picture_file": "Dedotated Ram Idle.gif"
+    },
+    {
+     "level": 34,
+     "monster": "Gelatinous Cuboid",
+     "health": 38720116161.09003,
+     "task": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat All Mobs Before They Respawn On 3 Characters.",
+     "picture_file": "Gelatinous Cuboid Idle.gif"
+    },
+    {
+     "level": 35,
+     "monster": "Rift Spooker",
+     "health": 62175491020.21317,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Spooker Idle.gif"
+    },
+    {
+     "level": 36,
+     "monster": "Mafioso",
+     "health": 100909927505.55731,
+     "task": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Pirate Flag Score Of 75 On Your Siege Breaker.",
+     "picture_file": "Mafioso Idle.gif"
+    },
+    {
+     "level": 37,
+     "monster": "Cheese Nub",
+     "health": 165516502080.22507,
+     "task": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE { SO FAR...",
+     "task_text": "Collect 3 Rift Tear Drops From Mobs Within 60 Minutes.",
+     "picture_file": "Cheese Nub Idle.gif"
+    },
+    {
+     "level": 38,
+     "monster": "Flying Worm",
+     "health": 274348556098.81378,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Flying Worm Idle.gif"
+    },
+    {
+     "level": 39,
+     "monster": "Fire Spirit",
+     "health": 459494015390.0627,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Fire Spirit Idle.gif"
+    },
+    {
+     "level": 40,
+     "monster": "Rift Jocund",
+     "health": 777562388539.8655,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Jocund Idle.gif"
+    },
+    {
+     "level": 41,
+     "monster": "Ghost",
+     "health": 1329326934272.277,
+     "task": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat All Mobs Before They Respawn On 3 Characters.",
+     "picture_file": "Ghost (Event) Idle.gif"
+    },
+    {
+     "level": 42,
+     "monster": "Crescent Spud",
+     "health": 2295794742748.022,
+     "task": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 5000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Crescent Spud Idle.gif"
+    },
+    {
+     "level": 43,
+     "monster": "Penguin",
+     "health": 4005005012977.93,
+     "task": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
+     "task_text": "Get An Orb Score Of 180 On Your Divine Knight.",
+     "picture_file": "Penguin Idle.gif"
+    },
+    {
+     "level": 44,
+     "monster": "Tremor Wurm",
+     "health": 7056777352219.238,
+     "task": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Wormhole Score Of 60 On Your Elemental Sorcerer.",
+     "picture_file": "Tremor Wurm Idle.gif"
+    },
+    {
+     "level": 45,
+     "monster": "Rift Stalker",
+     "health": 9808920519584.74,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Stalker Idle.gif"
+    },
+    {
+     "level": 46,
+     "monster": "Lampar",
+     "health": 13634399522222.791,
+     "task": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 1,000,000 Monsters While Afk.",
+     "picture_file": "Lampar Idle.gif"
+    },
+    {
+     "level": 47,
+     "monster": "Stiltmole",
+     "health": 18951815335889.684,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Stiltmole Idle.gif"
+    },
+    {
+     "level": 48,
+     "monster": "Choccie",
+     "health": 26343023316886.656,
+     "task": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE { SO FAR...",
+     "task_text": "Collect 3 Rift Tear Drops From Mobs Within 60 Minutes.",
+     "picture_file": "Choccie Idle.gif"
+    },
+    {
+     "level": 49,
+     "monster": "Stilted Seeker",
+     "health": 36616802410472.46,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Stilted Seeker Idle.gif"
+    },
+    {
+     "level": 50,
+     "monster": "Rift Hivemind",
+     "health": 50897355350556.73,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Hivemind Idle.gif"
+    },
+    {
+     "level": 51,
+     "monster": "Sprout Spirit",
+     "health": 70747323937273.86,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Sprout Spirit Idle.gif"
+    },
+    {
+     "level": 52,
+     "monster": "Maccie",
+     "health": 98338780272810.66,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Maccie Idle.gif"
+    },
+    {
+     "level": 53,
+     "monster": "Rat",
+     "health": 136690904579206.83,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rat Idle.gif"
+    },
+    {
+     "level": 54,
+     "monster": "Frog",
+     "health": 190000357365097.5,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Frog Idle.gif"
+    },
+    {
+     "level": 55,
+     "monster": "Rift Slug",
+     "health": 264100496737485.56,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Rift Slug Idle.gif"
+    },
+    {
+     "level": 56,
+     "monster": "Donut",
+     "health": 367099690465104.94,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Donut Idle.gif"
+    },
+    {
+     "level": 57,
+     "monster": "Baby Troll",
+     "health": 510268569746496,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Baby Troll Idle.gif"
+    },
+    {
+     "level": 58,
+     "monster": "Ricecake",
+     "health": 709273311947629.5,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Ricecake Idle.gif"
+    },
+    {
+     "level": 59,
+     "monster": "Flombeige",
+     "health": 985889903607205,
+     "task": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED { SO FAR...",
+     "task_text": "Kill 5,000,000 Monsters While Afk.",
+     "picture_file": "Flombeige Idle.gif"
+    },
+    {
+     "level": 60,
+     "monster": "Rift Spooker",
+     "health": 1370386966014015,
+     "task": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat Any Monster Here On 11 Chars.",
+     "picture_file": "Rift Spooker Idle.gif"
+    },
+    {
+     "level": 61,
+     "monster": "River Spirit",
+     "health": 1904837882759481.2,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "River Spirit Idle.gif"
+    },
+    {
+     "level": 62,
+     "monster": "Purgatory Stalker",
+     "health": 2647724657035679,
+     "task": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE { SO FAR...",
+     "task_text": "Get 5000 Skull Points. Better Skulls Are Worth More.",
+     "picture_file": "Purgatory Stalker Idle.gif"
+    },
+    {
+     "level": 63,
+     "monster": "Lantern Spirit",
+     "health": 3680337273279594,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Lantern Spirit Idle.gif"
+    },
+    {
+     "level": 64,
+     "monster": "Mama Troll",
+     "health": 5115668809858637,
+     "task": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat Any Monster Here On 11 Chars.",
+     "picture_file": "Mama Troll Idle.gif"
+    },
+    {
+     "level": 65,
+     "monster": "Rift Jocund",
+     "health": 7110779645703505,
+     "task": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS { SO FAR...",
+     "task_text": "Get A Pirate Flag Score Of 75 On Your Siege Breaker.",
+     "picture_file": "Rift Jocund Idle.gif"
+    },
+    {
+     "level": 66,
+     "monster": "Leek Spirit",
+     "health": 4.447792668387543e+19,
+     "task": "DEFEAT 500 MONSTERS WITHIN 5 MIN. @ YOU'VE DEFEATED { SO FAR...",
+     "task_text": "Defeat 500 Monsters Within 5 Min.",
+     "picture_file": "Leek Spirit Idle.gif"
+    },
+    {
+     "level": 67,
+     "monster": "Ceramic Spirit",
+     "health": 2.7820943140764084e+20,
+     "task": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat All Mobs Before They Respawn On 3 Characters.",
+     "picture_file": "Ceramic Spirit Idle.gif"
+    },
+    {
+     "level": 68,
+     "monster": "Skydoggie Spirit",
+     "health": 1.7401999934547936e+21,
+     "task": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat The Mega Monster, Who Can Self Heal, On 4 Chars.",
+     "picture_file": "Skydoggie Spirit Idle.gif"
+    },
+    {
+     "level": 69,
+     "monster": "Samurai Guardian",
+     "health": 1.0884950959059735e+22,
+     "task": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
+     "task_text": "Get An Orb Score Of 180 On Your Divine Knight.",
+     "picture_file": "Samurai Guardian Idle.gif"
+    },
+    {
+     "level": 70,
+     "monster": "Rift Stalker",
+     "health": 6.808536824891865e+22,
+     "task": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR...",
+     "task_text": "Defeat Any Monster Here On 11 Chars.",
+     "picture_file": "Rift Stalker Idle.gif"
+    },
+    {
+     "level": 71,
+     "monster": "Slime",
+     "health": 4.258739783969862e+23,
+     "task": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
+     "task_text": "You Cannot Progress Further. But There Will Be More...",
+     "picture_file": "Slime Idle.gif"
+    }
+   ],
+   "fields": [
+    "health",
+    "level",
+    "monster",
+    "picture_file",
+    "task",
+    "task_text"
+   ]
+  },
+  "bonuses": {
+   "key": "name",
+   "notes": {
+    "page": "Data:The Rift Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Trap Box Vacuum",
+     "bonus": 1,
+     "opensAt": 6,
+     "description": "The trapper drone in World 3 will automatically collect traps every 24 hours, and will deposit the critters into your Storage Chest if there is space. @ The EXP from the Traps goes to the owner of the traps.",
+     "opens_at": 6,
+     "icon_file": "Rift Bonus 1.png"
+    },
+    {
+     "name": "Infinite Stars",
+     "bonus": 2,
+     "opensAt": 11,
+     "description": "Permanently transforms Star Signs into Infinite Star Signs, which always give their bonus AND don't give the negatives. Infinite Star Signs are indicated by a little infinity icon, and are transformed in a specific order, so you don't get to choose. Get more from Shiny Pets in Breeding...",
+     "opens_at": 11,
+     "icon_file": "Rift Bonus 2.png"
+    },
+    {
+     "name": "Skill Mastery",
+     "bonus": 3,
+     "opensAt": 16,
+     "description": null,
+     "opens_at": 16,
+     "icon_file": "Rift Bonus 3.png"
+    },
+    {
+     "name": "Eclipse Skulls",
+     "bonus": 4,
+     "opensAt": 21,
+     "description": "You can now get Eclipse Skulls in Deathnote, unlocked at 1,000,000,000 kills. Eclipse Skulls are worth 20 points, and you also get +5% Multiplicative Damage.",
+     "opens_at": 21,
+     "icon_file": "Rift Bonus 4.png"
+    },
+    {
+     "name": "Stamp Mastery",
+     "bonus": 5,
+     "opensAt": 26,
+     "description": "Every 100 total levels of all your stamps, you get a 1% chance to get a 'Gilded Stamp' 95% Reduction in Stamp Upgrade costs. This chance happens every day you log in, and they stack for whenever you want to use them!",
+     "opens_at": 26,
+     "icon_file": "Rift Bonus 5.png"
+    },
+    {
+     "name": "Eldritch Artifact",
+     "bonus": 6,
+     "opensAt": 31,
+     "description": "You can now get Eldritch Artifacts from sailing, but only if you've found the Ancient form first.",
+     "opens_at": 31,
+     "icon_file": "Rift Bonus 6.png"
+    },
+    {
+     "name": "Vial Mastery",
+     "bonus": 7,
+     "opensAt": 36,
+     "description": "Each Lv 13 'Gold Crown Vial' you have now gives you a 1.02x boost to ALL Vial Bonuses!",
+     "opens_at": 36,
+     "icon_file": "Rift Bonus 7.png"
+    },
+    {
+     "name": "Construct Mastery",
+     "bonus": 8,
+     "opensAt": 41,
+     "description": null,
+     "opens_at": 41,
+     "icon_file": "Rift Bonus 8.png"
+    },
+    {
+     "name": "Ruby Cards",
+     "bonus": 9,
+     "opensAt": 46,
+     "description": "You can now level up your cards to Lv 6. Yea, you'd think it would be Lv 5 but remember, 0 stars is actually Lv 1. So yea, Ruby Cards are 5 star cards, which means they are technically lv 6!",
+     "opens_at": 46,
+     "icon_file": "Rift Bonus 9.png"
+    },
+    {
+     "name": "Killroy Prime",
+     "bonus": 10,
+     "opensAt": 51,
+     "description": "The most kills you have on each monster type in Killroy's Slaughterhouse is added up, resulting in your TOTAL KILLS score. The higher this is, the higher your Damage Multiplier bonus below is, which applies to all characters all the time!",
+     "opens_at": 51,
+     "icon_file": "Rift Bonus 10.png"
+    },
+    {
+     "name": "Sneak Mastery",
+     "bonus": 11,
+     "opensAt": 56,
+     "description": "Once you reach the top floor of the Ninja Castle, you can restart from the bottom on a higher difficulty for increased Jade and Sneaking EXP gain, as well as a new Mastery Bonus tier! @   @ You can change which Mastery Difficulty you're on whenever you want with no penalty, don't worry.",
+     "opens_at": 56,
+     "icon_file": "Rift Bonus 11.png"
+    },
+    {
+     "name": "Cooking Mastery",
+     "bonus": 12,
+     "opensAt": 61,
+     "description": "The Meal Menu in W4 now has the MASTERY shelf! Gain Mastery EXP to rank up, each rank gives you Pink and Yellow PTS. Pink are spent boosting Cooking in various ways, Yellow are spent boosting Meals directly. @ Your Max Ribbon Rank has been raised by +5",
+     "opens_at": 61,
+     "icon_file": "Rift Bonus 12.png"
+    },
+    {
+     "name": "Celestial Skulls",
+     "bonus": 13,
+     "opensAt": 66,
+     "description": null,
+     "opens_at": 66,
+     "icon_file": "Rift Bonus 13.png"
+    },
+    {
+     "name": "Rift Guy",
+     "bonus": 14,
+     "opensAt": 71,
+     "description": "Hey, it's me, the Rift Guy. I know I know, I'm kind of a big deal... anyway, so like, there isn't anything else to unlock in the Rift at the moment. But it won't be this way forever, so don't forget about me. Not like you would, I mean who could forget this handsome face.",
+     "opens_at": 71,
+     "icon_file": "Rift Bonus 14.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "description",
+    "icon_file",
+    "name",
+    "opensAt",
+    "opens_at"
+   ]
+  }
+ }
+}

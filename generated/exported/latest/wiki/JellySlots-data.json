@@ -1,0 +1,376 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "sources": {
+   "key": "title",
+   "notes": {
+    "page": "Data:Jelly Slots Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "title": "Slot Unlocking",
+     "kind": "upgrade",
+     "how": "bought",
+     "each": 1,
+     "per": null,
+     "cap": null,
+     "picture": null
+    },
+    {
+     "title": "Another Unlock",
+     "kind": "upgrade",
+     "how": "level",
+     "each": 1,
+     "per": null,
+     "cap": 25,
+     "picture": null
+    },
+    {
+     "title": "Loveloon",
+     "kind": "obstruction",
+     "how": "removed",
+     "each": 1,
+     "per": null,
+     "cap": null,
+     "picture": null
+    },
+    {
+     "title": "ban_j",
+     "kind": "bundle",
+     "how": "owned",
+     "each": null,
+     "per": null,
+     "cap": null,
+     "picture": "ban_j.png"
+    },
+    {
+     "title": "Two Time Jelly Operation",
+     "kind": "legend talent",
+     "how": "levels",
+     "each": null,
+     "per": 2,
+     "cap": 3,
+     "picture": null
+    },
+    {
+     "title": "Ivory Locket",
+     "kind": "event shop",
+     "how": "bought",
+     "each": 3,
+     "per": null,
+     "cap": null,
+     "picture": null
+    }
+   ],
+   "fields": [
+    "cap",
+    "each",
+    "how",
+    "kind",
+    "per",
+    "picture",
+    "title"
+   ]
+  },
+  "free": {
+   "key": "number",
+   "notes": {
+    "page": "Data:Jelly Slots Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "number": 0,
+     "source": "start",
+     "slots": [
+      77,
+      95,
+      78,
+      96
+     ]
+    },
+    {
+     "number": 1,
+     "source": "obstruction",
+     "slots": [
+      76,
+      94
+     ]
+    },
+    {
+     "number": 2,
+     "source": "obstruction",
+     "slots": [
+      75,
+      93
+     ]
+    }
+   ],
+   "fields": [
+    "number",
+    "slots",
+    "source"
+   ]
+  },
+  "plots": {
+   "key": "number",
+   "notes": {
+    "page": "Data:Jelly Slots Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "number": 1,
+     "across": 5,
+     "down": 1,
+     "first_slot": 0
+    },
+    {
+     "number": 2,
+     "across": 4,
+     "down": 1,
+     "first_slot": 5
+    },
+    {
+     "number": 3,
+     "across": 4,
+     "down": 1,
+     "first_slot": 9
+    },
+    {
+     "number": 4,
+     "across": 3,
+     "down": 1,
+     "first_slot": 13
+    },
+    {
+     "number": 5,
+     "across": 2,
+     "down": 1,
+     "first_slot": 16
+    },
+    {
+     "number": 6,
+     "across": 5,
+     "down": 1,
+     "first_slot": 18
+    },
+    {
+     "number": 7,
+     "across": 4,
+     "down": 1,
+     "first_slot": 23
+    },
+    {
+     "number": 8,
+     "across": 4,
+     "down": 1,
+     "first_slot": 27
+    },
+    {
+     "number": 9,
+     "across": 3,
+     "down": 1,
+     "first_slot": 31
+    },
+    {
+     "number": 10,
+     "across": 2,
+     "down": 1,
+     "first_slot": 34
+    },
+    {
+     "number": 11,
+     "across": 5,
+     "down": 1,
+     "first_slot": 36
+    },
+    {
+     "number": 12,
+     "across": 4,
+     "down": 1,
+     "first_slot": 41
+    },
+    {
+     "number": 13,
+     "across": 4,
+     "down": 1,
+     "first_slot": 45
+    },
+    {
+     "number": 14,
+     "across": 3,
+     "down": 1,
+     "first_slot": 49
+    },
+    {
+     "number": 15,
+     "across": 2,
+     "down": 1,
+     "first_slot": 52
+    },
+    {
+     "number": 16,
+     "across": 7,
+     "down": 1,
+     "first_slot": 54
+    },
+    {
+     "number": 17,
+     "across": 2,
+     "down": 1,
+     "first_slot": 65
+    },
+    {
+     "number": 18,
+     "across": 1,
+     "down": 4,
+     "first_slot": 67
+    },
+    {
+     "number": 19,
+     "across": 4,
+     "down": 1,
+     "first_slot": 68
+    },
+    {
+     "number": 20,
+     "across": 3,
+     "down": 2,
+     "first_slot": 72
+    },
+    {
+     "number": 21,
+     "across": 2,
+     "down": 2,
+     "first_slot": 83
+    },
+    {
+     "number": 22,
+     "across": 2,
+     "down": 2,
+     "first_slot": 86
+    },
+    {
+     "number": 23,
+     "across": 2,
+     "down": 1,
+     "first_slot": 88
+    },
+    {
+     "number": 24,
+     "across": 2,
+     "down": 1,
+     "first_slot": 106
+    },
+    {
+     "number": 25,
+     "across": 7,
+     "down": 1,
+     "first_slot": 108
+    },
+    {
+     "number": 26,
+     "across": 2,
+     "down": 1,
+     "first_slot": 119
+    },
+    {
+     "number": 27,
+     "across": 4,
+     "down": 1,
+     "first_slot": 122
+    },
+    {
+     "number": 28,
+     "across": 5,
+     "down": 1,
+     "first_slot": 126
+    },
+    {
+     "number": 29,
+     "across": 5,
+     "down": 1,
+     "first_slot": 131
+    },
+    {
+     "number": 30,
+     "across": 4,
+     "down": 1,
+     "first_slot": 136
+    },
+    {
+     "number": 31,
+     "across": 1,
+     "down": 3,
+     "first_slot": 140
+    },
+    {
+     "number": 32,
+     "across": 1,
+     "down": 3,
+     "first_slot": 141
+    },
+    {
+     "number": 33,
+     "across": 1,
+     "down": 3,
+     "first_slot": 142
+    },
+    {
+     "number": 34,
+     "across": 1,
+     "down": 3,
+     "first_slot": 143
+    },
+    {
+     "number": 35,
+     "across": 5,
+     "down": 1,
+     "first_slot": 144
+    },
+    {
+     "number": 36,
+     "across": 5,
+     "down": 1,
+     "first_slot": 149
+    },
+    {
+     "number": 37,
+     "across": 4,
+     "down": 1,
+     "first_slot": 154
+    },
+    {
+     "number": 38,
+     "across": 5,
+     "down": 1,
+     "first_slot": 162
+    },
+    {
+     "number": 39,
+     "across": 5,
+     "down": 1,
+     "first_slot": 167
+    },
+    {
+     "number": 40,
+     "across": 4,
+     "down": 1,
+     "first_slot": 172
+    }
+   ],
+   "fields": [
+    "across",
+    "down",
+    "first_slot",
+    "number"
+   ]
+  }
+ }
+}

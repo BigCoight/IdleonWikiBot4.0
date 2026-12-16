@@ -1,0 +1,102 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 4",
+ "system": "Laboratory",
+ "builds": [
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Lab Bonus",
+     "changed": [
+      {
+       "name": "Animal Farm",
+       "key": "Animal Farm",
+       "picture": "Animal Farm Lab Bonus.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "+1% Total Damage for every different species you have bred within Pet Breeding. You just need to breed the pet type one time for it to count!<br>-",
+         "after": "+1% Total Damage for every different species you have bred within Mob Breeding. You just need to breed the Mob type one time for it to count!<br>-"
+        }
+       ]
+      }
+     ],
+     "table": "Lab Bonus",
+     "place": [
+      "World 4",
+      "Laboratory"
+     ],
+     "repository": "LabBonusRepo"
+    },
+    {
+     "name": "Jewel",
+     "changed": [
+      {
+       "name": "Emerald Ulthurite",
+       "key": "Emerald Ulthurite",
+       "picture": "Console Jewel Emerald Ulthurite.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "Special Pets in the Fenceyard level up their Passive Bonuses +x% faster",
+         "after": "Shiny Mobs in the Fenceyard level up their Passive Bonuses +x% faster"
+        },
+        {
+         "label": "Description",
+         "before": "Boosts Pet Passive level up rate",
+         "after": "Boosts Shiny Mob level up rate"
+        }
+       ]
+      }
+     ],
+     "table": "Lab Jewel",
+     "place": [
+      "World 4",
+      "Laboratory",
+      "Lab Jewels"
+     ],
+     "repository": "LabJewelRepo"
+    }
+   ],
+   "size": 5630
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "jewels",
+       "key": "jewels",
+       "fields": [
+        {
+         "label": "Wide bubbles",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Below level",
+         "before": "{{Numdisplay|1500}}",
+         "after": "{{Numdisplay|10000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Laboratory Rules",
+     "place": [
+      "World 4",
+      "Laboratory"
+     ],
+     "repository": "LaboratoryRules"
+    }
+   ],
+   "size": 1795
+  }
+ ]
+}

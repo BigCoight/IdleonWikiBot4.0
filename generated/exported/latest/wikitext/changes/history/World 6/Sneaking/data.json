@@ -1,0 +1,761 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 6",
+ "system": "Sneaking",
+ "builds": [
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Item",
+     "new": [
+      {
+       "name": "Supra Symbol",
+       "key": "NjSym3",
+       "picture": "Supra Symbol.png",
+       "fields": [
+        {
+         "label": "Kind",
+         "after": "symbol"
+        },
+        {
+         "label": "Description",
+         "after": "Hold down for a x chance to boost this slot to Lv x. Charms here will then give a $x higher bonus!"
+        },
+        {
+         "label": "Chance multiplier",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Item",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingItemRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Way of Haste",
+       "key": "Way of Haste",
+       "picture": "Way of Haste.png",
+       "fields": [
+        {
+         "label": "Needs",
+         "before": "Respect for the Art",
+         "after": "Respectful Minded"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Respectful Minded",
+       "key": "Respectful Minded",
+       "picture": "Respectful Minded.png",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% bonus Sneaking EXP gain."
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|8500}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Needs",
+         "after": "Currency Conduit"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Successful Symbols",
+       "key": "Successful Symbols",
+       "picture": "Successful Symbols.png",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "There is now a 4th symbol type, and all symbols are successful {1 + 0.05 per level}x more often."
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|1000000000000000000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|6.3}}"
+        },
+        {
+         "label": "Coral level required",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}}"
+        }
+       ]
+      },
+      {
+       "name": "Grievance Garlands",
+       "key": "Grievance Garlands",
+       "picture": "Grievance Garlands.png",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Get {1 + 0.25 per level}x more Funeral Flowers whenever a Ninja gets KO'd."
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|10000000000000000000000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|323.5}}"
+        },
+        {
+         "label": "Coral level required",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|26}} · {{Numdisplay|251}} · {{Numdisplay|2501}} · {{Numdisplay|25001}}"
+        }
+       ]
+      },
+      {
+       "name": "Omnijade Usable",
+       "key": "Omnijade Usable",
+       "picture": "Omnijade Usable.png",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Get +{1 per level} Omnijade, apply to upgrades to get +1 LV/day without raising cost."
+        },
+        {
+         "label": "Cost base",
+         "after": "{{Numdisplay|100000000000000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1000000000000000}}"
+        },
+        {
+         "label": "Coral level required",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Respect for the Art",
+       "key": "Respect for the Art",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "before": "+{3 per level}% bonus Sneaking EXP gain."
+        },
+        {
+         "label": "Cost base",
+         "before": "{{Numdisplay|8500}}"
+        },
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Needs",
+         "before": "Currency Conduit"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Upgrade",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingUpgradeRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Depth Charge Disposal",
+       "key": "Depth Charge Disposal",
+       "picture": "Emporium Depth Charge Disposal.png",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|67582714911095820000000000000000000000000000000}}",
+         "after": "{{Numdisplay|20274814473328748000000000000000000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Optimal Optometry",
+       "key": "Optimal Optometry",
+       "picture": "Emporium Optimal Optometry.png",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|88583416128056300000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|7972507451525067000000000000000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Menagerie Maxxing",
+       "key": "Menagerie Maxxing",
+       "picture": "Emporium Menagerie Maxxing.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "You get +1 extra mission in the Luminous Menagerie, as well as a small but noble 1.10x hourly Lumi gains multiplier!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|3132038616904392000000000000000000000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Upgrade",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumUpgrade"
+    }
+   ],
+   "size": 25320
+  },
+  {
+   "build": "1.12",
+   "old": "1.11a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Depth Charge Disposal",
+       "key": "Depth Charge Disposal",
+       "picture": "Emporium Depth Charge Disposal.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All Minehead opponents in Mr. Minehead's Depth Charge game have 1 less Depth Charge to deploy! Less mines means less booms!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|67582714911095820000000000000000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Optimal Optometry",
+       "key": "Optimal Optometry",
+       "picture": "Emporium Optimal Optometry.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Your Optical Monocles give 1.35x more Insight EXP/hr, and your Kaleidoscopes have a 1.06x larger boost to adjacent magnifiers!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|88583416128056300000000000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Upgrade",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumUpgrade"
+    }
+   ],
+   "size": 5610
+  },
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Beanstalk Food",
+     "changed": [
+      {
+       "name": "FoodG13",
+       "key": "FoodG13",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "Increases Drop Rarity by [%.",
+         "after": "Increases Drop Rate by [%."
+        }
+       ]
+      }
+     ],
+     "table": "Beanstalk Food",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "BeanstalkFoodRepo"
+    },
+    {
+     "name": "Mastery",
+     "changed": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Gemstone Ninja Knowledge x +30% DROP RARITY",
+         "after": "Gemstone Ninja Knowledge x +30% DROP RATE"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Mastery",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingMasteryRepo"
+    }
+   ],
+   "size": 2970
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Science Crayon",
+       "key": "Science Crayon",
+       "picture": "Emporium Science Crayon.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+7% Shiny Pet Lv Up Rate and Pet Breeding Rate' per Crop!",
+         "after": "Adds a new bonus type to your crop scientist's Data Sheet! Specifically '+7% Shiny Mob Lv Up Rate and Mob Breeding Rate' per Crop!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Science Chalk",
+       "key": "Science Chalk",
+       "picture": "Emporium Science Chalk.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Adds a new bonus type to your crop scientist! Specifically '+1% Research EXP' per 10 Crops after 200! So 240 crops would only give +4%"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|51511182320076980000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Upgrade",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumUpgrade"
+    }
+   ],
+   "size": 5255
+  },
+  {
+   "build": "1.00",
+   "old": "0.2.41",
+   "tables": [
+    {
+     "name": "Beanstalk Food",
+     "new": [
+      {
+       "name": "FoodG14",
+       "key": "FoodG14",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Spelunking EXP gain by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 0.5738400447714742 · 2) 0.8341103590278788 · 3) 1.1411174144893146"
+        }
+       ]
+      },
+      {
+       "name": "FoodG15",
+       "key": "FoodG15",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Joe Momma by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 1.1476800895429484 · 2) 1.6682207180557576 · 3) 2.282234828978629"
+        }
+       ]
+      }
+     ],
+     "table": "Beanstalk Food",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "BeanstalkFoodRepo"
+    },
+    {
+     "name": "Item",
+     "new": [
+      {
+       "name": "Lesser Symbol",
+       "key": "NjSym0",
+       "picture": "Lesser Symbol.png",
+       "fields": [
+        {
+         "label": "Kind",
+         "after": "symbol"
+        },
+        {
+         "label": "Description",
+         "after": "Hold down for a x chance to boost this slot to Lv x. Charms here will then give a $x higher bonus!"
+        },
+        {
+         "label": "Chance multiplier",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Modest Symbol",
+       "key": "NjSym1",
+       "picture": "Modest Symbol.png",
+       "fields": [
+        {
+         "label": "Kind",
+         "after": "symbol"
+        },
+        {
+         "label": "Description",
+         "after": "Hold down for a x chance to boost this slot to Lv x. Charms here will then give a $x higher bonus!"
+        },
+        {
+         "label": "Chance multiplier",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Symbol",
+       "key": "NjSym2",
+       "picture": "Grand Symbol.png",
+       "fields": [
+        {
+         "label": "Kind",
+         "after": "symbol"
+        },
+        {
+         "label": "Description",
+         "after": "Hold down for a x chance to boost this slot to Lv x. Charms here will then give a $x higher bonus!"
+        },
+        {
+         "label": "Chance multiplier",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Item",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingItemRepo"
+    },
+    {
+     "name": "Mastery",
+     "changed": [
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Haha yea there's no bonus here yet",
+         "after": "Centurion Ninja Knowledge x +10% DAILY CORAL"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Mastery",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingMasteryRepo"
+    },
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "jade_emporium",
+       "key": "jade_emporium",
+       "fields": [
+        {
+         "label": "Golden foods",
+         "inside": [
+          {
+           "label": "16",
+           "after": "{{ItemDisplay|Golden Saltwater Taffy}}"
+          },
+          {
+           "label": "17",
+           "after": "{{ItemDisplay|Golden Sugar Cookie}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Rules",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumRulesRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Emperor Season Pass",
+       "key": "Emperor Season Pass",
+       "picture": "Emperor Season Pass.png",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|81550008421129700000000000}}",
+         "after": "{{Numdisplay|13048001347380750000000000000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Science Fancy Pen",
+       "key": "Science Fancy Pen",
+       "picture": "Emporium Science Fancy Pen.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Adds the 'Spelunky' bonus to your scientist, which boosts both POW and Amber gain by 5% per Crop after 200! So having 210 crops only gives +50%"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|17208763928144255000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Palette Slot",
+       "key": "Palette Slot",
+       "picture": "Emporium Palette Slot.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks +1 Palette Slot in Gaming! This would be kinda pointless on it's own... so it comes with +100% Palette Luck!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|22671231240736020000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Another Gallery Podium",
+       "key": "Another Gallery Podium",
+       "picture": "Emporium Another Gallery Podium.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Pardon my interruption sir, but I must urge you to buy this upgrade... another podium slot for your Gallery would be most becoming indeed!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|29835522173879910000000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Coral Conservationism",
+       "key": "Coral Conservationism",
+       "picture": "Emporium Coral Conservationism.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Boosts daily coral gain at the Coral Reef in World 7 in Shimmerfin Deep Town in the game IdleOn on the Left side of the map by +20%"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|39222769329821743000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Upgrade",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumUpgrade"
+    }
+   ],
+   "size": 24565
+  }
+ ]
+}

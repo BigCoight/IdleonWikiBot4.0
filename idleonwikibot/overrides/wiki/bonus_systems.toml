@@ -831,7 +831,7 @@ apart_by_text = true
 
 [[system]]
 repository = "OreMunchFoodRepo"
-page = "Ore Munch"
+page = "Ore Muncher"
 curve = "bonusCurve"
 
 [[system]]

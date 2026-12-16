@@ -1,0 +1,24 @@
+# CHECKED BY: `views/card_rolls.py` on every build: a card's formula refuses unless each place it tells apart has a line here and each line's place is one the build's facts roll at.
+#
+# What the wiki calls each place the game's code rolls a card a Worship trial or a trap gives.
+#
+# Where a kind's cards roll at more than one rate, each rate is shown with its
+# place's words, so a reader can tell them apart. The words say what the code
+# shows at that place and nothing more: `ActorEvents_340._event_4` is the trial
+# screen handing out a trial's rewards; `_customEvent_TrapStuff` rolls on its
+# "ZZZ" trigger (the claim button, while the trial holds souls) and on "ZZZb"
+# (souls deposited to storage).
+#
+#   [[place]]
+#   group = "ActorEvents_340._event_4"   # <behaviour>.<method>, as the fact groups it
+#   words = "..."                         # what the cell says after the rate
+#
+# WRITTEN BY CODE: no. Nothing in this project writes this file.
+
+[[place]]
+group = "ActorEvents_340._event_4"
+words = "as the trial screen hands out its rewards"
+
+[[place]]
+group = "ActorEvents_340._customEvent_TrapStuff"
+words = "as a trial's souls are claimed or stored"

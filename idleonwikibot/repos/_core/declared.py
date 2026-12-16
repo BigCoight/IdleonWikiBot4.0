@@ -6,15 +6,14 @@ A declared repository names its rule and the repository whose rows it runs on, a
         place = Place("The Caverns", "Fountain")
         priced = Priced(CAVERNS_SHOP_COSTS, "Cost_FountainUPG", over=FountainUpgradeRepo)
 
-The rest is the fact's (:mod:`core.extract.rule_reads`). Where the rule's arguments pick a row of a
-section (``HoleFountUPG[t][i]``), a row's arguments are its key's positions, and the source must read
-that section; where they pick none, the declaration names the row's fields (``args=``). A stepped
-rule's slot is the one save slot it and the rules it calls read by number; where they read several,
-the declaration names it by its save name (``slot=``).
+The rest is the fact's (:mod:`core.extract.rule_reads`). Where the rule's arguments pick a row of a section
+(``HoleFountUPG[t][i]``), a row's arguments are its key's positions, and the source must read that section;
+where they pick none, the declaration names the row's fields (``args=``). A stepped rule's slot is the one
+save slot it and the rules it calls read by number; where they read several, the declaration names it by its
+save name (``slot=``).
 
-The kind's ``build`` is written once, here. The rule runs in the build's environment
-(:mod:`repos._core.rule_runs`): the page's input is the only value not read from the game. A row the
-rule refuses is reported, naming the term.
+The kind's ``build`` is written once, here. The rule runs in the build's environment (:mod:`repos._core.rule_runs`):
+the page's input is the only value not read from the game. A row the rule refuses is reported, naming the term.
 """
 
 from __future__ import annotations
@@ -121,8 +120,7 @@ class Tested:
 class Valued:
     """A rule's number on each row of ``over``, on a fresh account; with no ``over``, once.
 
-    ``terms`` binds each term the rule reads to a field of the row (``("t", "set")``), as
-    :class:`Tested` binds them.
+    ``terms`` binds each term the rule reads to a field of the row (``("t", "set")``), as :class:`Tested` binds them.
     """
 
     fact: Fact[Rules]
@@ -372,7 +370,8 @@ class TestedRepo(_Declared[RuleTest]):
 
 
 class ValuedRepo(_Declared[RuleValue]):
-    """A rule's number on each row of another repository, or once (:class:`Valued`)."""
+    """A rule's number on each row of another repository, or once (:class:`Valued`); run with the save
+    slots :meth:`given` sets, none by default (a case a page shows, such as an item owned)."""
 
     valued: ClassVar[Valued]
 
@@ -385,7 +384,7 @@ class ValuedRepo(_Declared[RuleValue]):
         rule = self.rule(declared.fact, declared.rule)
         if rule is None:
             return
-        built = environment(self)
+        built = environment(self).with_slots(self.given())
         none: dict[str, GameValue] = {}
         rows = [(declared.rule, none)] if declared.over is None else [
             (key, bound) for key, row in self.over.items() if (bound := _bound(row, declared.terms)) is not None]
@@ -396,3 +395,6 @@ class ValuedRepo(_Declared[RuleValue]):
                 self.refused(f"row {key}", error)
                 continue
             self.add(key, RuleValue(fact=declared.fact.name, rule=declared.rule, row=key, value=value))
+
+    def given(self) -> Mapping[tuple[str, tuple[int | str, ...]], GameValue]:
+        return {}

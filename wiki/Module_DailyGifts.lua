@@ -8,7 +8,8 @@
 --
 -- {{#invoke:DailyGifts|calendar}}         each day's gift for twelve weeks from the day the page was drawn; the reader's browser ticks today and shows it and the 13 days after.
 -- {{#invoke:DailyGifts|rewards}}          every open set's rewards with their chances in a gift box, a table each.
--- {{#invoke:DailyGifts|rewards|set=<n>}}  one set's rewards.
+-- {{#invoke:DailyGifts|rewards|set=<n>}}  one set's rewards. Each table gives the chances once the set's hat, cape or
+--                                         pickaxe, or nametags are owned.
 -- {{#invoke:DailyGifts|boxes}}            how many rewards each kind of box gives.
 -- {{#invoke:DailyGifts|plushies}}         every plushie, with each level's bonus and the copies it needs.
 -- {{#invoke:DailyGifts|bonuses}}          each set's four bonuses and how each is applied.
@@ -133,7 +134,14 @@ end
 -- The set's reward columns, in the order of its chances.
 local REWARD_FIELDS = { 'topPlushie', 'nametag', 'cape', 'hat', 'plushie3', 'plushie2', 'plushie1', 'plushie0', 'misc' }
 
--- One set's rewards with their chances in a gift box, captioned with the set's name where asked.
+-- A chance with an item owned; none where the game gives no figure.
+local function owned(chance)
+    return chance and T.chance(chance) or '&mdash;'
+end
+
+-- One set's rewards with their chances in a gift box, and with the set's hat, its cape or pickaxe, or
+-- its nametag's copies owned (each owned item's share goes to another reward); captioned with the
+-- set's name where asked.
 local function setRewards(frame, set, caption)
     local d = data()
     local row = d.sets[set + 1]
@@ -141,13 +149,25 @@ local function setRewards(frame, set, caption)
     for _, one in ipairs(d.rewards[set + 1] or {}) do
         rows[#rows + 1] = {
             key = tostring(one.slot),
-            cells = { reward = rewardName(row[REWARD_FIELDS[one.slot + 1]]), chance = T.chance(one.chance) },
+            cells = {
+                reward = rewardName(row[REWARD_FIELDS[one.slot + 1]]),
+                chance = T.chance(one.chance),
+                hat = owned(one.chanceHatOwned),
+                cape = owned(one.chanceCapeOwned),
+                nametag = owned(one.chanceNametagOwned),
+            },
         }
     end
     return T.draw(frame, {
         name = 'rewards' .. set,
         caption = caption and setName(set) or nil,
-        columns = { { id = 'reward', head = 'Reward' }, { id = 'chance', head = 'Chance', align = 'right' } },
+        columns = {
+            { id = 'reward', head = 'Reward' },
+            { id = 'chance', head = 'Chance', align = 'right' },
+            { id = 'hat', head = row.hat .. ' owned', align = 'right' },
+            { id = 'cape', head = row.cape .. ' owned', align = 'right' },
+            { id = 'nametag', head = row.nametag .. ' copies owned', align = 'right' },
+        },
         rows = rows,
     })
 end

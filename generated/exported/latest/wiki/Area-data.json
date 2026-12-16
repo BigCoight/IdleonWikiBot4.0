@@ -1,0 +1,1412 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "worlds": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Blunder Hills",
+     "world": 1,
+     "file": "Blunder Hills Area Map.png",
+     "anchor": "Blunder Hills World Map"
+    },
+    {
+     "name": "Yum-Yum Desert",
+     "world": 2,
+     "file": "Yum Yum Desert Area Map.png",
+     "anchor": "Yum Yum Desert World Map"
+    },
+    {
+     "name": "Frostbite Tundra",
+     "world": 3,
+     "file": "Frostbite Tundra Area Map.png",
+     "anchor": "Frostbite Tundra World Map"
+    },
+    {
+     "name": "Hyperion Nebula",
+     "world": 4,
+     "file": "Hyperion Nebula Area Map.png",
+     "anchor": "Hyperion Nebula World Map"
+    },
+    {
+     "name": "Smolderin' Plateau",
+     "world": 5,
+     "file": "Smolderin' Plateau Area Map.png",
+     "anchor": "Smolderin' Plateau World Map"
+    },
+    {
+     "name": "Spirited Valley",
+     "world": 6,
+     "file": "Spirited Valley Area Map.png",
+     "anchor": "Spirited Valley World Map"
+    },
+    {
+     "name": "Shimmerfin Deep",
+     "world": 7,
+     "file": "Shimmerfin Deep Area Map.png",
+     "anchor": "Shimmerfin Deep World Map"
+    }
+   ],
+   "constant": {
+    "width": 811,
+    "height": 433
+   },
+   "fields": [
+    "anchor",
+    "file",
+    "height",
+    "name",
+    "width",
+    "world"
+   ]
+  },
+  "areas": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Blunder Hills",
+     "map": 0,
+     "world": 1,
+     "node": "town",
+     "x": 488,
+     "y": 145,
+     "constellation": "A-1"
+    },
+    {
+     "name": "Spore Meadows",
+     "map": 1,
+     "world": 1,
+     "node": "area",
+     "x": 532,
+     "y": 168
+    },
+    {
+     "name": "Froggy Fields",
+     "map": 2,
+     "world": 1,
+     "node": "area",
+     "x": 448,
+     "y": 189
+    },
+    {
+     "name": "Firespark Gulch",
+     "map": 3,
+     "world": 1,
+     "node": "area",
+     "x": 310,
+     "y": 222
+    },
+    {
+     "name": "Tunnels Entrance",
+     "map": 6,
+     "world": 1,
+     "node": "area",
+     "x": 322,
+     "y": 132
+    },
+    {
+     "name": "Freefall Caverns",
+     "map": 7,
+     "world": 1,
+     "node": "area",
+     "x": 222,
+     "y": 143,
+     "constellation": "A-6"
+    },
+    {
+     "name": "Ploppy Sewers",
+     "map": 8,
+     "world": 1,
+     "node": "area",
+     "x": 461,
+     "y": 120,
+     "unlockOnly": true
+    },
+    {
+     "name": "The Office",
+     "map": 9,
+     "world": 1,
+     "node": "area",
+     "x": 399,
+     "y": 108,
+     "unlockOnly": true,
+     "constellation": "A-5"
+    },
+    {
+     "name": "The Ol' Straightaway",
+     "map": 10,
+     "world": 1,
+     "node": "area",
+     "x": 274,
+     "y": 158
+    },
+    {
+     "name": "Echoing Egress",
+     "map": 11,
+     "world": 1,
+     "node": "area",
+     "x": 285,
+     "y": 186,
+     "constellation": "A-10"
+    },
+    {
+     "name": "Slip Slidy Ledges",
+     "map": 12,
+     "world": 1,
+     "node": "area",
+     "x": 183,
+     "y": 201
+    },
+    {
+     "name": "The Base Of The Bark",
+     "map": 13,
+     "world": 1,
+     "node": "area",
+     "x": 683,
+     "y": 182
+    },
+    {
+     "name": "Valley Of The Beans",
+     "map": 14,
+     "world": 1,
+     "node": "area",
+     "x": 566,
+     "y": 198,
+     "constellation": "A-3"
+    },
+    {
+     "name": "Rats Nest",
+     "map": 15,
+     "world": 1,
+     "node": "area",
+     "x": 430,
+     "y": 114,
+     "unlockOnly": true
+    },
+    {
+     "name": "Jungle Perimeter",
+     "map": 16,
+     "world": 1,
+     "node": "area",
+     "x": 636,
+     "y": 214
+    },
+    {
+     "name": "Birch Enclave",
+     "map": 17,
+     "world": 1,
+     "node": "area",
+     "x": 601,
+     "y": 148
+    },
+    {
+     "name": "Hollowed Trunk",
+     "map": 18,
+     "world": 1,
+     "node": "area",
+     "x": 694,
+     "y": 147
+    },
+    {
+     "name": "Winding Willows",
+     "map": 19,
+     "world": 1,
+     "node": "area",
+     "x": 684,
+     "y": 234,
+     "constellation": "A-7"
+    },
+    {
+     "name": "Vegetable Patch",
+     "map": 24,
+     "world": 1,
+     "node": "area",
+     "x": 599,
+     "y": 247
+    },
+    {
+     "name": "Astronomer Passageway",
+     "map": 25,
+     "world": 1,
+     "node": "area",
+     "x": 283,
+     "y": 236
+    },
+    {
+     "name": "Forest Outskirts",
+     "map": 26,
+     "world": 1,
+     "node": "area",
+     "x": 556,
+     "y": 277
+    },
+    {
+     "name": "Encroaching Forest Villas",
+     "map": 27,
+     "world": 1,
+     "node": "area",
+     "x": 474,
+     "y": 311
+    },
+    {
+     "name": "Tucked Away",
+     "map": 28,
+     "world": 1,
+     "node": "area",
+     "x": 459,
+     "y": 357,
+     "constellation": "A-4"
+    },
+    {
+     "name": "End Of The Road",
+     "map": 29,
+     "world": 1,
+     "constellation": "A-9"
+    },
+    {
+     "name": "The Roots",
+     "map": 30,
+     "world": 1,
+     "node": "area",
+     "x": 722,
+     "y": 205
+    },
+    {
+     "name": "Where the Branches End",
+     "map": 31,
+     "world": 1,
+     "node": "area",
+     "x": 722,
+     "y": 108,
+     "constellation": "A-2"
+    },
+    {
+     "name": "Motherlode Pit",
+     "map": 32,
+     "world": 1,
+     "node": "area",
+     "x": 247,
+     "y": 209
+    },
+    {
+     "name": "Dwarven Upper Village",
+     "map": 33,
+     "world": 1,
+     "node": "area",
+     "x": 271,
+     "y": 256
+    },
+    {
+     "name": "Dwarven Lower Village",
+     "map": 34,
+     "world": 1,
+     "node": "area",
+     "x": 236,
+     "y": 268
+    },
+    {
+     "name": "Crimsondrop Cave",
+     "map": 35,
+     "world": 1,
+     "node": "area",
+     "x": 234,
+     "y": 232
+    },
+    {
+     "name": "Dewdrop Colosseum",
+     "map": 36,
+     "world": 1,
+     "node": "area",
+     "x": 564,
+     "y": 142,
+     "unlockOnly": true,
+     "constellation": "A-8"
+    },
+    {
+     "name": "Spike Surprise",
+     "map": 37,
+     "world": 1
+    },
+    {
+     "name": "Meel's Crypt",
+     "map": 38,
+     "world": 1
+    },
+    {
+     "name": "Grandfrog's Backyard",
+     "map": 39,
+     "world": 1,
+     "node": "area",
+     "x": 417,
+     "y": 173,
+     "unlockOnly": true
+    },
+    {
+     "name": "Grandfrog's Gazebo",
+     "map": 40,
+     "world": 1,
+     "node": "area",
+     "x": 447,
+     "y": 160,
+     "unlockOnly": true
+    },
+    {
+     "name": "Pet Park",
+     "map": 41,
+     "world": 1,
+     "node": "area",
+     "x": 529,
+     "y": 130
+    },
+    {
+     "name": "Grand Owl Perch",
+     "map": 42,
+     "world": 1,
+     "node": "area",
+     "x": 591,
+     "y": 113,
+     "unlockOnly": true
+    },
+    {
+     "name": "The Royal Castle",
+     "map": 43,
+     "world": 1
+    },
+    {
+     "name": "Glistening Gallows",
+     "map": 44,
+     "world": 1,
+     "node": "area",
+     "x": 193,
+     "y": 239
+    },
+    {
+     "name": "Blunder Mountain Core",
+     "map": 45,
+     "world": 1,
+     "node": "area",
+     "x": 154,
+     "y": 257
+    },
+    {
+     "name": "YumYum Grotto",
+     "map": 50,
+     "world": 2,
+     "node": "town",
+     "x": 241,
+     "y": 130,
+     "constellation": "B-8"
+    },
+    {
+     "name": "Jar Bridge",
+     "map": 51,
+     "world": 2,
+     "node": "area",
+     "x": 317,
+     "y": 166
+    },
+    {
+     "name": "The Mimic Hole",
+     "map": 52,
+     "world": 2,
+     "node": "area",
+     "x": 358,
+     "y": 241,
+     "constellation": "B-1"
+    },
+    {
+     "name": "Dessert Dunes",
+     "map": 53,
+     "world": 2,
+     "node": "area",
+     "x": 434,
+     "y": 255
+    },
+    {
+     "name": "Salty Shores",
+     "map": 54,
+     "world": 2,
+     "node": "area",
+     "x": 159,
+     "y": 135
+    },
+    {
+     "name": "Faraway Piers",
+     "map": 55,
+     "world": 2,
+     "node": "area",
+     "x": 126,
+     "y": 163,
+     "constellation": "B-2"
+    },
+    {
+     "name": "The Grandioso Canyon",
+     "map": 57,
+     "world": 2,
+     "node": "area",
+     "x": 537,
+     "y": 251,
+     "constellation": "B-3"
+    },
+    {
+     "name": "Shifty Sandbox",
+     "map": 58,
+     "world": 2,
+     "node": "area",
+     "x": 481,
+     "y": 211
+    },
+    {
+     "name": "Pincer Plateau",
+     "map": 59,
+     "world": 2,
+     "node": "area",
+     "x": 439,
+     "y": 170
+    },
+    {
+     "name": "Slamabam Straightaway",
+     "map": 60,
+     "world": 2,
+     "node": "area",
+     "x": 419,
+     "y": 103,
+     "constellation": "B-4"
+    },
+    {
+     "name": "Deepwater Docks",
+     "map": 61,
+     "world": 2,
+     "node": "area",
+     "x": 156,
+     "y": 193
+    },
+    {
+     "name": "The Ring",
+     "map": 62,
+     "world": 2,
+     "node": "area",
+     "x": 495,
+     "y": 108
+    },
+    {
+     "name": "Up Up Down Down",
+     "map": 63,
+     "world": 2,
+     "node": "area",
+     "x": 590,
+     "y": 107,
+     "constellation": "B-7"
+    },
+    {
+     "name": "Sands of Time",
+     "map": 64,
+     "world": 2,
+     "node": "area",
+     "x": 669,
+     "y": 159
+    },
+    {
+     "name": "Djonnuttown",
+     "map": 65,
+     "world": 2,
+     "node": "area",
+     "x": 661,
+     "y": 237
+    },
+    {
+     "name": "Efaunt's Tomb",
+     "map": 66,
+     "world": 2,
+     "node": "area",
+     "x": 731,
+     "y": 199,
+     "constellation": "B-6"
+    },
+    {
+     "name": "Bandit Bob's Hideout",
+     "map": 67,
+     "world": 2,
+     "node": "area",
+     "x": 408,
+     "y": 305
+    },
+    {
+     "name": "Sandstone Colosseum",
+     "map": 68,
+     "world": 2,
+     "node": "area",
+     "x": 304,
+     "y": 252,
+     "unlockOnly": true,
+     "constellation": "B-5"
+    },
+    {
+     "name": "Mummy Memorial",
+     "map": 69,
+     "world": 2
+    },
+    {
+     "name": "Heaty Hole",
+     "map": 70,
+     "world": 2
+    },
+    {
+     "name": "Gravel Tomb",
+     "map": 71,
+     "world": 2
+    },
+    {
+     "name": "YumYum Islands",
+     "map": 72,
+     "world": 2
+    },
+    {
+     "name": "The Oasis",
+     "map": 73,
+     "world": 2,
+     "node": "area",
+     "x": 371,
+     "y": 186,
+     "unlockOnly": true
+    },
+    {
+     "name": "Frostbite Towndra",
+     "map": 100,
+     "world": 3,
+     "node": "town",
+     "x": 189,
+     "y": 305,
+     "constellation": "C-1"
+    },
+    {
+     "name": "Steep Sheep Ledge",
+     "map": 101,
+     "world": 3,
+     "node": "area",
+     "x": 212,
+     "y": 253,
+     "constellation": "C-2"
+    },
+    {
+     "name": "Trappers Folley",
+     "map": 102,
+     "world": 3,
+     "node": "area",
+     "x": 128,
+     "y": 243,
+     "constellation": "C-3"
+    },
+    {
+     "name": "Snowfield Outskirts",
+     "map": 103,
+     "world": 3,
+     "node": "area",
+     "x": 223,
+     "y": 205
+    },
+    {
+     "name": "The Stache Split",
+     "map": 104,
+     "world": 3,
+     "node": "area",
+     "x": 292,
+     "y": 169
+    },
+    {
+     "name": "Refrigeration Station",
+     "map": 105,
+     "world": 3,
+     "node": "area",
+     "x": 355,
+     "y": 202,
+     "constellation": "C-4"
+    },
+    {
+     "name": "Mamooooth Mountain",
+     "map": 106,
+     "world": 3,
+     "node": "area",
+     "x": 413,
+     "y": 217
+    },
+    {
+     "name": "Rollin' Tundra",
+     "map": 107,
+     "world": 3,
+     "node": "area",
+     "x": 496,
+     "y": 237,
+     "constellation": "C-5"
+    },
+    {
+     "name": "Signature Slopes",
+     "map": 108,
+     "world": 3,
+     "node": "area",
+     "x": 612,
+     "y": 263
+    },
+    {
+     "name": "Thermonuclear Climb",
+     "map": 109,
+     "world": 3,
+     "node": "area",
+     "x": 613,
+     "y": 223,
+     "constellation": "C-6"
+    },
+    {
+     "name": "Waterlogged Entrance",
+     "map": 110,
+     "world": 3,
+     "node": "area",
+     "x": 627,
+     "y": 186
+    },
+    {
+     "name": "Cryo Catacombs",
+     "map": 111,
+     "world": 3,
+     "node": "area",
+     "x": 590,
+     "y": 145
+    },
+    {
+     "name": "Overpass of Sound",
+     "map": 112,
+     "world": 3,
+     "node": "area",
+     "x": 540,
+     "y": 114
+    },
+    {
+     "name": "Crystal Basecamp",
+     "map": 113,
+     "world": 3,
+     "node": "area",
+     "x": 599,
+     "y": 99,
+     "constellation": "C-7"
+    },
+    {
+     "name": "Chizoar's Cavern",
+     "map": 114,
+     "world": 3,
+     "node": "area",
+     "x": 678,
+     "y": 104
+    },
+    {
+     "name": "Coldsnap Colosseum",
+     "map": 115,
+     "world": 3
+    },
+    {
+     "name": "Wam Wonderland",
+     "map": 116,
+     "world": 3,
+     "node": "area",
+     "x": 282,
+     "y": 113
+    },
+    {
+     "name": "Hell Hath Frozen Over",
+     "map": 117,
+     "world": 3,
+     "node": "area",
+     "x": 216,
+     "y": 92,
+     "constellation": "C-8"
+    },
+    {
+     "name": "Inside the Igloo",
+     "map": 118,
+     "world": 3,
+     "node": "area",
+     "x": 223,
+     "y": 326
+    },
+    {
+     "name": "Igloo's Basement",
+     "map": 119,
+     "world": 3
+    },
+    {
+     "name": "Equinox Valley",
+     "map": 120,
+     "world": 3,
+     "node": "area",
+     "x": 239,
+     "y": 65
+    },
+    {
+     "name": "Outer World Town",
+     "map": 150,
+     "world": 4,
+     "node": "town",
+     "x": 686,
+     "y": 287,
+     "constellation": "D-1"
+    },
+    {
+     "name": "Spaceway Raceway",
+     "map": 151,
+     "world": 4,
+     "node": "area",
+     "x": 646,
+     "y": 221,
+     "constellation": "D-2"
+    },
+    {
+     "name": "TV Outpost",
+     "map": 152,
+     "world": 4,
+     "node": "area",
+     "x": 580,
+     "y": 270
+    },
+    {
+     "name": "Donut Drive-In",
+     "map": 153,
+     "world": 4,
+     "node": "area",
+     "x": 516,
+     "y": 322,
+     "constellation": "D-3"
+    },
+    {
+     "name": "Outskirts of Fallstar Isle",
+     "map": 154,
+     "world": 4,
+     "node": "area",
+     "x": 443,
+     "y": 250
+    },
+    {
+     "name": "Mountainous Deugh",
+     "map": 155,
+     "world": 4,
+     "node": "area",
+     "x": 323,
+     "y": 276
+    },
+    {
+     "name": "Wurm Highway",
+     "map": 156,
+     "world": 4,
+     "node": "area",
+     "x": 216,
+     "y": 299,
+     "constellation": "D-4"
+    },
+    {
+     "name": "Jelly Cube Bridge",
+     "map": 157,
+     "world": 4,
+     "node": "area",
+     "x": 210,
+     "y": 212
+    },
+    {
+     "name": "Cocoa Tunnel",
+     "map": 158,
+     "world": 4,
+     "node": "area",
+     "x": 145,
+     "y": 136,
+     "constellation": "D-5"
+    },
+    {
+     "name": "Standstill Plains",
+     "map": 159,
+     "world": 4,
+     "node": "area",
+     "x": 243,
+     "y": 129,
+     "constellation": "D-6"
+    },
+    {
+     "name": "Shelled Shores",
+     "map": 160,
+     "world": 4,
+     "node": "area",
+     "x": 375,
+     "y": 127,
+     "constellation": "D-7"
+    },
+    {
+     "name": "The Untraveled Octopath",
+     "map": 161,
+     "world": 4,
+     "node": "area",
+     "x": 474,
+     "y": 120
+    },
+    {
+     "name": "Flamboyant Bayou",
+     "map": 162,
+     "world": 4,
+     "node": "area",
+     "x": 511,
+     "y": 48
+    },
+    {
+     "name": "Enclave of Eyes",
+     "map": 163,
+     "world": 4,
+     "node": "area",
+     "x": 615,
+     "y": 85
+    },
+    {
+     "name": "Astro Colosseum",
+     "map": 164,
+     "world": 4
+    },
+    {
+     "name": "Enclave a la Troll",
+     "map": 165,
+     "world": 4,
+     "node": "area",
+     "x": 577,
+     "y": 151
+    },
+    {
+     "name": "The Rift",
+     "map": 166,
+     "world": 4,
+     "node": "area",
+     "x": 747,
+     "y": 28,
+     "unlockOnly": true
+    },
+    {
+     "name": "Magma Rivertown",
+     "map": 200,
+     "world": 5,
+     "node": "town",
+     "x": 663,
+     "y": 87,
+     "constellation": "E-1"
+    },
+    {
+     "name": "Naut Sake Perimeter",
+     "map": 201,
+     "world": 5,
+     "node": "area",
+     "x": 620,
+     "y": 155
+    },
+    {
+     "name": "Niagrilled Falls",
+     "map": 202,
+     "world": 5,
+     "node": "area",
+     "x": 560,
+     "y": 188,
+     "constellation": "E-2"
+    },
+    {
+     "name": "The Killer Roundabout",
+     "map": 203,
+     "world": 5,
+     "node": "area",
+     "x": 576,
+     "y": 241
+    },
+    {
+     "name": "Cracker Jack Lake",
+     "map": 204,
+     "world": 5,
+     "node": "area",
+     "x": 539,
+     "y": 275,
+     "constellation": "E-3"
+    },
+    {
+     "name": "The Great Molehill",
+     "map": 205,
+     "world": 5,
+     "node": "area",
+     "x": 470,
+     "y": 270
+    },
+    {
+     "name": "Erruption River",
+     "map": 206,
+     "world": 5,
+     "node": "area",
+     "x": 402,
+     "y": 246,
+     "constellation": "E-4"
+    },
+    {
+     "name": "Mount Doomish",
+     "map": 207,
+     "world": 5,
+     "node": "area",
+     "x": 347,
+     "y": 258
+    },
+    {
+     "name": "OJ Bay",
+     "map": 208,
+     "world": 5,
+     "node": "area",
+     "x": 329,
+     "y": 221,
+     "constellation": "E-5"
+    },
+    {
+     "name": "Lampar Lake",
+     "map": 209,
+     "world": 5,
+     "node": "area",
+     "x": 270,
+     "y": 242
+    },
+    {
+     "name": "Spitfire River",
+     "map": 210,
+     "world": 5,
+     "node": "area",
+     "x": 219,
+     "y": 227
+    },
+    {
+     "name": "Miner Mole Outskirts",
+     "map": 211,
+     "world": 5,
+     "node": "area",
+     "x": 150,
+     "y": 243,
+     "constellation": "E-6"
+    },
+    {
+     "name": "Crawly Catacombs",
+     "map": 212,
+     "world": 5,
+     "node": "area",
+     "x": 250,
+     "y": 335
+    },
+    {
+     "name": "The Worm Nest",
+     "map": 213,
+     "world": 5,
+     "node": "area",
+     "x": 358,
+     "y": 355,
+     "constellation": "E-7"
+    },
+    {
+     "name": "KattleKruk's Volcano",
+     "map": 214,
+     "world": 5,
+     "node": "area",
+     "x": 88,
+     "y": 250
+    },
+    {
+     "name": "Molten Colosseum",
+     "map": 215,
+     "world": 5,
+     "node": "area",
+     "x": 546,
+     "y": 175,
+     "unlockOnly": true
+    },
+    {
+     "name": "The Hole",
+     "map": 216,
+     "world": 5,
+     "node": "area",
+     "x": 748,
+     "y": 266,
+     "unlockOnly": true
+    },
+    {
+     "name": "Spirit Village",
+     "map": 250,
+     "world": 6,
+     "node": "town",
+     "x": 598,
+     "y": 342,
+     "constellation": "F-1"
+    },
+    {
+     "name": "Gooble Goop Creek",
+     "map": 251,
+     "world": 6,
+     "node": "area",
+     "x": 563,
+     "y": 332,
+     "constellation": "F-2"
+    },
+    {
+     "name": "Picnic Bridgeways",
+     "map": 252,
+     "world": 6,
+     "node": "area",
+     "x": 500,
+     "y": 335
+    },
+    {
+     "name": "Irrigation Station",
+     "map": 253,
+     "world": 6,
+     "node": "area",
+     "x": 469,
+     "y": 360,
+     "constellation": "F-3"
+    },
+    {
+     "name": "Troll Playground",
+     "map": 254,
+     "world": 6,
+     "node": "area",
+     "x": 405,
+     "y": 363
+    },
+    {
+     "name": "Edge of the Valley",
+     "map": 255,
+     "world": 6,
+     "node": "area",
+     "x": 330,
+     "y": 361,
+     "constellation": "F-4"
+    },
+    {
+     "name": "Bamboo Laboredge",
+     "map": 256,
+     "world": 6,
+     "node": "area",
+     "x": 174,
+     "y": 338
+    },
+    {
+     "name": "Lightway Path",
+     "map": 257,
+     "world": 6,
+     "node": "area",
+     "x": 258,
+     "y": 271,
+     "constellation": "F-5"
+    },
+    {
+     "name": "Troll Broodnest",
+     "map": 258,
+     "world": 6,
+     "node": "area",
+     "x": 478,
+     "y": 195
+    },
+    {
+     "name": "Above the Clouds",
+     "map": 259,
+     "world": 6,
+     "node": "area",
+     "x": 585,
+     "y": 108,
+     "constellation": "F-6"
+    },
+    {
+     "name": "Sleepy Skyline",
+     "map": 260,
+     "world": 6,
+     "node": "area",
+     "x": 386,
+     "y": 131
+    },
+    {
+     "name": "Dozey Dogpark",
+     "map": 261,
+     "world": 6,
+     "node": "area",
+     "x": 252,
+     "y": 157,
+     "constellation": "F-7"
+    },
+    {
+     "name": "Yolkrock Basin",
+     "map": 262,
+     "world": 6,
+     "node": "area",
+     "x": 147,
+     "y": 167,
+     "constellation": "F-8"
+    },
+    {
+     "name": "Chieftain Stairway",
+     "map": 263,
+     "world": 6,
+     "node": "area",
+     "x": 94,
+     "y": 102
+    },
+    {
+     "name": "Emperor's Castle Doorstep",
+     "map": 264,
+     "world": 6,
+     "node": "area",
+     "x": 129,
+     "y": 81,
+     "constellation": "F-9"
+    },
+    {
+     "name": "Whimsical Colosseum",
+     "map": 265,
+     "world": 6
+    },
+    {
+     "name": "Emperor's Castle",
+     "map": 266,
+     "world": 6,
+     "node": "area",
+     "x": 167,
+     "y": 79
+    },
+    {
+     "name": "Shimmerfin Grove",
+     "map": 300,
+     "world": 7,
+     "node": "town",
+     "x": 182,
+     "y": 50
+    },
+    {
+     "name": "Refraction Bend",
+     "map": 301,
+     "world": 7,
+     "node": "area",
+     "x": 222,
+     "y": 64
+    },
+    {
+     "name": "Doodle Reef",
+     "map": 302,
+     "world": 7,
+     "node": "area",
+     "x": 144,
+     "y": 74
+    },
+    {
+     "name": "Seaweed Street",
+     "map": 303,
+     "world": 7,
+     "node": "area",
+     "x": 199,
+     "y": 120
+    },
+    {
+     "name": "Barnacle Curb",
+     "map": 304,
+     "world": 7,
+     "node": "area",
+     "x": 131,
+     "y": 119
+    },
+    {
+     "name": "Balloon Bay",
+     "map": 305,
+     "world": 7,
+     "node": "area",
+     "x": 155,
+     "y": 181
+    },
+    {
+     "name": "The Clamworks",
+     "map": 306,
+     "world": 7,
+     "node": "area",
+     "x": 82,
+     "y": 140
+    },
+    {
+     "name": "Plastic Basin",
+     "map": 307,
+     "world": 7,
+     "node": "area",
+     "x": 326,
+     "y": 126
+    },
+    {
+     "name": "Puffpuff Overpass",
+     "map": 308,
+     "world": 7,
+     "node": "area",
+     "x": 293,
+     "y": 96
+    },
+    {
+     "name": "Pinpoint Summit",
+     "map": 309,
+     "world": 7,
+     "node": "area",
+     "x": 286,
+     "y": 55
+    },
+    {
+     "name": "Middle of Nowhere",
+     "map": 310,
+     "world": 7,
+     "node": "area",
+     "x": 399,
+     "y": 83
+    },
+    {
+     "name": "Coralcave Outskirts",
+     "map": 311,
+     "world": 7,
+     "node": "area",
+     "x": 364,
+     "y": 53
+    },
+    {
+     "name": "Coralcave Perimeter",
+     "map": 312,
+     "world": 7,
+     "node": "area",
+     "x": 330,
+     "y": 29
+    },
+    {
+     "name": "Deep End of the Koipond",
+     "map": 315,
+     "world": 7,
+     "node": "area",
+     "x": 281,
+     "y": 239
+    },
+    {
+     "name": "Minefield",
+     "map": 316,
+     "world": 7,
+     "node": "area",
+     "x": 385,
+     "y": 219
+    },
+    {
+     "name": "Pirate Upper Deck",
+     "map": 317,
+     "world": 7,
+     "node": "area",
+     "x": 489,
+     "y": 192
+    },
+    {
+     "name": "Sushi Perimeter",
+     "map": 318,
+     "world": 7,
+     "node": "area",
+     "x": 548,
+     "y": 157
+    },
+    {
+     "name": "Jellofish Fields",
+     "map": 319,
+     "world": 7,
+     "node": "area",
+     "x": 606,
+     "y": 134
+    },
+    {
+     "name": "Where the Kelp Meets Trench",
+     "map": 320,
+     "world": 7,
+     "node": "area",
+     "x": 649,
+     "y": 106
+    },
+    {
+     "name": "Trench Precipice",
+     "map": 321,
+     "world": 7,
+     "node": "area",
+     "x": 721,
+     "y": 110
+    },
+    {
+     "name": "The Glowing Underbelly",
+     "map": 322,
+     "world": 7,
+     "node": "area",
+     "x": 705,
+     "y": 144
+    },
+    {
+     "name": "Ancient Fissure",
+     "map": 323,
+     "world": 7,
+     "node": "area",
+     "x": 673,
+     "y": 170
+    },
+    {
+     "name": "Molten Edge",
+     "map": 324,
+     "world": 7,
+     "node": "area",
+     "x": 658,
+     "y": 191
+    },
+    {
+     "name": "Pirate Mess Hall",
+     "map": 325,
+     "world": 7,
+     "node": "area",
+     "x": 452,
+     "y": 179
+    },
+    {
+     "name": "Dreadnaught Chamber",
+     "map": 326,
+     "world": 7,
+     "node": "area",
+     "x": 520,
+     "y": 216
+    }
+   ],
+   "fields": [
+    "constellation",
+    "map",
+    "name",
+    "node",
+    "unlockOnly",
+    "world",
+    "x",
+    "y"
+   ]
+  },
+  "values": {
+   "key": "key",
+   "values": {
+    "nodes": {
+     "area": {
+      "file": "World Map Area Node.png",
+      "width": 23,
+      "height": 18
+     },
+     "town": {
+      "file": "World Map Town Node.png",
+      "width": 29,
+      "height": 24
+     },
+     "constellation": {
+      "file": "Constellation %s.png",
+      "width": 36,
+      "height": 36
+     }
+    }
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

@@ -1,0 +1,3957 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "boxes": {
+   "key": "name",
+   "rows": [
+    {
+     "name": "Cardboard Traps",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "image_file": "Royal Traps.png"
+    }
+   ],
+   "fields": [
+    "image_file",
+    "multiplies",
+    "name",
+    "slider",
+    "tiers"
+   ]
+  },
+  "trap": {
+   "key": "name",
+   "filters": [
+    "item"
+   ],
+   "rows": [
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet1",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet2",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet2",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet3",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet3",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet3",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet4",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet4",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet4",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet4",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet5",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet5",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet5",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet5",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet5",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet6",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet6",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet6",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet6",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet6",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet6",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "item": "TrapBoxSet7",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "added": "Added by this trap",
+     "image_file": "Royal Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "item": "TrapBoxSet8",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "added": null,
+     "image_file": "Royal Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "item": "TrapBoxSet9",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "added": null,
+     "image_file": "Royal Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "item": "TrapBoxSet10",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "added": null,
+     "image_file": "Royal Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "item": "TrapBoxSet11",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "added": null,
+     "image_file": "Royal Traps.png"
+    },
+    {
+     "name": "Cardboard Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap1",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 4",
+       "qty": 1,
+       "xp": 1,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 2,
+       "xp": 2,
+       "shiny": 0,
+       "qtyRate": 2,
+       "xpRate": 2,
+       "shinyRate": 0
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 10,
+       "xp": 8,
+       "shiny": 0,
+       "qtyRate": 1.25,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 20,
+       "xp": 15,
+       "shiny": 0,
+       "qtyRate": 1,
+       "xpRate": 0.75,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Cardboard Traps.png"
+    },
+    {
+     "name": "Silkskin Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap2",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 5",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 2,
+       "qtyRate": 3,
+       "xpRate": 0,
+       "shinyRate": 6
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 2,
+       "xpRate": 0,
+       "shinyRate": 4
+      },
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 3 of 5",
+       "qty": 10,
+       "xp": 0,
+       "shiny": 16,
+       "qtyRate": 1.25,
+       "xpRate": 0,
+       "shinyRate": 2
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 5",
+       "qty": 20,
+       "xp": 0,
+       "shiny": 30,
+       "qtyRate": 1,
+       "xpRate": 0,
+       "shinyRate": 1.5
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 5 of 5",
+       "qty": 35,
+       "xp": 0,
+       "shiny": 50,
+       "qtyRate": 0.875,
+       "xpRate": 0,
+       "shinyRate": 1.25
+      }
+     ],
+     "added": null,
+     "image_file": "Silkskin Traps.png"
+    },
+    {
+     "name": "Wooden Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap3",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 5",
+       "qty": 5,
+       "xp": 5,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 1.6666666666666665,
+       "shinyRate": 0
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 5",
+       "qty": 50,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 5",
+       "qty": 100,
+       "xp": 80,
+       "shiny": 0,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0.6666666666666666,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 4 of 5",
+       "qty": 200,
+       "xp": 0,
+       "shiny": 0,
+       "qtyRate": 1.6666666666666667,
+       "xpRate": 0,
+       "shinyRate": 0
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 5 of 5",
+       "qty": 0,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 1.6666666666666667,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Wooden Traps.png"
+    },
+    {
+     "name": "Natural Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap4",
+     "multiplies": "EXP",
+     "tiers": [
+      {
+       "time": "8 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 0,
+       "xp": 40,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 5,
+       "shinyRate": 0
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 0,
+       "xp": 75,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 3.75,
+       "shinyRate": 0
+      },
+      {
+       "time": "43.89 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 0,
+       "xp": 120,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.7341772151898733,
+       "shinyRate": 0
+      },
+      {
+       "time": "6 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 0,
+       "xp": 350,
+       "shiny": 0,
+       "qtyRate": 0,
+       "xpRate": 2.4324324324324325,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Natural Traps.png"
+    },
+    {
+     "name": "Steel Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap5",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "3 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 5,
+       "xp": 0,
+       "shiny": 10,
+       "qtyRate": 1.6666666666666665,
+       "xpRate": 0,
+       "shinyRate": 3.333333333333333
+      },
+      {
+       "time": "60 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 50,
+       "xp": 0,
+       "shiny": 80,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "5 Days",
+       "tierName": "Tier 3 of 4",
+       "qty": 100,
+       "xp": 0,
+       "shiny": 160,
+       "qtyRate": 0.8333333333333334,
+       "xpRate": 0,
+       "shinyRate": 1.3333333333333333
+      },
+      {
+       "time": "20 Hours",
+       "tierName": "Tier 4 of 4",
+       "qty": 1,
+       "xp": 0,
+       "shiny": 60,
+       "qtyRate": 0.05,
+       "xpRate": 0,
+       "shinyRate": 3
+      }
+     ],
+     "added": null,
+     "image_file": "Steel Traps.png"
+    },
+    {
+     "name": "Meaty Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap6",
+     "multiplies": "Qty and EXP",
+     "tiers": [
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 1 of 4",
+       "qty": 3,
+       "xp": 3,
+       "shiny": 0,
+       "qtyRate": 3,
+       "xpRate": 3,
+       "shinyRate": 0
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 2 of 4",
+       "qty": 15,
+       "xp": 12,
+       "shiny": 0,
+       "qtyRate": 1.5,
+       "xpRate": 1.2000000000000002,
+       "shinyRate": 0
+      },
+      {
+       "time": "30 Hours",
+       "tierName": "Tier 3 of 4",
+       "qty": 40,
+       "xp": 30,
+       "shiny": 0,
+       "qtyRate": 1.3333333333333333,
+       "xpRate": 1,
+       "shinyRate": 0
+      },
+      {
+       "time": "8.33 Days",
+       "tierName": "Tier 4 of 4",
+       "qty": 220,
+       "xp": 200,
+       "shiny": 0,
+       "qtyRate": 1.1,
+       "xpRate": 1,
+       "shinyRate": 0
+      }
+     ],
+     "added": null,
+     "image_file": "Meaty Traps.png"
+    },
+    {
+     "name": "Royal Traps",
+     "item": "TrapBoxSet12",
+     "slider": "trap7",
+     "multiplies": "Qty and Shiny",
+     "tiers": [
+      {
+       "time": "20 Minutes",
+       "tierName": "Tier 1 of 6",
+       "qty": 2,
+       "xp": 0,
+       "shiny": 4,
+       "qtyRate": 6,
+       "xpRate": 0,
+       "shinyRate": 12
+      },
+      {
+       "time": "1 Hours",
+       "tierName": "Tier 2 of 6",
+       "qty": 4,
+       "xp": 0,
+       "shiny": 8,
+       "qtyRate": 4,
+       "xpRate": 0,
+       "shinyRate": 8
+      },
+      {
+       "time": "10 Hours",
+       "tierName": "Tier 3 of 6",
+       "qty": 21,
+       "xp": 0,
+       "shiny": 38,
+       "qtyRate": 2.1,
+       "xpRate": 0,
+       "shinyRate": 3.8000000000000003
+      },
+      {
+       "time": "40 Hours",
+       "tierName": "Tier 4 of 6",
+       "qty": 70,
+       "xp": 0,
+       "shiny": 125,
+       "qtyRate": 1.75,
+       "xpRate": 0,
+       "shinyRate": 3.125
+      },
+      {
+       "time": "6.67 Days",
+       "tierName": "Tier 5 of 6",
+       "qty": 250,
+       "xp": 0,
+       "shiny": 375,
+       "qtyRate": 1.5625,
+       "xpRate": 0,
+       "shinyRate": 2.34375
+      },
+      {
+       "time": "28 Days",
+       "tierName": "Tier 6 of 6",
+       "qty": 550,
+       "xp": 0,
+       "shiny": 1150,
+       "qtyRate": 0.8185200496072758,
+       "xpRate": 0,
+       "shinyRate": 1.711451012815213
+      }
+     ],
+     "added": null,
+     "image_file": "Royal Traps.png"
+    }
+   ],
+   "shared": {
+    "by": [
+     "item"
+    ],
+    "values": {
+     "=TrapBoxSet1": {
+      "trap_line": "This trap adds the '''Cardboard Traps''' box to those before it."
+     },
+     "=TrapBoxSet2": {
+      "trap_line": "This trap adds the '''Silkskin Traps''' box to those before it."
+     },
+     "=TrapBoxSet3": {
+      "trap_line": "This trap adds the '''Wooden Traps''' box to those before it."
+     },
+     "=TrapBoxSet4": {
+      "trap_line": "This trap adds the '''Natural Traps''' box to those before it."
+     },
+     "=TrapBoxSet5": {
+      "trap_line": "This trap adds the '''Steel Traps''' box to those before it."
+     },
+     "=TrapBoxSet6": {
+      "trap_line": "This trap adds the '''Meaty Traps''' box to those before it."
+     },
+     "=TrapBoxSet7": {
+      "trap_line": "This trap adds the '''Royal Traps''' box to those before it."
+     },
+     "=TrapBoxSet8": {
+      "trap_line": "This trap chooses the same boxes as '''[[Royal Traps]]'''."
+     },
+     "=TrapBoxSet9": {
+      "trap_line": "This trap chooses the same boxes as '''[[Royal Traps]]'''."
+     },
+     "=TrapBoxSet10": {
+      "trap_line": "This trap chooses the same boxes as '''[[Royal Traps]]'''."
+     },
+     "=TrapBoxSet11": {
+      "trap_line": "This trap chooses the same boxes as '''[[Royal Traps]]'''."
+     },
+     "=TrapBoxSet12": {
+      "trap_line": "This trap chooses the same boxes as '''[[Royal Traps]]'''."
+     }
+    }
+   },
+   "fields": [
+    "added",
+    "image_file",
+    "item",
+    "multiplies",
+    "name",
+    "slider",
+    "tiers",
+    "trap_line"
+   ]
+  },
+  "traps": {
+   "key": "key",
+   "values": {
+    "TrapBoxSet1": 1,
+    "TrapBoxSet2": 2,
+    "TrapBoxSet3": 3,
+    "TrapBoxSet4": 4,
+    "TrapBoxSet5": 5,
+    "TrapBoxSet6": 6,
+    "TrapBoxSet7": 7,
+    "TrapBoxSet8": 7,
+    "TrapBoxSet9": 7,
+    "TrapBoxSet10": 7,
+    "TrapBoxSet11": 7,
+    "TrapBoxSet12": 7
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

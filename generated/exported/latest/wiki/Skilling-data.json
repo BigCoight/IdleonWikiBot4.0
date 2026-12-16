@@ -1,0 +1,1549 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "fish": {
+   "key": "position",
+   "rows": [
+    {
+     "position": 1,
+     "pool": "Small Fish",
+     "fish": "Goldfish",
+     "depth": 0,
+     "efficiency": 0,
+     "exp": 4,
+     "attack": 25
+    },
+    {
+     "position": 2,
+     "pool": "Small Fish",
+     "fish": "Hermit Can",
+     "depth": 1,
+     "efficiency": 50,
+     "exp": 7,
+     "attack": 70
+    },
+    {
+     "position": 3,
+     "pool": "Small Fish",
+     "fish": "Jellyfish",
+     "depth": 2,
+     "efficiency": 200,
+     "exp": 12,
+     "attack": 120
+    },
+    {
+     "position": 4,
+     "pool": "Small Fish",
+     "fish": "Bloach",
+     "depth": 3,
+     "efficiency": 400,
+     "exp": 21,
+     "attack": 200
+    },
+    {
+     "position": 5,
+     "pool": "Medium Fish",
+     "fish": "Skelefish",
+     "depth": 0,
+     "efficiency": 0,
+     "exp": 35,
+     "attack": 300
+    },
+    {
+     "position": 6,
+     "pool": "Medium Fish",
+     "fish": "Sand Shark",
+     "depth": 1,
+     "efficiency": 10000,
+     "exp": 60,
+     "attack": 750
+    },
+    {
+     "position": 7,
+     "pool": "Medium Fish",
+     "fish": "Manta Ray",
+     "depth": 2,
+     "efficiency": 50000,
+     "exp": 92,
+     "attack": 1500
+    },
+    {
+     "position": 8,
+     "pool": "Medium Fish",
+     "fish": "Kraken",
+     "depth": 3,
+     "efficiency": 200000,
+     "exp": 150,
+     "attack": 4000
+    },
+    {
+     "position": 9,
+     "pool": "Large Fish",
+     "fish": "Icefish",
+     "depth": 0,
+     "efficiency": 0,
+     "exp": 450,
+     "attack": 5000
+    },
+    {
+     "position": 10,
+     "pool": "Large Fish",
+     "fish": "Shellfish",
+     "depth": 1,
+     "efficiency": 1000000,
+     "exp": 1600,
+     "attack": 6000
+    },
+    {
+     "position": 11,
+     "pool": "Large Fish",
+     "fish": "Jumbo Shrimp",
+     "depth": 2,
+     "efficiency": 5000000,
+     "exp": 3500,
+     "attack": 8000
+    },
+    {
+     "position": 12,
+     "pool": "Large Fish",
+     "fish": "Caulifish",
+     "depth": 3,
+     "efficiency": 30000000,
+     "exp": 30000,
+     "attack": 10000
+    },
+    {
+     "position": 13,
+     "pool": "Equinox Fish",
+     "fish": "Equinox Fish",
+     "depth": 0,
+     "efficiency": 0,
+     "exp": 2000,
+     "attack": 1
+    },
+    {
+     "position": 14,
+     "pool": "Equinox Fish",
+     "fish": "Equinox Fish",
+     "depth": 1,
+     "efficiency": 400000,
+     "exp": 2000,
+     "attack": 1
+    },
+    {
+     "position": 15,
+     "pool": "Equinox Fish",
+     "fish": "Equinox Fish",
+     "depth": 2,
+     "efficiency": 2000000,
+     "exp": 2000,
+     "attack": 1
+    },
+    {
+     "position": 16,
+     "pool": "Equinox Fish",
+     "fish": "Equinox Fish",
+     "depth": 3,
+     "efficiency": 12000000,
+     "exp": 2000,
+     "attack": 1
+    },
+    {
+     "position": 17,
+     "pool": "Trench Fish",
+     "fish": "Trench fish",
+     "depth": 0,
+     "efficiency": 0,
+     "exp": 500,
+     "attack": 1
+    },
+    {
+     "position": 18,
+     "pool": "Trench Fish",
+     "fish": "Trench fish",
+     "depth": 1,
+     "efficiency": 10000,
+     "exp": 501,
+     "attack": 1
+    },
+    {
+     "position": 19,
+     "pool": "Trench Fish",
+     "fish": "Trench fish",
+     "depth": 2,
+     "efficiency": 11000,
+     "exp": 502,
+     "attack": 1
+    },
+    {
+     "position": 20,
+     "pool": "Trench Fish",
+     "fish": "Trench fish",
+     "depth": 3,
+     "efficiency": 12000,
+     "exp": 503,
+     "attack": 1
+    }
+   ],
+   "fields": [
+    "attack",
+    "depth",
+    "efficiency",
+    "exp",
+    "fish",
+    "pool",
+    "position"
+   ]
+  },
+  "anvilPoints": {
+   "key": "item",
+   "rows": [
+    {
+     "item": "Spore Cap",
+     "from": 1,
+     "to": 5,
+     "total": 38
+    },
+    {
+     "item": "Frog Leg",
+     "from": 6,
+     "to": 15,
+     "total": 446
+    },
+    {
+     "item": "Bean Slices",
+     "from": 16,
+     "to": 25,
+     "total": 1129
+    },
+    {
+     "item": "Slime Sludge",
+     "from": 26,
+     "to": 40,
+     "total": 3342
+    },
+    {
+     "item": "Carrot Cube",
+     "from": 41,
+     "to": 55,
+     "total": 5710
+    },
+    {
+     "item": "Glublin Ear",
+     "from": 56,
+     "to": 70,
+     "total": 8443
+    },
+    {
+     "item": "Bullfrog Horn",
+     "from": 71,
+     "to": 85,
+     "total": 11503
+    },
+    {
+     "item": "Pocket Sand",
+     "from": 86,
+     "to": 100,
+     "total": 14844
+    },
+    {
+     "item": "Crabby Cakey",
+     "from": 101,
+     "to": 115,
+     "total": 18449
+    },
+    {
+     "item": "Coconotnotto",
+     "from": 116,
+     "to": 130,
+     "total": 22302
+    },
+    {
+     "item": "Pincer Arm",
+     "from": 131,
+     "to": 150,
+     "total": 36119
+    },
+    {
+     "item": "High Steaks",
+     "from": 151,
+     "to": 175,
+     "total": 56115
+    },
+    {
+     "item": "Wakka Cherry",
+     "from": 176,
+     "to": 200,
+     "total": 69153
+    },
+    {
+     "item": "Shrapshell",
+     "from": 201,
+     "to": 225,
+     "total": 83052
+    },
+    {
+     "item": "Melty Cube",
+     "from": 226,
+     "to": 250,
+     "total": 97751
+    },
+    {
+     "item": "Sticky Stick",
+     "from": 251,
+     "to": 280,
+     "total": 137768
+    },
+    {
+     "item": "Pen",
+     "from": 281,
+     "to": 310,
+     "total": 161274
+    },
+    {
+     "item": "Sippy Straw",
+     "from": 311,
+     "to": 350,
+     "total": 253626
+    },
+    {
+     "item": "Ram Wool",
+     "from": 351,
+     "to": 375,
+     "total": 181978
+    },
+    {
+     "item": "Purple Mush Cap",
+     "from": 376,
+     "to": 410,
+     "total": 286469
+    },
+    {
+     "item": "Half Eaten Donut",
+     "from": 411,
+     "to": 440,
+     "total": 276091
+    },
+    {
+     "item": "Genie Lamp",
+     "from": 441,
+     "to": 470,
+     "total": 305321
+    },
+    {
+     "item": "Bottle Cap",
+     "from": 471,
+     "to": 500,
+     "total": 335497
+    },
+    {
+     "item": "Tongue Bone",
+     "from": 501,
+     "to": 540,
+     "total": 495864
+    },
+    {
+     "item": "Empty Oyster Shell",
+     "from": 541,
+     "to": 600,
+     "total": 852041
+    },
+    {
+     "item": "Condensed Zap",
+     "from": 601,
+     "to": 700,
+     "total": 1725270
+    }
+   ],
+   "fields": [
+    "from",
+    "item",
+    "to",
+    "total"
+   ]
+  },
+  "values": {
+   "key": "key",
+   "values": {
+    "nodes": {
+     "Mining": [
+      {
+       "id": "Copper",
+       "name": "Copper",
+       "product": "Copper Ore",
+       "firstChance": 7,
+       "everyHit": 250,
+       "twoItems": 4000,
+       "threeItems": 20250,
+       "fourItems": 64000,
+       "exp": 2,
+       "areas": [
+        "Tunnels Entrance"
+       ]
+      },
+      {
+       "id": "Iron",
+       "name": "Iron",
+       "product": "Iron Ore",
+       "firstChance": 35,
+       "everyHit": 1399,
+       "twoItems": 22400,
+       "threeItems": 113400,
+       "fourItems": 358400,
+       "exp": 5,
+       "areas": [
+        "Freefall Caverns"
+       ]
+      },
+      {
+       "id": "Gold",
+       "name": "Gold",
+       "product": "Gold Ore",
+       "firstChance": 250,
+       "everyHit": 9991,
+       "twoItems": 160000,
+       "threeItems": 810000,
+       "fourItems": 2560000,
+       "exp": 10,
+       "areas": [
+        "Freefall Caverns"
+       ]
+      },
+      {
+       "id": "Plat",
+       "name": "Plat",
+       "product": "Platinum Ore",
+       "firstChance": 1875,
+       "everyHit": 74933,
+       "twoItems": 1200000,
+       "threeItems": 6075000,
+       "fourItems": 19200000,
+       "exp": 30,
+       "areas": [
+        "The Ol' Straightaway",
+        "Igloo's Basement"
+       ]
+      },
+      {
+       "id": "Dementia",
+       "name": "Dementia",
+       "product": "Dementia Ore",
+       "firstChance": 10000,
+       "everyHit": 399638,
+       "twoItems": 6400000,
+       "threeItems": 32400000,
+       "fourItems": 102400000,
+       "exp": 55,
+       "areas": [
+        "The Ol' Straightaway"
+       ]
+      },
+      {
+       "id": "Void",
+       "name": "Void",
+       "product": "Void Ore",
+       "firstChance": 25000,
+       "everyHit": 999095,
+       "twoItems": 16000000,
+       "threeItems": 81000000,
+       "fourItems": 256000000,
+       "exp": 185,
+       "areas": [
+        "Echoing Egress"
+       ]
+      },
+      {
+       "id": "Lustre",
+       "name": "Lustre",
+       "product": "Lustre Ore",
+       "firstChance": 62500,
+       "everyHit": 2497738,
+       "twoItems": 40000000,
+       "threeItems": 202500000,
+       "fourItems": 640000000,
+       "exp": 250,
+       "areas": [
+        "Echoing Egress"
+       ]
+      },
+      {
+       "id": "Starfire",
+       "name": "Starfire",
+       "product": "Starfire Ore",
+       "firstChance": 250000,
+       "everyHit": 9990949,
+       "twoItems": 160000000,
+       "threeItems": 810000000,
+       "fourItems": 2560000000,
+       "exp": 500,
+       "areas": [
+        "Slip Slidy Ledges"
+       ]
+      },
+      {
+       "id": "Dreadlo",
+       "name": "Dreadlo",
+       "product": "Dreadlo Ore",
+       "firstChance": 1250000,
+       "everyHit": 49954743,
+       "twoItems": 800000000,
+       "threeItems": 4050000000,
+       "fourItems": 12800000000,
+       "exp": 850,
+       "areas": [
+        "Slip Slidy Ledges"
+       ]
+      },
+      {
+       "id": "Godshard",
+       "name": "Godshard",
+       "product": "Godshard Ore",
+       "firstChance": 10000000,
+       "everyHit": 399637938,
+       "twoItems": 6400000000,
+       "threeItems": 32400000000,
+       "fourItems": 102400000000,
+       "exp": 1600,
+       "areas": [
+        "Motherlode Pit"
+       ]
+      },
+      {
+       "id": "Prehistrium",
+       "name": "Prehistrium",
+       "product": "Prehistrium Ore",
+       "firstChance": 300000000,
+       "everyHit": 11989138125,
+       "twoItems": 192000000000,
+       "threeItems": 972000000000,
+       "fourItems": 3072000000000,
+       "exp": 5000,
+       "areas": [
+        "Balloon Bay"
+       ]
+      },
+      {
+       "id": "Ore1",
+       "name": "Sparkie",
+       "product": "Sparkie Ore",
+       "firstChance": 18750000000,
+       "everyHit": 749321132813,
+       "twoItems": 12000000000000,
+       "threeItems": 60750000000000,
+       "fourItems": 192000000000000,
+       "exp": 10000000,
+       "areas": [
+        "Firespark Gulch"
+       ]
+      },
+      {
+       "id": "Ore2",
+       "name": "Flintil",
+       "product": "Flintil Ore",
+       "firstChance": 500000000000,
+       "everyHit": 19981896875000,
+       "twoItems": 320000000000000,
+       "threeItems": 1620000000000000,
+       "fourItems": 5119999999999999,
+       "exp": 25000000,
+       "areas": [
+        "Firespark Gulch"
+       ]
+      },
+      {
+       "id": "Ore3",
+       "name": "Lunarite",
+       "product": "Lunarite Ore",
+       "firstChance": 150000000000000,
+       "everyHit": 5994569062499999,
+       "twoItems": 95999999999999977,
+       "threeItems": 485999999999999905,
+       "fourItems": 1535999999999999617,
+       "exp": 100000000,
+       "areas": [
+        "Astronomer Passageway"
+       ]
+      },
+      {
+       "id": "Ore4",
+       "name": "Celestium",
+       "product": "Celestium Ore",
+       "firstChance": 2500000000000000,
+       "everyHit": 99909484374999977,
+       "twoItems": 1599999999999999617,
+       "threeItems": 8099999999999997440,
+       "fourItems": 25599999999999993857,
+       "exp": 500000000,
+       "areas": [
+        "Astronomer Passageway"
+       ]
+      },
+      {
+       "id": "Ore5",
+       "name": "Faberge",
+       "product": "Faberge Ore",
+       "firstChance": 749999999999999936,
+       "everyHit": 29972845312499992577,
+       "twoItems": 479999999999999836160,
+       "threeItems": 2429999999999999213568,
+       "fourItems": 7679999999999997378560,
+       "exp": 4000000000,
+       "areas": [
+        "Dwarven Upper Village"
+       ]
+      },
+      {
+       "id": "Ore6",
+       "name": "Vampirium",
+       "product": "Vampirium Ore",
+       "firstChance": 124999999999999989514240,
+       "everyHit": 4995474218749998261075969,
+       "twoItems": 79999999999999964298084353,
+       "threeItems": 404999999999999829459599361,
+       "fourItems": 1279999999999999428769349633,
+       "exp": 30000000000,
+       "areas": [
+        "Dwarven Upper Village"
+       ]
+      },
+      {
+       "id": "Ore7",
+       "name": "Glausse",
+       "product": "Glausse Ore",
+       "firstChance": 6249999999999998914816114689,
+       "everyHit": 249773710937499900538263699456,
+       "twoItems": 3999999999999998672163615801344,
+       "threeItems": 20249999999999992169520584196097,
+       "fourItems": 63999999999999978754617852821504,
+       "exp": 250000000000,
+       "areas": [
+        "Dwarven Lower Village"
+       ]
+      },
+      {
+       "id": "Ore8",
+       "name": "Evermere",
+       "product": "Evermere Ore",
+       "firstChance": 18749999999999998754355599638528,
+       "everyHit": 749321132812499799990295458742272,
+       "twoItems": 11999999999999995888138258023972864,
+       "threeItems": 60749999999999982138061286801408000,
+       "fourItems": 191999999999999934210212128383565824,
+       "exp": 1000000000000,
+       "areas": [
+        "Dwarven Lower Village",
+        "Blunder Mountain Core"
+       ]
+      },
+      {
+       "id": "Ore9",
+       "name": "Molt",
+       "product": "Molt Ore",
+       "firstChance": 24999999999999997076019214429185900545,
+       "everyHit": 999094843749999654349882565439105531904,
+       "twoItems": 15999999999999995408569203101763333259264,
+       "threeItems": 80999999999999973809124905392018261278721,
+       "fourItems": 255999999999999926537107249628213332148224,
+       "exp": 5000000000000,
+       "areas": [
+        "Crimsondrop Cave"
+       ]
+      },
+      {
+       "id": "Ore10",
+       "name": "Bauble",
+       "product": "Bauble Ore",
+       "firstChance": 224999999999999980233981904807282144807223297,
+       "everyHit": 8991853593749997920415859956293679495191199744,
+       "twoItems": 143999999999999964532037614968531345735965212673,
+       "threeItems": 728999999999999748821181512883228753224592785409,
+       "fourItems": 2303999999999999432512601839496501531775443402753,
+       "exp": 60000000000000,
+       "areas": [
+        "Crimsondrop Cave"
+       ]
+      },
+      {
+       "id": "Ore11",
+       "name": "Gemerald",
+       "product": "Gemerald Ore",
+       "firstChance": 499999999999999981358102315234757829422521253889,
+       "everyHit": 19981896874999995128552192568948685871742122459137,
+       "twoItems": 319999999999999920569326320797485839933961322627072,
+       "threeItems": 1619999999999999583603398138066496086206814290444288,
+       "fourItems": 5119999999999998729109221132759773438943381162033152,
+       "exp": 500000000000000,
+       "areas": [
+        "Glistening Gallows"
+       ]
+      },
+      {
+       "id": "Ore12",
+       "name": "Topazium",
+       "product": "Topazium Ore",
+       "firstChance": 999999999999999993220948674361627976461708441944064000,
+       "everyHit": 39963793749999995175081816042612987003457392073011888128,
+       "twoItems": 639999999999999875882013995421102765827631586861790527488,
+       "threeItems": 3239999999999999592155669616587457076269130524273615568897,
+       "fourItems": 10239999999999998014112223926737644253242105389788648439808,
+       "exp": 1250000000000000,
+       "areas": [
+        "Glistening Gallows"
+       ]
+      },
+      {
+       "id": "Ore13",
+       "name": "Quartz",
+       "product": "Quartz Ore",
+       "firstChance": 1249999999999999935306671428636563702646270294317267454972133377,
+       "everyHit": 49954742187499991096761945128849537020064705970753040296936734721,
+       "twoItems": 799999999999999759832047037324603893992475738948560497975339515904,
+       "threeItems": 4049999999999998740304689006528719667226363446938596931322180009985,
+       "fourItems": 12799999999999996157312752597193662303879611823176967967605432254464,
+       "exp": 7500000000000000,
+       "areas": [
+        "Blunder Mountain Core"
+       ]
+      },
+      {
+       "id": "Ore14",
+       "name": "Behemoure",
+       "product": "Behemoure Ore",
+       "firstChance": 249999999999999994187616269352795369690421303188049494836753754750976,
+       "everyHit": 9990948437499998103928835715924518535958727845549440299040418429927424,
+       "twoItems": 159999999999999974825136840263345019585011253936023106033174692470194176,
+       "threeItems": 809999999999999891708449514656794891128457312429981769527185907925385216,
+       "fourItems": 2559999999999999597202189444213520313360180062976369696530795079523106816,
+       "exp": 5e+16,
+       "areas": [
+        "Blunder Mountain Core"
+       ]
+      },
+      {
+       "id": "Marble",
+       "name": "Marble",
+       "product": "Marble Ore",
+       "firstChance": 500000,
+       "everyHit": 19981897,
+       "twoItems": 320000000,
+       "threeItems": 1620000000,
+       "fourItems": 5120000000,
+       "exp": 800,
+       "areas": [
+        "Equinox Valley"
+       ]
+      },
+      {
+       "id": "Motherlode",
+       "name": "Motherlode",
+       "product": "Motherlode Ore",
+       "firstChance": 7500,
+       "everyHit": 299729,
+       "twoItems": 4800000,
+       "threeItems": 24300000,
+       "fourItems": 76800000,
+       "exp": 150,
+       "areas": [
+        "The Hole"
+       ]
+      }
+     ],
+     "Choppin": [
+      {
+       "id": "OakTree",
+       "name": "Oak Tree",
+       "product": "Oak Logs",
+       "firstChance": 3,
+       "everyHit": 100,
+       "twoItems": 1600,
+       "threeItems": 8100,
+       "fourItems": 25600,
+       "exp": 2,
+       "areas": [
+        "Spore Meadows"
+       ]
+      },
+      {
+       "id": "BirchTree",
+       "name": "Birch Tree",
+       "product": "Bleach Logs",
+       "firstChance": 10,
+       "everyHit": 400,
+       "twoItems": 6400,
+       "threeItems": 32400,
+       "fourItems": 102400,
+       "exp": 6,
+       "areas": [
+        "Valley Of The Beans"
+       ]
+      },
+      {
+       "id": "JungleTree",
+       "name": "Jungle Tree",
+       "product": "Jungle Logs",
+       "firstChance": 30,
+       "everyHit": 1199,
+       "twoItems": 19200,
+       "threeItems": 97200,
+       "fourItems": 307200,
+       "exp": 12,
+       "areas": [
+        "Vegetable Patch",
+        "Grandfrog's Gazebo"
+       ]
+      },
+      {
+       "id": "ForestTree",
+       "name": "Forest Tree",
+       "product": "Forest Fibres",
+       "firstChance": 100,
+       "everyHit": 3997,
+       "twoItems": 64000,
+       "threeItems": 324000,
+       "fourItems": 1024000,
+       "exp": 20,
+       "areas": [
+        "Tucked Away"
+       ]
+      },
+      {
+       "id": "PalmTree",
+       "name": "Palm Tree",
+       "product": "Tropilogs",
+       "firstChance": 250,
+       "everyHit": 9991,
+       "twoItems": 160000,
+       "threeItems": 810000,
+       "fourItems": 2560000,
+       "exp": 32,
+       "areas": [
+        "Dessert Dunes"
+       ]
+      },
+      {
+       "id": "ToiletTree",
+       "name": "Toilet Tree",
+       "product": "Potty Rolls",
+       "firstChance": 875,
+       "everyHit": 34969,
+       "twoItems": 560000,
+       "threeItems": 2835000,
+       "fourItems": 8960000,
+       "exp": 50,
+       "areas": [
+        "Ploppy Sewers"
+       ]
+      },
+      {
+       "id": "StumpTree",
+       "name": "Stump Tree",
+       "product": "Veiny Logs",
+       "firstChance": 2500,
+       "everyHit": 99910,
+       "twoItems": 1600000,
+       "threeItems": 8100000,
+       "fourItems": 25600000,
+       "exp": 90,
+       "areas": [
+        "Hollowed Trunk"
+       ]
+      },
+      {
+       "id": "SaharanFoal",
+       "name": "Saharan Foal",
+       "product": "Tundra Logs",
+       "firstChance": 3750,
+       "everyHit": 149865,
+       "twoItems": 2400000,
+       "threeItems": 12150000,
+       "fourItems": 38400000,
+       "exp": 150,
+       "areas": [
+        "Steep Sheep Ledge"
+       ]
+      },
+      {
+       "id": "Tree7",
+       "name": "Wispy Tree",
+       "product": "Wispy Lumber",
+       "firstChance": 7500,
+       "everyHit": 299729,
+       "twoItems": 4800000,
+       "threeItems": 24300000,
+       "fourItems": 76800000,
+       "exp": 275,
+       "areas": [
+        "Waterlogged Entrance",
+        "Igloo's Basement"
+       ]
+      },
+      {
+       "id": "AlienTree",
+       "name": "Alien Tree",
+       "product": "Alien Hive Chunk",
+       "firstChance": 17500,
+       "everyHit": 699367,
+       "twoItems": 11200000,
+       "threeItems": 56700000,
+       "fourItems": 179200000,
+       "exp": 500,
+       "areas": [
+        "Outskirts of Fallstar Isle"
+       ]
+      },
+      {
+       "id": "Tree8",
+       "name": "Cubed Tree",
+       "product": "Cubed Logs",
+       "firstChance": 37500,
+       "everyHit": 1498643,
+       "twoItems": 24000000,
+       "threeItems": 121500000,
+       "fourItems": 384000000,
+       "exp": 1250,
+       "areas": [
+        "Standstill Plains",
+        "OJ Bay"
+       ]
+      },
+      {
+       "id": "Tree9",
+       "name": "Maple Tree",
+       "product": "Maple Logs",
+       "firstChance": 150000,
+       "everyHit": 5994570,
+       "twoItems": 96000000,
+       "threeItems": 486000000,
+       "fourItems": 1536000000,
+       "exp": 2500,
+       "areas": [
+        "The Killer Roundabout"
+       ]
+      },
+      {
+       "id": "Tree10",
+       "name": "Dandelioli Tree",
+       "product": "Dandielogs",
+       "firstChance": 625000,
+       "everyHit": 24977372,
+       "twoItems": 400000000,
+       "threeItems": 2025000000,
+       "fourItems": 6400000000,
+       "exp": 6600,
+       "areas": [
+        "Erruption River"
+       ]
+      },
+      {
+       "id": "Tree11",
+       "name": "Equinox Willow",
+       "product": "Willow Logs",
+       "firstChance": 1050000,
+       "everyHit": 41961984,
+       "twoItems": 672000000,
+       "threeItems": 3402000000,
+       "fourItems": 10752000000,
+       "exp": 8500,
+       "areas": [
+        "Equinox Valley"
+       ]
+      },
+      {
+       "id": "Tree12",
+       "name": "Bamboo",
+       "product": "Bamboo Logs",
+       "firstChance": 6250000,
+       "everyHit": 249773711,
+       "twoItems": 4000000000,
+       "threeItems": 20250000000,
+       "fourItems": 64000000000,
+       "exp": 15000,
+       "areas": [
+        "Irrigation Station"
+       ]
+      },
+      {
+       "id": "Tree13",
+       "name": "Effervescent Eucalyptus",
+       "product": "Effervescent Logs",
+       "firstChance": 31250000,
+       "everyHit": 1248868555,
+       "twoItems": 20000000000,
+       "threeItems": 101250000000,
+       "fourItems": 320000000000,
+       "exp": 32000,
+       "areas": [
+        "Dozey Dogpark"
+       ]
+      },
+      {
+       "id": "Tree14",
+       "name": "Ancient Seaweed",
+       "product": "Seaweed Logs",
+       "firstChance": 500000000,
+       "everyHit": 19981896875,
+       "twoItems": 320000000000,
+       "threeItems": 1620000000000,
+       "fourItems": 5120000000000,
+       "exp": 150000,
+       "areas": [
+        "Doodle Reef"
+       ]
+      },
+      {
+       "id": "MotherlodeTREE",
+       "name": "Evertree",
+       "product": "Everlog",
+       "firstChance": 7500,
+       "everyHit": 299729,
+       "twoItems": 4800000,
+       "threeItems": 24300000,
+       "fourItems": 76800000,
+       "exp": 32000,
+       "areas": [
+        "The Hole"
+       ]
+      }
+     ],
+     "Catching": [
+      {
+       "id": "Bug1",
+       "name": "Flies",
+       "product": "Fly",
+       "firstChance": 3,
+       "everyHit": 100,
+       "twoItems": 1600,
+       "threeItems": 8100,
+       "fourItems": 25600,
+       "exp": 2,
+       "areas": [
+        "Jar Bridge"
+       ],
+       "nest": "Fly Nest"
+      },
+      {
+       "id": "Bug2",
+       "name": "Butterflies",
+       "product": "Butterfly",
+       "firstChance": 20,
+       "everyHit": 800,
+       "twoItems": 12800,
+       "threeItems": 64800,
+       "fourItems": 204800,
+       "exp": 6,
+       "areas": [
+        "Bandit Bob's Hideout"
+       ],
+       "nest": "Butterfly Bar"
+      },
+      {
+       "id": "Bug3",
+       "name": "Sentient Cereal",
+       "product": "Sentient Cereal",
+       "firstChance": 100,
+       "everyHit": 3997,
+       "twoItems": 64000,
+       "threeItems": 324000,
+       "fourItems": 1024000,
+       "exp": 10,
+       "areas": [
+        "Pincer Plateau"
+       ],
+       "nest": "Sentient Bowl"
+      },
+      {
+       "id": "Bug4",
+       "name": "Fruitflies",
+       "product": "Fruitfly",
+       "firstChance": 500,
+       "everyHit": 19982,
+       "twoItems": 320000,
+       "threeItems": 1620000,
+       "fourItems": 5120000,
+       "exp": 20,
+       "areas": [
+        "Up Up Down Down"
+       ],
+       "nest": "Grocery Bag"
+      },
+      {
+       "id": "Bug5",
+       "name": "Mosquisnow",
+       "product": "Mosquisnow",
+       "firstChance": 1875,
+       "everyHit": 74933,
+       "twoItems": 1200000,
+       "threeItems": 6075000,
+       "fourItems": 19200000,
+       "exp": 40,
+       "areas": [
+        "Mamooooth Mountain"
+       ],
+       "nest": "Snowden"
+      },
+      {
+       "id": "Bug6",
+       "name": "Flycicle",
+       "product": "Flycicle",
+       "firstChance": 3750,
+       "everyHit": 149865,
+       "twoItems": 2400000,
+       "threeItems": 12150000,
+       "fourItems": 38400000,
+       "exp": 75,
+       "areas": [
+        "Overpass of Sound"
+       ],
+       "nest": "Icicle Nest"
+      },
+      {
+       "id": "Bug7",
+       "name": "Bumble Bee",
+       "product": "Worker Bee",
+       "firstChance": 7500,
+       "everyHit": 299729,
+       "twoItems": 4800000,
+       "threeItems": 24300000,
+       "fourItems": 76800000,
+       "exp": 150,
+       "areas": [
+        "Jelly Cube Bridge"
+       ],
+       "nest": "Bee Hive"
+      },
+      {
+       "id": "Bug8",
+       "name": "Fairy",
+       "product": "Fairy",
+       "firstChance": 25000,
+       "everyHit": 999095,
+       "twoItems": 16000000,
+       "threeItems": 81000000,
+       "fourItems": 256000000,
+       "exp": 300,
+       "areas": [
+        "Shelled Shores"
+       ],
+       "nest": "Fairy Hovel"
+      },
+      {
+       "id": "Bug9",
+       "name": "Scarab",
+       "product": "Scarab",
+       "firstChance": 75000,
+       "everyHit": 2997285,
+       "twoItems": 48000000,
+       "threeItems": 243000000,
+       "fourItems": 768000000,
+       "exp": 550,
+       "areas": [
+        "The Great Molehill"
+       ],
+       "nest": "Scarab Nest"
+      },
+      {
+       "id": "Bug10",
+       "name": "Dust Mote",
+       "product": "Dust Mote",
+       "firstChance": 500000,
+       "everyHit": 19981897,
+       "twoItems": 320000000,
+       "threeItems": 1620000000,
+       "fourItems": 5120000000,
+       "exp": 1750,
+       "areas": [
+        "Mount Doomish"
+       ],
+       "nest": "Mote Hovel"
+      },
+      {
+       "id": "Bug11",
+       "name": "Dream Particulate",
+       "product": "Dream Particulate",
+       "firstChance": 1500000,
+       "everyHit": 59945691,
+       "twoItems": 960000000,
+       "threeItems": 4860000000,
+       "fourItems": 15360000000,
+       "exp": 3500,
+       "areas": [
+        "Equinox Valley"
+       ],
+       "nest": "Equinox Nest"
+      },
+      {
+       "id": "Bug12",
+       "name": "Ladybug",
+       "product": "Ladybug",
+       "firstChance": 6250000,
+       "everyHit": 249773711,
+       "twoItems": 4000000000,
+       "threeItems": 20250000000,
+       "fourItems": 64000000000,
+       "exp": 7500,
+       "areas": [
+        "Troll Playground"
+       ],
+       "nest": "Ladybug Nest"
+      },
+      {
+       "id": "Bug13",
+       "name": "Firefly",
+       "product": "Firefly",
+       "firstChance": 37500000,
+       "everyHit": 1498642266,
+       "twoItems": 24000000000,
+       "threeItems": 121500000000,
+       "fourItems": 384000000000,
+       "exp": 20000,
+       "areas": [
+        "Lightway Path"
+       ],
+       "nest": "Firefly Nest"
+      },
+      {
+       "id": "Bug15",
+       "name": "Litterbug",
+       "product": "Litterbug",
+       "firstChance": 500000000,
+       "everyHit": 19981896875,
+       "twoItems": 320000000000,
+       "threeItems": 1620000000000,
+       "fourItems": 5120000000000,
+       "exp": 110000,
+       "areas": [
+        "Plastic Basin"
+       ],
+       "nest": "Litter Nest"
+      },
+      {
+       "id": "Bug14",
+       "name": "Fractalfly",
+       "product": "Fractal Fly",
+       "firstChance": 7500,
+       "everyHit": 299729,
+       "twoItems": 4800000,
+       "threeItems": 24300000,
+       "fourItems": 76800000,
+       "exp": 150,
+       "areas": [
+        "The Hole"
+       ],
+       "nest": "Fractal Nest"
+      }
+     ],
+     "Spelunking": [
+      {
+       "id": "Spelunking0",
+       "name": "Fearful Tunnel",
+       "product": "Chapter One 'The Fear Within'",
+       "firstChance": 25,
+       "everyHit": 1000,
+       "twoItems": 16000,
+       "threeItems": 81000,
+       "fourItems": 256000,
+       "exp": 5,
+       "areas": [
+        "Refraction Bend"
+       ]
+      },
+      {
+       "id": "Spelunking1",
+       "name": "Decaying Crevasse",
+       "product": "Chapter Two 'Decay Surrounds'",
+       "firstChance": 625,
+       "everyHit": 24978,
+       "twoItems": 400000,
+       "threeItems": 2025000,
+       "fourItems": 6400000,
+       "exp": 18,
+       "areas": [
+        "Barnacle Curb"
+       ]
+      },
+      {
+       "id": "Spelunking2",
+       "name": "Buried Church",
+       "product": "Chapter Three 'This is Gospel'",
+       "firstChance": 25000,
+       "everyHit": 999095,
+       "twoItems": 16000000,
+       "threeItems": 81000000,
+       "fourItems": 256000000,
+       "exp": 70,
+       "areas": [
+        "Middle of Nowhere"
+       ]
+      },
+      {
+       "id": "Spelunking3",
+       "name": "One Way Opening",
+       "product": "Chapter Four 'No Escape'",
+       "firstChance": 500000,
+       "everyHit": 19981897,
+       "twoItems": 320000000,
+       "threeItems": 1620000000,
+       "fourItems": 5120000000,
+       "exp": 500,
+       "areas": [
+        "Coralcave Perimeter"
+       ]
+      },
+      {
+       "id": "Spelunking4",
+       "name": "Plunder Cranny",
+       "product": "Chapter Five 'Sunken Plunder'",
+       "firstChance": 3750000,
+       "everyHit": 149864227,
+       "twoItems": 2400000000,
+       "threeItems": 12150000000,
+       "fourItems": 38400000000,
+       "exp": 1000,
+       "areas": [
+        "Pirate Upper Deck"
+       ]
+      },
+      {
+       "id": "Spelunking5",
+       "name": "Kelp Forest",
+       "product": "Chapter Six 'Kelp Primeval'",
+       "firstChance": 125000000,
+       "everyHit": 4995474219,
+       "twoItems": 80000000000,
+       "threeItems": 405000000000,
+       "fourItems": 1280000000000,
+       "exp": 5000,
+       "areas": [
+        "Where the Kelp Meets Trench"
+       ]
+      },
+      {
+       "id": "Spelunking6",
+       "name": "Burned Tunnel",
+       "product": "Chapter Seven 'Burning Crusade'",
+       "firstChance": 25000000000,
+       "everyHit": 999094843750,
+       "twoItems": 16000000000000,
+       "threeItems": 81000000000000,
+       "fourItems": 256000000000000,
+       "exp": 10000,
+       "areas": [
+        "Molten Edge"
+       ]
+      }
+     ]
+    },
+    "forge": {
+     "ores": [
+      {
+       "ore": "Copper Ore",
+       "bar": "Copper Bar",
+       "ores": 2,
+       "seconds": 15
+      },
+      {
+       "ore": "Iron Ore",
+       "bar": "Iron Bar",
+       "ores": 4,
+       "seconds": 30
+      },
+      {
+       "ore": "Gold Ore",
+       "bar": "Gold Bar",
+       "ores": 7,
+       "seconds": 60
+      },
+      {
+       "ore": "Platinum Ore",
+       "bar": "Platinum Bar",
+       "ores": 16,
+       "seconds": 200
+      },
+      {
+       "ore": "Dementia Ore",
+       "bar": "Dementia Bar",
+       "ores": 40,
+       "seconds": 400
+      },
+      {
+       "ore": "Void Ore",
+       "bar": "Void Bar",
+       "ores": 100,
+       "seconds": 750
+      },
+      {
+       "ore": "Lustre Ore",
+       "bar": "Lustre Bar",
+       "ores": 250,
+       "seconds": 1300
+      },
+      {
+       "ore": "Starfire Ore",
+       "bar": "Starfire Bar",
+       "ores": 500,
+       "seconds": 2000
+      },
+      {
+       "ore": "Dreadlo Ore",
+       "bar": "Dreadlo Bar",
+       "ores": 1000,
+       "seconds": 3000
+      },
+      {
+       "ore": "Marble Ore",
+       "bar": "Marble Bar",
+       "ores": 3000,
+       "seconds": 5000
+      },
+      {
+       "ore": "Godshard Ore",
+       "bar": "Godshard Bar",
+       "ores": 6000,
+       "seconds": 10000
+      },
+      {
+       "ore": "Prehistrium Ore",
+       "bar": "Prehistrium Bar",
+       "ores": 20000,
+       "seconds": 15000
+      },
+      {
+       "ore": "Sparkie Ore",
+       "bar": "Sparkie Bar",
+       "ores": 2,
+       "seconds": 25000
+      },
+      {
+       "ore": "Flintil Ore",
+       "bar": "Flintil Bar",
+       "ores": 2,
+       "seconds": 50000
+      },
+      {
+       "ore": "Lunarite Ore",
+       "bar": "Lunarite Bar",
+       "ores": 2,
+       "seconds": 100000
+      },
+      {
+       "ore": "Celestium Ore",
+       "bar": "Celestium Bar",
+       "ores": 2,
+       "seconds": 250000
+      },
+      {
+       "ore": "Faberge Ore",
+       "bar": "Faberge Bar",
+       "ores": 2,
+       "seconds": 1000000
+      },
+      {
+       "ore": "Vampirium Ore",
+       "bar": "Vampirium Bar",
+       "ores": 2,
+       "seconds": 2000000
+      },
+      {
+       "ore": "Glausse Ore",
+       "bar": "Glausse Bar",
+       "ores": 2,
+       "seconds": 5000000
+      },
+      {
+       "ore": "Evermere Ore",
+       "bar": "Evermere Bar",
+       "ores": 2,
+       "seconds": 10000000
+      },
+      {
+       "ore": "Molt Ore",
+       "bar": "Molt Bar",
+       "ores": 2,
+       "seconds": 30000000
+      },
+      {
+       "ore": "Bauble Ore",
+       "bar": "Bauble Bar",
+       "ores": 2,
+       "seconds": 125000000
+      },
+      {
+       "ore": "Gemerald Ore",
+       "bar": "Gemerald Bar",
+       "ores": 2,
+       "seconds": 250000000
+      },
+      {
+       "ore": "Topazium Ore",
+       "bar": "Topazium Bar",
+       "ores": 2,
+       "seconds": 800000000
+      },
+      {
+       "ore": "Quartz Ore",
+       "bar": "Quartz Bar",
+       "ores": 2,
+       "seconds": 1200000000
+      },
+      {
+       "ore": "Behemoure Ore",
+       "bar": "Behemoure Bar",
+       "ores": 2,
+       "seconds": 2000000000
+      }
+     ],
+     "oils": [
+      {
+       "oil": "Crude Oil",
+       "effect": "SpeedForge",
+       "boost": 15,
+       "consumed": 75
+      },
+      {
+       "oil": "Toxic Sludge",
+       "effect": "DoubleBarsForge",
+       "boost": 20,
+       "consumed": 60
+      },
+      {
+       "oil": "Radioactive Waste",
+       "effect": "SpeedForge",
+       "boost": 30,
+       "consumed": 30
+      },
+      {
+       "oil": "Glumlee's Special Tutorial Oil",
+       "effect": "SpeedForge",
+       "boost": 999,
+       "consumed": 200
+      },
+      {
+       "oil": "Eco Friendly Oil",
+       "effect": "SpeedForge",
+       "boost": 10,
+       "consumed": 30
+      },
+      {
+       "oil": "Magma Barrel",
+       "effect": "DoubleBarsForge",
+       "boost": 40,
+       "consumed": 50
+      },
+      {
+       "oil": "Plasma Barrel",
+       "effect": "DoubleBarsForge",
+       "boost": 60,
+       "consumed": 30
+      }
+     ]
+    }
+   },
+   "rows": [],
+   "fields": []
+  }
+ }
+}

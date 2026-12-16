@@ -148,3 +148,27 @@ name = "Zenith Market bonus levels"
 verdict = "proposed"
 source = "idleon-efficiency"
 evidence = "`const zenithMarketLevels = spelunkingData[45]`, data/domain/world-7/zenithShop.tsx:66."
+
+[[entry]]
+container = "Spelunk"
+index = 17
+name = "Nametag copies owned"
+verdict = "confirmed"
+source = "rule"
+evidence = "Gallery's InitializeNametagBonuses counts a nametag's bonus for each save.Spelunk[17][n] >= 1, its tier from the copies; Daily Gifts' RewardOdds moves a set's nametag odds to its rarest reward once save.Spelunk[17][n] >= 5 for that set's EquipmentNametag n."
+
+[[entry]]
+container = "Spelunk"
+index = 46
+name = "Hats on the Hat Rack"
+verdict = "confirmed"
+source = "rule"
+evidence = "Gallery's HatrackBonusMulti is 1 + len(save.Spelunk[46]) + ...; the Tome's entry 109 is len(save.Spelunk[46]); Daily Gifts' RewardOdds moves a set's hat odds to its rarest reward once the hat is in save.Spelunk[46]."
+
+[[entry]]
+container = "Spelunk"
+index = 54
+name = "Capes on the Cape Vine"
+verdict = "confirmed"
+source = "rule"
+evidence = "Gallery's CapevineBonusMulti is 1 + len(save.Spelunk[54]) + ...; InitializeCapeBonuses walks save.Spelunk[54]; Daily Gifts' RewardOdds moves a set's cape odds to its rarest reward once the cape is in save.Spelunk[54]."

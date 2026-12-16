@@ -47,6 +47,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `areas` (`repos._core.places`): ``places.toml``'s areas, in order
 - `area` (`repos._core.places`): One area by its name (``World 7``)
 - `world_names` (`repos._core.places`): The worlds' names in order: ``Blunder Hills`` 
+- `named_openings` (`repos._core.places`): ``[opened_by]``: system -> the map station whose screen opens it, where that station is named otherwise (the Resource Fund opens from ``Stamps``)
+- `opening_station` (`repos._core.places`): The name of the map station whose screen opens ``system``: its ``[opened_by]`` entry, else the system's own name (the station ``Hat Rack`` opens the Hat Rack)
 - `resolve` (`repos._core.places`): ``place`` against the taxonomy
 - `place_of` (`repos._core.places`): A repository's resolved place
 - `folder_of` (`repos._core.places`): A repository's export folder: ``World 6/Sneaking``
@@ -110,7 +112,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `SteppedRepo` (`repos._core.declared`): A rule at each step of a save slot, on each row of another repository (:class:`Stepped`)
 - class `PickedRepo` (`repos._core.declared`): A rule's choice on each row of another repository (:class:`Picked`)
 - class `TestedRepo` (`repos._core.declared`): A yes-or-no rule's answer on each row of another repository (:class:`Tested`)
-- class `ValuedRepo` (`repos._core.declared`): A rule's number on each row of another repository, or once (:class:`Valued`)
+- class `ValuedRepo` (`repos._core.declared`): A rule's number on each row of another repository, or once (:class:`Valued`); run with the save slots :meth:`given` sets, none by default (a case a page shows, such as an item owned)
 
 ## Reading a section (which declaration fits: `docs/sections.md`)
 

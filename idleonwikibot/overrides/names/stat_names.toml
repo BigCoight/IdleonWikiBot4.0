@@ -915,3 +915,19 @@ name = "Kitchen Cost Reduction"
 [[stat]]
 rule = "Screen.GoldBallGain"
 name = "Gold Ball Gain"
+
+[[stat]]
+rule = "Windwalker.StampDoubler"
+name = "Exalted Stamp Multi"
+
+[[stat]]
+rule = "StampBonusOfTypeX.StampBonusOfTypeX"
+name = "Stamp Bonus Multi"
+
+[[stat]]
+rule = "ArcaneType.PrismaBonusMult"
+name = "Prisma Multi"
+
+[[stat]]
+rule = "Screen.SnailMailDaily"
+name = "Snail Mail Gain"

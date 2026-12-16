@@ -17,7 +17,7 @@ from typing import NamedTuple, Self
 
 from pydantic import BaseModel
 
-from idleonwikibot.core.wiki.cost_formula import notation
+from idleonwikibot.core.wiki.cost_formula import notation, number
 from idleonwikibot.core.wiki.fact_missing import FactMissing, needs
 from idleonwikibot.core.wiki.row import Shown
 from idleonwikibot.core.wiki.rule_pricing import written_formula
@@ -107,17 +107,20 @@ def written_rule(formula: RuleFormula, source: Source) -> str:
 
 
 def rule_in_words(
-    formula: RuleFormula, source: Source, words: Mapping[str, str], counter: str, bound: Mapping[str, float] | None = None
+    formula: RuleFormula, source: Source, words: Mapping[str, str], counter: str, bound: Mapping[str, float] | None = None,
+    times: float = 1,
 ) -> str:
     """A row's rule as a reader reads it, in plain text: :func:`written_formula` (``bound`` page inputs
     at their numbers) in the wiki's notation, ``L`` as ``counter`` and each other page input as its
-    ``words`` (the game's names the page's row carries).
+    ``words`` (the game's names the page's row carries); times ``times`` where it is not 1 (a share of
+    what the rule gives, as the code takes it).
 
     Raises:
         FactMissing: As :func:`written_formula`, or a page input left in the formula with no words.
     """
     rule = _rule_of(formula, source)
-    written = notation(written_formula(formula, source, bound), counter=counter)
+    held = written_formula(formula, source, bound)
+    written = notation(held if times == 1 else f"({held}) * {number(times)}", counter=counter)
     if unworded := sorted(({found.group() for found in NAME.finditer(written)} & set(rule.page_inputs)) - {"L", *words}):
         raise FactMissing(f"{formula.fact} {formula.rule}: no words for {', '.join(unworded)}")
     return worded(written, words)

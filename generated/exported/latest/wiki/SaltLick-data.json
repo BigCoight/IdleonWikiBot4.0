@@ -1,0 +1,286 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "upgrades": [
+  {
+   "text": "Samples taken for the 3D printer are +{% bigger!",
+   "material": "Redox Salts",
+   "perLevel": 0.5,
+   "maxLevel": 20,
+   "baseCost": 5.0,
+   "costGrowth": 1.5,
+   "costFormula": "floor(5 * pow(1.5, L))",
+   "totalCost": 33234.0
+  },
+  {
+   "text": "+4 Obol storage slots per upgrade! Circle, Square, Hexagon, then Sparkle, in that order.",
+   "material": "Redox Salts",
+   "perLevel": 1.0,
+   "maxLevel": 8,
+   "baseCost": 10.0,
+   "costGrowth": 2.3,
+   "costFormula": "floor(10 * pow(2.3, L))",
+   "totalCost": 6012.0
+  },
+  {
+   "text": "+{% Refinery Speed for all cycle types. In other words, cycles take less time.",
+   "material": "Explosive Salts",
+   "perLevel": 2.0,
+   "maxLevel": 100,
+   "baseCost": 5.0,
+   "costGrowth": 1.15,
+   "costFormula": "floor(5 * pow(1.15, L))",
+   "totalCost": 39143693.0
+  },
+  {
+   "text": "+{% Class EXP and Skill EXP. Not really sure what those blobulytes do with these souls...",
+   "material": "Explosive Salts",
+   "perLevel": 0.2,
+   "maxLevel": 100,
+   "baseCost": 10.0,
+   "costGrowth": 1.2,
+   "costFormula": "floor(10 * pow(1.2, L))",
+   "totalCost": 4140898626.0
+  },
+  {
+   "text": "+{ Max level for talent books from the library. RNG be with you!",
+   "material": "Spontaneity Salts",
+   "perLevel": 2.0,
+   "maxLevel": 10,
+   "baseCost": 5.0,
+   "costGrowth": 2.2,
+   "costFormula": "floor(5 * pow(2.2, L))",
+   "totalCost": 11059.0
+  },
+  {
+   "text": "+{% Liquid rate and Capacity for all liquids in Alchemy.",
+   "material": "Spontaneity Salts",
+   "perLevel": 1.0,
+   "maxLevel": 100,
+   "baseCost": 10.0,
+   "costGrowth": 1.122,
+   "costFormula": "floor(10 * pow(1.122, L))",
+   "totalCost": 8183113.0
+  },
+  {
+   "text": "+{% Points Earned during Worship Tower Defense from killing monsters.",
+   "material": "Dioxide Synthesis",
+   "perLevel": 5.0,
+   "maxLevel": 10,
+   "baseCost": 5.0,
+   "costGrowth": 2.1,
+   "costFormula": "floor(5 * pow(2.1, L))",
+   "totalCost": 7574.0
+  },
+  {
+   "text": "+{% Movement Speed. Doesn't work if you're above 170% move speed already.",
+   "material": "Dioxide Synthesis",
+   "perLevel": 0.4,
+   "maxLevel": 25,
+   "baseCost": 10.0,
+   "costGrowth": 1.4,
+   "costFormula": "floor(10 * pow(1.4, L))",
+   "totalCost": 112458.0
+  },
+  {
+   "text": "+{% Multikill Rate for all worlds. All of them!",
+   "material": "Purple Salt",
+   "perLevel": 3.0,
+   "maxLevel": 10,
+   "baseCost": 5.0,
+   "costGrowth": 2.2,
+   "costFormula": "floor(5 * pow(2.2, L))",
+   "totalCost": 11059.0
+  },
+  {
+   "text": "+{% Total Damage dealt.",
+   "material": "Purple Salt",
+   "perLevel": 0.1,
+   "maxLevel": 250,
+   "baseCost": 10.0,
+   "costGrowth": 1.04,
+   "costFormula": "floor(10 * pow(1.04, L))",
+   "totalCost": 4531471.0
+  },
+  {
+   "text": "+{% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4.",
+   "material": "Nullo Salt",
+   "perLevel": 1.0,
+   "maxLevel": 100,
+   "baseCost": 100.0,
+   "costGrowth": 1.22,
+   "costFormula": "floor(100 * pow(1.22, L))",
+   "totalCost": 196589530527.0
+  }
+ ],
+ "_tables": {
+  "upgrades": {
+   "key": "position",
+   "notes": {
+    "page": "Data:Salt Lick Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "position": 1,
+     "text": "Samples taken for the 3D printer are +{% bigger!",
+     "material": "Redox Salts",
+     "per_level": 0.5,
+     "max_level": 20,
+     "cost_formula": "floor(5 * pow(1.5, L))",
+     "total_cost": 33234,
+     "cost_unit": "x Redox Salts",
+     "unit": "%",
+     "max_bonus": 10,
+     "max_after": "% Max"
+    },
+    {
+     "position": 2,
+     "text": "+4 Obol storage slots per upgrade! Circle, Square, Hexagon, then Sparkle, in that order.",
+     "material": "Redox Salts",
+     "per_level": 1,
+     "max_level": 8,
+     "cost_formula": "floor(10 * pow(2.3, L))",
+     "total_cost": 6012,
+     "cost_unit": "x Redox Salts",
+     "unit": "",
+     "max_bonus": 8,
+     "max_after": " Max"
+    },
+    {
+     "position": 3,
+     "text": "+{% Refinery Speed for all cycle types. In other words, cycles take less time.",
+     "material": "Explosive Salts",
+     "per_level": 2,
+     "max_level": 100,
+     "cost_formula": "floor(5 * pow(1.15, L))",
+     "total_cost": 39143693,
+     "cost_unit": "x Explosive Salts",
+     "unit": "%",
+     "max_bonus": 200,
+     "max_after": "% Max"
+    },
+    {
+     "position": 4,
+     "text": "+{% Class EXP and Skill EXP. Not really sure what those blobulytes do with these souls...",
+     "material": "Explosive Salts",
+     "per_level": 0.2,
+     "max_level": 100,
+     "cost_formula": "floor(10 * pow(1.2, L))",
+     "total_cost": 4140898626,
+     "cost_unit": "x Explosive Salts",
+     "unit": "%",
+     "max_bonus": 20,
+     "max_after": "% Max"
+    },
+    {
+     "position": 5,
+     "text": "+{ Max level for talent books from the library. RNG be with you!",
+     "material": "Spontaneity Salts",
+     "per_level": 2,
+     "max_level": 10,
+     "cost_formula": "floor(5 * pow(2.2, L))",
+     "total_cost": 11059,
+     "cost_unit": "x Spontaneity Salts",
+     "unit": "",
+     "max_bonus": 20,
+     "max_after": " Max"
+    },
+    {
+     "position": 6,
+     "text": "+{% Liquid rate and Capacity for all liquids in Alchemy.",
+     "material": "Spontaneity Salts",
+     "per_level": 1,
+     "max_level": 100,
+     "cost_formula": "floor(10 * pow(1.122, L))",
+     "total_cost": 8183113,
+     "cost_unit": "x Spontaneity Salts",
+     "unit": "%",
+     "max_bonus": 100,
+     "max_after": "% Max"
+    },
+    {
+     "position": 7,
+     "text": "+{% Points Earned during Worship Tower Defense from killing monsters.",
+     "material": "Dioxide Synthesis",
+     "per_level": 5,
+     "max_level": 10,
+     "cost_formula": "floor(5 * pow(2.1, L))",
+     "total_cost": 7574,
+     "cost_unit": "x Dioxide Synthesis",
+     "unit": "%",
+     "max_bonus": 50,
+     "max_after": "% Max"
+    },
+    {
+     "position": 8,
+     "text": "+{% Movement Speed. Doesn't work if you're above 170% move speed already.",
+     "material": "Dioxide Synthesis",
+     "per_level": 0.4,
+     "max_level": 25,
+     "cost_formula": "floor(10 * pow(1.4, L))",
+     "total_cost": 112458,
+     "cost_unit": "x Dioxide Synthesis",
+     "unit": "%",
+     "max_bonus": 10,
+     "max_after": "% Max"
+    },
+    {
+     "position": 9,
+     "text": "+{% Multikill Rate for all worlds. All of them!",
+     "material": "Purple Salt",
+     "per_level": 3,
+     "max_level": 10,
+     "cost_formula": "floor(5 * pow(2.2, L))",
+     "total_cost": 11059,
+     "cost_unit": "x Purple Salt",
+     "unit": "%",
+     "max_bonus": 30,
+     "max_after": "% Max"
+    },
+    {
+     "position": 10,
+     "text": "+{% Total Damage dealt.",
+     "material": "Purple Salt",
+     "per_level": 0.1,
+     "max_level": 250,
+     "cost_formula": "floor(10 * pow(1.04, L))",
+     "total_cost": 4531471,
+     "cost_unit": "x Purple Salt",
+     "unit": "%",
+     "max_bonus": 25,
+     "max_after": "% Max"
+    },
+    {
+     "position": 11,
+     "text": "+{% Cooking Mastery EXP gain, a feature unlocked via Rift 61 deep in World 4.",
+     "material": "Nullo Salt",
+     "per_level": 1,
+     "max_level": 100,
+     "cost_formula": "floor(100 * pow(1.22, L))",
+     "total_cost": 196589530527,
+     "cost_unit": "x Nullo Salt",
+     "unit": "%",
+     "max_bonus": 100,
+     "max_after": "% Max"
+    }
+   ],
+   "fields": [
+    "cost_formula",
+    "cost_unit",
+    "material",
+    "max_after",
+    "max_bonus",
+    "max_level",
+    "per_level",
+    "position",
+    "text",
+    "total_cost",
+    "unit"
+   ]
+  }
+ }
+}

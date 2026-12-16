@@ -1,0 +1,17 @@
+[
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "0:0", "value": 1},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "0:1", "value": 2},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "0:2", "value": 3},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "1:0", "value": 1},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "1:1", "value": 2},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "1:2", "value": 3},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "2:0", "value": 1},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "2:1", "value": 2},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "2:2", "value": 3},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "3:0", "value": 1},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "3:1", "value": 2},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "3:2", "value": 3},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "4:0", "value": 1},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "4:1", "value": 2},
+  {"fact": "daily_gift_rules", "rule": "PlushieLvREQ", "row": "4:2", "value": 3}
+]

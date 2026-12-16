@@ -1,0 +1,603 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "upgrades": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Bubba Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "1st Slice",
+     "index": 0,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Produce +{ Meat Slices per second. @ Click the upgrade again to upgrade it! @ Or, Hold Down on an upgrade to upgrade fast!",
+     "cost_formula": "L + pow(1.07, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade1.png"
+    },
+    {
+     "name": "Happi Boi",
+     "index": 1,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Unlocks the Happiness Meter, multiplying Meat Slice production! @ You can pat Bubba $ times per hour, giving +{ Happiness each time. ",
+     "cost_formula": "4 * L + 2.6739726027397257 * pow(1.3, L)",
+     "dollar": "pats",
+     "pats": "{log₂(level) + min(level, 3), rounded up}",
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade2.png"
+    },
+    {
+     "name": "Good Meat",
+     "index": 2,
+     "bonus": 2,
+     "max_level": 999,
+     "effect": "Boosts Meat Slice production by +{%",
+     "cost_formula": "(9 * L + 8.690380934509289 * pow(1.07, L)) * 0.6",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade3.png"
+    },
+    {
+     "name": "Bubba Boon",
+     "index": 3,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Gain a permanent bonus for the rest of IdleOn! @ This upgrade never resets, so those bonuses at the bottom are permanent!",
+     "cost_formula": "16 * L + 33.44593734464047 * pow(10, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade4.png"
+    },
+    {
+     "name": "Bargain",
+     "index": 4,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "All upgrades are $% cheaper",
+     "cost_formula": "25 * L + 149.35894582913073 * pow(1.12, L)",
+     "dollar": "discount",
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade5.png"
+    },
+    {
+     "name": "Buyer Grin",
+     "index": 5,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Bubba gains +$ Happiness for every upgrade you purchase!",
+     "cost_formula": "(36 * L + 761.4262539857202 * pow(1.5, L)) * 1.3",
+     "dollar": "happiness",
+     "pats": null,
+     "happiness_most": ") + 2 × ",
+     "happiness_half": " ÷ (200 + ",
+     "image_file": "BubbaUpgrade6.png"
+    },
+    {
+     "name": "Charisma",
+     "index": 6,
+     "bonus": 5,
+     "max_level": 999,
+     "effect": "Unlocks the Charisma Chart, boosting stats as you level up attributes! @ Click the (?) Icon to get started! @ This upgrade boosts attribute Lv Up speed by +{%",
+     "cost_formula": "49 * L + 4372.813530748662 * pow(1.1, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade7.png"
+    },
+    {
+     "name": "2nd Slice",
+     "index": 7,
+     "bonus": 6,
+     "max_level": 999,
+     "effect": "Produce an extra +{ Meat Slices per second",
+     "cost_formula": "64 * L + 27979.724947539413 * pow(1.1, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade8.png"
+    },
+    {
+     "name": "Megaflesh",
+     "index": 8,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Reset it all. Get a permanent Megaflesh.",
+     "cost_formula": "(81 * L + 197628.32905367782 * pow(125, L)) * 1.6",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade9.png"
+    },
+    {
+     "name": "Fun Gifts",
+     "index": 9,
+     "bonus": 1,
+     "max_level": 6,
+     "effect": "Start each run with a new gift. You can choose from { different options!",
+     "cost_formula": "(100 * L + 1528800.699912951 * pow(3000, L)) * 0.4",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade10.png"
+    },
+    {
+     "name": "Open Gift",
+     "index": 10,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Trigger the effect of your gifts! Remember, each one has a unique effect!",
+     "cost_formula": "121 * L + 12864700.971201003 * pow(3, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade11.png"
+    },
+    {
+     "name": "Great Meat",
+     "index": 11,
+     "bonus": 8,
+     "max_level": 999,
+     "effect": "Boosts Meat Slice production by +{%",
+     "cost_formula": "144 * L + 117067092.89797588 * pow(1.1, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade12.png"
+    },
+    {
+     "name": "Dice Roll",
+     "index": 12,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Unlocks the Frozen Dice, which boost Meat Slice production by the sum of their rolls. Each upgrade here rerolls dice. ",
+     "cost_formula": "169 * L + 1146077051.8379583 * pow(25, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade13.png"
+    },
+    {
+     "name": "Super Chart",
+     "index": 13,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "All Attributes from Bubba's Charisma Chart give a }x higher bonus!",
+     "cost_formula": "196 * L + 12015956443.824306 * pow(1.8, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade14.png"
+    },
+    {
+     "name": "More Dice",
+     "index": 14,
+     "bonus": 1,
+     "max_level": 6,
+     "effect": "Increase the number of Dice you roll by +{",
+     "cost_formula": "225 * L + 134372842957.77211 * pow(75000, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade15.png"
+    },
+    {
+     "name": "Smoker",
+     "index": 15,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Unlock the Smoker, making Smoked Meats that multiply Meat Slice production! @ Each upgrade makes a Smoked Meat based on how long you wait! ",
+     "cost_formula": "256 * L + 1596995078595.3477 * pow(1.2, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade16.png"
+    },
+    {
+     "name": "More Sides",
+     "index": 16,
+     "bonus": 1,
+     "max_level": 9,
+     "effect": "Increase the number of sides of each Dice by +{, so your highest possible dice roll is now $!",
+     "cost_formula": "289 * L + 20105941484389.95 * pow(1000, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade17.png"
+    },
+    {
+     "name": "Uber Gifts",
+     "index": 17,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "The passive bonus of your gifts is }x higher!",
+     "cost_formula": "324 * L + 267362751451787.66 * pow(1.6, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade18.png"
+    },
+    {
+     "name": "Cost Saver",
+     "index": 18,
+     "bonus": 2,
+     "max_level": 999,
+     "effect": "All upgrades are $% cheaper",
+     "cost_formula": "361 * L + 3745229223864731 * pow(1.23, L)",
+     "dollar": "discount",
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade19.png"
+    },
+    {
+     "name": "Best Meat",
+     "index": 19,
+     "bonus": 25,
+     "max_level": 999,
+     "effect": "Boosts Meat Slice production by +{%",
+     "cost_formula": "400 * L + 55132203332538240 * pow(1.12, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade20.png"
+    },
+    {
+     "name": "Real Love",
+     "index": 20,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "All happiness gained for Bubba from all sources is now }x higher!",
+     "cost_formula": "441 * L + 850981943405377152 * pow(1.5, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade21.png"
+    },
+    {
+     "name": "Spare Coins",
+     "index": 21,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer...",
+     "cost_formula": "484 * L + 13744891336174530560 * pow(1.8, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade22.png"
+    },
+    {
+     "name": "Loaded Dice",
+     "index": 22,
+     "bonus": 1,
+     "max_level": 999,
+     "effect": "Your dice are all {% luckier. This will make low rolls rarer, and big rolls more common!",
+     "cost_formula": "529 * L + 231876249274546388992 * pow(1.3, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade23.png"
+    },
+    {
+     "name": "3rd Slice",
+     "index": 23,
+     "bonus": 50,
+     "max_level": 999,
+     "effect": "Produce and extra +{ Meat Slices per second",
+     "cost_formula": "576 * L + 4078640936678182092800 * pow(1.22, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade24.png"
+    },
+    {
+     "name": "Crossover",
+     "index": 24,
+     "bonus": 5,
+     "max_level": 999,
+     "effect": "+{% Meat Slice production per POW 10 fish you own over at Poppy's Fish Pond!",
+     "cost_formula": "625 * L + 74683504203935166496768 * pow(1.75, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade25.png"
+    },
+    {
+     "name": "2X Smoke",
+     "index": 25,
+     "bonus": 2,
+     "max_level": 999,
+     "effect": "You now get double Smoked Meat when curing! Not every time, but {% of the time!",
+     "cost_formula": "676 * L + 1421475364719928878825472 * pow(1.12, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade26.png"
+    },
+    {
+     "name": "Perma Sale",
+     "index": 26,
+     "bonus": 4,
+     "max_level": 999,
+     "effect": "All upgrades are $% cheaper",
+     "cost_formula": "729 * L + 28084033753069785026920448 * pow(1.3, L)",
+     "dollar": "discount",
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade27.png"
+    },
+    {
+     "name": "Big Ol Coin",
+     "index": 27,
+     "bonus": 2,
+     "max_level": 999,
+     "effect": "{% chance to find two coins instead of one when finding Spare Coins!",
+     "cost_formula": "784 * L + 575208682669684299755683840 * pow(1.5, L)",
+     "dollar": null,
+     "pats": null,
+     "happiness_most": null,
+     "happiness_half": null,
+     "image_file": "BubbaUpgrade28.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "cost_formula",
+    "dollar",
+    "effect",
+    "happiness_half",
+    "happiness_most",
+    "image_file",
+    "index",
+    "max_level",
+    "name",
+    "pats"
+   ]
+  },
+  "gifts": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Bubba Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Beeg Slice",
+     "description": "}x extra Meat Slice production @ 貴貯 @ Generates 20 minutes of Meat Slices when triggered.",
+     "bonus": 100,
+     "image_file": "Bubba Gift 1.png"
+    },
+    {
+     "name": "Beach Ball",
+     "description": "+{% extra happiness for Bubba from all sources @ 貴貯 @ Gives +200 happiness instantly when triggered",
+     "bonus": 50,
+     "image_file": "Bubba Gift 2.png"
+    },
+    {
+     "name": "Numbahs",
+     "description": "}x faster Charisma attribute level up rate @ 貴貯 @ Instantly gives your selected attribute +1 LV when triggered",
+     "bonus": 150,
+     "image_file": "Bubba Gift 3.png"
+    },
+    {
+     "name": "Red Die",
+     "description": "+{% Dice Luck, making low rolls more rare and high rolls less rare @ 貴貯 @ Rolls the dice when triggered",
+     "bonus": 50,
+     "image_file": "Bubba Gift 4.png"
+    },
+    {
+     "name": "Slabcakes",
+     "description": "{% chance for 10x smoked meat @ 貴貯 @ Smokes you up a new smoked meat when triggered",
+     "bonus": 15,
+     "image_file": "Bubba Gift 5.png"
+    },
+    {
+     "name": "Surprise Box",
+     "description": "+{% chance for +1 LV when upgrading which doesn't affect cost @ 貴貯 @ Gives a random upgrade +2 LV when triggered",
+     "bonus": 10,
+     "image_file": "Bubba Gift 6.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "description",
+    "image_file",
+    "name"
+   ]
+  },
+  "bonuses": {
+   "key": "index",
+   "notes": {
+    "page": "Data:Bubba Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "index": 1,
+     "bonus": "+{% Build Rate",
+     "bonus_per_level": 10,
+     "image_file": "Bubba Bonus 1.png"
+    },
+    {
+     "index": 2,
+     "bonus": "+{% Critter Gain",
+     "bonus_per_level": 5,
+     "image_file": "Bubba Bonus 2.png"
+    },
+    {
+     "index": 3,
+     "bonus": "+{% Soul Gain",
+     "bonus_per_level": 5,
+     "image_file": "Bubba Bonus 2.png"
+    },
+    {
+     "index": 4,
+     "bonus": "+{% Total DMG",
+     "bonus_per_level": 15,
+     "image_file": "Bubba Bonus 4.png"
+    },
+    {
+     "index": 5,
+     "bonus": "+{% All Kills",
+     "bonus_per_level": 1,
+     "image_file": "Bubba Bonus 5.png"
+    },
+    {
+     "index": 6,
+     "bonus": "{% XP Multi",
+     "bonus_per_level": 4,
+     "image_file": "Bubba Bonus 6.png"
+    },
+    {
+     "index": 7,
+     "bonus": "-{% Atom Cost",
+     "bonus_per_level": 3,
+     "image_file": "Bubba Bonus 7.png"
+    }
+   ],
+   "fields": [
+    "bonus",
+    "bonus_per_level",
+    "image_file",
+    "index"
+   ]
+  },
+  "megaflesh": {
+   "key": "shown_name",
+   "notes": {
+    "page": "Data:Bubba Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "shown_name": "Glazed Megaflesh",
+     "name": "GLAZED MEGAFLESH",
+     "shown_description": "+1% Meat Slices produced per total upgrade level. ",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 1.png"
+    },
+    {
+     "shown_name": "Mutton Megaflesh",
+     "name": "MUTTON MEGAFLESH",
+     "shown_description": "Bubba's IdleOn Bonuses are all 1.20x higher",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 2.png"
+    },
+    {
+     "shown_name": "Bacon Megaflesh",
+     "name": "BACON MEGAFLESH",
+     "shown_description": "You can now select 2 Gifts at the start of each run",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 3.png"
+    },
+    {
+     "shown_name": "Pork Megaflesh",
+     "name": "PORK MEGAFLESH",
+     "shown_description": "Bubba's IdleOn Bonuses are now all 1.40x higher",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 4.png"
+    },
+    {
+     "shown_name": "Sooshi Megaflesh",
+     "name": "SOOSHI MEGAFLESH",
+     "shown_description": "+1 Dice rolled, +5 max sides per Dice, and worser rolls are ignored",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 5.png"
+    },
+    {
+     "shown_name": "Salmon Megaflesh",
+     "name": "SALMON MEGAFLESH",
+     "shown_description": "Double tap a Charisma Attribute to emulsify it, making it give 3x bonus",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 6.png"
+    },
+    {
+     "shown_name": "Golden Megaflesh",
+     "name": "GOLDEN MEGAFLESH",
+     "shown_description": "Bubba's IdleOn Bonuses are now 1.60x higher",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 7.png"
+    },
+    {
+     "shown_name": "Beef Megaflesh",
+     "name": "BEEF MEGAFLESH",
+     "shown_description": "Start each new run with 50 Pats to make Bubba happy!",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 8.png"
+    },
+    {
+     "shown_name": "Tenderloin Megaflesh",
+     "name": "TENDERLOIN MEGAFLESH",
+     "shown_description": "You now have a 75% chance to get free meat when upgrading the Smoke Room",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 9.png"
+    },
+    {
+     "shown_name": "Sirloin Megaflesh",
+     "name": "SIRLOIN MEGAFLESH",
+     "shown_description": "Bubba's IdleOn Bonuses are all 1.80x higher",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 10.png"
+    },
+    {
+     "shown_name": "Ambiguous Megaflesh",
+     "name": "AMBIGUOUS MEGAFLESH",
+     "shown_description": "Your chance to find Dollars, Quarters, and Nickels is now double",
+     "megaflesh_fill": null,
+     "image_file": "Bubba Megaflesh 11.png"
+    },
+    {
+     "shown_name": "Chromatic # Megaflesh",
+     "name": "CHROMATIC # MEGAFLESH",
+     "shown_description": "Bubba's IdleOn Bonuses are all $x higher",
+     "megaflesh_fill": "{2 + 0.2 per Megaflesh owned past 12}",
+     "image_file": "Bubba Megaflesh 12.png"
+    }
+   ],
+   "fields": [
+    "image_file",
+    "megaflesh_fill",
+    "name",
+    "shown_description",
+    "shown_name"
+   ]
+  }
+ }
+}

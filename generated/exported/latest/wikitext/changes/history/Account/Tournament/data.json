@@ -1,0 +1,54 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Account",
+ "system": "Tournament",
+ "builds": [
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Division",
+     "new": [
+      {
+       "name": "Bronze",
+       "key": "Bronze",
+       "fields": []
+      },
+      {
+       "name": "Silver",
+       "key": "Silver",
+       "fields": []
+      },
+      {
+       "name": "Gold",
+       "key": "Gold",
+       "fields": []
+      },
+      {
+       "name": "Diamond",
+       "key": "Diamond",
+       "fields": []
+      },
+      {
+       "name": "Master",
+       "key": "Master",
+       "fields": []
+      }
+     ],
+     "table": "Tournament Division",
+     "place": [
+      "Account",
+      "Tournament"
+     ],
+     "repository": "TournamentDivisionRepo",
+     "arrived": true
+    }
+   ],
+   "size": 2045,
+   "arrived": true
+  }
+ ]
+}

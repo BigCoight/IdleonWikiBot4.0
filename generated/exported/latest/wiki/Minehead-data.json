@@ -1,0 +1,1194 @@
+{
+ "_generated": {
+  "by": "IdleonWikiBot",
+  "from": "1.26",
+  "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
+ },
+ "_tables": {
+  "upgrades": {
+   "key": "name",
+   "notes": {
+    "page": "Data:Minehead Notes",
+    "template": "TableNote"
+   },
+   "rows": [
+    {
+     "name": "Base Damage I",
+     "max_level": 9999,
+     "text": "Boosts your base damage in the classic game of Depth Charge by +{",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "5 * pow(1.1, L)",
+     "first_cost": 5,
+     "cost_max": null,
+     "research": 1,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 1.png"
+    },
+    {
+     "name": "Numbahs",
+     "max_level": 17,
+     "text": "Increase the max possible Tile Number you can find to $! These are a MULTI for damage!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "words",
+     "dollar_curve": null,
+     "dollar_unit": "",
+     "dollar_note": null,
+     "dollar_words": "2 → 19",
+     "cost_formula": "6 * pow(6, L)",
+     "first_cost": 6,
+     "cost_max": 17,
+     "research": 4,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 2.png"
+    },
+    {
+     "name": "Grid Expansion",
+     "max_level": 16,
+     "text": "Expands your grid to $ tiles",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "words",
+     "dollar_curve": null,
+     "dollar_unit": "",
+     "dollar_note": null,
+     "dollar_words": "4x3 → 12x6",
+     "cost_formula": "7 * pow(7.5, L)",
+     "first_cost": 7,
+     "cost_max": 16,
+     "research": 7,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 3.png"
+    },
+    {
+     "name": "Bettah Numbahs",
+     "max_level": 9999,
+     "text": "Boosts your odds of getting bigger Tile Numbers by }x",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "9 * pow(1.15, L)",
+     "first_cost": 9,
+     "cost_max": null,
+     "research": 11,
+     "caps": [
+      {
+       "cap": 120
+      },
+      {
+       "cap": 1800
+      }
+     ],
+     "capLines": [
+      "Starting tile number: +{0.06667 per level}, up to +{{Numdisplay|12}} at level 180.",
+      "Chance for a tile number to go up: +{0.5 per level}%, up to +{{Numdisplay|6}}% at level 12.",
+      "More chance for a tile number to go up: +{50 × level ÷ (150 + level)}%, never reaching its {{Numdisplay|50}}% limit."
+     ],
+     "image_file": "Minehead Upgrade 4.png"
+    },
+    {
+     "name": "Mega Damage I",
+     "max_level": 9999,
+     "text": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "11.462288826689832 * pow(1.12, L)",
+     "first_cost": 11.462288826689832,
+     "cost_max": null,
+     "research": 14,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 5.png"
+    },
+    {
+     "name": "Miney Farmey I",
+     "max_level": 9999,
+     "text": "Boosts the amount of Mine Currency you generate per hour by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 10
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "28.342335021895458 * pow(1.1, L)",
+     "first_cost": 28.342335021895458,
+     "cost_max": null,
+     "research": 17,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 6.png"
+    },
+    {
+     "name": "Extra Lives",
+     "max_level": 7,
+     "text": "Start each game with +1 extra life!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "68.25146506416637 * pow(250, L)",
+     "first_cost": 68.25146506416637,
+     "cost_max": 7,
+     "research": 21,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 7.png"
+    },
+    {
+     "name": "Base Damage II",
+     "max_level": 9999,
+     "text": "Boosts your base damage in the classic game of Depth Charge by +{",
+     "curve": {
+      "kind": "add",
+      "per": 3
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "160.8262638677105 * pow(1.1, L)",
+     "first_cost": 160.8262638677105,
+     "cost_max": null,
+     "research": 24,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 8.png"
+    },
+    {
+     "name": "Golden Tiles",
+     "max_level": 16,
+     "text": "Click on up to { Golden Tiles per game, which are guaranteed to be safe from Depth Charges!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "372.3299065033317 * pow(8, L)",
+     "first_cost": 372.3299065033317,
+     "cost_max": 16,
+     "research": 27,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 9.png"
+    },
+    {
+     "name": "Big Hit Combos",
+     "max_level": 9999,
+     "text": "Increases damage by +{% for every tile revealed, resetting at the start of each turn.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "849.5849516047034 * pow(1.3, L)",
+     "first_cost": 849.5849516047034,
+     "cost_max": null,
+     "research": 31,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 10.png"
+    },
+    {
+     "name": "Boom Blocker",
+     "max_level": 2,
+     "text": "Start each game of Depth Charge with +{ Blocks. Depth Charges HATE this feature!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "2509.2077761671353 * pow(1000000000, L)",
+     "first_cost": 2509.2077761671353,
+     "cost_max": 2,
+     "research": 34,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 11.png"
+    },
+    {
+     "name": "Final Round Fury",
+     "max_level": 9999,
+     "text": "Your damage is }x higher when down to your last life!",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "7336.371630818123 * pow(1.3, L)",
+     "first_cost": 7336.371630818123,
+     "cost_max": null,
+     "research": 38,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 12.png"
+    },
+    {
+     "name": "Multiplier Madness",
+     "max_level": 10,
+     "text": "You can now find Multiplier Tiles, up to $! These multiply damage for the current turn.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "words",
+     "dollar_curve": null,
+     "dollar_unit": "x",
+     "dollar_note": null,
+     "dollar_words": "1.2x → 8x",
+     "cost_formula": "21266.652039477 * pow(35, L)",
+     "first_cost": 21266.652039477,
+     "cost_max": 10,
+     "research": 42,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 13.png"
+    },
+    {
+     "name": "Moar Moar Multi's",
+     "max_level": 9999,
+     "text": "Boosts your odds of getting bigger Multiplier Tiles by }x",
+     "curve": {
+      "kind": "add",
+      "per": 6
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "61194.9168940661 * pow(1.15, L)",
+     "first_cost": 61194.9168940661,
+     "cost_max": null,
+     "research": 45,
+     "caps": [
+      {
+       "cap": 140
+      },
+      {
+       "cap": 1200
+      }
+     ],
+     "capLines": [
+      "Starting Multiplier Tile tier: +{0.015 per level}, up to +{{Numdisplay|3}} at level 200.",
+      "Chance for a Multiplier Tile to go up a tier: +{0.3 per level}%, up to +{{Numdisplay|7}}% at level 24."
+     ],
+     "image_file": "Minehead Upgrade 14.png"
+    },
+    {
+     "name": "Triple Crown Hunter",
+     "max_level": 250,
+     "text": "Tiles can now have a Blue Crown background, reveal 3 to multiply current damage by $",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "curve",
+     "dollar_curve": {
+      "kind": "add",
+      "per": 0.01,
+      "base": 1.5
+     },
+     "dollar_unit": "x",
+     "dollar_note": "The game doubles this upgrade's bonus while one of the Menagerie's Minehead Upgrade Doublers is on it.",
+     "dollar_words": null,
+     "cost_formula": "174966.36630997722 * pow(1.16, L)",
+     "first_cost": 174966.36630997722,
+     "cost_max": 250,
+     "research": 48,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 15.png"
+    },
+    {
+     "name": "Crown Craze",
+     "max_level": 100,
+     "text": "Boosts your odds of revealing Blue Crown backgrounds by }x",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "497466.7783847818 * pow(1.4, L)",
+     "first_cost": 497466.7783847818,
+     "cost_max": 100,
+     "research": 52,
+     "caps": [
+      {
+       "cap": 50
+      }
+     ],
+     "capLines": [
+      "Chance of a Blue Crown background: {6.667 + 0.06667 per level}%, up to {{Numdisplay|10}}% at level 50."
+     ],
+     "image_file": "Minehead Upgrade 16.png"
+    },
+    {
+     "name": "Legal Cheating Button",
+     "max_level": 20,
+     "text": "Reveals a Depth Charges, has { uses, but has a 25% chance to break until next turn!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "1407443.9831134672 * pow(6, L)",
+     "first_cost": 1407443.9831134672,
+     "cost_max": 20,
+     "research": 55,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 17.png"
+    },
+    {
+     "name": "Awesome Additives",
+     "max_level": 10,
+     "text": "You can now find Additive Tiles, up to $! These boost your damage for the ENTIRE game!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "words",
+     "dollar_curve": null,
+     "dollar_unit": "%",
+     "dollar_note": null,
+     "dollar_words": "10% → 10000%",
+     "cost_formula": "3964566.261685017 * pow(35, L)",
+     "first_cost": 3964566.261685017,
+     "cost_max": 10,
+     "research": 58,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 18.png"
+    },
+    {
+     "name": "Always Adding",
+     "max_level": 9999,
+     "text": "Boosts your odds of revealing bigger Additive Tiles by }x",
+     "curve": {
+      "kind": "add",
+      "per": 5
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "11123979.467816835 * pow(1.15, L)",
+     "first_cost": 11123979.467816835,
+     "cost_max": null,
+     "research": 62,
+     "caps": [
+      {
+       "cap": 120
+      },
+      {
+       "cap": 1200
+      }
+     ],
+     "capLines": [
+      "Starting Additive Tile tier: +{0.0125 per level}, up to +{{Numdisplay|3}} at level 240.",
+      "Chance for an Additive Tile to go up a tier: +{0.25 per level}%, up to +{{Numdisplay|6}}% at level 24."
+     ],
+     "image_file": "Minehead Upgrade 19.png"
+    },
+    {
+     "name": "Clutch Overtime Block",
+     "max_level": 1,
+     "text": "When down to your last life, get +{ Block! Depth Charges STILL HATE this feature!!!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": null,
+     "first_cost": 31102605.729597423,
+     "cost_max": 1,
+     "research": 65,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 20.png"
+    },
+    {
+     "name": "Classic Flags",
+     "max_level": 8,
+     "text": "You can place down { Flags, which show the amount of surrounding Depth Charges!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "86686815.61931743 * pow(500, L)",
+     "first_cost": 86686815.61931743,
+     "cost_max": 8,
+     "research": 68,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 21.png"
+    },
+    {
+     "name": "Mega Damage II",
+     "max_level": 9999,
+     "text": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 20
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "240910879.1343465 * pow(1.1, L)",
+     "first_cost": 240910879.1343465,
+     "cost_max": null,
+     "research": 72,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 22.png"
+    },
+    {
+     "name": "Miney Farmey II",
+     "max_level": 9999,
+     "text": "Boosts the amount of Mine Currency you generate per hour by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 15
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "667755665.0097053 * pow(1.15, L)",
+     "first_cost": 667755665.0097053,
+     "cost_max": null,
+     "research": 76,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 23.png"
+    },
+    {
+     "name": "Jackpot Time",
+     "max_level": 9999,
+     "text": "Boosts your odds of finding Jackpot tiles! You've currently got a 1 in $ chance!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "1846432127.2847579 * pow(1.14, L)",
+     "first_cost": 1846432127.2847579,
+     "cost_max": null,
+     "research": 79,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 24.png"
+    },
+    {
+     "name": "Record Breaking Jackpots",
+     "max_level": 6,
+     "text": "Jackpot Tiles now reveal $ tiles when found!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "curve",
+     "dollar_curve": {
+      "kind": "add",
+      "per": 1,
+      "base": 3
+     },
+     "dollar_unit": null,
+     "dollar_note": "The game doubles this upgrade's bonus while one of the Menagerie's Minehead Upgrade Doublers is on it.",
+     "dollar_words": null,
+     "cost_formula": "5094350266.361512 * pow(1000, L)",
+     "first_cost": 5094350266.361512,
+     "cost_max": 6,
+     "research": 83,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 25.png"
+    },
+    {
+     "name": "Base Damage III",
+     "max_level": 9999,
+     "text": "Boosts your base damage in the classic game of Depth Charge by +{",
+     "curve": {
+      "kind": "add",
+      "per": 12
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "14026816847.565374 * pow(1.1, L)",
+     "first_cost": 14026816847.565374,
+     "cost_max": null,
+     "research": 86,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 26.png"
+    },
+    {
+     "name": "El' Cheapo Upgrado",
+     "max_level": 9999,
+     "text": "All upgrades are $% cheaper, now and forever!",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": "curve",
+     "dollar_curve": {
+      "kind": "cheaper",
+      "per": 1
+     },
+     "dollar_unit": null,
+     "dollar_note": "The game doubles this upgrade's bonus while one of the Menagerie's Minehead Upgrade Doublers is on it.",
+     "dollar_words": null,
+     "cost_formula": "38548818267.87217 * pow(1.15, L)",
+     "first_cost": 38548818267.87217,
+     "cost_max": null,
+     "research": 89,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 27.png"
+    },
+    {
+     "name": "Mega Damage III",
+     "max_level": 9999,
+     "text": "Permanently increases all damage you deal in the classic game of Depth Charge by +{%",
+     "curve": {
+      "kind": "add",
+      "per": 50
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "105755789189.5068 * pow(1.12, L)",
+     "first_cost": 105755789189.5068,
+     "cost_max": null,
+     "research": 93,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 28.png"
+    },
+    {
+     "name": "Miney Damagey Synergy",
+     "max_level": 9999,
+     "text": "+{% Mine Currency per POW 10 of your best ever hit",
+     "curve": {
+      "kind": "add",
+      "per": 2
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "289662092518.20056 * pow(1.25, L)",
+     "first_cost": 289662092518.20056,
+     "cost_max": null,
+     "research": 96,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 29.png"
+    },
+    {
+     "name": "Rift Guy's Upgrade",
+     "max_level": 0,
+     "text": "Uh, yea. This is MY upgrade, NOT yours. I maxed it out because I'm me, duh.",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "dollar": null,
+     "dollar_curve": null,
+     "dollar_unit": null,
+     "dollar_note": null,
+     "dollar_words": null,
+     "cost_formula": "792175687678.977 * pow(9999999, L)",
+     "first_cost": 792175687678.977,
+     "cost_max": 0,
+     "research": 99,
+     "caps": null,
+     "capLines": null,
+     "image_file": "Minehead Upgrade 30.png"
+    }
+   ],
+   "constant": {
+    "cost_note": "Before discounts, at the server's mine cost of 1.31.",
+    "capNote": null
+   },
+   "fields": [
+    "capLines",
+    "capNote",
+    "caps",
+    "cost_formula",
+    "cost_max",
+    "cost_note",
+    "curve",
+    "dollar",
+    "dollar_curve",
+    "dollar_note",
+    "dollar_unit",
+    "dollar_words",
+    "first_cost",
+    "image_file",
+    "max_level",
+    "name",
+    "research",
+    "text"
+   ]
+  },
+  "opponents": {
+   "key": "order",
+   "notes": {
+    "page": "Data:Minehead Notes",
+    "template": "TableNote"
+   },
+   "values": {
+    "footer": "Depth charges for a new account; ''Less Charge'' (Super Bit), ''Reach Lv 1000 on ALL your characters!'' (Equinox cloud) and ''Depth Charge Disposal'' (Jade Emporium) each remove one."
+   },
+   "rows": [
+    {
+     "order": 1,
+     "name": "Bronzehead",
+     "ordinal": "first",
+     "title": "the honorable",
+     "bonus": "}x Total Damage and }x Drop Rate! @ (NOTE:All Bonuses earned from beating Opponents affect the rest of the game)",
+     "amount": 10,
+     "hitPoints": 5,
+     "depthCharges": 1,
+     "intro": "Your first opponent the honorable Bronzehead",
+     "hit_points": 5,
+     "depth_charges": 1,
+     "picture_file": "minehead Bronzehead.png"
+    },
+    {
+     "order": 2,
+     "name": "Gemhead",
+     "ordinal": "second",
+     "title": "the honorable",
+     "bonus": "+{% AFK gains for Research! This affects offline Research, you get 100% gains if you're online!",
+     "amount": 2,
+     "hitPoints": 14.4,
+     "depthCharges": 1,
+     "intro": "Your second opponent the honorable Gemhead",
+     "hit_points": 14,
+     "depth_charges": 1,
+     "picture_file": "minehead Gemhead.png"
+    },
+    {
+     "order": 3,
+     "name": "Yarnhead",
+     "ordinal": "third",
+     "title": "the honorable",
+     "bonus": "+{ new Research Magnifier to study your Observations!",
+     "amount": 1,
+     "hitPoints": 42.120000000000005,
+     "depthCharges": 1,
+     "intro": "Your third opponent the honorable Yarnhead",
+     "hit_points": 42,
+     "depth_charges": 1,
+     "picture_file": "minehead Yarnhead.png"
+    },
+    {
+     "order": 4,
+     "name": "Sashimihead",
+     "ordinal": "fourth",
+     "title": "the honorable",
+     "bonus": "Increases the Max LV of 'Blooming Axe' upgrade in Breeding by +{ LVs",
+     "amount": 40,
+     "hitPoints": 116.64000000000001,
+     "depthCharges": 2,
+     "intro": "Your fourth opponent the honorable Sashimihead",
+     "hit_points": 117,
+     "depth_charges": 2,
+     "picture_file": "minehead Sashimihead.png"
+    },
+    {
+     "order": 5,
+     "name": "Bleckhead",
+     "ordinal": "fifth",
+     "title": "the honorable",
+     "bonus": "+{% Damage per Weapon POW.",
+     "amount": 1,
+     "hitPoints": 304.4304,
+     "depthCharges": 2,
+     "intro": "Your fifth opponent the honorable Bleckhead",
+     "hit_points": 304,
+     "depth_charges": 2,
+     "picture_file": "minehead Bleckhead.png"
+    },
+    {
+     "order": 6,
+     "name": "Saturnhead",
+     "ordinal": "sixth",
+     "title": "the honorable",
+     "bonus": "All of Bubba the Seal's upgrades are }x cheaper than normal",
+     "amount": 100,
+     "hitPoints": 755.8272000000001,
+     "depthCharges": 2,
+     "intro": "Your sixth opponent the honorable Saturnhead",
+     "hit_points": 756,
+     "depth_charges": 2,
+     "picture_file": "minehead Saturnhead.png"
+    },
+    {
+     "order": 7,
+     "name": "Basshead",
+     "ordinal": "seventh",
+     "title": "the honorable",
+     "bonus": "Multiplies Minehead Currency gain by }x",
+     "amount": 50,
+     "hitPoints": 1802.6478720000002,
+     "depthCharges": 3,
+     "intro": "Your seventh opponent the honorable Basshead",
+     "hit_points": 1803,
+     "depth_charges": 3,
+     "picture_file": "minehead Basshead.png"
+    },
+    {
+     "order": 8,
+     "name": "Kelphead",
+     "ordinal": "eighth",
+     "title": "the honorable",
+     "bonus": "Unlock another Atom for your Atom Collider, which boosts minehead currency gain when upgraded",
+     "amount": 1,
+     "hitPoints": 7701.728002560001,
+     "depthCharges": 4,
+     "intro": "Your eighth opponent the honorable Kelphead",
+     "hit_points": 7702,
+     "depth_charges": 4,
+     "picture_file": "minehead Kelphead.png"
+    },
+    {
+     "order": 9,
+     "name": "Snouthead",
+     "ordinal": "ninth",
+     "title": "the honorable",
+     "bonus": "+{ more weekly Exotic Market purchases for Farming, and first few purchases cost no crops",
+     "amount": 2,
+     "hitPoints": 17328.888005760004,
+     "depthCharges": 4,
+     "intro": "Your ninth opponent the honorable Snouthead",
+     "hit_points": 17329,
+     "depth_charges": 4,
+     "picture_file": "minehead Snouthead.png"
+    },
+    {
+     "order": 10,
+     "name": "Threadhead",
+     "ordinal": "tenth",
+     "title": "the honorable",
+     "bonus": "+{ Max LVs for blessing upgrades, for all Divinities",
+     "amount": 80,
+     "hitPoints": 38164.32746680321,
+     "depthCharges": 5,
+     "intro": "Your tenth opponent the honorable Threadhead",
+     "hit_points": 38164,
+     "depth_charges": 5,
+     "picture_file": "minehead Threadhead.png"
+    },
+    {
+     "order": 11,
+     "name": "Clownhead",
+     "ordinal": "eleventh",
+     "title": "the honorable",
+     "bonus": "+{% extra AFK gains for research",
+     "amount": 3,
+     "hitPoints": 154276.54154939813,
+     "depthCharges": 5,
+     "intro": "Your eleventh opponent the honorable Clownhead",
+     "hit_points": 154277,
+     "depth_charges": 5,
+     "picture_file": "minehead Clownhead.png"
+    },
+    {
+     "order": 12,
+     "name": "Goldhead",
+     "ordinal": "twelfth",
+     "title": "the honorable",
+     "bonus": "}x multiplier to Bucks gained in the Sushi Station",
+     "amount": 25,
+     "hitPoints": 332082.10700357804,
+     "depthCharges": 5,
+     "intro": "Your twelfth opponent the honorable Goldhead",
+     "hit_points": 332082,
+     "depth_charges": 5,
+     "picture_file": "minehead Goldhead.png"
+    },
+    {
+     "order": 13,
+     "name": "Maizehead",
+     "ordinal": "thirteenth",
+     "title": "the honorable",
+     "bonus": "+{ new Magnifier, with which you can more carefully observe your Observations!",
+     "amount": 1,
+     "hitPoints": 2822823.5622195513,
+     "depthCharges": 6,
+     "intro": "Your thirteenth opponent the honorable Maizehead",
+     "hit_points": 2822824,
+     "depth_charges": 6,
+     "picture_file": "minehead Maizehead.png"
+    },
+    {
+     "order": 14,
+     "name": "Ironhead",
+     "ordinal": "fourteenth",
+     "title": "the honorable",
+     "bonus": "+{ LVs for your Grind Time bubble every day",
+     "amount": 30,
+     "hitPoints": 10975725.41828094,
+     "depthCharges": 7,
+     "intro": "Your fourteenth opponent the honorable Ironhead",
+     "hit_points": 10975725,
+     "depth_charges": 7,
+     "picture_file": "minehead Ironhead.png"
+    },
+    {
+     "order": 15,
+     "name": "Purrhead",
+     "ordinal": "fifteenth",
+     "title": "the honorable",
+     "bonus": "+{% grand discovery chance per Spelunking LV",
+     "amount": 2,
+     "hitPoints": 22847179.787947796,
+     "depthCharges": 8,
+     "intro": "Your fifteenth opponent the honorable Purrhead",
+     "hit_points": 22847180,
+     "depth_charges": 8,
+     "picture_file": "minehead Purrhead.png"
+    },
+    {
+     "order": 16,
+     "name": "Screamhead",
+     "ordinal": "sixteenth",
+     "title": "the honorable",
+     "bonus": "+{ daily bubble LVs from Kattlekruk divinity",
+     "amount": 10,
+     "hitPoints": 47158973.5465815,
+     "depthCharges": 10,
+     "intro": "Your sixteenth opponent the honorable Screamhead",
+     "hit_points": 47158974,
+     "depth_charges": 10,
+     "picture_file": "minehead Screamhead.png"
+    },
+    {
+     "order": 17,
+     "name": "Ballhead",
+     "ordinal": "seventeenth",
+     "title": "the honorable",
+     "bonus": "The trapping bonus from your Magnesium Atom keeps increasing for +{ extra days",
+     "amount": 20,
+     "hitPoints": 178741016.494849,
+     "depthCharges": 10,
+     "intro": "Your seventeenth opponent the honorable Ballhead",
+     "hit_points": 178741016.494849,
+     "depth_charges": 10,
+     "picture_file": "minehead Ballhead.png"
+    },
+    {
+     "order": 18,
+     "name": "Grosshead",
+     "ordinal": "eighteenth",
+     "title": "the honorable",
+     "bonus": "}x higher chance to grow Chemical Plants in Gaming",
+     "amount": 5,
+     "hitPoints": 363767860.4093668,
+     "depthCharges": 11,
+     "intro": "Your eighteenth opponent the honorable Grosshead",
+     "hit_points": 363767860.4093668,
+     "depth_charges": 11,
+     "picture_file": "minehead Grosshead.png"
+    },
+    {
+     "order": 19,
+     "name": "Blindhead",
+     "ordinal": "nineteenth",
+     "title": "the honorable",
+     "bonus": "+{ more Trimmed Construction Slot, which build things $x faster",
+     "amount": 1,
+     "hitPoints": 735931216.8653764,
+     "depthCharges": 12,
+     "intro": "Your nineteenth opponent the honorable Blindhead",
+     "hit_points": 735931216.8653764,
+     "depth_charges": 12,
+     "picture_file": "minehead Blindhead.png"
+    },
+    {
+     "order": 20,
+     "name": "Detahead",
+     "ordinal": "twentieth",
+     "title": "the honorable",
+     "bonus": "}x extra Monument AFK Hours gained from all sources for all monuments",
+     "amount": 25,
+     "hitPoints": 10958505364.603415,
+     "depthCharges": 12,
+     "intro": "Your twentieth opponent the honorable Detahead",
+     "hit_points": 10958505364.603415,
+     "depth_charges": 12,
+     "picture_file": "minehead Detahead.png"
+    },
+    {
+     "order": 21,
+     "name": "Brainhead",
+     "ordinal": "twenty first",
+     "title": "the honorable",
+     "bonus": "+{ new Magnifier, further expanding your capacity to scrutinize and systematically examine your Observations",
+     "amount": 1,
+     "hitPoints": 21944406992.61834,
+     "depthCharges": 12,
+     "intro": "Your twenty first opponent the honorable Brainhead",
+     "hit_points": 21944406992.61834,
+     "depth_charges": 12,
+     "picture_file": "minehead Brainhead.png"
+    },
+    {
+     "order": 22,
+     "name": "Raspberryhead",
+     "ordinal": "twenty second",
+     "title": "the honorable",
+     "bonus": "+{% Hat Rack bonus multi",
+     "amount": 2,
+     "hitPoints": 43749947805.25642,
+     "depthCharges": 14,
+     "intro": "Your twenty second opponent the honorable Raspberryhead",
+     "hit_points": 43749947805.25642,
+     "depth_charges": 14,
+     "picture_file": "minehead Raspberryhead.png"
+    },
+    {
+     "order": 23,
+     "name": "Leopahead",
+     "ordinal": "twenty third",
+     "title": "the honorable",
+     "bonus": "}x daily amber gains from your Biggest Hauls in Spelunking",
+     "amount": 50,
+     "hitPoints": 160712824403.017,
+     "depthCharges": 14,
+     "intro": "Your twenty third opponent the honorable Leopahead",
+     "hit_points": 160712824403.017,
+     "depth_charges": 14,
+     "picture_file": "minehead Leopahead.png"
+    },
+    {
+     "order": 24,
+     "name": "Baldhead",
+     "ordinal": "twenty fourth",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 23,
+     "hitPoints": 317940019818.98175,
+     "depthCharges": 14,
+     "intro": "Your twenty fourth opponent the honorable Baldhead",
+     "hit_points": 317940019818.98175,
+     "depth_charges": 14,
+     "picture_file": "minehead Baldhead.png"
+    },
+    {
+     "order": 25,
+     "name": "Royalhead",
+     "ordinal": "twenty fifth",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 24,
+     "hitPoints": 626847254040.4166,
+     "depthCharges": 15,
+     "intro": "Your twenty fifth opponent the honorable Royalhead",
+     "hit_points": 626847254040.4166,
+     "depth_charges": 15,
+     "picture_file": "minehead Royalhead.png"
+    },
+    {
+     "order": 26,
+     "name": "Stouthead",
+     "ordinal": "twenty sixth",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 25,
+     "hitPoints": 2279216615690.955,
+     "depthCharges": 15,
+     "intro": "Your twenty sixth opponent the honorable Stouthead",
+     "hit_points": 2279216615690.955,
+     "depth_charges": 15,
+     "picture_file": "minehead Stouthead.png"
+    },
+    {
+     "order": 27,
+     "name": "Chillhead",
+     "ordinal": "twenty seventh",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 26,
+     "hitPoints": 17866296392765.133,
+     "depthCharges": 16,
+     "intro": "Your twenty seventh opponent the honorable Chillhead",
+     "hit_points": 17866296392765.133,
+     "depth_charges": 16,
+     "picture_file": "minehead Chillhead.png"
+    },
+    {
+     "order": 28,
+     "name": "Summerhead",
+     "ordinal": "twenty eighth",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 27,
+     "hitPoints": 34918104163073.73,
+     "depthCharges": 17,
+     "intro": "Your twenty eighth opponent the honorable Summerhead",
+     "hit_points": 34918104163073.73,
+     "depth_charges": 17,
+     "picture_file": "minehead Summerhead.png"
+    },
+    {
+     "order": 29,
+     "name": "Tentahead",
+     "ordinal": "twenty ninth",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 28,
+     "hitPoints": 125935089433068.12,
+     "depthCharges": 18,
+     "intro": "Your twenty ninth opponent the honorable Tentahead",
+     "hit_points": 125935089433068.12,
+     "depth_charges": 18,
+     "picture_file": "minehead Tentahead.png"
+    },
+    {
+     "order": 30,
+     "name": "Humungohead",
+     "ordinal": "thirtieth",
+     "title": "the honorable",
+     "bonus": "Nothing... yet...",
+     "amount": 29,
+     "hitPoints": 244935850060051.3,
+     "depthCharges": 18,
+     "intro": "Your thirtieth opponent the honorable Humungohead",
+     "hit_points": 244935850060051.3,
+     "depth_charges": 18,
+     "picture_file": "minehead Humungohead.png"
+    },
+    {
+     "order": 31,
+     "name": "Mr Minehead",
+     "ordinal": "final",
+     "title": "the big man himself",
+     "bonus": "Nothing... yet...",
+     "amount": 30,
+     "hitPoints": 475340826625942.75,
+     "depthCharges": 19,
+     "intro": "Your final opponent the big man himself Mr Minehead",
+     "hit_points": 475340826625942.75,
+     "depth_charges": 19,
+     "picture_file": "minehead Mr Minehead.png"
+    },
+    {
+     "order": 32,
+     "name": "Boghead",
+     "ordinal": "permanent",
+     "title": "the never ending",
+     "bonus": "Nothing... yet...",
+     "amount": 31,
+     "hitPoints": 1703085791349619,
+     "depthCharges": 19,
+     "intro": "Your permanent opponent the never ending Boghead",
+     "hit_points": 1703085791349619,
+     "depth_charges": 19,
+     "picture_file": "minehead Boghead.png"
+    }
+   ],
+   "fields": [
+    "amount",
+    "bonus",
+    "depthCharges",
+    "depth_charges",
+    "hitPoints",
+    "hit_points",
+    "intro",
+    "name",
+    "order",
+    "ordinal",
+    "picture_file",
+    "title"
+   ]
+  }
+ }
+}

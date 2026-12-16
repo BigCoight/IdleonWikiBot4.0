@@ -1,0 +1,185 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Talents",
+ "system": "Family Bonuses",
+ "builds": [
+  {
+   "build": "1.20",
+   "old": "1.19b",
+   "tables": [
+    {
+     "name": "Bonus Breakpoint",
+     "new": [
+      {
+       "name": "16:1",
+       "key": "16:1",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|218}}"
+        }
+       ]
+      },
+      {
+       "name": "16:2",
+       "key": "16:2",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|329}}"
+        }
+       ]
+      },
+      {
+       "name": "16:3",
+       "key": "16:3",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|472}}"
+        }
+       ]
+      },
+      {
+       "name": "16:4",
+       "key": "16:4",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|663}}"
+        }
+       ]
+      },
+      {
+       "name": "16:5",
+       "key": "16:5",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|929}}"
+        }
+       ]
+      },
+      {
+       "name": "16:6",
+       "key": "16:6",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|1329}}"
+        }
+       ]
+      },
+      {
+       "name": "16:7",
+       "key": "16:7",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|1996}}"
+        }
+       ]
+      },
+      {
+       "name": "16:8",
+       "key": "16:8",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|3329}}"
+        }
+       ]
+      },
+      {
+       "name": "16:9",
+       "key": "16:9",
+       "fields": [
+        {
+         "label": "Points",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|7329}}"
+        }
+       ]
+      }
+     ],
+     "table": "Family Bonus Breakpoint",
+     "place": [
+      "Talents",
+      "Family Bonuses"
+     ],
+     "repository": "FamilyBonusBreakpointRepo"
+    },
+    {
+     "name": "Game Class",
+     "changed": [
+      {
+       "name": "ROYAL GUARDIAN",
+       "key": "ROYAL GUARDIAN",
+       "picture": "Royal Guardian.png",
+       "fields": [
+        {
+         "label": "Family bonus",
+         "before": "ROYAL GUARDIAN",
+         "after": "+{10 × level ÷ (800 + level)}% DROP RATE MULTIPLIER"
+        },
+        {
+         "label": "Family scaling",
+         "before": "txt(0, 0)",
+         "after": "{10 × level ÷ (800 + level)}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1.111111111}} · {{Numdisplay|5.555555556}} · {{Numdisplay|9.259259259}} · {{Numdisplay|9.920634921}}"
+        }
+       ]
+      }
+     ],
+     "table": "Game Class",
+     "place": [
+      "Talents",
+      "Family Bonuses"
+     ],
+     "repository": "GameClassRepo"
+    }
+   ],
+   "size": 10940
+  }
+ ]
+}

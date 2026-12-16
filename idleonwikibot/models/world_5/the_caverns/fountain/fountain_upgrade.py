@@ -6,6 +6,7 @@ from typing import ClassVar
 
 from idleonwikibot.models._core.columns import column
 from idleonwikibot.models._core.common.level_curve import BonusCurved
+from idleonwikibot.models._core.rule_price import RulePrice
 from idleonwikibot.models._core.types import Count, DisplayText, Numeric
 
 
@@ -67,3 +68,9 @@ class FountainUpgrade(BonusCurved):
 
     #: The bonus is the level times this.
     level_times: ClassVar[str] = "bonus_per_level"
+
+
+class FountainMarbleRow(FountainUpgrade):
+    """A Fountain upgrade with its Marble cost by marble level (`Fount_MarbleizeCost`)."""
+
+    marble_cost: RulePrice | None = None

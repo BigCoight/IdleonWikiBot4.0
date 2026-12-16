@@ -1,0 +1,200 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "Account",
+ "system": "Achievements",
+ "builds": [
+  {
+   "build": "1.07",
+   "old": "1.06a",
+   "tables": [
+    {
+     "name": "Achievement",
+     "changed": [
+      {
+       "name": "Summoning GM",
+       "key": "Summoning GM",
+       "picture": "Summoning GM Achievement.png",
+       "fields": [
+        {
+         "label": "Rewards",
+         "before": "+6% Drop Chance<br>for all characters",
+         "after": "+6% Drop Rate<br>for all characters"
+        }
+       ]
+      },
+      {
+       "name": "Big Big Hampter",
+       "key": "Big Big Hampter",
+       "picture": "Big Big Hampter Achievement.png",
+       "fields": [
+        {
+         "label": "Rewards",
+         "before": "+4% Drop Chance<br>for all characters",
+         "after": "+4% Drop Rate<br>for all characters"
+        }
+       ]
+      }
+     ],
+     "table": "Achievement",
+     "place": [
+      "Account",
+      "Achievements"
+     ],
+     "repository": "AchievementRepo"
+    }
+   ],
+   "size": 2960
+  },
+  {
+   "build": "1.05",
+   "old": "1.04c",
+   "tables": [
+    {
+     "name": "Achievement",
+     "changed": [
+      {
+       "name": "Barley Lost",
+       "key": "Barley Lost",
+       "picture": "Barley Lost Achievement.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Fail a pet battle with the enemy team having only 5% HP or less. Wait, it's spelled HOW???",
+         "after": "Fail a Mob battle with the enemy team having only 5% HP or less. Wait, it's spelled HOW???"
+        },
+        {
+         "label": "Rewards",
+         "before": "+5% Pet Fight<br>Damage",
+         "after": "+5% Mob Fight<br>Damage"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "I Like This Mob",
+       "key": "I Like This Mob",
+       "picture": "Smirky Souls Achievement.png",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Get a Breedability III heart on at least 2 Mobs within the nest."
+        },
+        {
+         "label": "Rewards",
+         "after": "Mob Breedability<br>multiplier goes up<br>1.20x faster"
+        }
+       ]
+      },
+      {
+       "name": "I LOVE These Mobs",
+       "key": "I LOVE These Mobs",
+       "picture": "Comatosed Gamer Achievement.png",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Get a Breedability VII heart on at least 15 Mobs within the nest."
+        },
+        {
+         "label": "Rewards",
+         "after": "+10 Tab 3<br>Talent Pts"
+        }
+       ]
+      },
+      {
+       "name": "Mobless",
+       "key": "Mobless",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Trash a total of 2500 Mobs. How could you be so heartless, so cold..."
+        },
+        {
+         "label": "Rewards",
+         "after": "•STEAM EXCLUSIVE<br>•50 gems<br>•1 '72hr time candy'"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "I Like This Pet",
+       "key": "I Like This Pet",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "before": "Get a Breedability III heart on at least 2 Pets within the nest."
+        },
+        {
+         "label": "Rewards",
+         "before": "Pet Breedability<br>multiplier goes up<br>1.20x faster"
+        }
+       ]
+      },
+      {
+       "name": "I LOVE These Pets",
+       "key": "I LOVE These Pets",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "before": "Get a Breedability VII heart on at least 15 pets within the nest."
+        },
+        {
+         "label": "Rewards",
+         "before": "+10 Tab 3<br>Talent Pts"
+        }
+       ]
+      },
+      {
+       "name": "Petless",
+       "key": "Petless",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "before": "Trash a total of 2500 pets. How could you be so heartless, so cold..."
+        },
+        {
+         "label": "Rewards",
+         "before": "•STEAM EXCLUSIVE<br>•50 gems<br>•1 '72hr time candy'"
+        }
+       ]
+      }
+     ],
+     "table": "Achievement",
+     "place": [
+      "Account",
+      "Achievements"
+     ],
+     "repository": "AchievementRepo"
+    }
+   ],
+   "size": 12410
+  }
+ ]
+}

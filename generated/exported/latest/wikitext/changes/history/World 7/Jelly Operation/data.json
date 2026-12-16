@@ -1,0 +1,3488 @@
+{
+ "_generated": {
+  "from": "1.26"
+ },
+ "area": "World 7",
+ "system": "Jelly Operation",
+ "builds": [
+  {
+   "build": "1.24",
+   "old": "1.23b",
+   "tables": [
+    {
+     "name": "Slot Purchase",
+     "new": [
+      {
+       "name": "event shop",
+       "key": "event shop 57",
+       "fields": [
+        {
+         "label": "Each",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Slot Purchase",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellySlotPurchaseRepo"
+    }
+   ],
+   "size": 1280
+  },
+  {
+   "build": "1.23",
+   "old": "1.22",
+   "tables": [
+    {
+     "name": "Slot Purchase",
+     "new": [
+      {
+       "name": "legend talent",
+       "key": "legend talent 41",
+       "fields": [
+        {
+         "label": "Per",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cap",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Slot Purchase",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellySlotPurchaseRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Viral Injection",
+       "key": "Viral Injection",
+       "picture": "JellyUpg15.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Increases the total number of Virus Cells you can place in the Jelly, letting you place up to $",
+         "after": "Increases the total number of Virus Cells you can place in the Jelly! Currently, you can only place $ Virus Cells."
+        }
+       ]
+      },
+      {
+       "name": "Cell Adaptation I",
+       "key": "Cell Adaptation I",
+       "picture": "JellyUpg30.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Boost the EXP gain of all cells by +{3 per level}% when dealing damage",
+         "after": "Boost the EXP gain of all cells by +{3 per level}%"
+        }
+       ]
+      },
+      {
+       "name": "Cell Adaptation II",
+       "key": "Cell Adaptation II",
+       "picture": "JellyUpg31.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Boost the EXP gain of all cells by +{5 per level}% when dealing damage",
+         "after": "Boost the EXP gain of all cells by +{5 per level}%"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Upgrade",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellyUpgradeRepo"
+    }
+   ],
+   "size": 6745
+  },
+  {
+   "build": "1.22",
+   "old": "1.21",
+   "tables": [
+    {
+     "name": "Cell",
+     "new": [
+      {
+       "name": "Amoeba",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|217.5}}"
+        },
+        {
+         "label": "Passive",
+         "after": "+10% All DMG"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Plasmid",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Passive",
+         "after": "+15% All SPD"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0 · 2) 1"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Ribosome",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Passive",
+         "after": "+50% All DMG"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0 · 2) 18 · 3) 36"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Organelle",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|240}}"
+        },
+        {
+         "label": "Passive",
+         "after": "+25% All SPD"
+        },
+        {
+         "label": "Special",
+         "after": "Boosts SPD of Adjacent Cells by xx"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0 · 2) 1 · 3) -1 · 4) 18 · 5) -18"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Immunoid",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|1125}}"
+        },
+        {
+         "label": "Passive",
+         "after": "None"
+        },
+        {
+         "label": "Special",
+         "after": "Takes Aggro during Critical Condition"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0 · 2) 1 · 3) 18 · 4) 19"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Virus",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Passive",
+         "after": "None"
+        },
+        {
+         "label": "Special",
+         "after": "Each 狙 multiplies all DMG by +0.1x"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Mitochondria",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Passive",
+         "after": "1.5x All SPD"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0 · 2) 1 · 3) 2 · 4) 3 · 5) 18 · 6) 19 · 7) 20 · 8) 21 · 9) 36 · 10) 37 · 11) 38 · 12) 39 · 13) 54 · 14) 55 · 15) 56 · 16) 57"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Gigacyst",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Passive",
+         "after": "3x All DMG"
+        },
+        {
+         "label": "Shape",
+         "after": "1) -36 · 2) -19 · 3) -18 · 4) -17 · 5) -2 · 6) -1 · 7) 0 · 8) 1 · 9) 2 · 10) 17 · 11) 18 · 12) 19 · 13) 36"
+        },
+        {
+         "label": "Obtainable",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Bruhollio",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Damage",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Attack frames",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Shape",
+         "after": "1) 0"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Cell",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellyCellRepo",
+     "arrived": true
+    },
+    {
+     "name": "Free Slot",
+     "new": [
+      {
+       "name": "start",
+       "key": "start",
+       "fields": [
+        {
+         "label": "Slots",
+         "after": "1) 77 · 2) 95 · 3) 78 · 4) 96"
+        }
+       ]
+      },
+      {
+       "name": "obstruction",
+       "key": "obstruction 1",
+       "fields": [
+        {
+         "label": "Slots",
+         "after": "1) 76 · 2) 94"
+        }
+       ]
+      },
+      {
+       "name": "obstruction",
+       "key": "obstruction 2",
+       "fields": [
+        {
+         "label": "Slots",
+         "after": "1) 75 · 2) 93"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Free Slot",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellyFreeSlotRepo",
+     "arrived": true
+    },
+    {
+     "name": "Obstruction",
+     "new": [
+      {
+       "name": "Longbone",
+       "key": "0",
+       "picture": "JellyOp0.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx multiplier to Research EXP gain<br>Also, +2 Jelly Operator slots!"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Jawbone",
+       "key": "1",
+       "picture": "JellyOp1.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Rank EXP gain is xx higher for all of your Royal Guardian's Outposts<br>Also, +2 Jelly Operator slots!"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Spine",
+       "key": "2",
+       "picture": "JellyOp2.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All forms of Clearing Mobs in order to build Outposts on your Royal Guardian is xx higher"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Antler",
+       "key": "3",
+       "picture": "JellyOp3.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 1 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Vertebrae",
+       "key": "4",
+       "picture": "JellyOp4.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Research Point"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Skull",
+       "key": "5",
+       "picture": "JellyOp5.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Yellow PTS for Cooking Mastery"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mawbone",
+       "key": "6",
+       "picture": "JellyOp6.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Talent PTS specifically for the Royal Guardian Masterclass"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Reintler",
+       "key": "7",
+       "picture": "JellyOp7.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Optical Monocles generate xx more Insight for your Research Observations!"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Fatbone",
+       "key": "8",
+       "picture": "JellyOp8.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Crystal Monster spawn chance<br>Also, xx Minehead Currency gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Invertedbrae",
+       "key": "9",
+       "picture": "JellyOp9.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Boost your Damage dealt during Mr. Minehead's Depth Charge by xx"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Spinine",
+       "key": "10",
+       "picture": "JellyOp10.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% total Golden Food bonus"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Demonicle",
+       "key": "11",
+       "picture": "JellyOp11.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "The first 5 upgrades in the Royal Armory are x% cheaper"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Ruby Ring",
+       "key": "12",
+       "picture": "JellyOp12.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x maximum possible roll when rolling for new Observations"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Starry Bling",
+       "key": "13",
+       "picture": "JellyOp13.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Purple PTS for Cooking Mastery"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Gold Bangle",
+       "key": "14",
+       "picture": "JellyOp14.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Drop Rate"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Emerald Broach",
+       "key": "15",
+       "picture": "JellyOp15.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 2 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Gildrose",
+       "key": "16",
+       "picture": "JellyOp16.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx more Stealth for all your Ninja Twins in Sneaking"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Opal Pendant",
+       "key": "17",
+       "picture": "JellyOp17.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Unlocks a new Atom, which boosts Bloodcell gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Bling",
+       "key": "18",
+       "picture": "JellyOp18.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Sushi upgrades are x% cheaper"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Sapphire Ring",
+       "key": "19",
+       "picture": "JellyOp19.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx artifact find chance"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Stud Pendant",
+       "key": "20",
+       "picture": "JellyOp20.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Bluefin Fish gains from Poppy"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Wiltrose",
+       "key": "21",
+       "picture": "JellyOp21.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Spelunking POW"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Morning Glory",
+       "key": "22",
+       "picture": "JellyOp22.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Spelunk Shop upgrades are permanently x% off"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Tiger Eye",
+       "key": "23",
+       "picture": "JellyOp23.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx multiplier to Research EXP gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Apol",
+       "key": "24",
+       "picture": "JellyOp24.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Multiplies Bloodcell gain by xx"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Blubbury",
+       "key": "25",
+       "picture": "JellyOp25.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All your Kaleidoscopes multiply surrounding Magnifiers and Monocles by +x% more than before"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Pair",
+       "key": "26",
+       "picture": "JellyOp26.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "The first 10 upgrades in the Royal Armory are an extra x% cheaper"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Mongo",
+       "key": "27",
+       "picture": "JellyOp27.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Summoning upgrades are x% cheaper"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Strabbury",
+       "key": "28",
+       "picture": "JellyOp28.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All earned Emperor Bonuses are xx bigger than before!"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Cosmico",
+       "key": "29",
+       "picture": "JellyOp29.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "When getting a new Tiny Cog, there's a x% chance it'll be +1 Tier higher, up to T10."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Surrage",
+       "key": "30",
+       "picture": "JellyOp30.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Class EXP gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Nut",
+       "key": "31",
+       "picture": "JellyOp31.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Grand Discovery Chance in Spelunking"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Splega",
+       "key": "32",
+       "picture": "JellyOp32.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 3 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Onyx Apple",
+       "key": "33",
+       "picture": "JellyOp33.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% higher Multi Meritocracy bonus"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Rassbury",
+       "key": "34",
+       "picture": "JellyOp34.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x more weekly Exotic Market purchases for Farming"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Diamapair",
+       "key": "35",
+       "picture": "JellyOp35.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Regal Mob spawned from your Royal Guardian's 'Regal Intervention' effect!"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Bowling Pin",
+       "key": "36",
+       "picture": "JellyOp36.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All your Prisma Bubbles give a 0.01x higher bonus than before"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Broken Ball",
+       "key": "37",
+       "picture": "JellyOp37.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Total DMG"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Sody Can",
+       "key": "38",
+       "picture": "JellyOp38.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Spelunking POW"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Balloon",
+       "key": "39",
+       "picture": "JellyOp39.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Tartar Fish gains from Poppy"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcade Ticket",
+       "key": "40",
+       "picture": "JellyOp40.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Verminous rats in the Royal Castle have a +x% higher chance to drop Parchments of Enchantment"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Proball",
+       "key": "41",
+       "picture": "JellyOp41.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Your Royal Guardian's Support Camps provide +x% higher bonuses to connected Outposts"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Empty Can",
+       "key": "42",
+       "picture": "JellyOp42.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx higher odds of getting new crowns for the Rat King in Gaming"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Ceramic Ball",
+       "key": "43",
+       "picture": "JellyOp43.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 4 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Loveloon",
+       "key": "44",
+       "picture": "JellyOp44.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x slot unlock to use right here in Jelly Operator"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mangled Ball",
+       "key": "45",
+       "picture": "JellyOp45.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Golden Tile for Mr. Minehead's Depth Charge game"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Golden Ticket",
+       "key": "46",
+       "picture": "JellyOp46.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx multiplier to Research EXP gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Angelpin",
+       "key": "47",
+       "picture": "JellyOp47.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Multi Page Drop Chance while Spelunking for all characters"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Cool Gem",
+       "key": "48",
+       "picture": "JellyOp48.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 5 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Pointed Prism",
+       "key": "49",
+       "picture": "JellyOp49.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Max LV for all Divinity Blessings"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Fancy Facet",
+       "key": "50",
+       "picture": "JellyOp50.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All your Exalted Stamps give a 0.01x higher bonus than before"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Smooth Stone",
+       "key": "51",
+       "picture": "JellyOp51.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% total Golden Food bonus"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Funky Rock",
+       "key": "52",
+       "picture": "JellyOp52.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 6 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Quirky Quartz",
+       "key": "53",
+       "picture": "JellyOp53.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Symbols in Sneaking have a xx higher chance of being successful"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Janky Jewel",
+       "key": "54",
+       "picture": "JellyOp54.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx multiplier to Research EXP gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Jaguar Shard",
+       "key": "55",
+       "picture": "JellyOp55.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x% Burger"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Slick Sphere",
+       "key": "56",
+       "picture": "JellyOp56.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+0.1% Chance for Royal Guardian 'Royal Intervention' effect to trigger"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Barbed Ball",
+       "key": "57",
+       "picture": "JellyOp57.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Research Point"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Jagged Mineral",
+       "key": "58",
+       "picture": "JellyOp58.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Bubba now produces xx more Meat Slices"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Conical Crystal",
+       "key": "59",
+       "picture": "JellyOp59.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Talent PTS specifically for the Royal Guardian Masterclass"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Soldier Shiv",
+       "key": "60",
+       "picture": "JellyOp60.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Ribbons that are Tier 20 or above now give a +x% higher multiplier to meal bonus!"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Knightly Rapier",
+       "key": "61",
+       "picture": "JellyOp61.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "All Royal Guardian Outposts in World 7 get +x PTS"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Tribunal Helmet",
+       "key": "62",
+       "picture": "JellyOp62.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "xx Class EXP gain"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Sharpened Axe",
+       "key": "63",
+       "picture": "JellyOp63.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+x Max LV for all Divinity Blessings"
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Hotforge Mace",
+       "key": "64",
+       "picture": "JellyOp64.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Lord Shield",
+       "key": "65",
+       "picture": "JellyOp65.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten Shiv",
+       "key": "66",
+       "picture": "JellyOp66.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Damascus Axe",
+       "key": "67",
+       "picture": "JellyOp67.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Coldsteel Mace",
+       "key": "68",
+       "picture": "JellyOp68.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Radiant Shield",
+       "key": "69",
+       "picture": "JellyOp69.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Eloquent Rapier",
+       "key": "70",
+       "picture": "JellyOp70.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Centurion Helmet",
+       "key": "71",
+       "picture": "JellyOp71.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Nothing yet..."
+        },
+        {
+         "label": "Bonus amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Obstruction",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellyObstructionRepo",
+     "arrived": true
+    },
+    {
+     "name": "Plot",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "36",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "37",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "38",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "39",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "40",
+       "key": "40",
+       "fields": [
+        {
+         "label": "Across",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Down",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Width",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Plot",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellyPlotRepo",
+     "arrived": true
+    },
+    {
+     "name": "Slot Purchase",
+     "new": [
+      {
+       "name": "upgrade",
+       "key": "upgrade 9",
+       "fields": []
+      },
+      {
+       "name": "upgrade",
+       "key": "upgrade 8",
+       "fields": []
+      },
+      {
+       "name": "obstruction",
+       "key": "obstruction 44",
+       "fields": []
+      },
+      {
+       "name": "bundle",
+       "key": "bundle ban_j",
+       "fields": []
+      }
+     ],
+     "table": "Jelly Slot Purchase",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellySlotPurchaseRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Amoeba Cell Cultivation",
+       "key": "Amoeba Cell Cultivation",
+       "picture": "JellyUpg0.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Amoeba Cell! Drag it from the Petri Dish onto any Jelly Slot, and it'll automatically attack during the Operation!<br>Its passive effect of +10% Cell DMG affects all cells!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Plasmid Cell Cultivation",
+       "key": "Plasmid Cell Cultivation",
+       "picture": "JellyUpg1.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Plasmid Cell! It's bigger than the Amoeba, but has better stats and a different Passive Effect, which boosts all Cell SPD by +15%"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Ribosome Cell Cultivation",
+       "key": "Ribosome Cell Cultivation",
+       "picture": "JellyUpg2.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Ribosome Cell! Tall, slender, with a massive +50% all Cell DMG passive effect!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Organelle Cell Cultivation",
+       "key": "Organelle Cell Cultivation",
+       "picture": "JellyUpg3.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Organelle Cell! This oddly shaped unit multiplies the attack SPD of all nearby cells it touches by 1.50x, not to mention its passive effect of +25% all Cell SPD!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Immunoid Cell Cultivation",
+       "key": "Immunoid Cell Cultivation",
+       "picture": "JellyUpg4.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Immunoid Cell! It takes aggro during Critical Condition, while also inflicting a stun effect on the obstruction, delaying its next attack further!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Virus Cell Cultivation",
+       "key": "Virus Cell Cultivation",
+       "picture": "JellyUpg5.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Virus Cell! These infect every slot of nearby cells, with each infected slot multiplying all unit damage by 1.10x"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mitochondria Cell Cultivation",
+       "key": "Mitochondria Cell Cultivation",
+       "picture": "JellyUpg6.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Mitochondria Cell! Their passive effect is a massive 1.50x all Cell SPD multiplier!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Gigacyst Cell Cultivation",
+       "key": "Gigacyst Cell Cultivation",
+       "picture": "JellyUpg7.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Gigacyst Cell! Their passive effect is a gigantic 3x all Cell DMG multiplier!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Another Unlock",
+       "key": "Another Unlock",
+       "picture": "JellyUpg8.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|11.5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Description",
+         "after": "Gives you +1 more 'slot unlocks' to use!"
+        },
+        {
+         "label": "At level 25",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Slot Unlocking",
+       "key": "Slot Unlocking",
+       "picture": "JellyUpg9.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "You can now unlock more slots to place Cells in!<br>You currently have $ slot unlocks left, use them wisely!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Biology",
+       "key": "Cell Biology",
+       "picture": "JellyUpg10.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.21}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "Cells now gain +$ EXP every time they attack!<br>Each LV boosts that cell's damage permanently by 1.01x<br>Also this upgrade gives +{20 per level}% Cell EXP gain, why not right?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|199980}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Evolution",
+       "key": "Cell Evolution",
+       "picture": "JellyUpg11.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.65}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multiply the EXP gain for all cells by {1 + 0.1 per level}x when dealing damage!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1000.9}}"
+        }
+       ]
+      },
+      {
+       "name": "DPS Biometrics",
+       "key": "DPS Biometrics",
+       "picture": "JellyUpg12.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Adds the DPS Biometer! Get a permanent multiplier to Bloodcell gain based on your best ever DPS!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Proximity Stimulus",
+       "key": "Proximity Stimulus",
+       "picture": "JellyUpg13.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "During the Operation, cells whose core are in any slot next to the obstruction deal {1 + 0.01 per level}x DMG and SPD. This is designated by the green symbol!"
+        },
+        {
+         "label": "At level 5",
+         "after": "{{Numdisplay|1.05}}"
+        }
+       ]
+      },
+      {
+       "name": "Cells of Three, Better They Be!",
+       "key": "Cells of Three, Better They Be!",
+       "picture": "JellyUpg14.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Every 3rd, 6th, 9th, 12th, etc, of a specific cell type placed in the Jelly gives 2x more passive effect than normal!<br>For example, the 3rd Amoeba gives +20% not +10% DMG!"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Viral Injection",
+       "key": "Viral Injection",
+       "picture": "JellyUpg15.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Increases the total number of Virus Cells you can place in the Jelly, letting you place up to $"
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Feverizer",
+       "key": "Feverizer",
+       "picture": "JellyUpg16.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.04}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Fever Inducer tool, allowing you to freely select from {1 per level} different effects which last for the whole Operation!"
+        },
+        {
+         "label": "At level 6",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Mutilation",
+       "key": "Cell Mutilation",
+       "picture": "JellyUpg17.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Cells now get a +$% DMG multi per Cell LV!"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Destruction I",
+       "key": "Cell Destruction I",
+       "picture": "JellyUpg18.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost the damage of all Cells by +{5 per level}% during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|49995}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Destruction II",
+       "key": "Cell Destruction II",
+       "picture": "JellyUpg19.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.22}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost the damage of all Cells by an extra +{10 per level}% during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|99990}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Destruction III",
+       "key": "Cell Destruction III",
+       "picture": "JellyUpg20.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.51}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost the damage of all Cells by a further +{25 per level}% during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2500}} · {{Numdisplay|25000}} · {{Numdisplay|249975}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Desolation I",
+       "key": "Cell Desolation I",
+       "picture": "JellyUpg21.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multiply the damage of all Cells by {1 + 0.03 per level}x during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|4}} · {{Numdisplay|31}} · {{Numdisplay|300.97}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Desolation II",
+       "key": "Cell Desolation II",
+       "picture": "JellyUpg22.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multiply the damage of all Cells by {1 + 0.15 per level}x during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|16}} · {{Numdisplay|151}} · {{Numdisplay|1500.85}}"
+        }
+       ]
+      },
+      {
+       "name": "Bloodcell Coagulation",
+       "key": "Bloodcell Coagulation",
+       "picture": "JellyUpg23.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "You now get +$ Bloodcells every 1 DMG dealt!<br>This is currency, spend them on upgrades!<br>This upgrade gives +{5 per level}% Bloodcell Gain."
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|49995}}"
+        }
+       ]
+      },
+      {
+       "name": "Bloodletting I",
+       "key": "Bloodletting I",
+       "picture": "JellyUpg24.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "Earn +{10 per level}% more Bloodcells during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|99990}}"
+        }
+       ]
+      },
+      {
+       "name": "Bloodletting II",
+       "key": "Bloodletting II",
+       "picture": "JellyUpg25.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.32}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "Earn an extra +{25 per level}% more Bloodcells during the Operation"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|2500}} · {{Numdisplay|25000}} · {{Numdisplay|249975}}"
+        }
+       ]
+      },
+      {
+       "name": "Blood Tribunal I",
+       "key": "Blood Tribunal I",
+       "picture": "JellyUpg26.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multiply all Bloodcells gained during the Operation by {1 + 0.03 per level}x"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|4}} · {{Numdisplay|31}} · {{Numdisplay|300.97}}"
+        }
+       ]
+      },
+      {
+       "name": "Blood Tribunal II",
+       "key": "Blood Tribunal II",
+       "picture": "JellyUpg27.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.85}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multiply all Bloodcells gained during the Operation by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|500.95}}"
+        }
+       ]
+      },
+      {
+       "name": "Immuno Weakening",
+       "key": "Immuno Weakening",
+       "picture": "JellyUpg28.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Each individual hit from Amoeba Cell attacks weakens the obstruction, increasing all DMG by 1.01x for the rest of the operation! This is shown in the top-left."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Stronkroid",
+       "key": "Stronkroid",
+       "picture": "JellyUpg29.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlock the Steroid button! When pressed during the Operation, all cells attack $x faster for 5 seconds"
+        },
+        {
+         "label": "At level 100 · 150",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Adaptation I",
+       "key": "Cell Adaptation I",
+       "picture": "JellyUpg30.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost the EXP gain of all cells by +{3 per level}% when dealing damage"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|29997}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Adaptation II",
+       "key": "Cell Adaptation II",
+       "picture": "JellyUpg31.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost the EXP gain of all cells by +{5 per level}% when dealing damage"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|49995}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Metabolism",
+       "key": "Cell Metabolism",
+       "picture": "JellyUpg32.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost the DMG of all cells by +{1 per level}% for every 10 combined LVs of all Cells!<br>Total bonus: +$% all Cell DMG"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Cell Dialysis",
+       "key": "Cell Dialysis",
+       "picture": "JellyUpg33.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|5.5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boost Bloodcell gain by +{1 per level}% for every LV of all Cells.<br>Total bonus: +$% Bloodcell gain"
+        },
+        {
+         "label": "At level 25",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Lower Cholesterol",
+       "key": "Lower Cholesterol",
+       "picture": "JellyUpg34.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9999}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.45}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Reduce the cost of all upgrades by $%"
+        },
+        {
+         "label": "At level 100 · 1,000 · 9,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|9999}}"
+        }
+       ]
+      },
+      {
+       "name": "Revival Shots",
+       "key": "Revival Shots",
+       "picture": "JellyUpg35.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "You can now click on dead cells during 'Critical Condition' of the Operation to revive them, up to {1 per level} times!"
+        },
+        {
+         "label": "At level 5",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Critical Status",
+       "key": "Critical Status",
+       "picture": "JellyUpg36.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "When you run out of time during the Operation, instead of immediate failure, the Jelly goes into 'Critical Condition' wherein your cells die one by one until they're all gone."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Rift Guy's Upgrade",
+       "key": "Rift Guy's Upgrade",
+       "picture": "JellyUpg37.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Huh? What?? ME again??? Get real, OF COURSE I'm here!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Daily Transfusion",
+       "key": "Daily Transfusion",
+       "picture": "JellyUpg38.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2.5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|0.15}}"
+        },
+        {
+         "label": "Description",
+         "after": "Automatically get +$ Bloodcells each day you login!<br>This amount is equal to {10 per level}% of the most Bloodcells you've ever earned in a single operation!"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Operational Bonuses",
+       "key": "Operational Bonuses",
+       "picture": "JellyUpg39.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Each successful operation gives a new IdleOn bonus for the REST of the game! Check them out in the BONUS tap, top right corner."
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Jelly Upgrade",
+     "place": [
+      "World 7",
+      "Jelly Operation"
+     ],
+     "repository": "JellyUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 244920,
+   "arrived": true
+  }
+ ]
+}
