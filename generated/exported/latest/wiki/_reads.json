@@ -1,7 +1,7 @@
 {
  "format": 1,
- "framework": "00989e2b9df0947c",
- "overrides": "5827498cf5a9b387",
+ "framework": "9d19800412281df4",
+ "overrides": "7839ec91466ca15a",
  "modules": {
   "Module:Alchemy/data.json": "idleonwikibot.subjects.world_2",
   "Module:Anvil/data.json": "idleonwikibot.subjects.world_1",
@@ -80,7 +80,7 @@
   "Module:Quest/data.json": "idleonwikibot.subjects.npcs",
   "Module:RandomEvents/data.json": "idleonwikibot.subjects.general",
   "Module:Research/data.json": "idleonwikibot.subjects.world_7",
-  "Module:ResourceFund/data.json": "idleonwikibot.subjects.world_2",
+  "Module:ResourceFund/data.json": "idleonwikibot.subjects.world_1",
   "Module:RoyalArmory/data.json": "idleonwikibot.subjects.world_6",
   "Module:RoyalGuardian/data.json": "idleonwikibot.subjects.all_systems",
   "Module:SailingShips/data.json": "idleonwikibot.subjects.world_5",
@@ -114,7 +114,7 @@
   "Module:ZenithMarket/data.json": "idleonwikibot.subjects.world_7"
  },
  "hashes": {
-  "idleonwikibot.repos._core.declared": "e2242abba09f9ea0",
+  "idleonwikibot.repos._core.declared": "1d1250f9ba4b3b51",
   "idleonwikibot.repos.account.achievements.achievement_repo": "731a21046657658f",
   "idleonwikibot.repos.account.achievements.achievement_task_facts": "0d286d39d91baa24",
   "idleonwikibot.repos.account.character_slots.character_slot_repo": "95cb6923e7f4eae6",
@@ -123,9 +123,9 @@
   "idleonwikibot.repos.account.daily_gifts.daily_gift_misc_reward_repo": "eaa6acb0fcbfb851",
   "idleonwikibot.repos.account.daily_gifts.daily_gift_plushie_repo": "3c21ae1254ae8d70",
   "idleonwikibot.repos.account.daily_gifts.daily_gift_row_repos": "8e90fbc0f6ffa9a0",
-  "idleonwikibot.repos.account.daily_gifts.daily_gift_rows_with_values": "6365b7c741db7660",
+  "idleonwikibot.repos.account.daily_gifts.daily_gift_rows_with_values": "1a61d49f30f79aeb",
   "idleonwikibot.repos.account.daily_gifts.daily_gift_set_repo": "373a09d8293d7d65",
-  "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos": "8561c57f4fa6b61d",
+  "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos": "816d53a2c176f9f8",
   "idleonwikibot.repos.account.friends.friend_bonus_history_repo": "7dcd87fec67d4c28",
   "idleonwikibot.repos.account.gem_shop.gem_shop_evolving_bundle_repo": "ef678273e8a36c2e",
   "idleonwikibot.repos.account.gem_shop.gem_shop_item_repo": "9a1b5d480c46a8df",
@@ -151,19 +151,23 @@
   "idleonwikibot.repos.account.tome.tome_bonus_repo": "fd25ddbe3a472223",
   "idleonwikibot.repos.account.tome.tome_line_repo": "87dc72a85c32f419",
   "idleonwikibot.repos.account.tome.tome_rules_facts": "9f7970d77f84b97c",
+  "idleonwikibot.repos.account.tome.tome_wish_repos": "810b93f0de9d0d30",
   "idleonwikibot.repos.account.tournament.tournament_division_repo": "1d1ef32fa7070004",
   "idleonwikibot.repos.account.tournament.tournament_raid_names_record_facts": "4d2ab55196b383c9",
   "idleonwikibot.repos.account.upgrade_vault.vault_most_upgrade_repo": "c8e6258de5436b36",
   "idleonwikibot.repos.account.upgrade_vault.vault_upgrade_repo": "facc325c31661a18",
   "idleonwikibot.repos.cards.card_bonus_repo": "2de7abf085780d0a",
+  "idleonwikibot.repos.cards.card_chance_repo": "f22a86d411d358cf",
   "idleonwikibot.repos.cards.card_drop_chance_repo": "ac772ddab3e6bccb",
   "idleonwikibot.repos.cards.card_drop_rules_repo": "af07bb3b3894614e",
   "idleonwikibot.repos.cards.card_packs.card_pack_card_repo": "efaa7741c0c60f70",
   "idleonwikibot.repos.cards.card_packs.card_pack_facts": "9ba743adc370a3b4",
   "idleonwikibot.repos.cards.card_repo": "09cf9645c7470d62",
+  "idleonwikibot.repos.cards.card_roll_repo": "9e5f4fa1403481e2",
   "idleonwikibot.repos.cards.card_sets.card_set_bonus_repo": "1bdbd2037a518d1a",
   "idleonwikibot.repos.enemies.bosses.boss_detail_repo": "0ee46bc6e284e42a",
   "idleonwikibot.repos.enemies.bosses.boss_rules_facts": "48f1950162e69cc5",
+  "idleonwikibot.repos.enemies.deathnote.death_note_monster_repo": "ce276b1a862749a5",
   "idleonwikibot.repos.enemies.drop_count_facts": "0a24c85f0dcabd47",
   "idleonwikibot.repos.enemies.drop_table_repo": "a463203276b0429b",
   "idleonwikibot.repos.enemies.drop_table_source_repo": "e939a1cf6ac74d5f",
@@ -237,7 +241,7 @@
   "idleonwikibot.repos.npcs.quests.main_quest_repo": "638096b31f393f66",
   "idleonwikibot.repos.npcs.quests.quest_name_repo": "bec433e041661d5c",
   "idleonwikibot.repos.plumbing.bonus_index.named_bonus_repo": "c0a71dcded91839b",
-  "idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo": "b713cddbff63d04e",
+  "idleonwikibot.repos.plumbing.bonus_index.stat_bonus_repo": "fdb8144d819c8eae",
   "idleonwikibot.repos.plumbing.game_lists.rando_list_repo": "b40ae27b3f13f3d0",
   "idleonwikibot.repos.plumbing.game_lists.rando_listo2_repo": "555f981d50d6b728",
   "idleonwikibot.repos.plumbing.rules.cost_rule_repo": "69cf965cf81af546",
@@ -307,6 +311,8 @@
   "idleonwikibot.repos.world_1.orion.orion_bonus_repo": "cefeaba8101d0fde",
   "idleonwikibot.repos.world_1.orion.orion_fills_facts": "a664531c50e36415",
   "idleonwikibot.repos.world_1.orion.orion_upgrade_repo": "0426a6b96d5107ca",
+  "idleonwikibot.repos.world_1.resource_fund.resource_fund_bonus_line_repo": "85d81ddc0c5e9538",
+  "idleonwikibot.repos.world_1.resource_fund.resource_fund_investment_repo": "6cdc4cd63e465a05",
   "idleonwikibot.repos.world_1.stamps.stamp_description_repo": "7b5c87611ba4dae6",
   "idleonwikibot.repos.world_1.star_signs.star_chart_constellation_repo": "b4067614a7670016",
   "idleonwikibot.repos.world_1.star_signs.star_sign_repo": "7eaf635f06719921",
@@ -358,8 +364,6 @@
   "idleonwikibot.repos.world_2.post_office.post_office_order_repo": "7f40bb96bb5c316b",
   "idleonwikibot.repos.world_2.post_office.post_office_reward_repo": "6ece3c3547ec20a6",
   "idleonwikibot.repos.world_2.post_office.post_office_streak_facts": "04a1a1ffb3488ceb",
-  "idleonwikibot.repos.world_2.resource_fund.resource_fund_bonus_line_repo": "19d9665490da4a33",
-  "idleonwikibot.repos.world_2.resource_fund.resource_fund_investment_repo": "c56e6baf88398041",
   "idleonwikibot.repos.world_2.weekly_battles.weekly_battle_rules": "cc022a1e56d7e508",
   "idleonwikibot.repos.world_2.weekly_battles.weekly_boss_action_repo": "5f2d8ddfcfff5fee",
   "idleonwikibot.repos.world_2.weekly_battles.weekly_boss_repo": "3b09b80f6cc958e8",
@@ -435,6 +439,7 @@
   "idleonwikibot.repos.world_4.laboratory.lab_jewels.lab_jewel_repo": "0969fddf2316f383",
   "idleonwikibot.repos.world_4.laboratory.lab_rotation_facts": "d25b6e84708f285e",
   "idleonwikibot.repos.world_4.laboratory.laboratory_rules": "260a30cb12edff59",
+  "idleonwikibot.repos.world_4.rift.celestial_skull_repos": "1c85f26b190bc5ca",
   "idleonwikibot.repos.world_4.rift.rift_bonus": "e84dd4ffce0aa690",
   "idleonwikibot.repos.world_4.rift.rift_bonus_repo": "22dec7b86b511533",
   "idleonwikibot.repos.world_4.rift.rift_construct_mastery_facts": "6b507d81ffa6daed",
@@ -475,6 +480,8 @@
   "idleonwikibot.repos.world_5.the_caverns.bolaia_studies.bolaia_study_repo": "eeca4b334003bd88",
   "idleonwikibot.repos.world_5.the_caverns.cosmo_upgrades.cosmo_upgrade_repo": "85ca8f34dc05641c",
   "idleonwikibot.repos.world_5.the_caverns.cove.cove_upgrade_repo": "64555a1219ded1af",
+  "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo": "6f8cb3f3ba669431",
+  "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_marble_price_repo": "d25d5151befb825f",
   "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo": "3fedbb4265bba716",
   "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo": "aff305504255471a",
   "idleonwikibot.repos.world_5.the_caverns.gambit.gambit_bonus_repo": "435a7305945b6516",
@@ -600,9 +607,9 @@
   "idleonwikibot.repos.world_7.minehead.minehead_rules_repo": "89e7219e7892e31a",
   "idleonwikibot.repos.world_7.minehead.minehead_upgrade_fill_repo": "abcf84138e757899",
   "idleonwikibot.repos.world_7.minehead.minehead_upgrade_repo": "3ff52321392fe013",
-  "idleonwikibot.repos.world_7.ore_munch_food_repo": "3ae377750f8b519d",
-  "idleonwikibot.repos.world_7.ore_munch_food_rows": "f5b82fd433b2e101",
-  "idleonwikibot.repos.world_7.ore_munch_price_repo": "0f9099a26596d684",
+  "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo": "42317971c91767d4",
+  "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows": "5ba5ddda7c3e01aa",
+  "idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo": "1f06bceb7e70830e",
   "idleonwikibot.repos.world_7.research.observation_colour_repo": "08432e4cdc0cb071",
   "idleonwikibot.repos.world_7.research.research_grid_bonus_repo": "f3c374b58238e152",
   "idleonwikibot.repos.world_7.research.research_grid_fills_facts": "30a35e1edb3d68d2",
@@ -616,6 +623,7 @@
   "idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo": "c3d332b303dfef60",
   "idleonwikibot.repos.world_7.spelunking.spelunking_haul_repo": "bf5dc09c37997c3f",
   "idleonwikibot.repos.world_7.spelunking.spelunking_lore.spelunking_chapter_repo": "5524ea7e86a83f1a",
+  "idleonwikibot.repos.world_7.spelunking.spelunking_misc_drop_repo": "7c9164e299b222c7",
   "idleonwikibot.repos.world_7.spelunking.spelunking_page_read_facts": "a823f332be091194",
   "idleonwikibot.repos.world_7.spelunking.spelunking_rules": "e6d8b92ca3179eeb",
   "idleonwikibot.repos.world_7.spelunking.spelunking_rules_repo": "96b58c8a3dc05b5f",
@@ -639,25 +647,25 @@
   "idleonwikibot.repos.world_7.the_clamworks.scurge_kill_facts": "899a434c4f9803b9",
   "idleonwikibot.repos.world_7.zenith_market.zenith_market_cost_facts": "364a02af18cf60a9",
   "idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo": "65621b17420fa4d9",
-  "idleonwikibot.subjects.account": "ddfb734afd339fca",
+  "idleonwikibot.subjects.account": "6bfd57865ab940c0",
   "idleonwikibot.subjects.all_systems": "40138022da93a651",
   "idleonwikibot.subjects.cape_vine": "c6afbed38b782ff1",
-  "idleonwikibot.subjects.cards": "cb4c7ca6034d7177",
+  "idleonwikibot.subjects.cards": "fa9da80fcf32dd0a",
   "idleonwikibot.subjects.enemies": "3bf3d1e52f1c1753",
   "idleonwikibot.subjects.events": "8de01c40e1c3a75e",
   "idleonwikibot.subjects.general": "a4bee3c3e0e02d1b",
   "idleonwikibot.subjects.hat_rack": "ea121d10be50f640",
-  "idleonwikibot.subjects.items": "b9f3029f392c9138",
+  "idleonwikibot.subjects.items": "6b8a2a0a75d7346b",
   "idleonwikibot.subjects.npcs": "a83c723caa9455c0",
   "idleonwikibot.subjects.plumbing": "d64f5c951c06ef2a",
   "idleonwikibot.subjects.talents": "50335d619d3f1354",
-  "idleonwikibot.subjects.world_1": "4b29cd5cde7483c3",
-  "idleonwikibot.subjects.world_2": "35006de65c99ad37",
+  "idleonwikibot.subjects.world_1": "3b678a4652e54633",
+  "idleonwikibot.subjects.world_2": "bdcb7b6162b1751e",
   "idleonwikibot.subjects.world_3": "775ddddfcfe5517f",
-  "idleonwikibot.subjects.world_4": "1e9f76a709d411e4",
-  "idleonwikibot.subjects.world_5": "0a706e4bfe85d5da",
+  "idleonwikibot.subjects.world_4": "50a66e4d568f496f",
+  "idleonwikibot.subjects.world_5": "f06893f0adcf49f7",
   "idleonwikibot.subjects.world_6": "fa0b54fdef951432",
-  "idleonwikibot.subjects.world_7": "5e874a321227cdc7"
+  "idleonwikibot.subjects.world_7": "b83e0023ace3c0eb"
  },
  "repository_modules": {
   "AccountWideQuestRepo": "idleonwikibot.repos.npcs.quests.account_wide_quest_repo",
@@ -751,12 +759,20 @@
   "CapeVineRulesFacts": "idleonwikibot.repos.world_4.cape_vine.cape_vine_rules_facts",
   "CapeVineRulesView": "idleonwikibot.repos.world_4.cape_vine.cape_vine_page_views",
   "CardBonusRepo": "idleonwikibot.repos.cards.card_bonus_repo",
+  "CardChanceRepo": "idleonwikibot.repos.cards.card_chance_repo",
   "CardDropChanceRepo": "idleonwikibot.repos.cards.card_drop_chance_repo",
   "CardDropRulesRepo": "idleonwikibot.repos.cards.card_drop_rules_repo",
   "CardPackCardRepo": "idleonwikibot.repos.cards.card_packs.card_pack_card_repo",
   "CardPackFacts": "idleonwikibot.repos.cards.card_packs.card_pack_facts",
   "CardRepo": "idleonwikibot.repos.cards.card_repo",
+  "CardRollRepo": "idleonwikibot.repos.cards.card_roll_repo",
   "CardSetBonusRepo": "idleonwikibot.repos.cards.card_sets.card_set_bonus_repo",
+  "CelestialSkullCalculatorRepo": "idleonwikibot.repos.world_4.rift.celestial_skull_repos",
+  "CelestialSkullFindsRepo": "idleonwikibot.repos.world_4.rift.celestial_skull_repos",
+  "CelestialSkullKillsRepo": "idleonwikibot.repos.world_4.rift.celestial_skull_repos",
+  "CelestialSkullOddsRepo": "idleonwikibot.repos.world_4.rift.celestial_skull_repos",
+  "CelestialSkullRepo": "idleonwikibot.repos.world_4.rift.celestial_skull_repos",
+  "CelestialSkullTaskRepo": "idleonwikibot.repos.world_4.rift.celestial_skull_repos",
   "CharacterSlotRepo": "idleonwikibot.repos.account.character_slots.character_slot_repo",
   "ClamworksClassExpFacts": "idleonwikibot.repos.world_7.the_clamworks.clamworks_class_exp_facts",
   "ClamworksFillRepo": "idleonwikibot.repos.world_7.the_clamworks.clamworks_fill_repo",
@@ -807,6 +823,9 @@
   "DailyGiftCodeRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_code_repo",
   "DailyGiftLevelCopiesRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos",
   "DailyGiftMiscRewardRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_misc_reward_repo",
+  "DailyGiftOddsCapeOwnedRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos",
+  "DailyGiftOddsHatOwnedRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos",
+  "DailyGiftOddsNametagOwnedRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos",
   "DailyGiftOddsRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos",
   "DailyGiftPlushieLevelRepo": "idleonwikibot.repos.account.daily_gifts.daily_gift_row_repos",
   "DailyGiftPlushieLevelsCopies": "idleonwikibot.repos.account.daily_gifts.daily_gift_rows_with_values",
@@ -821,6 +840,7 @@
   "DartsRingFacts": "idleonwikibot.repos.account.minigames.darts_ring_facts",
   "DartsStreakFacts": "idleonwikibot.repos.account.minigames.darts_streak_facts",
   "DartsWindFacts": "idleonwikibot.repos.account.minigames.darts_wind_facts",
+  "DeathNoteMonsterRepo": "idleonwikibot.repos.enemies.deathnote.death_note_monster_repo",
   "DenAmplifierRepo": "idleonwikibot.repos.world_5.the_caverns.the_den.den_amplifier_repo",
   "DialogueLineRepo": "idleonwikibot.repos.npcs.dialogue_line_repo",
   "DisplayNameRepo": "idleonwikibot.repos.plumbing.text.display_name_repo",
@@ -877,6 +897,12 @@
   "ForgeOilRepo": "idleonwikibot.repos.world_1.forge.forge_material_repo",
   "ForgeOreRepo": "idleonwikibot.repos.world_1.forge.forge_material_repo",
   "ForgeUpgradeRepo": "idleonwikibot.repos.world_1.forge.forge_upgrade_repo",
+  "FountainBarFills": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo",
+  "FountainBarNeedsRepo": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo",
+  "FountainBarRepo": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo",
+  "FountainBarSpeedRepo": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_bar_repo",
+  "FountainMarbleCosts": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_marble_price_repo",
+  "FountainMarblePriceRepo": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_marble_price_repo",
   "FountainUpgradeFillRepo": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_fill_repo",
   "FountainUpgradeRepo": "idleonwikibot.repos.world_5.the_caverns.fountain.fountain_upgrade_repo",
   "FractalIslandBonusFacts": "idleonwikibot.repos.world_2.island_expeditions.fractal_island_bonus_facts",
@@ -1031,12 +1057,12 @@
   "OrbletMarketPriceRepo": "idleonwikibot.repos.world_6.orblet_market.orblet_market_price_repo",
   "OrbletMarketUpgrade": "idleonwikibot.repos.world_6.orblet_market.orblet_market_upgrade",
   "OrbletMarketUpgradeRepo": "idleonwikibot.repos.world_6.orblet_market.orblet_market_upgrade_repo",
-  "OreMunchCostItemRepo": "idleonwikibot.repos.world_7.ore_munch_food_rows",
-  "OreMunchCostTypeRepo": "idleonwikibot.repos.world_7.ore_munch_food_rows",
-  "OreMunchFoodRepo": "idleonwikibot.repos.world_7.ore_munch_food_repo",
-  "OreMunchFoods": "idleonwikibot.repos.world_7.ore_munch_food_rows",
-  "OreMunchPriceRepo": "idleonwikibot.repos.world_7.ore_munch_price_repo",
-  "OreMunchRankRepo": "idleonwikibot.repos.world_7.ore_munch_food_rows",
+  "OreMunchCostItemRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows",
+  "OreMunchCostTypeRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows",
+  "OreMunchFoodRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_repo",
+  "OreMunchFoods": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows",
+  "OreMunchPriceRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_price_repo",
+  "OreMunchRankRepo": "idleonwikibot.repos.world_7.ore_muncher.ore_munch_food_rows",
   "OrganicLabelsFacts": "idleonwikibot.repos.plumbing.rules.organic_labels_facts",
   "OrionBonusRepo": "idleonwikibot.repos.world_1.orion.orion_bonus_repo",
   "OrionFillsFacts": "idleonwikibot.repos.world_1.orion.orion_fills_facts",
@@ -1067,9 +1093,9 @@
   "ResearchMagnifierRepo": "idleonwikibot.repos.world_7.research.research_magnifier_repo",
   "ResearchPostyNoteRepo": "idleonwikibot.repos.world_7.research.research_posty_note_repo",
   "ResearchShapeRepo": "idleonwikibot.repos.world_7.research.research_shape_repo",
-  "ResourceFundBonusLineRepo": "idleonwikibot.repos.world_2.resource_fund.resource_fund_bonus_line_repo",
-  "ResourceFundCostRepo": "idleonwikibot.repos.world_2.resource_fund.resource_fund_bonus_line_repo",
-  "ResourceFundInvestmentRepo": "idleonwikibot.repos.world_2.resource_fund.resource_fund_investment_repo",
+  "ResourceFundBonusLineRepo": "idleonwikibot.repos.world_1.resource_fund.resource_fund_bonus_line_repo",
+  "ResourceFundCostRepo": "idleonwikibot.repos.world_1.resource_fund.resource_fund_bonus_line_repo",
+  "ResourceFundInvestmentRepo": "idleonwikibot.repos.world_1.resource_fund.resource_fund_investment_repo",
   "RiftBonus": "idleonwikibot.repos.world_4.rift.rift_bonus",
   "RiftBonusDetailRepo": "idleonwikibot.repos.world_4.rift.rift_level_repo",
   "RiftBonusRepo": "idleonwikibot.repos.world_4.rift.rift_bonus_repo",
@@ -1116,6 +1142,7 @@
   "SpelunkingDiscoveryRepo": "idleonwikibot.repos.world_7.spelunking.spelunking_discovery_repo",
   "SpelunkingElixirRepo": "idleonwikibot.repos.world_7.spelunking.elixirs.spelunking_elixir_repo",
   "SpelunkingHaulRepo": "idleonwikibot.repos.world_7.spelunking.spelunking_haul_repo",
+  "SpelunkingMiscDropRepo": "idleonwikibot.repos.world_7.spelunking.spelunking_misc_drop_repo",
   "SpelunkingPageReadFacts": "idleonwikibot.repos.world_7.spelunking.spelunking_page_read_facts",
   "SpelunkingRules": "idleonwikibot.repos.world_7.spelunking.spelunking_rules",
   "SpelunkingRulesRepo": "idleonwikibot.repos.world_7.spelunking.spelunking_rules_repo",
@@ -1171,6 +1198,9 @@
   "TomeEpilogueBonusRepo": "idleonwikibot.repos.world_4.tome_epilogue.tome_epilogue_bonus_repo",
   "TomeLineRepo": "idleonwikibot.repos.account.tome.tome_line_repo",
   "TomeRulesFacts": "idleonwikibot.repos.account.tome.tome_rules_facts",
+  "TomeTierRepo": "idleonwikibot.repos.account.tome.tome_wish_repos",
+  "TomeTierWishes": "idleonwikibot.repos.account.tome.tome_wish_repos",
+  "TomeWishChanceRepo": "idleonwikibot.repos.account.tome.tome_wish_repos",
   "TournamentDivisionRepo": "idleonwikibot.repos.account.tournament.tournament_division_repo",
   "TournamentLevelUpHistoryRepo": "idleonwikibot.repos.plumbing.server.tournament_level_up_history_repo",
   "TournamentRaidLineupHistoryRepo": "idleonwikibot.repos.plumbing.server.tournament_raid_history_repo",
@@ -1209,7 +1239,7 @@
   "ZenithMarketUpgradeRepo": "idleonwikibot.repos.world_7.zenith_market.zenith_market_upgrade_repo"
  },
  "synced": {
-  "Module:Alchemy/data.json": "c88fac8e1b561d7c",
+  "Module:Alchemy/data.json": "a94b375b8aa93383",
   "Module:Anvil/data.json": "9c526c29ead2b687",
   "Module:Area/data.json": "d962d36db60d0503",
   "Module:AtomCollider/data.json": "8ec268a32275c5e1",
@@ -1217,7 +1247,6 @@
   "Module:BigFish/data.json": "82a44a75ea8905cc",
   "Module:BirthdayCard/data.json": "1b99aee6ca9f440e",
   "Module:BonusBallot/data.json": "fbc350ce1a8052b9",
-  "Module:Bonuses/data.json": "ab527ce0437f5051",
   "Module:Bosses/data.json": "f204ba3ed167e506",
   "Module:Breeding/data.json": "41eeac09a43a3811",
   "Module:Bubba/data.json": "bf0b4b3e2ce09896",
@@ -1225,6 +1254,7 @@
   "Module:CapeVine/data.json": "c6a3d945dc676152",
   "Module:CardPack/data.json": "78e25b10e4a8ef49",
   "Module:Cards/data.json": "66c7953a9c528f2d",
+  "Module:Caverns/data.json": "94c9b09d47cc8c7e",
   "Module:Clamworks/data.json": "a1885c86a116abc0",
   "Module:Classes/data.json": "445e73f0295796da",
   "Module:Colosseum/data.json": "a7823de6702778a9",
@@ -1232,7 +1262,7 @@
   "Module:Construction/data.json": "daf1622966d70003",
   "Module:Cooking/data.json": "2700be4fad4d9c6a",
   "Module:CoralReef/data.json": "92d07e3973569860",
-  "Module:DailyGifts/data.json": "e6cfe0484f96021e",
+  "Module:DailyGifts/data.json": "f2bcce969c532dde",
   "Module:Divinity/data.json": "9b5a68027df1b4df",
   "Module:Dungeon/data.json": "47bf4bff28469c9b",
   "Module:DungeonItems/data.json": "8f16ba188c6aebd3",
@@ -1253,7 +1283,7 @@
   "Module:HatRack/data.json": "435fd3cd4111c905",
   "Module:Islands/data.json": "9f13c2e9eb23b6ee",
   "Module:Item/data.json": "8dd12b7593afb23b",
-  "Module:ItemExtras/data.json": "8d547487bb1940c1",
+  "Module:ItemExtras/data.json": "16562aa4bab1769c",
   "Module:ItemRecipe/data.json": "9f58afb9a0cc5569",
   "Module:ItemSource/data.json": "3fa59f3e4c00763e",
   "Module:ItemUses/data.json": "39e445910d2751e9",
@@ -1294,19 +1324,19 @@
   "Module:SkillMastery/data.json": "6b0f42d01600b4fc",
   "Module:Skilling/data.json": "43ca153ac1183b4c",
   "Module:Sneaking/data.json": "aea48796635c00ae",
-  "Module:Spelunking/data.json": "bc82a4abe56979b3",
+  "Module:Spelunking/data.json": "be3b49b8b02ab453",
   "Module:Stamps/data.json": "619684bfd9037322",
   "Module:StarSigns/data.json": "7a29625efc39e6d2",
   "Module:Summoning/data.json": "f16fd98f9722b6c3",
   "Module:SuperTalents/data.json": "8cada76029042c6c",
   "Module:SushiStation/data.json": "4321c05cc2a99f56",
-  "Module:Talent/data.json": "73b33cac0000f5c3",
+  "Module:Talent/data.json": "62d4b2f61293d89f",
   "Module:TalentBookLibrary/data.json": "56674c5e8f3e9f39",
   "Module:TalentTab/data.json": "7eeac4fade01afe8",
   "Module:Tasks/data.json": "7fe253b0e1026356",
   "Module:Tesseract/data.json": "caf9a632c2ba1854",
-  "Module:TheRift/data.json": "9bcf1a6743de6996",
-  "Module:Tome/data.json": "61a283cf4affb3eb",
+  "Module:TheRift/data.json": "b5082c4c52d60e6f",
+  "Module:Tome/data.json": "e5c57d38d9f64555",
   "Module:Tournament/data.json": "5a086cdcb0299c23",
   "Module:Trapping/data.json": "21faa8ae6757fbea",
   "Module:UpgradeVault/data.json": "5107cc207f1e72a3",
@@ -1679,6 +1709,8 @@
     "CoveUpgradeRepo",
     "DenAmplifierRepo",
     "DisplayNameRepo",
+    "FountainBarFills",
+    "FountainMarbleCosts",
     "FountainUpgradeFillRepo",
     "FountainUpgradeRepo",
     "GambitBonusRepo",
@@ -2267,6 +2299,8 @@
   },
   "Module:ItemExtras/data.json": {
    "repositories": [
+    "CardChanceRepo",
+    "CardRollRepo",
     "DisplayNameRepo",
     "EnemyRepo",
     "EquipmentSetMemberRepo",
@@ -2775,21 +2809,30 @@
    "repositories": [
     "CostRuleRepo",
     "ItemRepo",
+    "RuleReader",
     "SpelunkingAmberRepo",
     "SpelunkingChapterRepo",
     "SpelunkingDiscoveryRepo",
     "SpelunkingElixirRepo",
     "SpelunkingHaulRepo",
+    "SpelunkingMiscDropRepo",
     "SpelunkingPageReadFacts",
     "SpelunkingRules",
     "SpelunkingTunnelRepo",
     "SpelunkingUpgradeRepo",
     "TextMarkReadoutRepo"
    ],
-   "sections": [],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
    "facts": {
     "lore_page_read": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true,
     "spelunking_cost_rule": true,
+    "spelunking_drop_rules": true,
     "stack_cap": true
    }
   },
@@ -2947,12 +2990,23 @@
   },
   "Module:TheRift/data.json": {
    "repositories": [
+    "CelestialSkullCalculatorRepo",
+    "CelestialSkullTaskRepo",
     "MonsterRepo",
     "RiftBonus",
-    "RiftLevelRepo"
+    "RiftLevelRepo",
+    "RuleReader"
    ],
-   "sections": [],
-   "facts": {}
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "celestial_skull_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
   },
   "Module:Tome/data.json": {
    "repositories": [
@@ -2961,7 +3015,8 @@
     "TomeBonusRepo",
     "TomeEpilogueBonusRepo",
     "TomeLineRepo",
-    "TomeRulesFacts"
+    "TomeRulesFacts",
+    "TomeTierWishes"
    ],
    "sections": [],
    "facts": {}
@@ -3918,6 +3973,15 @@
    ],
    "facts": {}
   },
+  "CardChanceRepo": {
+   "repositories": [
+    "CardDropChanceRepo",
+    "CardRepo",
+    "ItemSourceRepo"
+   ],
+   "sections": [],
+   "facts": {}
+  },
   "CardDropChanceRepo": {
    "repositories": [
     "CardRepo",
@@ -3967,11 +4031,97 @@
    ],
    "facts": {}
   },
+  "CardRollRepo": {
+   "repositories": [],
+   "sections": [
+    "_customblocks"
+   ],
+   "facts": {
+    "card_soul_chances": true,
+    "card_trap_chances": true
+   }
+  },
   "CardSetBonusRepo": {
    "repositories": [],
    "sections": [
     "IDforCardSETbonus"
    ],
+   "facts": {}
+  },
+  "CelestialSkullCalculatorRepo": {
+   "repositories": [],
+   "sections": [
+    "_customblocks"
+   ],
+   "facts": {
+    "celestial_skull_rules": true,
+    "crystal_skull_roll": true
+   }
+  },
+  "CelestialSkullFindsRepo": {
+   "repositories": [
+    "CelestialSkullRepo"
+   ],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "celestial_skull_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "CelestialSkullKillsRepo": {
+   "repositories": [
+    "CelestialSkullRepo"
+   ],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "celestial_skull_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "CelestialSkullOddsRepo": {
+   "repositories": [
+    "CelestialSkullRepo"
+   ],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "celestial_skull_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "CelestialSkullRepo": {
+   "repositories": [
+    "DeathNoteMonsterRepo"
+   ],
+   "sections": [
+    "_customblocks"
+   ],
+   "facts": {
+    "celestial_skull_rules": true
+   }
+  },
+  "CelestialSkullTaskRepo": {
+   "repositories": [
+    "CelestialSkullFindsRepo",
+    "CelestialSkullKillsRepo",
+    "CelestialSkullOddsRepo",
+    "CelestialSkullRepo"
+   ],
+   "sections": [],
    "facts": {}
   },
   "CharacterSlotRepo": {
@@ -4452,6 +4602,57 @@
     "daily_gift_misc_reward": true
    }
   },
+  "DailyGiftOddsCapeOwnedRepo": {
+   "repositories": [
+    "DailyGiftRewardRepo",
+    "DailyGiftSetRepo"
+   ],
+   "sections": [
+    "GiftsSets",
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "daily_gift_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "DailyGiftOddsHatOwnedRepo": {
+   "repositories": [
+    "DailyGiftRewardRepo",
+    "DailyGiftSetRepo"
+   ],
+   "sections": [
+    "GiftsSets",
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "daily_gift_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "DailyGiftOddsNametagOwnedRepo": {
+   "repositories": [
+    "DailyGiftRewardRepo",
+    "DailyGiftSetRepo"
+   ],
+   "sections": [
+    "GiftsSets",
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "daily_gift_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
   "DailyGiftOddsRepo": {
    "repositories": [
     "DailyGiftRewardRepo"
@@ -4508,6 +4709,9 @@
   },
   "DailyGiftRewardChances": {
    "repositories": [
+    "DailyGiftOddsCapeOwnedRepo",
+    "DailyGiftOddsHatOwnedRepo",
+    "DailyGiftOddsNametagOwnedRepo",
     "DailyGiftOddsRepo",
     "DailyGiftRewardRepo"
    ],
@@ -4584,6 +4788,15 @@
    "facts": {
     "darts_rules": true
    }
+  },
+  "DeathNoteMonsterRepo": {
+   "repositories": [
+    "DisplayNameRepo"
+   ],
+   "sections": [
+    "DeathNoteMobs"
+   ],
+   "facts": {}
   },
   "DenAmplifierRepo": {
    "repositories": [],
@@ -5087,6 +5300,72 @@
    ],
    "facts": {
     "forge_upgrade_texts": true
+   }
+  },
+  "FountainBarFills": {
+   "repositories": [
+    "FountainBarNeedsRepo",
+    "FountainBarRepo",
+    "FountainBarSpeedRepo"
+   ],
+   "sections": [],
+   "facts": {}
+  },
+  "FountainBarNeedsRepo": {
+   "repositories": [
+    "FountainBarRepo"
+   ],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "fountain_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "FountainBarRepo": {
+   "repositories": [
+    "FountainUpgradeRepo",
+    "StatBonusRepo"
+   ],
+   "sections": [],
+   "facts": {
+    "fountain_rules": true
+   }
+  },
+  "FountainBarSpeedRepo": {
+   "repositories": [
+    "FountainBarRepo"
+   ],
+   "sections": [
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "fountain_rules": true,
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true
+   }
+  },
+  "FountainMarbleCosts": {
+   "repositories": [
+    "FountainMarblePriceRepo",
+    "FountainUpgradeRepo"
+   ],
+   "sections": [],
+   "facts": {}
+  },
+  "FountainMarblePriceRepo": {
+   "repositories": [
+    "FountainUpgradeRepo"
+   ],
+   "sections": [],
+   "facts": {
+    "caverns_shop_cost_rules": true
    }
   },
   "FountainUpgradeFillRepo": {
@@ -6033,8 +6312,7 @@
     "MapSceneRepo"
    ],
    "sections": [
-    "MapAFKtarget",
-    "_customblocks"
+    "MapAFKtarget"
    ],
    "facts": {
     "enemy_rules": true
@@ -7382,6 +7660,19 @@
    ],
    "facts": {}
   },
+  "SpelunkingMiscDropRepo": {
+   "repositories": [
+    "SpelunkingHaulRepo",
+    "SpelunkingUpgradeRepo"
+   ],
+   "sections": [
+    "_customblocks"
+   ],
+   "facts": {
+    "spelunking_drop_rules": true,
+    "spelunking_misc_drops": true
+   }
+  },
   "SpelunkingPageReadFacts": {
    "repositories": [],
    "sections": [
@@ -8088,6 +8379,39 @@
    "facts": {
     "tome_nametag_reset": true,
     "tome_rules": true
+   }
+  },
+  "TomeTierRepo": {
+   "repositories": [],
+   "sections": [
+    "_customblocks"
+   ],
+   "facts": {
+    "tome_tiers": true
+   }
+  },
+  "TomeTierWishes": {
+   "repositories": [
+    "TomeTierRepo",
+    "TomeWishChanceRepo"
+   ],
+   "sections": [],
+   "facts": {}
+  },
+  "TomeWishChanceRepo": {
+   "repositories": [
+    "TomeTierRepo"
+   ],
+   "sections": [
+    "_customblocks",
+    "_scenes",
+    "_server_vars"
+   ],
+   "facts": {
+    "one_time_updates": true,
+    "rule_calls": true,
+    "seeded_random": true,
+    "tome_wish_rules": true
    }
   },
   "TournamentDivisionRepo": {

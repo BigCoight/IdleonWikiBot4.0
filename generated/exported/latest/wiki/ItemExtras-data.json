@@ -2272,7 +2272,9 @@
    "effect": "+{% Money from Monsters",
    "bonus": 1,
    "category": "Yum-Yum Desert",
-   "order": 14
+   "order": 14,
+   "dropChance": 1,
+   "dropSource": "Bandit Bob's Hideout"
   },
   {
    "item": "CardsC1",
@@ -2417,7 +2419,9 @@
    "effect": "+{% Smithing EXP (Passive)",
    "bonus": 4,
    "category": "Easy Resources",
-   "order": 4
+   "order": 4,
+   "dropChance": 0.10972287200000008,
+   "dropSource": "Newbie Card Pack"
   },
   {
    "item": "CardsD1",
@@ -2549,7 +2553,9 @@
    "effect": "+{% Smithing EXP (Passive)",
    "bonus": 7,
    "category": "Medium Resources",
-   "order": 5
+   "order": 5,
+   "dropChance": 0.11634885856002386,
+   "dropSource": "Ancient Card Pack"
   },
   {
    "item": "CardsD17",
@@ -2559,7 +2565,9 @@
    "effect": "+{% Defence from Equipment",
    "bonus": 3,
    "category": "Medium Resources",
-   "order": 23
+   "order": 23,
+   "dropChance": 0.11634885856002386,
+   "dropSource": "Ancient Card Pack"
   },
   {
    "item": "CardsD18",
@@ -2569,7 +2577,9 @@
    "effect": "+{ Starting Pts in Worship",
    "bonus": 4,
    "category": "Medium Resources",
-   "order": 24
+   "order": 24,
+   "dropChance": 0.11634885856002386,
+   "dropSource": "Ancient Card Pack"
   },
   {
    "item": "CardsD19",
@@ -2579,7 +2589,9 @@
    "effect": "+{% Shiny Critter Chance",
    "bonus": 3,
    "category": "Medium Resources",
-   "order": 27
+   "order": 27,
+   "dropChance": 0.11634885856002386,
+   "dropSource": "Ancient Card Pack"
   },
   {
    "item": "CardsD20",
@@ -2589,7 +2601,9 @@
    "effect": "+{% Trapping Efficiency",
    "bonus": 5,
    "category": "Medium Resources",
-   "order": 28
+   "order": 28,
+   "dropChance": 0.11634885856002386,
+   "dropSource": "Ancient Card Pack"
   },
   {
    "item": "CardsD21",
@@ -2599,7 +2613,9 @@
    "effect": "+{% Trapping EXP",
    "bonus": 5,
    "category": "Medium Resources",
-   "order": 29
+   "order": 29,
+   "dropChance": 0.11634885856002386,
+   "dropSource": "Ancient Card Pack"
   },
   {
    "item": "CardsE0",
@@ -2796,7 +2812,9 @@
    "effect": "+{ Starting Pts in Worship",
    "bonus": 6,
    "category": "Medium Resources",
-   "order": 25
+   "order": 25,
+   "dropChance": 0.08087610480364793,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF4",
@@ -2806,7 +2824,9 @@
    "effect": "+{% Shiny Critter Chance",
    "bonus": 5,
    "category": "Medium Resources",
-   "order": 30
+   "order": 30,
+   "dropChance": 0.08087610480364793,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF5",
@@ -2816,7 +2836,9 @@
    "effect": "+{% EXP from monsters",
    "bonus": 1.25,
    "category": "Medium Resources",
-   "order": 31
+   "order": 31,
+   "dropChance": 0.08087610480364793,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF6",
@@ -2826,7 +2848,9 @@
    "effect": "+{% Shiny Critter Chance",
    "bonus": 6,
    "category": "Hard Resources",
-   "order": 20
+   "order": 20,
+   "dropChance": 0.08087610480364793,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF7",
@@ -2836,7 +2860,9 @@
    "effect": "+{% Skill AFK gain rate",
    "bonus": 1,
    "category": "Hard Resources",
-   "order": 21
+   "order": 21,
+   "dropChance": 0.08087610480364793,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF8",
@@ -2868,7 +2894,9 @@
    "effect": "+{% Max Charge",
    "bonus": 7,
    "category": "Medium Resources",
-   "order": 26
+   "order": 26,
+   "dropChance": 0.08087610480364793,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF11",
@@ -2878,7 +2906,9 @@
    "effect": "+{% Charge Rate",
    "bonus": 5,
    "category": "Hard Resources",
-   "order": 26
+   "order": 26,
+   "dropChance": 0.05190165044543349,
+   "dropSource": "Galaxy Card Pack"
   },
   {
    "item": "CardsF12",
@@ -2943,7 +2973,9 @@
    "effect": "+{% Trapping Efficiency",
    "bonus": 7,
    "category": "Hard Resources",
-   "order": 22
+   "order": 22,
+   "dropChance": 0.069599800613376,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF18",
@@ -2953,7 +2985,9 @@
    "effect": "+{% Trapping EXP",
    "bonus": 8,
    "category": "Hard Resources",
-   "order": 23
+   "order": 23,
+   "dropChance": 0.069599800613376,
+   "dropSource": "Eternal Card Pack"
   },
   {
    "item": "CardsF19",
@@ -2963,7 +2997,9 @@
    "effect": "+{% Shiny Critter Chance",
    "bonus": 8,
    "category": "Hard Resources",
-   "order": 24
+   "order": 24,
+   "dropChance": 0.04520550039014315,
+   "dropSource": "Galaxy Card Pack"
   },
   {
    "item": "CardsF20",
@@ -3065,7 +3101,9 @@
    "effect": "+{% Max Charge",
    "bonus": 10,
    "category": "Hard Resources",
-   "order": 27
+   "order": 27,
+   "dropChance": 0.08226503733366086,
+   "dropSource": "Smolderin Card Pack"
   },
   {
    "item": "CardsF29",
@@ -3156,7 +3194,9 @@
    "effect": "+{% Charge Rate",
    "bonus": 7,
    "category": "Hard Resources",
-   "order": 28
+   "order": 28,
+   "dropChance": 0.08226503733366086,
+   "dropSource": "Spirit Card Pack"
   },
   {
    "item": "CardsF37",
@@ -3257,7 +3297,9 @@
    "effect": "+{ Starting Pts in Worship",
    "bonus": 50,
    "category": "Hard Resources",
-   "order": 29
+   "order": 29,
+   "dropSource": "Puffpuff Overpass",
+   "dropFormula": "0.07 * Card drop multiplier as the trial screen hands out its rewards; 0.05 * Card drop multiplier as a trial's souls are claimed or stored"
   },
   {
    "item": "CardsF46",
@@ -3279,7 +3321,9 @@
    "effect": "+{% Shiny Critter Chance",
    "bonus": 15,
    "category": "Hard Resources",
-   "order": 25
+   "order": 25,
+   "dropSource": "Tuttle",
+   "dropFormula": "pow(Seconds the trap was set / 3600 * 4, 0.62) * Card drop multiplier / 100"
   },
   {
    "item": "CardsF48",
@@ -4320,7 +4364,9 @@
    "effect": "+{% Dungeon Flurbos",
    "bonus": 4,
    "category": "Dungeons",
-   "order": 8
+   "order": 8,
+   "dropChance": 0.051900999999999975,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsX5",
@@ -4330,7 +4376,9 @@
    "effect": "+{% Dungeon Credits",
    "bonus": 5,
    "category": "Dungeons",
-   "order": 9
+   "order": 9,
+   "dropChance": 0.036636,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsX21",
@@ -4340,7 +4388,9 @@
    "effect": "+{% Dungeon Move Speed",
    "bonus": 7,
    "category": "Dungeons",
-   "order": 10
+   "order": 10,
+   "dropChance": 0.027476999999999974,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsX22",
@@ -4434,7 +4484,9 @@
    "effect": "+{% Total Dungeon Dmg",
    "bonus": 5,
    "category": "Dungeons",
-   "order": 18
+   "order": 18,
+   "dropChance": 0.039688999999999974,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsX13",
@@ -4444,7 +4496,9 @@
    "effect": "+{% Dungeon Flurbos",
    "bonus": 5,
    "category": "Dungeons",
-   "order": 19
+   "order": 19,
+   "dropChance": 0.024424,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsX14",
@@ -4514,7 +4568,9 @@
    "effect": "+{% Dungeon Credits",
    "bonus": 8,
    "category": "Dungeons",
-   "order": 22
+   "order": 22,
+   "dropChance": 0.03990399999999994,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsX20",
@@ -4524,7 +4580,9 @@
    "effect": "+{% Total Dungeon Dmg",
    "bonus": 8,
    "category": "Dungeons",
-   "order": 23
+   "order": 23,
+   "dropChance": 0.029927999999999955,
+   "dropSource": "Dungeon Card Pack"
   },
   {
    "item": "CardsY0",
@@ -4545,7 +4603,9 @@
    "effect": "+{% Total Drop Rate",
    "bonus": 3,
    "category": "Event",
-   "order": 2
+   "order": 2,
+   "dropChance": 0.05387205387205388,
+   "dropSource": "2021 Giftmas Box"
   },
   {
    "item": "CardsY2",
@@ -4578,7 +4638,9 @@
    "effect": "+{% Total HP",
    "bonus": 5,
    "category": "Event",
-   "order": 5
+   "order": 5,
+   "dropChance": 0.019801980198019802,
+   "dropSource": "Choco Box"
   },
   {
    "item": "CardsY5",
@@ -4588,7 +4650,9 @@
    "effect": "+{% Boost Food Effect",
    "bonus": 4,
    "category": "Event",
-   "order": 6
+   "order": 6,
+   "dropChance": 0.039603960396039604,
+   "dropSource": "Choco Box"
   },
   {
    "item": "CardsY6",
@@ -4620,7 +4684,9 @@
    "effect": "+{% Card Drop Chance",
    "bonus": 1,
    "category": "Event",
-   "order": 10
+   "order": 10,
+   "dropChance": 0.045454545454545456,
+   "dropSource": "Egg Capsule"
   },
   {
    "item": "CardsY9",
@@ -4630,7 +4696,9 @@
    "effect": "+{% Critical Damage",
    "bonus": 1,
    "category": "Event",
-   "order": 11
+   "order": 11,
+   "dropChance": 0.045454545454545456,
+   "dropSource": "Egg Capsule"
   },
   {
    "item": "CardsY10",
@@ -4662,7 +4730,9 @@
    "effect": "+{% Catching EXP",
    "bonus": 4,
    "category": "Event",
-   "order": 15
+   "order": 15,
+   "dropChance": 0.015151515151515152,
+   "dropSource": "Summer Cooler"
   },
   {
    "item": "CardsY13",
@@ -4683,7 +4753,9 @@
    "effect": "+{% Defence from Equipment",
    "bonus": 3,
    "category": "Event",
-   "order": 16
+   "order": 16,
+   "dropChance": 0.06060606060606061,
+   "dropSource": "2021 Giftmas Box"
   },
   {
    "item": "CardsY15",
@@ -4693,7 +4765,9 @@
    "effect": "+{% EXP from monsters",
    "bonus": 3,
    "category": "Event",
-   "order": 7
+   "order": 7,
+   "dropChance": 0.0297029702970297,
+   "dropSource": "Choco Box"
   },
   {
    "item": "CardsY16",
@@ -4703,7 +4777,9 @@
    "effect": "+{% Class EXP (Passive)",
    "bonus": 2,
    "category": "Event",
-   "order": 17
+   "order": 17,
+   "dropChance": 0.015151515151515152,
+   "dropSource": "Spring Baggie"
   },
   {
    "item": "CardsY17",
@@ -4713,7 +4789,9 @@
    "effect": "+{% All Skill EXP (Passive)",
    "bonus": 2,
    "category": "Event",
-   "order": 18
+   "order": 18,
+   "dropChance": 0.015151515151515152,
+   "dropSource": "Spring Baggie"
   },
   {
    "item": "CardsY18",
@@ -4723,7 +4801,9 @@
    "effect": "+{ Star Talent Pts (Passive)",
    "bonus": 4,
    "category": "Event",
-   "order": 19
+   "order": 19,
+   "dropChance": 0.08080808080808081,
+   "dropSource": "Halloween Treat"
   },
   {
    "item": "CardsY19",
@@ -4733,7 +4813,9 @@
    "effect": "+{% Drop Rate (Passive)",
    "bonus": 2,
    "category": "Event",
-   "order": 20
+   "order": 20,
+   "dropChance": 0.030303030303030304,
+   "dropSource": "Anniversary Box"
   },
   {
    "item": "CardsY20",
@@ -4743,7 +4825,9 @@
    "effect": "+{% Gold Food Effect (Passive)",
    "bonus": 4,
    "category": "Event",
-   "order": 21
+   "order": 21,
+   "dropChance": 0.0707070707070707,
+   "dropSource": "Cropfall Basket"
   },
   {
    "item": "CardsY21",
@@ -4753,7 +4837,9 @@
    "effect": "+{% Catching Away Gains",
    "bonus": 2,
    "category": "Event",
-   "order": 22
+   "order": 22,
+   "dropChance": 0.09090909090909091,
+   "dropSource": "Giftmas Gift"
   },
   {
    "item": "CardsY22",
@@ -4763,7 +4849,9 @@
    "effect": "+{% Drop Rate (Passive)",
    "bonus": 3,
    "category": "Event",
-   "order": 23
+   "order": 23,
+   "dropChance": 0.0297029702970297,
+   "dropSource": "Edible Coin"
   },
   {
    "item": "CardsY23",
@@ -4773,7 +4861,9 @@
    "effect": "+{% Money from Monsters",
    "bonus": 4,
    "category": "Event",
-   "order": 24
+   "order": 24,
+   "dropChance": 0.0594059405940594,
+   "dropSource": "Edible Coin"
   },
   {
    "item": "CardsY24",
@@ -4783,7 +4873,9 @@
    "effect": "+{% Gold Food Effect (Passive)",
    "bonus": 5,
    "category": "Event",
-   "order": 25
+   "order": 25,
+   "dropChance": 0.0707070707070707,
+   "dropSource": "Anniversary Box"
   },
   {
    "item": "CardsY25",
@@ -4793,7 +4885,9 @@
    "effect": "+{% Total Damage (Passive)",
    "bonus": 1,
    "category": "Event",
-   "order": 26
+   "order": 26,
+   "dropChance": 0.10151515151515149,
+   "dropSource": "Halloween Treat"
   },
   {
    "item": "CardsZ0",

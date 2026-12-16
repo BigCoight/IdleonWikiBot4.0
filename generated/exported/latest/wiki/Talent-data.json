@@ -14801,6 +14801,12 @@
        "bonus": 1,
        "least": 1
       }
+     ],
+     "feeds": [
+      {
+       "stat": "Stamp Bonus Multi",
+       "bonus": 1
+      }
      ]
     },
     {

@@ -1531,7 +1531,8 @@
    "system": "Gem Shop",
    "family": "Account",
    "page": "Gem Shop",
-   "text": "2x Lumi/hr"
+   "text": "2x Lumi/hr",
+   "picture": "Alpha Omega Pack.png"
   },
   "Alpine Beanie": {
    "system": "Premium Hats",
@@ -2653,20 +2654,6 @@
    "picture": "Gold Ball Shop 48.png",
    "item": "Arcade Bonus"
   },
-  "Arcade Bonus (Construction EXP)": {
-   "system": "Arcade",
-   "family": "World 2",
-   "page": "Arcade",
-   "text": "+{% Prisma Bonuses",
-   "curve": {
-    "kind": "decay",
-    "x1": 10,
-    "x2": 100
-   },
-   "growth": "Diminishing",
-   "picture": "Gold Ball Shop 55.png",
-   "item": "Arcade Bonus"
-  },
   "Arcade Bonus (Cooking Speed)": {
    "system": "Arcade",
    "family": "World 2",
@@ -3022,6 +3009,7 @@
     "x2": 100
    },
    "growth": "Diminishing",
+   "picture": "Gold Ball Shop 76.png",
    "item": "Arcade Bonus"
   },
   "Arcade Bonus (Mining EXP, Bonus 3)": {
@@ -3049,6 +3037,7 @@
     "x2": 100
    },
    "growth": "Diminishing",
+   "picture": "Gold Ball Shop 75.png",
    "item": "Arcade Bonus"
   },
   "Arcade Bonus (Monument AFK Gain)": {
@@ -3118,6 +3107,20 @@
    },
    "growth": "Diminishing",
    "picture": "Gold Ball Shop 6.png",
+   "item": "Arcade Bonus"
+  },
+  "Arcade Bonus (Prisma Multi)": {
+   "system": "Arcade",
+   "family": "World 2",
+   "page": "Arcade",
+   "text": "+{% Prisma Bonuses",
+   "curve": {
+    "kind": "decay",
+    "x1": 10,
+    "x2": 100
+   },
+   "growth": "Diminishing",
+   "picture": "Gold Ball Shop 55.png",
    "item": "Arcade Bonus"
   },
   "Arcade Bonus (Refinery Cycle Time)": {
@@ -9249,6 +9252,18 @@
    "growth": "Diminishing",
    "picture": "Bucklered Up.png"
   },
+  "Bud Courier": {
+   "system": "Exotic Market",
+   "family": "World 6",
+   "page": "Farming",
+   "text": "+{% chance for 2x Snail Mail @ (Not Farming Related)",
+   "curve": {
+    "kind": "decay",
+    "x1": 35,
+    "x2": 1000
+   },
+   "growth": "Diminishing"
+  },
   "Buff Boi Talent": {
    "system": "Alchemy Bubbles",
    "family": "World 2",
@@ -9705,9 +9720,9 @@
    "item": "Butterfly Pendant"
   },
   "Buttery Celestium Croissants": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your Research EXP Gain by +{%",
    "curve": {
     "kind": "add",
@@ -10656,9 +10671,9 @@
    "text": "+3% Research EXP multiplier for each Celestial Skull past 39"
   },
   "Celestium Breakfast Buffet": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts currency gain for DB, WW, and AC Masterclasses by }x",
    "curve": {
     "kind": "add",
@@ -15891,13 +15906,15 @@
    "family": "World 3",
    "page": "Hat Rack",
    "text": "+{% Extra Mining Eff",
-   "fixed": 400.0
+   "fixed": 400.0,
+   "picture": "Diggy Diggy Hat.png"
   },
   "Diggy Diggy Hat (Hat Rack) (Stats)": {
    "system": "Hat Rack",
    "family": "World 3",
    "page": "Hat Rack",
    "text": "+5 STR",
+   "picture": "Diggy Diggy Hat.png",
    "item": "Diggy Diggy Hat (Hat Rack)"
   },
   "Diggy Diggy Hat (Stats)": {
@@ -19323,9 +19340,9 @@
    "growth": "Linear"
   },
   "Evermere Pasta Buffet with Garlic Bread": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Hour Lumi Gains in the Menagerie by }x",
    "curve": {
     "kind": "add",
@@ -19742,9 +19759,9 @@
    "picture": "HoleFountainUpg0 10.png"
   },
   "Extra-Rare Vampirium Steak Platter": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Cooking Mastery EXP Gain in Cooking by }x",
    "curve": {
     "kind": "add",
@@ -19784,9 +19801,9 @@
    "text": "+20% Farming EXP"
   },
   "Faberge Eggwhites": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Multiplies your Mining EXP Gain by }x",
    "curve": {
     "kind": "add",
@@ -19795,9 +19812,9 @@
    "growth": "Linear"
   },
   "Faberge Omelet with Hash Greys": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Ninja Stealth in Sneaking by }x",
    "curve": {
     "kind": "add",
@@ -20930,9 +20947,9 @@
    "item": "Flexo Bendo"
   },
   "Flintil Brisket with Gravy": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Multiplies your Bit Gain in Gaming by }x",
    "curve": {
     "kind": "add",
@@ -22163,6 +22180,13 @@
    "text": "+{% Research AFK Gains rate",
    "item": "Gambit Bonus"
   },
+  "Gambit Bonus (Snail Mail Gain)": {
+   "system": "Gambit",
+   "family": "World 5",
+   "page": "The Caverns",
+   "text": "2而 extra Snail Mail every day",
+   "item": "Gambit Bonus"
+  },
   "Gambit Bonus (Spelunking EXP)": {
    "system": "Gambit",
    "family": "World 5",
@@ -22325,9 +22349,9 @@
    "picture": "Garb Of Un'agi'ng Quality.png"
   },
   "Garf-Style Evermere Lasagna": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts all Essence Gain in Summoning by }x",
    "curve": {
     "kind": "add",
@@ -22421,9 +22445,9 @@
    "growth": "Linear"
   },
   "Gemerald Gummies": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your total Mining Efficiency by }x",
    "curve": {
     "kind": "add",
@@ -23225,9 +23249,9 @@
    "text": "+15 WIS, +34 Worship Power"
   },
   "Glausse Cookie Clusters": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your total Mining Efficiency by }x",
    "curve": {
     "kind": "add",
@@ -23249,9 +23273,9 @@
    "growth": "Linear"
   },
   "Glausse Pancakes with Maple Syrup": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Sushi Bucks Gain in Research by }x",
    "curve": {
     "kind": "add",
@@ -25547,13 +25571,15 @@
    "family": "World 4",
    "page": "Cape Vine",
    "text": "+{% Mining XP Multi",
-   "fixed": 300.0
+   "fixed": 300.0,
+   "picture": "Haven Pickaxe.png"
   },
   "Haven Pickaxe (Cape Vine) (Stats)": {
    "system": "Cape Vine",
    "family": "World 4",
    "page": "Cape Vine",
    "text": "+10 Weapon Power",
+   "picture": "Haven Pickaxe.png",
    "item": "Haven Pickaxe (Cape Vine)"
   },
   "Haven Pickaxe (Stats)": {
@@ -26646,7 +26672,8 @@
    "system": "Gem Shop",
    "family": "Account",
    "page": "Gem Shop",
-   "text": "3x Lumi/hr"
+   "text": "3x Lumi/hr",
+   "picture": "Imperial Power Pack.png"
   },
   "Improvement Stackin'": {
    "system": "The Caverns",
@@ -29803,9 +29830,9 @@
    "text": "+30 Max LV for Cooking Meals! @ +1 Super Talent PTS! @ +2 Gallery Slots!"
   },
   "Lunarite Cheese Chunks": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your total Mining Efficiency by }x",
    "curve": {
     "kind": "add",
@@ -29827,9 +29854,9 @@
    "growth": "Linear"
   },
   "Lunarite Pizza with Extra Zs": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your total Spelunking POW by }x",
    "curve": {
     "kind": "add",
@@ -32531,6 +32558,14 @@
    "fixed": 125.0,
    "item": "Meritocracy"
   },
+  "Meritocracy (Snail Mail Gain)": {
+   "system": "Meritocracy",
+   "family": "World 7",
+   "page": "Meritocracy",
+   "text": "Multiplies your chance to get Double Snail Mail each day by }x",
+   "fixed": 150.0,
+   "item": "Meritocracy"
+  },
   "Meritocracy (Tachyon Gain)": {
    "system": "Meritocracy",
    "family": "World 7",
@@ -33090,9 +33125,9 @@
    "text": "+3 STR, +3 AGI, +3 LUK, +5 Weapon Power"
   },
   "Molt Melt with Grilled Onions": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Orion, Poppy, and Bubba currency gains by }x",
    "curve": {
     "kind": "add",
@@ -33101,9 +33136,9 @@
    "growth": "Linear"
   },
   "Molt Nuggets": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Multiplies your Mining EXP Gain by }x",
    "curve": {
     "kind": "add",
@@ -35939,7 +35974,8 @@
    "system": "Gem Shop",
    "family": "Account",
    "page": "Gem Shop",
-   "text": "3x Lumi/hr, +4 Black Stars, +1 Research Grid Shape and +1 World Class Gallery Slot"
+   "text": "3x Lumi/hr, +4 Black Stars, +1 Research Grid Shape and +1 World Class Gallery Slot",
+   "picture": "Pack of Magnificence.png"
   },
   "Packed Harp": {
    "system": "The Caverns",
@@ -36338,6 +36374,18 @@
     "base": 1
    },
    "picture": "Royal Armory Upgrade 59.png"
+  },
+  "Pastel Yellow": {
+   "system": "Gaming Palette",
+   "family": "World 5",
+   "page": "Gaming",
+   "text": "+{% chance for Double Snail Mail",
+   "curve": {
+    "kind": "decay",
+    "x1": 100,
+    "x2": 25
+   },
+   "growth": "Diminishing"
   },
   "Pastpresent Brood": {
    "system": "Breeding Upgrades",
@@ -39040,9 +39088,9 @@
    "text": "+13 Weapon Power"
   },
   "Quartz Crackers": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your total Mining Efficiency by }x",
    "curve": {
     "kind": "add",
@@ -39937,7 +39985,7 @@
   },
   "Resource Fund (Damage, + Base Damage)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{ Base Damage",
    "readsSave": true,
@@ -39945,7 +39993,7 @@
   },
   "Resource Fund (Damage, +% Total Damage)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{% Total Damage",
    "readsSave": true,
@@ -39953,7 +40001,7 @@
   },
   "Resource Fund Mining (Forge Capacity)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{ Forge Capacity",
    "readsSave": true,
@@ -39961,7 +40009,7 @@
   },
   "Resource Fund Mining (Forge Speed)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{% Forge Speed",
    "readsSave": true,
@@ -39969,7 +40017,7 @@
   },
   "Resource Fund Mining (Mining AFK Gains)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{% Mining AFK Gains Rate",
    "readsSave": true,
@@ -39977,7 +40025,7 @@
   },
   "Resource Fund Mining (Mining Efficiency, + Base Mining Efficiency)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{ Base Mining Efficiency",
    "readsSave": true,
@@ -39985,7 +40033,7 @@
   },
   "Resource Fund Mining (Mining Efficiency, +% Mining Efficiency)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{% Mining Efficiency",
    "readsSave": true,
@@ -39993,7 +40041,7 @@
   },
   "Resource Fund Mining (Mining Efficiency, +x Mining Efficiency)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+}x Mining Efficiency",
    "readsSave": true,
@@ -40001,7 +40049,7 @@
   },
   "Resource Fund Mining (Mining EXP)": {
    "system": "Resource Fund",
-   "family": "World 2",
+   "family": "World 1",
    "page": "Resource Fund",
    "text": "+{% Mining EXP Gain",
    "readsSave": true,
@@ -45720,9 +45768,9 @@
    "picture": "Smoke Devil Idle.gif"
   },
   "Smoked Flintil Rib Platter": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Increases your Equinox Bar Fill Rate in World 3 by +{%",
    "curve": {
     "kind": "add",
@@ -46435,9 +46483,9 @@
    "text": "{% chance to find a random coin when upgrading, each one multiplying Meat Slice production. Better coins are rarer..."
   },
   "Sparkie Bites": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Multiplies your Mining EXP Gain by }x",
    "curve": {
     "kind": "add",
@@ -46459,9 +46507,9 @@
    "growth": "Linear"
   },
   "Sparkie Roast with Gravy": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts your Artifact Find Chance in Sailing by }x",
    "curve": {
     "kind": "add",
@@ -52720,9 +52768,9 @@
    "picture": "Triple Jab.png"
   },
   "Triple Layer Bauble Cake": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Jelly Operator Bloodcell gain in Research by }x",
    "curve": {
     "kind": "add",
@@ -53702,9 +53750,9 @@
    "growth": "Linear"
   },
   "Vampirium Prime Rib with Blood Sauce on the Side": {
-   "system": "Ore Munch",
+   "system": "Ore Muncher",
    "family": "World 7",
-   "page": "Ore Munch",
+   "page": "Ore Muncher",
    "text": "Boosts Minehead Currency Gain in Research by }x",
    "curve": {
     "kind": "add",
@@ -62911,18 +62959,11 @@
     "Bonus Ballot (Build Speed)",
     "Sawsaw Salala",
     "Sheepie",
-    "Warriors Rule",
-    "Pinnacle of Prisma",
-    "Arcade Bonus (Construction EXP)",
-    "Tobo Tamago",
-    "Bowling Pin",
-    "Violet",
-    "Prisma Petal",
-    "Wowa Woowa",
-    "Rift Hivemind"
+    "Warriors Rule"
    ],
    "includes": [
-    "Build Speed"
+    "Build Speed",
+    "Prisma Multi"
    ],
    "stacks": [
     "%1",
@@ -62934,15 +62975,7 @@
     "%1",
     "%1",
     "gate",
-    "floor",
-    "cap",
-    "cap",
-    "cap",
-    "cap",
-    "cap",
-    "cap",
-    "cap",
-    "cap"
+    "floor"
    ],
    "percent": [
     "Call Me Bob",
@@ -63886,16 +63919,6 @@
     "Evolution Megaboost",
     "Evolution Superboost",
     "Evolution Ultraboost",
-    "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
-    "Overgrowth Boost",
-    "Overgrowth Megaboost",
-    "Overgrowth Superboost",
-    "Farmtastic Boost",
-    "Farmtastic Megaboost",
-    "Farmtastic Superboost",
     "Mantaray",
     "Better Button"
    ],
@@ -63936,16 +63959,6 @@
     "%",
     "%",
     "%",
-    "+",
-    "+",
-    "+",
-    "+",
-    "+",
-    "+",
-    "+",
-    "+",
-    "+",
-    "+",
     "%",
     "%"
    ],
@@ -63998,19 +64011,8 @@
     "Product Doubler",
     "Double Petal I",
     "Double Petal Ii",
-    "Evolution Megaboost",
-    "Evolution Superboost",
-    "Evolution Ultraboost",
     "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
-    "Overgrowth Boost",
-    "Overgrowth Megaboost",
-    "Overgrowth Superboost",
-    "Farmtastic Boost",
-    "Farmtastic Megaboost",
-    "Farmtastic Superboost"
+    "Production Superboost"
    ],
    "includes": [],
    "stacks": [
@@ -64023,17 +64025,6 @@
     "floor",
     "floor",
     "floor",
-    "%",
-    "%",
-    "%",
-    "%3",
-    "%3",
-    "%3",
-    "%3",
-    "%3",
-    "%3",
-    "%3",
-    "%3",
     "%3",
     "%3"
    ],
@@ -64043,19 +64034,8 @@
     "Stalk Value Iii",
     "Production Boost",
     "Bonus Ballot (Crop Evolution)",
-    "Evolution Megaboost",
-    "Evolution Superboost",
-    "Evolution Ultraboost",
     "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
-    "Overgrowth Boost",
-    "Overgrowth Megaboost",
-    "Overgrowth Superboost",
-    "Farmtastic Boost",
-    "Farmtastic Megaboost",
-    "Farmtastic Superboost"
+    "Production Superboost"
    ]
   },
   "Crystal Spawn Chance": {
@@ -68174,6 +68154,34 @@
     "Equinox Cloud (Equinox Fill Rate, 74)"
    ]
   },
+  "Exalted Stamp Multi": {
+   "rule": "Windwalker.StampDoubler",
+   "bonuses": [
+    "Aluminium - Stamp Supercharger",
+    "Jellypick",
+    "Abomination Slayer XVII",
+    "Emperor Set",
+    "Extra Exaltedness",
+    "Honey Yellow",
+    "Exalted Eldou",
+    "Wowa Woowa",
+    "Tobo Sardine",
+    "Fancy Facet"
+   ],
+   "includes": [],
+   "stacks": [
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+",
+    "+"
+   ]
+  },
   "Extra Bar Chance": {
    "rule": "ForgeEtcDetails.BarsMade",
    "bonuses": [
@@ -68248,16 +68256,6 @@
     "Shiny Purp Mushroom",
     "Merit Shop (Overgrowth Chance)",
     "Agricultural 'preciation",
-    "Evolution Megaboost",
-    "Evolution Superboost",
-    "Evolution Ultraboost",
-    "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
-    "Overgrowth Boost",
-    "Overgrowth Megaboost",
-    "Overgrowth Superboost",
     "Farmtastic Boost",
     "Farmtastic Megaboost",
     "Farmtastic Superboost"
@@ -68293,16 +68291,6 @@
     "%3",
     "%3",
     "%",
-    "%",
-    "%",
-    "%",
-    "%4",
-    "%4",
-    "%4",
-    "%4",
-    "%4",
-    "%4",
-    "%4",
     "%4",
     "%4",
     "%4"
@@ -68333,16 +68321,6 @@
     "Shiny Bloodbone",
     "Shiny Purp Mushroom",
     "Agricultural 'preciation",
-    "Evolution Megaboost",
-    "Evolution Superboost",
-    "Evolution Ultraboost",
-    "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
-    "Overgrowth Boost",
-    "Overgrowth Megaboost",
-    "Overgrowth Superboost",
     "Farmtastic Boost",
     "Farmtastic Megaboost",
     "Farmtastic Superboost"
@@ -70282,9 +70260,6 @@
     "Gold Scroll",
     "Jade Coin Magnetism",
     "Slab Sovereignty",
-    "Essence Confetti",
-    "Slabby Spelunking",
-    "Slabby Research",
     "Meritocracy (Jade Coins, 23)",
     "+1 Slab",
     "Super Slab"
@@ -70332,9 +70307,6 @@
     "%",
     "gate",
     "%",
-    "gate",
-    "gate",
-    "gate",
     "%",
     "%",
     "%"
@@ -70374,9 +70346,6 @@
     "Gold Scroll",
     "Jade Coin Magnetism",
     "Slab Sovereignty",
-    "Essence Confetti",
-    "Slabby Spelunking",
-    "Slabby Research",
     "Meritocracy (Jade Coins, 23)",
     "+1 Slab",
     "Super Slab"
@@ -74671,19 +74640,9 @@
     "Big Time Land Owner",
     "Evergrow I",
     "Evergrow Ii",
-    "Evolution Megaboost",
-    "Evolution Superboost",
-    "Evolution Ultraboost",
-    "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
     "Overgrowth Boost",
     "Overgrowth Megaboost",
-    "Overgrowth Superboost",
-    "Farmtastic Boost",
-    "Farmtastic Megaboost",
-    "Farmtastic Superboost"
+    "Overgrowth Superboost"
    ],
    "includes": [],
    "stacks": [
@@ -74694,16 +74653,6 @@
     "%",
     "%",
     "%",
-    "%",
-    "%",
-    "%",
-    "%1",
-    "%1",
-    "%1",
-    "%1",
-    "%1",
-    "%1",
-    "%1",
     "%1",
     "%1",
     "%1"
@@ -74714,19 +74663,9 @@
     "Big Time Land Owner",
     "Evergrow I",
     "Evergrow Ii",
-    "Evolution Megaboost",
-    "Evolution Superboost",
-    "Evolution Ultraboost",
-    "Production Megaboost",
-    "Production Superboost",
-    "Soil Exp Megaboost",
-    "Soil Exp Superboost",
     "Overgrowth Boost",
     "Overgrowth Megaboost",
-    "Overgrowth Superboost",
-    "Farmtastic Boost",
-    "Farmtastic Megaboost",
-    "Farmtastic Superboost"
+    "Overgrowth Superboost"
    ]
   },
   "Parchment Drop Rate": {
@@ -75035,6 +74974,30 @@
     }
    ]
   },
+  "Prisma Multi": {
+   "rule": "ArcaneType.PrismaBonusMult",
+   "bonuses": [
+    "Pinnacle of Prisma",
+    "Arcade Bonus (Prisma Multi)",
+    "Tobo Tamago",
+    "Bowling Pin",
+    "Violet",
+    "Prisma Petal",
+    "Wowa Woowa",
+    "Rift Hivemind"
+   ],
+   "includes": [],
+   "stacks": [
+    "cap",
+    "cap",
+    "cap",
+    "cap",
+    "cap",
+    "cap",
+    "cap",
+    "cap"
+   ]
+  },
   "Refinery Cycle Time": {
    "rule": "Refinery.CycleInitialTime",
    "bonuses": [
@@ -75197,11 +75160,8 @@
     "Golden Ticket",
     "Janky Jewel",
     "Menagerie Boost 4",
-    "Jade Coin Magnetism",
-    "Slab Sovereignty",
-    "Essence Confetti",
-    "Slabby Spelunking",
     "Slabby Research",
+    "Slab Sovereignty",
     "Meritocracy (Jade Coins, 23)",
     "+1 Slab",
     "Super Slab",
@@ -75256,9 +75216,6 @@
     "%",
     "gate",
     "%",
-    "gate",
-    "gate",
-    "gate",
     "%",
     "%",
     "%",
@@ -75303,11 +75260,8 @@
     "Golden Ticket",
     "Janky Jewel",
     "Menagerie Boost 4",
-    "Jade Coin Magnetism",
-    "Slab Sovereignty",
-    "Essence Confetti",
-    "Slabby Spelunking",
     "Slabby Research",
+    "Slab Sovereignty",
     "Meritocracy (Jade Coins, 23)",
     "+1 Slab",
     "Super Slab",
@@ -77854,6 +77808,25 @@
     "Blacksmith Box (Bonus 1)"
    ]
   },
+  "Snail Mail Gain": {
+   "rule": "Screen.SnailMailDaily",
+   "bonuses": [
+    "Meritocracy (Snail Mail Gain)",
+    "Gambit Bonus (Snail Mail Gain)",
+    "Pastel Yellow",
+    "Bud Courier"
+   ],
+   "includes": [],
+   "stacks": [
+    "%",
+    "cap",
+    "cap",
+    "cap"
+   ],
+   "percent": [
+    "Meritocracy (Snail Mail Gain)"
+   ]
+  },
   "Sneaking EXP": {
    "rule": "Ninja.xp",
    "bonuses": [
@@ -77888,8 +77861,7 @@
     "Gold Scroll"
    ],
    "includes": [
-    "Skill EXP Multiplier",
-    "Stealth"
+    "Skill EXP Multiplier"
    ],
    "stacks": [
     "%",
@@ -78460,11 +78432,8 @@
     "The Sturdy Mallet",
     "The Risque Flail",
     "The Unaffiliated Warhammer",
-    "Jade Coin Magnetism",
-    "Slab Sovereignty",
-    "Essence Confetti",
     "Slabby Spelunking",
-    "Slabby Research",
+    "Slab Sovereignty",
     "Mantaray",
     "Better Button",
     "Meritocracy (Jade Coins, 23)",
@@ -78508,9 +78477,6 @@
     "%4",
     "gate",
     "%",
-    "gate",
-    "gate",
-    "gate",
     "%",
     "%",
     "%",
@@ -78541,11 +78507,8 @@
     "The Sturdy Mallet",
     "The Risque Flail",
     "The Unaffiliated Warhammer",
-    "Jade Coin Magnetism",
-    "Slab Sovereignty",
-    "Essence Confetti",
     "Slabby Spelunking",
-    "Slabby Research",
+    "Slab Sovereignty",
     "Mantaray",
     "Better Button",
     "Meritocracy (Jade Coins, 23)",
@@ -78579,6 +78542,28 @@
     "Sippy Seaweed",
     "The Fear Within (Bonus 3)",
     "Pit O' Pages (Bonus 2)"
+   ]
+  },
+  "Stamp Bonus Multi": {
+   "rule": "StampBonusOfTypeX.StampBonusOfTypeX",
+   "bonuses": [
+    "Toilet Paper Postage",
+    "Certified Stamp Book",
+    "Stamp Bonanza",
+    "Liqorice Rolle"
+   ],
+   "includes": [
+    "Exalted Stamp Multi"
+   ],
+   "stacks": [
+    "floor",
+    "gate",
+    "%",
+    "%"
+   ],
+   "percent": [
+    "Stamp Bonanza",
+    "Liqorice Rolle"
    ]
   },
   "Stealth": {
@@ -78795,11 +78780,8 @@
     "Chucklemire Lore Bonus",
     "Teal Knowledge",
     "Teal Tirade",
-    "Jade Coin Magnetism",
-    "Slab Sovereignty",
     "Essence Confetti",
-    "Slabby Spelunking",
-    "Slabby Research",
+    "Slab Sovereignty",
     "Meritocracy (Jade Coins, 23)",
     "+1 Slab",
     "Super Slab"
@@ -78860,9 +78842,6 @@
     "x",
     "gate",
     "%",
-    "gate",
-    "gate",
-    "gate",
     "%",
     "%",
     "%"
@@ -78918,11 +78897,8 @@
     "Cyan Summoning",
     "Teal Knowledge",
     "Teal Tirade",
-    "Jade Coin Magnetism",
-    "Slab Sovereignty",
     "Essence Confetti",
-    "Slabby Spelunking",
-    "Slabby Research",
+    "Slab Sovereignty",
     "Meritocracy (Jade Coins, 23)",
     "+1 Slab",
     "Super Slab"

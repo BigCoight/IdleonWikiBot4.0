@@ -1,0 +1,23 @@
+[
+  {
+    "kills": {
+      "fact": "celestial_skull_rules",
+      "rule": "Celestial_KillsREQ",
+      "arguments": [0, 0],
+      "bound": {}
+    },
+    "crystalSkulls": {
+      "fact": "celestial_skull_rules",
+      "rule": "Celestial_SkullsReq",
+      "arguments": [0, 0],
+      "bound": {}
+    },
+    "dropOdds": {
+      "fact": "celestial_skull_rules",
+      "rule": "Celestial_SkullDR",
+      "arguments": [0, 0],
+      "bound": {}
+    },
+    "rolledBy": "Drop_Rarity"
+  }
+]

@@ -4352,6 +4352,26 @@
      ],
      "boostedBy": "{% extra Chapter LVs from Pages",
      "stackCap": 2050000000
+    },
+    "miscDrops": {
+     "Snail Mail": {
+      "share": 0.6,
+      "upgrade": "A Bunch-of-Random-Junk-ly Find",
+      "chance": "0.002 * (1 + shopBonus / 100)",
+      "chanceWords": "0.002 * (1 + A Bunch-of-Random-Junk-ly Find / 100) * 0.6"
+     },
+     "Blinding Lantern": {
+      "share": 0.016,
+      "upgrade": "A Bunch-of-Random-Junk-ly Find",
+      "chance": "0.002 * (1 + shopBonus / 100)",
+      "chanceWords": "0.002 * (1 + A Bunch-of-Random-Junk-ly Find / 100) * 0.016"
+     },
+     "Sigil Syrup": {
+      "share": 0.384,
+      "upgrade": "A Bunch-of-Random-Junk-ly Find",
+      "chance": "0.002 * (1 + shopBonus / 100)",
+      "chanceWords": "0.002 * (1 + A Bunch-of-Random-Junk-ly Find / 100) * 0.384"
+     }
     }
    },
    "rows": [],

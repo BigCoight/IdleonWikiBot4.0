@@ -3910,6 +3910,7 @@
       }
      ],
      "growth": 2.2,
+     "picture": "Mediocre Obols.png",
      "odds": [
       {
        "id": "ObolBronze0",
@@ -3964,6 +3965,7 @@
       }
      ],
      "growth": 2.1,
+     "picture": "Weak Upg Stone.png",
      "odds": [
       {
        "id": "StoneA1b",
@@ -4003,6 +4005,7 @@
       }
      ],
      "growth": 1.37,
+     "picture": "Distilled Water (shop).png",
      "gives": {
       "id": "PureWater",
       "name": "Distilled Water",
@@ -4020,6 +4023,7 @@
       }
      ],
      "growth": 7.5,
+     "picture": "One Measly Gem.png",
      "gives": {
       "id": "PremiumGem",
       "name": "Gem",
@@ -4037,6 +4041,7 @@
       }
      ],
      "growth": 1.3,
+     "picture": "Star Book.png",
      "gives": {
       "id": "TalentBook1",
       "name": "Special Talent Book",
@@ -4054,6 +4059,7 @@
       }
      ],
      "growth": 2.8,
+     "picture": "Exp Balloon.png",
      "gives": {
       "id": "ExpBalloon1",
       "name": "Small Experience Balloon",
@@ -4070,7 +4076,8 @@
        "base": 1
       }
      ],
-     "growth": 2
+     "growth": 2,
+     "picture": "Small Donation.png"
     },
     {
      "index": 7,
@@ -4087,6 +4094,7 @@
       }
      ],
      "growth": 2.5,
+     "picture": "Decent Obols.png",
      "odds": [
       {
        "id": "ObolSilverDamage",
@@ -4190,6 +4198,7 @@
       }
      ],
      "growth": 1.3,
+     "picture": "Talent Point.png",
      "gives": {
       "id": "TalentPoint2",
       "name": "Talent Point Tab 2",
@@ -4211,6 +4220,7 @@
       }
      ],
      "growth": 2.2,
+     "picture": "Grand Obols.png",
      "odds": [
       {
        "id": "ObolSilverDamage",
@@ -4328,7 +4338,8 @@
        "base": 1
       }
      ],
-     "growth": 1.19
+     "growth": 1.19,
+     "picture": "Bargain Tag.png"
     },
     {
      "index": 11,
@@ -4341,6 +4352,7 @@
       }
      ],
      "growth": 1.37,
+     "picture": "Dense Water (shop).png",
      "gives": {
       "id": "PureWater2",
       "name": "Dense Water",
@@ -4358,6 +4370,7 @@
       }
      ],
      "growth": 10.5,
+     "picture": "A Pair of Gems.png",
      "gives": {
       "id": "PremiumGem",
       "name": "Gem",
@@ -4374,7 +4387,8 @@
        "base": 1
       }
      ],
-     "growth": 1
+     "growth": 1,
+     "picture": ""
     },
     {
      "index": 14,
@@ -4386,7 +4400,8 @@
        "base": 10
       }
      ],
-     "growth": 1
+     "growth": 1,
+     "picture": ""
     },
     {
      "index": 15,
@@ -4398,7 +4413,8 @@
        "base": 1
       }
      ],
-     "growth": 1
+     "growth": 1,
+     "picture": ""
     },
     {
      "index": 16,
@@ -4410,7 +4426,8 @@
        "base": 100000
       }
      ],
-     "growth": 3.7
+     "growth": 3.7,
+     "picture": "Luminous Shell.png"
     },
     {
      "index": 17,
@@ -4423,6 +4440,7 @@
       }
      ],
      "growth": 1.27,
+     "picture": "Talent Point 2.png",
      "gives": {
       "id": "TalentPoint3",
       "name": "Talent Point Tab 3",
@@ -4437,6 +4455,7 @@
     "index",
     "name",
     "odds",
+    "picture",
     "text"
    ]
   },

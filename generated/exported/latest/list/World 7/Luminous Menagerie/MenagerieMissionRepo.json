@@ -229,5 +229,12 @@
     "base": 150000,
     "step": 50000,
     "unit": "total Killroy Prime kills"
+  },
+  {
+    "position": 33,
+    "text": "Claim { Celestial Skulls from the Rift",
+    "base": 10,
+    "step": 15,
+    "unit": ""
   }
 ]

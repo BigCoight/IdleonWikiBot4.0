@@ -355,6 +355,10 @@
   "source": "table",
   "folder": "Cards"
  },
+ "CardChanceRepo": {
+  "source": "derived",
+  "folder": "Cards"
+ },
  "CardDropChanceRepo": {
   "source": "derived",
   "folder": "Cards"
@@ -373,6 +377,10 @@
  },
  "CardRepo": {
   "source": "table",
+  "folder": "Cards"
+ },
+ "CardRollRepo": {
+  "source": "code",
   "folder": "Cards"
  },
  "CardSetBonusRepo": {
@@ -641,6 +649,18 @@
  },
  "DailyGiftMiscRewardRepo": {
   "source": "code",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftOddsCapeOwnedRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftOddsHatOwnedRepo": {
+  "source": "derived",
+  "folder": "Account/Daily Gifts"
+ },
+ "DailyGiftOddsNametagOwnedRepo": {
+  "source": "derived",
   "folder": "Account/Daily Gifts"
  },
  "DailyGiftOddsRepo": {
@@ -946,6 +966,30 @@
  "ForgeUpgradeRepo": {
   "source": "derived",
   "folder": "World 1/Forge"
+ },
+ "FountainBarFills": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Fountain"
+ },
+ "FountainBarNeedsRepo": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Fountain"
+ },
+ "FountainBarRepo": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Fountain"
+ },
+ "FountainBarSpeedRepo": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Fountain"
+ },
+ "FountainMarbleCosts": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Fountain"
+ },
+ "FountainMarblePriceRepo": {
+  "source": "derived",
+  "folder": "World 5/The Caverns/Fountain"
  },
  "FountainPriceRepo": {
   "source": "derived",
@@ -1613,27 +1657,51 @@
  },
  "OreMunchCostItemRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Munch"
+  "folder": "World 7/Ore Muncher"
  },
  "OreMunchCostTypeRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Munch"
+  "folder": "World 7/Ore Muncher"
  },
  "OreMunchFoodRepo": {
   "source": "table",
-  "folder": "World 7/Ore Munch"
+  "folder": "World 7/Ore Muncher"
  },
  "OreMunchFoods": {
   "source": "derived",
-  "folder": "World 7/Ore Munch"
+  "folder": "World 7/Ore Muncher"
  },
  "OreMunchPriceRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Munch"
+  "folder": "World 7/Ore Muncher"
  },
  "OreMunchRankRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Munch"
+  "folder": "World 7/Ore Muncher"
+ },
+ "OreMuncherExpCalculatorRepo": {
+  "source": "code",
+  "folder": "World 7/Ore Muncher"
+ },
+ "OreMuncherExpRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Muncher"
+ },
+ "OreMuncherFirstRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Muncher"
+ },
+ "OreMuncherListRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Muncher"
+ },
+ "OreMuncherNameRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Muncher"
+ },
+ "OreMuncherRepo": {
+  "source": "derived",
+  "folder": "World 7/Ore Muncher"
  },
  "OrganicLabelsFacts": {
   "source": "code",
@@ -1785,19 +1853,19 @@
  },
  "ResourceFundBonusLineRepo": {
   "source": "derived",
-  "folder": "World 2/Resource Fund"
+  "folder": "World 1/Resource Fund"
  },
  "ResourceFundCostRepo": {
   "source": "table",
-  "folder": "World 2/Resource Fund"
+  "folder": "World 1/Resource Fund"
  },
  "ResourceFundInvestmentRepo": {
   "source": "table",
-  "folder": "World 2/Resource Fund"
+  "folder": "World 1/Resource Fund"
  },
  "ResourceFundTabsFacts": {
   "source": "code",
-  "folder": "World 2/Resource Fund"
+  "folder": "World 1/Resource Fund"
  },
  "RiftBonus": {
   "source": "derived",
@@ -1993,6 +2061,10 @@
  },
  "SpelunkingHaulRepo": {
   "source": "table",
+  "folder": "World 7/Spelunking"
+ },
+ "SpelunkingMiscDropRepo": {
+  "source": "derived",
   "folder": "World 7/Spelunking"
  },
  "SpelunkingPageReadFacts": {

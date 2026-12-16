@@ -26406,138 +26406,6 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
-                },
-                {
-                    "repository": "AlchemyBubbleRepo",
-                    "key": "High-IQ Cauldron: ALL FOR KILL",
-                    "name": "ALL FOR KILL",
-                    "slot": undefined,
-                    "term": "DNSM.AlchBubbles['AttackAfk']",
-                    "text": "Attack Talents give +{% higher bonuses to Offline Gains than they normally do. So you might as well just AFK forever, bye!",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 1",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "18",
-                    "name": "Two Punch Man",
-                    "slot": 1,
-                    "term": "GetTalentNumber(2, 18)",
-                    "text": "Regular punches do +{% more damage and also hit a 2nd time for }% damage",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 1",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "33",
-                    "name": "Triple Jab",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 33)",
-                    "text": "Punches now hit a 3rd time for {% dmg. The other hits do +}% more Dmg",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 1",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "93",
-                    "name": "Double Strike",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 93)",
-                    "text": "Basic Attacks with Warrior Weapons have a {% chance to hit twice",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 1",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "274",
-                    "name": "Have Another!",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 274)",
-                    "text": "Basic Attacks have a {% chance to fire 1 additional arrow",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 1",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "304",
-                    "name": "Have Another... Again!",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 304)",
-                    "text": "Basic Attacks have a {% chance to fire 1 more arrow. Stacks with 'Have Another!'",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 1",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
                 }
             ],
             "includes": [
@@ -26890,138 +26758,6 @@ export const initStatBonusRepo = () => {
                         "cap"
                     ],
                     "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "AlchemyBubbleRepo",
-                    "key": "High-IQ Cauldron: ALL FOR KILL",
-                    "name": "ALL FOR KILL",
-                    "slot": undefined,
-                    "term": "DNSM.AlchBubbles['AttackAfk']",
-                    "text": "Attack Talents give +{% higher bonuses to Offline Gains than they normally do. So you might as well just AFK forever, bye!",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 4",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "18",
-                    "name": "Two Punch Man",
-                    "slot": 1,
-                    "term": "GetTalentNumber(2, 18)",
-                    "text": "Regular punches do +{% more damage and also hit a 2nd time for }% damage",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 4",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "33",
-                    "name": "Triple Jab",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 33)",
-                    "text": "Punches now hit a 3rd time for {% dmg. The other hits do +}% more Dmg",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 4",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "93",
-                    "name": "Double Strike",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 93)",
-                    "text": "Basic Attacks with Warrior Weapons have a {% chance to hit twice",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 4",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "274",
-                    "name": "Have Another!",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 274)",
-                    "text": "Basic Attacks have a {% chance to fire 1 additional arrow",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 4",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "304",
-                    "name": "Have Another... Again!",
-                    "slot": 0,
-                    "term": "GetTalentNumber(1, 304)",
-                    "text": "Basic Attacks have a {% chance to fire 1 more arrow. Stacks with 'Have Another!'",
-                    "percent": true,
-                    "via": "afkAttackBonses.afkAttackBonses",
-                    "viaArgument": "D, 4",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "afkAttackBonses.afkAttackBonses@2297",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -36029,7 +35765,7 @@ export const initStatBonusRepo = () => {
         }),
         new StatBonusBase(45, <StatBonusModel>{
             "id": "ArcaneType.PrismaBonusMult",
-            "name": undefined,
+            "name": "Prisma Multi",
             "grants": [
                 {
                     "repository": "TesseractUpgradeRepo",
@@ -46084,6 +45820,33 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "gate"
+                    ]
+                },
+                {
+                    "term": "save.CauldronInfo[8]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.CauldronInfo[8]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.CauldronInfo[8]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier",
+                        "unclassified"
                     ]
                 },
                 {
@@ -76696,160 +76459,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Megaboost",
-                    "name": "Evolution Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 3, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Superboost",
-                    "name": "Evolution Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 10, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Ultraboost",
-                    "name": "Evolution Ultraboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 15, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Production Megaboost",
-                    "name": "Production Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 8, 0)",
-                    "text": "Increases the amount of crops harvested by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Production Superboost",
-                    "name": "Production Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 17, 0)",
-                    "text": "Increases the amount of crops harvested by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Megaboost",
-                    "name": "Soil Exp Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 6, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Superboost",
-                    "name": "Soil Exp Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 13, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
                     "key": "Overgrowth Boost",
                     "name": "Overgrowth Boost",
                     "slot": undefined,
@@ -76899,72 +76508,6 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "FarmingStuffs('LankRankUpgBonus', 18, 0)",
                     "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Boost",
-                    "name": "Farmtastic Boost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 5, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Megaboost",
-                    "name": "Farmtastic Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 12, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.NextOGchance@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Superboost",
-                    "name": "Farmtastic Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 16, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
                     "percent": true,
                     "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
                     "viaArgument": "",
@@ -78682,226 +78225,6 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Production Megaboost",
-                    "name": "Production Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 8, 0)",
-                    "text": "Increases the amount of crops harvested by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Production Superboost",
-                    "name": "Production Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 17, 0)",
-                    "text": "Increases the amount of crops harvested by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Megaboost",
-                    "name": "Soil Exp Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 6, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Superboost",
-                    "name": "Soil Exp Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 13, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Boost",
-                    "name": "Overgrowth Boost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 7, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Megaboost",
-                    "name": "Overgrowth Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 11, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Superboost",
-                    "name": "Overgrowth Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 18, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Boost",
-                    "name": "Farmtastic Boost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 5, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Megaboost",
-                    "name": "Farmtastic Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 12, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Superboost",
-                    "name": "Farmtastic Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 16, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": false,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "added"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
                     "repository": "CompanionRepo",
                     "key": "w7b7",
                     "name": "Mantaray",
@@ -79215,72 +78538,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Megaboost",
-                    "name": "Evolution Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 3, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Superboost",
-                    "name": "Evolution Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 10, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Ultraboost",
-                    "name": "Evolution Ultraboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 15, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
                     "key": "Production Megaboost",
                     "name": "Production Megaboost",
                     "slot": undefined,
@@ -79308,182 +78565,6 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "FarmingStuffs('LankRankUpgBonus', 17, 0)",
                     "text": "Increases the amount of crops harvested by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Megaboost",
-                    "name": "Soil Exp Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 6, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Superboost",
-                    "name": "Soil Exp Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 13, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Boost",
-                    "name": "Overgrowth Boost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 7, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Megaboost",
-                    "name": "Overgrowth Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 11, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Superboost",
-                    "name": "Overgrowth Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 18, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Boost",
-                    "name": "Farmtastic Boost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 5, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Megaboost",
-                    "name": "Farmtastic Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 12, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.CropsBonusValue@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Farmtastic Superboost",
-                    "name": "Farmtastic Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 16, 0)",
-                    "text": "Increases Farming Skill EXP gained by +{%",
                     "percent": true,
                     "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
                     "viaArgument": "",
@@ -80345,226 +79426,6 @@ export const initStatBonusRepo = () => {
                         "percent"
                     ],
                     "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Megaboost",
-                    "name": "Evolution Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 3, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Superboost",
-                    "name": "Evolution Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 10, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Evolution Ultraboost",
-                    "name": "Evolution Ultraboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 15, 0)",
-                    "text": "Increases next crop chance by +{% multiplicatively!",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Production Megaboost",
-                    "name": "Production Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 8, 0)",
-                    "text": "Increases the amount of crops harvested by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Production Superboost",
-                    "name": "Production Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 17, 0)",
-                    "text": "Increases the amount of crops harvested by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Megaboost",
-                    "name": "Soil Exp Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 6, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Soil Exp Superboost",
-                    "name": "Soil Exp Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 13, 0)",
-                    "text": "All plots of land gain +{% more Rank EXP",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Boost",
-                    "name": "Overgrowth Boost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 7, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Megaboost",
-                    "name": "Overgrowth Megaboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 11, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "FarmingLandRankUpgradeRepo",
-                    "key": "Overgrowth Superboost",
-                    "name": "Overgrowth Superboost",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('LankRankUpgBonus', 18, 0)",
-                    "text": "Increases chance for Overgrowth by +{%",
-                    "percent": true,
-                    "via": "FarmingStuffs.LandRankUpgBonusTOTAL",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "FarmingStuffs.FarmingEXP@FarmingStuffs.LandRankUpgBonusTOTAL",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -97958,13 +96819,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.PixelHelperActor[27]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
                     "term": "save.BundlesReceived['ban_j']",
                     "reason": "save read",
                     "stacks": [
@@ -98321,6 +97175,20 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added"
                     ]
+                },
+                {
+                    "term": "save.Research[7, 13]",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate"
+                    ]
+                },
+                {
+                    "term": "save.Research[7, 13]",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate"
+                    ]
                 }
             ],
             "places": [],
@@ -98580,6 +97448,20 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added"
                     ]
+                },
+                {
+                    "term": "save.Research[7, 13]",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate"
+                    ]
+                },
+                {
+                    "term": "save.Research[7, 13]",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate"
+                    ]
                 }
             ],
             "places": [],
@@ -98707,13 +97589,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "gate"
-                    ]
-                },
-                {
-                    "term": "save.PixelHelperActor[27]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
                     ]
                 }
             ],
@@ -105007,20 +103882,6 @@ export const initStatBonusRepo = () => {
                         "multiplier group",
                         "unclassified"
                     ]
-                },
-                {
-                    "term": "save.RoyalG[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalMaps",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
                 }
             ],
             "places": [],
@@ -105685,9 +104546,7 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 }
             ],
-            "includes": [
-                "Ninja.Stealth"
-            ],
+            "includes": [],
             "unresolved": [
                 {
                     "term": "save.Ninja",
@@ -105695,20 +104554,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.GetPlayersUsernames",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "DNSM.NjaDN1",
-                    "reason": "no source",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -105729,27 +104574,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -105891,11 +104715,75 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
-            "includes": [
-                "Ninja.Stealth"
-            ],
+            "includes": [],
             "unresolved": [
                 {
                     "term": "save.Ninja",
@@ -105930,6 +104818,14 @@ export const initStatBonusRepo = () => {
                     "term": "save.Ninja",
                     "reason": "save read",
                     "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
                         "floor",
                         "gate",
                         "multiplier",
@@ -105944,27 +104840,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -106614,6 +105489,336 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "SneakingUpgradeRepo",
                     "key": "Funeral Flowers",
                     "name": "Funeral Flowers",
@@ -106677,17 +105882,43 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.GetPlayersUsernames",
+                    "term": "save.Ninja",
                     "reason": "save read",
                     "stacks": [
+                        "gate",
                         "unclassified"
                     ]
                 },
                 {
-                    "term": "DNSM.NjaDN1",
-                    "reason": "no source",
+                    "term": "save.Ninja",
+                    "reason": "save read",
                     "stacks": [
-                        "gate"
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
                     ]
                 },
                 {
@@ -106715,27 +105946,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -107033,9 +106243,7 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 }
             ],
-            "includes": [
-                "Ninja.Stealth"
-            ],
+            "includes": [],
             "unresolved": [
                 {
                     "term": "save.Ninja[103]",
@@ -107061,20 +106269,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.GetPlayersUsernames",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "DNSM.NjaDN1",
-                    "reason": "no source",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.Ninja",
                     "reason": "save read",
                     "stacks": [
@@ -107092,27 +106286,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -107938,6 +107111,336 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "JadeEmporiumUpgrade",
                     "key": "Jade Coin Magnetism",
                     "name": "Jade Coin Magnetism",
@@ -107982,19 +107485,19 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "JadeEmporiumUpgrade",
-                    "key": "Essence Confetti",
-                    "name": "Essence Confetti",
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
                     "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 18, 0)",
-                    "text": "Adds a new bonus of +3% All Essence Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
                     "percent": true,
-                    "via": "Sailing.SlabboBonus",
+                    "via": "Ninja.NinjaBonus",
                     "viaArgument": "",
                     "where": "",
                     "target": "",
                     "stacks": [
-                        "gate"
+                        "percent"
                     ],
                     "group": "",
                     "divides": false,
@@ -108004,19 +107507,19 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "name": "Slabby Spelunking",
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
                     "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 25, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
                     "percent": true,
-                    "via": "Sailing.SlabboBonus",
+                    "via": "Ninja.NinjaBonus",
                     "viaArgument": "",
                     "where": "",
                     "target": "",
                     "stacks": [
-                        "gate"
+                        "percent"
                     ],
                     "group": "",
                     "divides": false,
@@ -108026,19 +107529,19 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "name": "Slabby Research",
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
                     "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 34, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Research EXP gain",
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
                     "percent": true,
-                    "via": "Sailing.SlabboBonus",
+                    "via": "Ninja.NinjaBonus",
                     "viaArgument": "",
                     "where": "",
                     "target": "",
                     "stacks": [
-                        "gate"
+                        "percent"
                     ],
                     "group": "",
                     "divides": false,
@@ -108183,9 +107686,71 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.GetPlayersUsernames",
+                    "reason": "save read",
+                    "stacks": [
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "DNSM.NjaDN1",
+                    "reason": "no source",
+                    "stacks": [
+                        "gate"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
                     "term": "save.Cards[1]",
                     "reason": "save read",
                     "stacks": [
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
                         "unclassified"
                     ]
                 },
@@ -108897,11 +108462,340 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
             "includes": [
-                "SkillStats.AllSkillxpMULTI",
-                "Ninja.Stealth"
+                "SkillStats.AllSkillxpMULTI"
             ],
             "unresolved": [
                 {
@@ -108934,6 +108828,14 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
                     "term": "save.GetPlayersUsernames",
                     "reason": "save read",
                     "stacks": [
@@ -108945,6 +108847,52 @@ export const initStatBonusRepo = () => {
                     "reason": "no source",
                     "stacks": [
                         "gate"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.GetPlayersUsernames",
+                    "reason": "save read",
+                    "stacks": [
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "DNSM.NjaDN1",
+                    "reason": "no source",
+                    "stacks": [
+                        "gate"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.Ninja",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate",
+                        "unclassified"
                     ]
                 },
                 {
@@ -108965,27 +108913,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -109193,11 +109120,75 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjGem3",
+                    "name": "Starite",
+                    "slot": undefined,
+                    "term": "Ninja('GemstoneBonus', 3, 0)",
+                    "text": "+}% Gold @ Charm Bonus",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "LegendTalentRepo",
+                    "key": "The Charms got Rizz",
+                    "name": "The Charms got Rizz",
+                    "slot": undefined,
+                    "term": "Thingies('LegendPTS_bonus', 6, 0)",
+                    "text": "All of your Gold Charms in Sneaking give }x higher bonuses",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "SneakingItemRepo",
+                    "key": "NjTr12",
+                    "name": "Gold Scroll",
+                    "slot": undefined,
+                    "term": "Ninja('NinjaBonus', 12, -1)",
+                    "text": "If in Inventory, most charms give }x higher bonus than displayed. Doesn't stack with other Gold Scrolls",
+                    "percent": true,
+                    "via": "Ninja.NinjaBonus",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
                 }
             ],
-            "includes": [
-                "Ninja.Stealth"
-            ],
+            "includes": [],
             "unresolved": [
                 {
                     "term": "save.GetPlayersUsernames",
@@ -109227,17 +109218,11 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.GetPlayersUsernames",
+                    "term": "save.Ninja",
                     "reason": "save read",
                     "stacks": [
+                        "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "DNSM.NjaDN1",
-                    "reason": "no source",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -109246,27 +109231,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -109477,9 +109441,7 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 }
             ],
-            "includes": [
-                "Ninja.Stealth"
-            ],
+            "includes": [],
             "unresolved": [
                 {
                     "term": "save.Ninja[102, 10]",
@@ -109494,20 +109456,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.GetPlayersUsernames",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "DNSM.NjaDN1",
-                    "reason": "no source",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -109528,27 +109476,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -109878,9 +109805,7 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 }
             ],
-            "includes": [
-                "Ninja.Stealth"
-            ],
+            "includes": [],
             "unresolved": [
                 {
                     "term": "save.Ninja[103]",
@@ -109928,20 +109853,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.GetPlayersUsernames",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "DNSM.NjaDN1",
-                    "reason": "no source",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.Ninja",
                     "reason": "save read",
                     "stacks": [
@@ -109959,27 +109870,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "added",
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.Ninja[102, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Ninja",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CustomLists['NinjaInfo', 9]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier group"
                     ]
                 }
             ],
@@ -110576,13 +110466,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.PixelHelperActor[22]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
-                },
-                {
                     "term": "save.CustomLists['PetGenes']",
                     "reason": "save read",
                     "stacks": [
@@ -110674,13 +110557,6 @@ export const initStatBonusRepo = () => {
                         "added",
                         "gate",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.PixelHelperActor[22]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -117101,12 +116977,12 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "JadeEmporiumUpgrade",
-                    "key": "Jade Coin Magnetism",
-                    "name": "Jade Coin Magnetism",
+                    "repository": "GamingSuperbit",
+                    "key": "Adds a new bonus to The Slab: +% Research EXP gain",
+                    "name": "Slabby Research",
                     "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 17, 0)",
-                    "text": "Adds a new bonus of +5% Jade Coin Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
+                    "term": "GamingStatType('SuperBitType', 34, 0)",
+                    "text": "Adds a new bonus to The Slab: +% Research EXP gain",
                     "percent": true,
                     "via": "Sailing.SlabboBonus",
                     "viaArgument": "",
@@ -117136,72 +117012,6 @@ export const initStatBonusRepo = () => {
                     "target": "",
                     "stacks": [
                         "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JadeEmporiumUpgrade",
-                    "key": "Essence Confetti",
-                    "name": "Essence Confetti",
-                    "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 18, 0)",
-                    "text": "Adds a new bonus of +3% All Essence Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "name": "Slabby Spelunking",
-                    "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 25, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "name": "Slabby Research",
-                    "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 34, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
                     ],
                     "group": "",
                     "divides": false,
@@ -117360,20 +117170,6 @@ export const initStatBonusRepo = () => {
                         "added",
                         "multiplier group",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalG[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalMaps",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 }
             ],
@@ -121180,248 +120976,6 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Tremendous Traders",
-                    "name": "Tremendous Traders",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 20, 0)",
-                    "text": "Each Trader Unit now gives $ EXP/hr toward their Outpost's Trading Rank.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostResourceRate@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Great Guards",
-                    "name": "Great Guards",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 21, 0)",
-                    "text": "Each Guard Unit now increases the connection range of their Outpost by +$px",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostResourceRate@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Super Surveyors",
-                    "name": "Super Surveyors",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 22, 0)",
-                    "text": "Each Surveyor Unit now gives $ EXP/hr toward their Outpost's Intel Rank.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostResourceRate@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Mighty Militia",
-                    "name": "Mighty Militia",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 23, 0)",
-                    "text": "Each Militia Unit now clears away $ Monsters/hr in Uncontrolled Maps.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Charismatic Commanders",
-                    "name": "Charismatic Commanders",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 24, 0)",
-                    "text": "Each Commander Unit now gives $ EXP/hr toward their Outpost's Command Rank.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostResourceRate@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Kingsman Knights",
-                    "name": "Kingsman Knights",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 25, 0)",
-                    "text": "Each Knight Unit now gives $ EXP/hr toward their Outpost's Military Rank.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostResourceRate@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Passionate Priests",
-                    "name": "Passionate Priests",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 26, 0)",
-                    "text": "Each Priest Unit now gives $ EXP/hr toward their Outpost's Purity Rank.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostResourceRate@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "231",
-                    "name": "Warbound Politics",
-                    "slot": 0,
-                    "term": "getbonus2(1, 231, -1)",
-                    "text": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "floor"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "OrbletMarketUpgrade",
-                    "key": "FULL CLEAR",
-                    "name": "FULL CLEAR",
-                    "slot": undefined,
-                    "term": "Thingies('OrbletMarketBonus', 3, 0)",
-                    "text": "+{% extra kills for Clearing Mobs in order to build new outposts!",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "RoyalG.XtraClearKillz@70",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "BigFishBonusRepo",
-                    "key": "Advice on Settlement",
-                    "name": "Advice on Settlement",
-                    "slot": undefined,
-                    "term": "Spelunk('BigFishBonuses', 6, 0)",
-                    "text": "Clear mobs build outpost ez. @ +{% extra mob clear for Royal Guardian",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "RoyalG.XtraClearKillz@70",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JellyObstructionRepo",
-                    "key": "2",
-                    "name": "Spine",
-                    "slot": undefined,
-                    "term": "JellyOperation('RoG_BonusQTY', 2, 0)",
-                    "text": "All forms of Clearing Mobs in order to build Outposts on your Royal Guardian is }x higher",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
                 }
             ],
             "includes": [],
@@ -121473,6 +121027,15 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
+                    "term": "save.RoyalG[5]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier group",
+                        "unclassified"
+                    ]
+                },
+                {
                     "term": "save.RoyalMaps",
                     "reason": "save read",
                     "stacks": [
@@ -121482,14 +121045,41 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.RoyalG[1]",
+                    "term": "save.RoyalG[5]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier group",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.RoyalMaps",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier group",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.RoyalMaps",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
                     ]
                 },
                 {
-                    "term": "save.RoyalMaps",
+                    "term": "save.RoyalG[5]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added",
+                        "multiplier group",
+                        "unclassified"
+                    ]
+                },
+                {
+                    "term": "save.RoyalG[1]",
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
@@ -121556,50 +121146,6 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ArmoryUpgradeRepo",
-                    "key": "Wonderful Workers",
-                    "name": "Wonderful Workers",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 19, 0)",
-                    "text": "Each Worker Unit now gives +$% Collection Rate bonus to their outpost, instead of the standard +50% bonus.",
-                    "percent": false,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Tremendous Traders",
-                    "name": "Tremendous Traders",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 20, 0)",
-                    "text": "Each Trader Unit now gives $ EXP/hr toward their Outpost's Trading Rank.",
-                    "percent": false,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
                     "key": "Great Guards",
                     "name": "Great Guards",
                     "slot": undefined,
@@ -121614,204 +121160,6 @@ export const initStatBonusRepo = () => {
                         "multiplier group"
                     ],
                     "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Super Surveyors",
-                    "name": "Super Surveyors",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 22, 0)",
-                    "text": "Each Surveyor Unit now gives $ EXP/hr toward their Outpost's Intel Rank.",
-                    "percent": false,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Mighty Militia",
-                    "name": "Mighty Militia",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 23, 0)",
-                    "text": "Each Militia Unit now clears away $ Monsters/hr in Uncontrolled Maps.",
-                    "percent": true,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Charismatic Commanders",
-                    "name": "Charismatic Commanders",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 24, 0)",
-                    "text": "Each Commander Unit now gives $ EXP/hr toward their Outpost's Command Rank.",
-                    "percent": false,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Kingsman Knights",
-                    "name": "Kingsman Knights",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 25, 0)",
-                    "text": "Each Knight Unit now gives $ EXP/hr toward their Outpost's Military Rank.",
-                    "percent": false,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArmoryUpgradeRepo",
-                    "key": "Passionate Priests",
-                    "name": "Passionate Priests",
-                    "slot": undefined,
-                    "term": "RoyalG('ArmoryUpgBonus', 26, 0)",
-                    "text": "Each Priest Unit now gives $ EXP/hr toward their Outpost's Purity Rank.",
-                    "percent": false,
-                    "via": "RoyalG.UnitSpecEffect",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "multiplier group"
-                    ],
-                    "group": "RoyalG.OutpostRange@RoyalG.UnitSpecEffect",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "TalentRepo",
-                    "key": "231",
-                    "name": "Warbound Politics",
-                    "slot": 0,
-                    "term": "getbonus2(1, 231, -1)",
-                    "text": "All forms of clearing mobs to build outposts, via Militia or Yourself, is {x more effective",
-                    "percent": false,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "floor"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "OrbletMarketUpgrade",
-                    "key": "FULL CLEAR",
-                    "name": "FULL CLEAR",
-                    "slot": undefined,
-                    "term": "Thingies('OrbletMarketBonus', 3, 0)",
-                    "text": "+{% extra kills for Clearing Mobs in order to build new outposts!",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "RoyalG.XtraClearKillz@70",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "BigFishBonusRepo",
-                    "key": "Advice on Settlement",
-                    "name": "Advice on Settlement",
-                    "slot": undefined,
-                    "term": "Spelunk('BigFishBonuses', 6, 0)",
-                    "text": "Clear mobs build outpost ez. @ +{% extra mob clear for Royal Guardian",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "RoyalG.XtraClearKillz@70",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JellyObstructionRepo",
-                    "key": "2",
-                    "name": "Spine",
-                    "slot": undefined,
-                    "term": "JellyOperation('RoG_BonusQTY', 2, 0)",
-                    "text": "All forms of Clearing Mobs in order to build Outposts on your Royal Guardian is }x higher",
-                    "percent": true,
-                    "via": "RoyalG.XtraClearKillz",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent"
-                    ],
-                    "group": "",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -138480,12 +137828,12 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "JadeEmporiumUpgrade",
-                    "key": "Jade Coin Magnetism",
-                    "name": "Jade Coin Magnetism",
+                    "repository": "GamingSuperbit",
+                    "key": "Adds a new bonus to The Slab: +% Total Spelunking POW",
+                    "name": "Slabby Spelunking",
                     "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 17, 0)",
-                    "text": "Adds a new bonus of +5% Jade Coin Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
+                    "term": "GamingStatType('SuperBitType', 25, 0)",
+                    "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
                     "percent": true,
                     "via": "Sailing.SlabboBonus",
                     "viaArgument": "",
@@ -138515,72 +137863,6 @@ export const initStatBonusRepo = () => {
                     "target": "",
                     "stacks": [
                         "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JadeEmporiumUpgrade",
-                    "key": "Essence Confetti",
-                    "name": "Essence Confetti",
-                    "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 18, 0)",
-                    "text": "Adds a new bonus of +3% All Essence Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "name": "Slabby Spelunking",
-                    "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 25, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "name": "Slabby Research",
-                    "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 34, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
                     ],
                     "group": "",
                     "divides": false,
@@ -139314,20 +138596,6 @@ export const initStatBonusRepo = () => {
                         "added",
                         "multiplier group",
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalG[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalMaps",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 }
             ],
@@ -142644,7 +141912,7 @@ export const initStatBonusRepo = () => {
         }),
         new StatBonusBase(559, <StatBonusModel>{
             "id": "StampBonusOfTypeX.StampBonusOfTypeX",
-            "name": undefined,
+            "name": "Stamp Bonus Multi",
             "grants": [
                 {
                     "repository": "TalentRepo",
@@ -142733,229 +142001,11 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
-                },
-                {
-                    "repository": "AtomColliderRepo",
-                    "key": "Aluminium - Stamp Supercharger",
-                    "name": "Aluminium - Stamp Supercharger",
-                    "slot": undefined,
-                    "term": "AtomCollider('AtomBonuses', 12, 0)",
-                    "text": "Stamp Doublers give an extra +{% MORE bonus than the normal +100% they give!",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "SneakingItemRepo",
-                    "key": "NjTrP20",
-                    "name": "Jellypick",
-                    "slot": undefined,
-                    "term": "Ninja('PristineBon', 20, 0)",
-                    "text": "+{% Stamp Doubler Bonus",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "CompassUpgrade",
-                    "key": "Abomination Slayer XVII",
-                    "name": "Abomination Slayer XVII",
-                    "slot": undefined,
-                    "term": "Windwalker('CompassBonus', 76, 0)",
-                    "text": "You have slain the quenchie abomination! @ +{% higher Exalted Stamp bonuses",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "EquipmentSetRepo",
-                    "key": "EMPEROR_SET",
-                    "name": "EMPEROR_SET",
-                    "slot": undefined,
-                    "term": "GetSetBonus('EMPEROR_SET', 'Bonus', 0, 0)",
-                    "text": "Ribbons and Exalted Stamps give }x more multi",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "EventShopUpgradeRepo",
-                    "key": "Extra Exaltedness",
-                    "name": "Extra Exaltedness",
-                    "slot": undefined,
-                    "term": "Summoning('EventShopOwned', 18, 0)",
-                    "text": "Get +1 Exalted Stamp use, and +20% Exalt Bonus.",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 20,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingPalette",
-                    "key": "Honey Yellow",
-                    "name": "Honey Yellow",
-                    "slot": undefined,
-                    "term": "GamingStatType('PaletteBonus', 23, 0)",
-                    "text": "+#% higher Exalted Stamp bonus",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ExoticMarketUpgradeRepo",
-                    "key": "EXALTED ELDOU",
-                    "name": "EXALTED ELDOU",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('ExoticBonusQTY', 49, 0)",
-                    "text": "+{% Exalted Stamp Bonus @ (Not Farming Related)",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "LegendTalentRepo",
-                    "key": "Wowa Woowa",
-                    "name": "Wowa Woowa",
-                    "slot": undefined,
-                    "term": "Thingies('LegendPTS_bonus', 36, 0)",
-                    "text": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "Sushi",
-                    "key": "Tobo Sardine",
-                    "name": "Tobo Sardine",
-                    "slot": undefined,
-                    "term": "SushiStuff('RoG_BonusQTY', 17, 0)",
-                    "text": "All your Exalted Stamps give a 0.01x higher bonus than before",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JellyObstructionRepo",
-                    "key": "50",
-                    "name": "Fancy Facet",
-                    "slot": undefined,
-                    "term": "JellyOperation('RoG_BonusQTY', 50, 0)",
-                    "text": "All your Exalted Stamps give a 0.01x higher bonus than before",
-                    "percent": true,
-                    "via": "Windwalker.StampDoubler",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "StampBonusOfTypeX.StampBonusOfTypeX@Windwalker.StampDoubler",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
                 }
             ],
-            "includes": [],
+            "includes": [
+                "Windwalker.StampDoubler"
+            ],
             "unresolved": [
                 {
                     "term": "save.CustomLists['StampBonusIndex']",
@@ -142997,13 +142047,6 @@ export const initStatBonusRepo = () => {
                     "reason": "no source",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Spelunk[4, 3]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
                     ]
                 }
             ],
@@ -146419,35 +145462,7 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.OptionsListAccount[291]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[292]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[293]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[294]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[295]",
                     "reason": "save read",
                     "stacks": [
                         "multiplier"
@@ -146458,6 +145473,13 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "gate"
+                    ]
+                },
+                {
+                    "term": "save.OptionsListAccount[294]",
+                    "reason": "save read",
+                    "stacks": [
+                        "multiplier"
                     ]
                 }
             ],
@@ -146713,17 +145735,10 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.OptionsListAccount[292]",
+                    "term": "save.OptionsListAccount",
                     "reason": "save read",
                     "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[293]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
+                        "gate"
                     ]
                 },
                 {
@@ -146731,20 +145746,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[295]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -146795,34 +145796,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.OptionsListAccount[291]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[292]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[293]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.OptionsListAccount[294]",
-                    "reason": "save read",
-                    "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[295]",
                     "reason": "save read",
                     "stacks": [
@@ -146834,6 +145807,13 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "gate"
+                    ]
+                },
+                {
+                    "term": "save.OptionsListAccount[294]",
+                    "reason": "save read",
+                    "stacks": [
+                        "multiplier"
                     ]
                 },
                 {
@@ -151256,11 +150236,11 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "JadeEmporiumUpgrade",
-                    "key": "Jade Coin Magnetism",
-                    "name": "Jade Coin Magnetism",
+                    "key": "Essence Confetti",
+                    "name": "Essence Confetti",
                     "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 17, 0)",
-                    "text": "Adds a new bonus of +5% Jade Coin Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
+                    "term": "Ninja('EmporiumBonus', 18, 0)",
+                    "text": "Adds a new bonus of +3% All Essence Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
                     "percent": true,
                     "via": "Sailing.SlabboBonus",
                     "viaArgument": "",
@@ -151290,72 +150270,6 @@ export const initStatBonusRepo = () => {
                     "target": "",
                     "stacks": [
                         "percent"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JadeEmporiumUpgrade",
-                    "key": "Essence Confetti",
-                    "name": "Essence Confetti",
-                    "slot": undefined,
-                    "term": "Ninja('EmporiumBonus', 18, 0)",
-                    "text": "Adds a new bonus of +3% All Essence Gain per 10 items found after 1000 items, as shown at The Slab in World 5.",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "name": "Slabby Spelunking",
-                    "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 25, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Total Spelunking POW",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingSuperbit",
-                    "key": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "name": "Slabby Research",
-                    "slot": undefined,
-                    "term": "GamingStatType('SuperBitType', 34, 0)",
-                    "text": "Adds a new bonus to The Slab: +% Research EXP gain",
-                    "percent": true,
-                    "via": "Sailing.SlabboBonus",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "gate"
                     ],
                     "group": "",
                     "divides": false,
@@ -153449,13 +152363,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.Sushi[4, 2]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "save.CustomLists['Research', 35]",
                     "reason": "save read",
                     "stacks": [
@@ -155415,182 +154322,6 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
-                    "repository": "TesseractUpgradeRepo",
-                    "key": "Pinnacle of Prisma",
-                    "name": "Pinnacle of Prisma",
-                    "slot": undefined,
-                    "term": "ArcaneType('ArcaneUpgBonus', 45, 0)",
-                    "text": "Prisma Bubbles give $x higher bonuses instead of 2.00x",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArcadeBonus",
-                    "key": "Bonus 54",
-                    "name": "Bonus 54",
-                    "slot": undefined,
-                    "term": "ArcadeBonus(54)",
-                    "text": "+{% Prisma Bonuses",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "Sushi",
-                    "key": "Tobo Tamago",
-                    "name": "Tobo Tamago",
-                    "slot": undefined,
-                    "term": "SushiStuff('RoG_BonusQTY', 23, 0)",
-                    "text": "All your Prisma Bubbles give a 0.01x higher bonus than before",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JellyObstructionRepo",
-                    "key": "36",
-                    "name": "Bowling Pin",
-                    "slot": undefined,
-                    "term": "JellyOperation('RoG_BonusQTY', 36, 0)",
-                    "text": "All your Prisma Bubbles give a 0.01x higher bonus than before",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingPalette",
-                    "key": "Violet",
-                    "name": "Violet",
-                    "slot": undefined,
-                    "term": "GamingStatType('PaletteBonus', 28, 0)",
-                    "text": "+#% higher Prisma Bubble bonus",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ExoticMarketUpgradeRepo",
-                    "key": "PRISMA PETAL",
-                    "name": "PRISMA PETAL",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('ExoticBonusQTY', 48, 0)",
-                    "text": "+{% Prisma Bubble Bonus @ (Not Farming Related)",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "LegendTalentRepo",
-                    "key": "Wowa Woowa",
-                    "name": "Wowa Woowa",
-                    "slot": undefined,
-                    "term": "Thingies('LegendPTS_bonus', 36, 0)",
-                    "text": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "CompanionRepo",
-                    "key": "rift4",
-                    "name": "Rift Hivemind",
-                    "slot": undefined,
-                    "term": "Companions(88)",
-                    "text": "{50% Prisma Bubble bonus multi and {5 Prisma Bubbles",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 50,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
                     "repository": "NamedBonusRepo",
                     "key": "CelestialSkulls:670",
                     "name": "Celestial Skulls (Multikill Tier)",
@@ -155619,6 +154350,7 @@ export const initStatBonusRepo = () => {
                 "CookingR.CookingMealBonusMultioo",
                 "PlayerAccTot.PlayerAccTot",
                 "TotalStats.LUK",
+                "ArcaneType.PrismaBonusMult",
                 "DamageDealed.Max"
             ],
             "unresolved": [
@@ -156123,20 +154855,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Cards[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CauldronP2W[4]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 }
             ],
@@ -238439,22 +237157,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.RoyalMaps",
-                    "reason": "save read",
-                    "stacks": [
-                        "added",
-                        "multiplier group",
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalG[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
                     "term": "EtcBonuses('41')",
                     "reason": "no row",
                     "stacks": [
@@ -238494,13 +237196,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalMaps",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 },
                 {
@@ -246875,7 +245570,7 @@ export const initStatBonusRepo = () => {
         }),
         new StatBonusBase(699, <StatBonusModel>{
             "id": "Windwalker.StampDoubler",
-            "name": undefined,
+            "name": "Exalted Stamp Multi",
             "grants": [
                 {
                     "repository": "AtomColliderRepo",
@@ -249246,20 +247941,6 @@ export const initStatBonusRepo = () => {
                         "multiplier group",
                         "unclassified"
                     ]
-                },
-                {
-                    "term": "save.RoyalG[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.RoyalMaps",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
-                    ]
                 }
             ],
             "places": [],
@@ -250248,186 +248929,11 @@ export const initStatBonusRepo = () => {
                     "equipment": "",
                     "into": "",
                     "intoName": ""
-                },
-                {
-                    "repository": "TesseractUpgradeRepo",
-                    "key": "Pinnacle of Prisma",
-                    "name": "Pinnacle of Prisma",
-                    "slot": undefined,
-                    "term": "ArcaneType('ArcaneUpgBonus', 45, 0)",
-                    "text": "Prisma Bubbles give $x higher bonuses instead of 2.00x",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ArcadeBonus",
-                    "key": "Bonus 54",
-                    "name": "Bonus 54",
-                    "slot": undefined,
-                    "term": "ArcadeBonus(54)",
-                    "text": "+{% Prisma Bonuses",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "Sushi",
-                    "key": "Tobo Tamago",
-                    "name": "Tobo Tamago",
-                    "slot": undefined,
-                    "term": "SushiStuff('RoG_BonusQTY', 23, 0)",
-                    "text": "All your Prisma Bubbles give a 0.01x higher bonus than before",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "JellyObstructionRepo",
-                    "key": "36",
-                    "name": "Bowling Pin",
-                    "slot": undefined,
-                    "term": "JellyOperation('RoG_BonusQTY', 36, 0)",
-                    "text": "All your Prisma Bubbles give a 0.01x higher bonus than before",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "GamingPalette",
-                    "key": "Violet",
-                    "name": "Violet",
-                    "slot": undefined,
-                    "term": "GamingStatType('PaletteBonus', 28, 0)",
-                    "text": "+#% higher Prisma Bubble bonus",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ExoticMarketUpgradeRepo",
-                    "key": "PRISMA PETAL",
-                    "name": "PRISMA PETAL",
-                    "slot": undefined,
-                    "term": "FarmingStuffs('ExoticBonusQTY', 48, 0)",
-                    "text": "+{% Prisma Bubble Bonus @ (Not Farming Related)",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "LegendTalentRepo",
-                    "key": "Wowa Woowa",
-                    "name": "Wowa Woowa",
-                    "slot": undefined,
-                    "term": "Thingies('LegendPTS_bonus', 36, 0)",
-                    "text": "The bonus from Prisma Bubbles and Exalted Stamps is +{% higher",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "CompanionRepo",
-                    "key": "rift4",
-                    "name": "Rift Hivemind",
-                    "slot": undefined,
-                    "term": "Companions(88)",
-                    "text": "{50% Prisma Bubble bonus multi and {5 Prisma Bubbles",
-                    "percent": false,
-                    "via": "ArcaneType.PrismaBonusMult",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "cap"
-                    ],
-                    "group": "",
-                    "divides": false,
-                    "scale": 50,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
                 }
             ],
             "includes": [
-                "WorkbenchStuff.PlayerBuildSpd"
+                "WorkbenchStuff.PlayerBuildSpd",
+                "ArcaneType.PrismaBonusMult"
             ],
             "unresolved": [
                 {
@@ -250513,20 +249019,6 @@ export const initStatBonusRepo = () => {
                     "reason": "save read",
                     "stacks": [
                         "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.Cards[1]",
-                    "reason": "save read",
-                    "stacks": [
-                        "unclassified"
-                    ]
-                },
-                {
-                    "term": "save.CauldronP2W[4]",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate"
                     ]
                 }
             ],
@@ -259314,6 +257806,119 @@ export const initStatBonusRepo = () => {
             "targets": []
         }),
         new StatBonusBase(758, <StatBonusModel>{
+            "id": "Screen.SnailMailDaily",
+            "name": "Snail Mail Gain",
+            "grants": [
+                {
+                    "repository": "MeritocracyBonusRepo",
+                    "key": "2",
+                    "name": "2",
+                    "slot": undefined,
+                    "term": "Summoning2('MeritocBonusz', 2, 0)",
+                    "text": "Multiplies your chance to get Double Snail Mail each day by }x",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "GambitBonusRepo",
+                    "key": "10",
+                    "name": "10",
+                    "slot": undefined,
+                    "term": "Holes('GambitBonuses', 10, 0)",
+                    "text": "2而 extra Snail Mail every day",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "cap"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "GamingPalette",
+                    "key": "Pastel Yellow",
+                    "name": "Pastel Yellow",
+                    "slot": undefined,
+                    "term": "GamingStatType('PaletteBonus', 17, 0)",
+                    "text": "+{% chance for Double Snail Mail",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "cap"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ExoticMarketUpgradeRepo",
+                    "key": "BUD COURIER",
+                    "name": "BUD COURIER",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('ExoticBonusQTY', 46, 0)",
+                    "text": "+{% chance for 2x Snail Mail @ (Not Farming Related)",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "cap"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                }
+            ],
+            "includes": [],
+            "unresolved": [
+                {
+                    "term": "save.Gaming[13]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added"
+                    ]
+                },
+                {
+                    "term": "save.GamingSprout[32, 0]",
+                    "reason": "save read",
+                    "stacks": [
+                        "percent group"
+                    ]
+                }
+            ],
+            "places": [],
+            "targets": []
+        }),
+        new StatBonusBase(759, <StatBonusModel>{
             "id": "TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX",
             "name": "Talent Max Level",
             "grants": [

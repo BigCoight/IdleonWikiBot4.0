@@ -1,0 +1,10 @@
+{
+  "0": {
+    "fact": "ore_munch_rules",
+    "rule": "ExpReq",
+    "arguments": [0, 0],
+    "slotAttribute": "Research",
+    "slotPath": [19, 0],
+    "shown": null
+  }
+}

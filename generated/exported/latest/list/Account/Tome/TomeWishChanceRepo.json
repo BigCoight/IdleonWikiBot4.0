@@ -1,0 +1,60 @@
+[
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "0",
+    "value": 0.011111111111111112
+  },
+  {"fact": "tome_wish_rules", "rule": "TomeWish_chance", "row": "1", "value": 0.0125},
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "2",
+    "value": 0.014285714285714285
+  },
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "3",
+    "value": 0.016666666666666666
+  },
+  {"fact": "tome_wish_rules", "rule": "TomeWish_chance", "row": "4", "value": 0.02},
+  {"fact": "tome_wish_rules", "rule": "TomeWish_chance", "row": "5", "value": 0.025},
+  {"fact": "tome_wish_rules", "rule": "TomeWish_chance", "row": "6", "value": 0.03333333333333333},
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "7",
+    "value": 0.011111111111111112
+  },
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "8",
+    "value": 0.011111111111111112
+  },
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "9",
+    "value": 0.011111111111111112
+  },
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "10",
+    "value": 0.011111111111111112
+  },
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "11",
+    "value": 0.011111111111111112
+  },
+  {
+    "fact": "tome_wish_rules",
+    "rule": "TomeWish_chance",
+    "row": "-1",
+    "value": 0.008333333333333333
+  }
+]

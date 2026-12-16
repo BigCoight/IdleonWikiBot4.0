@@ -62,6 +62,13 @@
     "inputs": ["t", "i"],
     "expression": "(_=a.engine.getGameAttribute(\"DNSM\"),r=(Math.pow(c.asNumber(a.engine.getGameAttribute(\"CustomLists\").h.RandoListo2[14][0|t]),c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(630+t)]))+c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[Math.round(630+t)]))*(1/(1+m._customBlock_Holes2(\"Cglunko_upgBon\",7,0)/100)),_.h.Cglunko_upgCost=r,1==t%2&&(_=a.engine.getGameAttribute(\"DNSM\"),r=5*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost),_.h.Cglunko_upgCost=r),Math.round(c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[604]))<m._customBlock_Holes(\"StudyBolaiaBonuses\",17,0)&&(_=a.engine.getGameAttribute(\"DNSM\"),r=.85*c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost),_.h.Cglunko_upgCost=r),1e6>c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost)?Math.floor(Math.max(1,c.asNumber(a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost))):a.engine.getGameAttribute(\"DNSM\").h.Cglunko_upgCost)"
   },
+  "caverns_shop_cost_rules:Fount_MarbleizeCost": {
+    "key": "caverns_shop_cost_rules:Fount_MarbleizeCost",
+    "fact": "caverns_shop_cost_rules",
+    "branch": "Fount_MarbleizeCost",
+    "inputs": ["t", "i"],
+    "expression": "2<=t?25e4*Math.pow(2*(5+c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i])),c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i])):13==i?1500*Math.pow(10+5*c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i]),c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i])):500*Math.pow(5+c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i]),c.asNumber(a.engine.getGameAttribute(\"Holes\")[32][0|t][0|i]))"
+  },
   "clam_cost_rule:Clam_Cost": {
     "key": "clam_cost_rule:Clam_Cost",
     "fact": "clam_cost_rule",

@@ -1,0 +1,616 @@
+{
+  "1": {"fact": "celestial_skull_rules", "rule": "Celestial_SkullDR", "row": "1", "value": 10000},
+  "2": {"fact": "celestial_skull_rules", "rule": "Celestial_SkullDR", "row": "2", "value": 17250},
+  "3": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "3",
+    "value": 26449.999999999996
+  },
+  "4": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "4",
+    "value": 38021.87499999999
+  },
+  "5": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "5",
+    "value": 52470.187499999985
+  },
+  "6": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "6",
+    "value": 70397.50156249998
+  },
+  "7": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "7",
+    "value": 92522.43062499996
+  },
+  "8": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "8",
+    "value": 106400.79521874995
+  },
+  "9": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "9",
+    "value": 122360.91450156242
+  },
+  "10": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "10",
+    "value": 140715.05167679678
+  },
+  "11": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "11",
+    "value": 161822.30942831628
+  },
+  "12": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "12",
+    "value": 186095.6558425637
+  },
+  "13": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "13",
+    "value": 214010.00421894825
+  },
+  "14": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "14",
+    "value": 246111.50485179047
+  },
+  "15": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "15",
+    "value": 283028.230579559
+  },
+  "16": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "16",
+    "value": 325482.46516649285
+  },
+  "17": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "17",
+    "value": 374304.8349414667
+  },
+  "18": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "18",
+    "value": 430450.5601826867
+  },
+  "19": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "19",
+    "value": 495018.14421008964
+  },
+  "20": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "20",
+    "value": 569270.865841603
+  },
+  "21": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "21",
+    "value": 654661.4957178435
+  },
+  "22": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "22",
+    "value": 752860.72007552
+  },
+  "23": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "23",
+    "value": 865789.8280868479
+  },
+  "24": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "24",
+    "value": 995658.302299875
+  },
+  "25": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "25",
+    "value": 1145007.0476448562
+  },
+  "26": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "26",
+    "value": 1316758.1047915847
+  },
+  "27": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "27",
+    "value": 1514271.8205103222
+  },
+  "28": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "28",
+    "value": 1741412.5935868702
+  },
+  "29": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "29",
+    "value": 2002624.4826249008
+  },
+  "30": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "30",
+    "value": 2303018.1550186356
+  },
+  "31": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "31",
+    "value": 2648470.8782714307
+  },
+  "32": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "32",
+    "value": 3045741.5100121447
+  },
+  "33": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "33",
+    "value": 3502602.736513966
+  },
+  "34": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "34",
+    "value": 4027993.146991061
+  },
+  "35": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "35",
+    "value": 4632192.11903972
+  },
+  "36": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "36",
+    "value": 5327020.936895677
+  },
+  "37": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "37",
+    "value": 6126074.077430029
+  },
+  "38": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "38",
+    "value": 7044985.189044532
+  },
+  "39": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "39",
+    "value": 8101732.967401211
+  },
+  "40": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "40",
+    "value": 9316992.912511392
+  },
+  "41": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "41",
+    "value": 10714541.849388102
+  },
+  "42": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "42",
+    "value": 12321723.126796314
+  },
+  "43": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "43",
+    "value": 14169981.595815761
+  },
+  "44": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "44",
+    "value": 16295478.835188124
+  },
+  "45": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "45",
+    "value": 18739800.660466343
+  },
+  "46": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "46",
+    "value": 21550770.75953629
+  },
+  "47": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "47",
+    "value": 24783386.373466734
+  },
+  "48": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "48",
+    "value": 28500894.329486743
+  },
+  "49": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "49",
+    "value": 32776028.47890975
+  },
+  "50": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "50",
+    "value": 37692432.750746205
+  },
+  "51": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "51",
+    "value": 43346297.66335814
+  },
+  "52": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "52",
+    "value": 49848242.312861845
+  },
+  "53": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "53",
+    "value": 57325478.65979113
+  },
+  "54": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "54",
+    "value": 65924300.45875979
+  },
+  "55": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "55",
+    "value": 75812945.52757375
+  },
+  "56": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "56",
+    "value": 87184887.35670981
+  },
+  "57": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "57",
+    "value": 100262620.46021627
+  },
+  "58": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "58",
+    "value": 115302013.5292487
+  },
+  "59": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "59",
+    "value": 132597315.558636
+  },
+  "60": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "60",
+    "value": 152486912.89243138
+  },
+  "61": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "61",
+    "value": 175359949.82629606
+  },
+  "62": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "62",
+    "value": 201663942.3002405
+  },
+  "63": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "63",
+    "value": 231913533.64527655
+  },
+  "64": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "64",
+    "value": 266700563.69206798
+  },
+  "65": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "65",
+    "value": 306705648.24587816
+  },
+  "66": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "66",
+    "value": 352711495.48275983
+  },
+  "67": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "67",
+    "value": 405618219.8051738
+  },
+  "68": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "68",
+    "value": 466460952.77594984
+  },
+  "69": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "69",
+    "value": 536430095.6923423
+  },
+  "70": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "70",
+    "value": 616894610.0461936
+  },
+  "71": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "71",
+    "value": 709428801.5531226
+  },
+  "72": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "72",
+    "value": 815843121.786091
+  },
+  "73": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "73",
+    "value": 938219590.0540045
+  },
+  "74": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "74",
+    "value": 1078952528.562105
+  },
+  "75": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "75",
+    "value": 1240795407.8464208
+  },
+  "76": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "76",
+    "value": 1426914719.0233839
+  },
+  "77": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "77",
+    "value": 1640951926.8768911
+  },
+  "78": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "78",
+    "value": 1887094715.9084246
+  },
+  "79": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "79",
+    "value": 2170158923.294688
+  },
+  "80": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "80",
+    "value": 2495682761.7888913
+  },
+  "81": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "81",
+    "value": 2870035176.0572248
+  },
+  "82": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "82",
+    "value": 3300540452.465808
+  },
+  "83": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "83",
+    "value": 3795621520.335679
+  },
+  "84": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "84",
+    "value": 4364964748.38603
+  },
+  "85": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "85",
+    "value": 5019709460.643934
+  },
+  "86": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "86",
+    "value": 5772665879.740524
+  },
+  "87": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "87",
+    "value": 6638565761.701603
+  },
+  "88": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "88",
+    "value": 7634350625.956842
+  },
+  "89": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "89",
+    "value": 8779503219.850368
+  },
+  "90": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "90",
+    "value": 10096428702.827923
+  },
+  "91": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "91",
+    "value": 11610893008.25211
+  },
+  "92": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "92",
+    "value": 13352526959.489925
+  },
+  "93": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "93",
+    "value": 15355406003.413412
+  },
+  "94": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "94",
+    "value": 17658716903.925423
+  },
+  "95": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "95",
+    "value": 20307524439.514236
+  },
+  "96": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "96",
+    "value": 23353653105.44137
+  },
+  "97": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "97",
+    "value": 26856701071.257572
+  },
+  "98": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "98",
+    "value": 30885206231.946205
+  },
+  "99": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "99",
+    "value": 35517987166.73814
+  },
+  "100": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "100",
+    "value": 40845685241.748856
+  },
+  "101": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "101",
+    "value": 46972538028.01117
+  },
+  "102": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "102",
+    "value": 54018418732.212845
+  },
+  "103": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "103",
+    "value": 62121181542.04477
+  },
+  "104": {
+    "fact": "celestial_skull_rules",
+    "rule": "Celestial_SkullDR",
+    "row": "104",
+    "value": 71439358773.35149
+  }
+}

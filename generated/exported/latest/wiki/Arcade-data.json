@@ -2128,13 +2128,17 @@
     {
      "level": 101,
      "price": 5,
-     "currency": "Cosmic Ball",
+     "currency": {
+      "name": "Cosmic Ball"
+     },
      "multiplier": 2
     },
     {
      "level": 102,
      "price": 2,
-     "currency": "Omega Arcade Ball",
+     "currency": {
+      "item": "ArcBallOmega"
+     },
      "multiplier": 6
     }
    ],
