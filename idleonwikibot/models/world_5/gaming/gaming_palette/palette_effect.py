@@ -9,3 +9,6 @@ class PaletteEffect(Model):
     """Whether any read of the code names the colour."""
 
     read: bool
+
+    class Meta:
+        hide = ("read",)

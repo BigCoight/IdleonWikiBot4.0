@@ -54,6 +54,7 @@ class SpelunkingChapterBonus(BonusCurved):
     class Meta:
         width = 8
         match_on = "name"
+        show = ("read_chances",)
 
     def render(self) -> str:
         return f"{self.name} ({self.scaling})"

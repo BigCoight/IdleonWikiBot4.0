@@ -97,8 +97,12 @@ class ExportCache:
             deps: The key of each repository it read.
         """
         version = self.version
+        # A section this build lacks keys as missing, so an entry that read it
+        # matches no build without it rather than failing the lookup.
         sections = [
             f"{one}={digest_bytes(version.file_bytes(f'{one}.json'))}"
+            if version.has_section(one)
+            else f"{one}=missing"
             for one in reads.get("sections", [])
             if one != FACTS_SECTION
         ]

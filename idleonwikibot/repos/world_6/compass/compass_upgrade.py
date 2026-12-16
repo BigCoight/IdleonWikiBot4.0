@@ -23,6 +23,9 @@ class CompassUpgradeRow(CompassUpgradeModel, WordsInDescription):
     dollar_reads_save: bool | None = None
     shows: str | None = None
 
+    class Meta(CompassUpgradeModel.Meta):
+        hide = ("dollar_reads_save",)
+
 
 class CompassUpgrade(Combined[CompassUpgradeRow]):
     """Each compass upgrade with what its screen fills in."""

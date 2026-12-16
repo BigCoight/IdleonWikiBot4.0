@@ -112,6 +112,9 @@ class ArmoryUpgrade(TieredUpgrade):
     #: reads the shop upgrade of this row's index (``spelunking_shop_reads``); else None.
     shop_read: int | None = None
 
+    class Meta(TieredUpgrade.Meta):
+        hide = ("read", "shop_read")
+
 
 class GrimoireUpgrade(TieredUpgrade):
     """`GrimoireUpg`'s rows, whose column 3 is the bone each upgrade costs.
@@ -173,3 +176,4 @@ class VaultUpgrade(TieredUpgrade):
     class Meta:
         width = 11
         match_on = "name"
+        hide = ("reads",)
