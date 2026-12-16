@@ -101,3 +101,4 @@ Start only after W115b and W21 have both merged to main, and merge main into thi
 - An offline `wiki-changes` never measures, so a large build is drawn whole. Make `wiki-upload` refuse a changelog data page over the include size before it sends.
 - 1.26 changelog rows: the Card Sets bonus is named "{% Skill Exp (Multi)" because its number isn't filled into the text. The Tournament leaderboard places are player names from the server, not game content, so mark them plumbing. The Daily Gifts misc reward is named by its key, "Misc".
 - The changelog cell's id rule (`_ID` in `core/wiki/changelog_page/cells.py`) needs a digit, so an item id with none (`PremiumGem`) is shown raw instead of as its item. Draw any key the item table holds as that item.
+- 1.26 changelog rows that still show internal names: the Celestial Skull task monster `mushG` (draw it as the enemy), the gift sets' `Plushie4`, and the plushie text `+{ $` (not filled).
