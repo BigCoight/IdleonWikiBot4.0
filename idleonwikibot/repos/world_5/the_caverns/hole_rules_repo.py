@@ -20,7 +20,7 @@ class HoleRulesRepo(Repository[HoleRules]):
     """
 
     sections = ("HolesInfo",)
-    place = Place("The Caverns")
+    place = Place("The Caverns", plumbing=True)
 
     def build(self) -> None:
         self.add(ONLY, HoleRules(

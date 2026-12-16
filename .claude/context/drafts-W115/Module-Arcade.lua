@@ -98,9 +98,10 @@ end
 -- The companion the game doubles every bonus for (`Companions(27)` in its ArcadeBonus code).
 local COMPANION = '[[Spirit Reindeer]]'
 
--- The currency a level past the gold balls is bought with: a named counter or an item.
+-- The currency a level past the gold balls is bought with: its name, or a named counter or an item.
 local function currencyName(step)
     local currency = step.currency or {}
+    if type(currency) == 'string' then return currency end
     return currency.name or currency.item
 end
 

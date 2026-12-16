@@ -9,6 +9,7 @@ from idleonwikibot.models.world_7.spelunking.spelunking_rules import (
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.spelunking.spelunking_auto_mode_repo import (
     SpelunkingAutoModeRepo,
 )
@@ -45,4 +46,5 @@ class SpelunkingRules(Combined[SpelunkingRulesRow]):
     """Spelunking's constants: character slots, run bonus texts and auto mode. One row, under the primary's key."""
 
     primary = SpelunkingRulesRepo
+    place = Place("Spelunking", plumbing=True)
     joins = (Join(SpelunkingAutoModeRepo, key=KEY),)

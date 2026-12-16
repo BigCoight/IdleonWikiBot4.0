@@ -139,7 +139,7 @@ class ShowdownsRepo(Repository[Showdowns]):
     """The Emperor's showdowns, one row keyed ``showdowns``: each reward by its position in a cycle
     (`EmperorBonusRepo`), and the fight's health rule (`BossRulesFacts`)."""
 
-    place = Place("Bosses")
+    place = Place("Bosses", plumbing=True)
 
     boss_rules: BossRulesFacts
     rewards: EmperorBonusRepo

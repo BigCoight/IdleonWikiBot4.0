@@ -23,7 +23,7 @@ class JellyPlotRepo(Repository[JellyPlot]):
 
     sections = ("Research",)
     research_lists = Section(Texts, "Research")
-    place = Place("Jelly Operation")
+    place = Place("Jelly Operation", plumbing=True)
 
     def build(self) -> None:
         record = self.fact(JELLY_SLOTS)

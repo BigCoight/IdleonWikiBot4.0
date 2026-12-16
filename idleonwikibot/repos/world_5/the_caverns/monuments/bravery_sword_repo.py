@@ -32,7 +32,7 @@ class BraverySwordRepo(Repository[BraverySword]):
     bought (its slot, as the fact declares it, at 1). A build without the facts holds nothing here.
     """
 
-    place = Place("The Caverns", "Monuments")
+    place = Place("The Caverns", "Monuments", plumbing=True)
     buildings: HoleBuildingRepo
 
     def build(self) -> None:

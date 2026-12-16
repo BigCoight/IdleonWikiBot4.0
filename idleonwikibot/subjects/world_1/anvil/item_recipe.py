@@ -35,6 +35,8 @@ def item_recipe_data(source: Source, version: str) -> DataPage:
     recipes: list[dict[str, Any]] = []
     steps: list[dict[str, Any]] = []
     for item, held in source.repo(AnvilRecipeRepo).items():
+        if not held.defined:
+            continue
         said = held.model_dump(by_alias=True)
         header: dict[str, Any] = {"item": item}
         for field, column in (

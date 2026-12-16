@@ -25,7 +25,7 @@ class CookingSpiceRepo(Repository[CookingSpice]):
 
     A build extracted before the facts existed holds nothing here.
     """
-    place = Place("Cooking")
+    place = Place("Cooking", plumbing=True)
 
     rando: RandoListRepo
     territories: BreedingTerritoryFightRepo

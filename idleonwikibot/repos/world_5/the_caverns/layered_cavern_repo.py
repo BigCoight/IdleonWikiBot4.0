@@ -21,18 +21,18 @@ class LayeredCavernRepo(Repository[LayeredCavern]):
 
     caverns = Across(LayeredCavern, "HolesInfo", position="index", fixed={"shown_efficiency": SHOWN_EFFICIENCY},
                      efficiency="MotherlodeEfficiencies", drop="MotherlodeDrops", layer="MotherlodeLayers")
-    place = Place("The Caverns")
+    place = Place("The Caverns", plumbing=True)
 
 
 class LayerEfficiencyRepo(SteppedRepo):
     """The efficiency each cavern's next layer needs, by the layers cleared."""
 
-    place = Place("The Caverns")
+    place = Place("The Caverns", plumbing=True)
     declared = Rule(CAVERN_RULES, "MotherlodeEffBase", over=LayeredCavernRepo, args=("index",), mode=Mode.STEPPED)
 
 
 class LayerResourceRepo(SteppedRepo):
     """The resource each cavern's next layer takes, by the layers cleared, as the screen rounds it."""
 
-    place = Place("The Caverns")
+    place = Place("The Caverns", plumbing=True)
     declared = Rule(CAVERN_RULES, "TotalOreREQ", over=LayeredCavernRepo, args=("index",), shown="round", mode=Mode.STEPPED)

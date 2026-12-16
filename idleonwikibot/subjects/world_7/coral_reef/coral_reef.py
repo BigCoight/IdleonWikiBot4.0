@@ -38,7 +38,6 @@ from idleonwikibot.core.wiki.cost_formula import check, folded, geometric
 from idleonwikibot.core.wiki.curves import PerLevel, curve, fitted_curve
 from idleonwikibot.core.wiki.max_levels import max_level
 from idleonwikibot.core.wiki.numbers import figure
-from idleonwikibot.core.wiki.row_names import row_names
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, needs
 from idleonwikibot.facts.plumbing.rules.game_math import GAME_MATH
@@ -83,6 +82,7 @@ from idleonwikibot.repos.world_7.luminous_menagerie.luminous_menagerie_rules imp
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_max_levels_facts import (
     MenagerieMaxLevelsFacts,
 )
+from idleonwikibot.views.picture_index import row_names
 
 #: The corals whose levels unlock a list of their own: Anemone Coral's adds the
 #: Tome Epilogue's bonuses, Pillar Coral's Sneaking's upgrades.

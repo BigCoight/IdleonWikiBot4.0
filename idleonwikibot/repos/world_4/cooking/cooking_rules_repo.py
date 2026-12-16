@@ -19,7 +19,7 @@ class CookingRulesRepo(RulesRepository[CookingRules]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("Cooking")
+    place = Place("Cooking", plumbing=True)
 
     def build(self) -> None:
         self.add(

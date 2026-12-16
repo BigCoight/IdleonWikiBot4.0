@@ -48,7 +48,7 @@ class AnvilRecipeSourceRepo(Repository[AnvilRecipeSources]):
     """
 
     achievement_rows = Section(Texts, ACHIEVEMENTS)
-    place = Place("Anvil")
+    place = Place("Anvil", plumbing=True)
 
     recipes: AnvilRecipeRepo
     monsters: MonsterDropRepo

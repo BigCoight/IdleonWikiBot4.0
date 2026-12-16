@@ -21,7 +21,7 @@ class CardDropRulesRepo(Repository[CardDropRules]):
     """One row, ``cardDrop``: the rules by name. A build without both facts, or a site the fact
     lacks, holds nothing here."""
 
-    place = Place("Cards")
+    place = Place("Cards", plumbing=True)
 
     def build(self) -> None:
         multi, sites = self.rule(CARD_CHANCE_RULES, MULTI), self.fact(CARD_DROP_SITES)

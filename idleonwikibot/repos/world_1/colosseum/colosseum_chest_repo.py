@@ -23,7 +23,7 @@ class ColosseumChestRepo(Repository[ColosseumChest]):
     """
 
     sections = (SECTION,)
-    place = Place("Colosseum")
+    place = Place("Colosseum", plumbing=True)
 
     colosseums: ColosseumRepo
 

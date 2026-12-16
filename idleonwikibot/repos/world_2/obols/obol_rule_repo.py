@@ -27,7 +27,7 @@ class ObolRuleRepo(Repository[ObolRule]):
     A combine's draws are ``1 == randomInt(low, high)``: the chance is one over
     the draw's span where 1 is in it, and 0 where ``low`` is past it.
     """
-    place = Place("Obols")
+    place = Place("Obols", plumbing=True)
 
     details: ItemDetailRepo
 

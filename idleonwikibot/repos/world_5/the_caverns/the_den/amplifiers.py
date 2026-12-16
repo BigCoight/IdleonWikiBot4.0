@@ -44,6 +44,6 @@ class Amplifier(Combined[AmplifierRow]):
 class AmpMultiRepo(SteppedRepo):
     """The Den's score multiplier with one amplifier at each level, every other at none."""
 
-    place = Place("The Caverns", "The Den")
+    place = Place("The Caverns", "The Den", plumbing=True)
     declared = Rule(DEN_RULES, "AmpMulti", over=DenAmplifierRepo, args=("index",), slot_by="index", mode=Mode.STEPPED)
     steps = AMP_LEVELS

@@ -100,7 +100,7 @@ class CelestialSkullCalculatorRepo(Repository[CelestialSkullFormulas]):
     """One row, ``skulls``: each skull rule, to be written in the skulls claimed. None on a build
     without them."""
 
-    place = Place("Rift")
+    place = Place("Rift", plumbing=True)
 
     def build(self) -> None:
         if self.fact(CELESTIAL_SKULL_RULES) is None:

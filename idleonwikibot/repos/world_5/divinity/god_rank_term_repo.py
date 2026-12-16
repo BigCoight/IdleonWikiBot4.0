@@ -26,7 +26,7 @@ class GodRankTermRepo(Repository[GodRankTerm]):
     """One row per bonus a rule scales by God Rank (the ``god_rank_terms`` code
     fact), keyed by its order in the code."""
 
-    place = Place("Divinity")
+    place = Place("Divinity", plumbing=True)
 
     def build(self) -> None:
         fact = self.fact(GOD_RANK_TERMS)

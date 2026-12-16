@@ -66,7 +66,7 @@ class CookingRecipeRepo(Repository[CookingRecipe]):
 
     A build extracted before the fact existed holds nothing here.
     """
-    place = Place("Cooking")
+    place = Place("Cooking", plumbing=True)
 
     rando: RandoListRepo
     meals: CookingMealRepo

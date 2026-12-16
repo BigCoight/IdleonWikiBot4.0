@@ -28,7 +28,7 @@ class CardChanceRepo(Repository[CardChance]):
     """
 
     sections = ()
-    place = Place("Cards")
+    place = Place("Cards", plumbing=True)
 
     cards: CardRepo
     drops: CardDropChanceRepo

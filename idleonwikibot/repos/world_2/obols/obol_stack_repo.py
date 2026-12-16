@@ -46,7 +46,7 @@ class ObolStackRepo(Repository[ObolStackObol]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("Obols")
+    place = Place("Obols", plumbing=True)
 
     rando: RandoListRepo
 

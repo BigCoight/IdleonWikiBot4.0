@@ -23,7 +23,7 @@ class ItemCouponRepo(Repository[ItemCoupon]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     rando: RandoListRepo
 

@@ -54,7 +54,7 @@ class DropTableRepo(Repository[DropTable]):
     """
 
     tables_of = Section(TextRows, "DropTables", keyed=True)
-    place = Place("Enemies")
+    place = Place("Enemies", plumbing=True)
 
     def build(self) -> None:
         tables: dict[str, DropTable] = {}

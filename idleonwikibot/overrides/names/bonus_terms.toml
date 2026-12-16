@@ -991,6 +991,7 @@ evidence = "FarmingStuffs(\"LankRankUpgBonus\", t): CustomLists.NinjaInfo[36][t]
 [[source]]
 call = "FarmingStuffs"
 dispatch = "BasketUpgQTY,0"
+key = 2
 repository = "FarmingMarketUpgradeRepo"
 match = "#position"
 evidence = "FarmingStuffs(\"BasketUpgQTY\", 0, i): FarmUpg[2+i]*CustomLists.MarketInfo[i][8], the market upgrade i."

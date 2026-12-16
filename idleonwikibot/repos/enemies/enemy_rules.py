@@ -7,6 +7,7 @@ from idleonwikibot.models.enemies.enemy_rules import EnemyRules as EnemyRulesMod
 from idleonwikibot.models.enemies.tempest_drops import DustTypes, GearRule
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.enemies.enemy_rules_facts import EnemyRulesFacts
 from idleonwikibot.repos.enemies.tempest_drops_facts import TempestDropsFacts
 
@@ -38,6 +39,7 @@ class EnemyRules(Combined[EnemyRulesRow]):
     """Enemies' constants: damage and drop rules, and the tempest drops. One row, under the primary's key."""
 
     primary = EnemyRulesFacts
+    place = Place("Enemies", plumbing=True)
     joins = (
         Join(TempestDropsFacts, key=KEY),
     )

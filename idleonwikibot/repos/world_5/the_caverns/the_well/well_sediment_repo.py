@@ -12,4 +12,4 @@ class WellSedimentRepo(Repository[WellSediment]):
     """``HolesInfo``'s ``SedimentMax``, keyed by the sediment's position."""
 
     sediments = Across(WellSediment, "HolesInfo", position="index", rocks_to_clear="SedimentMax")
-    place = Place("The Caverns", "The Well")
+    place = Place("The Caverns", "The Well", plumbing=True)

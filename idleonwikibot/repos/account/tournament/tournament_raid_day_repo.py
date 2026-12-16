@@ -92,7 +92,7 @@ class TournamentRaidSummaryRepo(Repository[TournamentRaidSummary]):
     """One row, ``raids``: every difficulty of `TournamentRaidDifficultyRepo`, and the date of the first reward of
     `TournamentRaidRewardRepo`."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     difficulties: TournamentRaidDifficultyRepo
     rewards: TournamentRaidRewardRepo
@@ -130,7 +130,7 @@ class TournamentLootChangeRepo(Repository[TournamentLootChange]):
     """Each recorded day of `TournamentRaidLootHistoryRepo` a difficulty's loot differed from the day recorded before
     it, keyed ``difficulty:day``, by difficulty then day."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     recorded: TournamentRaidLootHistoryRepo
     companions: CompanionRepo

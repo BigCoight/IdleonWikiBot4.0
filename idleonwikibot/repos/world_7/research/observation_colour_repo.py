@@ -24,7 +24,7 @@ class ObservationColourRepo(Repository[ObservationColour]):
     """One row per observation level from 0, keyed by the level, up to the first level whose tint the
     next level keeps: past it the colour no longer changes."""
 
-    place = Place("Research")
+    place = Place("Research", plumbing=True)
 
     def build(self) -> None:
         rules = self.fact(OBSERVATION_COLOURS)

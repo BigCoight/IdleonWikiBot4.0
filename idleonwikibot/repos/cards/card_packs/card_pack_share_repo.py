@@ -29,7 +29,7 @@ class CardPackSummaryRepo(Repository[CardPackSummary]):
     roll's sets and first card's borders, and its last roll's boss cards by their share of its boss pulls."""
 
     sections = ()
-    place = Place("Card Packs")
+    place = Place("Card Packs", plumbing=True)
 
     packs: CardPackEntryRepo
     odds: CardPackOddsRepo
@@ -101,7 +101,7 @@ class CardPackBossRepo(Repository[BossCardShares]):
     give it: its share of each pack's last roll's boss pulls, in the packs' order."""
 
     sections = ()
-    place = Place("Card Packs")
+    place = Place("Card Packs", plumbing=True)
 
     packs: CardPackSummaryRepo
 

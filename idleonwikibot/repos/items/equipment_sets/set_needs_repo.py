@@ -30,7 +30,7 @@ class SetNeedsRepo(Repository[SetNeeds]):
     """Each set of `EquipmentSetRepo` in the order the game's screen lists them, keyed by its name: every
     armour piece worn, then its ``tools_required`` of its tools and ``weapons_required`` of its weapons."""
 
-    place = Place("Equipment Sets")
+    place = Place("Equipment Sets", plumbing=True)
 
     sets: EquipmentSetRepo
 

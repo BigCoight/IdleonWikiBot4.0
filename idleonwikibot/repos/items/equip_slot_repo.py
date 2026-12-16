@@ -22,7 +22,7 @@ class EquipSlotRepo(Repository[EquipSlot]):
 
     rows = Section(TextRows, "EquipmentTypeReq", one=True)
     suffixes = Section(Texts, "PowerSuffixes", one=True)
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     def build(self) -> None:
         worn = self.fact(WORN_SLOTS)

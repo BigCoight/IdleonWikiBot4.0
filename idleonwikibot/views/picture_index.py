@@ -8,12 +8,13 @@ in ``overrides/wiki/row_pictures.toml``. A row's picture is the first of:
 1. ``item``: the item the row names, drawn by ``{{ItemDisplay}}``;
 2. ``none``: no picture, for the reason the rule gives;
 3. ``owner``: the picture of the row it is a step of (``Repository|key``, the key a
-   pattern filled from the row);
+   pattern filled from the row, or ``Repository|field=value`` for the row whose field holds it);
 4. ``asset``: the wiki file byte-identical to the game's sprite for the row; where several
    are, the one ``picture`` names, else the first by name;
 5. ``picture``: the file the wiki's naming gives, where the wiki holds it, exactly or as
    the one file differing only in case or punctuation;
-6. for a repository with no rule, the row's own name as a file (``.png``, ``.gif``).
+6. for a repository with no rule, the row's own name as a file (``.png``, ``.gif``), or the wiki's
+   name for a row the game names nowhere (``bonus_systems.toml`` ``[names]``).
 
 **Only a file the wiki holds is named**, so a page never draws a broken file link. A row
 matching none records what an upload needs: the sprite, and the name ``picture`` gives
@@ -36,6 +37,7 @@ from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.store import generated_files
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models.overrides.wiki.asset_files import AssetFilesFile
+from idleonwikibot.models.overrides.wiki.bonus_systems import BonusSystemsFile
 from idleonwikibot.models.overrides.wiki.row_pictures import RowPicturesFile
 from idleonwikibot.paths import EXPORTED_ROOT
 from idleonwikibot.repos._core.overrides.files import override_file
@@ -332,3 +334,16 @@ def _primaries() -> dict[str, str]:
     from idleonwikibot.repos._core.combined_captures import combined_repositories
 
     return {repo.__name__: repo.primary.__name__ for repo in combined_repositories()}
+
+
+def row_names(repository: str) -> tuple[str, ...]:
+    """The wiki's names for ``repository``'s rows the game names nowhere (the reef's corals), by place from 0:
+    ``bonus_systems.toml`` ``[names]``, one list per repository in the rows' order. A bonus list, the system's
+    own page and the row's picture read the same."""
+    return tuple(override_file(BonusSystemsFile).names.get(repository, ()))
+
+
+def row_name(repository: str, place: int | None) -> str:
+    """The wiki's name for the row at ``place``, or "" where it has none."""
+    names = row_names(repository)
+    return names[place] if place is not None and 0 <= place < len(names) else ""

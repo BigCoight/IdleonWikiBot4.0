@@ -32,7 +32,7 @@ class OreMunchRankRepo(ValuedRepo):
 class OreMunchCostTypeRepo(ValuedRepo):
     """`CostType(muncher, food)`: the cost type a food's levels are paid in."""
 
-    place = Place("Ore Muncher")
+    place = Place("Ore Muncher", plumbing=True)
     declared = Rule(ORE_MUNCH_RULES, "CostType", over=OreMunchFoodRepo, terms=(("t", "muncher"), ("i", "food")), mode=Mode.VALUED)
 
 

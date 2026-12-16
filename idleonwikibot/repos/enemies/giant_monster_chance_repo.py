@@ -38,7 +38,7 @@ class GiantMonsterChanceRepo(Repository[GiantMonsterChance]):
     tests the prayer's bonus first. The table binds that bonus to the prayer's
     own base quantity, its value at level 1 (`WorshipPrayerRepo`).
     """
-    place = Place("Enemies")
+    place = Place("Enemies", plumbing=True)
 
     prayers: WorshipPrayerRepo
 

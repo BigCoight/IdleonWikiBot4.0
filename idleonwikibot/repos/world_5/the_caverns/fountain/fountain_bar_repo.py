@@ -80,5 +80,6 @@ class FountainBarFills(Combined[FountainBarFillsRow]):
     """Each upgrade-added Fountain bar with what it needs and fills by."""
 
     primary = FountainBarRepo
+    place = Place("The Caverns", "Fountain", plumbing=True)
     joins = (Join(FountainBarNeedsRepo, drop=RULE_NAMED, rename={"value": "needs"}),
              Join(FountainBarSpeedRepo, drop=RULE_NAMED, rename={"value": "per_second"}))

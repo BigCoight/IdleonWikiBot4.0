@@ -20,7 +20,7 @@ class ItemSourceEntryRepo(Repository[ItemSourceEntry]):
     card's own monster's drop first, code grants left out before numbering; an item the game names by a filler
     (`DisplayNameRepo.filler_items`) is left out."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     sources: ItemSourceRepo
     cards: CardRepo

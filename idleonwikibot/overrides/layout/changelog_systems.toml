@@ -99,3 +99,249 @@ name = "Upgrade {_key}"
 
 [readable.GamingSuperbit]
 name = "{name}"
+
+# Rows keyed by an index or an internal id, named by what a player reads.
+
+[readable.AlchemyVialLevelRepo]
+name = "Level {level}"
+
+[readable.ArcadeBonus]
+name = "{effect}"
+
+[readable.ArcadeShop]
+name = "{bonus}"
+
+[readable.BallotBonusRepo]
+name = "{description}"
+
+[readable.BeanstalkFoodRepo]
+name = { from = "ItemRepo", key = "item", format = "{displayName}" }
+
+[readable.BellBonusRepo]
+name = "{description}"
+
+[readable.BellMethodRepo]
+name = "{description}"
+
+[readable.BirthdayCardRepo]
+name = { from = "ItemRepo", key = "recipe", format = "{displayName}" }
+
+[readable.BogLogGuessRepo]
+name = "Guess {guess}"
+
+[readable.BossEntryRepo]
+name = "{area} boss"
+
+[readable.BubbaBonusRepo]
+name = "{bonus}"
+
+[readable.ButtonPressRepo]
+name = "Press {press}"
+
+[readable.ButtonTaskRepo]
+name = "{description}"
+
+[readable.CardBonusRepo]
+name = "{bonus}"
+
+[readable.CardPackEntryRepo]
+name = { from = "ItemRepo", key = "pack", format = "{displayName}" }
+
+[readable.CardSetBonusRepo]
+name = "{bonus}"
+
+[readable.CharacterSlotRepo]
+name = "Slot {index}"
+
+[readable.CookingRibbonRepo]
+name = "Rank {rank}"
+
+[readable.CoralKidUpgradeRepo]
+name = "{description}"
+
+[readable.DailyGiftCodeRepo]
+name = "{code}"
+
+[readable.DailyGiftSetRepo]
+name = [{ from = "ItemRepo", key = "hat", format = "{displayName} set" }, "Set {set}"]
+
+[readable.DartsShop]
+name = "{text}"
+
+[readable.DialogueLineRepo]
+name = "{text}"
+
+[readable.DungeonJobRepo]
+name = "{description}"
+
+[readable.DungeonRoomRepo]
+name = "{description}"
+
+[readable.EmperorBonusRepo]
+name = "{bonus}"
+
+[readable.EquinoxChallengeRepo]
+name = "{challenge}"
+
+[readable.EventBoxIdleTableRepo]
+name = { from = "ItemRepo", key = "box", format = "{displayName}" }
+
+[readable.EventBoxTableRepo]
+name = { from = "ItemRepo", key = "box", format = "{displayName}" }
+
+[readable.EventShopLineupRepo]
+name = "{upgrade}"
+
+[readable.FarmingCropRepo]
+name = "Crop {cropId}"
+
+[readable.FarmingSeedRepo]
+name = "{name} seed"
+
+[readable.FarmingCropScientistRepo]
+name = "{description}"
+
+[readable.ForgeOilRepo]
+name = { from = "ItemRepo", key = "item", format = "{displayName}" }
+
+[readable.Gambit]
+name = "{description}"
+
+[readable.GamingMutationRepo]
+name = "{description}"
+
+[readable.GemShopListingRepo]
+name = "{shopName}"
+
+[readable.GlimboShop]
+name = "{upgrade[name]}"
+
+[readable.GuildGiftboxListingRepo]
+name = { from = "ItemRepo", key = "item", format = "{displayName}" }
+
+[readable.HarpStringRepo]
+name = "{strumEffect}"
+
+[readable.HoopsShop]
+name = "{text}"
+
+[readable.JarTypeRepo]
+name = "{description}"
+
+[readable.JusticeCases]
+name = "{text}"
+
+[readable.KillroySkullShopRepo]
+name = "{description}"
+
+[readable.LeaderboardBoardRepo]
+name = "{boardName}"
+
+[readable.Measurement]
+name = "{description}"
+
+[readable.MeritocracyBonusRepo]
+name = "{description}"
+
+[readable.MonumentRewardRepo]
+name = "{description}"
+
+[readable.MonumentUnlockRepo]
+name = "{description}"
+
+[readable.OrionBonusRepo]
+name = "{bonus}"
+
+[readable.OutpostListingRepo]
+name = "{map}"
+
+[readable.PackMuleLevelRepo]
+name = "Level {level}"
+
+[readable.PoppyBonusRepo]
+name = "{bonus}"
+
+[readable.RandomEventRewardRepo]
+name = { from = "ItemRepo", key = "item", format = "{displayName}" }
+
+[readable.RefinerySaltRankRepo]
+name = "Rank {rank}"
+
+[readable.ResearchPostyNoteRepo]
+name = "{description}"
+
+[readable.RiftLevelRepo]
+name = "Level {level}"
+
+[readable.RiftTaskRepo]
+name = "{description}"
+
+
+[readable.SailingCaptainBonusRepo]
+name = "{bonus}"
+
+[readable.SneakingFloorRepo]
+name = "Floor {floor}"
+
+[readable.SneakingMasteryLootRepo]
+name = "{itemName}"
+
+[readable.SneakingMasteryRepo]
+name = "Rank {rank}"
+
+[readable.SpelunkingElixirRepo]
+name = "{description}"
+
+[readable.StatueFlairListingRepo]
+name = { from = "ItemRepo", key = "statue", format = "{displayName}" }
+
+[readable.Study]
+name = "{description}"
+
+[readable.SummoningEndlessRoundRepo]
+name = "{modifier}"
+
+[readable.SummoningWinBonusRepo]
+name = "{description}"
+
+[readable.TalentEnhancementRepo]
+name = "{description}"
+
+[readable.StarChartConstellationRepo]
+name = "Constellation {name}"
+
+[readable.TaskShopListingRepo]
+name = "{text}"
+
+[readable.TaskShopUpgradeRepo]
+name = "{description1}"
+
+[readable.TomeBonusListingRepo]
+name = "{text}"
+
+[readable.TomeEpilogueBonusRepo]
+name = "{bonus}"
+
+[readable.TomeEpilogueRepo]
+name = "{bonus}"
+
+[readable.TournamentRaidDifficultyRepo]
+name = "{difficulty}"
+
+[readable.TournamentSeasonListingRepo]
+name = "Season {season}"
+
+[readable.VendorRepo]
+name = "Map {mapIndex} vendor"
+
+[readable.VillagerRepo]
+name = "{text}"
+
+[readable.WeeklyBossActionRepo]
+name = "{description}"
+
+[readable.WeeklyTaskRepo]
+name = "{desc}"
+
+[readable.WorldBossRepo]
+name = { from = "EnemyRepo", key = "id", format = "{displayName}" }

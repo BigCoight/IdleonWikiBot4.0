@@ -8,6 +8,7 @@ from idleonwikibot.models.world_3.construction.construction_flag_slot import (
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_3.construction.construction_flag_requirement_repo import (
     ConstructionFlagRequirementRepo,
 )
@@ -28,4 +29,5 @@ class ConstructionFlagSlot(Combined[ConstructionFlagSlotRow]):
     columns' slots have no stored one."""
 
     primary = ConstructionFlagSlotRepo
+    place = Place("Construction", plumbing=True)
     joins = (Join(ConstructionFlagRequirementRepo, drop=("slot",), rename={"requirement": "stored_requirement"}),)

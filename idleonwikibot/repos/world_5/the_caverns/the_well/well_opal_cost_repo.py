@@ -11,5 +11,5 @@ from idleonwikibot.repos._core.rule_declaration import Mode, Rule
 class WellOpalCostRepo(SteppedRepo):
     """The next opal's cost at each count bought, as the screen rounds it."""
 
-    place = Place("The Caverns", "The Well")
+    place = Place("The Caverns", "The Well", plumbing=True)
     declared = Rule(CAVERN_RULES, "WellOpal_cost", shown="round", mode=Mode.STEPPED)

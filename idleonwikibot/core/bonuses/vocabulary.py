@@ -152,6 +152,11 @@ WORKING: tuple[Working, ...] = (
             reason="the player's toggle of the import that speeds sprouts up: the Gaming screen flips it between 0 and 1 on a click, and SproutValueTOTAL divides a sprout's Bits by 1 + 2 * it while SproutGrowthTime grows it faster"),
     Working(save="GamingSprout", rule="GamingStatType.SproutValueTOTAL",
             reason="the sprout's own slot, GamingSprout[t]: its type picks the Bits roll (SproutzVal) and its evolution the power of SproutzEvo; the sprout's state, not a bonus"),
+    Working(save="Gaming", dispatch="13", rule="Screen.SnailMailDaily",
+            reason="the Snail Mail the player holds: SnailMailDaily returns it plus the day's delivery, a running count"),
+    Working(save="GamingSprout", dispatch="32", key="0", rule="Screen.SnailMailDaily",
+            reason="the snail's slot beside its level (GamingSprout[32][1]) and encouragement ([32][2]): SnailMailDaily adds it, "
+                   "over 100, to the day's random roll; the snail's state, not a bonus"),
     Working(save="PixelHelperActor", dispatch="23", rule="GamingStatType.SproutValueTOTAL",
             reason="ActorEvents_577._GenINFO: its length guards the read and its slot 131 counts the achievements unlocked, the progress the Bits Per Achievement superbit (SuperBitType 1, a source) raises to 1.03 per achievement"),
     Working(save="Menagerie", dispatch="0", key="2",

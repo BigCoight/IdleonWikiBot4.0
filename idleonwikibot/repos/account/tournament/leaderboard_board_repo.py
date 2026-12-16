@@ -132,7 +132,7 @@ class LeaderboardPlayerRepo(Repository[LeaderboardPlayer]):
 class LeaderboardDayRepo(Repository[LeaderboardDay]):
     """Each recorded day of each board (`days`), keyed ``board:day``."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     boards: LeaderboardBoardRepo
 
@@ -144,7 +144,7 @@ class LeaderboardDayRepo(Repository[LeaderboardDay]):
 class LeaderboardFirstScoreRepo(Repository[LeaderboardFirstScore]):
     """The first place's score on each recorded day of each board, keyed ``board:day``, by board then day."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     boards: LeaderboardBoardRepo
 
@@ -159,7 +159,7 @@ class LeaderboardFirstScoreRepo(Repository[LeaderboardFirstScore]):
 class LeaderboardRecordRepo(Repository[LeaderboardRecord]):
     """One row, ``record``: how many days `LeaderboardHistoryRepo` recorded any board on."""
 
-    place = Place("Tournament")
+    place = Place("Tournament", plumbing=True)
 
     history: LeaderboardHistoryRepo
 

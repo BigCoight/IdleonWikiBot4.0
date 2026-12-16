@@ -9,6 +9,10 @@ long one costs a reader nothing until opened.
 
 **Gameplay only.** A repository is published where its place is gameplay: not
 in the ``Plumbing`` area and not marked ``plumbing`` (``repos/_core/places.py``).
+A table that only indexes another, or holds constants or a calculator's
+internals, is plumbing. A published table's rows carry real names: the game's
+own, or what its ``name`` rule reads (an upgrade's text, an item's name);
+:func:`rows.unnamed` lists any whose rows have none (a test holds it at none).
 Code facts, server repositories and histories are never published. Areas are
 the places' areas, in ``overrides/layout/places.toml``'s order, and each
 system carries its place's system; :func:`unmarked` lists any repository

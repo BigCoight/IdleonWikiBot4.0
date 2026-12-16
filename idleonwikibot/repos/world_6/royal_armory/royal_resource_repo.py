@@ -16,4 +16,4 @@ class RoyalResourceRepo(Repository[RoyalResource]):
     """
 
     resources = Section(RoyalResource, "RoyalResources", position="index")
-    place = Place("Royal Armory")
+    place = Place("Royal Armory", plumbing=True)

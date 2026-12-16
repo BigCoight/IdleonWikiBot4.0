@@ -22,7 +22,7 @@ class PenPalsBonusRepo(Repository[PenPalsBonus]):
     """`RANDOlist[59]`, keyed by the reward's position."""
 
     sections = ()
-    place = Place("Pen Pals")
+    place = Place("Pen Pals", plumbing=True)
 
     randolist: RandoListRepo
 

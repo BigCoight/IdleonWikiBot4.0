@@ -81,7 +81,7 @@ SCREEN = "flairs"
 class FlairScreenRepo(Repository[FlairScreenRow]):
     """One row, keyed `SCREEN`: what the first flair of `StatueFlairListingRepo` gives every flair."""
 
-    place = Place("Statues")
+    place = Place("Statues", plumbing=True)
 
     listed: StatueFlairListingRepo
 

@@ -19,7 +19,7 @@ class ObolSlotRepo(Repository[ObolSlot]):
     """`ObolXYcoords[0]` and `[1]`, keyed `tab:index`."""
 
     slots = Section(ObolSlot, "ObolXYcoords", position="index", group="tab", grouped=True)
-    place = Place("Obols")
+    place = Place("Obols", plumbing=True)
 
     def build(self) -> None:
         lists = self.slots

@@ -161,6 +161,8 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `asset_files_held` (`views.picture_index`): Each game picture, by its internal path, to the wiki file holding the same bytes (``overrides/wiki/asset_files.toml``, written by ``core/wiki/asset_files.py``)
 - class `AssetFile` (`views.picture_index`): The wiki file holding a game picture's bytes
 - class `AssetFiles` (`views.picture_index`): Each game picture the wiki holds, keyed by its internal path, for a view to join by a sprite field
+- `row_names` (`views.picture_index`): The wiki's names for ``repository``'s rows the game names nowhere (the reef's corals), by place from 0: ``bonus_systems.toml`` ``[names]``, one list per repository in the rows' order
+- `row_name` (`views.picture_index`): The wiki's name for the row at ``place``, or "" where it has none
 - `wiki_hashes` (`core.wiki.asset_files`): Every wiki file's SHA-1, to the first file name holding it
 - `game_hashes` (`core.wiki.asset_files`): Each internal asset path the images export wrote, and each scenery animation (``scenery/<name>``), to its file's SHA-1
 - `render` (`core.wiki.asset_files`)

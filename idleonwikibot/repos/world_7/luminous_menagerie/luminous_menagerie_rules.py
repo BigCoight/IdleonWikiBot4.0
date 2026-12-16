@@ -9,6 +9,7 @@ from idleonwikibot.models.world_7.luminous_menagerie.menagerie_cost_growth impor
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_7.luminous_menagerie.menagerie_cost_growth_facts import (
     MenagerieCostGrowthFacts,
 )
@@ -35,6 +36,7 @@ class MenagerieRules(Combined[MenagerieRulesRow]):
     """The Menagerie's constants: max levels, cost growth and ladles. One row, under the primary's key."""
 
     primary = MenagerieMaxLevelsFacts
+    place = Place("Luminous Menagerie", plumbing=True)
     joins = (
         Join(MenagerieCostGrowthFacts, key=KEY),
         Join(MenagerieLadlesFacts, key=KEY),

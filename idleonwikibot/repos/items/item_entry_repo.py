@@ -14,7 +14,7 @@ class ItemEntryRepo(Repository[ItemEntry]):
     kind is reported and left out, and an item the game names by a filler (`DisplayNameRepo.filler_items`)
     is left out."""
 
-    place = Place("Items")
+    place = Place("Items", plumbing=True)
 
     every: ItemRepo
     names: DisplayNameRepo

@@ -100,6 +100,7 @@ class ArcadeShopStepRepo(Combined[ArcadeShopStepRepoRow]):
     """`ArcadeShopStepLevelRepo`'s rows with ``ArcadeBonus`` at the row's level, without and with the companion."""
 
     primary = ArcadeShopStepLevelRepo
+    place = Place("Arcade", plumbing=True)
     joins = (
         Join(Rule(ARCADE_BONUS, "ArcadeBonus", over=ArcadeShopStepLevelRepo, field="level", args=("index",), mode=Mode.AT),
              drop=("level",), rename={"value": "value"}),

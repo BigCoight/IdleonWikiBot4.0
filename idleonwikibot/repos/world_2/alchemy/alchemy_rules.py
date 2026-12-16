@@ -8,6 +8,7 @@ from idleonwikibot.models.world_2.alchemy.alchemy_rules import (
 )
 from idleonwikibot.repos._core.combined import Combined
 from idleonwikibot.repos._core.join import Join
+from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.world_2.alchemy.alchemy_level_up_gift_facts import (
     AlchemyLevelUpGiftFacts,
 )
@@ -29,6 +30,7 @@ class AlchemyRules(Combined[AlchemyRulesRow]):
     """Alchemy's constants: unlock and vial rules, and the level-up gift. One row, under the primary's key."""
 
     primary = AlchemyRulesFacts
+    place = Place("Alchemy", plumbing=True)
     joins = (
         Join(AlchemyLevelUpGiftFacts, key=KEY),
     )

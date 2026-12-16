@@ -121,7 +121,7 @@ class VaultRaiseRepo(Repository[VaultRaise]):
     """One row, keyed ``vault``: what raises the vault's max levels (`VaultRaise`); none on a build without
     the rule."""
 
-    place = Place("Upgrade Vault")
+    place = Place("Upgrade Vault", plumbing=True)
 
     listings: VaultListingRepo
     max_rules: MaxLevelRulesFacts

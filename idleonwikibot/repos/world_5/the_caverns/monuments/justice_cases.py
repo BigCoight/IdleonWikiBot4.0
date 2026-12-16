@@ -78,7 +78,7 @@ class JusticeCases(Combined[JusticeCasesRow]):
 class JusticeLooseChangeRepo(Repository[JusticeLooseChange]):
     """The Justice changes no one case makes, numbered from 1, keyed by that number."""
 
-    place = Place("The Caverns", "Monuments")
+    place = Place("The Caverns", "Monuments", plumbing=True)
     row_key = "at"
 
     justice: JusticeRuleFacts

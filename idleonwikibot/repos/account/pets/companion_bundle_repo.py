@@ -21,7 +21,7 @@ class CompanionBundleRepo(Repository[CompanionBundle]):
     # A build from before this screen existed ships neither section, and a companion with no way to be
     # come by is the truthful answer for it.
     bundles = Section(TextsByKey, "PetIDtoBundle", one=True, optional=True)
-    place = Place("Pets")
+    place = Place("Pets", plumbing=True)
 
     def build(self) -> None:
         held = self.bundles

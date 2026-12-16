@@ -44,7 +44,7 @@ class DivinityOfferingCostRepo(Repository[DivinityOfferingCost]):
     """
 
     sections = (VARS,)
-    place = Place("Divinity")
+    place = Place("Divinity", plumbing=True)
 
     server: ServerVarRepo
 

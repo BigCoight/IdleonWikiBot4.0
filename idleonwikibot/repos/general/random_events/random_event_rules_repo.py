@@ -19,7 +19,7 @@ class RandomEventRulesRepo(RulesRepository[RandomEventRules]):
     """
 
     sections = ("RANDOlist",)
-    place = Place("Random Events")
+    place = Place("Random Events", plumbing=True)
 
     def build(self) -> None:
         self.add(

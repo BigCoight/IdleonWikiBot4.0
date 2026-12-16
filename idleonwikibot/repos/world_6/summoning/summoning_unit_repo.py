@@ -10,4 +10,4 @@ from idleonwikibot.repos._core.section import Section
 
 class SummoningUnitRepo(Repository[SummoningUnit]):
     rows = Section(SummoningUnit, "SummonUnits")
-    place = Place("Summoning")
+    place = Place("Summoning", plumbing=True)

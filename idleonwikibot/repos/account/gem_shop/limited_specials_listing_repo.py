@@ -35,7 +35,7 @@ class LimitedSpecialsListingRepo(Repository[LimitedSpecialsListing]):
     """One row per offer of each period of `LimitedSpecialsHistoryRepo`, newest period first and each
     period's offers in slot order, keyed ``<first build>|<slot>``."""
 
-    place = Place("Gem Shop")
+    place = Place("Gem Shop", plumbing=True)
 
     periods: LimitedSpecialsHistoryRepo
 
