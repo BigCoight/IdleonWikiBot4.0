@@ -3138,6 +3138,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "MediaWiki:Gadget-GameTableDates.js",
+  "revid": 108535,
+  "summary": "Ticks today's row of a dated GameTable by the reader's clock",
+  "how": "created by the bot"
+ },
+ {
   "title": "MediaWiki:Gadget-GameTableLayout.js",
   "revid": 106948,
   "summary": "GameTableLayout gadget: a Table / Cards switch over swappable GameTable lists; pinned picture and name columns in the table look",
@@ -5100,6 +5106,12 @@
   "how": "created by the bot"
  },
  {
+  "title": "Module:GameTable/test3",
+  "revid": 108512,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
   "title": "Module:Gaming/doc",
   "revid": 103501,
   "summary": "What this module is, and where its help is",
@@ -6458,6 +6470,18 @@
  {
   "title": "Module:OreMunch/test2/data.json",
   "revid": 108212,
+  "summary": "Sandbox data",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/test3",
+  "revid": 108543,
+  "summary": "Sandbox module",
+  "how": "created by the bot"
+ },
+ {
+  "title": "Module:OreMunch/test3/data.json",
+  "revid": 108542,
   "summary": "Sandbox data",
   "how": "created by the bot"
  },
@@ -7938,9 +7962,21 @@
   "how": "created by the bot"
  },
  {
+  "title": "User:BigCoight/sandbox/Changes/Daily Gifts calendar",
+  "revid": 108515,
+  "summary": "Change list",
+  "how": "created by the bot"
+ },
+ {
   "title": "User:BigCoight/sandbox/Changes/Daily Gifts, Resource Fund, Ore Munch",
   "revid": 108222,
   "summary": "Sandbox change list",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Changes/Ore Muncher",
+  "revid": 108545,
+  "summary": "Change list",
   "how": "created by the bot"
  },
  {
@@ -7970,6 +8006,12 @@
  {
   "title": "User:BigCoight/sandbox/Daily Gifts",
   "revid": 108211,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Daily Gifts Calendar",
+  "revid": 108514,
   "summary": "Sandbox draft",
   "how": "created by the bot"
  },
@@ -8864,6 +8906,12 @@
  {
   "title": "User:BigCoight/sandbox/Ore Munch",
   "revid": 108214,
+  "summary": "Sandbox draft",
+  "how": "created by the bot"
+ },
+ {
+  "title": "User:BigCoight/sandbox/Ore Muncher",
+  "revid": 108544,
   "summary": "Sandbox draft",
   "how": "created by the bot"
  },
