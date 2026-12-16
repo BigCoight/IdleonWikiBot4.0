@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
-from idleonwikibot.models._core.base import Model
+from typing import ClassVar
+
 from idleonwikibot.models._core.columns import column as at
+from idleonwikibot.models._core.common.level_curve import BonusCurved
 from idleonwikibot.models._core.types import DisplayText, Numeric
 
 
-class CardSet(Model):
+class CardSet(BonusCurved):
     """The bonus a set gives, and how it scales with the cards' star level.
 
     The set's name is not in `CardSets` -- the section is bonus, scaling and an
@@ -21,6 +23,9 @@ class CardSet(Model):
     scaling: Numeric = at(1)
     #: The set's icon, as the asset catalogue names it.
     image: str = at(2)
+
+    #: The Cards screen fills the bonus's `{` with the set's level times its scaling.
+    level_times: ClassVar[str] = "scaling"
 
     class Meta:
         width = 3

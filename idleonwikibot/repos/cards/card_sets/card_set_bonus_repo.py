@@ -13,6 +13,7 @@ class CardSetBonusRepo(BonusMapRepo):
     starts at 0.
     """
 
-    place = Place("Card Sets")
+    #: An id-to-bonus index a card set points at: its set's row carries the bonus to the changelog.
+    place = Place("Card Sets", plumbing=True)
 
     sections = ("IDforCardSETbonus",)
