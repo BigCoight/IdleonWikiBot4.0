@@ -92,3 +92,5 @@ Start only after W115b and W21 have both merged to main, and merge main into thi
 
   Fix each one's cause; never edit an expected value to follow a build.
 - **move-places:** `test_every_module_sits_in_its_place` lists the modules out of place (78 on main before W115b, about 266 after). Run `move-places` once no other branch has files in flight, in one commit with nothing else. Then check that ruff, mypy and the guards pass and that the exported pages are byte-identical.
+- **Parallel fact workers race on the query cache:** `core/extract/code_literals.py` `_keep_asked` replaces `generated/cache/whole_bundle_queries.json` with `os.replace` from several workers at once, and on Windows one fails with PermissionError (seen in an output-compare run). Make the write safe under parallel workers.
+- **wiki-update's reach finder reports 0 reached** for sends whose changed rows are read by live pages (Skilling and Bonuses data on 1.26: 57 and 51 readers, 0 reached). Find why the changed rows match no reader, and test it with a cut.
