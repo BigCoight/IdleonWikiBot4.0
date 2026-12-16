@@ -67,3 +67,11 @@ name = "Jelly bloodcell daily base"
 verdict = "proposed"
 source = "write"
 evidence = "`BloodcellDaily` is `save.Research[7][14] * UpgradeQTY(38) / 100`: the amount the daily gain is a percentage of."
+
+[[entry]]
+container = "Research"
+path = [19, 0]
+name = "First Ore Muncher's rank"
+verdict = "proposed"
+source = "write"
+evidence = "`OreMunch(\"ExpReq\", t)` reads `save.Research[19][2t]` as muncher `t`'s rank; the Ore Muncher screen draws `EXP: [19][2t+1] / ExpReq`, and when `[19][2t+1]` reaches `ExpReq` subtracts it and adds 1 to `[19][2t]`. `[19][0]` is the first muncher's."

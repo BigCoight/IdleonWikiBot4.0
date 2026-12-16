@@ -1,0 +1,71 @@
+# CHECKED BY: `OreMuncherNameRepo`: a name is taken only while the build ships its picture and the ore rock holds the same name; a count of the family's pictures other than the munchers' is a problem.
+#
+# The Ore Munchers' names, read off the picture the game draws each as.
+#
+# WHAT THIS IS FOR. The Ore Muncher screen draws the muncher's name as a
+# picture, `"OM_NameA" + <the muncher, from 0> + ".png"`. No string in the
+# bundle names a muncher; each name is also an ore rock's name in
+# `MonsterDefinitions`, but nothing in the code ties a muncher to its rock. So a
+# person reads each picture and writes it here, with the rock that spells it.
+#
+# THE FAMILY. `family` is the name every muncher's picture starts with: a shipped
+# picture of the family beyond the munchers is a muncher with no entry yet.
+#
+# AN ENTRY.
+#
+#   index     the muncher, from 0, as the screen numbers its pictures.
+#   picture   the picture's file name, as the build ships it.
+#   name      the name as the picture spells it.
+#   monster   the ore rock's registration key whose `Name` is the same name:
+#             the check that the spelling is the game's own.
+#
+# EVIDENCE for a new entry: the build and the picture, cut from the pak and read.
+#
+# 1.26 (`N.js` f523d810d22b), read 2026-12-16: OM_NameA0.png to OM_NameA6.png,
+# 235 x 18 each.
+#
+# WRITTEN BY CODE: no.
+
+family = "OM_NameA"
+
+[[muncher]]
+index = 0
+picture = "OM_NameA0.png"
+name = "Sparkie"
+monster = "Ore1"
+
+[[muncher]]
+index = 1
+picture = "OM_NameA1.png"
+name = "Lunarite"
+monster = "Ore3"
+
+[[muncher]]
+index = 2
+picture = "OM_NameA2.png"
+name = "Vampirium"
+monster = "Ore6"
+
+[[muncher]]
+index = 3
+picture = "OM_NameA3.png"
+name = "Evermere"
+monster = "Ore8"
+
+[[muncher]]
+index = 4
+picture = "OM_NameA4.png"
+name = "Bauble"
+monster = "Ore10"
+
+[[muncher]]
+index = 5
+picture = "OM_NameA5.png"
+name = "Topazium"
+monster = "Ore12"
+
+[[muncher]]
+index = 6
+picture = "OM_NameA6.png"
+name = "Behemoure"
+monster = "Ore14"

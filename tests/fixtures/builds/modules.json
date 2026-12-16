@@ -205,6 +205,9 @@
  "test_npc_placement": [
   "1.20d"
  ],
+ "test_ore_muncher_ranks": [
+  "1.26"
+ ],
  "test_orion_poppy_facts": [
   "1.22"
  ],

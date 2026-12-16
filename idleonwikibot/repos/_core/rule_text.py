@@ -198,9 +198,13 @@ def level_formula(
 def _plain(node: Node, terms: Mapping[str, str | float], bound: Mapping[str, Any],
            others: float | None = None) -> str:
     named = _specialised(node, bound) or term_name(node)
-    if named is not None and named in terms:
-        written = terms[named]
-        return written if isinstance(written, str) else _full(written)
+    # A term named as the rule writes it, its indexes over the inputs (a page input such as
+    # `Research[19][Math.round(2*t)]`), is that term at every choice of the inputs.
+    as_written = term_name(node)
+    for one in (named, as_written):
+        if one is not None and one in terms:
+            written = terms[one]
+            return written if isinstance(written, str) else _full(written)
     kind = node.type
     if kind == "parenthesized_expression":
         return f"({_plain(node.named_children[0], terms, bound, others)})"
