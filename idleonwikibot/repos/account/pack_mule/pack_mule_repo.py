@@ -79,7 +79,7 @@ class PackMuleCraftRepo(Repository[PackMuleCraft]):
                 one = crafting.recipes[key]
                 reached = next((at + 1 for at, count in enumerate(counts) if count == order), None)
                 self.add(f"{title}|{order}", PackMuleCraft(
-                    list=title, order=order, item=ItemId(key), smithing=one.level_req_to_craft,
+                    list=title, order=order, item=ItemId(key), smithing=crafting.level(key),
                     materials=PackMulePart.from_records(one.components), reaches=reached))
 
 

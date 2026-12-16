@@ -60,13 +60,20 @@ class AnvilRecipeRepo(Repository[Recipe]):
         costs: list[list[list[str]]],
         levels: list[list[str]],
     ) -> None:
-        if not len(names) == len(costs) == len(levels):
+        if len(names) != len(costs):
             self.version.problem(
-                f"Anvil tab {tab + 1} has {len(names)} name(s), {len(costs)} "
-                f"cost(s) and {len(levels)} level(s); reading the shortest"
+                f"Anvil tab {tab + 1} has {len(names)} name(s) and {len(costs)} cost(s); reading the shorter"
             )
-        for index in range(min(len(names), len(costs), len(levels))):
-            level = levels[index]
+        count = min(len(names), len(costs))
+        if len(levels) < count:
+            # The game reads `ItemToCraftEXP[tab][index][0]` at the recipe's own position, so a
+            # recipe past the level list's end has no level in the game either.
+            self.version.problem(
+                f"Anvil tab {tab + 1} has {count} recipe(s) and {len(levels)} level(s); "
+                f"recipes {len(levels) + 1}..{count} have no level or EXP"
+            )
+        for index in range(count):
+            level = levels[index] if index < len(levels) else ["", ""]
             if len(level) < 2:
                 self.version.problem(
                     f"ItemToCraftEXP[{tab}][{index}] has {len(level)} column(s), "
@@ -77,8 +84,8 @@ class AnvilRecipeRepo(Repository[Recipe]):
                 # The level columns arrive as the strings the game wrote them as.
                 recipe = Recipe(
                     internal_name=names[index],
-                    level_req_to_craft=whole_of(level[0]),
-                    exp_given=whole_of(level[1]),
+                    level_req_to_craft=whole_of(level[0]) if level[0] else None,
+                    exp_given=whole_of(level[1]) if level[1] else None,
                     craft_number=index + 1,
                     tab=tab + 1,
                     components=[

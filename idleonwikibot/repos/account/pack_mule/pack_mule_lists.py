@@ -25,13 +25,15 @@ class Crafting:
     """The anvil's recipes by the item each makes, as the lists read them."""
 
     def __init__(self, recipes: Mapping[str, Recipe]) -> None:
-        self.recipes = dict(recipes)
+        #: Each recipe's craft level; a recipe with none (past its tab's level list) cannot be crafted.
+        self.levels = {key: level for key, one in recipes.items() if (level := one.level_req_to_craft) is not None}
+        self.recipes = {key: one for key, one in recipes.items() if key in self.levels}
 
     def name(self, key: str) -> str:
         return str(self.recipes[key].display_name or key)
 
     def level(self, key: str) -> int:
-        return int(self.recipes[key].level_req_to_craft)
+        return self.levels[key]
 
     def cost(self, key: str) -> int:
         """The raw materials a recipe takes in all, its intermediate crafts expanded."""

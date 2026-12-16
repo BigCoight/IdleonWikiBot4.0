@@ -15,4 +15,7 @@
 #   why         why the pages may be sent while it stands.
 
 problem = [
+  { repository = "MenagerieMissionRepo", message = "Research entries (52, 53, 54, 55) hold [34, 34, 34, 33] values; the first 34 are read, a mission past the units' end with no unit", why = "The game's units list (Research[55]) ends one entry before its mission texts, steps and bases (Research[52..54]); mission 34 is read with no unit, as the game has none for it. A change in the lengths changes the message and holds again." },
+  { repository = "AnvilRecipeRepo", message = "Anvil tab 7 has 48 recipe(s) and 24 level(s); recipes 25..48 have no level or EXP", why = "The anvil lists a tab's recipes by ItemToCraftNAME (48 on tab 7) and reads each one's level at its own position, `CustomLists.ItemToCraftEXP[floor(this._ItemToCraftID[0])][floor(this._ItemToCraftID[1])][0]` (ActorEvents_29 _event_ANVIL); ItemToCraftEXP[6] holds 24, so recipes 25..48 have no level in the game and are published with none." },
+  { repository = "MapExitRepo", message = "Firespark Gulch: requirement 1 (10 kills) is on no exit's portal", why = "A portal's kill requirement is the map's requirement at its portal ID, `KillsLeft2Advance[map][index10] = CustomLists.MapDetails[map][0][index10]` (ActorEvents_481); Miningz1's scene makes portals with IDs -1 and 0 only, so no portal asks for requirement 1." },
 ]
