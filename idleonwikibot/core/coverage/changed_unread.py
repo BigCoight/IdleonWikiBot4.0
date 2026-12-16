@@ -9,7 +9,8 @@ all say "unchanged". This lists each such entry.
 
 **Its readers are the repositories that ask for it by name** (``section_indexes``), and where
 nobody names it, every repository that reads the section. Only sections some repository reads
-are compared: a section nobody reads is the "Not yet read" list's.
+are compared: a section nobody reads is the "Not yet read" list's, and the code facts
+(``_customblocks``) are the update report's changed facts.
 """
 
 from __future__ import annotations
@@ -21,6 +22,7 @@ from pathlib import Path
 
 from idleonwikibot.core.coverage.column_reads import ColumnReads
 from idleonwikibot.core.extract.errors import SectionNotFound
+from idleonwikibot.core.extract.facts import FACTS_SECTION
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.models._core.plain_values import Shipped
 from idleonwikibot.repos._core.declared_sections import value_of
@@ -122,7 +124,8 @@ def between(previous: str | None, version: Version, reads: ColumnReads) -> dict[
     for repo in all_repositories():
         modules.setdefault(repo.__module__, []).append(repo.__name__)
     readers = entry_readers(modules, reads.readers)
-    found = changed_entries(Version(previous, version.sections_root), version, reads.sections(), readers)
+    sections = reads.sections() - {FACTS_SECTION}
+    found = changed_entries(Version(previous, version.sections_root), version, sections, readers)
     return {one.spelling: one.readers for one in found}
 
 
