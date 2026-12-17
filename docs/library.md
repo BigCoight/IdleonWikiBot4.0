@@ -19,6 +19,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - class `QuestKey` (`models._core.types`): A quest's key, ``<NPC>: <quest>``, the NPC by its spaced game name
 - `snake` (`core.text`): ``GuildBonus`` as the module or table name the tree uses: ``guild_bonus``
 - `file_stem` (`core.text`): ``assets/data/Ccards27.png`` -> ``Ccards27``: the file's name without folder or suffix
+- `file_named` (`core.text`): ``name`` as a file stem: each character Windows refuses in a file name made ``_``, ends trimmed
 - `nth` (`core.text`): ``values[index]``, or ``None`` past the end
 - `distinct` (`core.text`): ``values`` without repeats, each where it first comes
 - `mention` (`core.text`): The first of ``texts`` that names ``name``, and how it words it: its position, and as many of its words as ``name`` has from where ``name``'s first word stands (``Jelly Operator`` in "Boosts your Jelly Operator Bloodcell gain" for ``Jelly Operation``)

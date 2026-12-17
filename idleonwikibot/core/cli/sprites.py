@@ -6,7 +6,8 @@ sheet in ``images/Enemies/Sprites/<world>/``.
 
 The NPCs are cut in the same run and reported separately, into
 ``images/Npc/Sprites/``, and so is the scenery (a forge, a chest, a shop, the
-reef's fish), into ``images/Scenery/Sprites/<actor type>/``. They are a different job wearing the same coat: a
+reef's fish), into ``images/Scenery/Sprites/<actor type>/``, and the player's body,
+skill effects and gear, into ``images/Player/Sprites/`` (:mod:`store.player_sprites`). They are a different job wearing the same coat: a
 monster's strip has to have its grid worked out and its three animations found
 by two markers, while an NPC animation states its own grid and is one animation
 whole. See :mod:`store.npcs`.
@@ -44,6 +45,7 @@ from idleonwikibot.core.store.npcs import (
     export_version_npcs,
     export_version_scenery,
 )
+from idleonwikibot.core.store.player_sprites import export_version_player
 from idleonwikibot.core.store.sprites.export import export_version_sprites
 from idleonwikibot.core.store.sprites.report import write_report
 from idleonwikibot.core.tools.scenes.animated_crop import export_version_cuts
@@ -53,6 +55,12 @@ def add_parser(subcommands: argparse._SubParsersAction[argparse.ArgumentParser])
     sprites = subcommands.add_parser(
         "sprites",
         help="Cut a captured version's sprite sheets into animated GIFs.",
+        description=(
+            "Cut a captured version's sprite sheets into animated GIFs: monsters, NPCs, scenery, and the "
+            "player's body, skill effects and gear under images/Player/Sprites/ (Player, Skills, Weapons, "
+            "Helmets, Capes, Shirts), each gear picture named after its item, every frame listed in that "
+            "folder's _index.json."
+        ),
     )
     add_version(sprites)
     sprites.add_argument(
@@ -102,6 +110,7 @@ def run(args: argparse.Namespace) -> int:
             f"to."
         )
     args.version = resolved.label
+    destination: Path = args.exported_root / args.version
 
     pak = manifest = None
     if args.pak is not None or args.bundle is not None:
@@ -117,7 +126,7 @@ def run(args: argparse.Namespace) -> int:
         result = export_version_sprites(
             Pictures(archive, ImageCache(), pak, manifest),
             version,
-            args.exported_root / args.version,
+            destination,
             include_suspect=args.include_suspect,
             progress=bar,
             archive=archive,
@@ -133,7 +142,7 @@ def run(args: argparse.Namespace) -> int:
         npcs = export_version_npcs(
             Pictures(archive, ImageCache(), pak, manifest),
             version,
-            args.exported_root / args.version,
+            destination,
             progress=bar,
         )
     except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
@@ -144,7 +153,7 @@ def run(args: argparse.Namespace) -> int:
         scenery = export_version_scenery(
             Pictures(archive, ImageCache(), pak, manifest),
             version,
-            args.exported_root / args.version,
+            destination,
             progress=bar,
         )
     except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
@@ -152,15 +161,23 @@ def run(args: argparse.Namespace) -> int:
     for one in scenery:
         print(one.render().replace("NPC animations", "scenery animations"))
     try:
+        player = export_version_player(
+            Pictures(archive, ImageCache(), pak, manifest), version, destination,
+            progress=counter("player"),
+        )
+    except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
+        return fail(error)
+    print(player.render())
+    try:
         coins = export_version_coins(
-            Pictures(archive, ImageCache(), pak, manifest), version, args.exported_root / args.version
+            Pictures(archive, ImageCache(), pak, manifest), version, destination
         )
     except (MissingArtefact, NoPictures, NoNpcs, ValueError) as error:
         return fail(error)
     print(f"coins -> {coins}")
-    cuts = export_version_cuts(archive, version.entry, args.exported_root / args.version, args.sections_root)
+    cuts = export_version_cuts(archive, version.entry, destination, args.sections_root)
     print(cuts.render())
-    doubled = export_doubled(args.exported_root / args.version, args.version, args.sections_root)
+    doubled = export_doubled(destination, args.version, args.sections_root)
     print(f"{len(doubled)} pictures written at twice their size")
     return 0
 
