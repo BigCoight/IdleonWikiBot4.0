@@ -20,6 +20,15 @@ def file_stem(identifier: str) -> str:
     return identifier.rsplit("/", 1)[-1].rsplit(".", 1)[0]
 
 
+#: Characters a Windows file name may not hold.
+FILE_UNSAFE = re.compile(r'[<>:"/\\|?*]')
+
+
+def file_named(name: str) -> str:
+    """``name`` as a file stem: each character Windows refuses in a file name made ``_``, ends trimmed."""
+    return FILE_UNSAFE.sub("_", name).strip(" .")
+
+
 def nth[T](values: Sequence[T], index: int) -> T | None:
     """``values[index]``, or ``None`` past the end."""
     return values[index] if index < len(values) else None

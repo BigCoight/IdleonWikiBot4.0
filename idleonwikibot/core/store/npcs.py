@@ -181,6 +181,7 @@ def export_version_actor(
     category: str,
     subfolder: str | None = None,
     progress: Progress | None = None,
+    as_npcs: bool = True,
 ) -> NpcExport:
     """Write every animation of the actor type ``actor`` as a GIF, into
     ``images/<category>/Sprites/[<subfolder>/]``.
@@ -190,30 +191,35 @@ def export_version_actor(
         version: The capture to cut.
         destination: The version's ``exported/<v>/`` root.
         progress: Called with ``(done, total, name)`` per NPC.
+        as_npcs: Cut as the NPCs are: played in the order the NPC frame rules
+            give, named with underscores spaced, one frame as a GIF. Otherwise each
+            animation in its sheet's order under the game's own name, one frame as a PNG.
 
     Raises:
         NoNpcs: If the resource table does not name the NPC actor type.
         NoPictures: If nothing on this machine holds this version's art.
     """
-    entry = version.entry
-    archive = pictures.archive
-    source = archive.read_bundle(entry.sha256)
-    pak = pictures.pak or Pak(
-        data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label
-    )
+    source, pak, read = actor_inputs(pictures, version)
     sprite = actor_sprite(source, pak, actor)
-    read = picture_source(pictures, entry, version.assets()).read
     root = destination / IMAGES_DIR / category / SPRITES / (subfolder or "")
     result = NpcExport(root=root, sprite=sprite.name, absent=_absent(sprite))
-    rules, result.rules_refused = frame_rules(source)
+    rules, result.rules_refused = frame_rules(source) if as_npcs else (None, "")
     root.mkdir(parents=True, exist_ok=True)
 
     total = len(sprite.animations)
     for index, animation in enumerate(sprite.animations, start=1):
         if progress is not None:
             progress(index, total, animation.name)
-        _write_one(sprite, animation, read, result, rules)
+        _write_one(sprite, animation, read, result, rules, as_npcs)
     return result
+
+
+def actor_inputs(pictures: Pictures, version: ArchivedVersion) -> tuple[bytes, Pak, Source]:
+    """A capture's bundle, its packed blob and where its pictures are read from."""
+    entry, archive = version.entry, pictures.archive
+    source = archive.read_bundle(entry.sha256)
+    pak = pictures.pak or Pak(data=archive.pak_path(entry.sha256).read_bytes(), origin=entry.label)
+    return source, pak, picture_source(pictures, entry, version.assets()).read
 
 
 def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
@@ -225,7 +231,8 @@ def frame_rules(source: bytes) -> tuple[FrameRules | None, str]:
 
 
 def _write_one(
-    sprite: Sprite, animation: Animation, read: Source, result: NpcExport, rules: FrameRules | None = None
+    sprite: Sprite, animation: Animation, read: Source, result: NpcExport, rules: FrameRules | None = None,
+    as_npcs: bool = True,
 ) -> None:
     """Cut one animation off its sheet and write it, or say why not."""
     identifier = f"assets/graphics/1x/sprite-{sprite.id}-{animation.id}.png"
@@ -245,7 +252,7 @@ def _write_one(
     rule = next((one for one in rules.rules if one.animation == animation.name), None) if rules else None
     bob = next((one for one in rules.bobs if one.animation == animation.name), None) if rules else None
     squash = next((one for one in rules.squashes if one.animation == animation.name), None) if rules else None
-    order = shown(rule, _stated(animation))
+    order = shown(rule, stated_durations(animation))
     # Trimmed to what the frames draw, one box for them all so nothing jumps.
     frames = framed([cut[one.frame] for one in order])
     durations = [min(one.ms, LONGEST_HOLD) for one in order]
@@ -256,7 +263,11 @@ def _write_one(
         frames = upscaled(frames)
         if bob is not None and len(frames) == 1:
             frames, durations = bobbed(frames[0], bob_offsets(bob))
-    save_transparent_gif(frames, durations, result.root / f"{_name(animation)}.gif")
+    stem = _name(animation) if as_npcs else animation.name
+    if not as_npcs and len(frames) == 1:
+        frames[0].save(result.root / f"{stem}.png")
+    else:
+        save_transparent_gif(frames, durations, result.root / f"{stem}.gif")
     if rule is not None or bob is not None or squash is not None:
         result.replayed.append(animation.name)
     result.written += 1
@@ -280,7 +291,7 @@ def _name(animation: Animation) -> str:
 LONGEST_HOLD = 1000
 
 
-def _stated(animation: Animation) -> list[int]:
+def stated_durations(animation: Animation) -> list[int]:
     """One duration per frame as the record states it, filled out where the record is short."""
     stated = list(animation.durations)
     return stated[: animation.frames] if len(stated) >= animation.frames else (
@@ -289,7 +300,7 @@ def _stated(animation: Animation) -> list[int]:
 
 def _durations(animation: Animation) -> list[int]:
     """One duration per frame, none past :data:`LONGEST_HOLD`."""
-    return [min(one, LONGEST_HOLD) for one in _stated(animation)]
+    return [min(one, LONGEST_HOLD) for one in stated_durations(animation)]
 
 
 def _absent(sprite: Sprite) -> tuple[int, ...]:

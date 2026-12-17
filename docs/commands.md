@@ -313,6 +313,8 @@ python -m idleonwikibot images
 
 ### `sprites`
 
+Cut a captured version's sprite sheets into animated GIFs: monsters, NPCs, scenery, and the player's body, skill effects and gear under images/Player/Sprites/ (Player, Skills, Weapons, Helmets, Capes, Shirts), each gear picture named after its item, every frame listed in that folder's _index.json.
+
 *writes under `generated/`, which two commands rebuild.*
 
 ```bash
