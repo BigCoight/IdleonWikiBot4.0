@@ -169,6 +169,9 @@ function p.prizes(frame)
         for _, given in ipairs(tier.items) do
             prizes[#prizes + 1] = T.amount(given.quantity) .. 'x ' .. item(given.name)
         end
+        for _ in ipairs(tier.gifts or {}) do
+            prizes[#prizes + 1] = '1x {{Icons|Daily Gift|link=Daily Gifts|text=Daily Gift}}'
+        end
         rows[#rows + 1] = {
             key = tier.tier,
             line = " style='background-color: " .. (TIER_COLOURS[tier.tier] or 'transparent') .. "'",
