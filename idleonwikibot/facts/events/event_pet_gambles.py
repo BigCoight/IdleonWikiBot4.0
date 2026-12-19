@@ -32,10 +32,10 @@ from idleonwikibot.repos._core.places import Place
 
 #: Where both screens read the crystals and the tries.
 SCREENS = (Name("getMyStars"), Name("getCompanionGuarantee"))
-STARS = "round(max(0, engine.getMyStars()))"
+STARS = "round(max(0, $_.getMyStars()))"
 COUNT, NUMBER = Int(), Number()
 
-WISH_COST = f"$$$ && {STARS} >= $cost && (this._GenINFO[$at] = engine.getCompanionGuarantee($box), $$$)"
+WISH_COST = f"$$$ && {STARS} >= $cost && (this._GenINFO[$at] = $_.getCompanionGuarantee($box), $$$)"
 #: The wish: its cost, its odds and its tries left.
 WISH = Pieces(
     (
@@ -49,15 +49,15 @@ WISH = Pieces(
 )
 
 PET_BUY = (
-    f"$$$ && {STARS} >= this._GenINFO[$_] && (this._GenINFO[$_] = {STARS}, engine.buyCompanionBox($box), $$$)"
+    f"$$$ && {STARS} >= this._GenINFO[$_] && (this._GenINFO[$_] = {STARS}, $_.buyCompanionBox($box), $$$)"
 )
 #: The event pet: its box, where it opens, its odds and its tries left.
 PET = Pieces(
     (
         Same(PET_BUY),
-        Same("$opens < engine.getMyStars() || engine.getCompanionGuarantee($box) > 0"),
-        Same('"1_in_" + round(($base - min($cap, max(0, engine.getCompanionGuarantee($box)) / $divide)) * 10) / 10'),
-        Same("round($pity - max(0, engine.getCompanionGuarantee($box)))"),
+        Same("$opens < $_.getMyStars() || $_.getCompanionGuarantee($box) > 0"),
+        Same('"1_in_" + round(($base - min($cap, max(0, $_.getCompanionGuarantee($box)) / $divide)) * 10) / 10'),
+        Same("round($pity - max(0, $_.getCompanionGuarantee($box)))"),
     ),
     holes={"box": COUNT, "opens": COUNT, "base": NUMBER, "cap": NUMBER, "divide": NUMBER, "pity": COUNT},
     anchor=SCREENS,
