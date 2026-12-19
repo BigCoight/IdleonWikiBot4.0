@@ -20,8 +20,8 @@ adds its rows here.
 draws every row of its slice. An entity page is its kind (``{{History|item}}``,
 ``{{History|enemy}}``) and its title, and draws only the entity's own rows: a
 row whose name is drawn through the wiki's display template
-(:data:`changes.DISPLAY`), ``{{ItemDisplay|X}}``, is X's (its item row, its card
-row; an enemy's row and its companion row). A row of another table that names
+(:data:`subject_drawings.DISPLAY`), ``{{ItemDisplay|X}}``, is X's (its item row, its card
+row; an enemy's row, not a pet's). A row of another table that names
 the entity in a field (an enemy's drop, a recipe using the item) is not drawn on
 the entity's page; it belongs to its own.
 
@@ -47,11 +47,11 @@ from idleonwikibot.core.store import generated_files
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.archived_version import ArchivedVersion
 from idleonwikibot.core.store.entry import Artefact
-from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay
 from idleonwikibot.core.wiki.changelog_page.titles import DATA_FILE
 from idleonwikibot.core.wiki.client import INCLUDE_CAP, Wiki
 from idleonwikibot.core.wiki.read_client import BATCH
+from idleonwikibot.core.wiki.subject_drawings import DISPLAY, DRAWN, heading_kind
 from idleonwikibot.core.wiki.trees import Tree, folder_of
 from idleonwikibot.repos._core.names import NameSource
 
@@ -67,7 +67,7 @@ BEFORE_FIRST = "before 1.00"
 SYSTEM = "system"
 KIND = {NameSource.ITEM: "item", NameSource.MONSTER: "enemy"}
 #: The kind of entity each of the wiki's display templates draws.
-DRAWS = {changes.DISPLAY[source]: kind for source, kind in KIND.items()}
+DRAWS = {DRAWN[DISPLAY[source]]: kind for source, kind in KIND.items()}
 #: An entity named through one of the wiki's display templates.
 NAMED = re.compile(r"\{\{(" + "|".join(sorted(DRAWS)) + r")\|([^|}]+)")
 #: The row lists of a table node.
@@ -267,7 +267,7 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[tuple[str, str], lis
     for path, rows in data.items():
         repo = path.rpartition("/")[2]
         style = style_for(repo)
-        kind = KIND.get(style.names) if style.names else None
+        kind = KIND.get(style.names) if style.names and heading_kind(style) is DISPLAY.get(style.names) else None
         if repo not in published or kind is None or not isinstance(rows, Mapping):
             continue
         for key, row in rows.items():

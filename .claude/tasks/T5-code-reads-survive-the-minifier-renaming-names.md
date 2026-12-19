@@ -27,3 +27,9 @@ D4 ships a stopgap: `core/extract/rule_expressions.as_read` matches a declared t
 - Every fact reads every archived build it read before (`facts-history`, the whole run), with identical records apart from the renamed names now spelled canonically. A restructure is proven by identical output: run `output-compare` once.
 - A test renames a bundle's parameters, locals and engine alias and reads the same records (a cut or a synthetic bundle, as `tests/test_rule_input_names.py` does).
 - The 1.27 report's changed rules, before and after, with the renames-only count.
+
+## Found on 1.27 (event pet gambles)
+
+A fact that reads a part as optional (Either, Present, absent) misses silently when a receiver alias changes. On 1.27, `engine.getMyStars()` became `t.getMyStars()`, and `event_pet_gambles` gave `{"wish": null, "pet": null}` with no refusal. Count every pattern that still names `engine.x(...)` and check each one on 1.27, not only the ones that refused. An optional part matching nothing on a build where the code holds the call should refuse.
+
+Also: `archive history` has no way to redo one capture (`--redo <label>`). Today the 1.27 entry has to be removed by hand from each `generated/exported/history/*.json`. An attempt raised the Any count in `core/store/history.py`, so do it without `Any`.

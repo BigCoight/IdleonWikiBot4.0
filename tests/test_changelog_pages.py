@@ -28,6 +28,7 @@ from idleonwikibot.core.diff.presentation.model_style import (
     styles,
 )
 from idleonwikibot.core.diff.presentation.words import internal, title_of, words
+from idleonwikibot.core.diff.subjects import SubjectKind
 from idleonwikibot.core.wiki import changes
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.models._core.columns import column
@@ -623,10 +624,10 @@ def test_only_the_models_that_need_it_declare_a_title() -> None:
     # colour; `MenagerieJellyPanelRepo` by its panel's name.
     #
     # `NamedBonusRepo` is keyed by the key its bonus term matches
-    # (`Have_ban_k`, `PetArenaCrucBonus:4`) and carries the wiki's name.
+    # (`Have_ban_k`, `PetArenaCrucBonus:4`) and carries the wiki's name; `DailyGiftMiscRewardRepo` by its draw's place.
     assert declared == [
-        "AlchemyBubbleRepo", "BubbaCharismaRepo", "BubbaMegafleshRepo", "DailyGiftPlushieRepo",
-        "EquinoxUpgradeRepo", "HarpNoteRepo", "JellyCellRepo", "JellyFeverFacts",
+        "AlchemyBubbleRepo", "BubbaCharismaRepo", "BubbaMegafleshRepo", "DailyGiftMiscRewardRepo",
+        "DailyGiftPlushieRepo", "EquinoxUpgradeRepo", "HarpNoteRepo", "JellyCellRepo", "JellyFeverFacts",
         "JellyObstructionRepo", "MapRepo", "MenagerieBoostRepo", "MenagerieJellyPanelRepo",
         "MenagerieJellyRepo", "MenagerieMissionRepo", "MenagerieUnlockRepo", "MineheadOpponent",
         "MineheadOpponentRepo", "MonumentRepo", "NamedBonusRepo", "OreMunchFoodRepo",
@@ -830,16 +831,16 @@ def test_a_row_is_drawn_with_the_template_for_its_own_namespace() -> None:
     # declaration and never guessed from a name: 52 ids are in both of the
     # game's namespaces and mean different things in each.
     item = RowLine(kind="added", title="Lucky Candle", key="Quest111")
-    assert "{{ItemDisplay|Lucky Candle}}" in changes._row(item, names=NameSource.ITEM)
+    assert "{{ItemDisplay|Lucky Candle}}" in changes._row(item, drawn=SubjectKind.Item)
     monster = RowLine(kind="added", title="Ancientfish", key="w7b9")
     assert "{{MonsterDisplay|Ancientfish}}" in changes._row(
-        monster, names=NameSource.MONSTER
+        monster, drawn=SubjectKind.Monster
     )
 
 
 def test_a_row_in_neither_namespace_is_left_as_its_name() -> None:
     row = RowLine(kind="added", title="Blunder Hills", key="GrasslandaTown")
-    drawn = changes._row(row, names=None)
+    drawn = changes._row(row, drawn=None)
     assert "Display" not in drawn
     assert "Blunder Hills" in drawn
 
@@ -849,7 +850,7 @@ def test_a_row_the_game_names_nothing_keeps_its_key_undecorated() -> None:
     # picture under `EquipmentHats141`. A template call there is a red link
     # with nothing behind it.
     row = RowLine(kind="added", title="", key="EquipmentHats141")
-    drawn = changes._row(row, names=NameSource.ITEM)
+    drawn = changes._row(row, drawn=SubjectKind.Item)
     assert "ItemDisplay" not in drawn
     assert "EquipmentHats141" in drawn
 

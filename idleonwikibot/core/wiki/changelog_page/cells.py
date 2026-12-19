@@ -16,6 +16,7 @@ from idleonwikibot.core.wiki import changes, curves, numbers
 from idleonwikibot.core.wiki.changelog_page.marking import marking
 from idleonwikibot.core.wiki.part import said, with_breaks
 from idleonwikibot.core.wiki.readouts import without_phrases
+from idleonwikibot.core.wiki.subject_drawings import is_drawn
 from idleonwikibot.views.picture_index import PictureIndex, RowPicture
 
 #: A field name that says its value may be a probability.
@@ -160,7 +161,7 @@ class Cells:
 
     def picture(self, key: str, row: Any, name: str) -> RowPicture:
         """The row's picture on the wiki, or none: a name already drawn keeps its drawing."""
-        if self.pictures is None or "{{" in name:
+        if self.pictures is None or is_drawn(name):
             return RowPicture()
         return self.pictures.of(self.repository, key) or self.pictures.named(self.repository, name)
 
