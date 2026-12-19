@@ -267,7 +267,7 @@ def entities(data: Mapping[str, Any], names: Names) -> dict[tuple[str, str], lis
     for path, rows in data.items():
         repo = path.rpartition("/")[2]
         style = style_for(repo)
-        kind = KIND.get(style.names) if style.names and heading_kind(style) is DISPLAY[style.names] else None
+        kind = KIND.get(style.names) if style.names and heading_kind(style) is DISPLAY.get(style.names) else None
         if repo not in published or kind is None or not isinstance(rows, Mapping):
             continue
         for key, row in rows.items():

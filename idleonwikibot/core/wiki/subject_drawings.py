@@ -39,6 +39,11 @@ def drawing(kind: SubjectKind, name: str) -> str:
     return template.inline(DRAWN[kind], name)
 
 
+def is_drawn(name: str) -> bool:
+    """Whether a name is already drawn: a template call, or a pet's picture and link."""
+    return "{{" in name or "[[" in name
+
+
 def heading_kind(style: RowStyle) -> SubjectKind | None:
     """What a repository's row headings are drawn as: its model's own kind, else its keys' namespace."""
     return style.drawn or (DISPLAY.get(style.names) if style.names else None)

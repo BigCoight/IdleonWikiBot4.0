@@ -15,7 +15,7 @@ from idleonwikibot.core.wiki import changes
 from idleonwikibot.core.wiki.changelog_page.cells import Cells, _curve, _fields, filled
 from idleonwikibot.core.wiki.changelog_page.marking import gameplay, marking
 from idleonwikibot.core.wiki.part import with_breaks
-from idleonwikibot.core.wiki.subject_drawings import heading_kind
+from idleonwikibot.core.wiki.subject_drawings import heading_kind, is_drawn
 from idleonwikibot.views.picture_index import PictureIndex
 
 
@@ -158,7 +158,7 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
         or _own_name(row, whole)
         or changes._display(row, heading_kind(style_for(page.slug)))
     )
-    if "{{" not in name:
+    if not is_drawn(name):
         name = with_breaks(filled(_marked_by(rule, name, whole, row.key), whole)).replace("<br>", " ")
     drawn = cells.picture(row.key, whole, name)
     cells.curve_shown = _marked(whole) and _curve(whole) is not None
