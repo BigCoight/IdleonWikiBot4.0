@@ -121,6 +121,7 @@ Tasks filed before 2026-11-03 are **series B**: old `W118` is `B118`, and a W nu
 | D4 | [Read the 1.27 event update (ten refused code facts)](tasks/D4-read-the-1-27-event-update-ten-refused-code-facts.md) | — | **Opus** | **medium** | M | ✅ Done 2026-12-19, merged | facts, event shop, arcade, glimbo, worship data |
 | T6 | [Make a full update run take minutes, not an hour](tasks/T6-make-a-full-update-run-take-minutes-not-an-hour.md) | — | **Opus** | **high** | L | ⏸ Filed 2026-12-19, held by the maintainer | update steps, export cache, changelog, slow facts |
 | T5 | [Code reads survive the minifier renaming names](tasks/T5-code-reads-survive-the-minifier-renaming-names.md) | — | **Opus** | **high** | L | **Ready** (after D4 merges): parameters by position, locals renamed and outer aliases resolved in the canonical tree, rules compared canonically; replaces `as_read` | `core/logic/canonical.py`, `core/extract/rule_expressions.py`, `facts/`, changelog |
+| C3 | [Data page diffs show only real changes](tasks/C3-data-page-diffs-show-only-real-changes.md) | — | **Opus** | **medium** | M | ⏸ Filed 2026-12-19, held by the maintainer | data page writer, Slab, ItemSource |
 | L2 | [The game's logic on the wiki, named, by system, with its changes](tasks/L2-the-games-logic-on-the-wiki.md) | [dispatch](prompts/L2-the-games-logic-on-the-wiki.md) | **Opus** | **high** | L | ⏸ **Paused** (`wt-W94`), resumes after the cleanup. | logic export, new subject modules and data pages, `logic_ids.toml`, History |
 
 
