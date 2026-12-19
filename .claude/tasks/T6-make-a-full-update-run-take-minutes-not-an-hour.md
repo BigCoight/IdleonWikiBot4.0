@@ -37,7 +37,8 @@ The causes:
 3. **Narrower reruns.** Fingerprint each step, and each repository within export, by the code it actually reaches. A changed shared module reruns only the steps and repositories whose own output can change. A test edits one repository's code and asserts only it and its readers rerun.
 4. **Parallel steps.** Run the independent steps side by side, within the machine's cores, with output order unchanged and each step's log kept separate.
 5. **Slowest facts.** Speed up the top three facts by time (`god_rank_terms` first) without changing their values. A test compares old and new output on a cut.
-6. **Targets:** under 10 minutes for a full run on the newest build, and under 3 minutes for a rerun after a one-repository edit. Report the before and after times.
+6. **Promote a branch's overlay.** Add a command that moves a merged branch's overlay (`generated/branches/<branch>/sections/<v>`, `exported/<v>` and `latest/`) into main's `generated/`, where every step's recorded code hash matches main's code. Then `update` on main reruns nothing that the branch already ran.
+7. **Targets:** under 10 minutes for a full run on the newest build, and under 3 minutes for a rerun after a one-repository edit. Report the before and after times.
 
 ## Out of scope
 
