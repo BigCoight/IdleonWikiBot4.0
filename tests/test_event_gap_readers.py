@@ -212,6 +212,24 @@ def test_a_ribbon_on_the_shelf_is_the_1_04_form() -> None:
     ]
 
 
+
+def test_a_daily_gift_box_is_its_own_prize() -> None:
+    gift = 'q._customBlock_ActionBlock("GiveGiftbox","_",0,0)'
+    computed = 'q._customBlock_ActionBlock("GiveGiftbox","_",t._DN1,0)'
+    chain = (
+        "_event_Events:function(){var t=this;1==t._GenINFO[213]&&c.runLater(100,(function(e){"
+        f"0==t._GenINFO[249]?(t._DN4=0,{raised(310, 10)},{gift},{gift}):"
+        f"1==t._GenINFO[249]?(t._DN4=1,{raised(310, 5)},{computed}):(t._DN4=2,{raised(310, 1)})"
+        "}))}"
+    )
+    source = screen(LIVE, f"{READS},{chain}")
+    [ticket] = rows(EVENT_SCREEN.read(parse(source).root_node, source), "chains")
+    assert [(one["gifts"], one["computed"]) for one in rows(ticket, "tiers")] == [
+        ([[0, 0], [0, 0]], []),
+        ([], [computed]),
+        ([], []),
+    ]
+
 @pytest.fixture(scope="module")
 def v122(cut: Callable[..., Version]) -> Version:
     return cut(1)

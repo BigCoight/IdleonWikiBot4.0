@@ -15,7 +15,7 @@ Each edition holds, as its entry asks:
 
 - ``minigame``: the live minigame's tiers, best first, each with the chance the
   screen shows and what it pays: account prizes by slot (Event Points, Cosmic
-  Balls), items, and cooking ribbons;
+  Balls), items, cooking ribbons, and Daily Gifts boxes;
 - ``shop``: the lineup in the game's order, four to a page, at this build's
   prices;
 - ``boxes``: each box's loot for an ordinary box (:mod:`.boxes`);
@@ -30,13 +30,14 @@ by ``edition=``; a box's call draws what it states and each of its tables.
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any
 
 from idleonwikibot.core.wiki import columns as col
 from idleonwikibot.core.wiki.columns import Field
 from idleonwikibot.core.wiki.subject import Group, Highlight, Subject, Table
 from idleonwikibot.repos._core.places import Place
-from idleonwikibot.subjects._core.editions import payload
+from idleonwikibot.subjects._core.editions import MinigameTier, payload
 from idleonwikibot.subjects.events.box_text import (
     box_item,
     box_lines,
@@ -65,6 +66,11 @@ AMOUNT = col.choose(by=Field("amount_kind"), kinds={
     "range": col.amount(field="low", after="&ndash;", then=[col.amount(field="high")]),
     "one": col.amount(field="quantity"),
 })
+
+
+#: A Daily Gifts box a tier gives, by box type: the screen's name for the prize, with the
+#: picture the calendar draws for the type (``DG_GiftSmall<type>``). A type not here fails.
+GIFT_BOXES = {0: "{{Icons|Daily Gift|link=Daily Gifts|text=Daily Gift}}"}
 
 
 class Events(Subject):
@@ -198,14 +204,20 @@ class Events(Subject):
             minigame = edition.get("minigame")
             if not minigame:
                 continue
-            for tier in minigame["tiers"]:
-                prizes = [{"kind": "ribbon", "quantity": None,
-                           "label": f"1x {{{{Icons|Ribbon Rank {rank}|text=Ribbon Rank {rank}}}}}"}
-                          for rank in tier["ribbons"]]
-                prizes += [{"kind": "amount", "quantity": one["quantity"], "label": self._currency(one["slot"], True)}
-                           for one in tier["currencies"]]
-                prizes += [{"kind": "amount", "quantity": one["quantity"], "label": box_item(one["name"])}
-                           for one in tier["items"]]
+            tiers: list[MinigameTier] = minigame["tiers"]
+            for tier in tiers:
+                # Ribbons, then account prizes, Daily Gifts boxes and items.
+                prizes = [
+                    *({"kind": "ribbon", "quantity": None,
+                       "label": f"1x {{{{Icons|Ribbon Rank {rank}|text=Ribbon Rank {rank}}}}}"}
+                      for rank in tier["ribbons"]),
+                    *({"kind": "amount", "quantity": one["quantity"], "label": self._currency(one["slot"], True)}
+                      for one in tier["currencies"]),
+                    *({"kind": "amount", "quantity": count, "label": GIFT_BOXES[box]}
+                      for box, count in sorted(Counter(tier["gifts"]).items())),
+                    *({"kind": "amount", "quantity": one["quantity"], "label": box_item(one["name"])}
+                      for one in tier["items"]),
+                ]
                 out.append({"edition": edition["key"], "tier": tier["tier"], "prizes": prizes,
                             "chance": tier["chance"], "prize_caption": minigame.get("name") or "Prizes"})
         return out
