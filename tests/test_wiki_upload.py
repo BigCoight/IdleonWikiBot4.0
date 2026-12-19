@@ -291,10 +291,10 @@ def _changes_run(
     monkeypatch: pytest.MonkeyPatch, wiki: object, root: Path, *rest: str
 ) -> int:
     monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.Wiki", lambda api: wiki)
-    monkeypatch.setattr(
-        "idleonwikibot.core.cli.wiki_upload.resolve",
-        lambda archive, version: (None, _Resolved()),
-    )
+    monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.resolve", lambda archive, version: (None, _Resolved()))
+    def fits(*_: object) -> list[str]:
+        return []
+    monkeypatch.setattr("idleonwikibot.core.cli.wiki_upload.hub.oversized", fits)
     return main(
         [
             "wiki-upload",

@@ -38,9 +38,9 @@ from idleonwikibot.core.diff.changelog.pages import FieldLine, Page, PatchPages,
 from idleonwikibot.core.diff.presentation.model_style import style_for
 from idleonwikibot.core.diff.subjects import Subject, SubjectKind
 from idleonwikibot.core.wiki import numbers, template
+from idleonwikibot.core.wiki.subject_drawings import drawing, heading_kind
 from idleonwikibot.repos._core import overrides
 from idleonwikibot.repos._core.combined_captures import source_names
-from idleonwikibot.repos._core.names import NameSource
 from idleonwikibot.repos._core.registry import all_repositories
 
 #: The markup that opens the pair of columns, and what closes them.
@@ -253,9 +253,8 @@ def _bold(text: str, depth: int, drawn: SubjectKind | None = None) -> str:
     editor should be told about.
     """
     said = _plain(text)
-    drawing = DRAWN.get(drawn) if drawn else None
-    if drawing:
-        said = template.inline(drawing, said)
+    if drawn:
+        said = drawing(drawn, said)
     return template.inline("patchnote/bold", said, depth) + "\n"
 
 
@@ -343,12 +342,9 @@ def _drawn(said: str, subject: Subject | None) -> str:
         said = said[: -len(subject.odds)] + f" ({template.inline(CHANCE, subject.chance)})"
     if not subject.shown or subject.kind is None:
         return said
-    drawn = DRAWN.get(subject.kind)
-    if not drawn or subject.shown not in said:
+    if subject.shown not in said:
         return said
-    return said.replace(
-        subject.shown, template.inline(drawn, subject.argument), 1
-    )
+    return said.replace(subject.shown, drawing(subject.kind, subject.argument), 1)
 
 
 def _side(value: str) -> str:
@@ -368,32 +364,11 @@ def _side(value: str) -> str:
     return " " if value == ABSENT or not value else value
 
 
-#: The wiki's own template for drawing a row's heading, by the namespace its
-#: name is in. Each takes a display name, draws the file the wiki holds for it
-#: and links the page. There is one per namespace and no more: 52 ids are in
-#: both, so which to reach for is read from a repository's own declaration and
-#: never guessed from a name.
-DISPLAY = {
-    NameSource.ITEM: "ItemDisplay",
-    NameSource.MONSTER: "MonsterDisplay",
-}
-
 #: The wiki's template for a probability, drawn "1 in N" with the percentage on hover.
 CHANCE = "Chancedisplay"
 
-#: The wiki's own template for drawing what a *sentence* is about. Money is why
-#: this is not the same map as :data:`DISPLAY`: a coin drop names nothing, and
-#: `Coindisplay` takes the amount and draws the denominations it comes to --
-#: which is what the quest pages have always written for a coin reward.
-DRAWN = {
-    SubjectKind.Item: "ItemDisplay",
-    SubjectKind.Monster: "MonsterDisplay",
-    SubjectKind.Coins: "Coindisplay",
-    SubjectKind.Talent: "TalentDisplay",
-}
 
-
-def _display(row: RowLine, names: NameSource | None) -> str:
+def _display(row: RowLine, drawn: SubjectKind | None) -> str:
     """A row's name, drawn as the thing it names.
 
     A template call is what turns a column of names into something a reader
@@ -413,16 +388,15 @@ def _display(row: RowLine, names: NameSource | None) -> str:
     behind: of the 384 the game defines, 185 have an `Idle.gif` and 275 have a
     page at all.
     """
-    drawn = DISPLAY.get(names) if names else None
     if drawn and row.title:
-        return template.inline(drawn, row.title)
+        return drawing(drawn, row.title)
     return row.title or row.key
 
 
 def _row(
     row: RowLine,
     depth: int = ROW,
-    names: NameSource | None = None,
+    drawn: SubjectKind | None = None,
     heading: str = "",
     repository: str = "",
 ) -> str:
@@ -446,7 +420,7 @@ def _row(
     bookkeeping -- a reader is told a number of fields exist that they are not
     being shown, which they can do nothing with.
     """
-    shown = _display(row, names)
+    shown = _display(row, drawn)
     named = bool(heading) and shown == heading
     out = "" if named else _bold(shown, depth)
     at = depth if named else depth + 1
@@ -462,7 +436,7 @@ def _row(
 def _table(
     heading: str,
     rows: list[RowLine],
-    names: NameSource | None = None,
+    drawn: SubjectKind | None = None,
     repository: str = "",
 ) -> str:
     """One table: a heading, its rows, and the marker that closes it."""
@@ -470,7 +444,7 @@ def _table(
         return ""
     out = template.inline("patchnote/head", f"changed={heading}") + "\n"
     out += "".join(
-        _row(one, names=names, heading=heading, repository=repository)
+        _row(one, drawn=drawn, heading=heading, repository=repository)
         for one in rows
     )
     return out + "|}\n\n"
@@ -479,7 +453,7 @@ def _table(
 def _sections(
     title: str,
     rows: list[RowLine],
-    names: NameSource | None = None,
+    drawn: SubjectKind | None = None,
     repository: str = "",
 ) -> str:
     """One column's rows, in a table per sort of thing they are.
@@ -503,12 +477,12 @@ def _sections(
     apart.
     """
     if not any(row.group for row in rows):
-        return _table(title, rows, names, repository)
+        return _table(title, rows, drawn, repository)
     grouped: dict[str, list[RowLine]] = {}
     for row in rows:
         grouped.setdefault(row.group or title, []).append(row)
     return "".join(
-        _table(heading, found, names, repository)
+        _table(heading, found, drawn, repository)
         for heading, found in grouped.items()
     )
 
@@ -537,10 +511,10 @@ def page_text(page: Page) -> str:
     removed = [one for one in page.rows if one.kind == "removed"]
     added = [one for one in page.rows if one.kind == "added"]
 
-    names = style_for(page.slug).names
-    left = _sections(page.title, changed, names, page.slug)
-    left += _table(f"{page.title} -- removed", removed, names, page.slug)
-    right = _sections(page.title, added, names, page.slug)
+    drawn = heading_kind(style_for(page.slug))
+    left = _sections(page.title, changed, drawn, page.slug)
+    left += _table(f"{page.title} -- removed", removed, drawn, page.slug)
+    right = _sections(page.title, added, drawn, page.slug)
 
     return OPEN + "==Changes==\n" + left + BETWEEN + "==New==\n" + right + CLOSE
 

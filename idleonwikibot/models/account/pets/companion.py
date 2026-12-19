@@ -136,6 +136,8 @@ class Companion(Model, WordsInDesc):
         #: one is inserted anywhere before it, which is a change to the menu rather
         #: than to any companion.
         hide = ("order", "id")
+        #: Keyed in the monster namespace, but a companion is a pet, not that monster.
+        drawn = "Pet"
 
     @model_validator(mode="after")
     def _drop_the_upgrade_it_does_not_have(self) -> Self:
