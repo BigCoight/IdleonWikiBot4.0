@@ -74,6 +74,8 @@ class SubjectKind(StrEnum):
     Monster = "Monster"
     Coins = "Coins"
     Talent = "Talent"
+    #: A companion: drawn with its picture, but a pet has no page of its own.
+    Pet = "Pet"
 
 
 class Names(Protocol):
