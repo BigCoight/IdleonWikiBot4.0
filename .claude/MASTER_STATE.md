@@ -119,6 +119,7 @@ Tasks filed before 2026-11-03 are **series B**: old `W118` is `B118`, and a W nu
 | T3 | [Sends stop on new problems, unread game data and a stale picture index](tasks/T3-sends-stop-on-new-problems-unread-game-data-and-a-stale-picture-index.md) | — | **Opus** | **medium** | M | ✅ Done 2026-12-16, merged (019e1a43d) | wiki-update, changelog, wiki-pictures |
 | T4 | [Cut player, weapon, helmet and skill sprites into named animations](tasks/T4-cut-player-weapon-helmet-and-skill-sprites-into-named-animations.md) | — | **Opus** | **medium** | M | ✅ Done 2026-12-17, merged (96c5080f5) | sprites, store, images |
 | D4 | [Read the 1.27 event update (ten refused code facts)](tasks/D4-read-the-1-27-event-update-ten-refused-code-facts.md) | — | **Opus** | **medium** | M | ✅ **Ready** 2026-12-19 | facts, event shop, arcade, glimbo, worship data |
+| T6 | [Make a full update run take minutes, not an hour](tasks/T6-make-a-full-update-run-take-minutes-not-an-hour.md) | — | **Opus** | **high** | L | ⏸ Filed 2026-12-19, held by the maintainer | update steps, export cache, changelog, slow facts |
 | L2 | [The game's logic on the wiki, named, by system, with its changes](tasks/L2-the-games-logic-on-the-wiki.md) | [dispatch](prompts/L2-the-games-logic-on-the-wiki.md) | **Opus** | **high** | L | ⏸ **Paused** (`wt-W94`), resumes after the cleanup. | logic export, new subject modules and data pages, `logic_ids.toml`, History |
 
 
