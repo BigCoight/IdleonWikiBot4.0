@@ -33,7 +33,7 @@
 "validation" = 1
 
 ["subjects/events/page.py"]
-"hand code" = 80
+"hand code" = 78
 "string rows" = 8
 
 ["subjects/general/maps/area.py"]

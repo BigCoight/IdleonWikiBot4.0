@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from decimal import Decimal
-from typing import Any
+from typing import Any, TypedDict
 
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.models._core.types import whole_or_float
@@ -23,6 +23,34 @@ from idleonwikibot.subjects.npcs.quest import quest_rows
 #: Upgrades to a page of the event shop: a page opens once the one before it is
 #: bought out.
 SHOP_PAGE = pending(4)
+
+
+class SlotAmount(TypedDict):
+    """An account prize: the account slot a tier raises, and by how much."""
+
+    slot: str
+    quantity: int | float
+
+
+class ItemAmount(TypedDict):
+    """An item a tier gives: its id, its name in the page's build, and how many."""
+
+    id: str
+    name: str
+    quantity: int | float
+
+
+class MinigameTier(TypedDict):
+    """One tier of an edition's live minigame, as the page draws it."""
+
+    tier: int
+    chance: float
+    shown: str | None
+    ribbons: list[int]
+    #: Daily Gifts boxes given, one box type an entry.
+    gifts: list[int]
+    currencies: list[SlotAmount]
+    items: list[ItemAmount]
 
 
 class EditionRefused(ValueError):
@@ -124,7 +152,7 @@ def _minigame(
     )
     if not tiers or any(one.chance_shown is None and one.chance is None for one in tiers):
         raise EditionRefused(f"{key}: no live minigame with its odds in {edition.version.version}")
-    out: list[dict[str, Any]] = []
+    out: list[MinigameTier] = []
     for one in tiers:
         unknown = sorted(set(one.account_slots) - set(shown))
         if unknown:
@@ -136,6 +164,7 @@ def _minigame(
                 "chance": _chance(one.chance_shown, one.chance),
                 "shown": one.chance_shown,
                 "ribbons": list(one.ribbons),
+                "gifts": [gift.box_type for gift in one.gifts],
                 "currencies": [
                     {"slot": slot, "quantity": whole_or_float(one.account_slots[slot])}
                     for slot in shown

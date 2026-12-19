@@ -13,6 +13,13 @@ class EventMinigamePrizeItem(Model):
     quantity: Numeric
 
 
+class EventMinigamePrizeGift(Model):
+    """A Daily Gifts box a prize tier hands over, as the Daily Gifts calendar types it."""
+
+    skill_type: Count
+    box_type: Count
+
+
 class EventMinigamePrize(Model):
     """What one tier of an event minigame pays, and how likely the screen says it is.
 
@@ -45,6 +52,8 @@ class EventMinigamePrize(Model):
     items: list[EventMinigamePrizeItem] = []
     #: Cooking ribbons given, by ribbon number.
     ribbons: list[Count] = []
+    #: Daily Gifts boxes given, one entry a box.
+    gifts: list[EventMinigamePrizeGift] = []
     #: Payouts whose amount the code computes, as the code writes them.
     computed: list[str] = []
     #: The odds the screen shows for this tier, as it writes them, and as a

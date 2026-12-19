@@ -12,6 +12,7 @@ from idleonwikibot.facts.events.event_minigames import (
 from idleonwikibot.models._core.units import Percent
 from idleonwikibot.models.events.event_minigame_prize import (
     EventMinigamePrize,
+    EventMinigamePrizeGift,
     EventMinigamePrizeItem,
 )
 from idleonwikibot.repos._core.base import Repository
@@ -81,6 +82,7 @@ def prizes_of(found: EventScreenRecord) -> tuple[list[tuple[str, EventMinigamePr
                         for item, quantity in one.items
                     ],
                     ribbons=one.ribbons,
+                    gifts=[EventMinigamePrizeGift(skill_type=skill, box_type=box) for skill, box in one.gifts],
                     computed=one.computed,
                 )
             except ValueError as error:

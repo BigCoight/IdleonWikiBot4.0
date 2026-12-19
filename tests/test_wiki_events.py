@@ -87,6 +87,7 @@ def test_every_edition_names_its_evidence_and_is_listed_once() -> None:
         "Summer Break 2026",
         "Cropfall 2026",
         "Halloween 2026",
+        "Giftmas 2026",
         "Current Build 2026",
     ]
 

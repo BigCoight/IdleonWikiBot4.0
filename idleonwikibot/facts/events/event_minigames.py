@@ -68,6 +68,8 @@ class Tier(Model):
     slots: dict[str, float]
     items: list[tuple[str, int | float]]
     ribbons: list[int]
+    #: Daily Gifts boxes given, each as ``[skill type, box type]``.
+    gifts: list[tuple[int, int]] = []
     computed: list[str]
 
 
@@ -116,7 +118,7 @@ PURCHASE = ("OptionsListAccount[$points] = round(OptionsListAccount[$points]"
             " - CustomLists.h.NinjaInfo[39][round(this._GenINFO[$lineup][this._GenINFO[$_]] * 2 + 1)])")
 #: The lineup pushed as what ``EventShop_Rotation`` returns, rather than as a list in the code.
 ROTATED = f'("" + RunCodeOfType("{ROTATION}")).split("{SEPARATOR}")'
-#: An arm's payout: its row on the prize card, slots raised, items and ribbons given.
+#: An arm's payout: its row on the prize card, slots raised, items, ribbons and gift boxes given.
 PAYOUT = Readings({
     "row": Entry(Within("$_._DN4 = $row", {"row": Int()}, absent=True), "row"),
     "raised": Every(("OptionsListAccount[$slot] = round(OptionsListAccount[$slot] + $by)",
@@ -130,6 +132,10 @@ PAYOUT = Readings({
     # The 1.04 form: the ribbon's number set where the arm places it on the shelf.
     "shelved": Every("DummyNumber2 = $ribbon", {"ribbon": WrittenNumber()}, least=0, flat=True),
     "shelf": Every("Ribbon[$_] = 1", {}, least=0),
+    # A Daily Gifts box, pushed onto the boxes waiting to be opened as its skill type and box type.
+    "gifts": Every('ActionBlock("GiveGiftbox", $_, $skill, $box)', {"skill": WrittenNumber(), "box": WrittenNumber()},
+                   least=0, whole=("code", Raw())),
+    "boxed": Every('ActionBlock("GiveGiftbox", $$$)', {}, least=0, whole=("code", Raw())),
 })
 #: The tests the screen guards a chain or a trigger with: the minigame on offer, the trigger letter.
 GUARDS = (("$value == $_._GenINFO[$index]", {"value": Int(), "index": Int()}),
@@ -192,7 +198,7 @@ def _triggers(parts: dict[str, Json], selector: int | None) -> dict[str, int]:
 
 
 def _tier(read: dict[str, Json]) -> dict[str, Json]:
-    """One arm as the record gives it: its test, row, slots raised, items and ribbons given."""
+    """One arm as the record gives it: its test, row, slots raised, items, ribbons and gift boxes given."""
     slots: dict[str, Json] = {}
     for one in rows(read, "raised"):
         slots[str(one["slot"])] = number(slots.get(str(one["slot"]), 0)) + number(one, "by")
@@ -202,8 +208,16 @@ def _tier(read: dict[str, Json]) -> dict[str, Json]:
     ribbons = [*dug(read, list, "ribbons"), *(dug(read, list, "shelved") if dug(read, list, "shelf") else [])]
     computed: list[Json] = [code for code in (dug(one, str, "code") for one in rows(read, "assigned")) if code not in raised]
     computed += [code for code in (dug(one, str, "code") for one in rows(read, "given")) if code not in given]
+    gifts = rows(read, "gifts")
+    boxed = {dug(one, str, "code") for one in gifts}
+    computed += [code for code in (dug(one, str, "code") for one in rows(read, "boxed")) if code not in boxed]
     return {"test": read["test"], "row": read["row"], "slots": slots, "items": [[one["item"], one["count"]] for one in items],
-            "ribbons": ribbons, "computed": computed}
+            "ribbons": ribbons, "gifts": [[one["skill"], one["box"]] for one in gifts], "computed": computed}
+
+
+def _pays(tier: dict[str, Json]) -> bool:
+    """Whether a tier hands anything over."""
+    return bool(tier["slots"] or tier["items"] or tier["ribbons"] or tier["gifts"])
 
 
 def _chains(parts: dict[str, Json], selector: int | None, points: int) -> list[Json]:
@@ -222,8 +236,8 @@ def _chains(parts: dict[str, Json], selector: int | None, points: int) -> list[J
             if at in found:
                 continue
             tiers = [tier for tier in (_tier(read) for read in rows(chain, "tiers"))
-                     if tier["row"] is not None or tier["slots"] or tier["items"] or tier["ribbons"]]
-            if len(tiers) < 2 or not any(tier["slots"] or tier["items"] or tier["ribbons"] for tier in tiers):
+                     if tier["row"] is not None or _pays(tier)]
+            if len(tiers) < 2 or not any(_pays(tier) for tier in tiers):
                 continue
             offered, letter = _guarded(table(one, "chain"), selector)
             if offered is None and letter is not None:
