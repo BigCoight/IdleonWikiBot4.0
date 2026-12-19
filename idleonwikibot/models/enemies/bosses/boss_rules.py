@@ -65,7 +65,8 @@ class EmperorHit(Model):
 
     max_hp_divisor: Numeric
     cap: Numeric
-    heal: Numeric
+    #: One share, or one per difficulty (1.26 on).
+    heal: list[Numeric] | Numeric
 
 
 class MinionHeal(Model):

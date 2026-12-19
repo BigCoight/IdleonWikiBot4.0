@@ -12,7 +12,9 @@ tests joined by ``&&``, the event's own among them
 
 **The tokens are beside the roll, not after it**: each is dropped on any kill
 the gates pass, unless its test (the item already held, or an account slot
-set) holds.
+set) holds, or where its test holds where the code tests what it drops on.
+From 1.27 the tokens drop only from a character level on:
+``gates && (roll && (…), 15 <= Lv0[0]) && (tokens…)``.
 
 The box is a literal (``"Quest109"``) up to 1.09; from 1.09a it is the
 ``Event_BoxDrop`` name (``x._customBlock_RunCodeOfType("Event_BoxDrop")``),
@@ -28,11 +30,12 @@ from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Name
 from idleonwikibot.facts.shapes.composite import Entry, OneOf, Within
-from idleonwikibot.facts.shapes.holes import Int, Number, Raw, Text
+from idleonwikibot.facts.shapes.holes import HoleType, Int, Number, Raw, Text
 from idleonwikibot.facts.shapes.inside import Every, Items, Readings
 from idleonwikibot.facts.shapes.payouts import Box, CodePlace, Raised, SlotSets
 from idleonwikibot.facts.shapes.pieces import Pieces
 from idleonwikibot.facts.shapes.values import table
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.places import Place
 
@@ -73,7 +76,8 @@ class Token(Model):
     """One of ``EventBoxDropRecord.tokens``."""
 
     item: str
-    unless: str
+    unless: str | None = None
+    when: str | None = None
     sets: dict[str, int]
 
 
@@ -92,6 +96,8 @@ class EventBoxDropRecord(Model):
     at_cap: AtCap
     tokens: list[Token]
     item: str | None = None
+    #: The level the tokens beside the roll drop from; None where they drop at any level.
+    tokens_from_level: int | None = None
 
 
 #: The kill handler's chain: the gates, the roll, the drop and what it does
@@ -100,6 +106,13 @@ CHAIN = (
     "$$${gates} && (random.randomInt(1, $one_in) == 1 && (DropSomething($box, $$$), $$$on_drop, "
     "$at == OptionsListAccount[$slot] && $raises), $$$tokens)"
 )
+#: The same, where the tokens beside the roll drop only from a level on (1.27 on).
+LEVELLED = (
+    "$$${gates} && (random.randomInt(1, $one_in) == 1 && (DropSomething($box, $$$), $$$on_drop, "
+    "$at == OptionsListAccount[$slot] && $raises), Lv0[0] >= $tokens_from_level) && $tokens"
+)
+#: Each form of the chain, newest first, with the holes only it has.
+CHAINS: tuple[tuple[str, dict[str, HoleType]], ...] = ((LEVELLED, {"tokens_from_level": Int()}), (CHAIN, {}))
 #: A roll's bound, ``max(a, round(b * floor(L / c) + ...) + a)``, ``L`` the level or the level held under a cap.
 BOUND = OneOf((
     ("steps", "max($at_least, round($steps) + $base)", {
@@ -134,9 +147,9 @@ EVENT_BOX_DROP = Fact(
     name="event_box_drop",
     at=WHOLE_FILE,
     about="the event box monsters drop: its gates, roll, daily cap and the tokens beside it",
-    read=Pieces(
-        (CHAIN.format(gates="gates"), CHAIN.format(gates="gated")),
-        {
+    read=Variants(tuple(Pieces(
+        (chain.format(gates="gates"), chain.format(gates="gated")),
+        {**extra,
             "gates": Readings({"place": CodePlace(), "gates": Items(Raw())}),
             "one_in": Readings({"one_in": Raw(uncast=True), "one_in_terms": BOUND}),
             # The daily cap and the level the gates hold the drop to.
@@ -148,18 +161,19 @@ EVENT_BOX_DROP = Fact(
             "box": Box(),
             "on_drop": Raised(),
             "at": Int(), "slot": Int(), "raises": Raised(),
-            # Each token beside the roll, and the test that withholds it.
+            # Each token beside the roll, and the test that withholds it or that it drops on.
             "tokens": Items(Readings({
                 "item": Entry(Within("DropSomething($item, $$$)", {"item": Text()}), "item"),
-                "unless": Entry(OneOf((("unless", "$unless || $_", {"unless": Raw()}),), key=None), "unless"),
+                "test": OneOf((("unless", "$unless || $_", {"unless": Raw()}),
+                               ("when", "$when && $_", {"when": Raw()})), key=None),
                 "sets": SlotSets(),
-            }), skip=True),
+            }, spread=("test",)), skip=True),
         },
         anchor=Name("_customBlock_eventStatus"),
         layout={"at_cap": ("slot", "at", "raises")},
         spread=("gates", "one_in", "gated", "box"),
         record=_record,
-    ),
+    ) for chain, extra in CHAINS)),
     gives=EventBoxDropRecord,
     place=Place("Events"),
 )

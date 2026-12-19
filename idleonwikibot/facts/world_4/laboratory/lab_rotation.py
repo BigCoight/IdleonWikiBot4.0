@@ -46,12 +46,12 @@ LAB_ROTATION = Fact(
         anchor=Literal("ChipRepo"),
         pieces=(
             "this._DN1 = floor(TimeAway.h.GlobalTime / $week)",
-            Same("floor(engine.getRandom() * $scale)"),
+            Same("floor($_.getRandom() * $scale)"),
             "round(this._DN2 - (CustomLists.h.ChipDesc.length - $short)"
             " * floor(this._DN2 / (CustomLists.h.ChipDesc.length - $short)))",
-            Each("engine.makeRandom(round(this._DN1 + $seed))"),
+            Each("$_.makeRandom(round(this._DN1 + $seed))"),
             "for (i = 0; $attempts > i; ) {"
-            " if (engine.makeRandom(round(this._DN5 * $step + (1 + i++) * $reroll + this._DN1)), $$$) { $$$ } }",
+            " if ($_.makeRandom(round(this._DN5 * $step + (1 + i++) * $reroll + this._DN1)), $$$) { $$$ } }",
             f"({SLOT} >= $alwaysFrom && $alwaysTo >= {SLOT} || {SLOT} >= $blingFrom && $blingTo >= {SLOT}"
             f" && Ninja(\"EmporiumBonus\", $bling, 0) != 1) && ({SLOT} = max($least, {SLOT} - $swapBy))",
         ),

@@ -27,6 +27,8 @@ class CapeVineRules(Model):
     bundle_vines: int
     #: The bundle that adds them (``BundlesReceived``).
     bundle: str
+    #: The event shop upgrade whose purchase adds one golden vine; None where the build has none.
+    event_shop_vine: int | None = None
     #: The stats each deposited cape gives, as the item names them.
     stats: list[str]
     #: The total the vine's bonuses add into, as the code names it.

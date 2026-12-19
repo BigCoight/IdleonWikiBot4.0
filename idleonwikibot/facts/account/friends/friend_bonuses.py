@@ -67,7 +67,7 @@ SCREEN = Pieces(
     holes={
         "texts": Words(",", first="{%_Total_Damage"),
         "offered": OneOf((
-            ("served", 'engine.getServerVarLoadString($by)', {"by": Text()}),
+            ("served", '$_.getServerVarLoadString($by)', {"by": Text()}),
             ("listed", "$listed", {"listed": Text()}),
         )),
     },

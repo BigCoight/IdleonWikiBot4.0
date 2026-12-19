@@ -178,6 +178,19 @@ class GameRule:
             raise RuleRefused(f"{self.name} returned {value!r}, not a number")
         return float(value)
 
+    def text(self, environment: Environment | None = None, *arguments: GameValue) -> str:
+        """The text the rule returns for these arguments, run in ``environment`` where one is given;
+        without one the rule may read nothing but its arguments (a branch that returns a literal).
+
+        Raises:
+            RuleRefused: If the rule reads a term no kind answers, or returns something that is not a text.
+        """
+        value = (run_branch(self, arguments, environment) if environment is not None
+                 else run_rule(self.expression, self.inputs, arguments, None, ()))
+        if not isinstance(value, str):
+            raise RuleRefused(f"{self.name} returned {value!r}, not a text")
+        return value
+
     def holds(self, environment: Environment, terms: Mapping[str, GameValue]) -> bool:
         """Whether the rule answers yes (true, or any number but 0) in ``environment``, with ``terms``
         bound by their names (an input, or a term such as ``this._SkillIconSelected``).

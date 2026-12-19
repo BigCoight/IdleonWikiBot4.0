@@ -35,11 +35,14 @@ class EventBoxCapReward(Model):
 
 
 class EventToken(Model):
-    """An item dropped beside the roll on any kill the gates pass, unless ``unless`` holds."""
+    """An item dropped beside the roll on any kill the gates pass, unless ``unless`` holds, or where
+    ``when`` holds."""
 
     item: str
     #: The test that withholds it, as the code writes it.
-    unless: str
+    unless: str | None = None
+    #: The test it drops on, as the code writes it, where the code tests that rather than withholds.
+    when: str | None = None
     #: The account slots its drop sets, by slot.
     sets: dict[str, Numeric] = {}
 
@@ -76,6 +79,8 @@ class EventBoxDrop(Model):
     on_drop: dict[str, Numeric] = {}
     at_cap: EventBoxCapReward | None = None
     tokens: list[EventToken] = []
+    #: The character level the tokens drop from; None where they drop at any level the gates pass.
+    tokens_from_level: Numeric | None = None
 
     class Meta:
         match_on = "key"

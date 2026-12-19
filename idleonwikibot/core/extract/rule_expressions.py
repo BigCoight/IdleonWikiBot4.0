@@ -24,7 +24,7 @@ sum it names. A branch that returns nothing is refused.
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
@@ -173,7 +173,7 @@ class RulesRead:
             reads[branch.key] = rule_reads.branch_reads(branch)
         for branch in branches:
             rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": reads[branch.key].record()}
-            self._check_inputs(branch.key, self._reached(branch.key, reads), rule)
+            self._check_inputs(branch.key, self._reached(branch.key, reads), rule, frozenset(branch.params))
             rules[branch.key] = rule
         return {"block": self.block, "rules": rules}
 
@@ -195,9 +195,13 @@ class RulesRead:
         """The terms a page sets for the branch ``key``."""
         return {term for at, _name, term in self.page_inputs if at == key}
 
-    def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json]) -> None:
-        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads."""
-        inputs = {name: term for at, name, term in self.page_inputs if at == key}
+    def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json], params: frozenset[str]) -> None:
+        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads.
+
+        A declared term is matched to the one the branch reads in this build's names for its inputs
+        (:func:`as_read`): the minifier names a function's parameters afresh in each build.
+        """
+        inputs = {name: as_read(term, terms, params) for at, name, term in self.page_inputs if at == key}
         unread = sorted(term for term in inputs.values() if term not in terms)
         if unread:
             raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")
@@ -229,6 +233,56 @@ def checked_inputs(
     if inputs:
         stored: dict[str, Json] = {**inputs}
         rule["page_inputs"] = stored
+
+
+def as_read(term: str, terms: Collection[str], renamable: Collection[str]) -> str:
+    """``term`` as a rule of this build reads it, where the build names some of its names afresh.
+
+    A declared term the rule does not read is matched to the one term of ``terms`` that differs from it
+    only in names of ``renamable`` (a rule's parameters, the locals of a site's scope), each declared
+    name standing for one of them throughout: ``ArcadeUpg[t]`` is ``ArcadeUpg[i]`` where the build names
+    the parameter ``i``. With none or several, it stays as declared, and the check refuses it.
+    """
+    if term in terms:
+        return term
+    alike = [one for one in terms if _renamed(term, one, renamable)]
+    return alike[0] if len(alike) == 1 else term
+
+
+def _renamed(declared: str, found: str, renamable: Collection[str]) -> bool:
+    """Whether ``found`` is ``declared`` with some names written as names of ``renamable``, one for one."""
+    ours, theirs = _tokens(declared), _tokens(found)
+    if len(ours) != len(theirs):
+        return False
+    names: dict[str, str] = {}
+    for one, other in zip(ours, theirs, strict=True):
+        if other in renamable and _is_name(one):
+            if names.setdefault(one, other) != other:
+                return False
+        elif one != other:
+            return False
+    return len(set(names.values())) == len(names)
+
+
+def _tokens(term: str) -> list[str]:
+    """``term``'s names and numbers whole, and each other character on its own, spaces dropped."""
+    tokens: list[str] = []
+    for one in term:
+        if one.isspace():
+            continue
+        if (one.isalnum() or one in "_$") and tokens and _is_word(tokens[-1]):
+            tokens[-1] += one
+        else:
+            tokens.append(one)
+    return tokens
+
+
+def _is_word(token: str) -> bool:
+    return token[-1].isalnum() or token[-1] in "_$"
+
+
+def _is_name(token: str) -> bool:
+    return _is_word(token) and not token[0].isdigit()
 
 
 def set_by_page(declared: tuple[tuple[str, str, str], ...], key: str) -> set[str]:
