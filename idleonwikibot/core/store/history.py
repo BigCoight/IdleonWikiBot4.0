@@ -59,6 +59,7 @@ from idleonwikibot.facts.account.friends.friend_bonuses import FRIEND_BONUSES
 from idleonwikibot.facts.events.event_boxes import EVENT_BOXES
 from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
 from idleonwikibot.facts.events.event_pet_gambles import EVENT_PET_GAMBLES
+from idleonwikibot.facts.events.event_shop_rotation import EVENT_SHOP_ROTATION
 from idleonwikibot.facts.events.event_state import EVENT_NAMES, EVENT_STATUS
 
 #: The folder under ``exported/``.
@@ -190,7 +191,7 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
     """Each subject's value for a build, read from its ``N.js`` parsed once."""
     tree = parse(data)
     code = normalise(data)
-    wanted = tuple(fact_named(one.name) for one in (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES, *WHOLE_FACTS.values()))
+    wanted = tuple(fact_named(one.name) for one in (EVENT_SCREEN, EVENT_SHOP_ROTATION, EVENT_STATUS, EVENT_NAMES, EVENT_BOXES, *WHOLE_FACTS.values()))
     facts, _refused = read_facts(tree if code is data else parse(code), code, wanted)
     extractor = Extractor(tree)
     sections = {

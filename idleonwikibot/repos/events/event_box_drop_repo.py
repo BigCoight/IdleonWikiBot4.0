@@ -54,6 +54,7 @@ class EventBoxDropRepo(Repository[EventBoxDrop]):
                 on_drop=found.on_drop,
                 at_cap=EventBoxCapReward.from_record_or_none(found.at_cap),
                 tokens=EventToken.from_records(found.tokens),
+                tokens_from_level=found.tokens_from_level,
             )
         except (KeyError, ValueError) as error:
             self.version.problem(f"{EVENT_BOX_DROP.name}: {error}")

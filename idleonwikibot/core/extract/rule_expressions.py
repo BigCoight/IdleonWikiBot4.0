@@ -41,6 +41,7 @@ from idleonwikibot.core.logic.dispatch import (
     scan,
     whole_function,
 )
+from idleonwikibot.core.logic.page_inputs import as_read
 from idleonwikibot.facts._core.rules import Rules
 
 if TYPE_CHECKING:
@@ -173,7 +174,7 @@ class RulesRead:
             reads[branch.key] = rule_reads.branch_reads(branch)
         for branch in branches:
             rule: dict[str, Json] = {**rule_of_branch(branch, source), "reads": reads[branch.key].record()}
-            self._check_inputs(branch.key, self._reached(branch.key, reads), rule)
+            self._check_inputs(branch.key, self._reached(branch.key, reads), rule, frozenset(branch.params))
             rules[branch.key] = rule
         return {"block": self.block, "rules": rules}
 
@@ -195,9 +196,13 @@ class RulesRead:
         """The terms a page sets for the branch ``key``."""
         return {term for at, _name, term in self.page_inputs if at == key}
 
-    def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json]) -> None:
-        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads."""
-        inputs = {name: term for at, name, term in self.page_inputs if at == key}
+    def _check_inputs(self, key: str, terms: set[str], rule: dict[str, Json], params: frozenset[str]) -> None:
+        """Store the page inputs declared for ``key``, refusing one neither it nor a branch of this fact it calls reads.
+
+        A declared term is matched to the one the branch reads in this build's names for its inputs
+        (:func:`as_read`): the minifier names a function's parameters afresh in each build.
+        """
+        inputs = {name: as_read(term, terms, params) for at, name, term in self.page_inputs if at == key}
         unread = sorted(term for term in inputs.values() if term not in terms)
         if unread:
             raise FactNotFound(f"branch {key!r} no longer reads its page input {', '.join(unread)}")

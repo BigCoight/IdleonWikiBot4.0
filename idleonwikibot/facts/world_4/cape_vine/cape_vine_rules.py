@@ -17,7 +17,8 @@ the last deposited cape's stats count::
 
     CapeVineBonTOT[stat] = PremHatBonTOT[stat] + CapevineBonusMulti(slot) * cape[stat]
 
-``Stuff2("GoldCapeVinesOwned")`` is ``round(1 + OptionsListAccount[669] + 3 * Thingies("Have_ban_o"))``;
+``Stuff2("GoldCapeVinesOwned")`` is ``round(1 + OptionsListAccount[669] + 3 * Thingies("Have_ban_o"))``,
+plus ``Summoning("EventShopOwned", 69)`` (1 once that event shop upgrade is bought) where the build adds it;
 the screen sells the next golden vine at class level ``1000 + 500 * OptionsListAccount[669]``,
 and deposits every cape found that is not in the inventory, but one, on opening::
 
@@ -29,14 +30,17 @@ from __future__ import annotations
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.facts.shapes.anchors import Literal
-from idleonwikibot.facts.shapes.holes import Code, Int, Number, Text
+from idleonwikibot.facts.shapes.holes import Code, HoleType, Int, Number, Text
 from idleonwikibot.facts.shapes.join import InBranch, Join
 from idleonwikibot.facts.shapes.pieces import Pieces
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.models.world_4.cape_vine.cape_vine_rules import CapeVineRules
 from idleonwikibot.repos._core.places import Place
 
 #: What ``Thingies`` puts before a bundle's name to ask whether the account bought it.
 HAVE = "Have_"
+
+GOLDEN: dict[str, HoleType] = {"goldenStart": Int(), "boughtSlot": Int(), "bundleVines": Int(), "have": Text(prefix=HAVE)}
 
 
 def _record(holes: dict[str, Json]) -> Record:
@@ -61,9 +65,15 @@ CAPE_VINE_RULES = Fact(
                     " ? 1 + (Spelunk[$deposited].length + Companions($companion)) / $per"
                     " : $plain * (1 + (Spelunk[$deposited].length + Companions($companion)) / $per)",),
             holes={"all": Int(), "deposited": Int(), "companion": Int(), "per": Int(), "plain": Number(low=0, high=1)})),
-        "golden": InBranch("Stuff2", "GoldCapeVinesOwned", Pieces(
-            pieces=("round($goldenStart + (OptionsListAccount[$boughtSlot] + $bundleVines * Thingies($have, 0, 0)))",),
-            holes={"goldenStart": Int(), "boughtSlot": Int(), "bundleVines": Int(), "have": Text(prefix=HAVE)})),
+        "golden": InBranch("Stuff2", "GoldCapeVinesOwned", Variants((
+            Pieces(
+                pieces=("round($goldenStart + (OptionsListAccount[$boughtSlot] + ($bundleVines * Thingies($have, 0, 0)"
+                        ' + Summoning("EventShopOwned", $eventShopVine, 0))))',),
+                holes={**GOLDEN, "eventShopVine": Int()}),
+            Pieces(
+                pieces=("round($goldenStart + (OptionsListAccount[$boughtSlot] + $bundleVines * Thingies($have, 0, 0)))",),
+                holes=GOLDEN),
+        ))),
         "stats": InBranch("Gallery", "InitializeCapeBonuses", Pieces(
             pieces=("DNSM.h.GalleryDT = $stats", "d = $statStart.h[d]", "$total.h[n] = d"),
             holes={"stats": Text(), "total": Code(), "statStart": Code()})),

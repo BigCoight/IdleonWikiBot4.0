@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from idleonwikibot.core.logic.page_inputs import as_read, own_terms
 from idleonwikibot.core.logic.rule_choices import named_calls
 from idleonwikibot.core.logic.rule_environment import Environment, GameValue, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
@@ -177,6 +178,24 @@ class GameRule:
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise RuleRefused(f"{self.name} returned {value!r}, not a number")
         return float(value)
+
+    def term_as_read(self, term: str) -> str:
+        """``term``, declared in some build's names for the rule's inputs, as this rule reads it
+        (:func:`core.logic.page_inputs.as_read` over its inputs)."""
+        return as_read(term, own_terms(self.expression, self.statements, self.inputs), self.inputs)
+
+    def text(self, environment: Environment | None = None, *arguments: GameValue) -> str:
+        """The text the rule returns for these arguments, run in ``environment`` where one is given;
+        without one the rule may read nothing but its arguments (a branch that returns a literal).
+
+        Raises:
+            RuleRefused: If the rule reads a term no kind answers, or returns something that is not a text.
+        """
+        value = (run_branch(self, arguments, environment) if environment is not None
+                 else run_rule(self.expression, self.inputs, arguments, None, ()))
+        if not isinstance(value, str):
+            raise RuleRefused(f"{self.name} returned {value!r}, not a text")
+        return value
 
     def holds(self, environment: Environment, terms: Mapping[str, GameValue]) -> bool:
         """Whether the rule answers yes (true, or any number but 0) in ``environment``, with ``terms``

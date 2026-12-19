@@ -7,7 +7,7 @@ not read is passed on, to the called rule that reads it (``TomePTS`` to ``TomePC
 
 from __future__ import annotations
 
-from collections.abc import Mapping, Sequence
+from collections.abc import Collection, Mapping, Sequence
 
 from idleonwikibot.core.extract.evaluated import Evaluated
 from idleonwikibot.core.extract.rule_reads import rule_reads
@@ -53,3 +53,53 @@ def own_terms(expression: str, statements: tuple[str, ...], arguments: tuple[str
     prelude = (parsed_statements(statements)[1],) if statements else ()
     _OWN[key] = frozenset(rule_reads(code, arguments, prelude).terms)
     return _OWN[key]
+
+
+def as_read(term: str, terms: Collection[str], renamable: Collection[str]) -> str:
+    """``term`` as a rule of this build reads it, where the build names some of its names afresh.
+
+    A declared term the rule does not read is matched to the one term of ``terms`` that differs from it
+    only in names of ``renamable`` (a rule's parameters, the locals of a site's scope), each declared
+    name standing for one of them throughout: ``ArcadeUpg[t]`` is ``ArcadeUpg[i]`` where the build names
+    the parameter ``i``. With none or several, it stays as declared, and the check refuses it.
+    """
+    if term in terms:
+        return term
+    alike = [one for one in terms if _renamed(term, one, renamable)]
+    return alike[0] if len(alike) == 1 else term
+
+
+def _renamed(declared: str, found: str, renamable: Collection[str]) -> bool:
+    """Whether ``found`` is ``declared`` with some names written as names of ``renamable``, one for one."""
+    ours, theirs = _tokens(declared), _tokens(found)
+    if len(ours) != len(theirs):
+        return False
+    names: dict[str, str] = {}
+    for one, other in zip(ours, theirs, strict=True):
+        if other in renamable and _is_name(one):
+            if names.setdefault(one, other) != other:
+                return False
+        elif one != other:
+            return False
+    return len(set(names.values())) == len(names)
+
+
+def _tokens(term: str) -> list[str]:
+    """``term``'s names and numbers whole, and each other character on its own, spaces dropped."""
+    tokens: list[str] = []
+    for one in term:
+        if one.isspace():
+            continue
+        if (one.isalnum() or one in "_$") and tokens and _is_word(tokens[-1]):
+            tokens[-1] += one
+        else:
+            tokens.append(one)
+    return tokens
+
+
+def _is_word(token: str) -> bool:
+    return token[-1].isalnum() or token[-1] in "_$"
+
+
+def _is_name(token: str) -> bool:
+    return _is_word(token) and not token[0].isdigit()

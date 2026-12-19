@@ -6,7 +6,9 @@ the actor's ``_GenINFO`` by ``push`` from an empty list, so an entry's index is
 its push's position, and three of them are the event's:
 
 - ``[38]``, the shop's lineup (``"10 7 53 30 …".split(" ")``), the
-  ``NinjaInfo[39]`` upgrades on sale, four to a page;
+  ``NinjaInfo[39]`` upgrades on sale, four to a page; from 1.27 what the branch
+  ``RunCodeOfType("EventShop_Rotation")`` returns, kept as a rule
+  (``event_shop_rotation``) and named here by ``lineup_from``;
 - ``[213]``, the minigame on offer (0 to 4);
 - ``[242]``, the odds the screen shows for the minigame's prizes
   (``"1.318%,2.561%,…"``). A build without it wrote the odds as a draw-time
@@ -40,6 +42,7 @@ from __future__ import annotations
 
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, FactNotFound, Record
 from idleonwikibot.core.extract.game_values import Json
+from idleonwikibot.facts.events.event_shop_rotation import ROTATION, SEPARATOR
 from idleonwikibot.facts.shapes.anchors import Literal, Screen
 from idleonwikibot.facts.shapes.atoms import Enclosing
 from idleonwikibot.facts.shapes.collect import Collect, Method
@@ -51,6 +54,7 @@ from idleonwikibot.facts.shapes.pieces import Each, Pieces, Same
 from idleonwikibot.facts.shapes.scratch import Pushed
 from idleonwikibot.facts.shapes.tiers import ChainOf, Tiers
 from idleonwikibot.facts.shapes.values import dug, number, rows, table
+from idleonwikibot.facts.shapes.variants import Variants
 from idleonwikibot.facts.shapes.written import WrittenNumber
 from idleonwikibot.models._core.base import Model
 from idleonwikibot.repos._core.places import Place
@@ -87,7 +91,10 @@ class Wheel(Model):
 class EventScreenRecord(Model):
     """The ``event_screen`` record."""
 
-    lineup: list[int]
+    #: The upgrades on sale, where the screen lists them; None where it pushes what ``lineup_from``
+    #: returns (``facts.events.event_shop_rotation``).
+    lineup: list[int] | None = None
+    lineup_from: str | None = None
     #: None, as the odds, in a build whose screen offers the wheel alone (``wheel``).
     selector: int | None = None
     odds: list[str] | None = None
@@ -107,6 +114,8 @@ ODDS = 'for (this._DT1 = "" + this._GenINFO[$odds], $$$; $_; ) { $$$ }'
 #: A purchase spends the Event Points the shop's lineup prices.
 PURCHASE = ("OptionsListAccount[$points] = round(OptionsListAccount[$points]"
             " - CustomLists.h.NinjaInfo[39][round(this._GenINFO[$lineup][this._GenINFO[$_]] * 2 + 1)])")
+#: The lineup pushed as what ``EventShop_Rotation`` returns, rather than as a list in the code.
+ROTATED = f'("" + RunCodeOfType("{ROTATION}")).split("{SEPARATOR}")'
 #: An arm's payout: its row on the prize card, slots raised, items and ribbons given.
 PAYOUT = Readings({
     "row": Entry(Within("$_._DN4 = $row", {"row": Int()}, absent=True), "row"),
@@ -130,8 +139,10 @@ TURN = 360
 
 PARTS: dict[str, Part] = {
     # The odds the screen shows, where a build pushes them.
-    "slots": Pieces(anchor=SCREEN, pieces=(Same(PURCHASE), Same(OFFERED), Each(ODDS, least=0)), holes={
-        "points": Int(), "lineup": Pushed(constant=True), "selector": Pushed(index="offered"), "odds": Pushed(split=",")}),
+    "slots": Variants(tuple(
+        Pieces(anchor=SCREEN, pieces=(Same(PURCHASE), Same(OFFERED), Each(ODDS, least=0)), holes={
+            "points": Int(), "lineup": lineup, "selector": Pushed(index="offered"), "odds": Pushed(split=",")})
+        for lineup in (Pushed(shaped=ROTATED, code=True), Pushed(constant=True)))),
     "drawn": Collect("this._DT1 = $odds", {"odds": Text()}, anchor=SCREEN, least=0),
     # A chain is found from an arm: one naming its row on the card, or raising the Event Points.
     "chains": Collect(("$_._DN4 = $row", "OptionsListAccount[$slot] = round(OptionsListAccount[$slot] + $_)",
@@ -245,8 +256,12 @@ def _wheel(parts: dict[str, Json]) -> dict[str, Json] | None:
 
 def _record(parts: dict[str, Json]) -> Record:
     slots = table(parts, "slots")
-    record: dict[str, Json] = {"lineup": [int(dug(one, str)) for one in dug(slots, list, "lineup")],
-                               "selector": slots["selector"]}
+    lineup = slots["lineup"]
+    record: dict[str, Json] = (
+        {"lineup": None, "lineup_from": ROTATION} if isinstance(lineup, str)
+        else {"lineup": [int(dug(one, str)) for one in dug(slots, list, "lineup")]}
+    )
+    record["selector"] = slots["selector"]
     odds = dug(slots, list, "odds")
     drawn = {said for said in (dug(one, str, "odds") for one in rows(parts, "drawn")) if "%," in said}
     if len(drawn) > 1:

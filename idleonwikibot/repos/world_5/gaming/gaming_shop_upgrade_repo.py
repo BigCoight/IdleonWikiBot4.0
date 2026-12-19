@@ -56,8 +56,9 @@ BITS_RULE = "SproutValueNonPlantMulti"
 #: What the game writes after a list's slot to read how many it holds.
 COUNTED = ".length"
 
-#: The rules' inputs: the upgrade, then an unused second argument.
-INPUTS = ("t", "i")
+#: The branch whose inputs every shop branch of ``GamingStatType`` shares: the upgrade, then an
+#: unused second argument, as each build names them.
+INPUTS_OF = "ImportItemBonus"
 
 #: What a formula may call, as a calculator evaluates it.
 def _power(base: float, exponent: float) -> float:
@@ -103,6 +104,8 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
     source = "derived"
 
     imports: GamingImportRepo
+    #: The shop rules' inputs as this build names them.
+    inputs: tuple[str, ...] = ()
 
     def build(self) -> None:
         rules = self.fact(GAMING_SHOP_RULES)
@@ -110,6 +113,7 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
         if rules is None or texts is None:
             return
         code = {key: str(rule["expression"]) for key, rule in rules.model_dump()["rules"].items()}
+        self.inputs = rules.rule(INPUTS_OF).inputs
         imports = list(self.imports.by_key.values())
         for one in imports:
             level = f"GamingSprout[{25 + one.index}][0]"
@@ -140,7 +144,7 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
             self._bits_multipliers(bits.rules, drawn)
         # A Royale plant's chance to find a crown by its evolution ``L``, before bonuses.
         self._add("crown", 0, f"{named.get(RAT_IMPORT, '')} (Crown Chance)", "", code["RatCrownOdds"], "",
-                  {"t": "L"}, others=0, inputs=())
+                  {self.inputs[0]: "L"}, others=0, inputs=())
 
     def _bits_multipliers(self, rules: Mapping[str, RuleBranch], drawn: GamingBitsTexts) -> None:
         """The bits multipliers the game reads from a save value: a factor of the bits rule, or a branch of its own."""
@@ -156,14 +160,15 @@ class GamingShopUpgradeRepo(Repository[GamingShopUpgrade]):
             ("palette", "Palette Screen On", palette, slot_term(PALETTE_ON), ""),
             ("poing", "POiNG High Score", code["GamingPOINGmulti"], slot_term(POING_SCORE), ""),
             ("crowns", "King Rat Crowns Found", code["RatBitMulti"], slot_term(CROWNS_FOUND) + COUNTED, drawn.crowns),
-            ("logbook", "Log Book Species Discovered", code["LogBookBitBonus"], INPUTS[0], drawn.species),
+            ("logbook", "Log Book Species Discovered", code["LogBookBitBonus"], rules["LogBookBitBonus"].inputs[0], drawn.species),
         ):
             terms: dict[str, str | float] = {level: "L"}
             self._add(shop, 0, name, text, bonus, "", terms, others=0, inputs=())
 
     def _add(self, shop: str, index: int, name: str, text: str, bonus: str, cost: str,
              terms: Mapping[str, Any], others: float | None = None,
-             inputs: tuple[str, ...] = INPUTS, shown: float = 1) -> None:
+             inputs: tuple[str, ...] | None = None, shown: float = 1) -> None:
+        inputs = self.inputs if inputs is None else inputs
         arguments = (index, 0)[:len(inputs)]
         try:
             bonus_formula = level_formula(bonus, terms, inputs, arguments, others)

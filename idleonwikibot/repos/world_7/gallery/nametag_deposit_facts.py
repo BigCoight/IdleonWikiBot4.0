@@ -12,7 +12,8 @@ class NametagDepositFacts(Repository[NametagDeposit]):
     """``_customblocks.gallery_bonuses``' nametag list, keyed by deposits.
 
     A nametag deposited ``count`` times (``Spelunk[17]``) takes element
-    ``min(4, count - 1)``; none deposited gives no bonus and has no row.
+    ``min(4, count - 1)``; none deposited gives no bonus and has no row. Where an event shop upgrade swaps in
+    a second list, each row carries that list's multiplier too.
     """
     place = Place("Gallery")
 
@@ -21,5 +22,9 @@ class NametagDepositFacts(Repository[NametagDeposit]):
         if found is None:
             return
         for index, multiplier in enumerate(found.nametags):
-            row = NametagDeposit(deposited=index + 1, multiplier=multiplier)
+            swapped = found.event_shop_multiplier(index)
+            row = NametagDeposit(
+                deposited=index + 1, multiplier=multiplier, event_shop_multiplier=swapped,
+                event_shop_upgrade=found.event_shop_nametag if swapped is not None else None,
+            )
             self.add(str(row.deposited), row)

@@ -1,7 +1,7 @@
 """The event shop edition each capture sells, kept in the capture's own folder.
 
 The event shop sells a dozen of its upgrades at a time, chosen by a list in the
-code (``_customblocks.event_screen``'s ``lineup``), at the prices that build's
+code (``_customblocks.event_screen``'s ``lineup``, or what ``event_shop_rotation`` returns), at the prices that build's
 ``NinjaInfo[39]`` charges. **A build knows only its own edition**: the next
 event replaces the list and may reprice what it keeps. So the history of what
 the shop has sold is kept here, **one record per capture**, written once:
@@ -31,10 +31,17 @@ from typing import Any
 from idleonwikibot.core.extract.early_output import normalise
 from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import read_facts
+from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.sections import Extractor
 from idleonwikibot.core.store.archive import Archive
+from idleonwikibot.facts._core.registry import fact_named
 from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN
+from idleonwikibot.facts.events.event_shop_rotation import (
+    EVENT_SHOP_ROTATION,
+    ROTATION,
+    rotated_lineup,
+)
 from idleonwikibot.facts.events.event_state import EVENT_NAMES, EVENT_STATUS
 
 #: The record's file in a capture's folder.
@@ -49,21 +56,40 @@ SEPARATOR = "_@_"
 FACTS = "_customblocks"
 
 
+def lineup_of(customblocks: dict[str, Json]) -> list[int] | None:
+    """The shop's lineup in a build's facts: the screen's own list, or what ``EventShop_Rotation``
+    returns where the screen pushes that; None where the build has neither.
+
+    Raises:
+        FactNotFound: If the rotation's record does not fit its fact's model.
+        RuleRefused: If the rotation reads a term a run without the build cannot answer.
+    """
+    screen = customblocks.get(EVENT_SCREEN.name)
+    if not isinstance(screen, dict):
+        return None
+    listed = screen.get("lineup")
+    if isinstance(listed, list):
+        return [int(one) for one in listed if isinstance(one, (int, float, str))]
+    rotation = customblocks.get(EVENT_SHOP_ROTATION.name)
+    if screen.get("lineup_from") != ROTATION or rotation is None:
+        return None
+    return rotated_lineup(EVENT_SHOP_ROTATION.validate(rotation).rule(ROTATION))
+
+
 def edition(customblocks: dict[str, Any], ninja_info: list[Any]) -> dict[str, Any] | None:
     """The record for one build, from its facts and its ``NinjaInfo``; None if it sells nothing.
 
     Each lineup entry carries the upgrade's name and price in this build, so a
     later rename or reprice leaves this build's record as it was.
     """
-    screen = customblocks.get(EVENT_SCREEN.name) or {}
-    lineup = screen.get("lineup")
+    lineup = lineup_of(customblocks)
     if not lineup:
         return None
     status = customblocks.get(EVENT_STATUS.name) or {}
     names = (customblocks.get(EVENT_NAMES.name) or {}).get("names") or {}
     flat = ninja_info[UPGRADES] if len(ninja_info) > UPGRADES else []
     sold = []
-    for index in (int(one) for one in lineup):
+    for index in lineup:
         text = str(flat[WIDTH * index]) if WIDTH * index < len(flat) else None
         price = flat[WIDTH * index + 1] if WIDTH * index + 1 < len(flat) else None
         sold.append({
@@ -100,7 +126,8 @@ def edition_of_bundle(data: bytes) -> dict[str, Any] | None:
     tree = parse(data)
     code = normalise(data)
     records, _refused = read_facts(
-        tree if code is data else parse(code), code, (EVENT_SCREEN, EVENT_STATUS, EVENT_NAMES)
+        tree if code is data else parse(code), code,
+        tuple(fact_named(one.name) for one in (EVENT_SCREEN, EVENT_SHOP_ROTATION, EVENT_STATUS, EVENT_NAMES)),
     )
     extractor = Extractor(tree)
     ninja: Any = next(

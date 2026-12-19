@@ -15,6 +15,9 @@ class NametagDeposit(Model):
     deposited: Count
     #: Before ``Gallery("GalleryBonusMulti")``.
     multiplier: Numeric
+    #: The multiplier once the event shop upgrade ``event_shop_upgrade`` is bought; None where the build has none.
+    event_shop_multiplier: Numeric | None = None
+    event_shop_upgrade: int | None = None
 
     class Meta:
         match_on = "deposited"
