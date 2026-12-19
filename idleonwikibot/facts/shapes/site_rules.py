@@ -20,7 +20,8 @@ from idleonwikibot.core.extract import rule_reads
 from idleonwikibot.core.extract.code_literals import text_of
 from idleonwikibot.core.extract.facts import WHOLE_FILE, Fact, Record
 from idleonwikibot.core.extract.game_values import Json
-from idleonwikibot.core.extract.rule_expressions import as_read, checked_inputs
+from idleonwikibot.core.extract.rule_expressions import checked_inputs
+from idleonwikibot.core.logic.page_inputs import as_read
 from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.facts.shapes.rules import SiteRule
 
@@ -88,7 +89,7 @@ def as_written(declared: tuple[tuple[str, str, str], ...], found: rule_reads.Rea
 
     A site reads the locals of the code around it, which the minifier names afresh in each build
     (``l[1]`` in one, ``d[1]`` in the next; ``GenINFO[91][s+3]`` then ``GenINFO[91][i+3]``): each
-    declared term is matched by :func:`~core.extract.rule_expressions.as_read` over the locals the
+    declared term is matched by :func:`~core.logic.page_inputs.as_read` over the locals the
     site reads (:attr:`~core.extract.rule_reads.Reads.unknown`).
     """
     return tuple((key, name, as_read(term, found.terms, found.unknown)) for key, name, term in declared)

@@ -17,6 +17,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 
+from idleonwikibot.core.logic.page_inputs import as_read, own_terms
 from idleonwikibot.core.logic.rule_choices import named_calls
 from idleonwikibot.core.logic.rule_environment import Environment, GameValue, run_branch
 from idleonwikibot.core.logic.run_rule import RuleRefused, run_rule
@@ -177,6 +178,11 @@ class GameRule:
         if isinstance(value, bool) or not isinstance(value, int | float):
             raise RuleRefused(f"{self.name} returned {value!r}, not a number")
         return float(value)
+
+    def term_as_read(self, term: str) -> str:
+        """``term``, declared in some build's names for the rule's inputs, as this rule reads it
+        (:func:`core.logic.page_inputs.as_read` over its inputs)."""
+        return as_read(term, own_terms(self.expression, self.statements, self.inputs), self.inputs)
 
     def text(self, environment: Environment | None = None, *arguments: GameValue) -> str:
         """The text the rule returns for these arguments, run in ``environment`` where one is given;

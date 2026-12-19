@@ -11,7 +11,8 @@ from pydantic import BaseModel
 from idleonwikibot.core.extract.facts import Fact, read_facts
 from idleonwikibot.core.extract.game_values import Json
 from idleonwikibot.core.extract.locate import parse
-from idleonwikibot.core.extract.rule_expressions import as_read, rules_fact
+from idleonwikibot.core.extract.rule_expressions import rules_fact
+from idleonwikibot.core.logic.page_inputs import as_read
 from idleonwikibot.core.store.event_shop import lineup_of
 from idleonwikibot.facts._core.rules import Rules
 from idleonwikibot.facts.events.event_minigames import EVENT_SCREEN

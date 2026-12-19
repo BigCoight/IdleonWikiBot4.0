@@ -132,13 +132,13 @@ class CostRead:
         """
         rule = needs(rule, f"the {self.fact.name} code fact")
         try:
-            found = rule_cost(rule, arguments, self.level, bindings)
+            found = rule_cost(rule, arguments, term := rule.term_as_read(self.level), bindings)
         except RuleRefused as error:
             raise FactMissing(f"{self.name}: the price cannot be written: {error}") from error
         stop = min(found.first_step or CHECKED_LEVELS, CHECKED_LEVELS, CHECKED_LEVELS if most is None else most)
         for level in (*range(max(stop, 0)), *found.steps):
             try:
-                held = {SCRATCH: {"h": {}}, **(bindings or {}), self.level: level, found.level_name: level}
+                held = {SCRATCH: {"h": {}}, **(bindings or {}), term: level, found.level_name: level}
                 game = rule.run(*arguments, bindings=held, with_statements=bool(rule.statements))
             except RuleRefused as error:
                 raise FactMissing(f"{self.name}: the rule does not run at level {level}: {error}") from error

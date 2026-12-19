@@ -355,6 +355,21 @@ evidence = """The Daily Dig raises the slot with \
 `The_treasure_was_Prisma_Bubbles_for_Alchemy!` (1.22)."""
 
 [[edition]]
+event = "Giftmas"
+year = 2026
+key = "Snowgoog"
+build = "1.27"
+minigame = true
+shop = true
+boxes = ["Quest113"]
+uses = []
+why = """Runs from 2026-12-19 (1.27); server key `Snowgoog` (`EventActive` in the \
+1.27 server reading). The status test ends it at 2027-01-11 08:00 UTC \
+(`17996544e5`); the build's own text says `Event_ends_Jan_4th`. The box is \
+`Event_BoxDrop`, `Quest113` (Presents); the minigame is The Ticket. Its \
+state is in 1.27."""
+
+[[edition]]
 event = "Current Build"
 year = 2026
 key = "CurrentBuild"
