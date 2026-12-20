@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -681,7 +681,13 @@
      "actionTime": null,
      "manaCost": null,
      "enhancement": "",
-     "picture": "Rares Everywhere!.png"
+     "picture": "Rares Everywhere!.png",
+     "feeds": [
+      {
+       "stat": "Drop Table Item Chance",
+       "bonus": 1
+      }
+     ]
     },
     {
      "id": 30,
@@ -3231,13 +3237,7 @@
      "picture": "Redox Rates.png",
      "screenTotal": {
       "scale": "log10"
-     },
-     "feeds": [
-      {
-       "stat": "Build Speed",
-       "bonus": 1
-      }
-     ]
+     }
     },
     {
      "id": 132,

@@ -863,8 +863,8 @@ export const initMapLayoutRepo = () => {
                     "spriteId": 84,
                     "spriteName": "NPCs",
                     "animations": [],
-                    "x": 293,
-                    "y": 269,
+                    "x": 275,
+                    "y": 282,
                     "layer": 5,
                     "orderInLayer": 1,
                     "angle": 0,
@@ -918,21 +918,16 @@ export const initMapLayoutRepo = () => {
                     "typeName": "Scenery3",
                     "spriteId": 673,
                     "spriteName": "Scenery3",
-                    "animations": [
-                        "Wheelz"
-                    ],
-                    "x": 386,
-                    "y": 203,
+                    "animations": [],
+                    "x": 398,
+                    "y": 188,
                     "layer": 4,
                     "orderInLayer": 12,
                     "angle": 0,
                     "scaleX": 1,
                     "scaleY": 1,
                     "movedToFromCode": [],
-                    "grownFromCode": [
-                        2,
-                        2
-                    ],
+                    "grownFromCode": [],
                     "frameFromCode": undefined,
                     "orderFromCode": "",
                     "removedFromCode": "",
@@ -34099,6 +34094,16 @@ export const initMapLayoutRepo = () => {
                         0,
                         0
                     ]
+                },
+                "Portal at 1700,800": {
+                    "typeId": 47,
+                    "typeName": "Portal",
+                    "x": 1700,
+                    "y": 800,
+                    "settings": [
+                        1,
+                        0
+                    ]
                 }
             }
         }),
@@ -34285,7 +34290,7 @@ export const initMapLayoutRepo = () => {
                     "x": 0,
                     "y": 0,
                     "settings": [
-                        0,
+                        1,
                         0
                     ]
                 }

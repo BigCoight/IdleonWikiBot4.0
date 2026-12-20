@@ -1,10 +1,55 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 3",
  "system": "Hat Rack",
  "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Hat",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Comfy Fur Hat}}",
+       "key": "EquipmentHats153",
+       "fields": [
+        {
+         "label": "Bonuses 1",
+         "inside": [
+          {
+           "label": "Bonus",
+           "after": "% CLASS EXP MULTI"
+          },
+          {
+           "label": "Value",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Words",
+           "after": "% Class Exp Multi"
+          }
+         ]
+        },
+        {
+         "label": "Auto deposit",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Hat Rack Hat",
+     "place": [
+      "World 3",
+      "Hat Rack"
+     ],
+     "repository": "HatRackHatRepo"
+    }
+   ],
+   "size": 2140
+  },
   {
    "build": "1.26",
    "old": "1.25",
@@ -16,18 +61,6 @@
        "name": "{{ItemDisplay|Diggy Diggy Hat}}",
        "key": "EquipmentHats152",
        "fields": [
-        {
-         "label": "Strength",
-         "after": "{{Numdisplay|5}}"
-        },
-        {
-         "label": "Bonus1 value",
-         "after": "{{Numdisplay|400}}"
-        },
-        {
-         "label": "Bonus1 words",
-         "after": "% Extra Mining Eff"
-        },
         {
          "label": "Bonuses 1",
          "inside": [
@@ -60,7 +93,7 @@
      "repository": "HatRackHatRepo"
     }
    ],
-   "size": 3010
+   "size": 2170
   },
   {
    "build": "1.24",

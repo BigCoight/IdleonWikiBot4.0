@@ -157,7 +157,7 @@
     "enemy": "Godshard",
     "world": "Blunder Hills",
     "map": {"id": 32, "internalName": "MininggF", "name": "Motherlode Pit"},
-    "portalRequirements": [0],
+    "portalRequirements": [80],
     "displayName": "Godshard"
   },
   "Ore5": {

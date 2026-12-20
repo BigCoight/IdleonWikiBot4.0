@@ -1427,7 +1427,7 @@ export const initCardChanceRepo = () => {
             "source": "Quest109"
         }),
         new CardChanceBase(284, <CardChanceModel>{
-            "chance": 0.09090909090909091,
+            "chance": 0.030303030303030304,
             "kind": "EventBox",
             "source": "Quest113"
         }),
@@ -1450,6 +1450,11 @@ export const initCardChanceRepo = () => {
             "chance": 0.10151515151515149,
             "kind": "EventBox",
             "source": "Quest79"
+        }),
+        new CardChanceBase(289, <CardChanceModel>{
+            "chance": 0.06060606060606061,
+            "kind": "EventBox",
+            "source": "Quest113"
         })    
 ]
 }

@@ -1599,7 +1599,7 @@ export const initArcadeBonus = () => {
                 "per": 0,
                 "base": 0,
                 "every": 0,
-                "x1": 5,
+                "x1": 25,
                 "x2": 100,
                 "round": "",
                 "formula": ""
@@ -1607,7 +1607,7 @@ export const initArcadeBonus = () => {
             "effect": new GameText("}x_Jelly_Bloodcells"),
             "scaling": {
                 "func": "decay",
-                "x1": 5,
+                "x1": 25,
                 "x2": 100
             },
             "type": new GameText("%"),

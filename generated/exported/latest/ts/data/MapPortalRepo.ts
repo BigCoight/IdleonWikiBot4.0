@@ -338,7 +338,7 @@ export const initMapPortalRepo = () => {
         new MapInfoBase(32, <MapInfoModel>{
             "id": 32,
             "portalRequirements": [
-                0
+                80
             ],
             "maxOnScreen": 15,
             "worldMapLabelX": 318,

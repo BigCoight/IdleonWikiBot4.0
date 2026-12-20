@@ -17663,7 +17663,7 @@ export const initEnemyEntryRepo = () => {
             "speed": 5,
             "respawn": 45,
             "attack": 600000,
-            "health": 6e+27,
+            "health": 1e+27,
             "defence": 2500000,
             "exp": 1500000000000,
             "accuracy": [
@@ -17772,7 +17772,7 @@ export const initEnemyEntryRepo = () => {
             "speed": 4,
             "respawn": 45,
             "attack": 600000,
-            "health": 1e+29,
+            "health": 2e+28,
             "defence": 2500000,
             "exp": 2500000000000,
             "accuracy": [
@@ -17875,7 +17875,7 @@ export const initEnemyEntryRepo = () => {
             "speed": 4,
             "respawn": 45,
             "attack": 600000,
-            "health": 1e+31,
+            "health": 5e+29,
             "defence": 8000000000000,
             "exp": 6000000000000,
             "accuracy": [
@@ -17990,7 +17990,7 @@ export const initEnemyEntryRepo = () => {
             "speed": 4,
             "respawn": 45,
             "attack": 600000,
-            "health": 5e+33,
+            "health": 1e+31,
             "defence": 2500000,
             "exp": 22000000000000,
             "accuracy": [
@@ -18093,7 +18093,7 @@ export const initEnemyEntryRepo = () => {
             "speed": 4,
             "respawn": 45,
             "attack": 600000,
-            "health": 3e+35,
+            "health": 5e+32,
             "defence": 2500000,
             "exp": 28000000000000,
             "accuracy": [
@@ -18206,7 +18206,7 @@ export const initEnemyEntryRepo = () => {
             "speed": 3,
             "respawn": 45,
             "attack": 600000,
-            "health": 2e+36,
+            "health": 2e+33,
             "defence": 2500000,
             "exp": 35000000000000,
             "accuracy": [
@@ -25261,6 +25261,139 @@ export const initEnemyEntryRepo = () => {
             ]
         }),
         new EnemyEntryBase(225, <EnemyEntryModel>{
+            "id": "xmasEvent5",
+            "skill": "FIGHTING",
+            "category": "Event",
+            "speed": 3,
+            "respawn": 86400,
+            "attack": 1000,
+            "health": 750000,
+            "defence": 600,
+            "exp": 12000,
+            "accuracy": [
+                300,
+                900
+            ],
+            "defence0": 1223.25,
+            "scaled": undefined,
+            "coins": 69,
+            "weakness": "Fire",
+            "card": {
+                "item": "CardsY26",
+                "name": "CardsY26",
+                "effect": "+{% Class EXP (Passive)",
+                "bonus": 2
+            },
+            "drops": [
+                {
+                    "kind": DropKindEnum.Coin,
+                    "chance": 0.5,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": undefined,
+                    "quantity": 69,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.0005,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentNametag11",
+                    "quantity": 1,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.0005,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentNametag14",
+                    "quantity": 1,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.001,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentHats153",
+                    "quantity": 1,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.001,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentHats111",
+                    "quantity": 1,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.001,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentHats124",
+                    "quantity": 1,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.001,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentHats125",
+                    "quantity": 1,
+                    "ofTable": undefined
+                },
+                {
+                    "kind": DropKindEnum.Item,
+                    "chance": 0.001,
+                    "table": undefined,
+                    "rolls": undefined,
+                    "tab": undefined,
+                    "item": "EquipmentHats126",
+                    "quantity": 1,
+                    "ofTable": undefined
+                }
+            ],
+            "classDrops": [
+                {
+                    "item": "Bone0",
+                    "chance": 0.25,
+                    "quantity": 45.181867919765544,
+                    "most": 2
+                },
+                {
+                    "item": "Dust0",
+                    "chance": 0.25,
+                    "quantity": 24.21236351211229,
+                    "most": 2
+                },
+                {
+                    "item": "Dust4",
+                    "chance": 0.0001,
+                    "quantity": undefined,
+                    "most": 1
+                },
+                {
+                    "item": "Tach0",
+                    "chance": 0.25,
+                    "quantity": 24.21236351211229,
+                    "most": 2
+                }
+            ]
+        }),
+        new EnemyEntryBase(226, <EnemyEntryModel>{
             "id": "Blank0ramaFiller",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25282,7 +25415,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(226, <EnemyEntryModel>{
+        new EnemyEntryBase(227, <EnemyEntryModel>{
             "id": "ghost",
             "skill": "FIGHTING",
             "category": "Event",
@@ -25417,7 +25550,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(227, <EnemyEntryModel>{
+        new EnemyEntryBase(228, <EnemyEntryModel>{
             "id": "slimeR",
             "skill": "FIGHTING",
             "category": "Event",
@@ -25542,7 +25675,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(228, <EnemyEntryModel>{
+        new EnemyEntryBase(229, <EnemyEntryModel>{
             "id": "sheepB",
             "skill": "FIGHTING",
             "category": "Event",
@@ -25675,7 +25808,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(229, <EnemyEntryModel>{
+        new EnemyEntryBase(230, <EnemyEntryModel>{
             "id": "snakeY",
             "skill": "FIGHTING",
             "category": "Event",
@@ -25798,7 +25931,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(230, <EnemyEntryModel>{
+        new EnemyEntryBase(231, <EnemyEntryModel>{
             "id": "snakeR",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25820,7 +25953,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(231, <EnemyEntryModel>{
+        new EnemyEntryBase(232, <EnemyEntryModel>{
             "id": "w6c2b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25842,7 +25975,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(232, <EnemyEntryModel>{
+        new EnemyEntryBase(233, <EnemyEntryModel>{
             "id": "w4b4b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25864,7 +25997,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(233, <EnemyEntryModel>{
+        new EnemyEntryBase(234, <EnemyEntryModel>{
             "id": "w6b2b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25886,7 +26019,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(234, <EnemyEntryModel>{
+        new EnemyEntryBase(235, <EnemyEntryModel>{
             "id": "w5b5b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25908,7 +26041,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(235, <EnemyEntryModel>{
+        new EnemyEntryBase(236, <EnemyEntryModel>{
             "id": "w7b1b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25930,7 +26063,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(236, <EnemyEntryModel>{
+        new EnemyEntryBase(237, <EnemyEntryModel>{
             "id": "w7b6b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25952,7 +26085,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(237, <EnemyEntryModel>{
+        new EnemyEntryBase(238, <EnemyEntryModel>{
             "id": "w7b3b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25974,7 +26107,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(238, <EnemyEntryModel>{
+        new EnemyEntryBase(239, <EnemyEntryModel>{
             "id": "slugG",
             "skill": "FIGHTING",
             "category": undefined,
@@ -25996,7 +26129,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(239, <EnemyEntryModel>{
+        new EnemyEntryBase(240, <EnemyEntryModel>{
             "id": "PotG",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26018,7 +26151,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(240, <EnemyEntryModel>{
+        new EnemyEntryBase(241, <EnemyEntryModel>{
             "id": "crabcakeB",
             "skill": "FIGHTING",
             "category": "Event",
@@ -26121,7 +26254,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(241, <EnemyEntryModel>{
+        new EnemyEntryBase(242, <EnemyEntryModel>{
             "id": "shovelY",
             "skill": "FIGHTING",
             "category": "Event",
@@ -26224,7 +26357,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(242, <EnemyEntryModel>{
+        new EnemyEntryBase(243, <EnemyEntryModel>{
             "id": "pghost",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26246,7 +26379,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(243, <EnemyEntryModel>{
+        new EnemyEntryBase(244, <EnemyEntryModel>{
             "id": "Pet0",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26268,7 +26401,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(244, <EnemyEntryModel>{
+        new EnemyEntryBase(245, <EnemyEntryModel>{
             "id": "Pet1",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26290,7 +26423,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(245, <EnemyEntryModel>{
+        new EnemyEntryBase(246, <EnemyEntryModel>{
             "id": "Pet2",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26312,7 +26445,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(246, <EnemyEntryModel>{
+        new EnemyEntryBase(247, <EnemyEntryModel>{
             "id": "Pet3",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26334,7 +26467,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(247, <EnemyEntryModel>{
+        new EnemyEntryBase(248, <EnemyEntryModel>{
             "id": "Pet4",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26356,7 +26489,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(248, <EnemyEntryModel>{
+        new EnemyEntryBase(249, <EnemyEntryModel>{
             "id": "Pet5",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26378,7 +26511,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(249, <EnemyEntryModel>{
+        new EnemyEntryBase(250, <EnemyEntryModel>{
             "id": "Pet6",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26400,7 +26533,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(250, <EnemyEntryModel>{
+        new EnemyEntryBase(251, <EnemyEntryModel>{
             "id": "Pet7",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26422,7 +26555,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(251, <EnemyEntryModel>{
+        new EnemyEntryBase(252, <EnemyEntryModel>{
             "id": "Pet8",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26444,7 +26577,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(252, <EnemyEntryModel>{
+        new EnemyEntryBase(253, <EnemyEntryModel>{
             "id": "Pet9",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26466,7 +26599,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(253, <EnemyEntryModel>{
+        new EnemyEntryBase(254, <EnemyEntryModel>{
             "id": "Pet10",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26488,7 +26621,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(254, <EnemyEntryModel>{
+        new EnemyEntryBase(255, <EnemyEntryModel>{
             "id": "Pet11",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26510,7 +26643,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(255, <EnemyEntryModel>{
+        new EnemyEntryBase(256, <EnemyEntryModel>{
             "id": "Pet12",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26532,7 +26665,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(256, <EnemyEntryModel>{
+        new EnemyEntryBase(257, <EnemyEntryModel>{
             "id": "bubba",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26554,7 +26687,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(257, <EnemyEntryModel>{
+        new EnemyEntryBase(258, <EnemyEntryModel>{
             "id": "bubbab",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26576,7 +26709,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(258, <EnemyEntryModel>{
+        new EnemyEntryBase(259, <EnemyEntryModel>{
             "id": "poppy",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26598,7 +26731,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(259, <EnemyEntryModel>{
+        new EnemyEntryBase(260, <EnemyEntryModel>{
             "id": "cathie",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26620,7 +26753,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(260, <EnemyEntryModel>{
+        new EnemyEntryBase(261, <EnemyEntryModel>{
             "id": "OM1",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26642,7 +26775,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(261, <EnemyEntryModel>{
+        new EnemyEntryBase(262, <EnemyEntryModel>{
             "id": "fm_frog",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26664,7 +26797,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(262, <EnemyEntryModel>{
+        new EnemyEntryBase(263, <EnemyEntryModel>{
             "id": "fm_goose",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26686,7 +26819,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(263, <EnemyEntryModel>{
+        new EnemyEntryBase(264, <EnemyEntryModel>{
             "id": "fm_rat",
             "skill": "FIGHTING",
             "category": "Bosses",
@@ -26771,7 +26904,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(264, <EnemyEntryModel>{
+        new EnemyEntryBase(265, <EnemyEntryModel>{
             "id": "T1a",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26793,7 +26926,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(265, <EnemyEntryModel>{
+        new EnemyEntryBase(266, <EnemyEntryModel>{
             "id": "T1b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26815,7 +26948,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(266, <EnemyEntryModel>{
+        new EnemyEntryBase(267, <EnemyEntryModel>{
             "id": "T1c",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26837,7 +26970,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(267, <EnemyEntryModel>{
+        new EnemyEntryBase(268, <EnemyEntryModel>{
             "id": "T2a",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26859,7 +26992,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(268, <EnemyEntryModel>{
+        new EnemyEntryBase(269, <EnemyEntryModel>{
             "id": "T2b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26881,7 +27014,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(269, <EnemyEntryModel>{
+        new EnemyEntryBase(270, <EnemyEntryModel>{
             "id": "T2c",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26903,7 +27036,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(270, <EnemyEntryModel>{
+        new EnemyEntryBase(271, <EnemyEntryModel>{
             "id": "T3a",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26925,7 +27058,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(271, <EnemyEntryModel>{
+        new EnemyEntryBase(272, <EnemyEntryModel>{
             "id": "T3b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26947,7 +27080,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(272, <EnemyEntryModel>{
+        new EnemyEntryBase(273, <EnemyEntryModel>{
             "id": "T3c",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26969,7 +27102,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(273, <EnemyEntryModel>{
+        new EnemyEntryBase(274, <EnemyEntryModel>{
             "id": "r0a",
             "skill": "FIGHTING",
             "category": undefined,
@@ -26991,7 +27124,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(274, <EnemyEntryModel>{
+        new EnemyEntryBase(275, <EnemyEntryModel>{
             "id": "r0b",
             "skill": "FIGHTING",
             "category": undefined,
@@ -27013,7 +27146,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(275, <EnemyEntryModel>{
+        new EnemyEntryBase(276, <EnemyEntryModel>{
             "id": "r0c",
             "skill": "FIGHTING",
             "category": undefined,
@@ -27035,7 +27168,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(276, <EnemyEntryModel>{
+        new EnemyEntryBase(277, <EnemyEntryModel>{
             "id": "r0d",
             "skill": "FIGHTING",
             "category": undefined,
@@ -27057,7 +27190,7 @@ export const initEnemyEntryRepo = () => {
             "drops": [],
             "classDrops": []
         }),
-        new EnemyEntryBase(277, <EnemyEntryModel>{
+        new EnemyEntryBase(278, <EnemyEntryModel>{
             "id": "Copper",
             "skill": "MINING",
             "category": "Easy Resources",
@@ -27105,7 +27238,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(278, <EnemyEntryModel>{
+        new EnemyEntryBase(279, <EnemyEntryModel>{
             "id": "Iron",
             "skill": "MINING",
             "category": "Easy Resources",
@@ -27153,7 +27286,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(279, <EnemyEntryModel>{
+        new EnemyEntryBase(280, <EnemyEntryModel>{
             "id": "Gold",
             "skill": "MINING",
             "category": "Easy Resources",
@@ -27211,7 +27344,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(280, <EnemyEntryModel>{
+        new EnemyEntryBase(281, <EnemyEntryModel>{
             "id": "Plat",
             "skill": "MINING",
             "category": "Medium Resources",
@@ -27259,7 +27392,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(281, <EnemyEntryModel>{
+        new EnemyEntryBase(282, <EnemyEntryModel>{
             "id": "Dementia",
             "skill": "MINING",
             "category": "Medium Resources",
@@ -27307,7 +27440,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(282, <EnemyEntryModel>{
+        new EnemyEntryBase(283, <EnemyEntryModel>{
             "id": "Void",
             "skill": "MINING",
             "category": "Medium Resources",
@@ -27355,7 +27488,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(283, <EnemyEntryModel>{
+        new EnemyEntryBase(284, <EnemyEntryModel>{
             "id": "Lustre",
             "skill": "MINING",
             "category": "Medium Resources",
@@ -27403,7 +27536,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(284, <EnemyEntryModel>{
+        new EnemyEntryBase(285, <EnemyEntryModel>{
             "id": "Starfire",
             "skill": "MINING",
             "category": "Hard Resources",
@@ -27451,7 +27584,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(285, <EnemyEntryModel>{
+        new EnemyEntryBase(286, <EnemyEntryModel>{
             "id": "Dreadlo",
             "skill": "MINING",
             "category": "Hard Resources",
@@ -27499,7 +27632,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(286, <EnemyEntryModel>{
+        new EnemyEntryBase(287, <EnemyEntryModel>{
             "id": "Godshard",
             "skill": "MINING",
             "category": "Hard Resources",
@@ -27547,7 +27680,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(287, <EnemyEntryModel>{
+        new EnemyEntryBase(288, <EnemyEntryModel>{
             "id": "Prehistrium",
             "skill": "MINING",
             "category": "Hard Resources",
@@ -27595,7 +27728,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(288, <EnemyEntryModel>{
+        new EnemyEntryBase(289, <EnemyEntryModel>{
             "id": "Ore1",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27643,7 +27776,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(289, <EnemyEntryModel>{
+        new EnemyEntryBase(290, <EnemyEntryModel>{
             "id": "Ore2",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27691,7 +27824,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(290, <EnemyEntryModel>{
+        new EnemyEntryBase(291, <EnemyEntryModel>{
             "id": "Ore3",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27739,7 +27872,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(291, <EnemyEntryModel>{
+        new EnemyEntryBase(292, <EnemyEntryModel>{
             "id": "Ore4",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27787,7 +27920,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(292, <EnemyEntryModel>{
+        new EnemyEntryBase(293, <EnemyEntryModel>{
             "id": "Ore5",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27835,7 +27968,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(293, <EnemyEntryModel>{
+        new EnemyEntryBase(294, <EnemyEntryModel>{
             "id": "Ore6",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27883,7 +28016,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(294, <EnemyEntryModel>{
+        new EnemyEntryBase(295, <EnemyEntryModel>{
             "id": "Ore7",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27931,7 +28064,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(295, <EnemyEntryModel>{
+        new EnemyEntryBase(296, <EnemyEntryModel>{
             "id": "Ore8",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -27979,7 +28112,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(296, <EnemyEntryModel>{
+        new EnemyEntryBase(297, <EnemyEntryModel>{
             "id": "Ore9",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -28027,7 +28160,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(297, <EnemyEntryModel>{
+        new EnemyEntryBase(298, <EnemyEntryModel>{
             "id": "Ore10",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -28075,7 +28208,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(298, <EnemyEntryModel>{
+        new EnemyEntryBase(299, <EnemyEntryModel>{
             "id": "Ore11",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -28123,7 +28256,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(299, <EnemyEntryModel>{
+        new EnemyEntryBase(300, <EnemyEntryModel>{
             "id": "Ore12",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -28171,7 +28304,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(300, <EnemyEntryModel>{
+        new EnemyEntryBase(301, <EnemyEntryModel>{
             "id": "Ore13",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -28219,7 +28352,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(301, <EnemyEntryModel>{
+        new EnemyEntryBase(302, <EnemyEntryModel>{
             "id": "Ore14",
             "skill": "MINING",
             "category": "Extreme Resources",
@@ -28267,7 +28400,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(302, <EnemyEntryModel>{
+        new EnemyEntryBase(303, <EnemyEntryModel>{
             "id": "Marble",
             "skill": "MINING",
             "category": undefined,
@@ -28300,7 +28433,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(303, <EnemyEntryModel>{
+        new EnemyEntryBase(304, <EnemyEntryModel>{
             "id": "Motherlode",
             "skill": "MINING",
             "category": undefined,
@@ -28333,7 +28466,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(304, <EnemyEntryModel>{
+        new EnemyEntryBase(305, <EnemyEntryModel>{
             "id": "OakTree",
             "skill": "CHOPPIN",
             "category": "Easy Resources",
@@ -28381,7 +28514,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(305, <EnemyEntryModel>{
+        new EnemyEntryBase(306, <EnemyEntryModel>{
             "id": "BirchTree",
             "skill": "CHOPPIN",
             "category": "Easy Resources",
@@ -28429,7 +28562,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(306, <EnemyEntryModel>{
+        new EnemyEntryBase(307, <EnemyEntryModel>{
             "id": "JungleTree",
             "skill": "CHOPPIN",
             "category": "Easy Resources",
@@ -28477,7 +28610,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(307, <EnemyEntryModel>{
+        new EnemyEntryBase(308, <EnemyEntryModel>{
             "id": "ForestTree",
             "skill": "CHOPPIN",
             "category": "Easy Resources",
@@ -28525,7 +28658,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(308, <EnemyEntryModel>{
+        new EnemyEntryBase(309, <EnemyEntryModel>{
             "id": "PalmTree",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28573,7 +28706,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(309, <EnemyEntryModel>{
+        new EnemyEntryBase(310, <EnemyEntryModel>{
             "id": "ToiletTree",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28621,7 +28754,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(310, <EnemyEntryModel>{
+        new EnemyEntryBase(311, <EnemyEntryModel>{
             "id": "StumpTree",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28669,7 +28802,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(311, <EnemyEntryModel>{
+        new EnemyEntryBase(312, <EnemyEntryModel>{
             "id": "SaharanFoal",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28717,7 +28850,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(312, <EnemyEntryModel>{
+        new EnemyEntryBase(313, <EnemyEntryModel>{
             "id": "Tree7",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28765,7 +28898,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(313, <EnemyEntryModel>{
+        new EnemyEntryBase(314, <EnemyEntryModel>{
             "id": "AlienTree",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28813,7 +28946,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(314, <EnemyEntryModel>{
+        new EnemyEntryBase(315, <EnemyEntryModel>{
             "id": "Tree8",
             "skill": "CHOPPIN",
             "category": "Medium Resources",
@@ -28861,7 +28994,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(315, <EnemyEntryModel>{
+        new EnemyEntryBase(316, <EnemyEntryModel>{
             "id": "Tree9",
             "skill": "CHOPPIN",
             "category": "Hard Resources",
@@ -28909,7 +29042,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(316, <EnemyEntryModel>{
+        new EnemyEntryBase(317, <EnemyEntryModel>{
             "id": "Tree10",
             "skill": "CHOPPIN",
             "category": "Hard Resources",
@@ -28957,7 +29090,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(317, <EnemyEntryModel>{
+        new EnemyEntryBase(318, <EnemyEntryModel>{
             "id": "Tree11",
             "skill": "CHOPPIN",
             "category": undefined,
@@ -29000,7 +29133,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(318, <EnemyEntryModel>{
+        new EnemyEntryBase(319, <EnemyEntryModel>{
             "id": "Tree12",
             "skill": "CHOPPIN",
             "category": "Hard Resources",
@@ -29048,7 +29181,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(319, <EnemyEntryModel>{
+        new EnemyEntryBase(320, <EnemyEntryModel>{
             "id": "Tree13",
             "skill": "CHOPPIN",
             "category": "Hard Resources",
@@ -29096,7 +29229,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(320, <EnemyEntryModel>{
+        new EnemyEntryBase(321, <EnemyEntryModel>{
             "id": "Tree14",
             "skill": "CHOPPIN",
             "category": "Hard Resources",
@@ -29144,7 +29277,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(321, <EnemyEntryModel>{
+        new EnemyEntryBase(322, <EnemyEntryModel>{
             "id": "MotherlodeTREE",
             "skill": "CHOPPIN",
             "category": undefined,
@@ -29177,7 +29310,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(322, <EnemyEntryModel>{
+        new EnemyEntryBase(323, <EnemyEntryModel>{
             "id": "FishSmall",
             "skill": "FISHING",
             "category": undefined,
@@ -29210,7 +29343,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(323, <EnemyEntryModel>{
+        new EnemyEntryBase(324, <EnemyEntryModel>{
             "id": "FishMed",
             "skill": "FISHING",
             "category": undefined,
@@ -29243,7 +29376,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(324, <EnemyEntryModel>{
+        new EnemyEntryBase(325, <EnemyEntryModel>{
             "id": "FishBig",
             "skill": "FISHING",
             "category": undefined,
@@ -29276,7 +29409,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(325, <EnemyEntryModel>{
+        new EnemyEntryBase(326, <EnemyEntryModel>{
             "id": "FishEquinox",
             "skill": "FISHING",
             "category": undefined,
@@ -29309,7 +29442,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(326, <EnemyEntryModel>{
+        new EnemyEntryBase(327, <EnemyEntryModel>{
             "id": "MotherlodeFISH",
             "skill": "FISHING",
             "category": undefined,
@@ -29342,7 +29475,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(327, <EnemyEntryModel>{
+        new EnemyEntryBase(328, <EnemyEntryModel>{
             "id": "Fish1",
             "skill": "FIGHTING",
             "category": "Easy Resources",
@@ -29417,7 +29550,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(328, <EnemyEntryModel>{
+        new EnemyEntryBase(329, <EnemyEntryModel>{
             "id": "Fish2",
             "skill": "FIGHTING",
             "category": "Easy Resources",
@@ -29492,7 +29625,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(329, <EnemyEntryModel>{
+        new EnemyEntryBase(330, <EnemyEntryModel>{
             "id": "Fish3",
             "skill": "FIGHTING",
             "category": "Easy Resources",
@@ -29567,7 +29700,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(330, <EnemyEntryModel>{
+        new EnemyEntryBase(331, <EnemyEntryModel>{
             "id": "Fish4",
             "skill": "FIGHTING",
             "category": "Medium Resources",
@@ -29642,7 +29775,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(331, <EnemyEntryModel>{
+        new EnemyEntryBase(332, <EnemyEntryModel>{
             "id": "Fish5",
             "skill": "FIGHTING",
             "category": "Medium Resources",
@@ -29717,7 +29850,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(332, <EnemyEntryModel>{
+        new EnemyEntryBase(333, <EnemyEntryModel>{
             "id": "Fish6",
             "skill": "FIGHTING",
             "category": "Medium Resources",
@@ -29792,7 +29925,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(333, <EnemyEntryModel>{
+        new EnemyEntryBase(334, <EnemyEntryModel>{
             "id": "Fish7",
             "skill": "FIGHTING",
             "category": "Medium Resources",
@@ -29867,7 +30000,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(334, <EnemyEntryModel>{
+        new EnemyEntryBase(335, <EnemyEntryModel>{
             "id": "Fish8",
             "skill": "FIGHTING",
             "category": "Medium Resources",
@@ -29942,7 +30075,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(335, <EnemyEntryModel>{
+        new EnemyEntryBase(336, <EnemyEntryModel>{
             "id": "Fish9",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -30017,7 +30150,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(336, <EnemyEntryModel>{
+        new EnemyEntryBase(337, <EnemyEntryModel>{
             "id": "Fish10",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -30092,7 +30225,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(337, <EnemyEntryModel>{
+        new EnemyEntryBase(338, <EnemyEntryModel>{
             "id": "Fish11",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -30167,7 +30300,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(338, <EnemyEntryModel>{
+        new EnemyEntryBase(339, <EnemyEntryModel>{
             "id": "Fish12",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -30242,7 +30375,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(339, <EnemyEntryModel>{
+        new EnemyEntryBase(340, <EnemyEntryModel>{
             "id": "Fish13",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30312,7 +30445,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(340, <EnemyEntryModel>{
+        new EnemyEntryBase(341, <EnemyEntryModel>{
             "id": "Fish14",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30382,7 +30515,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(341, <EnemyEntryModel>{
+        new EnemyEntryBase(342, <EnemyEntryModel>{
             "id": "BugNest1",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30441,7 +30574,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(342, <EnemyEntryModel>{
+        new EnemyEntryBase(343, <EnemyEntryModel>{
             "id": "BugNest2",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30500,7 +30633,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(343, <EnemyEntryModel>{
+        new EnemyEntryBase(344, <EnemyEntryModel>{
             "id": "BugNest3",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30559,7 +30692,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(344, <EnemyEntryModel>{
+        new EnemyEntryBase(345, <EnemyEntryModel>{
             "id": "BugNest4",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30618,7 +30751,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(345, <EnemyEntryModel>{
+        new EnemyEntryBase(346, <EnemyEntryModel>{
             "id": "BugNest5",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30677,7 +30810,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(346, <EnemyEntryModel>{
+        new EnemyEntryBase(347, <EnemyEntryModel>{
             "id": "BugNest6",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30736,7 +30869,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(347, <EnemyEntryModel>{
+        new EnemyEntryBase(348, <EnemyEntryModel>{
             "id": "BugNest7",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30795,7 +30928,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(348, <EnemyEntryModel>{
+        new EnemyEntryBase(349, <EnemyEntryModel>{
             "id": "BugNest8",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30854,7 +30987,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(349, <EnemyEntryModel>{
+        new EnemyEntryBase(350, <EnemyEntryModel>{
             "id": "BugNest9",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30913,7 +31046,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(350, <EnemyEntryModel>{
+        new EnemyEntryBase(351, <EnemyEntryModel>{
             "id": "BugNest10",
             "skill": "FIGHTING",
             "category": undefined,
@@ -30972,7 +31105,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(351, <EnemyEntryModel>{
+        new EnemyEntryBase(352, <EnemyEntryModel>{
             "id": "BugNest11",
             "skill": "FIGHTING",
             "category": undefined,
@@ -31031,7 +31164,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(352, <EnemyEntryModel>{
+        new EnemyEntryBase(353, <EnemyEntryModel>{
             "id": "BugNest12",
             "skill": "FIGHTING",
             "category": undefined,
@@ -31090,7 +31223,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(353, <EnemyEntryModel>{
+        new EnemyEntryBase(354, <EnemyEntryModel>{
             "id": "BugNest13",
             "skill": "FIGHTING",
             "category": undefined,
@@ -31149,7 +31282,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(354, <EnemyEntryModel>{
+        new EnemyEntryBase(355, <EnemyEntryModel>{
             "id": "BugNest14",
             "skill": "FIGHTING",
             "category": undefined,
@@ -31208,7 +31341,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(355, <EnemyEntryModel>{
+        new EnemyEntryBase(356, <EnemyEntryModel>{
             "id": "BugNest15",
             "skill": "FIGHTING",
             "category": undefined,
@@ -31267,7 +31400,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(356, <EnemyEntryModel>{
+        new EnemyEntryBase(357, <EnemyEntryModel>{
             "id": "Bug1",
             "skill": "CATCHING",
             "category": "Easy Resources",
@@ -31315,7 +31448,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(357, <EnemyEntryModel>{
+        new EnemyEntryBase(358, <EnemyEntryModel>{
             "id": "Bug2",
             "skill": "CATCHING",
             "category": "Easy Resources",
@@ -31383,7 +31516,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(358, <EnemyEntryModel>{
+        new EnemyEntryBase(359, <EnemyEntryModel>{
             "id": "Bug3",
             "skill": "CATCHING",
             "category": "Medium Resources",
@@ -31431,7 +31564,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(359, <EnemyEntryModel>{
+        new EnemyEntryBase(360, <EnemyEntryModel>{
             "id": "Bug4",
             "skill": "CATCHING",
             "category": "Medium Resources",
@@ -31479,7 +31612,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(360, <EnemyEntryModel>{
+        new EnemyEntryBase(361, <EnemyEntryModel>{
             "id": "Bug5",
             "skill": "CATCHING",
             "category": "Medium Resources",
@@ -31527,7 +31660,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(361, <EnemyEntryModel>{
+        new EnemyEntryBase(362, <EnemyEntryModel>{
             "id": "Bug6",
             "skill": "CATCHING",
             "category": "Medium Resources",
@@ -31575,7 +31708,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(362, <EnemyEntryModel>{
+        new EnemyEntryBase(363, <EnemyEntryModel>{
             "id": "Bug7",
             "skill": "CATCHING",
             "category": "Medium Resources",
@@ -31623,7 +31756,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(363, <EnemyEntryModel>{
+        new EnemyEntryBase(364, <EnemyEntryModel>{
             "id": "Bug8",
             "skill": "CATCHING",
             "category": "Hard Resources",
@@ -31671,7 +31804,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(364, <EnemyEntryModel>{
+        new EnemyEntryBase(365, <EnemyEntryModel>{
             "id": "Bug9",
             "skill": "CATCHING",
             "category": "Hard Resources",
@@ -31719,7 +31852,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(365, <EnemyEntryModel>{
+        new EnemyEntryBase(366, <EnemyEntryModel>{
             "id": "Bug10",
             "skill": "CATCHING",
             "category": "Hard Resources",
@@ -31767,7 +31900,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(366, <EnemyEntryModel>{
+        new EnemyEntryBase(367, <EnemyEntryModel>{
             "id": "Bug11",
             "skill": "CATCHING",
             "category": undefined,
@@ -31810,7 +31943,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(367, <EnemyEntryModel>{
+        new EnemyEntryBase(368, <EnemyEntryModel>{
             "id": "Bug12",
             "skill": "CATCHING",
             "category": "Hard Resources",
@@ -31858,7 +31991,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(368, <EnemyEntryModel>{
+        new EnemyEntryBase(369, <EnemyEntryModel>{
             "id": "Bug13",
             "skill": "CATCHING",
             "category": "Hard Resources",
@@ -31906,7 +32039,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(369, <EnemyEntryModel>{
+        new EnemyEntryBase(370, <EnemyEntryModel>{
             "id": "Bug15",
             "skill": "CATCHING",
             "category": undefined,
@@ -31949,7 +32082,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(370, <EnemyEntryModel>{
+        new EnemyEntryBase(371, <EnemyEntryModel>{
             "id": "Bug14",
             "skill": "CATCHING",
             "category": "Hard Resources",
@@ -31987,7 +32120,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(371, <EnemyEntryModel>{
+        new EnemyEntryBase(372, <EnemyEntryModel>{
             "id": "BossPart",
             "skill": "FIGHTING",
             "category": undefined,
@@ -32046,7 +32179,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(372, <EnemyEntryModel>{
+        new EnemyEntryBase(373, <EnemyEntryModel>{
             "id": "EfauntArm",
             "skill": "FIGHTING",
             "category": undefined,
@@ -32116,7 +32249,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(373, <EnemyEntryModel>{
+        new EnemyEntryBase(374, <EnemyEntryModel>{
             "id": "Spelunking0",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32149,7 +32282,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(374, <EnemyEntryModel>{
+        new EnemyEntryBase(375, <EnemyEntryModel>{
             "id": "Spelunking1",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32182,7 +32315,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(375, <EnemyEntryModel>{
+        new EnemyEntryBase(376, <EnemyEntryModel>{
             "id": "Spelunking2",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32215,7 +32348,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(376, <EnemyEntryModel>{
+        new EnemyEntryBase(377, <EnemyEntryModel>{
             "id": "Spelunking3",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32248,7 +32381,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(377, <EnemyEntryModel>{
+        new EnemyEntryBase(378, <EnemyEntryModel>{
             "id": "Spelunking4",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32281,7 +32414,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(378, <EnemyEntryModel>{
+        new EnemyEntryBase(379, <EnemyEntryModel>{
             "id": "Spelunking5",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32314,7 +32447,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(379, <EnemyEntryModel>{
+        new EnemyEntryBase(380, <EnemyEntryModel>{
             "id": "Spelunking6",
             "skill": "SPELUNKING",
             "category": undefined,
@@ -32347,7 +32480,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(380, <EnemyEntryModel>{
+        new EnemyEntryBase(381, <EnemyEntryModel>{
             "id": "SpelunkingCard0",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32422,7 +32555,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(381, <EnemyEntryModel>{
+        new EnemyEntryBase(382, <EnemyEntryModel>{
             "id": "SpelunkingCard1",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32497,7 +32630,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(382, <EnemyEntryModel>{
+        new EnemyEntryBase(383, <EnemyEntryModel>{
             "id": "SpelunkingCard2",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32572,7 +32705,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(383, <EnemyEntryModel>{
+        new EnemyEntryBase(384, <EnemyEntryModel>{
             "id": "SpelunkingCard3",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32647,7 +32780,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(384, <EnemyEntryModel>{
+        new EnemyEntryBase(385, <EnemyEntryModel>{
             "id": "SpelunkingCard4",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32722,7 +32855,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(385, <EnemyEntryModel>{
+        new EnemyEntryBase(386, <EnemyEntryModel>{
             "id": "SpelunkingCard5",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32797,7 +32930,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(386, <EnemyEntryModel>{
+        new EnemyEntryBase(387, <EnemyEntryModel>{
             "id": "SpelunkingCard6",
             "skill": "FIGHTING",
             "category": "Hard Resources",
@@ -32872,7 +33005,7 @@ export const initEnemyEntryRepo = () => {
                 }
             ]
         }),
-        new EnemyEntryBase(387, <EnemyEntryModel>{
+        new EnemyEntryBase(388, <EnemyEntryModel>{
             "id": "ChestA1",
             "skill": "error",
             "category": undefined,
@@ -32985,7 +33118,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(388, <EnemyEntryModel>{
+        new EnemyEntryBase(389, <EnemyEntryModel>{
             "id": "ChestB1",
             "skill": "error",
             "category": undefined,
@@ -33128,7 +33261,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(389, <EnemyEntryModel>{
+        new EnemyEntryBase(390, <EnemyEntryModel>{
             "id": "ChestC1",
             "skill": "error",
             "category": undefined,
@@ -33261,7 +33394,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(390, <EnemyEntryModel>{
+        new EnemyEntryBase(391, <EnemyEntryModel>{
             "id": "ChestD1",
             "skill": "error",
             "category": undefined,
@@ -33294,7 +33427,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(391, <EnemyEntryModel>{
+        new EnemyEntryBase(392, <EnemyEntryModel>{
             "id": "ChestA2",
             "skill": "error",
             "category": undefined,
@@ -33427,7 +33560,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(392, <EnemyEntryModel>{
+        new EnemyEntryBase(393, <EnemyEntryModel>{
             "id": "ChestB2",
             "skill": "error",
             "category": undefined,
@@ -33580,7 +33713,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(393, <EnemyEntryModel>{
+        new EnemyEntryBase(394, <EnemyEntryModel>{
             "id": "ChestC2",
             "skill": "error",
             "category": undefined,
@@ -33703,7 +33836,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(394, <EnemyEntryModel>{
+        new EnemyEntryBase(395, <EnemyEntryModel>{
             "id": "ChestD2",
             "skill": "error",
             "category": undefined,
@@ -33736,7 +33869,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(395, <EnemyEntryModel>{
+        new EnemyEntryBase(396, <EnemyEntryModel>{
             "id": "ChestA3",
             "skill": "error",
             "category": undefined,
@@ -33869,7 +34002,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(396, <EnemyEntryModel>{
+        new EnemyEntryBase(397, <EnemyEntryModel>{
             "id": "ChestB3",
             "skill": "error",
             "category": undefined,
@@ -34012,7 +34145,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(397, <EnemyEntryModel>{
+        new EnemyEntryBase(398, <EnemyEntryModel>{
             "id": "ChestC3",
             "skill": "error",
             "category": undefined,
@@ -34135,7 +34268,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(398, <EnemyEntryModel>{
+        new EnemyEntryBase(399, <EnemyEntryModel>{
             "id": "ChestD3",
             "skill": "error",
             "category": undefined,
@@ -34168,7 +34301,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(399, <EnemyEntryModel>{
+        new EnemyEntryBase(400, <EnemyEntryModel>{
             "id": "ChestA4",
             "skill": "error",
             "category": undefined,
@@ -34291,7 +34424,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(400, <EnemyEntryModel>{
+        new EnemyEntryBase(401, <EnemyEntryModel>{
             "id": "ChestB4",
             "skill": "error",
             "category": undefined,
@@ -34424,7 +34557,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(401, <EnemyEntryModel>{
+        new EnemyEntryBase(402, <EnemyEntryModel>{
             "id": "ChestC4",
             "skill": "error",
             "category": undefined,
@@ -34527,7 +34660,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(402, <EnemyEntryModel>{
+        new EnemyEntryBase(403, <EnemyEntryModel>{
             "id": "ChestD4",
             "skill": "error",
             "category": undefined,
@@ -34560,7 +34693,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(403, <EnemyEntryModel>{
+        new EnemyEntryBase(404, <EnemyEntryModel>{
             "id": "ChestA5",
             "skill": "error",
             "category": undefined,
@@ -34673,7 +34806,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(404, <EnemyEntryModel>{
+        new EnemyEntryBase(405, <EnemyEntryModel>{
             "id": "ChestB5",
             "skill": "error",
             "category": undefined,
@@ -34796,7 +34929,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(405, <EnemyEntryModel>{
+        new EnemyEntryBase(406, <EnemyEntryModel>{
             "id": "ChestC5",
             "skill": "error",
             "category": undefined,
@@ -34909,7 +35042,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(406, <EnemyEntryModel>{
+        new EnemyEntryBase(407, <EnemyEntryModel>{
             "id": "ChestD5",
             "skill": "error",
             "category": undefined,
@@ -34942,7 +35075,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(407, <EnemyEntryModel>{
+        new EnemyEntryBase(408, <EnemyEntryModel>{
             "id": "ChestA6",
             "skill": "error",
             "category": undefined,
@@ -35065,7 +35198,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(408, <EnemyEntryModel>{
+        new EnemyEntryBase(409, <EnemyEntryModel>{
             "id": "ChestB6",
             "skill": "error",
             "category": undefined,
@@ -35178,7 +35311,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(409, <EnemyEntryModel>{
+        new EnemyEntryBase(410, <EnemyEntryModel>{
             "id": "ChestC6",
             "skill": "error",
             "category": undefined,
@@ -35291,7 +35424,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(410, <EnemyEntryModel>{
+        new EnemyEntryBase(411, <EnemyEntryModel>{
             "id": "ChestD6",
             "skill": "error",
             "category": undefined,
@@ -35324,7 +35457,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(411, <EnemyEntryModel>{
+        new EnemyEntryBase(412, <EnemyEntryModel>{
             "id": "mushPtutorial",
             "skill": "error",
             "category": undefined,
@@ -35357,7 +35490,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(412, <EnemyEntryModel>{
+        new EnemyEntryBase(413, <EnemyEntryModel>{
             "id": "demonPtutorial",
             "skill": "error",
             "category": undefined,
@@ -35390,7 +35523,7 @@ export const initEnemyEntryRepo = () => {
             ],
             "classDrops": []
         }),
-        new EnemyEntryBase(413, <EnemyEntryModel>{
+        new EnemyEntryBase(414, <EnemyEntryModel>{
             "id": "behemoth",
             "skill": "error",
             "category": undefined,

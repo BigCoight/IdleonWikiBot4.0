@@ -3679,7 +3679,7 @@
     "save": "",
     "dispatch": "BasketUpgQTY,0",
     "prefix": "",
-    "key": null,
+    "key": 2,
     "keyMin": null,
     "keyMax": null,
     "keyOffset": 0,

@@ -2,16 +2,16 @@
   {
     "difficulty": "Beginner Raid",
     "raid": "Bubble Beach",
-    "seasons": [6]
+    "seasons": [6, 7]
   },
   {
     "difficulty": "Veteran Raid",
     "raid": "Colder Depths",
-    "seasons": [6]
+    "seasons": [6, 7]
   },
   {
     "difficulty": "Nightmare Raid",
     "raid": "The Watery Grave",
-    "seasons": [6]
+    "seasons": [6, 7]
   }
 ]

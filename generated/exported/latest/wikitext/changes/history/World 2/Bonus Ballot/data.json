@@ -1,0 +1,591 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 2",
+ "system": "Bonus Ballot",
+ "builds": [
+  {
+   "build": "0.2.12",
+   "old": "0.2.11",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All your characters deal xx more damage to enemies"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All your characters deal xx more damage to enemies"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases STR AGI WIS and LUK for all characters by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases Defence and Accuracy by +x% for all characters"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Logging in each day gives +x more GP to your guild than you normally do"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx Kill per Kill, making monster kills worth more for portals and Deathnote"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% AFK gain for both fighting and skills for all characters"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts all Mining EXP gain and Mining Efficiency by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|42}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts all Fishing EXP gain and Fishing Efficiency by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts all Choppin' EXP gain and Choppin' Efficiency by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|38}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts all Catching EXP gain and Catching Efficiency by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|46}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases the amount of resources produced by the 3D Printer by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts liquid generation rate for all Alchemy liquids by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts all Cooking EXP gain and Cooking Speed by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Dungeon Credit and Dungeon Flurbo gain by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All your characters gain +x% more Class EXP from monsters"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Speeds up Egg Incubation time and Breeding EXP gain by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Sigil EXP gain by xx, still requires Sigils active in Lab"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Construction Build Rate and Construction EXP gain by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Shrine EXP gain by a staggering xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|53}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Artifact Find chance in Sailing by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts New Species chance when using DNA in Gaming by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Find +x% more Gold Nuggets when digging with the Shovel in Gaming"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Divinity PTS gain by xx and Divinity EXP Gain by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Sailing Captain EXP gain and Sailing Speed by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Sneaking Stealth by xx and EXP Gain by +x% for all your Ninja Twins"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts bonuses from all Golden Food by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases Drop Rate for all your characters by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|38}}"
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Summoning EXP gain by +x% and all Essence gained by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Crop Value, and Farming EXP gain, AND Next Crop Chance by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases Trapping EXP gain and Worship EXP gain by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases Lab EXP gain by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Equinox Bar Fill rate by xx"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Boosts Refinery Cycle Speed by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Increases cash earned from monsters by +x%"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|52}}"
+        }
+       ]
+      }
+     ],
+     "table": "Ballot Bonus",
+     "place": [
+      "World 2",
+      "Bonus Ballot"
+     ],
+     "repository": "BallotBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 37940,
+   "arrived": true
+  }
+ ]
+}

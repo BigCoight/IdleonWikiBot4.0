@@ -748,22 +748,15 @@ if t < 60 then round(t - 14) - 2 * floor((t - 14) / 4) else round(t - 36)
 ```python
 floor(
     Minehead("BonusQTY", 15, 0)
-    + (
-        20
-        + StampBonus("krukd")
-        + Thingies("LegendPTS_bonus", 5, 0)
-        + Thingies("ZenithMarketBonus", 4, 0)
-    )
-    * (1 + Summoning2("MeritocBonusz", 3, 0) / 100)
-    * (1 + 0.5 * Summoning("EventShopOwned", 31, 0))
-    * (
-        1
-        + (
-            cache.DNSM.AlchBubbles.Y12
-            + ArcadeBonus(61 = +{% Kruk Bubble LVs)
-            + Spelunk("ShopUpgBonus", 47, 0)
-        ) / 100
-    )
+    + 10 * Thingies("ClamWorkBonus", 2, 0)
+    + (20 + (StampBonus("krukd") + (Thingies("LegendPTS_bonus", 5, 0)
+      + Thingies("ZenithMarketBonus", 4, 0))))
+      * (1 + Summoning2("MeritocBonusz", 3, 0)
+      / 100) * (1 + 0.5 * Summoning("EventShopOwned", 31, 0))
+      * (1 + (cache.DNSM.AlchBubbles.Y12
+      + (ArcadeBonus(61 = +{% Kruk Bubble LVs)
+      + Spelunk("ShopUpgBonus", 47, 0)))
+      / 100)
 )
 ```
 
@@ -813,7 +806,7 @@ return round(
     + SushiStuff("RoG_BonusQTY", 19, 0)
     + 10 * Companions(37 = Whallamus)
     + save.GemItemsPurchased[42]
-    + min(6, round(save.Sailing[3][34]))
+    + min(8, round(save.Sailing[3][34]))
     + 2 * Summoning("EventShopOwned", 32, 0)
 )
 ```

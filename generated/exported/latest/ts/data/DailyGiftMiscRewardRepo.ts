@@ -8,6 +8,7 @@ export class DailyGiftMiscDrawBase { constructor(public index: number, public da
 export const initDailyGiftMiscRewardRepo = () => {
     return [    
         new DailyGiftMiscDrawBase(0, <DailyGiftMiscDrawModel>{
+            "name": "Gem or Arcade Ball",
             "chance": 0.5,
             "first": {
                 "item": "PremiumGem",

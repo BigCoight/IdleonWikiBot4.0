@@ -35,5 +35,5 @@
   "Balmy Red": {"read": true},
   "Maroon Four": {"read": true},
   "Hot Pink": {"read": true},
-  "Magenta": {"read": false}
+  "Magenta": {"read": true}
 }

@@ -15,8 +15,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("}x_Total_Damage_and_}x_Drop_Rate!_@_(NOTE:All_Bonuses_earned_from_beating_Opponents_affect_the_rest_of_the_game)"),
             "bonusAmount": 10,
-            "hitPoints": 5,
-            "depthCharges": 1
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(1, <MineheadOpponentRowModel>{
             "position": 1,
@@ -26,8 +26,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{%_AFK_gains_for_Research!_This_affects_offline_Research,_you_get_100%_gains_if_you're_online!_Current_Research_AFK_rate:_$%."),
             "bonusAmount": 2,
-            "hitPoints": 14.4,
-            "depthCharges": 1
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(2, <MineheadOpponentRowModel>{
             "position": 2,
@@ -37,8 +37,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_new_Research_Magnifier_to_study_your_Observations!"),
             "bonusAmount": 1,
-            "hitPoints": 42.120000000000005,
-            "depthCharges": 1
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(3, <MineheadOpponentRowModel>{
             "position": 3,
@@ -48,8 +48,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Increases_the_Max_LV_of_'Blooming_Axe'_upgrade_in_Breeding_by_+{_LVs"),
             "bonusAmount": 40,
-            "hitPoints": 116.64000000000001,
-            "depthCharges": 2
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(4, <MineheadOpponentRowModel>{
             "position": 4,
@@ -59,8 +59,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{%_Damage_per_Weapon_POW._Based_on_your_current_weapon,_you're_getting_$x_Damage"),
             "bonusAmount": 1,
-            "hitPoints": 304.4304,
-            "depthCharges": 2
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(5, <MineheadOpponentRowModel>{
             "position": 5,
@@ -70,8 +70,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("All_of_Bubba_the_Seal's_upgrades_are_}x_cheaper_than_normal"),
             "bonusAmount": 100,
-            "hitPoints": 755.8272000000001,
-            "depthCharges": 2
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(6, <MineheadOpponentRowModel>{
             "position": 6,
@@ -81,8 +81,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Multiplies_Minehead_Currency_gain_by_}x"),
             "bonusAmount": 50,
-            "hitPoints": 1802.6478720000002,
-            "depthCharges": 3
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(7, <MineheadOpponentRowModel>{
             "position": 7,
@@ -92,8 +92,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Unlock_another_Atom_for_your_Atom_Collider,_which_boosts_minehead_currency_gain_when_upgraded"),
             "bonusAmount": 1,
-            "hitPoints": 7701.728002560001,
-            "depthCharges": 4
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(8, <MineheadOpponentRowModel>{
             "position": 8,
@@ -103,8 +103,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_more_weekly_Exotic_Market_purchases_for_Farming,_and_first_few_purchases_cost_no_crops"),
             "bonusAmount": 2,
-            "hitPoints": 17328.888005760004,
-            "depthCharges": 4
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(9, <MineheadOpponentRowModel>{
             "position": 9,
@@ -114,8 +114,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_Max_LVs_for_blessing_upgrades,_for_all_Divinities"),
             "bonusAmount": 80,
-            "hitPoints": 38164.32746680321,
-            "depthCharges": 5
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(10, <MineheadOpponentRowModel>{
             "position": 10,
@@ -125,8 +125,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{%_extra_AFK_gains_for_research"),
             "bonusAmount": 3,
-            "hitPoints": 154276.54154939813,
-            "depthCharges": 5
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(11, <MineheadOpponentRowModel>{
             "position": 11,
@@ -136,8 +136,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("}x_multiplier_to_Bucks_gained_in_the_Sushi_Station"),
             "bonusAmount": 25,
-            "hitPoints": 332082.10700357804,
-            "depthCharges": 5
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(12, <MineheadOpponentRowModel>{
             "position": 12,
@@ -147,8 +147,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_new_Magnifier,_with_which_you_can_more_carefully_observe_your_Observations!"),
             "bonusAmount": 1,
-            "hitPoints": 2822823.5622195513,
-            "depthCharges": 6
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(13, <MineheadOpponentRowModel>{
             "position": 13,
@@ -158,8 +158,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_LVs_for_your_Grind_Time_bubble_every_day"),
             "bonusAmount": 30,
-            "hitPoints": 10975725.41828094,
-            "depthCharges": 7
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(14, <MineheadOpponentRowModel>{
             "position": 14,
@@ -169,8 +169,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{%_grand_discovery_chance_per_Spelunking_LV"),
             "bonusAmount": 2,
-            "hitPoints": 22847179.787947796,
-            "depthCharges": 8
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(15, <MineheadOpponentRowModel>{
             "position": 15,
@@ -180,8 +180,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_daily_bubble_LVs_from_Kattlekruk_divinity"),
             "bonusAmount": 10,
-            "hitPoints": 47158973.5465815,
-            "depthCharges": 10
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(16, <MineheadOpponentRowModel>{
             "position": 16,
@@ -191,8 +191,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("The_trapping_bonus_from_your_Magnesium_Atom_keeps_increasing_for_+{_extra_days"),
             "bonusAmount": 20,
-            "hitPoints": 178741016.494849,
-            "depthCharges": 10
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(17, <MineheadOpponentRowModel>{
             "position": 17,
@@ -202,8 +202,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("}x_higher_chance_to_grow_Chemical_Plants_in_Gaming"),
             "bonusAmount": 5,
-            "hitPoints": 363767860.4093668,
-            "depthCharges": 11
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(18, <MineheadOpponentRowModel>{
             "position": 18,
@@ -213,8 +213,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_more_Trimmed_Construction_Slot,_which_build_things_$x_faster"),
             "bonusAmount": 1,
-            "hitPoints": 735931216.8653764,
-            "depthCharges": 12
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(19, <MineheadOpponentRowModel>{
             "position": 19,
@@ -224,8 +224,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("}x_extra_Monument_AFK_Hours_gained_from_all_sources_for_all_monuments"),
             "bonusAmount": 25,
-            "hitPoints": 10958505364.603415,
-            "depthCharges": 12
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(20, <MineheadOpponentRowModel>{
             "position": 20,
@@ -235,8 +235,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{_new_Magnifier,_further_expanding_your_capacity_to_scrutinize_and_systematically_examine_your_Observations"),
             "bonusAmount": 1,
-            "hitPoints": 21944406992.61834,
-            "depthCharges": 12
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(21, <MineheadOpponentRowModel>{
             "position": 21,
@@ -246,8 +246,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("+{%_Hat_Rack_bonus_multi"),
             "bonusAmount": 2,
-            "hitPoints": 43749947805.25642,
-            "depthCharges": 14
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(22, <MineheadOpponentRowModel>{
             "position": 22,
@@ -257,8 +257,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("}x_daily_amber_gains_from_your_Biggest_Hauls_in_Spelunking"),
             "bonusAmount": 50,
-            "hitPoints": 160712824403.017,
-            "depthCharges": 14
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(23, <MineheadOpponentRowModel>{
             "position": 23,
@@ -268,8 +268,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 23,
-            "hitPoints": 317940019818.98175,
-            "depthCharges": 14
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(24, <MineheadOpponentRowModel>{
             "position": 24,
@@ -279,8 +279,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 24,
-            "hitPoints": 626847254040.4166,
-            "depthCharges": 15
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(25, <MineheadOpponentRowModel>{
             "position": 25,
@@ -290,8 +290,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 25,
-            "hitPoints": 2279216615690.955,
-            "depthCharges": 15
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(26, <MineheadOpponentRowModel>{
             "position": 26,
@@ -301,8 +301,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 26,
-            "hitPoints": 17866296392765.133,
-            "depthCharges": 16
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(27, <MineheadOpponentRowModel>{
             "position": 27,
@@ -312,8 +312,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 27,
-            "hitPoints": 34918104163073.73,
-            "depthCharges": 17
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(28, <MineheadOpponentRowModel>{
             "position": 28,
@@ -323,8 +323,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 28,
-            "hitPoints": 125935089433068.12,
-            "depthCharges": 18
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(29, <MineheadOpponentRowModel>{
             "position": 29,
@@ -334,8 +334,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_honorable"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 29,
-            "hitPoints": 244935850060051.3,
-            "depthCharges": 18
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(30, <MineheadOpponentRowModel>{
             "position": 30,
@@ -345,8 +345,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_big_man_himself"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 30,
-            "hitPoints": 475340826625942.75,
-            "depthCharges": 19
+            "hitPoints": undefined,
+            "depthCharges": undefined
         }),
         new MineheadOpponentRowBase(31, <MineheadOpponentRowModel>{
             "position": 31,
@@ -356,8 +356,8 @@ export const initMineheadOpponent = () => {
             "title": new GameText("the_never_ending"),
             "bonus": new GameText("Nothing..._yet..."),
             "bonusAmount": 31,
-            "hitPoints": 1703085791349619,
-            "depthCharges": 19
+            "hitPoints": undefined,
+            "depthCharges": undefined
         })    
 ]
 }

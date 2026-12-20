@@ -1,0 +1,625 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "General",
+ "system": "Random Events",
+ "builds": [
+  {
+   "build": "0.2.07",
+   "old": "0.2.06",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "random_events",
+       "key": "random_events",
+       "fields": [
+        {
+         "label": "World5 maps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "wLavaA1"
+          },
+          {
+           "label": "2",
+           "after": "wLavaA2"
+          },
+          {
+           "label": "3",
+           "after": "wLavaA3"
+          },
+          {
+           "label": "4",
+           "after": "wLavaA4"
+          },
+          {
+           "label": "5",
+           "after": "wLavaA5"
+          },
+          {
+           "label": "6",
+           "after": "wLavaB1"
+          },
+          {
+           "label": "7",
+           "after": "wLavaB2"
+          },
+          {
+           "label": "8",
+           "after": "wLavaB3"
+          },
+          {
+           "label": "9",
+           "after": "wLavaB4"
+          },
+          {
+           "label": "10",
+           "after": "wLavaB5"
+          },
+          {
+           "label": "11",
+           "after": "wLavaB6"
+          },
+          {
+           "label": "12",
+           "after": "wLavaC1"
+          },
+          {
+           "label": "13",
+           "after": "wLavaC2"
+          }
+         ]
+        },
+        {
+         "label": "World6 maps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "vSpiritA1"
+          },
+          {
+           "label": "2",
+           "after": "vSpiritA2"
+          },
+          {
+           "label": "3",
+           "after": "vSpiritA3"
+          },
+          {
+           "label": "4",
+           "after": "vSpiritA4"
+          },
+          {
+           "label": "5",
+           "after": "vSpiritA5"
+          },
+          {
+           "label": "6",
+           "after": "vSpiritB1"
+          },
+          {
+           "label": "7",
+           "after": "vSpiritB2"
+          },
+          {
+           "label": "8",
+           "after": "vSpiritB3"
+          },
+          {
+           "label": "9",
+           "after": "vSpiritB4"
+          },
+          {
+           "label": "10",
+           "after": "vSpiritC1"
+          },
+          {
+           "label": "11",
+           "after": "vSpiritC2"
+          },
+          {
+           "label": "12",
+           "after": "vSpiritD1"
+          },
+          {
+           "label": "13",
+           "after": "vSpiritD2"
+          },
+          {
+           "label": "14",
+           "after": "vSpiritD3"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Random Event Rules",
+     "place": [
+      "General",
+      "Random Events"
+     ],
+     "repository": "RandomEventRulesRepo"
+    }
+   ],
+   "size": 6440
+  },
+  {
+   "build": "0.1.73",
+   "old": "0.1.72",
+   "tables": [
+    {
+     "name": "Reward",
+     "new": [
+      {
+       "name": "EquipmentHats78",
+       "key": "EquipmentHats78",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Boss",
+         "after": "Meteor"
+        }
+       ]
+      },
+      {
+       "name": "EquipmentRingsChat10",
+       "key": "EquipmentRingsChat10",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Boss",
+         "after": "Meteor"
+        }
+       ]
+      },
+      {
+       "name": "EquipmentToolsHatchet11",
+       "key": "EquipmentToolsHatchet11",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Event",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Boss",
+         "after": "rocky"
+        },
+        {
+         "label": "Credit chance",
+         "after": "0.016"
+        },
+        {
+         "label": "Credit quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Flurbo chance",
+         "after": "0.0025"
+        },
+        {
+         "label": "Flurbo quantity",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "EquipmentHats79",
+       "key": "EquipmentHats79",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Event",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Boss",
+         "after": "iceknight"
+        },
+        {
+         "label": "Credit chance",
+         "after": "0.2"
+        },
+        {
+         "label": "Credit quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Flurbo chance",
+         "after": "0.08"
+        },
+        {
+         "label": "Flurbo quantity",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "ObolKnight",
+       "key": "ObolKnight",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Event",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Boss",
+         "after": "iceknight"
+        },
+        {
+         "label": "Credit chance",
+         "after": "0.2"
+        },
+        {
+         "label": "Credit quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Flurbo chance",
+         "after": "0.08"
+        },
+        {
+         "label": "Flurbo quantity",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "EquipmentTools13",
+       "key": "EquipmentTools13",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Event",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Boss",
+         "after": "snakeZ"
+        },
+        {
+         "label": "Credit chance",
+         "after": "0.8"
+        },
+        {
+         "label": "Credit quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Flurbo chance",
+         "after": "0.8"
+        },
+        {
+         "label": "Flurbo quantity",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "ObolFrog",
+       "key": "ObolFrog",
+       "fields": [
+        {
+         "label": "One in",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Event",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Boss",
+         "after": "frogGR"
+        },
+        {
+         "label": "Credit chance",
+         "after": "0.8"
+        },
+        {
+         "label": "Credit quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Flurbo chance",
+         "after": "0.8"
+        },
+        {
+         "label": "Flurbo quantity",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Random Event Reward",
+     "place": [
+      "General",
+      "Random Events"
+     ],
+     "repository": "RandomEventRewardRepo",
+     "arrived": true
+    }
+   ],
+   "size": 12710
+  },
+  {
+   "build": "0.1.57b",
+   "old": "0.1.57a",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "random_events",
+       "key": "random_events",
+       "fields": [
+        {
+         "label": "World1 maps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "GrasslandsA"
+          },
+          {
+           "label": "2",
+           "after": "GrasslandsB"
+          },
+          {
+           "label": "3",
+           "after": "SewerA"
+          },
+          {
+           "label": "4",
+           "after": "TreeInteriorA"
+          },
+          {
+           "label": "5",
+           "after": "GrasslandsC"
+          },
+          {
+           "label": "6",
+           "after": "SewerB"
+          },
+          {
+           "label": "7",
+           "after": "JungleA"
+          },
+          {
+           "label": "8",
+           "after": "GrasslandsD"
+          },
+          {
+           "label": "9",
+           "after": "TreeInteriorB"
+          },
+          {
+           "label": "10",
+           "after": "JungleB"
+          },
+          {
+           "label": "11",
+           "after": "JungleC"
+          },
+          {
+           "label": "12",
+           "after": "ForestA"
+          },
+          {
+           "label": "13",
+           "after": "ForestB"
+          },
+          {
+           "label": "14",
+           "after": "ForestC"
+          },
+          {
+           "label": "15",
+           "after": "TreeInteriorC"
+          }
+         ]
+        },
+        {
+         "label": "World2 maps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "zDesertCalmA"
+          },
+          {
+           "label": "2",
+           "after": "zDesertCalmB"
+          },
+          {
+           "label": "3",
+           "after": "zDesertCalmC"
+          },
+          {
+           "label": "4",
+           "after": "zDesertMildA"
+          },
+          {
+           "label": "5",
+           "after": "zDesertMildB"
+          },
+          {
+           "label": "6",
+           "after": "zDesertMildC"
+          },
+          {
+           "label": "7",
+           "after": "zDesertMildD"
+          },
+          {
+           "label": "8",
+           "after": "zDesertNightA"
+          },
+          {
+           "label": "9",
+           "after": "zDesertNightB"
+          },
+          {
+           "label": "10",
+           "after": "zDesertNightC"
+          },
+          {
+           "label": "11",
+           "after": "zDesertNightD"
+          }
+         ]
+        },
+        {
+         "label": "World3 maps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "ySnowA1"
+          },
+          {
+           "label": "2",
+           "after": "ySnowA2"
+          },
+          {
+           "label": "3",
+           "after": "ySnowA3"
+          },
+          {
+           "label": "4",
+           "after": "ySnowB1"
+          },
+          {
+           "label": "5",
+           "after": "ySnowB2"
+          },
+          {
+           "label": "6",
+           "after": "ySnowB3"
+          },
+          {
+           "label": "7",
+           "after": "ySnowB4"
+          },
+          {
+           "label": "8",
+           "after": "ySnowB5"
+          },
+          {
+           "label": "9",
+           "after": "ySnowC1"
+          },
+          {
+           "label": "10",
+           "after": "ySnowC2"
+          },
+          {
+           "label": "11",
+           "after": "ySnowC3"
+          },
+          {
+           "label": "12",
+           "after": "ySnowC4"
+          },
+          {
+           "label": "13",
+           "after": "ySnowD1"
+          }
+         ]
+        },
+        {
+         "label": "World4 maps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "xSpaceA1"
+          },
+          {
+           "label": "2",
+           "after": "xSpaceA2"
+          },
+          {
+           "label": "3",
+           "after": "xSpaceA3"
+          },
+          {
+           "label": "4",
+           "after": "xSpaceA4"
+          },
+          {
+           "label": "5",
+           "after": "xSpaceB1"
+          },
+          {
+           "label": "6",
+           "after": "xSpaceB2"
+          },
+          {
+           "label": "7",
+           "after": "xSpaceB3"
+          },
+          {
+           "label": "8",
+           "after": "xSpaceB4"
+          },
+          {
+           "label": "9",
+           "after": "xSpaceB5"
+          },
+          {
+           "label": "10",
+           "after": "xSpaceC1"
+          },
+          {
+           "label": "11",
+           "after": "xSpaceC2"
+          },
+          {
+           "label": "12",
+           "after": "xSpaceC3"
+          },
+          {
+           "label": "13",
+           "after": "xSpaceC4"
+          }
+         ]
+        },
+        {
+         "label": "World5 maps 1",
+         "after": " ",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Random Event Rules",
+     "place": [
+      "General",
+      "Random Events"
+     ],
+     "repository": "RandomEventRulesRepo"
+    }
+   ],
+   "size": 12020
+  }
+ ]
+}

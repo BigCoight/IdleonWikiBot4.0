@@ -3195,5 +3195,16 @@
     "displayName": "Halloween Grave Card",
     "category": "Event",
     "order": 26
+  },
+  "Y26": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "monster": "xmasEvent5",
+    "id": "Y26",
+    "tierRequirement": 6,
+    "effect": "+{% Class EXP (Passive)",
+    "bonus": 2,
+    "displayName": "Giftmas Snowman Friend Card",
+    "category": "Event",
+    "order": 27
   }
 }

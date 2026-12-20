@@ -696,7 +696,7 @@ export const initMapExitRepo = () => {
             "x": 573,
             "y": 583,
             "portalId": 0,
-            "requirement": 0,
+            "requirement": 80,
             "portal": 0
         }),
         new MapExitBase(63, <MapExitModel>{

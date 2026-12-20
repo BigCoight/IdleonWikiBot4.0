@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 6",
  "system": "Summoning",
@@ -972,6 +972,4733 @@
     }
    ],
    "size": 52745
+  },
+  {
+   "build": "0.2.41",
+   "old": "0.2.40a",
+   "tables": [
+    {
+     "name": "Stone",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 86 · 2) 87 · 3) 88 · 4) 89 · 5) 90 · 6) 91 · 7) 92 · 8) 93 · 9) 94"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|106}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|250000}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 0 · 2) 12 · 3) 1 · 4) 9 · 5) 11 · 6) 14 · 7) 15 · 8) 16 · 9) 17 · 10) 18 · 11) 4 · 12) 10 · 13) 8 · 14) 13 · 15) 19"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|107}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 21 · 2) 22 · 3) 23 · 4) 24 · 5) 25 · 6) 26 · 7) 27 · 8) 28 · 9) 29 · 10) 30 · 11) 31"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|108}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|150000000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 32 · 2) 33 · 3) 34 · 4) 35 · 5) 36 · 6) 37 · 7) 38 · 8) 39 · 9) 40 · 10) 41 · 11) 42 · 12) 43 · 13) 44 · 14) 45"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|109}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|75000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 46 · 2) 47 · 3) 48 · 4) 49 · 5) 50 · 6) 51 · 7) 52 · 8) 53 · 9) 54 · 10) 55 · 11) 56 · 12) 57 · 13) 58"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|110}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|20000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|4000000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 59 · 2) 60 · 3) 61 · 4) 62 · 5) 63 · 6) 64 · 7) 65 · 8) 66 · 9) 67 · 10) 68 · 11) 69 · 12) 70 · 13) 71"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|111}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|40000000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Opponents",
+         "after": "1) 72 · 2) 73 · 3) 74 · 4) 75 · 5) 76 · 6) 77 · 7) 78 · 8) 79 · 9) 80 · 10) 81 · 11) 82 · 12) 83 · 13) 84 · 14) 85"
+        },
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|112}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|500000000}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|113}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|2000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Boss",
+         "after": "{{Numdisplay|114}}"
+        },
+        {
+         "label": "Boss damage",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Boss hp",
+         "after": "{{Numdisplay|12000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Stone",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningStoneRepo",
+     "arrived": true
+    },
+    {
+     "name": "Battle",
+     "new": [
+      {
+       "name": "Horsey's Gambit",
+       "key": "Horsey's Gambit",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Bishop's Gambit",
+       "key": "Bishop's Gambit",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Queen's Gambit",
+       "key": "Queen's Gambit",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Castle's Gambit",
+       "key": "Castle's Gambit",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Noob's Gambit",
+       "key": "Noob's Gambit",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Aetherdoot",
+       "key": "The Aetherdoot",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Grover Glunko",
+       "key": "The Grover Glunko",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Shimmerlord",
+       "key": "The Shimmerlord",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|-12}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Freezerslush",
+       "key": "The Freezerslush",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|-30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Battle",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningBattleRepo"
+    }
+   ],
+   "size": 26645
+  },
+  {
+   "build": "0.2.32",
+   "old": "0.2.31a",
+   "tables": [
+    {
+     "name": "Battle",
+     "new": [
+      {
+       "name": "ENIGMA INFINITE and their Rift Spookers",
+       "key": "ENIGMA INFINITE and their Rift Spookers",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "ENIGMA INFINITE and their Rift Slugs",
+       "key": "ENIGMA INFINITE and their Rift Slugs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|59}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "ENIGMA INFINITE and their Rift Jocunds",
+       "key": "ENIGMA INFINITE and their Rift Jocunds",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|48}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "ENIGMA INFINITE and their Rift Hiveminds",
+       "key": "ENIGMA INFINITE and their Rift Hiveminds",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "ENIGMA INFINITE and their Rift Stalkers",
+       "key": "ENIGMA INFINITE and their Rift Stalkers",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "King's Gambit",
+       "key": "King's Gambit",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Battle",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningBattleRepo"
+    }
+   ],
+   "size": 10740
+  },
+  {
+   "build": "0.2.21",
+   "old": "0.2.20b",
+   "tables": [
+    {
+     "name": "Endless Round",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Extra Time"
+        },
+        {
+         "label": "Modifier description",
+         "after": "I've doubled our health points so we can play longer."
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fair Play"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No lane stacking! When you hurt me, all your units in that lane take damage."
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fast Forward"
+        },
+        {
+         "label": "Modifier description",
+         "after": "All of our units, yours and mine, move at 170% speed."
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Invincibility"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Extra Time"
+        },
+        {
+         "label": "Modifier description",
+         "after": "I've doubled our health points so we can play longer."
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Slow Motion"
+        },
+        {
+         "label": "Modifier description",
+         "after": "All units, both yours and my own, move at 60% speed."
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fair Play"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No lane stacking! When you hurt me, all your units in that lane take damage."
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Invincibility"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Offsides Rule"
+        },
+        {
+         "label": "Modifier description",
+         "after": "When you hurt me, all your minions beyond the midfield perish."
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Triple Overtime"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Ten times the health points. I wanna see your deck's lategame viability."
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Zerg Surprise"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You best be ready, I'm playing all my minions on turn 1!"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Uno Draw 7"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You're playing with a 7 card hand. It's more fun this way, trust me you'll love it!"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Glass Cannon"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You have but a single health point, as do I."
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Truce"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No mods, no effects, no tricks. I want a proper match this time."
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Offsides Rule"
+        },
+        {
+         "label": "Modifier description",
+         "after": "When you hurt me, all your minions beyond the midfield perish."
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fast Forward"
+        },
+        {
+         "label": "Modifier description",
+         "after": "All of our units, yours and mine, move at 170% speed."
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Invincibility"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fair Play"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No lane stacking! When you hurt me, all your units in that lane take damage."
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Glass Cannon"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You have but a single health point, as do I."
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Triple Overtime"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Ten times the health points. I wanna see your deck's lategame viability."
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Zerg Surprise"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You best be ready, I'm playing all my minions on turn 1!"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Extra Time"
+        },
+        {
+         "label": "Modifier description",
+         "after": "I've doubled our health points so we can play longer."
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Uno Draw 7"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You're playing with a 7 card hand. It's more fun this way, trust me you'll love it!"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Invincibility"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fast Forward"
+        },
+        {
+         "label": "Modifier description",
+         "after": "All of our units, yours and mine, move at 170% speed."
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Offsides Rule"
+        },
+        {
+         "label": "Modifier description",
+         "after": "When you hurt me, all your minions beyond the midfield perish."
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Glass Cannon"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You have but a single health point, as do I."
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Slow Motion"
+        },
+        {
+         "label": "Modifier description",
+         "after": "All units, both yours and my own, move at 60% speed."
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Invincibility"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Zerg Surprise"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You best be ready, I'm playing all my minions on turn 1!"
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fair Play"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No lane stacking! When you hurt me, all your units in that lane take damage."
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Triple Overtime"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Ten times the health points. I wanna see your deck's lategame viability."
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Truce"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No mods, no effects, no tricks. I want a proper match this time."
+        }
+       ]
+      },
+      {
+       "name": "33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Extra Time"
+        },
+        {
+         "label": "Modifier description",
+         "after": "I've doubled our health points so we can play longer."
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Invincibility"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Just let me play my units, I will forfeit one health each time, but you must deal the final blow."
+        }
+       ]
+      },
+      {
+       "name": "35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Glass Cannon"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You have but a single health point, as do I."
+        }
+       ]
+      },
+      {
+       "name": "36",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fast Forward"
+        },
+        {
+         "label": "Modifier description",
+         "after": "All of our units, yours and mine, move at 170% speed."
+        }
+       ]
+      },
+      {
+       "name": "37",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Fair Play"
+        },
+        {
+         "label": "Modifier description",
+         "after": "No lane stacking! When you hurt me, all your units in that lane take damage."
+        }
+       ]
+      },
+      {
+       "name": "38",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Uno Draw 7"
+        },
+        {
+         "label": "Modifier description",
+         "after": "You're playing with a 7 card hand. It's more fun this way, trust me you'll love it!"
+        }
+       ]
+      },
+      {
+       "name": "39",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Modifier",
+         "after": "Triple Overtime"
+        },
+        {
+         "label": "Modifier description",
+         "after": "Ten times the health points. I wanna see your deck's lategame viability."
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Endless Round",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningEndlessRoundRepo",
+     "arrived": true
+    },
+    {
+     "name": "Unit",
+     "new": [
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|5.7}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Unit",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningUnitRepo"
+    },
+    {
+     "name": "Win Bonus",
+     "new": [
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x Stamp LV/day"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Villager EXP"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Ballot Bonus"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Class EXP"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x Equinox Max LV"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Monument AFK"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Meal Bonuses"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% for World 7"
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% for World 7"
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% for World 7"
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% for World 7"
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Winner Bonuses"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Win Bonus",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningWinBonusRepo"
+    }
+   ],
+   "size": 71750
+  },
+  {
+   "build": "0.2.09",
+   "old": "0.2.08",
+   "tables": [
+    {
+     "name": "Unit",
+     "changed": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Speed",
+         "before": "{{Numdisplay|5.3}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Base cost",
+         "before": "{{Numdisplay|15}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Base hp",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Base damage",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Unit",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningUnitRepo"
+    }
+   ],
+   "size": 2495
+  },
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Battle",
+     "changed": [
+      {
+       "name": "Giuseppe and his Power Tools",
+       "key": "Giuseppe and his Power Tools",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|75}}",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Jawz and his Hot Smokin Suggmas",
+       "key": "Jawz and his Hot Smokin Suggmas",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Macdonald and his Homemade Maccies",
+       "key": "Macdonald and his Homemade Maccies",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|15}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Brandon and his Iconic Brightsides",
+       "key": "Brandon and his Iconic Brightsides",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|75}}",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "The Don's Molto Bene Moltis",
+       "key": "The Don's Molto Bene Moltis",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "Smoggy Shaman and their Scary Bones",
+       "key": "Smoggy Shaman and their Scary Bones",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Thomas and his Halftime Breakforce",
+       "key": "Thomas and his Halftime Breakforce",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|30}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Briggs and his Mole Workforce",
+       "key": "Briggs and his Mole Workforce",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|40}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Krepe and his Crawlies",
+       "key": "Krepe and his Crawlies",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Spiffy Jr and their Whelming Liquids",
+       "key": "Spiffy Jr and their Whelming Liquids",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "iFarm and their 0cal Units",
+       "key": "iFarm and their 0cal Units",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Bart and his Trollsquad",
+       "key": "Bart and his Trollsquad",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Grunkle and their Rooted Whimsy",
+       "key": "Grunkle and their Rooted Whimsy",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|150}}",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "Barb and her Overworked Blobs",
+       "key": "Barb and her Overworked Blobs",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Lumi and her Bright Lights",
+       "key": "Lumi and her Bright Lights",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|80}}",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Marge and her Troll Patrol",
+       "key": "Marge and her Troll Patrol",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "Seru and their Ceramic Entities",
+       "key": "Seru and their Ceramic Entities",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Mr Walker and his Untiring Doggies",
+       "key": "Mr Walker and his Untiring Doggies",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Shinji and his Inevitable Army",
+       "key": "Shinji and his Inevitable Army",
+       "fields": [
+        {
+         "label": "Win bonus value",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Battle",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningBattleRepo"
+    }
+   ],
+   "size": 18490
+  },
+  {
+   "build": "0.2.01",
+   "old": "0.2.00",
+   "tables": [
+    {
+     "name": "Unit",
+     "changed": [
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Speed",
+         "before": "{{Numdisplay|2.5}}",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Unit",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningUnitRepo"
+    }
+   ],
+   "size": 1250
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Battle",
+     "new": [
+      {
+       "name": "Jonesy and his Lil Mushies",
+       "key": "Jonesy and his Lil Mushies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Lex and her Hoppy Frogs",
+       "key": "Lex and her Hoppy Frogs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "TP Pete Jr and his Battle Poops",
+       "key": "TP Pete Jr and his Battle Poops",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Kyle and his Branch Brigade",
+       "key": "Kyle and his Branch Brigade",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|31}}"
+        }
+       ]
+      },
+      {
+       "name": "Bongo and his Lazy Beans",
+       "key": "Bongo and his Lazy Beans",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|47}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Michael and his Rodents",
+       "key": "Michael and his Rodents",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|28}}"
+        }
+       ]
+      },
+      {
+       "name": "Sam and his Goopy Slimes",
+       "key": "Sam and his Goopy Slimes",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Walter and his Lil Shrooms",
+       "key": "Walter and his Lil Shrooms",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Aaron and his Aacorn Gang",
+       "key": "Aaron and his Aacorn Gang",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|39}}"
+        }
+       ]
+      },
+      {
+       "name": "Mika and his Itty Bitty Baby Boas",
+       "key": "Mika and his Itty Bitty Baby Boas",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      },
+      {
+       "name": "Guy Montag and his Walking Veggies",
+       "key": "Guy Montag and his Walking Veggies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Gork and his Ugly Glublins",
+       "key": "Gork and his Ugly Glublins",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|17}}"
+        }
+       ]
+      },
+      {
+       "name": "Ed and his Stolen Planks",
+       "key": "Ed and his Stolen Planks",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|19}}"
+        }
+       ]
+      },
+      {
+       "name": "Gigachad and his Awesome Gigafrogs",
+       "key": "Gigachad and his Awesome Gigafrogs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|21}}"
+        }
+       ]
+      },
+      {
+       "name": "Kip and his Lil Fungi",
+       "key": "Kip and his Lil Fungi",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Bob and his Boops of Death",
+       "key": "Bob and his Boops of Death",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Karen and her Pots",
+       "key": "Karen and her Pots",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "Jimmy and his Enthusiastic Mimics",
+       "key": "Jimmy and his Enthusiastic Mimics",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      },
+      {
+       "name": "Eugene and his Frosted Crabs",
+       "key": "Eugene and his Frosted Crabs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|14}}"
+        }
+       ]
+      },
+      {
+       "name": "Nobby and his Gang of Nuts",
+       "key": "Nobby and his Gang of Nuts",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|16}}"
+        }
+       ]
+      },
+      {
+       "name": "Tiny Tim and his Cool Castles",
+       "key": "Tiny Tim and his Cool Castles",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      },
+      {
+       "name": "Tira and her Shrewd Pincermen",
+       "key": "Tira and her Shrewd Pincermen",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|22}}"
+        }
+       ]
+      },
+      {
+       "name": "Misha and her Super Spuds",
+       "key": "Misha and her Super Spuds",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|26}}"
+        }
+       ]
+      },
+      {
+       "name": "Wlad and his Rootin' Tootin' Tysons",
+       "key": "Wlad and his Rootin' Tootin' Tysons",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Mac and his Many Moonmoons",
+       "key": "Mac and his Many Moonmoons",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|34}}"
+        }
+       ]
+      },
+      {
+       "name": "Sir Reginald and his Gentlemen Giants",
+       "key": "Sir Reginald and his Gentlemen Giants",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|45}}"
+        }
+       ]
+      },
+      {
+       "name": "Shelby and her Shelled Snelbies",
+       "key": "Shelby and her Shelled Snelbies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Paulie and his Sheepie Herd",
+       "key": "Paulie and his Sheepie Herd",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Dirk and his Celsius Flakes",
+       "key": "Dirk and his Celsius Flakes",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|23}}"
+        }
+       ]
+      },
+      {
+       "name": "Mr Harrison and his Mighty Staches",
+       "key": "Mr Harrison and his Mighty Staches",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|27}}"
+        }
+       ]
+      },
+      {
+       "name": "Gibby and his Bloque Offensive",
+       "key": "Gibby and his Bloque Offensive",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|29}}"
+        }
+       ]
+      },
+      {
+       "name": "Esther and her Trampler Mamooths",
+       "key": "Esther and her Trampler Mamooths",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|32}}"
+        }
+       ]
+      },
+      {
+       "name": "Frosty and his Relatives",
+       "key": "Frosty and his Relatives",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "The Accountant and his Trusty Penguins",
+       "key": "The Accountant and his Trusty Penguins",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|38}}"
+        }
+       ]
+      },
+      {
+       "name": "Fermi and his Thermies",
+       "key": "Fermi and his Thermies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|41}}"
+        }
+       ]
+      },
+      {
+       "name": "Kristen and her Chill Quenchies",
+       "key": "Kristen and her Chill Quenchies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|46}}"
+        }
+       ]
+      },
+      {
+       "name": "Rob and his Ice Cold Killer Snakes",
+       "key": "Rob and his Ice Cold Killer Snakes",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|49}}"
+        }
+       ]
+      },
+      {
+       "name": "Lil Plump and his Dope Bops",
+       "key": "Lil Plump and his Dope Bops",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|51}}"
+        }
+       ]
+      },
+      {
+       "name": "Nadia and her All Seeing Eyes",
+       "key": "Nadia and her All Seeing Eyes",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|54}}"
+        }
+       ]
+      },
+      {
+       "name": "Shepherd and his Flock of Rams",
+       "key": "Shepherd and his Flock of Rams",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|65}}"
+        }
+       ]
+      },
+      {
+       "name": "Brody and his Infamous Bloodbones",
+       "key": "Brody and his Infamous Bloodbones",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|74}}"
+        }
+       ]
+      },
+      {
+       "name": "ProXD and his Mushrooms of Mischief",
+       "key": "ProXD and his Mushrooms of Mischief",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|33}}"
+        }
+       ]
+      },
+      {
+       "name": "Tallie and her Rambunctious TVs",
+       "key": "Tallie and her Rambunctious TVs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|36}}"
+        }
+       ]
+      },
+      {
+       "name": "Homer and his Epic Donuts",
+       "key": "Homer and his Epic Donuts",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|37}}"
+        }
+       ]
+      },
+      {
+       "name": "Nostalgo and his Genies of Olde",
+       "key": "Nostalgo and his Genies of Olde",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|53}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|42}}"
+        }
+       ]
+      },
+      {
+       "name": "Dalia and her Hyperactive Drinks",
+       "key": "Dalia and her Hyperactive Drinks",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|43}}"
+        }
+       ]
+      },
+      {
+       "name": "Werm and his Worms",
+       "key": "Werm and his Worms",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|47}}"
+        }
+       ]
+      },
+      {
+       "name": "JelloL0ver87 and his Beloved Gel Cubes",
+       "key": "JelloL0ver87 and his Beloved Gel Cubes",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|52}}"
+        }
+       ]
+      },
+      {
+       "name": "Megacorp Representative and his Product",
+       "key": "Megacorp Representative and his Product",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|56}}"
+        }
+       ]
+      },
+      {
+       "name": "Werm's Stepsister and her Worms",
+       "key": "Werm's Stepsister and her Worms",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|61}}"
+        }
+       ]
+      },
+      {
+       "name": "DQ and their abandoned Clammies",
+       "key": "DQ and their abandoned Clammies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|62}}"
+        }
+       ]
+      },
+      {
+       "name": "Dee and her 'dars",
+       "key": "Dee and her 'dars",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|66}}"
+        }
+       ]
+      },
+      {
+       "name": "Gordon and his Eloquent Flombeiges",
+       "key": "Gordon and his Eloquent Flombeiges",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Giuseppe and his Power Tools",
+       "key": "Giuseppe and his Power Tools",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|66}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|78}}"
+        }
+       ]
+      },
+      {
+       "name": "Jawz and his Hot Smokin Suggmas",
+       "key": "Jawz and his Hot Smokin Suggmas",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|44}}"
+        }
+       ]
+      },
+      {
+       "name": "Macdonald and his Homemade Maccies",
+       "key": "Macdonald and his Homemade Maccies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|48}}"
+        }
+       ]
+      },
+      {
+       "name": "Brandon and his Iconic Brightsides",
+       "key": "Brandon and his Iconic Brightsides",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|53}}"
+        }
+       ]
+      },
+      {
+       "name": "Lola and her Crazy Crackers",
+       "key": "Lola and her Crazy Crackers",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|55}}"
+        }
+       ]
+      },
+      {
+       "name": "Mr M and his Holey Moleys",
+       "key": "Mr M and his Holey Moleys",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|57}}"
+        }
+       ]
+      },
+      {
+       "name": "The Don's Molto Bene Moltis",
+       "key": "The Don's Molto Bene Moltis",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|59}}"
+        }
+       ]
+      },
+      {
+       "name": "Smoggy Shaman and their Scary Bones",
+       "key": "Smoggy Shaman and their Scary Bones",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|63}}"
+        }
+       ]
+      },
+      {
+       "name": "Thomas and his Halftime Breakforce",
+       "key": "Thomas and his Halftime Breakforce",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|69}}"
+        }
+       ]
+      },
+      {
+       "name": "Larry and his Lava Lamps",
+       "key": "Larry and his Lava Lamps",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|71}}"
+        }
+       ]
+      },
+      {
+       "name": "OwO and their Spirit Army",
+       "key": "OwO and their Spirit Army",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Briggs and his Mole Workforce",
+       "key": "Briggs and his Mole Workforce",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|79}}"
+        }
+       ]
+      },
+      {
+       "name": "Krepe and his Crawlies",
+       "key": "Krepe and his Crawlies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|82}}"
+        }
+       ]
+      },
+      {
+       "name": "Grinder23 and his Favorite Mobs",
+       "key": "Grinder23 and his Favorite Mobs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|84}}"
+        }
+       ]
+      },
+      {
+       "name": "Spiffy Jr and their Whelming Liquids",
+       "key": "Spiffy Jr and their Whelming Liquids",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|58}}"
+        }
+       ]
+      },
+      {
+       "name": "iFarm and their 0cal Units",
+       "key": "iFarm and their 0cal Units",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|64}}"
+        }
+       ]
+      },
+      {
+       "name": "Spiffy Sr and his Bigtime Liquids",
+       "key": "Spiffy Sr and his Bigtime Liquids",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|67}}"
+        }
+       ]
+      },
+      {
+       "name": "Bart and his Trollsquad",
+       "key": "Bart and his Trollsquad",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|68}}"
+        }
+       ]
+      },
+      {
+       "name": "Grunkle and their Rooted Whimsy",
+       "key": "Grunkle and their Rooted Whimsy",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|72}}"
+        }
+       ]
+      },
+      {
+       "name": "Barb and her Overworked Blobs",
+       "key": "Barb and her Overworked Blobs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|73}}"
+        }
+       ]
+      },
+      {
+       "name": "Lumi and her Bright Lights",
+       "key": "Lumi and her Bright Lights",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|76}}"
+        }
+       ]
+      },
+      {
+       "name": "Marge and her Troll Patrol",
+       "key": "Marge and her Troll Patrol",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|77}}"
+        }
+       ]
+      },
+      {
+       "name": "Lief and his Overzealous Leeks",
+       "key": "Lief and his Overzealous Leeks",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "Seru and their Ceramic Entities",
+       "key": "Seru and their Ceramic Entities",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|81}}"
+        }
+       ]
+      },
+      {
+       "name": "Mr Walker and his Untiring Doggies",
+       "key": "Mr Walker and his Untiring Doggies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|83}}"
+        }
+       ]
+      },
+      {
+       "name": "Duke of Yolk and his Subjects",
+       "key": "Duke of Yolk and his Subjects",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|85}}"
+        }
+       ]
+      },
+      {
+       "name": "Sorel and her Esteemed Sludge",
+       "key": "Sorel and her Esteemed Sludge",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|86}}"
+        }
+       ]
+      },
+      {
+       "name": "Shinji and his Inevitable Army",
+       "key": "Shinji and his Inevitable Army",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|87}}"
+        }
+       ]
+      },
+      {
+       "name": "Pablo and his Plump Piggies",
+       "key": "Pablo and his Plump Piggies",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Gam3rPr0digy and their Boar Stampede",
+       "key": "Gam3rPr0digy and their Boar Stampede",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Donald and his Quacky Ducks",
+       "key": "Donald and his Quacky Ducks",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandy and her Nutty Squirrels",
+       "key": "Sandy and her Nutty Squirrels",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Popo and their Largest of Mammalians",
+       "key": "Popo and their Largest of Mammalians",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Little Susie and her Bunny Family",
+       "key": "Little Susie and her Bunny Family",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "MoveFan84 and his Famous Nacho Batallion",
+       "key": "MoveFan84 and his Famous Nacho Batallion",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|13}}"
+        }
+       ]
+      },
+      {
+       "name": "Ronaldo and his Cool Freakin' Birdz",
+       "key": "Ronaldo and his Cool Freakin' Birdz",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|24}}"
+        }
+       ]
+      },
+      {
+       "name": "Master Oogman and his Speedy Hedgehogs",
+       "key": "Master Oogman and his Speedy Hedgehogs",
+       "fields": [
+        {
+         "label": "Picture x offset",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Picture y offset",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Win bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Win bonus value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Battle",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningBattleRepo",
+     "arrived": true
+    },
+    {
+     "name": "Unit",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Base damage",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|5.3}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Base damage",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|2.5}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Base damage",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Base damage",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Height",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Speed",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Collision radius",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Quantity text",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Min quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max quantity",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Base hp",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Base damage",
+         "after": "{{Numdisplay|0.75}}"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Unit",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningUnitRepo",
+     "arrived": true
+    },
+    {
+     "name": "Win Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Total DMG"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Jade Gain"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Farming SPD"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Artifact Find"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x Lab Con Range"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x All Essence"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Sneak EXP"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Sigil SPD"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Farming EXP"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Drop Rate"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Crop EVO"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% AFK Gains"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Skill EXP"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Construct SPD"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Skill Effncy."
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Cooking SPD"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Gaming Bits"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "<x Shiny EXP"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% All Stat"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x Library Max"
+        }
+       ]
+      }
+     ],
+     "table": "Summoning Win Bonus",
+     "place": [
+      "World 6",
+      "Summoning"
+     ],
+     "repository": "SummoningWinBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 199900,
+   "arrived": true
   }
  ]
 }

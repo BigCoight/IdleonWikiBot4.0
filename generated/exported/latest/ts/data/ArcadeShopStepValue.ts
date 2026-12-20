@@ -584,11 +584,11 @@ export const initArcadeShopStepValue = () => {
         }),
         new RuleTestedBase(144, <RuleTestedModel>{
             "level": 101,
-            "value": 5.024875621890548
+            "value": 25.124378109452735
         }),
         new RuleTestedBase(145, <RuleTestedModel>{
             "level": 102,
-            "value": 15.14851485148515
+            "value": 75.74257425742574
         }),
         new RuleTestedBase(146, <RuleTestedModel>{
             "level": 101,

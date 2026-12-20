@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 6",
  "system": "Sneaking",
@@ -756,6 +756,2679 @@
     }
    ],
    "size": 24565
+  },
+  {
+   "build": "0.2.40",
+   "old": "0.2.38b",
+   "tables": [
+    {
+     "name": "Item",
+     "changed": [
+      {
+       "name": "Mystery Fizz",
+       "key": "NjTrP22",
+       "picture": "Charm Mystery Fizz.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "xx 3rd Masterclass Resources",
+         "after": "xx Extra Arcane Cultist Tachyons"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Item",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingItemRepo"
+    }
+   ],
+   "size": 1625
+  },
+  {
+   "build": "0.2.35",
+   "old": "0.2.34d",
+   "tables": [
+    {
+     "name": "Mastery Loot",
+     "changed": [
+      {
+       "name": "NjGem1",
+       "key": "NjGem1",
+       "fields": [
+        {
+         "label": "Item name",
+         "before": "Emerald",
+         "after": "Malachite"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "NjGem6",
+       "key": "NjGem6",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Emerald"
+        },
+        {
+         "label": "Chance",
+         "after": "0.08"
+        },
+        {
+         "label": "Class type",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Class name",
+         "after": "WIND WALKER"
+        }
+       ]
+      },
+      {
+       "name": "NjGem7",
+       "key": "NjGem7",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Firefrost"
+        },
+        {
+         "label": "Chance",
+         "after": "0.08"
+        },
+        {
+         "label": "Class type",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Class name",
+         "after": "WIND WALKER"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Mastery Loot",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingMasteryLootRepo"
+    }
+   ],
+   "size": 4695
+  },
+  {
+   "build": "0.2.23",
+   "old": "0.2.22b",
+   "tables": [
+    {
+     "name": "Beanstalk Food",
+     "new": [
+      {
+       "name": "PeanutG",
+       "key": "PeanutG",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "Increases Mining Efficiency by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 17.215201343144223 · 2) 25.02331077083636 · 3) 34.23352243467944"
+        }
+       ]
+      },
+      {
+       "name": "ButterBar",
+       "key": "ButterBar",
+       "picture": "Butter Bar.png",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases your Base Accuracy by [. And tastes great!"
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 34.430402686288446 · 2) 50.04662154167272 · 3) 68.46704486935889"
+        }
+       ]
+      },
+      {
+       "name": "FoodG1",
+       "key": "FoodG1",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases your Max Health by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 17.215201343144223 · 2) 25.02331077083636 · 3) 34.23352243467944"
+        }
+       ]
+      },
+      {
+       "name": "FoodG2",
+       "key": "FoodG2",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Total Damage to all monsters by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 11.476800895429482 · 2) 16.682207180557572 · 3) 22.82234828978629"
+        }
+       ]
+      },
+      {
+       "name": "FoodG3",
+       "key": "FoodG3",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases your Total Defence by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 17.215201343144223 · 2) 25.02331077083636 · 3) 34.23352243467944"
+        }
+       ]
+      },
+      {
+       "name": "FoodG4",
+       "key": "FoodG4",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Base Damage Dealt to all monsters by [."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 229.53601790858966 · 2) 333.6441436111515 · 3) 456.4469657957258"
+        }
+       ]
+      },
+      {
+       "name": "FoodG5",
+       "key": "FoodG5",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Skill EXP earned from all skills by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 10.329120805886534 · 2) 15.013986462501817 · 3) 20.540113460807664"
+        }
+       ]
+      },
+      {
+       "name": "FoodG6",
+       "key": "FoodG6",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts coins dropped by mobs by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 17.215201343144223 · 2) 25.02331077083636 · 3) 34.23352243467944"
+        }
+       ]
+      },
+      {
+       "name": "FoodG7",
+       "key": "FoodG7",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Fishing Efficiency by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 22.953601790858965 · 2) 33.364414361115145 · 3) 45.64469657957258"
+        }
+       ]
+      },
+      {
+       "name": "FoodG8",
+       "key": "FoodG8",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Claiming AFK gains levels up shrines [% faster."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 11.476800895429482 · 2) 16.682207180557572 · 3) 22.82234828978629"
+        }
+       ]
+      },
+      {
+       "name": "FoodG9",
+       "key": "FoodG9",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "STR AGI WIS and LUK all increased by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 5.738400447714741 · 2) 8.341103590278786 · 3) 11.411174144893145"
+        }
+       ]
+      },
+      {
+       "name": "FoodG10",
+       "key": "FoodG10",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Claiming AFK gives Sailing AFK time [% chance."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 13.198321029743905 · 2) 19.18453825764121 · 3) 26.24570053325424"
+        }
+       ]
+      },
+      {
+       "name": "FoodG11",
+       "key": "FoodG11",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Class EXP gain by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 22.953601790858965 · 2) 33.364414361115145 · 3) 45.64469657957258"
+        }
+       ]
+      },
+      {
+       "name": "FoodG12",
+       "key": "FoodG12",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases all AFK Gains rate by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 2.295360179085897 · 2) 3.336441436111515 · 3) 4.564469657957258"
+        }
+       ]
+      },
+      {
+       "name": "FoodG13",
+       "key": "FoodG13",
+       "fields": [
+        {
+         "label": "Place",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases Drop Rarity by [%."
+        },
+        {
+         "label": "Stacks",
+         "after": "1) 10000 · 2) 100000 · 3) 1000000"
+        },
+        {
+         "label": "Bonuses",
+         "after": "1) 4.590720358171794 · 2) 6.67288287222303 · 3) 9.128939315914517"
+        }
+       ]
+      }
+     ],
+     "table": "Beanstalk Food",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "BeanstalkFoodRepo",
+     "arrived": true
+    }
+   ],
+   "size": 26610
+  },
+  {
+   "build": "0.2.07",
+   "old": "0.2.06",
+   "tables": [
+    {
+     "name": "Mastery Loot",
+     "new": [
+      {
+       "name": "NjGem0",
+       "key": "NjGem0",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Aquamarine"
+        },
+        {
+         "label": "Chance",
+         "after": "0.08"
+        }
+       ]
+      },
+      {
+       "name": "NjGem1",
+       "key": "NjGem1",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Emerald"
+        },
+        {
+         "label": "Chance",
+         "after": "0.07"
+        }
+       ]
+      },
+      {
+       "name": "NjGem2",
+       "key": "NjGem2",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Garnet"
+        },
+        {
+         "label": "Chance",
+         "after": "0.06"
+        }
+       ]
+      },
+      {
+       "name": "NjGem3",
+       "key": "NjGem3",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Starite"
+        },
+        {
+         "label": "Chance",
+         "after": "0.05"
+        }
+       ]
+      },
+      {
+       "name": "NjTr20",
+       "key": "NjTr20",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Gold Beads"
+        },
+        {
+         "label": "Chance",
+         "after": "0.15"
+        }
+       ]
+      },
+      {
+       "name": "NjGem4",
+       "key": "NjGem4",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Topaz"
+        },
+        {
+         "label": "Chance",
+         "after": "0.05"
+        }
+       ]
+      },
+      {
+       "name": "NjTr24",
+       "key": "NjTr24",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Gold Q Mark"
+        },
+        {
+         "label": "Chance",
+         "after": "0.14"
+        }
+       ]
+      },
+      {
+       "name": "NjTr21",
+       "key": "NjTr21",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Gold Star"
+        },
+        {
+         "label": "Chance",
+         "after": "0.14"
+        }
+       ]
+      },
+      {
+       "name": "NjTr22",
+       "key": "NjTr22",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Gold Sai"
+        },
+        {
+         "label": "Chance",
+         "after": "0.13"
+        }
+       ]
+      },
+      {
+       "name": "NjGem5",
+       "key": "NjGem5",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Moissanite"
+        },
+        {
+         "label": "Chance",
+         "after": "0.05"
+        }
+       ]
+      },
+      {
+       "name": "NjTr23",
+       "key": "NjTr23",
+       "fields": [
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Floor",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Item name",
+         "after": "Gold Envelope"
+        },
+        {
+         "label": "Chance",
+         "after": "0.12"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Mastery Loot",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingMasteryLootRepo",
+     "arrived": true
+    },
+    {
+     "name": "Mastery",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Gemstone Ninja Knowledge x +30% DROP RARITY"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "New Gold Charms added x +10% ALL STAT"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Bargain Ninja Knowledge x +5 All Talent LV"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+30 Max LV for Sneaking Items x 1.10# DMG MULTI"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Haha yea there's no bonus here yet"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Haha yea there's no bonus here yet."
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Haha yea there's no bonus here yet."
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Haha yea there's no bonus here yet."
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Mastery",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingMasteryRepo",
+     "arrived": true
+    },
+    {
+     "name": "Floor",
+     "changed": [
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|1000}}",
+         "after": "{{Numdisplay|800}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|8000}}",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|700}}",
+         "after": "{{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|45000}}",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|4000}}",
+         "after": "{{Numdisplay|2500}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|350000}}",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|25000}}",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|18500}}",
+         "after": "{{Numdisplay|17500}}"
+        },
+        {
+         "label": "Exp",
+         "before": "{{Numdisplay|15000}}",
+         "after": "{{Numdisplay|14000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|5000000}}",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|150000}}",
+         "after": "{{Numdisplay|40000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|70000}}",
+         "after": "{{Numdisplay|60000}}"
+        },
+        {
+         "label": "Exp",
+         "before": "{{Numdisplay|30000}}",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|80000000}}",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|700000}}",
+         "after": "{{Numdisplay|170000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|200000}}",
+         "after": "{{Numdisplay|170000}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|1000000000}}",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|5000000}}",
+         "after": "{{Numdisplay|800000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|900000}}",
+         "after": "{{Numdisplay|800000}}"
+        },
+        {
+         "label": "Exp",
+         "before": "{{Numdisplay|250000}}",
+         "after": "{{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|25000000000}}",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|40000000}}",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|4500000}}",
+         "after": "{{Numdisplay|4000000}}"
+        },
+        {
+         "label": "Exp",
+         "before": "{{Numdisplay|3250000}}",
+         "after": "{{Numdisplay|2250000}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|800000000000}}",
+         "after": "{{Numdisplay|40000000000}}"
+        },
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|350000000}}",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|20000000}}",
+         "after": "{{Numdisplay|15000000}}"
+        },
+        {
+         "label": "Exp",
+         "before": "{{Numdisplay|7000000}}",
+         "after": "{{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Detection",
+         "before": "{{Numdisplay|2000000000}}",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Coins",
+         "before": "{{Numdisplay|80000000}}",
+         "after": "{{Numdisplay|60000000}}"
+        },
+        {
+         "label": "Exp",
+         "before": "{{Numdisplay|40000000}}",
+         "after": "{{Numdisplay|25000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Floor",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingFloorRepo"
+    }
+   ],
+   "size": 35375
+  },
+  {
+   "build": "0.2.05",
+   "old": "0.2.04e",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "jade_emporium",
+       "key": "jade_emporium",
+       "fields": [
+        {
+         "label": "Golden foods 15",
+         "after": "{{ItemDisplay|Golden Cake}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Rules",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumRulesRepo"
+    }
+   ],
+   "size": 1510
+  },
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Floor",
+     "changed": [
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "before": "Gold Scroll"
+            },
+            {
+             "label": "Chance",
+             "before": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gold Dagger"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Loot 3",
+         "inside": [
+          {
+           "label": "Item name",
+           "after": "Leather Gloves"
+          },
+          {
+           "label": "Chance",
+           "after": "0.08"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "Chance",
+           "before": "0.01",
+           "after": "0.005"
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "before": "Strange Comb"
+            },
+            {
+             "label": "Chance",
+             "before": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gold Scroll"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Lotus Flower"
+            },
+            {
+             "label": "Chance",
+             "after": "0.23"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|100000000}}",
+         "after": "{{Numdisplay|25000000000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "before": "Guardian Mane"
+            },
+            {
+             "label": "Chance",
+             "before": "0.01"
+            }
+           ]
+          },
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Festive Beast Mask"
+            },
+            {
+             "label": "Chance",
+             "after": "0.001"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "before": "Basic Kunai"
+            },
+            {
+             "label": "Chance",
+             "before": "0.15"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Chainmail Gloves"
+            },
+            {
+             "label": "Chance",
+             "after": "0.05"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Rosaries"
+            },
+            {
+             "label": "Chance",
+             "after": "0.21"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Spiral Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Door hp",
+         "before": "{{Numdisplay|2000000000}}",
+         "after": "{{Numdisplay|800000000000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "before": "Festive Beast Mask"
+            },
+            {
+             "label": "Chance",
+             "before": "0.01"
+            }
+           ]
+          },
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Heiress Headdress"
+            },
+            {
+             "label": "Chance",
+             "after": "0.0005"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "before": "Wood Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "before": "0.15"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Thundergloves"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Strange Comb"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|45000000000000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|80000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Funky Hat"
+            },
+            {
+             "label": "Chance",
+             "after": "0.0001"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Black Belt"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|18}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Floor",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingFloorRepo"
+    },
+    {
+     "name": "Twin",
+     "changed": [
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Start floor",
+         "before": "{{Numdisplay|8}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Start floor",
+         "before": "{{Numdisplay|8}}",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Twin",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingTwinRepo"
+    }
+   ],
+   "size": 19280
+  },
+  {
+   "build": "0.2.01",
+   "old": "0.2.00",
+   "tables": [
+    {
+     "name": "Floor",
+     "changed": [
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Loot 5",
+         "inside": [
+          {
+           "label": "Item name",
+           "before": "Basic Kunai",
+           "after": "Jagged Kunai"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Loot 4",
+         "inside": [
+          {
+           "label": "Item name",
+           "before": "Basic Kunai",
+           "after": "Serrated Kunai"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Loot 3",
+         "inside": [
+          {
+           "label": "Item name",
+           "before": "Basic Kunai",
+           "after": "Damascus Kunai"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Floor",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingFloorRepo"
+    }
+   ],
+   "size": 2850
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Floor",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|0.01}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Funky Hat"
+            },
+            {
+             "label": "Chance",
+             "after": "0.001"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Straw Hat"
+            },
+            {
+             "label": "Chance",
+             "after": "0.1"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Straw Hat"
+            },
+            {
+             "label": "Chance",
+             "after": "0.05"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Ninja Log"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Smoke Bomb"
+            },
+            {
+             "label": "Chance",
+             "after": "0.3"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Wig Bandana"
+            },
+            {
+             "label": "Chance",
+             "after": "0.05"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Charcoal Hat"
+            },
+            {
+             "label": "Chance",
+             "after": "0.03"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Wood Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gilded Headband"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Goodie Bag"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Blue Belt"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Meteorite"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Basic Kunai"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|13}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1150}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Reinforced Headband"
+            },
+            {
+             "label": "Chance",
+             "after": "0.02"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Guardian Mane"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Scroll of Power"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gold Coin"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Bamboo Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|19}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|45000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|6000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Spirited Mane"
+            },
+            {
+             "label": "Chance",
+             "after": "0.03"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Fiery Mane"
+            },
+            {
+             "label": "Chance",
+             "after": "0.01"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gold Eye"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Silk Veil"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Basic Kunai"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|21}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|350000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|18500}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Fanned Blossomage"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Green Belt"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gold Coupon"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Charcoal Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|22}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|70000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Shogun Helmet"
+            },
+            {
+             "label": "Chance",
+             "after": "0.03"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Gold Scroll"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Taunting Mark"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Basic Kunai"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|80000000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|700000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|170000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Dainty Brim"
+            },
+            {
+             "label": "Chance",
+             "after": "0.02"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Yellow Belt"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Shiny Smoke"
+            },
+            {
+             "label": "Chance",
+             "after": "0.2"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Ignited Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|21}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|1000000000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|900000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Bamboo Hat"
+            },
+            {
+             "label": "Chance",
+             "after": "0.01"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Strange Comb"
+            },
+            {
+             "label": "Chance",
+             "after": "0.17"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Basic Kunai"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Boss y offset",
+         "after": "{{Numdisplay|17}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|4500000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|3250000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Guardian Mane"
+            },
+            {
+             "label": "Chance",
+             "after": "0.01"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Basic Kunai"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Door hp",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Detection",
+         "after": "{{Numdisplay|350000000}}"
+        },
+        {
+         "label": "Coins",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|7000000}}"
+        },
+        {
+         "label": "Loot",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Festive Beast Mask"
+            },
+            {
+             "label": "Chance",
+             "after": "0.01"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Item name",
+             "after": "Wood Nunchaku"
+            },
+            {
+             "label": "Chance",
+             "after": "0.15"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Floor",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingFloorRepo",
+     "arrived": true
+    },
+    {
+     "name": "Twin",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": []
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|650}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|750}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|17000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|720}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|80000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|180}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|760}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|7000000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|30000000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|170}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Start floor",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Untie required",
+         "after": "{{Numdisplay|200000000}}"
+        },
+        {
+         "label": "Untie bar x offset",
+         "after": "{{Numdisplay|650}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sneaking Twin",
+     "place": [
+      "World 6",
+      "Sneaking"
+     ],
+     "repository": "SneakingTwinRepo",
+     "arrived": true
+    },
+    {
+     "name": "Rules",
+     "new": [
+      {
+       "name": "jade_emporium",
+       "key": "jade_emporium",
+       "fields": [
+        {
+         "label": "Golden foods",
+         "after": "1) PeanutG · 2) ButterBar · 3) FoodG1 · 4) FoodG2 · 5) FoodG3 · 6) FoodG4 · 7) FoodG5 · 8) FoodG6 · 9) FoodG7 · 10) FoodG8 · 11) FoodG9 · 12) FoodG10 · 13) FoodG11 · 14) FoodG12"
+        }
+       ]
+      }
+     ],
+     "table": "Jade Emporium Rules",
+     "place": [
+      "World 6",
+      "Sneaking",
+      "Jade Emporium"
+     ],
+     "repository": "JadeEmporiumRulesRepo",
+     "arrived": true
+    }
+   ],
+   "size": 57670,
+   "arrived": true
   }
  ]
 }

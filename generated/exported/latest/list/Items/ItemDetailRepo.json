@@ -2112,6 +2112,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "EquipmentHats151",
+    "displayName": "Brimstone Fullhelm",
+    "sellPrice": 1,
+    "typeGen": "aHelmet",
+    "ID": 130,
+    "Type": "Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 5,
+    "craftCategory": null
+  },
+  {
     "internalName": "EquipmentHats84",
     "displayName": "The Crow Perch",
     "sellPrice": 1,
@@ -20219,7 +20230,7 @@
   },
   {
     "internalName": "DungWeaponPunchF1",
-    "displayName": "Eclectic Ordeal I",
+    "displayName": "Knuckle Sabres I",
     "sellPrice": 1,
     "typeGen": "aWeapon",
     "ID": 6,
@@ -20230,7 +20241,7 @@
   },
   {
     "internalName": "DungWeaponPunchF2",
-    "displayName": "Eclectic Ordeal II",
+    "displayName": "Knuckle Sabres II",
     "sellPrice": 1,
     "typeGen": "aWeapon",
     "ID": 6,
@@ -20241,7 +20252,7 @@
   },
   {
     "internalName": "DungWeaponPunchF3",
-    "displayName": "Eclectic Ordeal III",
+    "displayName": "Knuckle Sabres III",
     "sellPrice": 1,
     "typeGen": "aWeapon",
     "ID": 6,
@@ -20252,7 +20263,7 @@
   },
   {
     "internalName": "DungWeaponPunchF4",
-    "displayName": "Eclectic Ordeal IV",
+    "displayName": "Knuckle Sabres IV",
     "sellPrice": 1,
     "typeGen": "aWeapon",
     "ID": 6,
@@ -20263,7 +20274,7 @@
   },
   {
     "internalName": "DungWeaponPunchF5",
-    "displayName": "Eclectic Ordeal V",
+    "displayName": "Knuckle Sabres V",
     "sellPrice": 1,
     "typeGen": "aWeapon",
     "ID": 6,
@@ -23177,6 +23188,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "EquipmentNametag46",
+    "displayName": "Wreath Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "ID": 46,
+    "Type": "Nametag",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
     "internalName": "EquipmentNametagReplica0",
     "displayName": "Replica Nametag",
     "sellPrice": 500000000000,
@@ -23677,6 +23699,17 @@
     "sellPrice": 1,
     "typeGen": "aNametag",
     "ID": 45,
+    "Type": "Replica Nametag",
+    "kind": "Equip",
+    "levelReqToCraft": 55,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentNametagReplica46",
+    "displayName": "Wreath Nametag",
+    "sellPrice": 1,
+    "typeGen": "aNametag",
+    "ID": 46,
     "Type": "Replica Nametag",
     "kind": "Equip",
     "levelReqToCraft": 55,
@@ -24497,6 +24530,17 @@
     "craftCategory": null
   },
   {
+    "internalName": "EquipmentHats153",
+    "displayName": "Comfy Fur Hat",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 160,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 5,
+    "craftCategory": null
+  },
+  {
     "internalName": "EquipmentHats136",
     "displayName": "Bronze Tournament Spike Hat",
     "sellPrice": 1,
@@ -24590,6 +24634,39 @@
     "sellPrice": 1,
     "typeGen": "aHelmetMTX",
     "ID": 157,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 69420,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentHats154",
+    "displayName": "Bronze Tournament Honker",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 161,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 69420,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentHats155",
+    "displayName": "Silver Tournament Honker",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 162,
+    "Type": "Premium Helmet",
+    "kind": "Equip",
+    "levelReqToCraft": 69420,
+    "craftCategory": null
+  },
+  {
+    "internalName": "EquipmentHats156",
+    "displayName": "Gold Tournament Honker",
+    "sellPrice": 1,
+    "typeGen": "aHelmetMTX",
+    "ID": 163,
     "Type": "Premium Helmet",
     "kind": "Equip",
     "levelReqToCraft": 69420,
@@ -27633,6 +27710,17 @@
   },
   {
     "internalName": "CardsY25",
+    "displayName": "DONTFILL",
+    "sellPrice": 1,
+    "typeGen": "dCard",
+    "ID": 0,
+    "Type": "Card",
+    "kind": "Quest",
+    "levelReqToCraft": 2,
+    "craftCategory": null
+  },
+  {
+    "internalName": "CardsY26",
     "displayName": "DONTFILL",
     "sellPrice": 1,
     "typeGen": "dCard",

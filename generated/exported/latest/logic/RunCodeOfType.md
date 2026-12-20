@@ -1,6 +1,6 @@
 # RunCodeOfType
 
-23 rules, rewritten from the game bundle.
+25 rules, rewritten from the game bundle.
 
 [← index](README.md)
 
@@ -19,10 +19,12 @@
 - [Event_BoxDropNAME](#event_boxdropname)
 - [Event_CritterTown](#event_crittertown)
 - [Event_Game_Name](#event_game_name)
+- [Event_GameAnimation](#event_gameanimation)
 - [Event_InProgSentence](#event_inprogsentence)
 - [Event_NPCtype](#event_npctype)
 - [Event_SpectacularPetCost](#event_spectacularpetcost)
 - [Event_SpectacularPetType](#event_spectacularpettype)
+- [EventShop_Rotation](#eventshop_rotation)
 - [ExpMultiFRFR](#expmultifrfr)
 - [FILLER](#filler)
 - [Justice_EnemyName](#justice_enemyname)
@@ -294,43 +296,49 @@ if DamageDealed("Max") < 9999999 then ceil(DamageDealed("Min"))
 ### Event_BigPetName
 
 ```python
-"Pipsqueak"
+"Guppy"
 ```
 
 ### Event_BoxDrop
 
 ```python
-"Quest79"
+"Quest113"
 ```
 
 ### Event_BoxDropNAME
 
 ```python
-"Treats"
+"Presents"
 ```
 
 ### Event_CritterTown
 
 ```python
-"Critter5"
+"Critter7"
 ```
 
 ### Event_Game_Name
 
 ```python
-"The_Wheel"
+"The_Ticket"
+```
+
+### Event_GameAnimation
+
+```python
+"Ticketz"
 ```
 
 ### Event_InProgSentence
 
 ```python
-"Get_Event_Points_by_spinning_the_Wheel!_Collect_50_Treats"
+"Get_Event_Points_by_playing_the_Ticket!_Collect_50_Presents"
 ```
 
 ### Event_NPCtype
 
 ```python
-"Falloween_Pumpkin"
+"Giftmas_Blobulyte"
 ```
 
 ### Event_SpectacularPetCost
@@ -342,7 +350,13 @@ if DamageDealed("Max") < 9999999 then ceil(DamageDealed("Min"))
 ### Event_SpectacularPetType
 
 ```python
-"173"
+"178"
+```
+
+### EventShop_Rotation
+
+```python
+"3,25,41,68,38,42,69,70,71,46,47,72"
 ```
 
 ### ExpMultiFRFR

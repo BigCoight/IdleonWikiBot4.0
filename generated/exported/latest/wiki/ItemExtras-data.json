@@ -1,10 +1,10 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
   "sets": 192,
-  "cards": 289,
+  "cards": 290,
   "stamps": 128,
   "statues": 32,
   "toolkits": 28,
@@ -4838,7 +4838,7 @@
    "bonus": 2,
    "category": "Event",
    "order": 22,
-   "dropChance": 0.09090909090909091,
+   "dropChance": 0.030303030303030304,
    "dropSource": "Giftmas Gift"
   },
   {
@@ -4888,6 +4888,18 @@
    "order": 26,
    "dropChance": 0.10151515151515149,
    "dropSource": "Halloween Treat"
+  },
+  {
+   "item": "CardsY26",
+   "cardId": "Y26",
+   "monster": "xmasEvent5",
+   "tierRequirement": 6,
+   "effect": "+{% Class EXP (Passive)",
+   "bonus": 2,
+   "category": "Event",
+   "order": 27,
+   "dropChance": 0.06060606060606061,
+   "dropSource": "Giftmas Gift"
   },
   {
    "item": "CardsZ0",
@@ -5986,7 +5998,7 @@
    "materialItem": "w7A11",
    "materialCostBase": 250000,
    "materialCostGrowth": 12,
-   "coinCostBase": 66000000000000000,
+   "coinCostBase": 6.6e+16,
    "coinCostGrowth": 1.45,
    "upgradeInterval": 15,
    "materialTextOffset": 0,
@@ -7480,7 +7492,7 @@
    "materialItem": "w7A1",
    "materialCostBase": 20000,
    "materialCostGrowth": 100,
-   "coinCostBase": 2000000000000000000,
+   "coinCostBase": 2e+18,
    "coinCostGrowth": 4.5,
    "upgradeInterval": 1,
    "materialTextOffset": 0,

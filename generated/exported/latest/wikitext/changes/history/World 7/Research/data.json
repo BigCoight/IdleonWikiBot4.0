@@ -1,10 +1,66 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 7",
  "system": "Research",
  "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Grid Bonus",
+     "new": [
+      {
+       "name": "Oresome Munchers",
+       "key": "210",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "All of Mining's Ore Munchers now earn {1 + 0.25 per level}x more EXP for Rank up! More ranks, lower costs, bigger bonuses, better pizza papa jon"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Name",
+       "key": "old 239",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Research Grid Bonus",
+     "place": [
+      "World 7",
+      "Research"
+     ],
+     "repository": "ResearchGridBonusRepo"
+    }
+   ],
+   "size": 3560
+  },
   {
    "build": "1.23",
    "old": "1.22",

@@ -1,5 +1,5 @@
 {
-  "Bronze": {"name": "Bronze", "points": 0, "season": 6},
-  "Silver": {"name": "Silver", "points": 16, "season": 6},
-  "Gold": {"name": "Gold", "points": 112, "season": 6}
+  "Bronze": {"name": "Bronze", "points": 0, "season": 7},
+  "Silver": {"name": "Silver", "points": 3, "season": 7},
+  "Gold": {"name": "Gold", "points": 13, "season": 7}
 }

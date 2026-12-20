@@ -7,7 +7,7 @@ export class LeaderboardRecordBase { constructor(public index: number, public da
 export const initLeaderboardRecordRepo = () => {
     return [    
         new LeaderboardRecordBase(0, <LeaderboardRecordModel>{
-            "days": 84
+            "days": 90
         })    
 ]
 }

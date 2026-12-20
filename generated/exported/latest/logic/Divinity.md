@@ -40,12 +40,12 @@ round(
 
 ### BlesssBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 if "Tutorial" in getCurrentSceneName():
     return 0
-elif t == 2:
+elif i == 2:
     cache.DNSM.BlessyBunDN = max(
         1, SkillStats("AllEfficiencies")
         + pow(
@@ -62,8 +62,8 @@ elif t == 2:
             ) / 3, 0.5
         ) / 7
     )
-    return save.Divinity[floor(28 + t)]
-        * CustomLists.GodsInfo[floor(t)][14]
+    return save.Divinity[floor(28 + i)]
+        * CustomLists.GodsInfo[floor(i)][14]
         * min(
             1.8,
             max(
@@ -75,8 +75,8 @@ elif t == 2:
             )
         )
 else:
-    return save.Divinity[floor(28 + t)]
-        * CustomLists.GodsInfo[floor(t)][14]
+    return save.Divinity[floor(28 + i)]
+        * CustomLists.GodsInfo[floor(i)][14]
         * (
             1 + 0.05
             * Ninja("EmporiumBonus", 33, 0)
@@ -91,38 +91,38 @@ else:
 
 ### Bonus_MAJOR
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-PlayerDATABASE_entry = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])]
+PlayerDATABASE_entry = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(i)])]
 if "Tutorial" in getCurrentSceneName():
     return 0
 if Companions(0 = King Doot) == 1
-    or Holes("PocketDivOwned", i, 0) == 1
-    or Divinity("W7divChosen", 0, 0) == round(i)
+    or Holes("PocketDivOwned", s, 0) == 1
+    or Divinity("W7divChosen", 0, 0) == round(s)
     or ResearchStuff("Grid_Bonus", 173, 0) >= 1
-    and i == 2
+    and s == 2
     or save.GemItemsPurchased[9] == 1
-    and i == 0:
+    and s == 0:
     return 1
-if i == 6:
+if s == 6:
     return if save.PixelHelperActor[23].ActorEvents_577._GenINFO[87] == 1 then 1 else 0
-if i == 8:
+if s == 8:
     return if save.PixelHelperActor[23].ActorEvents_577._GenINFO[210] == 1 then 1 else 0
-if save.Divinity[floor(t + 12)] == -1:
+if save.Divinity[floor(i + 12)] == -1:
     return 0
-if CustomLists.GodsInfo[floor(save.Divinity[floor(t + 12)])][13] == i:
+if CustomLists.GodsInfo[floor(save.Divinity[floor(i + 12)])][13] == s:
     return 1
 if PlayerDATABASE_entry.SkillLevels[505] > 0:
-    temp = CustomLists.GodsInfo
-    s = PlayerDATABASE_entry.SkillLevels[505]
-    s = temp[floor(s - 10 * floor(PlayerDATABASE_entry.SkillLevels[505] / 10))][13] == i
+    o = CustomLists.GodsInfo
+    r = PlayerDATABASE_entry.SkillLevels[505]
+    r = o[floor(r - 10 * floor(PlayerDATABASE_entry.SkillLevels[505] / 10))][13] == s
 else:
-    s = false
-if s:
-    s = save.Divinity[25]
-    temp = PlayerDATABASE_entry.SkillLevels[505]
-    return if s > temp - 10 * floor(PlayerDATABASE_entry.SkillLevels[505]
+    r = false
+if r:
+    r = save.Divinity[25]
+    o = PlayerDATABASE_entry.SkillLevels[505]
+    return if r > o - 10 * floor(PlayerDATABASE_entry.SkillLevels[505]
       / 10) then 1 else 0
 else:
     return 0
@@ -135,27 +135,27 @@ else:
 
 ### Bonus_Minor
 
-**Inputs:** `t` (read, then reused as a counter), `i`
+**Inputs:** `i` (read, then reused as a counter), `s`
 
 ```python
-GetPlayersUsernames_entry = str(save.GetPlayersUsernames[floor(t)])
+GetPlayersUsernames_entry = str(save.GetPlayersUsernames[floor(i)])
 if "Tutorial" in getCurrentSceneName():
     return 0
-s = []
+r = []
 e = cache.DNSM
-cache.DNSM.BminorDivQdl = s
-for s in range(10):
-    cache.DNSM.BminorDivQdl.push(CustomLists.GodsInfo[s][13])
-if t == -1:
+cache.DNSM.BminorDivQdl = r
+for r in range(10):
+    cache.DNSM.BminorDivQdl.push(CustomLists.GodsInfo[r][13])
+if i == -1:
     cache.DNSM.BminorDivQ = 0
     for index in range(12): # walks save.Divinity[12..23 = The god each character is linked to]
         if Companions(0 = King Doot) != 1
-            and Holes("PocketDivOwned", i, 0) != 1
-            and save.OptionsListAccount[425] != round(i + 1)
-            or i != 3
-            and i != 5:
+            and Holes("PocketDivOwned", s, 0) != 1
+            and save.OptionsListAccount[425] != round(s + 1)
+            or s != 3
+            and s != 5:
             if save.Divinity[index + 12] != -1
-                and CustomLists.GodsInfo[floor(save.Divinity[index + 12])][13] == i:
+                and CustomLists.GodsInfo[floor(save.Divinity[index + 12])][13] == s:
                 cache.DNSM.BminorDivQ += Divinity(
                     "DivMinorBonus", index,
                     save.Divinity[index + 12]
@@ -164,43 +164,43 @@ if t == -1:
             e = cache.DNSM
             e.BminorDivQ = cache.DNSM.BminorDivQ + Divinity(
                 "DivMinorBonus", index,
-                cache.DNSM.BminorDivQdl.indexOf(i)
+                cache.DNSM.BminorDivQdl.indexOf(s)
             )
     return cache.DNSM.BminorDivQ
 if Companions(0 = King Doot) == 1
-    or Holes("PocketDivOwned", i, 0) == 1
+    or Holes("PocketDivOwned", s, 0) == 1
     or ResearchStuff("Grid_Bonus", 173, 0) >= 1
-    and i == 2
+    and s == 2
     or save.GemItemsPurchased[9] == 1
-    and i == 0:
+    and s == 0:
     return Divinity(
-        "DivMinorBonus", t,
-        cache.DNSM.BminorDivQdl.indexOf(i)
+        "DivMinorBonus", i,
+        cache.DNSM.BminorDivQdl.indexOf(s)
     )
-elif save.Divinity[floor(t + 12)] == -1:
+elif save.Divinity[floor(i + 12)] == -1:
     return 0
-elif CustomLists.GodsInfo[floor(save.Divinity[floor(t + 12)])][13] == i:
+elif CustomLists.GodsInfo[floor(save.Divinity[floor(i + 12)])][13] == s:
     return Divinity(
-        "DivMinorBonus", t,
-        save.Divinity[floor(t + 12)]
+        "DivMinorBonus", i,
+        save.Divinity[floor(i + 12)]
     )
 else:
     e = save.PlayerDATABASE
-    r = GetPlayersUsernames_entry
-    if e[r].SkillLevels[505] > 0:
+    temp = GetPlayersUsernames_entry
+    if e[temp].SkillLevels[505] > 0:
         e = save.PlayerDATABASE
-        s = e[GetPlayersUsernames_entry].SkillLevels[505]
+        r = e[GetPlayersUsernames_entry].SkillLevels[505]
         e = save.PlayerDATABASE
-        s = CustomLists.GodsInfo[floor(s
-          - 10 * floor(e[GetPlayersUsernames_entry].SkillLevels[505] / 10))][13] == i
+        r = CustomLists.GodsInfo[floor(r
+          - 10 * floor(e[GetPlayersUsernames_entry].SkillLevels[505] / 10))][13] == s
     else:
-        s = false
-    if s
-        and (s = save.Divinity[25], e = save.PlayerDATABASE, r = GetPlayersUsernames_entry, temp = e[r].SkillLevels[505], e = save.PlayerDATABASE, r = GetPlayersUsernames_entry, s > CustomLists.GodsInfo - 10 * floor(e[r].SkillLevels[505] / 10)):
+        r = false
+    if r
+        and (r = save.Divinity[25], e = save.PlayerDATABASE, temp = GetPlayersUsernames_entry, o = e[temp].SkillLevels[505], e = save.PlayerDATABASE, temp = GetPlayersUsernames_entry, r > CustomLists.GodsInfo - 10 * floor(e[temp].SkillLevels[505] / 10)):
         e = save.PlayerDATABASE
-        s = e[GetPlayersUsernames_entry].SkillLevels[505]
+        r = e[GetPlayersUsernames_entry].SkillLevels[505]
         e = save.PlayerDATABASE
-        return Divinity("DivMinorBonus", t, s
+        return Divinity("DivMinorBonus", i, r
           - 10 * floor(e[GetPlayersUsernames_entry].SkillLevels[505] / 10))
     else:
         return 0
@@ -213,27 +213,27 @@ else:
 
 ### DivMinorBonus
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
 if "Tutorial" in getCurrentSceneName() then 0
-    else if save.GetPlayersUsernames.indexOf(save.UserInfo[0]) == t
+    else if save.GetPlayersUsernames.indexOf(save.UserInfo[0]) == i
     then max(1, cache.DNSM.AlchBubbles.Y2ACTIVE)
     * (
         (1 + Thingies("CoralKidUpgBonus", 3, 0) / 100)
         * save.Lv0[14]
         / (60 + save.Lv0[14])
     )
-    * CustomLists.GodsInfo[floor(CustomLists.GodsInfo[floor(i)][13])][3]
+    * CustomLists.GodsInfo[floor(CustomLists.GodsInfo[floor(s)][13])][3]
     else (
-        temp = 1
+        o = 1
         + Thingies("CoralKidUpgBonus", 3, 0) / 100,
         e = save.PlayerDATABASE,
-        r = str(save.GetPlayersUsernames[floor(t)]), temp *= e[r].Lv0[14],
+        temp = str(save.GetPlayersUsernames[floor(i)]), o *= e[temp].Lv0[14],
         e = save.PlayerDATABASE,
-        r = str(save.GetPlayersUsernames[floor(t)]),
-        max(1, cache.DNSM.AlchBubbles.Y2ACTIVE) * (temp / (60 + e[r].Lv0[14]))
-        * CustomLists.GodsInfo[floor(CustomLists.GodsInfo[floor(i)][13])][3]
+        temp = str(save.GetPlayersUsernames[floor(i)]),
+        max(1, cache.DNSM.AlchBubbles.Y2ACTIVE) * (o / (60 + e[temp].Lv0[14]))
+        * CustomLists.GodsInfo[floor(CustomLists.GodsInfo[floor(s)][13])][3]
     )
 ```
 
@@ -244,14 +244,14 @@ if "Tutorial" in getCurrentSceneName() then 0
 
 ### DivMulti
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0 then 1 + Divinity("BlesssBonus", 0, 0)
-    / 100 else if t == 1 then 1 + Divinity("BlesssBonus", 1, 0)
-    / 100 else if t == 2 then 1 + Sailing("ArtifactBonus", 11, 0)
-    / 100 else if t == 3 then 1 + Divinity("BlesssBonus", 3, 0)
-    / 100 else if t == 4 then 1 + Divinity("BlesssBonus", 5, 0)
+if i == 0 then 1 + Divinity("BlesssBonus", 0, 0)
+    / 100 else if i == 1 then 1 + Divinity("BlesssBonus", 1, 0)
+    / 100 else if i == 2 then 1 + Sailing("ArtifactBonus", 11, 0)
+    / 100 else if i == 3 then 1 + Divinity("BlesssBonus", 3, 0)
+    / 100 else if i == 4 then 1 + Divinity("BlesssBonus", 5, 0)
     / 100 else 1 + Sailing("ArtifactBonus", 18, 0) / 100
 ```
 
@@ -275,28 +275,28 @@ max(
 
 ### DivPerHr
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t < len(save.GetPlayersUsernames):
+if i < len(save.GetPlayersUsernames):
     if "Divinity" == save.AFKtarget
-        and save.GetPlayersUsernames.indexOf(save.UserInfo[0]) == t
-        or save.Divinity[floor(t)] == 5:
-        s = true
+        and save.GetPlayersUsernames.indexOf(save.UserInfo[0]) == i
+        or save.Divinity[floor(i)] == 5:
+        r = true
     else:
-        s = "Divinity" == save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].AFKtarget
-    if s
+        r = "Divinity" == save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(i)])].AFKtarget
+    if r
         or "Laboratory" == save.AFKtarget
         and Divinity("Bonus_MAJOR", save.GetPlayersUsernames.indexOf(save.UserInfo[0]), 5) == 1:
         return 1
     else:
-        return if "Laboratory" != save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].AFKtarget
+        return if "Laboratory" != save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(i)])].AFKtarget
             and save.Holes[11][29] != 1
             and save.Holes[11][30] != 1
             or save.Holes[11][29] != 4
             and save.Holes[11][30] != 4
             and Companions(0 = King Doot) != 1
-            and save.Divinity[round(t + 12)] != 4 then 0 else 1
+            and save.Divinity[round(i + 12)] != 4 then 0 else 1
 return 0
 ```
 
@@ -307,10 +307,10 @@ return 0
 
 ### DivPerHr_EXP
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-Divinity_entry = save.Divinity[floor(t)]
+Divinity_entry = save.Divinity[floor(i)]
 cache.DNSM.DivPerHr = 0
 if Divinity_entry == 0:
     cache.DNSM.DivPerHr = 1
@@ -368,10 +368,10 @@ return cache.DNSM.DivPerHr
 
 ### DivPTSPerHr
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-Divinity_entry = save.Divinity[floor(t)]
+Divinity_entry = save.Divinity[floor(i)]
 cache.DNSM.DivPerHr = 0
 if Divinity_entry == 0:
     cache.DNSM.DivPerHr = 1
@@ -389,7 +389,7 @@ elif Divinity_entry == 6:
     cache.DNSM.DivPerHr = 8
 elif Divinity_entry == 7:
     cache.DNSM.DivPerHr = 15
-return if i == 999 then cache.DNSM.DivPerHr
+return if s == 999 then cache.DNSM.DivPerHr
     * (1 + save.GemItemsPurchased[130] / 4)
     * (1 + 0.25 * CompLV2(0))
     * (1 + SushiStuff("RoG_BonusQTY", 46, 0) / 100)
@@ -428,7 +428,7 @@ return if i == 999 then cache.DNSM.DivPerHr
     * (1 + SushiStuff("RoG_BonusQTY", 46, 0) / 100)
     * (1 + Thingies("CoralKidUpgBonus", 6, 0) / 100)
     * (1 + getbonus2(1, 505, -1) / 100)
-    * Divinity("DivPerHr", t, 0)
+    * Divinity("DivPerHr", i, 0)
     * Divinity("DivMultiTOTAL", 0, 0)
     * max(1, 1 + Divinity("Bonus_MAJOR", 0, 6))
     * (1 + Summoning("VotingBonusz", 23, 0) / 100)
@@ -463,7 +463,7 @@ return if i == 999 then cache.DNSM.DivPerHr
 
 ### OfferingCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 cache.DNSM.DivOffzCost = (
@@ -471,7 +471,7 @@ cache.DNSM.DivOffzCost = (
     * pow(save.Divinity[25] + 1.3, 2.3)
     * pow(2.2, save.Divinity[25]) + 60
 )
-    * Divinity("OfferingOdds", t, 0)
+    * Divinity("OfferingOdds", i, 0)
 if save.Divinity[25] > 2:
     cache.DNSM.DivOffzCost *= pow(
         min(1.8, max(1, 1 + FirebaseStorage.getServerVarLoad("DivCostAfter3") / 100)),
@@ -488,10 +488,10 @@ return if cache.DNSM.DivOffzCost < 1 then 1
 
 ### OfferingOdds
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-Divinity_entry = save.Divinity[floor(t + 26)]
+Divinity_entry = save.Divinity[floor(i + 26)]
 return if Divinity_entry == 0 then 0.01 else if Divinity_entry == 1 then 0.05 else if Divinity_entry == 2 then 0.1 else if Divinity_entry == 3 then 0.25 else if Divinity_entry == 4 then 0.5 else 1
 ```
 
@@ -499,10 +499,10 @@ return if Divinity_entry == 0 then 0.01 else if Divinity_entry == 1 then 0.05 el
 
 ### StyleLvReq
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-round(5 * t + 5 * floor(t / 4) + 10 * floor(t / 5) + max(0, 15 * (t - 5)))
+round(5 * i + 5 * floor(i / 4) + 10 * floor(i / 5) + max(0, 15 * (i - 5)))
 ```
 
 ### W7divChosen

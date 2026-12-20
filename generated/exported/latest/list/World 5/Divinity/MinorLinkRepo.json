@@ -6,7 +6,7 @@
       "arguments": [0, 0],
       "bound": {"character": 0}
     },
-    "shown": "1 + (1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
+    "shown": "(1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
     "upgrade": "Divinity Skill Lv boosts Minor Link Bonuses a bit more! @ (Your Divinity LV of $ boosts Minor Link Bonuses by ^x)"
   }
 ]

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -23,7 +23,6 @@
      "firstCost": "0",
      "costToMax": "0",
      "costFormula": "0",
-     "effectNote": null,
      "bonus": "Adds a new button to the World Map! When enabled, you can click and drag on your Outposts to connect them to Resources!"
     },
     {
@@ -41,7 +40,6 @@
      "firstCost": "2",
      "costToMax": "15748058552159",
      "costFormula": "ifless(L, 3, 2, 49.6 * pow(1.13, L))",
-     "effectNote": null,
      "bonus": "+{1 per level} Talent PTS for the Royal Guardian class."
     },
     {
@@ -59,7 +57,6 @@
      "firstCost": "3",
      "costToMax": "8965943041431951220291267064986240177536182616997087074487367630848",
      "costFormula": "ifless(L, 1, 3, 49.97200000000001 * pow(1.16, L))",
-     "effectNote": null,
      "bonus": "Active kills now count towards clearing monsters to build outposts! @ Also, each kill has a {4 per level}% chance to count as extra!"
     },
     {
@@ -77,7 +74,6 @@
      "firstCost": "0",
      "costToMax": "0",
      "costFormula": "0",
-     "effectNote": null,
      "bonus": "Adds a new button to the World Map! When enabled, you can click on any Outpost and spend its PTS on upgrades!"
     },
     {
@@ -95,7 +91,6 @@
      "firstCost": "1359",
      "costToMax": null,
      "costFormula": "1359.422912 * pow(1.5, L)",
-     "effectNote": null,
      "bonus": "All of your Outposts in World 1 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -113,7 +108,6 @@
      "firstCost": "2052",
      "costToMax": "331740871067814637577060009905371152908288",
      "costFormula": "2052.13754368 * pow(6, L)",
-     "effectNote": null,
      "bonus": "Mobs in maps with outposts have a {{Chancedisplay|0.001}} chance to drop special Marble items, which are used to unlock the Royal Statues!",
      "explain": [
       "Each level makes Marbles 1% more likely."
@@ -157,7 +151,6 @@
      "firstCost": "2999",
      "costToMax": "92749830608765868841107456",
      "costFormula": "2999.0524388352 * pow(1.05, L)",
-     "effectNote": null,
      "bonus": "All 'Empty' resources get refilled every day. @ Also, +{1 per level}% Collection Rate for all Outposts."
     },
     {
@@ -175,7 +168,6 @@
      "firstCost": "4282",
      "costToMax": "4282",
      "costFormula": "4282.283361148928",
-     "effectNote": null,
      "bonus": "Verminous Rats now have a {{Chancedisplay|0.001}} chance to drop Parchments of Enchantment, which are used to upgrade Royal Statues!",
      "explain": [
       "Parchment Surplus (shelf 33) makes Parchments 1% more likely per level."
@@ -196,7 +188,6 @@
      "firstCost": "6009",
      "costToMax": "6009",
      "costFormula": "6008.719705696338",
-     "effectNote": null,
      "bonus": "Unlock the Statue Flair system, letting you spend Marble to boost normal Statues over at the Statue Man in W1 Town!"
     },
     {
@@ -214,7 +205,6 @@
      "firstCost": "8317",
      "costToMax": null,
      "costFormula": "8317.185974024325 * pow(1.2, L)",
-     "effectNote": null,
      "bonus": "Boosts the base damage you deal within the Royal Castle by +{5 per level}"
     },
     {
@@ -232,7 +222,6 @@
      "firstCost": "11388",
      "costToMax": "11388",
      "costFormula": "11387.613796101637",
-     "effectNote": null,
      "bonus": "Unlocks the Trader profession, who level up their Outpost's Trading Rank! Swap professions via 'Upgrade Outposts' button."
     },
     {
@@ -250,7 +239,6 @@
      "firstCost": "15453",
      "costToMax": "1545277860595012444180540649093466161152",
      "costFormula": "15452.777060672264 * pow(10000000, L)",
-     "effectNote": null,
      "bonus": "Each Trading Rank of an Outpost gives +1 PTS for Upgrades. @ You now get +1 additional PTS every X Ranks",
      "explain": [
       "X is 10 at level 1 and falls by 1 each level, to 5 at level 6."
@@ -271,7 +259,6 @@
      "firstCost": "20813",
      "costToMax": null,
      "costFormula": "20813.292137581328 * pow(2.1, L)",
-     "effectNote": null,
      "bonus": "Each Trader Unit now gives {1 + 0.2 per level} EXP/hr toward their Outpost's Trading Rank."
     },
     {
@@ -289,7 +276,6 @@
      "firstCost": "6964",
      "costToMax": "7737992913868",
      "costFormula": "6964.193623178007 * pow(10, L)",
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 1, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -310,7 +296,6 @@
      "firstCost": "3708",
      "costToMax": "3708",
      "costFormula": "3708.2282751180774",
-     "effectNote": null,
      "bonus": "Adds a new button to the World Map! When enabled, you can click and drag Movable Units to change which Outpost they're stationed at!"
     },
     {
@@ -328,7 +313,6 @@
      "firstCost": "49131",
      "costToMax": null,
      "costFormula": "49131.484762934306 * pow(2.1, L)",
-     "effectNote": null,
      "bonus": "Each Worker Unit now gives +{50 + 10 per level}% Collection Rate bonus to their outpost, instead of the standard +50% bonus."
     },
     {
@@ -346,7 +330,6 @@
      "firstCost": "64828",
      "costToMax": "64828",
      "costFormula": "64828.364253861524 * pow(17, L)",
-     "effectNote": null,
      "bonus": "Pick a stat to boost! More outposts built means bigger boost!",
      "explain": [
       "Construction Build Rate: 1 + 10 × N ÷ (40 + N)x",
@@ -371,7 +354,6 @@
      "firstCost": "85230",
      "costToMax": "85230",
      "costFormula": "85229.77237808879",
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 2, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -389,7 +371,6 @@
      "firstCost": "111690",
      "costToMax": "60194892865165112",
      "costFormula": "111689.74262092273 * pow(20, L)",
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 2, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -410,7 +391,6 @@
      "firstCost": "145941",
      "costToMax": "145941",
      "costFormula": "145941.26369133903",
-     "effectNote": null,
      "bonus": "Unlock the 3rd upgrade options for all outposts across all worlds!"
     },
     {
@@ -428,7 +408,6 @@
      "firstCost": "190200",
      "costToMax": null,
      "costFormula": "190200.18570059 * pow(1.2, L)",
-     "effectNote": null,
      "bonus": "Each Militia Unit now clears away {4000 + 1000 per level} Monsters/hr in Uncontrolled Maps."
     },
     {
@@ -446,7 +425,6 @@
      "firstCost": "247297",
      "costToMax": "247297",
      "costFormula": "247297.17348566034",
-     "effectNote": null,
      "bonus": "Whenever an 'Empty' resource gets refilled, it gets +1 Grade! @ Each Grade means +50% Max Resources and +{{Numdisplay|25}}% Collection Rate!"
     },
     {
@@ -464,7 +442,6 @@
      "firstCost": "320845",
      "costToMax": "272796616747709806673920",
      "costFormula": "320845.1847112104 * pow(1.22, L)",
-     "effectNote": null,
      "bonus": "+{1 per level} Talent PTS for the Royal Guardian class."
     },
     {
@@ -482,7 +459,6 @@
      "firstCost": "415452",
      "costToMax": null,
      "costFormula": "415451.9241322505 * pow(1.55, L)",
-     "effectNote": null,
      "bonus": "All of your Outposts in World 2 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -500,7 +476,6 @@
      "firstCost": "536989",
      "costToMax": "2227794729462834217592118602262229598850777088",
      "costFormula": "536989.215836024 * pow(2.5, L)",
-     "effectNote": null,
      "bonus": "Instantly gain 1 Prisma Bubble Fragment! Spend these in Alchemy to boost your bubbles!"
     },
     {
@@ -518,7 +493,6 @@
      "firstCost": "692934",
      "costToMax": "692934",
      "costFormula": "692934.3767275914",
-     "effectNote": null,
      "bonus": "Unlocks the Guard profession, who boost their Outpost's connection range! Swap professions via 'Upgrade Outposts' button."
     },
     {
@@ -536,7 +510,6 @@
      "firstCost": "892803",
      "costToMax": "36773927772011520",
      "costFormula": "892802.6360149562 * pow(15, L)",
-     "effectNote": null,
      "bonus": "Each Guard Unit now increases the connection range of their Outpost by +{25 + 5 per level}px"
     },
     {
@@ -554,7 +527,6 @@
      "firstCost": "287174",
      "costToMax": "452046422115494470042517504",
      "costFormula": "287173.65991518664 * pow(4, L)",
-     "effectNote": null,
      "bonus": "Recruits new Movable Unit every time you buy this upgrade!",
      "units": [
       {
@@ -754,7 +726,6 @@
      "firstCost": "1475989",
      "costToMax": "1475990849212903825086879891456",
      "costFormula": "1475989.3732220547 * pow(1000000, L)",
-     "effectNote": null,
      "bonus": "Each Command Rank of an Outpost adds a permanent stationary unit, and boosts the outpost's Collection Rate by +{25 per level}%",
      "commandRanks": {
       "ranks": [
@@ -810,7 +781,6 @@
      "firstCost": "1894221",
      "costToMax": null,
      "costFormula": "1894220.7676483323 * pow(3.5, L)",
-     "effectNote": null,
      "bonus": "Each Commander Unit now gives {1 + 0.05 per level} EXP/hr toward their Outpost's Command Rank."
     },
     {
@@ -828,7 +798,6 @@
      "firstCost": "2428186",
      "costToMax": "257643698768196677117485066146021376",
      "costFormula": "2428186.243501632 * pow(1.95, L)",
-     "effectNote": null,
      "bonus": "Each Outpost LV (OL) gives all outposts +{1 per level}% Collection Rate."
     },
     {
@@ -846,7 +815,6 @@
      "firstCost": "3109348",
      "costToMax": "3109348",
      "costFormula": "3109348.0315479725",
-     "effectNote": null,
      "bonus": "You can now 'Make Super' your Royal Guardian talents."
     },
     {
@@ -864,7 +832,6 @@
      "firstCost": "3977604",
      "costToMax": null,
      "costFormula": "3977603.9502308615 * pow(1.1, L)",
-     "effectNote": null,
      "bonus": "Boosts the drop rate of Parchments of Enchantment by +{1 per level}%"
     },
     {
@@ -882,7 +849,6 @@
      "firstCost": "5083524",
      "costToMax": "770374127701814760832396910933420539904",
      "costFormula": "5083524.263264375 * pow(2.1, L)",
-     "effectNote": null,
      "bonus": "Start each week with {2 per level} Killroy Skulls over in W2 town!"
     },
     {
@@ -900,7 +866,6 @@
      "firstCost": "6491176",
      "costToMax": "6491176345511852070928384",
      "costFormula": "6491176.339020676 * pow(1000000000, L)",
-     "effectNote": null,
      "bonus": "You can modify {1 per level} Outposts per World into Support Camps. Connects to other outposts, givin' 3x EXP & 3x Collection Rate!",
      "explain": [
       "Super Support (shelf 36) adds 0.02x to each per level."
@@ -921,7 +886,6 @@
      "firstCost": "8281690",
      "costToMax": "1255034833680162167591078396304136601600",
      "costFormula": "8281690.413575975 * pow(2.1, L)",
-     "effectNote": null,
      "bonus": "Support Camps give {1 + 0.01 per level}x higher boosts to their connected Outposts!"
     },
     {
@@ -939,7 +903,6 @@
      "firstCost": "10557759",
      "costToMax": "10557759",
      "costFormula": "10557759.486790225",
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 3, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -957,7 +920,6 @@
      "firstCost": "13449316",
      "costToMax": "273851269308004433920",
      "costFormula": "13449316.347325344 * pow(30, L)",
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 3, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -978,7 +940,6 @@
      "firstCost": "17120694",
      "costToMax": null,
      "costFormula": "17120693.554478195 * pow(3.5, L)",
-     "effectNote": null,
      "bonus": "Each Resource Grade (RG) gives all outposts +{5 per level}% Collection Rate."
     },
     {
@@ -996,7 +957,6 @@
      "firstCost": "21779651",
      "costToMax": null,
      "costFormula": "21779651.19945848 * pow(1.6, L)",
-     "effectNote": null,
      "bonus": "All of your Outposts in World 3 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -1014,7 +974,6 @@
      "firstCost": "27688757",
      "costToMax": "230898461361679999662835800167415808",
      "costFormula": "27688756.565291356 * pow(1.9, L)",
-     "effectNote": null,
      "bonus": "Every 100 Class LVs of your Royal Guardian over 1000 gives all outposts +{2 per level}% Collection Rate."
     },
     {
@@ -1032,7 +991,6 @@
      "firstCost": "35179725",
      "costToMax": null,
      "costFormula": "35179724.59763521 * pow(1.25, L)",
-     "effectNote": null,
      "bonus": "Boosts the total damage you deal within the Royal Castle by +{2 per level}%"
     },
     {
@@ -1050,7 +1008,6 @@
      "firstCost": "44671485",
      "costToMax": "44671485",
      "costFormula": "44671484.90734332",
-     "effectNote": null,
      "bonus": "Unlocks the Surveyor profession, who level up their Outpost's Intel Rank! Swap professions via 'Upgrade Outposts' button."
     },
     {
@@ -1068,7 +1025,6 @@
      "firstCost": "56692938",
      "costToMax": "56692994721882261697189298307072",
      "costFormula": "56692938.02888753 * pow(1000000, L)",
-     "effectNote": null,
      "bonus": "Each Intel Rank of an Outpost boosts the EXP gain of all its Ranks by +{10 per level}%"
     },
     {
@@ -1086,7 +1042,6 @@
      "firstCost": "71911611",
      "costToMax": null,
      "costFormula": "71911611.11811002 * pow(1.9, L)",
-     "effectNote": null,
      "bonus": "Each Surveyor Unit now gives {1 + 0.15 per level} EXP/hr toward their Outpost's Intel Rank."
     },
     {
@@ -1104,7 +1059,6 @@
      "firstCost": "91169734",
      "costToMax": "3837171510223966183623537704566784",
      "costFormula": "91169734.05969535 * pow(1.8, L)",
-     "effectNote": null,
      "bonus": "Joe will tend to your Equinox Valley, giving +{5 per level}% Equinox Bar Fill rate and spending full bars on the upgrade of your choice!"
     },
     {
@@ -1122,7 +1076,6 @@
      "firstCost": "115529647",
      "costToMax": "115529647328368149435252736",
      "costFormula": "115529647.2128385 * pow(1000000000, L)",
-     "effectNote": null,
      "bonus": "You can now modify {1 per level} Outpost per World into Savage Strongholds! They remove {{Numdisplay|5}}x more resources, but you don't keep any!",
      "explain": [
       "Super Savagery (shelf 48) multiplies it by {1 + 0.04 per level}."
@@ -1143,7 +1096,6 @@
      "firstCost": "146330942",
      "costToMax": "167562340452579407351364061127453726723801088",
      "costFormula": "146330941.99765193 * pow(2.3, L)",
-     "effectNote": null,
      "bonus": "Savage Strongholds remove {1 + 0.04 per level}x more resources than before!"
     },
     {
@@ -1161,7 +1113,6 @@
      "firstCost": "185262351",
      "costToMax": "3254418542466657272174761717518231593622133638824984576",
      "costFormula": "185262350.5997163 * pow(1.7, L)",
-     "effectNote": null,
      "bonus": "+{1 per level} Talent PTS for the Royal Guardian class."
     },
     {
@@ -1179,7 +1130,6 @@
      "firstCost": "234452173",
      "costToMax": "234452407524114347693651544506368",
      "costFormula": "234452173.07170683 * pow(1000000, L)",
-     "effectNote": null,
      "bonus": "Each Military Rank of an Outpost boosts its connection range by +{2 per level}px"
     },
     {
@@ -1197,7 +1147,6 @@
      "firstCost": "296581999",
      "costToMax": null,
      "costFormula": "296581998.9357091 * pow(5, L)",
-     "effectNote": null,
      "bonus": "Each Knight Unit now gives {1 + 0.05 per level} EXP/hr toward their Outpost's Military Rank."
     },
     {
@@ -1215,7 +1164,6 @@
      "firstCost": "375029696",
      "costToMax": "375029696",
      "costFormula": "375029696.0455022",
-     "effectNote": null,
      "bonus": "Militia Units now also give X EXP/hr to their Outpost's highest Rank, giving them a use beyond clearing new maps!",
      "explain": [
       "X is 0.5 EXP/hr, plus 0.025 per level of Kingsman Knights (shelf 51)."
@@ -1236,7 +1184,6 @@
      "firstCost": "474049165",
      "costToMax": "478837540029595105290616832",
      "costFormula": "474049164.62929916 * pow(100, L)",
-     "effectNote": null,
      "bonus": "Verminous Rats, found in the cellar dungeon of the Royal Castle, respawn +{10 per level}% faster."
     },
     {
@@ -1254,7 +1201,6 @@
      "firstCost": "598996268",
      "costToMax": "367432891860106347215229021455384576",
      "costFormula": "598996267.6410977 * pow(1.85, L)",
-     "effectNote": null,
      "bonus": "Whenever you pick up Parchments of Enchantment, there is a {1 per level}% chance to get DOUBLE! So like, two of them!"
     },
     {
@@ -1272,7 +1218,6 @@
      "firstCost": "756612748",
      "costToMax": "756612748",
      "costFormula": "756612748.2159119",
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 4, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -1290,7 +1235,6 @@
      "firstCost": "955382954",
      "costToMax": "9791246418848221956669440",
      "costFormula": "955382954.4505098 * pow(60, L)",
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 4, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -1311,7 +1255,6 @@
      "firstCost": "1205981965",
      "costToMax": null,
      "costFormula": "1205981965.380478 * pow(1.65, L)",
-     "effectNote": null,
      "bonus": "All of your Outposts in World 4 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -1329,7 +1272,6 @@
      "firstCost": "1521838443",
      "costToMax": "1521838443",
      "costFormula": "1521838443.3804817",
-     "effectNote": null,
      "bonus": "Achieving a PURITY Rank of 1 means that Outpost and Map are Purified. Click the 膛 button to see Purified Bonuses."
     },
     {
@@ -1347,7 +1289,6 @@
      "firstCost": "1919841470",
      "costToMax": null,
      "costFormula": "1919841469.6145713 * pow(2.1, L)",
-     "effectNote": null,
      "bonus": "Each Priest Unit now gives {1 + 0.1 per level} EXP/hr toward their Outpost's Purity Rank."
     },
     {
@@ -1365,7 +1306,6 @@
      "firstCost": "2421228054",
      "costToMax": "35247030432378511939614861966837815661559808",
      "costFormula": "2421228054.1023083 * pow(2.2, L)",
-     "effectNote": "The game's code never applies this upgrade: it reads the Spelunking shop's upgrade 77 in its place, and the shop has only 68, so the read is always 0.",
      "bonus": "Boost EXP/hr of your chosen Rank Type by {1 + 0.1 per level}x, which can be freely changed with the arrows above."
     },
     {
@@ -1383,7 +1323,6 @@
      "firstCost": "3052697330",
      "costToMax": "229516843824248412079302988045221888",
      "costFormula": "3052697330.4943604 * pow(750, L)",
-     "effectNote": null,
      "bonus": "+{1 per level}% Collection Rate for every POW 10 'Top of List' Resources you own."
     },
     {
@@ -1401,7 +1340,6 @@
      "firstCost": "3847809124",
      "costToMax": "6183190867821233614960052714129460780806301778914017215221255616069632",
      "costFormula": "3847809123.6383033 * pow(2, L)",
-     "effectNote": null,
      "bonus": "+{1 per level} Talent PTS for the Royal Guardian class."
     },
     {
@@ -1419,7 +1357,6 @@
      "firstCost": "4848739211",
      "costToMax": "39875400812364989523164700077981696",
      "costFormula": "4848739211.254866 * pow(3.2, L)",
-     "effectNote": null,
      "bonus": "When using Parchments of Enchantment to upgrade Royal Statues, there is a {1 per level}% chance they are not used up. Free Usage!"
     },
     {
@@ -1437,7 +1374,6 @@
      "firstCost": "6108481935",
      "costToMax": "310325691075079305330582177416955869391749120",
      "costFormula": "6108481935.405809 * pow(1.3, L)",
-     "effectNote": null,
      "bonus": "All your Purified Maps now get a {3 + 0.01 per level}x bonus to Collection Rate, instead of the standard 2x bonus."
     },
     {
@@ -1455,7 +1391,6 @@
      "firstCost": "7693613789",
      "costToMax": "32344781555134368553893460919189504",
      "costFormula": "7693613788.580927 * pow(4.25, L)",
-     "effectNote": null,
      "bonus": "Each Purified Map (PM) gives all outposts +{25 per level}% Collection Rate."
     },
     {
@@ -1473,7 +1408,6 @@
      "firstCost": "9687760372",
      "costToMax": "53465015892743782217578845793419264",
      "costFormula": "9687760371.800726 * pow(20, L)",
-     "effectNote": null,
      "bonus": "There's a {3 per level}% chance for each of the Ribbons you earn each day is +1 Tier higher!"
     },
     {
@@ -1491,7 +1425,6 @@
      "firstCost": "12195945161",
      "costToMax": "12447435635022864759609284174316867392338658153753017555680755712",
      "costFormula": "12195945160.743769 * pow(3.5, L)",
-     "effectNote": null,
      "bonus": "Adds a new {1 per level}% chance for the Orb of Verisimilitude to drop a 3rd orblet every 1000 kills!"
     },
     {
@@ -1509,7 +1442,6 @@
      "firstCost": "1535004365",
      "costToMax": "155050945969330791593128605578739445876108820480",
      "costFormula": "1535004365.0963748 * pow(100, L)",
-     "effectNote": null,
      "bonus": "All Royal Statues give {1 + 0.01 per level}x higher bonuses!"
     },
     {
@@ -1527,7 +1459,6 @@
      "firstCost": "19315622975",
      "costToMax": "210020680942538659511862782650247138863288479597606581755834609127059962156007030784",
      "costFormula": "19315622975.23048 * pow(1.75, L)",
-     "effectNote": null,
      "bonus": "Your 'All Talent LVs' bonuses now apply to Royal Guardian talents, but only up to +{1 per level} LVs."
     },
     {
@@ -1545,7 +1476,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 5, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -1563,7 +1493,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 6, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -1581,7 +1510,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 7, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -1599,7 +1527,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Allows you to expand the kingdom into World 8, allowing you to build Outposts and collect Resources!"
     },
     {
@@ -1617,7 +1544,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "All of your Outposts in World 5 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -1635,7 +1561,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "All of your Outposts in World 6 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -1653,7 +1578,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "All of your Outposts in World 7 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -1671,7 +1595,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "All of your Outposts in World 8 get +{1 per level} PTS to spend on upgrades!"
     },
     {
@@ -1689,7 +1612,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Boosts the respawn rate of Verminous Rats by a further +{1 per level}%"
     },
     {
@@ -1707,7 +1629,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "bro no way no howw"
     },
     {
@@ -1725,7 +1646,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 5, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -1746,7 +1666,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 6, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -1767,7 +1686,6 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 7, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
@@ -1788,13 +1706,15 @@
      "firstCost": null,
      "costToMax": null,
      "costFormula": null,
-     "effectNote": null,
      "bonus": "Recruits a new Militia unit in World 8, which clear away monsters at a rate of {{Numdisplay|4000}}/hr so you can build more outposts!",
      "explain": [
       "Mighty Militia (shelf 21) adds {{Numdisplay|1000}} per level."
      ]
     }
    ],
+   "constant": {
+    "effectNote": null
+   },
    "fields": [
     "baseCost",
     "bonus",

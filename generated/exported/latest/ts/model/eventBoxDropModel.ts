@@ -18,5 +18,6 @@ export interface EventBoxDropModel {
     caps?: EventBoxSlotCapModel[],
     onDrop?: Record<string, number>,
     atCap?: EventBoxCapRewardModel,
-    tokens?: EventTokenModel[]
+    tokens?: EventTokenModel[],
+    tokensFromLevel?: number
 }

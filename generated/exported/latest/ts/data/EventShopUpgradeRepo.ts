@@ -256,7 +256,7 @@ export const initEventShopUpgradeRepo = () => {
         new EventShopUpgradeBase(41, <EventShopUpgradeModel>{
             "index": 41,
             "name": new GameText("Golden_Registrant"),
-            "description": new GameText("Registering_for_Grand_Tournament_gives_1000_Gold_Balls"),
+            "description": new GameText("Registering_for_Tournament_gives_1000_Gold_Balls"),
             "price": 15
         }),
         new EventShopUpgradeBase(42, <EventShopUpgradeModel>{
@@ -287,7 +287,7 @@ export const initEventShopUpgradeRepo = () => {
             "index": 46,
             "name": new GameText("Research_Registrant"),
             "description": new GameText("Registering_for_Tournament_gives_12hrs_Research_gains"),
-            "price": 150
+            "price": 180
         }),
         new EventShopUpgradeBase(47, <EventShopUpgradeModel>{
             "index": 47,
@@ -414,6 +414,36 @@ export const initEventShopUpgradeRepo = () => {
             "name": new GameText("Slot_of_Friendship"),
             "description": new GameText("Adds_+1_more_slot_for_your_Friend_Bonuses"),
             "price": 200
+        }),
+        new EventShopUpgradeBase(68, <EventShopUpgradeModel>{
+            "index": 68,
+            "name": new GameText("Sharp_Pickaxe"),
+            "description": new GameText("Boosts_Mining_Efficiency_by_2x"),
+            "price": 25
+        }),
+        new EventShopUpgradeBase(69, <EventShopUpgradeModel>{
+            "index": 69,
+            "name": new GameText("Golden_Vine"),
+            "description": new GameText("+1_Golden_Vine_slot_for_the_Cape_Vine_in_W4"),
+            "price": 60
+        }),
+        new EventShopUpgradeBase(70, <EventShopUpgradeModel>{
+            "index": 70,
+            "name": new GameText("Lil_Sack"),
+            "description": new GameText("All_Ore_Muncher_costs_are_reduced_by_3x"),
+            "price": 70
+        }),
+        new EventShopUpgradeBase(71, <EventShopUpgradeModel>{
+            "index": 71,
+            "name": new GameText("Omega_Balls"),
+            "description": new GameText("Instantly_get_+10_Omega_Balls_for_the_Arcade"),
+            "price": 200
+        }),
+        new EventShopUpgradeBase(72, <EventShopUpgradeModel>{
+            "index": 72,
+            "name": new GameText("Nametag_Opus"),
+            "description": new GameText("Having_5_of_the_same_nametag_now_gives_3.00x_bonus"),
+            "price": 300
         })    
 ]
 }

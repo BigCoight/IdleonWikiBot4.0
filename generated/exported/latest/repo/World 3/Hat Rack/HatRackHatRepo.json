@@ -747,5 +747,13 @@
       {"bonus": "%_EXTRA_MINING_EFF", "value": 400, "words": "% Extra Mining Eff"}
     ],
     "autoDeposit": true
+  },
+  "EquipmentHats153": {
+    "item": "EquipmentHats153",
+    "displayName": "Comfy Fur Hat",
+    "bonuses": [
+      {"bonus": "%_CLASS_EXP_MULTI", "value": 1, "words": "% Class Exp Multi"}
+    ],
+    "autoDeposit": true
   }
 }

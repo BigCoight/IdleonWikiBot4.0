@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Talents",
  "system": "Talent Book Library",
@@ -260,6 +260,213 @@
     }
    ],
    "size": 3010
+  },
+  {
+   "build": "0.2.34b",
+   "old": "0.2.34a",
+   "tables": [
+    {
+     "name": "Book",
+     "new": [
+      {
+       "name": "Bored To Death",
+       "key": "615",
+       "picture": "Bored To Death.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Book",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentBookRepo"
+    }
+   ],
+   "size": 1350
+  },
+  {
+   "build": "0.2.30",
+   "old": "0.2.29a",
+   "tables": [
+    {
+     "name": "Book",
+     "changed": [
+      {
+       "name": "Beginner Best Class",
+       "key": "616",
+       "picture": "Beginner Best Class.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Toilet Paper Postage",
+       "key": "625",
+       "picture": "Toilet Paper Postage.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Book",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentBookRepo"
+    }
+   ],
+   "size": 2370
+  },
+  {
+   "build": "0.2.29",
+   "old": "0.2.28a",
+   "tables": [
+    {
+     "name": "Book",
+     "changed": [
+      {
+       "name": "Beginner Best Class",
+       "key": "616",
+       "picture": "Beginner Best Class.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Quest KAPOW!",
+       "key": "658",
+       "picture": "Quest KAPOW!.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Toilet Paper Postage",
+       "key": "old 625",
+       "picture": "Toilet Paper Postage.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Toilet Paper Postage"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Book",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentBookRepo"
+    }
+   ],
+   "size": 3415
+  },
+  {
+   "build": "0.2.24",
+   "old": "0.2.23a",
+   "tables": [
+    {
+     "name": "Book",
+     "new": [
+      {
+       "name": "Cash Money",
+       "key": "657",
+       "picture": "Cash Money.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Bored To Death",
+       "key": "old 615",
+       "picture": "Bored To Death.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Bored To Death"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Book",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentBookRepo"
+    }
+   ],
+   "size": 2345
+  },
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Vip",
+     "changed": [
+      {
+       "name": "",
+       "key": "",
+       "fields": [
+        {
+         "label": "Membership required",
+         "before": "{{Numdisplay|999}}",
+         "after": "{{Numdisplay|9999}}"
+        }
+       ]
+      }
+     ],
+     "table": "Talent Library Vip",
+     "place": [
+      "Talents",
+      "Talent Book Library"
+     ],
+     "repository": "TalentLibraryVipRepo"
+    }
+   ],
+   "size": 1395
   }
  ]
 }

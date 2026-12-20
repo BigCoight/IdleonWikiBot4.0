@@ -549,7 +549,7 @@
     "name": "Motherlode Pit",
     "world": "Blunder Hills",
     "enemy": "Godshard",
-    "portalRequirements": [0],
+    "portalRequirements": [80],
     "maxOnScreen": 15,
     "mainNpc": "",
     "afkTargetSide": "",

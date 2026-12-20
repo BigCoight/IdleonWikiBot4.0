@@ -1,14 +1,14 @@
 {
-  "0": {"position": 0, "upgradeIndex": 56, "upgrade": "Big Clot"},
-  "1": {"position": 1, "upgradeIndex": 59, "upgrade": "Smol Pouch"},
-  "2": {"position": 2, "upgradeIndex": 62, "upgrade": "Extra Lumi"},
-  "3": {"position": 3, "upgradeIndex": 64, "upgrade": "Graduate Thesis"},
-  "4": {"position": 4, "upgradeIndex": 57, "upgrade": "Ivory Locket"},
-  "5": {"position": 5, "upgradeIndex": 60, "upgrade": "A North Star"},
-  "6": {"position": 6, "upgradeIndex": 61, "upgrade": "Organic Label"},
-  "7": {"position": 7, "upgradeIndex": 65, "upgrade": "Gilded Awnings"},
-  "8": {"position": 8, "upgradeIndex": 40, "upgrade": "Glimbo VIP Pass"},
-  "9": {"position": 9, "upgradeIndex": 63, "upgrade": "Menagerie Shell"},
-  "10": {"position": 10, "upgradeIndex": 66, "upgrade": "Full Kitchen Simmer"},
-  "11": {"position": 11, "upgradeIndex": 67, "upgrade": "Slot of Friendship"}
+  "0": {"position": 0, "upgradeIndex": 3, "upgrade": "Equinox Enhancement"},
+  "1": {"position": 1, "upgradeIndex": 25, "upgrade": "Coolral"},
+  "2": {"position": 2, "upgradeIndex": 41, "upgrade": "Golden Registrant"},
+  "3": {"position": 3, "upgradeIndex": 68, "upgrade": "Sharp Pickaxe"},
+  "4": {"position": 4, "upgradeIndex": 38, "upgrade": "Glimbo Coupon"},
+  "5": {"position": 5, "upgradeIndex": 42, "upgrade": "Glass Dice"},
+  "6": {"position": 6, "upgradeIndex": 69, "upgrade": "Golden Vine"},
+  "7": {"position": 7, "upgradeIndex": 70, "upgrade": "Lil Sack"},
+  "8": {"position": 8, "upgradeIndex": 71, "upgrade": "Omega Balls"},
+  "9": {"position": 9, "upgradeIndex": 46, "upgrade": "Research Registrant"},
+  "10": {"position": 10, "upgradeIndex": 47, "upgrade": "Monumental Reverence"},
+  "11": {"position": 11, "upgradeIndex": 72, "upgrade": "Nametag Opus"}
 }

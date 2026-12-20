@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -10,1315 +10,2575 @@
    "rows": [
     {
      "order": 1,
-     "bonus": "Base Damage",
+     "index": 0,
      "effect": "+{ Base Damage",
+     "bonus": "Base Damage",
      "unit": "flat",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 1
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 0,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 0,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
     },
     {
      "order": 2,
-     "bonus": "Base Defence",
+     "index": 1,
      "effect": "+{ Base Defence",
+     "bonus": "Base Defence",
      "unit": "flat",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 0.2
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 244.8,
+     "steps": [
+      {
+       "index": 1,
+       "level": 101,
+       "value": 40.400000000000006,
+       "withCompanion": 80.80000000000001
+      },
+      {
+       "index": 1,
+       "level": 102,
+       "value": 122.4,
+       "withCompanion": 244.8
+      }
+     ]
     },
     {
      "order": 3,
-     "bonus": "Total Accuracy",
+     "index": 2,
      "effect": "+{% Total Accuracy",
+     "bonus": "Total Accuracy",
      "unit": "percent",
-     "maxBonus": 30,
-     "topBonus": 360,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 60,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 30,
+     "maxBonusOwned": 60,
+     "topBonus": 363.56435643564356,
+     "steps": [
+      {
+       "index": 2,
+       "level": 101,
+       "value": 60.298507462686565,
+       "withCompanion": 120.59701492537313
+      },
+      {
+       "index": 2,
+       "level": 102,
+       "value": 181.78217821782178,
+       "withCompanion": 363.56435643564356
+      }
+     ]
     },
     {
      "order": 4,
-     "bonus": "Mining EXP gain",
+     "index": 3,
      "effect": "+{% Mining EXP gain",
+     "bonus": "Mining EXP gain",
      "unit": "percent",
-     "maxBonus": 30,
-     "topBonus": 360,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 60,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 30,
+     "maxBonusOwned": 60,
+     "topBonus": 363.56435643564356,
+     "steps": [
+      {
+       "index": 3,
+       "level": 101,
+       "value": 60.298507462686565,
+       "withCompanion": 120.59701492537313
+      },
+      {
+       "index": 3,
+       "level": 102,
+       "value": 181.78217821782178,
+       "withCompanion": 363.56435643564356
+      }
+     ]
     },
     {
      "order": 5,
-     "bonus": "Fishing EXP gain",
+     "index": 4,
      "effect": "+{% Fishing EXP gain",
+     "bonus": "Fishing EXP gain",
      "unit": "percent",
-     "maxBonus": 30,
-     "topBonus": 360,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 60,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 30,
+     "maxBonusOwned": 60,
+     "topBonus": 363.56435643564356,
+     "steps": [
+      {
+       "index": 4,
+       "level": 101,
+       "value": 60.298507462686565,
+       "withCompanion": 120.59701492537313
+      },
+      {
+       "index": 4,
+       "level": 102,
+       "value": 181.78217821782178,
+       "withCompanion": 363.56435643564356
+      }
+     ]
     },
     {
      "order": 6,
-     "bonus": "Sample Size",
+     "index": 5,
      "effect": "+{% Sample Size",
+     "bonus": "Sample Size",
      "unit": "percent",
-     "maxBonus": 2,
-     "topBonus": 24,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 4,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 2,
+     "maxBonusOwned": 4,
+     "topBonus": 24.237623762376238,
+     "steps": [
+      {
+       "index": 5,
+       "level": 101,
+       "value": 4.019900497512438,
+       "withCompanion": 8.039800995024876
+      },
+      {
+       "index": 5,
+       "level": 102,
+       "value": 12.118811881188119,
+       "withCompanion": 24.237623762376238
+      }
+     ]
     },
     {
      "order": 7,
-     "bonus": "AFK Gains Rate",
+     "index": 6,
      "effect": "+{% AFK Gains Rate",
+     "bonus": "AFK Gains Rate",
      "unit": "percent",
-     "maxBonus": 2,
-     "topBonus": 24,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 4,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 2,
+     "maxBonusOwned": 4,
+     "topBonus": 24.237623762376238,
+     "steps": [
+      {
+       "index": 6,
+       "level": 101,
+       "value": 4.019900497512438,
+       "withCompanion": 8.039800995024876
+      },
+      {
+       "index": 6,
+       "level": 102,
+       "value": 12.118811881188119,
+       "withCompanion": 24.237623762376238
+      }
+     ]
     },
     {
      "order": 8,
-     "bonus": "Cap for all Liquids",
+     "index": 7,
      "effect": "+{ Cap for all Liquids",
+     "bonus": "Cap for all Liquids",
      "unit": "flat",
-     "maxBonus": 12.5,
-     "topBonus": 150,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 25,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 12.5,
+     "maxBonusOwned": 25,
+     "topBonus": 151.4851485148515,
+     "steps": [
+      {
+       "index": 7,
+       "level": 101,
+       "value": 25.124378109452735,
+       "withCompanion": 50.24875621890547
+      },
+      {
+       "index": 7,
+       "level": 102,
+       "value": 75.74257425742574,
+       "withCompanion": 151.4851485148515
+      }
+     ]
     },
     {
      "order": 9,
-     "bonus": "Multikill per Tier",
+     "index": 8,
      "effect": "+{% Multikill per Tier",
+     "bonus": "Multikill per Tier",
      "unit": "percent",
-     "maxBonus": 5,
-     "topBonus": 60,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 10,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 5,
+     "maxBonusOwned": 10,
+     "topBonus": 60.5940594059406,
+     "steps": [
+      {
+       "index": 8,
+       "level": 101,
+       "value": 10.049751243781095,
+       "withCompanion": 20.09950248756219
+      },
+      {
+       "index": 8,
+       "level": 102,
+       "value": 30.2970297029703,
+       "withCompanion": 60.5940594059406
+      }
+     ]
     },
     {
      "order": 10,
-     "bonus": "Catching EXP gain",
+     "index": 9,
      "effect": "+{% Catching EXP gain",
+     "bonus": "Catching EXP gain",
      "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 50,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 9,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 9,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
     },
     {
      "order": 11,
-     "bonus": "Cash from Mobs",
+     "index": 10,
      "effect": "+{% Cash from Mobs",
+     "bonus": "Cash from Mobs",
      "unit": "percent",
-     "maxBonus": 10,
-     "topBonus": 120,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 20,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 10,
+     "maxBonusOwned": 20,
+     "topBonus": 121.1881188118812,
+     "steps": [
+      {
+       "index": 10,
+       "level": 101,
+       "value": 20.09950248756219,
+       "withCompanion": 40.19900497512438
+      },
+      {
+       "index": 10,
+       "level": 102,
+       "value": 60.5940594059406,
+       "withCompanion": 121.1881188118812
+      }
+     ]
     },
     {
      "order": 12,
-     "bonus": "Cash from Mobs",
+     "index": 11,
      "effect": "+{% Cash from Mobs",
+     "bonus": "Cash from Mobs",
      "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 30,
-      "x2": 100
-     }
-    },
-    {
-     "order": 13,
-     "bonus": "Class EXP gain",
-     "effect": "+{% Class EXP gain",
-     "unit": "percent",
-     "maxBonus": 10,
-     "topBonus": 120,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 20,
-      "x2": 100
-     }
-    },
-    {
-     "order": 14,
-     "bonus": "Shiny Chance",
-     "effect": "+{% Shiny Chance",
-     "unit": "percent",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 100,
-      "x2": 100
-     }
-    },
-    {
-     "order": 15,
-     "bonus": "Trapping EXP",
-     "effect": "+{% Trapping EXP",
-     "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 50,
-      "x2": 100
-     }
-    },
-    {
-     "order": 16,
-     "bonus": "Starting TD Pts",
-     "effect": "+{ Starting TD Pts",
-     "unit": "flat",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 17,
-     "bonus": "Tab 1 Talent Pt",
-     "effect": "+{ Tab 1 Talent Pt",
-     "unit": "flat",
-     "maxBonus": 11,
-     "topBonus": 132,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "intervalAdd",
-      "x1": 1,
-      "x2": 10
-     }
-    },
-    {
-     "order": 18,
-     "bonus": "Weapon Power",
-     "effect": "+{ Weapon Power",
-     "unit": "flat",
-     "maxBonus": 7.000000000000001,
-     "topBonus": 84.00000000000001,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 0.07
-     }
-    },
-    {
-     "order": 19,
-     "bonus": "Skill EXP gain",
-     "effect": "+{% Skill EXP gain",
-     "unit": "percent",
-     "maxBonus": 10,
-     "topBonus": 120,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 20,
-      "x2": 100
-     }
-    },
-    {
-     "order": 20,
-     "bonus": "Base STR",
-     "effect": "+{ Base STR",
-     "unit": "flat",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 21,
-     "bonus": "Base AGI",
-     "effect": "+{ Base AGI",
-     "unit": "flat",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 22,
-     "bonus": "Base WIS",
-     "effect": "+{ Base WIS",
-     "unit": "flat",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 23,
-     "bonus": "Base LUK",
-     "effect": "+{ Base LUK",
-     "unit": "flat",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 24,
-     "bonus": "Trapping Critters",
-     "effect": "}x Trapping Critters",
-     "unit": "multiplier",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 11,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 11,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
+    },
+    {
+     "order": 13,
+     "index": 12,
+     "effect": "+{% Class EXP gain",
+     "bonus": "Class EXP gain",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 10,
+     "maxBonusOwned": 20,
+     "topBonus": 121.1881188118812,
+     "steps": [
+      {
+       "index": 12,
+       "level": 101,
+       "value": 20.09950248756219,
+       "withCompanion": 40.19900497512438
+      },
+      {
+       "index": 12,
+       "level": 102,
+       "value": 60.5940594059406,
+       "withCompanion": 121.1881188118812
+      }
+     ]
+    },
+    {
+     "order": 14,
+     "index": 13,
+     "effect": "+{% Shiny Chance",
+     "bonus": "Shiny Chance",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 13,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 13,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ]
+    },
+    {
+     "order": 15,
+     "index": 14,
+     "effect": "+{% Trapping EXP",
+     "bonus": "Trapping EXP",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 14,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 14,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
+    },
+    {
+     "order": 16,
+     "index": 15,
+     "effect": "+{ Starting TD Pts",
+     "bonus": "Starting TD Pts",
+     "unit": "flat",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 15,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 15,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 17,
+     "index": 16,
+     "effect": "+{ Tab 1 Talent Pt",
+     "bonus": "Tab 1 Talent Pt",
+     "unit": "flat",
+     "curve": {
+      "kind": "intervalAdd",
+      "x1": 1,
+      "x2": 10
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 11,
+     "maxBonusOwned": 22,
+     "topBonus": 132,
+     "steps": [
+      {
+       "index": 16,
+       "level": 101,
+       "value": 22,
+       "withCompanion": 44
+      },
+      {
+       "index": 16,
+       "level": 102,
+       "value": 66,
+       "withCompanion": 132
+      }
+     ]
+    },
+    {
+     "order": 18,
+     "index": 17,
+     "effect": "+{ Weapon Power",
+     "bonus": "Weapon Power",
+     "unit": "flat",
+     "curve": {
+      "kind": "add",
+      "per": 0.07
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 7.000000000000001,
+     "maxBonusOwned": 14.000000000000002,
+     "topBonus": 85.68,
+     "steps": [
+      {
+       "index": 17,
+       "level": 101,
+       "value": 14.14,
+       "withCompanion": 28.28
+      },
+      {
+       "index": 17,
+       "level": 102,
+       "value": 42.84,
+       "withCompanion": 85.68
+      }
+     ]
+    },
+    {
+     "order": 19,
+     "index": 18,
+     "effect": "+{% Skill EXP gain",
+     "bonus": "Skill EXP gain",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 20,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 10,
+     "maxBonusOwned": 20,
+     "topBonus": 121.1881188118812,
+     "steps": [
+      {
+       "index": 18,
+       "level": 101,
+       "value": 20.09950248756219,
+       "withCompanion": 40.19900497512438
+      },
+      {
+       "index": 18,
+       "level": 102,
+       "value": 60.5940594059406,
+       "withCompanion": 121.1881188118812
+      }
+     ]
+    },
+    {
+     "order": 20,
+     "index": 19,
+     "effect": "+{ Base STR",
+     "bonus": "Base STR",
+     "unit": "flat",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 19,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 19,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 21,
+     "index": 20,
+     "effect": "+{ Base AGI",
+     "bonus": "Base AGI",
+     "unit": "flat",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 20,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 20,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 22,
+     "index": 21,
+     "effect": "+{ Base WIS",
+     "bonus": "Base WIS",
+     "unit": "flat",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 21,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 21,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 23,
+     "index": 22,
+     "effect": "+{ Base LUK",
+     "bonus": "Base LUK",
+     "unit": "flat",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 22,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 22,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 24,
+     "index": 23,
+     "effect": "}x Trapping Critters",
+     "bonus": "Trapping Critters",
+     "unit": "multiplier",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 23,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 23,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Trapping Critters",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 25,
-     "bonus": "Worship Souls",
+     "index": 24,
      "effect": "}x Worship Souls",
+     "bonus": "Worship Souls",
      "unit": "multiplier",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 24,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 24,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Worship Souls",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 26,
-     "bonus": "Refinery Speed",
+     "index": 25,
      "effect": "+{% Refinery Speed",
+     "bonus": "Refinery Speed",
      "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 25,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 25,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
     },
     {
      "order": 27,
-     "bonus": "Forge Capacity",
+     "index": 26,
      "effect": "+{% Forge Capacity",
+     "bonus": "Forge Capacity",
      "unit": "percent",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 100,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 26,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 26,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ]
     },
     {
      "order": 28,
-     "bonus": "Drop Rate",
+     "index": 27,
      "effect": "+{% Drop Rate",
+     "bonus": "Drop Rate",
      "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 27,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 27,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
     },
     {
      "order": 29,
-     "bonus": "Cooking Speed",
+     "index": 28,
      "effect": "}x Cooking Speed",
+     "bonus": "Cooking Speed",
      "unit": "multiplier",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 40,
       "x2": 100
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 28,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 28,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ],
      "history": [
       {
-       "through": 73,
-       "bonus": "Cook SPD multi",
        "effect": "+{% Cook SPD multi",
-       "unit": "percent"
+       "bonus": "Cook SPD multi",
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 30,
-     "bonus": "Lab EXP gain",
+     "index": 29,
      "effect": "+{% Lab EXP gain",
+     "bonus": "Lab EXP gain",
      "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 29,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 29,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
     },
     {
      "order": 31,
-     "bonus": "Breed Mob DMG",
+     "index": 30,
      "effect": "+{% Breed Mob DMG",
+     "bonus": "Breed Mob DMG",
      "unit": "percent",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 40,
-      "x2": 100
-     }
-    },
-    {
-     "order": 32,
-     "bonus": "Nugget Regen",
-     "effect": "+{% Nugget Regen",
-     "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 30,
-      "x2": 100
-     }
-    },
-    {
-     "order": 33,
-     "bonus": "Artifact Find",
-     "effect": "+{% Artifact Find",
-     "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 50,
-      "x2": 100
-     }
-    },
-    {
-     "order": 34,
-     "bonus": "Sailing Loot",
-     "effect": "+{% Sailing Loot",
-     "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 30,
-      "x2": 100
-     }
-    },
-    {
-     "order": 35,
-     "bonus": "W Ess gain",
-     "effect": "+{% W Ess gain",
-     "unit": "percent",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 40,
-      "x2": 100
-     }
-    },
-    {
-     "order": 36,
-     "bonus": "Jade gain",
-     "effect": "+{% Jade gain",
-     "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 50,
-      "x2": 100
-     }
-    },
-    {
-     "order": 37,
-     "bonus": "Farming EXP",
-     "effect": "+{% Farming EXP",
-     "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 30,
-      "x2": 100
-     }
-    },
-    {
-     "order": 38,
-     "bonus": "Divinity EXP",
-     "effect": "+{% Divinity EXP",
-     "unit": "percent",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 40,
-      "x2": 100
-     }
-    },
-    {
-     "order": 39,
-     "bonus": "Villager XP multi",
-     "effect": "}x Villager XP multi",
-     "unit": "multiplier",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 40,
       "x2": 100
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 30,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 30,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ],
      "history": [
       {
-       "through": 73,
+       "effect": "+{% Breed Pet DMG",
+       "bonus": "Breed Pet DMG",
+       "build": "1.05"
+      }
+     ]
+    },
+    {
+     "order": 32,
+     "index": 31,
+     "effect": "+{% Nugget Regen",
+     "bonus": "Nugget Regen",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 31,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 31,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
+    },
+    {
+     "order": 33,
+     "index": 32,
+     "effect": "+{% Artifact Find",
+     "bonus": "Artifact Find",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 32,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 32,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ],
+     "history": [
+      {
+       "effect": "+{% Arti Find",
+       "bonus": "Arti Find",
+       "build": "1.00"
+      }
+     ]
+    },
+    {
+     "order": 34,
+     "index": 33,
+     "effect": "+{% Sailing Loot",
+     "bonus": "Sailing Loot",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 33,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 33,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
+    },
+    {
+     "order": 35,
+     "index": 34,
+     "effect": "+{% W Ess gain",
+     "bonus": "W Ess gain",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 34,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 34,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ]
+    },
+    {
+     "order": 36,
+     "index": 35,
+     "effect": "+{% Jade gain",
+     "bonus": "Jade gain",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 50,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 35,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 35,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
+    },
+    {
+     "order": 37,
+     "index": 36,
+     "effect": "+{% Farming EXP",
+     "bonus": "Farming EXP",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 30,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 36,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 36,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
+    },
+    {
+     "order": 38,
+     "index": 37,
+     "effect": "+{% Divinity EXP",
+     "bonus": "Divinity EXP",
+     "unit": "percent",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 37,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 37,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ]
+    },
+    {
+     "order": 39,
+     "index": 38,
+     "effect": "}x Villager XP multi",
+     "bonus": "Villager XP multi",
+     "unit": "multiplier",
+     "curve": {
+      "kind": "decay",
+      "x1": 40,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 38,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 38,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ],
+     "history": [
+      {
        "effect": "+{% Villager XP multi",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 40,
-     "bonus": "Gold Ball Gain",
+     "index": 39,
      "effect": "+{% Gold Ball Gain",
+     "bonus": "Gold Ball Gain",
      "unit": "percent",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 15350,
-     "costToMaxReduced": 9210,
-     "costFormula": "jsround(5 + 3 * L)",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 41,
-     "bonus": "Deathbringer Bones",
-     "effect": "+{% Deathbringer Bones",
-     "unit": "percent",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 1
-     }
-    },
-    {
-     "order": 42,
-     "bonus": "Equinox Fill Rate",
-     "effect": "+{% Equinox Fill Rate",
-     "unit": "percent",
-     "maxBonus": 75,
-     "topBonus": 900,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 0.75
-     }
-    },
-    {
-     "order": 43,
-     "bonus": "Monument AFK",
-     "effect": "+{% Monument AFK",
-     "unit": "percent",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "add",
-      "per": 0.5
-     }
-    },
-    {
-     "order": 44,
-     "bonus": "Sigil EXP gains",
-     "effect": "}x Sigil EXP gains",
-     "unit": "multiplier",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 1
      },
+     "cost": "jsround(5 + 3 * L)",
+     "costToMax": 15350,
+     "costToMaxReduced": 9210,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 39,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 39,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 41,
+     "index": 40,
+     "effect": "+{% Deathbringer Bones",
+     "bonus": "Deathbringer Bones",
+     "unit": "percent",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 40,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 40,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
+    },
+    {
+     "order": 42,
+     "index": 41,
+     "effect": "+{% Equinox Fill Rate",
+     "bonus": "Equinox Fill Rate",
+     "unit": "percent",
+     "curve": {
+      "kind": "add",
+      "per": 0.75
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 75,
+     "maxBonusOwned": 150,
+     "topBonus": 918,
+     "steps": [
+      {
+       "index": 41,
+       "level": 101,
+       "value": 151.5,
+       "withCompanion": 303
+      },
+      {
+       "index": 41,
+       "level": 102,
+       "value": 459,
+       "withCompanion": 918
+      }
+     ]
+    },
+    {
+     "order": 43,
+     "index": 42,
+     "effect": "+{% Monument AFK",
+     "bonus": "Monument AFK",
+     "unit": "percent",
+     "curve": {
+      "kind": "add",
+      "per": 0.5
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 612,
+     "steps": [
+      {
+       "index": 42,
+       "level": 101,
+       "value": 101,
+       "withCompanion": 202
+      },
+      {
+       "index": 42,
+       "level": 102,
+       "value": 306,
+       "withCompanion": 612
+      }
+     ]
+    },
+    {
+     "order": 44,
+     "index": 43,
+     "effect": "}x Sigil EXP gains",
+     "bonus": "Sigil EXP gains",
+     "unit": "multiplier",
+     "curve": {
+      "kind": "add",
+      "per": 1
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 43,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 43,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ],
      "history": [
       {
-       "through": 73,
-       "bonus": "Sigil Speed",
        "effect": "+{% Sigil Speed",
-       "unit": "percent"
+       "bonus": "Sigil Speed",
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 45,
-     "bonus": "Construction Build",
+     "index": 44,
      "effect": "+{% Construction Build",
+     "bonus": "Construction Build",
      "unit": "percent",
-     "maxBonus": 200,
-     "topBonus": 2400,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 2
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 200,
+     "maxBonusOwned": 400,
+     "topBonus": 2448,
+     "steps": [
+      {
+       "index": 44,
+       "level": 101,
+       "value": 404,
+       "withCompanion": 808
+      },
+      {
+       "index": 44,
+       "level": 102,
+       "value": 1224,
+       "withCompanion": 2448
+      }
+     ]
     },
     {
      "order": 46,
-     "bonus": "Burger",
+     "index": 45,
      "effect": "+{% Burger",
+     "bonus": "Burger",
      "unit": "percent",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 1
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 45,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 45,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
     },
     {
      "order": 47,
-     "bonus": "Total Damage",
+     "index": 46,
      "effect": "+{% Total Damage",
+     "bonus": "Total Damage",
      "unit": "percent",
-     "maxBonus": 200,
-     "topBonus": 2400,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 2
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 200,
+     "maxBonusOwned": 400,
+     "topBonus": 2448,
+     "steps": [
+      {
+       "index": 46,
+       "level": 101,
+       "value": 404,
+       "withCompanion": 808
+      },
+      {
+       "index": 46,
+       "level": 102,
+       "value": 1224,
+       "withCompanion": 2448
+      }
+     ]
     },
     {
      "order": 48,
-     "bonus": "Windwalker Dust",
+     "index": 47,
      "effect": "+{% Windwalker Dust",
+     "bonus": "Windwalker Dust",
      "unit": "percent",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 1
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 47,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 47,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
     },
     {
      "order": 49,
-     "bonus": "Medallion Chance",
+     "index": 48,
      "effect": "}x Medallion Chance",
+     "bonus": "Medallion Chance",
      "unit": "multiplier",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 0.5
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 612,
+     "steps": [
+      {
+       "index": 48,
+       "level": 101,
+       "value": 101,
+       "withCompanion": 202
+      },
+      {
+       "index": 48,
+       "level": 102,
+       "value": 306,
+       "withCompanion": 612
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Medallion Chance",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 50,
-     "bonus": "Breedability Rate",
+     "index": 49,
      "effect": "}x Breedability Rate",
+     "bonus": "Breedability Rate",
      "unit": "multiplier",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 100,
       "x2": 100
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 49,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 49,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Breedability Rate",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 51,
-     "bonus": "Arcane Tachyons",
+     "index": 50,
      "effect": "+{% Arcane Tachyons",
+     "bonus": "Arcane Tachyons",
      "unit": "percent",
-     "maxBonus": 100,
-     "topBonus": 1200,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "add",
       "per": 1
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 100,
+     "maxBonusOwned": 200,
+     "topBonus": 1224,
+     "steps": [
+      {
+       "index": 50,
+       "level": 101,
+       "value": 202,
+       "withCompanion": 404
+      },
+      {
+       "index": 50,
+       "level": 102,
+       "value": 612,
+       "withCompanion": 1224
+      }
+     ]
     },
     {
      "order": 52,
-     "bonus": "Emperor Bonuses",
+     "index": 51,
      "effect": "+{% Emperor Bonuses",
+     "bonus": "Emperor Bonuses",
      "unit": "percent",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 55201,
-     "costToMaxReduced": 33121,
-     "costFormula": "jsround(10 + (5 * L + pow(L, 1.43)))",
      "curve": {
       "kind": "add",
       "per": 0.2
-     }
+     },
+     "cost": "jsround(10 + (5 * L + pow(L, 1.43)))",
+     "costToMax": 55201,
+     "costToMaxReduced": 33121,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 244.8,
+     "steps": [
+      {
+       "index": 51,
+       "level": 101,
+       "value": 40.400000000000006,
+       "withCompanion": 80.80000000000001
+      },
+      {
+       "index": 51,
+       "level": 102,
+       "value": 122.4,
+       "withCompanion": 244.8
+      }
+     ]
     },
     {
      "order": 53,
-     "bonus": "Sneaking XP multi",
+     "index": 52,
      "effect": "+{% Sneaking XP multi",
+     "bonus": "Sneaking XP multi",
      "unit": "percent",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
-     "curve": {
-      "kind": "decay",
-      "x1": 100,
-      "x2": 100
-     }
-    },
-    {
-     "order": 54,
-     "bonus": "Summon XP multi",
-     "effect": "}x Summon XP multi",
-     "unit": "multiplier",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 100,
       "x2": 100
      },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 52,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 52,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ]
+    },
+    {
+     "order": 54,
+     "index": 53,
+     "effect": "}x Summon XP multi",
+     "bonus": "Summon XP multi",
+     "unit": "multiplier",
+     "curve": {
+      "kind": "decay",
+      "x1": 100,
+      "x2": 100
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 53,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 53,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Summon XP multi",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 55,
-     "bonus": "Prisma Bonuses",
+     "index": 54,
      "effect": "+{% Prisma Bonuses",
+     "bonus": "Prisma Bonuses",
      "unit": "percent",
-     "maxBonus": 5,
-     "topBonus": 60,
-     "costToMax": 55201,
-     "costToMaxReduced": 33121,
-     "costFormula": "jsround(10 + (5 * L + pow(L, 1.43)))",
      "curve": {
       "kind": "decay",
       "x1": 10,
       "x2": 100
-     }
+     },
+     "cost": "jsround(10 + (5 * L + pow(L, 1.43)))",
+     "costToMax": 55201,
+     "costToMaxReduced": 33121,
+     "maxBonus": 5,
+     "maxBonusOwned": 10,
+     "topBonus": 60.5940594059406,
+     "steps": [
+      {
+       "index": 54,
+       "level": 101,
+       "value": 10.049751243781095,
+       "withCompanion": 20.09950248756219
+      },
+      {
+       "index": 54,
+       "level": 102,
+       "value": 30.2970297029703,
+       "withCompanion": 60.5940594059406
+      }
+     ]
     },
     {
      "order": 56,
-     "bonus": "Spelunking Amber",
+     "index": 55,
      "effect": "}x Spelunking Amber",
+     "bonus": "Spelunking Amber",
      "unit": "multiplier",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 210735,
-     "costToMaxReduced": 126443,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
      "curve": {
       "kind": "decay",
       "x1": 50,
       "x2": 100
      },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 55,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 55,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Spelunking Amber",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 57,
-     "bonus": "Spelunk XP multi",
+     "index": 56,
      "effect": "+{% Spelunk XP multi",
+     "bonus": "Spelunk XP multi",
      "unit": "percent",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 210735,
-     "costToMaxReduced": 126443,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 56,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 56,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ]
     },
     {
      "order": 58,
-     "bonus": "Daily Coral",
+     "index": 57,
      "effect": "+{% Daily Coral",
+     "bonus": "Daily Coral",
      "unit": "percent",
-     "maxBonus": 5,
-     "topBonus": 60,
-     "costToMax": 210735,
-     "costToMaxReduced": 126443,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
      "curve": {
       "kind": "decay",
       "x1": 10,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "maxBonus": 5,
+     "maxBonusOwned": 10,
+     "topBonus": 60.5940594059406,
+     "steps": [
+      {
+       "index": 57,
+       "level": 101,
+       "value": 10.049751243781095,
+       "withCompanion": 20.09950248756219
+      },
+      {
+       "index": 57,
+       "level": 102,
+       "value": 30.2970297029703,
+       "withCompanion": 60.5940594059406
+      }
+     ]
     },
     {
      "order": 59,
-     "bonus": "Palette Luck",
+     "index": 58,
      "effect": "+{% Palette Luck",
+     "bonus": "Palette Luck",
      "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 210735,
-     "costToMaxReduced": 126443,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
      "curve": {
       "kind": "decay",
       "x1": 50,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 58,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 58,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
     },
     {
      "order": 60,
-     "bonus": "Meritocracy Bonus",
+     "index": 59,
      "effect": "+{% Meritocracy Bonus",
+     "bonus": "Meritocracy Bonus",
      "unit": "percent",
-     "maxBonus": 5,
-     "topBonus": 60,
-     "costToMax": 210735,
-     "costToMaxReduced": 126443,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.83)))",
      "curve": {
       "kind": "decay",
       "x1": 10,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.83)))",
+     "costToMax": 210735,
+     "costToMaxReduced": 126443,
+     "maxBonus": 5,
+     "maxBonusOwned": 10,
+     "topBonus": 60.5940594059406,
+     "steps": [
+      {
+       "index": 59,
+       "level": 101,
+       "value": 10.049751243781095,
+       "withCompanion": 20.09950248756219
+      },
+      {
+       "index": 59,
+       "level": 102,
+       "value": 30.2970297029703,
+       "withCompanion": 60.5940594059406
+      }
+     ]
     },
     {
      "order": 61,
-     "bonus": "Class XP multi",
+     "index": 60,
      "effect": "+{% Class XP multi",
+     "bonus": "Class XP multi",
      "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 50,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 60,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 60,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
     },
     {
      "order": 62,
-     "bonus": "Kruk Bubble LVs",
+     "index": 61,
      "effect": "+{% Kruk Bubble LVs",
+     "bonus": "Kruk Bubble LVs",
      "unit": "percent",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 32457,
-     "costToMaxReduced": 19472,
-     "costFormula": "jsround(5 + (3 * L + pow(L, 1.3)))",
      "curve": {
       "kind": "decay",
       "x1": 40,
       "x2": 100
-     }
+     },
+     "cost": "jsround(5 + (3 * L + pow(L, 1.3)))",
+     "costToMax": 32457,
+     "costToMaxReduced": 19472,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 61,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 61,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ]
     },
     {
      "order": 63,
-     "bonus": "Minehead Currency",
+     "index": 62,
      "effect": "}x Minehead Currency",
+     "bonus": "Minehead Currency",
      "unit": "multiplier",
-     "maxBonus": 12.5,
-     "topBonus": 150,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 25,
       "x2": 100
      },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 12.5,
+     "maxBonusOwned": 25,
+     "topBonus": 151.4851485148515,
+     "steps": [
+      {
+       "index": 62,
+       "level": 101,
+       "value": 25.124378109452735,
+       "withCompanion": 50.24875621890547
+      },
+      {
+       "index": 62,
+       "level": 102,
+       "value": 75.74257425742574,
+       "withCompanion": 151.4851485148515
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Minehead Currency",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 64,
-     "bonus": "Research XP",
+     "index": 63,
      "effect": "}x Research XP",
+     "bonus": "Research XP",
      "unit": "multiplier",
-     "maxBonus": 10,
-     "topBonus": 120,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 20,
       "x2": 100
      },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 10,
+     "maxBonusOwned": 20,
+     "topBonus": 121.1881188118812,
+     "steps": [
+      {
+       "index": 63,
+       "level": 101,
+       "value": 20.09950248756219,
+       "withCompanion": 40.19900497512438
+      },
+      {
+       "index": 63,
+       "level": 102,
+       "value": 60.5940594059406,
+       "withCompanion": 121.1881188118812
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Research XP",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 65,
-     "bonus": "Megacrop Chance",
+     "index": 64,
      "effect": "+{% Megacrop Chance",
+     "bonus": "Megacrop Chance",
      "unit": "percent",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 50,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 64,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 64,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
     },
     {
      "order": 66,
-     "bonus": "New Crown Chance",
+     "index": 65,
      "effect": "+{% New Crown Chance",
+     "bonus": "New Crown Chance",
      "unit": "percent",
-     "maxBonus": 7.5,
-     "topBonus": 90,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 15,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 7.5,
+     "maxBonusOwned": 15,
+     "topBonus": 90.89108910891089,
+     "steps": [
+      {
+       "index": 65,
+       "level": 101,
+       "value": 15.074626865671641,
+       "withCompanion": 30.149253731343283
+      },
+      {
+       "index": 65,
+       "level": 102,
+       "value": 45.445544554455445,
+       "withCompanion": 90.89108910891089
+      }
+     ]
     },
     {
      "order": 67,
-     "bonus": "Artifact Find",
+     "index": 66,
      "effect": "+{% Artifact Find",
+     "bonus": "Artifact Find",
      "unit": "percent",
-     "maxBonus": 30,
-     "topBonus": 360,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 60,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 30,
+     "maxBonusOwned": 60,
+     "topBonus": 363.56435643564356,
+     "steps": [
+      {
+       "index": 66,
+       "level": 101,
+       "value": 60.298507462686565,
+       "withCompanion": 120.59701492537313
+      },
+      {
+       "index": 66,
+       "level": 102,
+       "value": 181.78217821782178,
+       "withCompanion": 363.56435643564356
+      }
+     ]
     },
     {
      "order": 68,
-     "bonus": "Sushi Bucks",
+     "index": 67,
      "effect": "}x Sushi Bucks",
+     "bonus": "Sushi Bucks",
      "unit": "multiplier",
-     "maxBonus": 12.5,
-     "topBonus": 150,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 25,
       "x2": 100
      },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 12.5,
+     "maxBonusOwned": 25,
+     "topBonus": 151.4851485148515,
+     "steps": [
+      {
+       "index": 67,
+       "level": 101,
+       "value": 25.124378109452735,
+       "withCompanion": 50.24875621890547
+      },
+      {
+       "index": 67,
+       "level": 102,
+       "value": 75.74257425742574,
+       "withCompanion": 151.4851485148515
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Sushi Bucks",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 69,
-     "bonus": "Fountain Speed",
+     "index": 68,
      "effect": "}x Fountain Speed",
+     "bonus": "Fountain Speed",
      "unit": "multiplier",
-     "maxBonus": 15,
-     "topBonus": 180,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 30,
       "x2": 100
      },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 15,
+     "maxBonusOwned": 30,
+     "topBonus": 181.78217821782178,
+     "steps": [
+      {
+       "index": 68,
+       "level": 101,
+       "value": 30.149253731343283,
+       "withCompanion": 60.298507462686565
+      },
+      {
+       "index": 68,
+       "level": 102,
+       "value": 90.89108910891089,
+       "withCompanion": 181.78217821782178
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Fountain Speed",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 70,
-     "bonus": "Cook Mastery EXP",
+     "index": 69,
      "effect": "+{% Cook Mastery EXP",
+     "bonus": "Cook Mastery EXP",
      "unit": "percent",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 139478,
-     "costToMaxReduced": 83683,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.69)))",
      "curve": {
       "kind": "decay",
       "x1": 100,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.69)))",
+     "costToMax": 139478,
+     "costToMaxReduced": 83683,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 69,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 69,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ]
     },
     {
      "order": 71,
-     "bonus": "Kingdom Resources",
+     "index": 70,
      "effect": "+{% Kingdom Resources",
+     "bonus": "Kingdom Resources",
      "unit": "percent",
-     "maxBonus": 3,
-     "topBonus": 36,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
       "x1": 6,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 3,
+     "maxBonusOwned": 6,
+     "topBonus": 36.35643564356435,
+     "steps": [
+      {
+       "index": 70,
+       "level": 101,
+       "value": 6.029850746268656,
+       "withCompanion": 12.059701492537313
+      },
+      {
+       "index": 70,
+       "level": 102,
+       "value": 18.178217821782177,
+       "withCompanion": 36.35643564356435
+      }
+     ]
     },
     {
      "order": 72,
-     "bonus": "Marble Drop Rate",
+     "index": 71,
      "effect": "+{% Marble Drop Rate",
+     "bonus": "Marble Drop Rate",
      "unit": "percent",
-     "maxBonus": 1.5,
-     "topBonus": 18,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
       "x1": 3,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 1.5,
+     "maxBonusOwned": 3,
+     "topBonus": 18.178217821782177,
+     "steps": [
+      {
+       "index": 71,
+       "level": 101,
+       "value": 3.014925373134328,
+       "withCompanion": 6.029850746268656
+      },
+      {
+       "index": 71,
+       "level": 102,
+       "value": 9.089108910891088,
+       "withCompanion": 18.178217821782177
+      }
+     ]
     },
     {
      "order": 73,
-     "bonus": "Jelly Bloodcells",
+     "index": 72,
      "effect": "}x Jelly Bloodcells",
+     "bonus": "Jelly Bloodcells",
      "unit": "multiplier",
-     "maxBonus": 2.5,
-     "topBonus": 30,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
-      "x1": 5,
+      "x1": 25,
       "x2": 100
      },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 12.5,
+     "maxBonusOwned": 25,
+     "topBonus": 151.4851485148515,
+     "steps": [
+      {
+       "index": 72,
+       "level": 101,
+       "value": 25.124378109452735,
+       "withCompanion": 50.24875621890547
+      },
+      {
+       "index": 72,
+       "level": 102,
+       "value": 75.74257425742574,
+       "withCompanion": 151.4851485148515
+      }
+     ],
      "history": [
       {
-       "through": 73,
        "effect": "+{% Jelly Bloodcells",
-       "unit": "percent"
+       "unit": "percent",
+       "build": "1.23",
+       "through": 73
       }
      ]
     },
     {
      "order": 74,
-     "bonus": "hourly Lumi Gain",
+     "index": 73,
      "effect": "}x hourly Lumi Gain",
+     "bonus": "hourly Lumi Gain",
      "unit": "multiplier",
-     "maxBonus": 20,
-     "topBonus": 240,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
       "x1": 40,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 20,
+     "maxBonusOwned": 40,
+     "topBonus": 242.3762376237624,
+     "steps": [
+      {
+       "index": 73,
+       "level": 101,
+       "value": 40.19900497512438,
+       "withCompanion": 80.39800995024876
+      },
+      {
+       "index": 73,
+       "level": 102,
+       "value": 121.1881188118812,
+       "withCompanion": 242.3762376237624
+      }
+     ]
     },
     {
      "order": 75,
-     "bonus": "Mining EXP Gain",
+     "index": 74,
      "effect": "}x Mining EXP Gain",
+     "bonus": "Mining EXP Gain",
      "unit": "multiplier",
-     "maxBonus": 25,
-     "topBonus": 300,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
       "x1": 50,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 25,
+     "maxBonusOwned": 50,
+     "topBonus": 302.970297029703,
+     "steps": [
+      {
+       "index": 74,
+       "level": 101,
+       "value": 50.24875621890547,
+       "withCompanion": 100.49751243781094
+      },
+      {
+       "index": 74,
+       "level": 102,
+       "value": 151.4851485148515,
+       "withCompanion": 302.970297029703
+      }
+     ]
     },
     {
      "order": 76,
-     "bonus": "Mining Efficiency",
+     "index": 75,
      "effect": "}x Mining Efficiency",
+     "bonus": "Mining Efficiency",
      "unit": "multiplier",
-     "maxBonus": 50,
-     "topBonus": 600,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
       "x1": 100,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 50,
+     "maxBonusOwned": 100,
+     "topBonus": 605.940594059406,
+     "steps": [
+      {
+       "index": 75,
+       "level": 101,
+       "value": 100.49751243781094,
+       "withCompanion": 200.99502487562188
+      },
+      {
+       "index": 75,
+       "level": 102,
+       "value": 302.970297029703,
+       "withCompanion": 605.940594059406
+      }
+     ]
     },
     {
      "order": 77,
-     "bonus": "Ore Muncher EXP",
+     "index": 76,
      "effect": "}x Ore Muncher EXP",
+     "bonus": "Ore Muncher EXP",
      "unit": "multiplier",
-     "maxBonus": 12.5,
-     "topBonus": 150,
-     "costToMax": 284977,
-     "costToMaxReduced": 170991,
-     "costFormula": "jsround(20 + (10 * L + pow(L, 1.92)))",
      "curve": {
       "kind": "decay",
       "x1": 25,
       "x2": 100
-     }
+     },
+     "cost": "jsround(20 + (10 * L + pow(L, 1.92)))",
+     "costToMax": 284977,
+     "costToMaxReduced": 170991,
+     "maxBonus": 12.5,
+     "maxBonusOwned": 25,
+     "topBonus": 151.4851485148515,
+     "steps": [
+      {
+       "index": 76,
+       "level": 101,
+       "value": 25.124378109452735,
+       "withCompanion": 50.24875621890547
+      },
+      {
+       "index": 76,
+       "level": 102,
+       "value": 75.74257425742574,
+       "withCompanion": 151.4851485148515
+      }
+     ]
     }
    ],
    "constant": {
@@ -1327,15 +2587,18 @@
    },
    "fields": [
     "bonus",
-    "costFormula",
+    "cost",
     "costToMax",
     "costToMaxReduced",
     "curve",
     "effect",
     "history",
+    "index",
     "maxBonus",
+    "maxBonusOwned",
     "maxLevel",
     "order",
+    "steps",
     "topBonus",
     "topLevel",
     "unit"
@@ -1346,67 +2609,107 @@
    "rows": [
     {
      "tier": 0,
-     "name": "White",
      "rewards": [
       {
-       "id": "a0",
-       "picture": 1,
-       "amount": "1",
+       "tier": 0,
+       "reward": "a0",
        "chance": 0.25,
-       "portal": "d0"
+       "amount": "1",
+       "panelChance": 25,
+       "grant": {
+        "id": "a0",
+        "portal": "d0"
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a7",
-       "picture": 8,
-       "amount": "3",
+       "tier": 0,
+       "reward": "a7",
        "chance": 0.333,
-       "slots": [
-        75
-       ]
+       "amount": "3",
+       "panelChance": 33.3,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a8",
-       "picture": 9,
-       "amount": "50xLV",
+       "tier": 0,
+       "reward": "a8",
        "chance": 0.417,
-       "money": true
+       "amount": "50xLV",
+       "panelChance": 41.7,
+       "grant": {
+        "id": "a8",
+        "money": true
+       },
+       "panelAgrees": true
       }
-     ]
+     ],
+     "name": "White"
     },
     {
      "tier": 1,
-     "name": "Copper",
      "rewards": [
       {
-       "id": "a1",
-       "picture": 2,
-       "amount": "1",
+       "tier": 1,
+       "reward": "a1",
        "chance": 0.3,
-       "portal": "d1"
+       "amount": "1",
+       "panelChance": 30,
+       "grant": {
+        "id": "a1",
+        "portal": "d1"
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a7",
-       "picture": 8,
-       "amount": "6",
+       "tier": 1,
+       "reward": "a7",
        "chance": 0.4,
-       "slots": [
-        75
-       ]
+       "amount": "6",
+       "panelChance": 40,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a9",
-       "picture": 10,
-       "amount": "1",
+       "tier": 1,
+       "reward": "a9",
        "chance": 0.122,
-       "currencies": [
-        "ObolFragments"
-       ]
+       "amount": "1",
+       "panelChance": 12.2,
+       "grant": {
+        "id": "a9",
+        "currencies": [
+         "ObolFragments"
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a10",
-       "picture": 11,
-       "amount": "1",
+       "tier": 1,
+       "reward": "a10",
        "chance": 0.014,
+       "amount": "1",
+       "panelChance": 1.4,
+       "grant": {
+        "id": "a10",
+        "items": [
+         {
+          "item": "Timecandy1",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "1 HR Time Candy",
@@ -1416,10 +2719,21 @@
        ]
       },
       {
-       "id": "a15",
-       "picture": 16,
-       "amount": "1",
+       "tier": 1,
+       "reward": "a15",
        "chance": 0.044,
+       "amount": "1",
+       "panelChance": 4.4,
+       "grant": {
+        "id": "a15",
+        "items": [
+         {
+          "item": "Gfoodcoupon",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Gold Food Coupon",
@@ -1429,48 +2743,79 @@
        ]
       },
       {
-       "id": "a16",
-       "picture": 17,
-       "amount": "1",
+       "tier": 1,
+       "reward": "a16",
        "chance": 0.12,
-       "gems": true
+       "amount": "1",
+       "panelChance": 12,
+       "grant": {
+        "id": "a16",
+        "gems": true
+       },
+       "panelAgrees": true
       }
-     ]
+     ],
+     "name": "Copper"
     },
     {
      "tier": 2,
-     "name": "Silver",
      "rewards": [
       {
-       "id": "a2",
-       "picture": 3,
-       "amount": "1",
+       "tier": 2,
+       "reward": "a2",
        "chance": 0.31,
-       "portal": "d2"
-      },
-      {
-       "id": "a7",
-       "picture": 8,
-       "amount": "12",
-       "chance": 0.2,
-       "slots": [
-        75
-       ]
-      },
-      {
-       "id": "a9",
-       "picture": 10,
-       "amount": "3",
-       "chance": 0.04,
-       "currencies": [
-        "ObolFragments"
-       ]
-      },
-      {
-       "id": "a11",
-       "picture": 12,
        "amount": "1",
+       "panelChance": 31,
+       "grant": {
+        "id": "a2",
+        "portal": "d2"
+       },
+       "panelAgrees": true
+      },
+      {
+       "tier": 2,
+       "reward": "a7",
+       "chance": 0.2,
+       "amount": "12",
+       "panelChance": 20,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
+      },
+      {
+       "tier": 2,
+       "reward": "a9",
+       "chance": 0.04,
+       "amount": "3",
+       "panelChance": 4,
+       "grant": {
+        "id": "a9",
+        "currencies": [
+         "ObolFragments"
+        ]
+       },
+       "panelAgrees": true
+      },
+      {
+       "tier": 2,
+       "reward": "a11",
        "chance": 0.01,
+       "amount": "1",
+       "panelChance": 1,
+       "grant": {
+        "id": "a11",
+        "items": [
+         {
+          "item": "Timecandy2",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "2 HR Time Candy",
@@ -1480,10 +2825,21 @@
        ]
       },
       {
-       "id": "a17",
-       "picture": 18,
-       "amount": "1",
+       "tier": 2,
+       "reward": "a17",
        "chance": 0.04,
+       "amount": "1",
+       "panelChance": 4,
+       "grant": {
+        "id": "a17",
+        "items": [
+         {
+          "item": "ItemsCoupon1",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Resource Coupon",
@@ -1493,55 +2849,91 @@
        ]
       },
       {
-       "id": "a16",
-       "picture": 17,
-       "amount": "4",
+       "tier": 2,
+       "reward": "a16",
        "chance": 0.165,
-       "gems": true
+       "amount": "4",
+       "panelChance": 16.5,
+       "grant": {
+        "id": "a16",
+        "gems": true
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a4",
-       "picture": 5,
-       "amount": "1",
+       "tier": 2,
+       "reward": "a4",
        "chance": 0.08,
-       "placed": "PachiDice"
+       "amount": "1",
+       "panelChance": 8,
+       "grant": {
+        "id": "a4",
+        "placed": "PachiDice"
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a5",
-       "picture": 6,
-       "amount": "8",
+       "tier": 2,
+       "reward": "a5",
        "chance": 0.155,
-       "slots": [
-        74
-       ]
+       "amount": "8",
+       "panelChance": 15.5,
+       "grant": {
+        "id": "a5",
+        "slots": [
+         74
+        ]
+       },
+       "panelAgrees": true
       }
-     ]
+     ],
+     "name": "Silver"
     },
     {
      "tier": 3,
-     "name": "Gold",
      "rewards": [
       {
-       "id": "a3",
-       "picture": 4,
-       "amount": "1",
+       "tier": 3,
+       "reward": "a3",
        "chance": 0.33,
-       "portal": "d3"
-      },
-      {
-       "id": "a7",
-       "picture": 8,
-       "amount": "75",
-       "chance": 0.18,
-       "slots": [
-        75
-       ]
-      },
-      {
-       "id": "a12",
-       "picture": 13,
        "amount": "1",
+       "panelChance": 33,
+       "grant": {
+        "id": "a3",
+        "portal": "d3"
+       },
+       "panelAgrees": true
+      },
+      {
+       "tier": 3,
+       "reward": "a7",
+       "chance": 0.18,
+       "amount": "75",
+       "panelChance": 18,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
+      },
+      {
+       "tier": 3,
+       "reward": "a12",
        "chance": 0.01,
+       "amount": "1",
+       "panelChance": 1,
+       "grant": {
+        "id": "a12",
+        "items": [
+         {
+          "item": "Timecandy3",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "4 HR Time Candy",
@@ -1551,10 +2943,21 @@
        ]
       },
       {
-       "id": "a20",
-       "picture": 21,
-       "amount": "1",
+       "tier": 3,
+       "reward": "a20",
        "chance": 0.033,
+       "amount": "1",
+       "panelChance": 3.3,
+       "grant": {
+        "id": "a20",
+        "items": [
+         {
+          "item": "ExpBalloon2",
+          "qty": 2
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Medium Experience Balloon",
@@ -1564,10 +2967,32 @@
        ]
       },
       {
-       "id": "a19",
-       "picture": 20,
-       "amount": "1",
+       "tier": 3,
+       "reward": "a19",
        "chance": 0.0009,
+       "amount": "1",
+       "panelChance": 0.1,
+       "grant": {
+        "id": "a19",
+        "items": [
+         {
+          "item": "StampC4",
+          "qty": 1,
+          "chance": 0.08
+         },
+         {
+          "item": "StampC5",
+          "qty": 1,
+          "chance": 0.2
+         },
+         {
+          "item": "StampC8",
+          "qty": 1
+         }
+        ],
+        "upper": 0.5539
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Arcade Ball Stamp",
@@ -1587,48 +3012,79 @@
        ]
       },
       {
-       "id": "a16",
-       "picture": 17,
-       "amount": "16",
+       "tier": 3,
+       "reward": "a16",
        "chance": 0.1661,
-       "gems": true
+       "amount": "16",
+       "panelChance": 16.6,
+       "grant": {
+        "id": "a16",
+        "gems": true
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a4",
-       "picture": 5,
-       "amount": "1",
+       "tier": 3,
+       "reward": "a4",
        "chance": 0.12,
-       "placed": "PachiDice"
+       "amount": "1",
+       "panelChance": 12,
+       "grant": {
+        "id": "a4",
+        "placed": "PachiDice"
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a5",
-       "picture": 6,
-       "amount": "20",
+       "tier": 3,
+       "reward": "a5",
        "chance": 0.16,
-       "slots": [
-        74
-       ]
+       "amount": "20",
+       "panelChance": 16,
+       "grant": {
+        "id": "a5",
+        "slots": [
+         74
+        ]
+       },
+       "panelAgrees": true
       }
-     ]
+     ],
+     "name": "Gold"
     },
     {
      "tier": 4,
-     "name": "Dementia",
      "rewards": [
       {
-       "id": "a7",
-       "picture": 8,
-       "amount": "200",
+       "tier": 4,
+       "reward": "a7",
        "chance": 0.25,
-       "slots": [
-        75
-       ]
+       "amount": "200",
+       "panelChance": 25,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a18",
-       "picture": 19,
-       "amount": "1",
+       "tier": 4,
+       "reward": "a18",
        "chance": 0.06,
+       "amount": "1",
+       "panelChance": 6,
+       "grant": {
+        "id": "a18",
+        "items": [
+         {
+          "item": "ItemsCoupon2",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Really Really Resource Coupon",
@@ -1638,10 +3094,21 @@
        ]
       },
       {
-       "id": "a13",
-       "picture": 14,
-       "amount": "1",
+       "tier": 4,
+       "reward": "a13",
        "chance": 0.02,
+       "amount": "1",
+       "panelChance": 2,
+       "grant": {
+        "id": "a13",
+        "items": [
+         {
+          "item": "Timecandy4",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "12 HR Time Candy",
@@ -1651,10 +3118,37 @@
        ]
       },
       {
-       "id": "a21",
-       "picture": 22,
-       "amount": "1",
+       "tier": 4,
+       "reward": "a21",
        "chance": 0.08,
+       "amount": "1",
+       "panelChance": 8,
+       "grant": {
+        "id": "a21",
+        "items": [
+         {
+          "item": "StonePremSTR",
+          "qty": 1,
+          "below": 0.35
+         },
+         {
+          "item": "StonePremWIS",
+          "qty": 1,
+          "below": 0.37
+         },
+         {
+          "item": "StonePremAGI",
+          "qty": 1,
+          "below": 0.39
+         },
+         {
+          "item": "StonePremLUK",
+          "qty": 1
+         }
+        ],
+        "upper": 0.41
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Premium STR Stone",
@@ -1679,10 +3173,21 @@
        ]
       },
       {
-       "id": "a23",
-       "picture": 24,
-       "amount": "1",
+       "tier": 4,
+       "reward": "a23",
        "chance": 0.05,
+       "amount": "1",
+       "panelChance": 5,
+       "grant": {
+        "id": "a23",
+        "items": [
+         {
+          "item": "GemP9",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Quality Obol Stack",
@@ -1692,63 +3197,101 @@
        ]
       },
       {
-       "id": "a16",
-       "picture": 17,
-       "amount": "50",
+       "tier": 4,
+       "reward": "a16",
        "chance": 0.18,
-       "gems": true
+       "amount": "50",
+       "panelChance": 18,
+       "grant": {
+        "id": "a16",
+        "gems": true
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a27",
-       "picture": 28,
-       "amount": null,
+       "tier": 4,
+       "reward": "a27",
        "chance": 0.01,
+       "grant": {
+        "id": "a27",
+        "items": [
+         {
+          "item": "BallJoePickle",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": false,
        "items": [
         {
          "item": "BallJoePickle",
          "count": 1,
          "share": 1
         }
-       ],
-       "panelNote": "The game's bucket panel does not list this reward; its code draws it at 1%."
-      },
-      {
-       "id": "a4",
-       "picture": 5,
-       "amount": "1",
-       "chance": 0.17,
-       "placed": "PachiDice",
-       "panelNote": "The game's bucket panel shows 18%; its code draws it at 17%."
-      },
-      {
-       "id": "a5",
-       "picture": 6,
-       "amount": "40",
-       "chance": 0.18,
-       "slots": [
-        74
        ]
+      },
+      {
+       "tier": 4,
+       "reward": "a4",
+       "chance": 0.17,
+       "amount": "1",
+       "panelChance": 18,
+       "grant": {
+        "id": "a4",
+        "placed": "PachiDice"
+       },
+       "panelAgrees": false
+      },
+      {
+       "tier": 4,
+       "reward": "a5",
+       "chance": 0.18,
+       "amount": "40",
+       "panelChance": 18,
+       "grant": {
+        "id": "a5",
+        "slots": [
+         74
+        ]
+       },
+       "panelAgrees": true
       }
-     ]
+     ],
+     "name": "Dementia"
     },
     {
      "tier": 5,
-     "name": "Dreadlo",
      "rewards": [
       {
-       "id": "a7",
-       "picture": 8,
-       "amount": "500",
+       "tier": 5,
+       "reward": "a7",
        "chance": 0.2,
-       "slots": [
-        75
-       ]
+       "amount": "500",
+       "panelChance": 20,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a14",
-       "picture": 15,
-       "amount": "1",
+       "tier": 5,
+       "reward": "a14",
        "chance": 0.07,
+       "amount": "1",
+       "panelChance": 7,
+       "grant": {
+        "id": "a14",
+        "items": [
+         {
+          "item": "Timecandy6",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "72 HR Time Candy",
@@ -1758,26 +3301,47 @@
        ]
       },
       {
-       "id": "a16",
-       "picture": 17,
-       "amount": "250",
+       "tier": 5,
+       "reward": "a16",
        "chance": 0.17,
-       "gems": true
+       "amount": "250",
+       "panelChance": 17,
+       "grant": {
+        "id": "a16",
+        "gems": true
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a5",
-       "picture": 6,
-       "amount": "100",
+       "tier": 5,
+       "reward": "a5",
        "chance": 0.35,
-       "slots": [
-        74
-       ]
+       "amount": "100",
+       "panelChance": 35,
+       "grant": {
+        "id": "a5",
+        "slots": [
+         74
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a24",
-       "picture": 25,
-       "amount": "1",
+       "tier": 5,
+       "reward": "a24",
        "chance": 0.08,
+       "amount": "1",
+       "panelChance": 8,
+       "grant": {
+        "id": "a24",
+        "items": [
+         {
+          "item": "GemP10",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Marvelous Obol Stack",
@@ -1787,10 +3351,21 @@
        ]
       },
       {
-       "id": "a22",
-       "picture": 23,
-       "amount": "1",
+       "tier": 5,
+       "reward": "a22",
        "chance": 0.02,
+       "amount": "1",
+       "panelChance": 2,
+       "grant": {
+        "id": "a22",
+        "items": [
+         {
+          "item": "EquipmentHats65",
+          "qty": 1
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "The Red Boaty",
@@ -1800,10 +3375,21 @@
        ]
       },
       {
-       "id": "a25",
-       "picture": 26,
-       "amount": "3",
+       "tier": 5,
+       "reward": "a25",
        "chance": 0.08,
+       "amount": "3",
+       "panelChance": 8,
+       "grant": {
+        "id": "a25",
+        "items": [
+         {
+          "item": "ExpBalloon3",
+          "qty": 3
+         }
+        ]
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Large Experience Balloon",
@@ -1813,10 +3399,27 @@
        ]
       },
       {
-       "id": "a26",
-       "picture": 27,
-       "amount": "1",
+       "tier": 5,
+       "reward": "a26",
        "chance": 0.03,
+       "amount": "1",
+       "panelChance": 3,
+       "grant": {
+        "id": "a26",
+        "items": [
+         {
+          "item": "CardPack2",
+          "qty": 1,
+          "below": 0.99
+         },
+         {
+          "item": "CardPack3",
+          "qty": 1
+         }
+        ],
+        "upper": 1
+       },
+       "panelAgrees": true,
        "items": [
         {
          "item": "Ancient Card Pack",
@@ -1830,38 +3433,54 @@
         }
        ]
       }
-     ]
+     ],
+     "name": "Dreadlo"
     },
     {
      "tier": 6,
-     "name": "Godshard (Jackpot)",
      "rewards": [
       {
-       "id": "a16",
-       "picture": 17,
+       "tier": 6,
+       "reward": "a16",
+       "chance": 1,
        "amount": "2000",
-       "chance": 1,
-       "gems": true
+       "panelChance": 100,
+       "grant": {
+        "id": "a16",
+        "gems": true
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a7",
-       "picture": 8,
+       "tier": 6,
+       "reward": "a7",
+       "chance": 1,
        "amount": "3000",
-       "chance": 1,
-       "slots": [
-        75
-       ]
+       "panelChance": 100,
+       "grant": {
+        "id": "a7",
+        "slots": [
+         75
+        ]
+       },
+       "panelAgrees": true
       },
       {
-       "id": "a5",
-       "picture": 6,
-       "amount": "250",
+       "tier": 6,
+       "reward": "a5",
        "chance": 1,
-       "slots": [
-        74
-       ]
+       "amount": "250",
+       "panelChance": 100,
+       "grant": {
+        "id": "a5",
+        "slots": [
+         74
+        ]
+       },
+       "panelAgrees": true
       }
-     ]
+     ],
+     "name": "Godshard (Jackpot)"
     }
    ],
    "fields": [
@@ -1875,27 +3494,22 @@
    "rows": [
     {
      "id": "a7",
-     "picture": 8,
      "perLaunch": 0.4694025591358014
     },
     {
      "id": "a8",
-     "picture": 9,
      "perLaunch": 0.36571266018097776
     },
     {
      "id": "a16",
-     "picture": 17,
      "perLaunch": 0.06429862729821377
     },
     {
      "id": "a9",
-     "picture": 10,
      "perLaunch": 0.05102168155289063
     },
     {
      "id": "a15",
-     "picture": 16,
      "perLaunch": 0.017238992270302206,
      "items": [
       {
@@ -1906,17 +3520,14 @@
     },
     {
      "id": "a5",
-     "picture": 6,
      "perLaunch": 0.016490473394504292
     },
     {
      "id": "a4",
-     "picture": 5,
      "perLaunch": 0.00936537815425387
     },
     {
      "id": "a10",
-     "picture": 11,
      "perLaunch": 0.005485133904187066,
      "items": [
       {
@@ -1927,7 +3538,6 @@
     },
     {
      "id": "a17",
-     "picture": 18,
      "perLaunch": 0.0032226575306890577,
      "items": [
       {
@@ -1938,7 +3548,6 @@
     },
     {
      "id": "a11",
-     "picture": 12,
      "perLaunch": 0.0008056643826722644,
      "items": [
       {
@@ -1949,7 +3558,6 @@
     },
     {
      "id": "a20",
-     "picture": 21,
      "perLaunch": 0.0006381200410049906,
      "items": [
       {
@@ -1960,7 +3568,6 @@
     },
     {
      "id": "a21",
-     "picture": 22,
      "perLaunch": 0.0002821772141789817,
      "items": [
       {
@@ -1983,7 +3590,6 @@
     },
     {
      "id": "a18",
-     "picture": 19,
      "perLaunch": 0.0002116329106342362,
      "items": [
       {
@@ -1994,7 +3600,6 @@
     },
     {
      "id": "a12",
-     "picture": 13,
      "perLaunch": 0.0001933697093954517,
      "items": [
       {
@@ -2005,7 +3610,6 @@
     },
     {
      "id": "a23",
-     "picture": 24,
      "perLaunch": 0.0001763607588618635,
      "items": [
       {
@@ -2016,7 +3620,6 @@
     },
     {
      "id": "a13",
-     "picture": 14,
      "perLaunch": 7.05443035447454e-05,
      "items": [
       {
@@ -2027,7 +3630,6 @@
     },
     {
      "id": "a24",
-     "picture": 25,
      "perLaunch": 5.817754051315086e-05,
      "items": [
       {
@@ -2038,7 +3640,6 @@
     },
     {
      "id": "a25",
-     "picture": 26,
      "perLaunch": 5.817754051315086e-05,
      "items": [
       {
@@ -2049,7 +3650,6 @@
     },
     {
      "id": "a14",
-     "picture": 15,
      "perLaunch": 5.090534794900701e-05,
      "items": [
       {
@@ -2060,7 +3660,6 @@
     },
     {
      "id": "a27",
-     "picture": 28,
      "perLaunch": 3.52721517723727e-05,
      "items": [
       {
@@ -2071,7 +3670,6 @@
     },
     {
      "id": "a26",
-     "picture": 27,
      "perLaunch": 2.1816577692431593e-05,
      "items": [
       {
@@ -2086,7 +3684,6 @@
     },
     {
      "id": "a19",
-     "picture": 20,
      "perLaunch": 1.7403273845590653e-05,
      "items": [
       {
@@ -2105,7 +3702,6 @@
     },
     {
      "id": "a22",
-     "picture": 23,
      "perLaunch": 1.4544385128287715e-05,
      "items": [
       {
@@ -2118,8 +3714,7 @@
    "fields": [
     "id",
     "items",
-    "perLaunch",
-    "picture"
+    "perLaunch"
    ]
   },
   "beyond": {
@@ -2127,26 +3722,28 @@
    "rows": [
     {
      "level": 101,
+     "value": 202,
+     "withCompanion": 404,
      "price": 5,
-     "currency": {
-      "name": "Cosmic Ball"
-     },
-     "multiplier": 2
+     "counter": 324,
+     "currency": "Cosmic Ball"
     },
     {
      "level": 102,
+     "value": 612,
+     "withCompanion": 1224,
      "price": 2,
-     "currency": {
-      "item": "ArcBallOmega"
-     },
-     "multiplier": 6
+     "counter": 625,
+     "currency": "Omega Arcade Ball"
     }
    ],
    "fields": [
+    "counter",
     "currency",
     "level",
-    "multiplier",
-    "price"
+    "price",
+    "value",
+    "withCompanion"
    ]
   }
  }

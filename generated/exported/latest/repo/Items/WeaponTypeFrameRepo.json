@@ -1,0 +1,8 @@
+{
+  "FILLER?": {"weaponType": "FILLER?", "offset": 0},
+  "FISTICUFF": {"weaponType": "FISTICUFF", "offset": 0},
+  "SPEAR": {"weaponType": "SPEAR", "offset": 13},
+  "BOW": {"weaponType": "BOW", "offset": 30},
+  "WAND": {"weaponType": "WAND", "offset": 45},
+  "CLASS4": {"weaponType": "CLASS4", "offset": 59}
+}

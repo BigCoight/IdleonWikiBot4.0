@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "General",
  "system": "Skills",
@@ -13,7 +13,7 @@
      "name": "Skilling Node",
      "changed": [
       {
-       "name": "Toilet Tree",
+       "name": "Potty Rolls",
        "key": "ToiletTree",
        "picture": "Toilet Tree.png",
        "fields": [
@@ -27,12 +27,17 @@
      ],
      "new": [
       {
-       "name": "Sparkie",
+       "name": "Sparkie Ore",
        "key": "Ore1",
+       "picture": "Sparkie Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Sparkie"
         },
         {
          "label": "Defence",
@@ -61,12 +66,17 @@
        ]
       },
       {
-       "name": "Flintil",
+       "name": "Flintil Ore",
        "key": "Ore2",
+       "picture": "Flintil Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Flintil"
         },
         {
          "label": "Defence",
@@ -86,7 +96,7 @@
         },
         {
          "label": "More items",
-         "after": "1) 320000000000000 · 2) -- · 3) --"
+         "after": "1) 320000000000000 · 2) 1620000000000000 · 3) 5119999999999999"
         },
         {
          "label": "Areas",
@@ -95,12 +105,17 @@
        ]
       },
       {
-       "name": "Lunarite",
+       "name": "Lunarite Ore",
        "key": "Ore3",
+       "picture": "Lunarite Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Lunarite"
         },
         {
          "label": "Defence",
@@ -115,8 +130,12 @@
          "after": "{{Numdisplay|150000000000000}}"
         },
         {
+         "label": "Every hit",
+         "after": "{{Numdisplay|5994569062499999}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 9.599999999999998x10^16 · 2) 4.8599999999999994x10^17 · 3) 1.5359999999999997x10^18"
         },
         {
          "label": "Areas",
@@ -125,12 +144,17 @@
        ]
       },
       {
-       "name": "Celestium",
+       "name": "Celestium Ore",
        "key": "Ore4",
+       "picture": "Celestium Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Celestium"
         },
         {
          "label": "Defence",
@@ -141,8 +165,16 @@
          "after": "{{Numdisplay|500000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|2500000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|99909484374999980}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 1.5999999999999997x10^18 · 2) 8.099999999999998x10^18 · 3) 2.5599999999999996x10^19"
         },
         {
          "label": "Areas",
@@ -151,12 +183,17 @@
        ]
       },
       {
-       "name": "Faberge",
+       "name": "Faberge Ore",
        "key": "Ore5",
+       "picture": "Faberge Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Faberge"
         },
         {
          "label": "Defence",
@@ -167,8 +204,16 @@
          "after": "{{Numdisplay|4000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|750000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|29972845312499995000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 4.799999999999999x10^20 · 2) 2.4299999999999995x10^21 · 3) 7.679999999999998x10^21"
         },
         {
          "label": "Areas",
@@ -177,12 +222,17 @@
        ]
       },
       {
-       "name": "Vampirium",
+       "name": "Vampirium Ore",
        "key": "Ore6",
+       "picture": "Vampirium Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Vampirium"
         },
         {
          "label": "Defence",
@@ -193,8 +243,16 @@
          "after": "{{Numdisplay|30000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|125000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|4995474218749999000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 7.999999999999997x10^25 · 2) 4.0499999999999986x10^26 · 3) 1.2799999999999996x10^27"
         },
         {
          "label": "Areas",
@@ -203,12 +261,17 @@
        ]
       },
       {
-       "name": "Glausse",
+       "name": "Glausse Ore",
        "key": "Ore7",
+       "picture": "Glausse Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Glausse"
         },
         {
          "label": "Defence",
@@ -219,8 +282,16 @@
          "after": "{{Numdisplay|250000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|6250000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|249773710937499920000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 3.999999999999999x10^30 · 2) 2.0249999999999993x10^31 · 3) 6.399999999999998x10^31"
         },
         {
          "label": "Areas",
@@ -229,12 +300,17 @@
        ]
       },
       {
-       "name": "Evermere",
+       "name": "Evermere Ore",
        "key": "Ore8",
+       "picture": "Evermere Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Evermere"
         },
         {
          "label": "Defence",
@@ -245,8 +321,16 @@
          "after": "{{Numdisplay|1000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|18750000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|749321132812499900000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 1.1999999999999997x10^34 · 2) 6.074999999999999x10^34 · 3) 1.9199999999999995x10^35"
         },
         {
          "label": "Areas",
@@ -255,12 +339,17 @@
        ]
       },
       {
-       "name": "Molt",
+       "name": "Molt Ore",
        "key": "Ore9",
+       "picture": "Molt Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Molt"
         },
         {
          "label": "Defence",
@@ -271,8 +360,16 @@
          "after": "{{Numdisplay|5000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|25000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|999094843749999700000000000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 1.5999999999999997x10^40 · 2) 8.099999999999998x10^40 · 3) 2.5599999999999995x10^41"
         },
         {
          "label": "Areas",
@@ -281,12 +378,17 @@
        ]
       },
       {
-       "name": "Bauble",
+       "name": "Bauble Ore",
        "key": "Ore10",
+       "picture": "Bauble Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Bauble"
         },
         {
          "label": "Defence",
@@ -297,8 +399,16 @@
          "after": "{{Numdisplay|60000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|225000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|8991853593749999000000000000000000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 1.4399999999999997x10^47 · 2) 7.289999999999998x10^47 · 3) 2.3039999999999996x10^48"
         },
         {
          "label": "Areas",
@@ -307,12 +417,17 @@
        ]
       },
       {
-       "name": "Gemerald",
+       "name": "Gemerald Ore",
        "key": "Ore11",
+       "picture": "Gemerald Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Gemerald"
         },
         {
          "label": "Defence",
@@ -323,8 +438,16 @@
          "after": "{{Numdisplay|500000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|500000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19981896874999996000000000000000000000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 3.1999999999999994x10^50 · 2) 1.6199999999999997x10^51 · 3) 5.119999999999999x10^51"
         },
         {
          "label": "Areas",
@@ -333,12 +456,17 @@
        ]
       },
       {
-       "name": "Topazium",
+       "name": "Topazium Ore",
        "key": "Ore12",
+       "picture": "Topazium Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Topazium"
         },
         {
          "label": "Defence",
@@ -349,8 +477,16 @@
          "after": "{{Numdisplay|1250000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|1000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|39963793750000000000000000000000000000000000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 6.399999999999999x10^56 · 2) 3.24x10^57 · 3) 1.0239999999999999x10^58"
         },
         {
          "label": "Areas",
@@ -359,12 +495,17 @@
        ]
       },
       {
-       "name": "Quartz",
+       "name": "Quartz Ore",
        "key": "Ore13",
+       "picture": "Quartz Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Quartz"
         },
         {
          "label": "Defence",
@@ -375,8 +516,16 @@
          "after": "{{Numdisplay|7500000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|1250000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|49954742187499994000000000000000000000000000000000000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 7.999999999999998x10^65 · 2) 4.049999999999999x10^66 · 3) 1.2799999999999997x10^67"
         },
         {
          "label": "Areas",
@@ -385,12 +534,17 @@
        ]
       },
       {
-       "name": "Behemoure",
+       "name": "Behemoure Ore",
        "key": "Ore14",
+       "picture": "Behemoure Ore.png",
        "fields": [
         {
          "label": "Skill",
          "after": "MINING"
+        },
+        {
+         "label": "Name",
+         "after": "Behemoure"
         },
         {
          "label": "Defence",
@@ -401,8 +555,16 @@
          "after": "{{Numdisplay|50000000000000000}}"
         },
         {
+         "label": "First chance",
+         "after": "{{Numdisplay|250000000000000000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|9990948437499999000000000000000000000000000000000000000000000000000000}}"
+        },
+        {
          "label": "More items",
-         "after": "1) -- · 2) -- · 3) --"
+         "after": "1) 1.5999999999999999x10^71 · 2) 8.099999999999999x10^71 · 3) 2.5599999999999998x10^72"
         },
         {
          "label": "Areas",
@@ -419,7 +581,7 @@
      "repository": "SkillingNodeRepo"
     }
    ],
-   "size": 27815
+   "size": 47595
   },
   {
    "build": "1.23",
@@ -870,6 +1032,2104 @@
     }
    ],
    "size": 17900
+  },
+  {
+   "build": "0.2.29",
+   "old": "0.2.28a",
+   "tables": [
+    {
+     "name": "Skilling Node",
+     "changed": [
+      {
+       "name": "Oak Tree",
+       "key": "OakTree",
+       "picture": "Oak Tree.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|200}}",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|3200}}",
+           "after": "{{Numdisplay|1600}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|16200}}",
+           "after": "{{Numdisplay|8100}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|51200}}",
+           "after": "{{Numdisplay|25600}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Birch Tree",
+       "key": "BirchTree",
+       "picture": "Birch Tree.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|80}}",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|800}}",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|12800}}",
+           "after": "{{Numdisplay|6400}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|64800}}",
+           "after": "{{Numdisplay|32400}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|204800}}",
+           "after": "{{Numdisplay|102400}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Jungle Tree",
+       "key": "JungleTree",
+       "picture": "Jungle Tree.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|63}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|2498}}",
+         "after": "{{Numdisplay|1199}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|40000}}",
+           "after": "{{Numdisplay|19200}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|202500}}",
+           "after": "{{Numdisplay|97200}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|640000}}",
+           "after": "{{Numdisplay|307200}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Forest Tree",
+       "key": "ForestTree",
+       "picture": "Forest Tree.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|600}}",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|150}}",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|5995}}",
+         "after": "{{Numdisplay|3997}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|96000}}",
+           "after": "{{Numdisplay|64000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|486000}}",
+           "after": "{{Numdisplay|324000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|1536000}}",
+           "after": "{{Numdisplay|1024000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Palm Tree",
+       "key": "PalmTree",
+       "picture": "Palm Tree.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|1250}}",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|313}}",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|12489}}",
+         "after": "{{Numdisplay|9991}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|200000}}",
+           "after": "{{Numdisplay|160000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|1012500}}",
+           "after": "{{Numdisplay|810000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|3200000}}",
+           "after": "{{Numdisplay|2560000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Saharan Foal",
+       "key": "SaharanFoal",
+       "picture": "Saharan Foal.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|16000}}",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|4000}}",
+         "after": "{{Numdisplay|3750}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|159856}}",
+         "after": "{{Numdisplay|149865}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|2560000}}",
+           "after": "{{Numdisplay|2400000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|12960000}}",
+           "after": "{{Numdisplay|12150000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|40960000}}",
+           "after": "{{Numdisplay|38400000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Flies",
+       "key": "Bug1",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|40}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|400}}",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|6400}}",
+           "after": "{{Numdisplay|1600}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|32400}}",
+           "after": "{{Numdisplay|8100}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|102400}}",
+           "after": "{{Numdisplay|25600}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Butterflies",
+       "key": "Bug2",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|400}}",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|3997}}",
+         "after": "{{Numdisplay|800}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|64000}}",
+           "after": "{{Numdisplay|12800}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|324000}}",
+           "after": "{{Numdisplay|64800}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|1024000}}",
+           "after": "{{Numdisplay|204800}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Sentient Cereal",
+       "key": "Bug3",
+       "picture": "Sentient Cereal.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|2000}}",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|500}}",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|19982}}",
+         "after": "{{Numdisplay|3997}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|320000}}",
+           "after": "{{Numdisplay|64000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|1620000}}",
+           "after": "{{Numdisplay|324000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|5120000}}",
+           "after": "{{Numdisplay|1024000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Fruitflies",
+       "key": "Bug4",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|6000}}",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|1500}}",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|59946}}",
+         "after": "{{Numdisplay|19982}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|960000}}",
+           "after": "{{Numdisplay|320000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|4860000}}",
+           "after": "{{Numdisplay|1620000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|15360000}}",
+           "after": "{{Numdisplay|5120000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Mosquisnow",
+       "key": "Bug5",
+       "picture": "Mosquisnow.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|15000}}",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|3750}}",
+         "after": "{{Numdisplay|1875}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|149865}}",
+         "after": "{{Numdisplay|74933}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|2400000}}",
+           "after": "{{Numdisplay|1200000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|12150000}}",
+           "after": "{{Numdisplay|6075000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|38400000}}",
+           "after": "{{Numdisplay|19200000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Flycicle",
+       "key": "Bug6",
+       "picture": "Flycicle.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|35000}}",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|8750}}",
+         "after": "{{Numdisplay|3750}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|349684}}",
+         "after": "{{Numdisplay|149865}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|5600000}}",
+           "after": "{{Numdisplay|2400000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|28350000}}",
+           "after": "{{Numdisplay|12150000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|89600000}}",
+           "after": "{{Numdisplay|38400000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Bumble Bee",
+       "key": "Bug7",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|100000}}",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|25000}}",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|999095}}",
+         "after": "{{Numdisplay|299729}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|16000000}}",
+           "after": "{{Numdisplay|4800000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|81000000}}",
+           "after": "{{Numdisplay|24300000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|256000000}}",
+           "after": "{{Numdisplay|76800000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Fairy",
+       "key": "Bug8",
+       "picture": "Fairy.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|250000}}",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|62500}}",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|2497738}}",
+         "after": "{{Numdisplay|999095}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|40000000}}",
+           "after": "{{Numdisplay|16000000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|202500000}}",
+           "after": "{{Numdisplay|81000000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|640000000}}",
+           "after": "{{Numdisplay|256000000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Scarab",
+       "key": "Bug9",
+       "picture": "Scarab.png",
+       "fields": [
+        {
+         "label": "Defence",
+         "before": "{{Numdisplay|500000}}",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "First chance",
+         "before": "{{Numdisplay|125000}}",
+         "after": "{{Numdisplay|75000}}"
+        },
+        {
+         "label": "Every hit",
+         "before": "{{Numdisplay|4995475}}",
+         "after": "{{Numdisplay|2997285}}"
+        },
+        {
+         "label": "More items",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|80000000}}",
+           "after": "{{Numdisplay|48000000}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|405000000}}",
+           "after": "{{Numdisplay|243000000}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|1280000000}}",
+           "after": "{{Numdisplay|768000000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Skilling Node",
+     "place": [
+      "General",
+      "Skills"
+     ],
+     "repository": "SkillingNodeRepo"
+    }
+   ],
+   "size": 48425
+  },
+  {
+   "build": "0.2.20",
+   "old": "0.2.12b",
+   "tables": [
+    {
+     "name": "Skilling Node",
+     "new": [
+      {
+       "name": "Copper",
+       "key": "Copper",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 4000 · 2) 20250 · 3) 64000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Tunnels Entrance"
+        }
+       ]
+      },
+      {
+       "name": "Iron",
+       "key": "Iron",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|140}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|1399}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 22400 · 2) 113400 · 3) 358400"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Freefall Caverns"
+        }
+       ]
+      },
+      {
+       "name": "Gold",
+       "key": "Gold",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|9991}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 160000 · 2) 810000 · 3) 2560000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Freefall Caverns"
+        }
+       ]
+      },
+      {
+       "name": "Plat",
+       "key": "Plat",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|1875}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|74933}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 1200000 · 2) 6075000 · 3) 19200000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) The Ol' Straightaway · 2) Igloo's Basement"
+        }
+       ]
+      },
+      {
+       "name": "Dementia",
+       "key": "Dementia",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|40000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|399638}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 6400000 · 2) 32400000 · 3) 102400000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) The Ol' Straightaway"
+        }
+       ]
+      },
+      {
+       "name": "Void",
+       "key": "Void",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|185}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|999095}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 16000000 · 2) 81000000 · 3) 256000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Echoing Egress"
+        }
+       ]
+      },
+      {
+       "name": "Lustre",
+       "key": "Lustre",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|62500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|2497738}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 40000000 · 2) 202500000 · 3) 640000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Echoing Egress"
+        }
+       ]
+      },
+      {
+       "name": "Starfire",
+       "key": "Starfire",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|9990949}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 160000000 · 2) 810000000 · 3) 2560000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Slip Slidy Ledges"
+        }
+       ]
+      },
+      {
+       "name": "Dreadlo",
+       "key": "Dreadlo",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|850}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|1250000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|49954743}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 800000000 · 2) 4050000000 · 3) 12800000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Slip Slidy Ledges"
+        }
+       ]
+      },
+      {
+       "name": "Godshard",
+       "key": "Godshard",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1600}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|399637938}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 6400000000 · 2) 32400000000 · 3) 102400000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Motherlode Pit"
+        }
+       ]
+      },
+      {
+       "name": "Marble",
+       "key": "Marble",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "MINING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|800}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19981897}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 320000000 · 2) 1620000000 · 3) 5120000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Equinox Valley"
+        }
+       ]
+      },
+      {
+       "name": "Oak Tree",
+       "key": "OakTree",
+       "picture": "Oak Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 3200 · 2) 16200 · 3) 51200"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Spore Meadows"
+        }
+       ]
+      },
+      {
+       "name": "Birch Tree",
+       "key": "BirchTree",
+       "picture": "Birch Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|800}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 12800 · 2) 64800 · 3) 204800"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Valley Of The Beans"
+        }
+       ]
+      },
+      {
+       "name": "Jungle Tree",
+       "key": "JungleTree",
+       "picture": "Jungle Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|2498}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 40000 · 2) 202500 · 3) 640000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Vegetable Patch · 2) Grandfrog's Gazebo"
+        }
+       ]
+      },
+      {
+       "name": "Forest Tree",
+       "key": "ForestTree",
+       "picture": "Forest Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|5995}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 96000 · 2) 486000 · 3) 1536000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Tucked Away"
+        }
+       ]
+      },
+      {
+       "name": "Palm Tree",
+       "key": "PalmTree",
+       "picture": "Palm Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|1250}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|313}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|12489}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 200000 · 2) 1012500 · 3) 3200000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Dessert Dunes"
+        }
+       ]
+      },
+      {
+       "name": "Toilet Tree",
+       "key": "ToiletTree",
+       "picture": "Toilet Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|3500}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|875}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|34969}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 560000 · 2) 2835000 · 3) 8960000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Poopy Sewers"
+        }
+       ]
+      },
+      {
+       "name": "Stump Tree",
+       "key": "StumpTree",
+       "picture": "Stump Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|99910}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 1600000 · 2) 8100000 · 3) 25600000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Hollowed Trunk"
+        }
+       ]
+      },
+      {
+       "name": "Saharan Foal",
+       "key": "SaharanFoal",
+       "picture": "Saharan Foal.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|16000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|159856}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 2560000 · 2) 12960000 · 3) 40960000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Steep Sheep Ledge"
+        }
+       ]
+      },
+      {
+       "name": "Wispy Tree",
+       "key": "Tree7",
+       "picture": "Wispy Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|275}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|299729}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 4800000 · 2) 24300000 · 3) 76800000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Waterlogged Entrance · 2) Igloo's Basement"
+        }
+       ]
+      },
+      {
+       "name": "Alien Tree",
+       "key": "AlienTree",
+       "picture": "Alien Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|70000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|17500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|699367}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 11200000 · 2) 56700000 · 3) 179200000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Outskirts of Fallstar Isle"
+        }
+       ]
+      },
+      {
+       "name": "Cubed Tree",
+       "key": "Tree8",
+       "picture": "Cubed Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1250}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|37500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|1498643}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 24000000 · 2) 121500000 · 3) 384000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Standstill Plains · 2) OJ Bay"
+        }
+       ]
+      },
+      {
+       "name": "Maple Tree",
+       "key": "Tree9",
+       "picture": "Maple Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|600000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|5994570}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 96000000 · 2) 486000000 · 3) 1536000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) The Killer Roundabout"
+        }
+       ]
+      },
+      {
+       "name": "Dandelioli Tree",
+       "key": "Tree10",
+       "picture": "Dandelioli Tree.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|6600}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|625000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|24977372}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 400000000 · 2) 2025000000 · 3) 6400000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Erruption River"
+        }
+       ]
+      },
+      {
+       "name": "Equinox Willow",
+       "key": "Tree11",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|4200000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|8500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|1050000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|41961984}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 672000000 · 2) 3402000000 · 3) 10752000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Equinox Valley"
+        }
+       ]
+      },
+      {
+       "name": "Bamboo",
+       "key": "Tree12",
+       "picture": "Bamboo.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|25000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|6250000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|249773711}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 4000000000 · 2) 20250000000 · 3) 64000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Irrigation Station"
+        }
+       ]
+      },
+      {
+       "name": "Effervescent Eucalyptus",
+       "key": "Tree13",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CHOPPIN"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|125000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|32000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|31250000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|1248868555}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 20000000000 · 2) 101250000000 · 3) 320000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Dozey Dogpark"
+        }
+       ]
+      },
+      {
+       "name": "Flies",
+       "key": "Bug1",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 6400 · 2) 32400 · 3) 102400"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Jar Bridge"
+        },
+        {
+         "label": "Nest",
+         "after": "Fly Nest"
+        }
+       ]
+      },
+      {
+       "name": "Butterflies",
+       "key": "Bug2",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|3997}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 64000 · 2) 324000 · 3) 1024000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Bandit Bob's Hideout"
+        },
+        {
+         "label": "Nest",
+         "after": "Butterfly Bar"
+        }
+       ]
+      },
+      {
+       "name": "Sentient Cereal",
+       "key": "Bug3",
+       "picture": "Sentient Cereal.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19982}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 320000 · 2) 1620000 · 3) 5120000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Pincer Plateau"
+        },
+        {
+         "label": "Nest",
+         "after": "Sentient Bowl"
+        }
+       ]
+      },
+      {
+       "name": "Fruitflies",
+       "key": "Bug4",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|6000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|59946}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 960000 · 2) 4860000 · 3) 15360000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Up Up Down Down"
+        },
+        {
+         "label": "Nest",
+         "after": "Grocery Bag"
+        }
+       ]
+      },
+      {
+       "name": "Mosquisnow",
+       "key": "Bug5",
+       "picture": "Mosquisnow.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|3750}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|149865}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 2400000 · 2) 12150000 · 3) 38400000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Mamooooth Mountain"
+        },
+        {
+         "label": "Nest",
+         "after": "Snowden"
+        }
+       ]
+      },
+      {
+       "name": "Flycicle",
+       "key": "Bug6",
+       "picture": "Flycicle.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|35000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|8750}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|349684}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 5600000 · 2) 28350000 · 3) 89600000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Overpass of Sound"
+        },
+        {
+         "label": "Nest",
+         "after": "Icicle Nest"
+        }
+       ]
+      },
+      {
+       "name": "Bumble Bee",
+       "key": "Bug7",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|999095}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 16000000 · 2) 81000000 · 3) 256000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Jelly Cube Bridge"
+        },
+        {
+         "label": "Nest",
+         "after": "Bee Hive"
+        }
+       ]
+      },
+      {
+       "name": "Fairy",
+       "key": "Bug8",
+       "picture": "Fairy.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|62500}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|2497738}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 40000000 · 2) 202500000 · 3) 640000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Shelled Shores"
+        },
+        {
+         "label": "Nest",
+         "after": "Fairy Hovel"
+        }
+       ]
+      },
+      {
+       "name": "Scarab",
+       "key": "Bug9",
+       "picture": "Scarab.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|550}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|125000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|4995475}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 80000000 · 2) 405000000 · 3) 1280000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) The Great Molehill"
+        },
+        {
+         "label": "Nest",
+         "after": "Scarab Nest"
+        }
+       ]
+      },
+      {
+       "name": "Dust Mote",
+       "key": "Bug10",
+       "picture": "Dust Mote.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|1750}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|19981897}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 320000000 · 2) 1620000000 · 3) 5120000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Mount Doomish"
+        },
+        {
+         "label": "Nest",
+         "after": "Mote Hovel"
+        }
+       ]
+      },
+      {
+       "name": "Dream Particulate",
+       "key": "Bug11",
+       "picture": "Dream Particulate.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|6000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|3500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|59945691}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 960000000 · 2) 4860000000 · 3) 15360000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Equinox Valley"
+        },
+        {
+         "label": "Nest",
+         "after": "Equinox Nest"
+        }
+       ]
+      },
+      {
+       "name": "Ladybug",
+       "key": "Bug12",
+       "picture": "Ladybug.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|25000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|6250000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|249773711}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 4000000000 · 2) 20250000000 · 3) 64000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Troll Playground"
+        },
+        {
+         "label": "Nest",
+         "after": "Ladybug Nest"
+        }
+       ]
+      },
+      {
+       "name": "Firefly",
+       "key": "Bug13",
+       "picture": "Firefly.png",
+       "fields": [
+        {
+         "label": "Skill",
+         "after": "CATCHING"
+        },
+        {
+         "label": "Defence",
+         "after": "{{Numdisplay|150000000}}"
+        },
+        {
+         "label": "Exp",
+         "after": "{{Numdisplay|20000}}"
+        },
+        {
+         "label": "First chance",
+         "after": "{{Numdisplay|37500000}}"
+        },
+        {
+         "label": "Every hit",
+         "after": "{{Numdisplay|1498642266}}"
+        },
+        {
+         "label": "More items",
+         "after": "1) 24000000000 · 2) 121500000000 · 3) 384000000000"
+        },
+        {
+         "label": "Areas",
+         "after": "1) Lightway Path"
+        },
+        {
+         "label": "Nest",
+         "after": "Firefly Nest"
+        }
+       ]
+      }
+     ],
+     "table": "Skilling Node",
+     "place": [
+      "General",
+      "Skills"
+     ],
+     "repository": "SkillingNodeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 96280
   }
  ]
 }

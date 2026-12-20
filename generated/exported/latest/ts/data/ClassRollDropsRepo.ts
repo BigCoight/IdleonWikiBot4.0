@@ -1226,7 +1226,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b5",
                             "name": new GameText("Jellofish"),
                             "area": new GameText("Jellofish_Fields"),
-                            "hp": 5999999999999999529969516544,
+                            "hp": 1000000000000000013287555072,
                             "coins": 150000000,
                             "item": {
                                 "id": "Bone3",
@@ -1238,7 +1238,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b6",
                             "name": new GameText("Kelpfish"),
                             "area": new GameText("Where_the_Kelp_Meets_Trench"),
-                            "hp": 99999999999999991433150857216,
+                            "hp": 19999999999999999166239473664,
                             "coins": 250000000,
                             "item": {
                                 "id": "Bone3",
@@ -1250,7 +1250,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b7",
                             "name": new GameText("Mantaray"),
                             "area": new GameText("Trench_Precipice"),
-                            "hp": 9999999999999999635896294965248,
+                            "hp": 500000000000000009942312419328,
                             "coins": 600000000,
                             "item": {
                                 "id": "Bone2",
@@ -1262,7 +1262,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b8",
                             "name": new GameText("Glowfish"),
                             "area": new GameText("The_Glowing_Underbelly"),
-                            "hp": 4999999999999999727876154935214080,
+                            "hp": 9999999999999999635896294965248,
                             "coins": 2500000000,
                             "item": {
                                 "id": "Bone0",
@@ -1274,7 +1274,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b9",
                             "name": new GameText("Ancientfish"),
                             "area": new GameText("Ancient_Fissure"),
-                            "hp": 299999999999999990590098323753926656,
+                            "hp": 499999999999999972787615493521408,
                             "coins": 3500000000,
                             "item": {
                                 "id": "Bone1",
@@ -1286,7 +1286,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b10",
                             "name": new GameText("Magni Pufferfin"),
                             "area": new GameText("Molten_Edge"),
-                            "hp": 2000000000000000084841274748035923968,
+                            "hp": 1999999999999999891150461974085632,
                             "coins": 5000000000,
                             "item": {
                                 "id": "Bone1",
@@ -2441,6 +2441,18 @@ export const initClassRollDropsRepo = () => {
                 {
                     "id": "fallEvent2",
                     "name": new GameText("Halloween Grave"),
+                    "area": undefined,
+                    "hp": 750000,
+                    "coins": 69,
+                    "item": {
+                        "id": "Bone0",
+                        "name": "Bone0"
+                    },
+                    "quantity": 45.181867919765544
+                },
+                {
+                    "id": "xmasEvent5",
+                    "name": new GameText("Giftmas Snowman Friend"),
                     "area": undefined,
                     "hp": 750000,
                     "coins": 69,
@@ -4209,7 +4221,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b5",
                             "name": new GameText("Jellofish"),
                             "area": new GameText("Jellofish_Fields"),
-                            "hp": 5999999999999999529969516544,
+                            "hp": 1000000000000000013287555072,
                             "coins": 150000000,
                             "item": {
                                 "id": "Tach4",
@@ -4221,7 +4233,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b6",
                             "name": new GameText("Kelpfish"),
                             "area": new GameText("Where_the_Kelp_Meets_Trench"),
-                            "hp": 99999999999999991433150857216,
+                            "hp": 19999999999999999166239473664,
                             "coins": 250000000,
                             "item": {
                                 "id": "Tach2",
@@ -4233,7 +4245,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b7",
                             "name": new GameText("Mantaray"),
                             "area": new GameText("Trench_Precipice"),
-                            "hp": 9999999999999999635896294965248,
+                            "hp": 500000000000000009942312419328,
                             "coins": 600000000,
                             "item": {
                                 "id": "Tach4",
@@ -4245,7 +4257,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b8",
                             "name": new GameText("Glowfish"),
                             "area": new GameText("The_Glowing_Underbelly"),
-                            "hp": 4999999999999999727876154935214080,
+                            "hp": 9999999999999999635896294965248,
                             "coins": 2500000000,
                             "item": {
                                 "id": "Tach3",
@@ -4257,7 +4269,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b9",
                             "name": new GameText("Ancientfish"),
                             "area": new GameText("Ancient_Fissure"),
-                            "hp": 299999999999999990590098323753926656,
+                            "hp": 499999999999999972787615493521408,
                             "coins": 3500000000,
                             "item": {
                                 "id": "Tach2",
@@ -4269,7 +4281,7 @@ export const initClassRollDropsRepo = () => {
                             "id": "w7b10",
                             "name": new GameText("Magni Pufferfin"),
                             "area": new GameText("Molten_Edge"),
-                            "hp": 2000000000000000084841274748035923968,
+                            "hp": 1999999999999999891150461974085632,
                             "coins": 5000000000,
                             "item": {
                                 "id": "Tach1",
@@ -5340,6 +5352,18 @@ export const initClassRollDropsRepo = () => {
                 {
                     "id": "fallEvent2",
                     "name": new GameText("Halloween Grave"),
+                    "area": undefined,
+                    "hp": 750000,
+                    "coins": 69,
+                    "item": {
+                        "id": "Tach0",
+                        "name": "Tach0"
+                    },
+                    "quantity": 24.21236351211229
+                },
+                {
+                    "id": "xmasEvent5",
+                    "name": new GameText("Giftmas Snowman Friend"),
                     "area": undefined,
                     "hp": 750000,
                     "coins": 69,

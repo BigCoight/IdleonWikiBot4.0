@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Events",
  "system": "Event Shop",
@@ -1073,6 +1073,499 @@
     }
    ],
    "size": 6495
+  },
+  {
+   "build": "0.2.38",
+   "old": "0.2.37a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Extra Exaltedness",
+       "key": "Extra Exaltedness",
+       "picture": "Extra Exaltedness.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +1 Exalted Stamp use, and +20% Exalt Bonus."
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Smiley Statue",
+       "key": "Smiley Statue",
+       "picture": "Smiley Statue.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All statues give 1.30x higher bonuses, forever!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Government Subsidy",
+       "key": "Government Subsidy",
+       "picture": "Government Subsidy.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get 1.60x more coins from defeating monsters!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|17}}"
+        }
+       ]
+      },
+      {
+       "name": "Automated Mail",
+       "key": "Automated Mail",
+       "picture": "Automated Mail.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +5 Boxes at the Post Office every day you play!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo"
+    }
+   ],
+   "size": 5450
+  },
+  {
+   "build": "0.2.34b",
+   "old": "0.2.34a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Storage Chest",
+       "key": "Storage Chest",
+       "picture": "Storage Chest.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +12 storage slots for your storage chest"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Storage Vault",
+       "key": "Storage Vault",
+       "picture": "Storage Vault.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +16 storage slots for your storage chest"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|32}}"
+        }
+       ]
+      },
+      {
+       "name": "Secret Pouch",
+       "key": "Secret Pouch",
+       "picture": "Secret Pouch.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +3 Inventory slots for your Items Backpack"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|27}}"
+        }
+       ]
+      },
+      {
+       "name": "Ribbon Connoisseur",
+       "key": "Ribbon Connoisseur",
+       "picture": "Ribbon Connoisseur.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +3 more ribbons every day for your Ribbon Shelf"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Golden Square",
+       "key": "Golden Square",
+       "picture": "Golden Square.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +1 Trimmed Construction slot, which has 3x speed!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|23}}"
+        }
+       ]
+      },
+      {
+       "name": "Summoning Star",
+       "key": "Summoning Star",
+       "picture": "Summoning Star.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +10 Summoning Doublers, used on Summoning Upgrades!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Royal Vote Button",
+       "key": "Royal Vote Button",
+       "picture": "Royal Vote Button.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +30% higher Ballot Bonus Multi instead of +17%"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "More Storage",
+       "key": "More Storage",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Get +12 storage slots for your storage chest!"
+        },
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo"
+    }
+   ],
+   "size": 10010
+  },
+  {
+   "build": "0.2.28",
+   "old": "0.2.27a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Stamp Stack",
+       "key": "Stamp Stack",
+       "picture": "Stamp Stack.png",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Bubble Broth",
+       "key": "Bubble Broth",
+       "picture": "Bubble Broth.png",
+       "fields": [
+        {
+         "label": "Price",
+         "before": "{{Numdisplay|15}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Extra Page",
+       "key": "Extra Page",
+       "picture": "Extra Page.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +1 more Filter Page. Find it on the left side of Cards"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Coin Stacking",
+       "key": "Coin Stacking",
+       "picture": "Coin Stacking.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get a 1.50x multiplier to ALL coin gain, and profit big time!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "More Storage",
+       "key": "More Storage",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +12 storage slots for your storage chest!"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo"
+    }
+   ],
+   "size": 5815
+  },
+  {
+   "build": "0.2.24a",
+   "old": "0.2.24",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Village Encouragement",
+       "key": "Village Encouragement",
+       "picture": "Village Encouragement.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "All Villagers in World 5 Camp get +50% EXP Gain",
+         "after": "All Villagers in World 5 Camp get 1.25x EXP Gain"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo"
+    }
+   ],
+   "size": 2025
+  },
+  {
+   "build": "0.2.24",
+   "old": "0.2.23a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Supreme Wiring",
+       "key": "Supreme Wiring",
+       "picture": "Supreme Wiring.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+2% Printer Output per day, taking new sample resets this"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|45}}"
+        }
+       ]
+      },
+      {
+       "name": "Sleepy Joe Armstrong",
+       "key": "Sleepy Joe Armstrong",
+       "picture": "Sleepy Joe Armstrong.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+20% AFK Gains for all things IdleOn related"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Village Encouragement",
+       "key": "Village Encouragement",
+       "picture": "Village Encouragement.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "All Villagers in World 5 Camp get +50% EXP Gain"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Gilded Vote Button",
+       "key": "Gilded Vote Button",
+       "picture": "Gilded Vote Button.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +17% higher Ballot Bonus Multi from Voting"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo"
+    }
+   ],
+   "size": 5635
+  },
+  {
+   "build": "0.2.12b",
+   "old": "0.2.12a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Golden Tome",
+       "key": "Golden Tome",
+       "picture": "Golden Tome.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Adds a new DMG Multi bonus type to the Tome in World 4"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Stamp Stack",
+       "key": "Stamp Stack",
+       "picture": "Stamp Stack.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +3 Stamp LVs every day for a random Stamp"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Bubble Broth",
+       "key": "Bubble Broth",
+       "picture": "Bubble Broth.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get +5 LVs for a random Alchemy Bubble every day"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Equinox Enhancement",
+       "key": "Equinox Enhancement",
+       "picture": "Equinox Enhancement.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Get 1.5x faster Bar Fill Rate in Equinox Valley in World 3"
+        },
+        {
+         "label": "Price",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      }
+     ],
+     "table": "Event Shop Upgrade",
+     "place": [
+      "Events",
+      "Event Shop"
+     ],
+     "repository": "EventShopUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 5475,
+   "arrived": true
   }
  ]
 }

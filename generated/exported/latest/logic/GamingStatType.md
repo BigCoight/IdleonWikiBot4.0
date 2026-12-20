@@ -55,12 +55,12 @@
 
 ### AcornShopBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0 then 1 + 8
+if i == 0 then 1 + 8
     * save.GamingSprout[27][2]
-    / (250 + save.GamingSprout[27][2]) else if t == 1
+    / (250 + save.GamingSprout[27][2]) else if i == 1
     then pow(3 * save.GamingSprout[27][3], 0.8)
     else pow(save.OptionsListAccount[415], 0.8)
 ```
@@ -69,13 +69,13 @@ if t == 0 then 1 + 8
 
 ### AcornShopCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 2 then 4 + save.OptionsListAccount[415] + 3
+if i == 2 then 4 + save.OptionsListAccount[415] + 3
     * max(0, save.OptionsListAccount[415] - 5)
-    else 1 + save.GamingSprout[27][floor(2 + t)] + 2
-    * max(0, save.GamingSprout[27][floor(2 + t)] - 5)
+    else 1 + save.GamingSprout[27][floor(2 + i)] + 2
+    * max(0, save.GamingSprout[27][floor(2 + i)] - 5)
 ```
 
 **Reads:** `GamingSprout`, `OptionsListAccount`  
@@ -97,11 +97,11 @@ return round(
 
 ### BoxCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-CustomLists.GamingBoxes[floor(t)][1]
-    * pow(10, CustomLists.GamingBoxes[floor(t)][2])
+CustomLists.GamingBoxes[floor(i)][1]
+    * pow(10, CustomLists.GamingBoxes[floor(i)][2])
 ```
 
 **Reads:** `CustomLists`  
@@ -114,20 +114,20 @@ CustomLists.GamingBoxes[floor(t)][1]
 
 ### ExtraLuckFromEvo
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-"1 1.5 2 3 5 10 25 100".split(" ")[floor(min(7, max(0, t)))]
+"1 1.5 2 3 5 10 25 100".split(" ")[floor(min(7, max(0, i)))]
 ```
 
 **Uses:** `split`  
 
 ### FertilizerUpgCosts
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0:
+if i == 0:
     return (
         1
         + 3 * save.Gaming[1]
@@ -146,14 +146,14 @@ if t == 0:
             ),
             save.Gaming[1]
         )
-elif t == 1:
+elif i == 1:
     return (
         2
         + 5 * save.Gaming[2]
         + pow(save.Gaming[2], 2)
     )
         * pow(1.22, save.Gaming[2])
-elif t == 2:
+elif i == 2:
     return if save.Gaming[3] < 11
         then (
             25
@@ -193,14 +193,14 @@ max(1 + pow(save.Gaming[10], 0.5) / 100, 1)
 
 ### ImportItemBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-GamingSprout_entry = save.GamingSprout[floor(25 + t)][0]
-return if t == 1 then floor(10
+GamingSprout_entry = save.GamingSprout[floor(25 + i)][0]
+return if i == 1 then floor(10
   * (1 + pow(60 * GamingSprout_entry / (250 + GamingSprout_entry), 1.7)))
-  / 10 else if t == 2 then round(5
-  * GamingSprout_entry) else if t == 5 then floor(60
+  / 10 else if i == 2 then round(5
+  * GamingSprout_entry) else if i == 5 then floor(60
   * GamingSprout_entry / (100 + GamingSprout_entry)
   * 10) / 10 else round(GamingSprout_entry)
 ```
@@ -209,56 +209,56 @@ return if t == 1 then floor(10
 
 ### ImportItemCOST
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-CustomLists.GamingBoxes[floor(t)][1]
-    * pow(10, CustomLists.GamingBoxes[floor(t)][2]) / 4
-    * pow(1.4, save.GamingSprout[floor(25 + t)][0])
+CustomLists.GamingBoxes[floor(i)][1]
+    * pow(10, CustomLists.GamingBoxes[floor(i)][2]) / 4
+    * pow(1.4, save.GamingSprout[floor(25 + i)][0])
 ```
 
 **Reads:** `CustomLists`, `GamingSprout`  
 
 ### LogBookBitBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-max(1, pow(1.08, t) + cache.DNSM.AlchBubbles.Y3 * t / 100)
+max(1, pow(1.08, i) + cache.DNSM.AlchBubbles.Y3 * i / 100)
 ```
 
 **Reads:** `DNSM`  
 
 ### LogCoordX
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if t > 98:
-    return round(45 + 44.55 * (i - 15 * floor(i / 15)))
-elif t > 84 or t > 72:
-    return round(45 + 47.92 * (i - 14 * floor(i / 14)))
-elif t > 66:
-    return round(45 + 56.7 * (i - 12 * floor(i / 12)))
+if i > 98:
+    return round(45 + 44.55 * (s - 15 * floor(s / 15)))
+elif i > 84 or i > 72:
+    return round(45 + 47.92 * (s - 14 * floor(s / 14)))
+elif i > 66:
+    return round(45 + 56.7 * (s - 12 * floor(s / 12)))
 else:
-    return round(53 + 60 * (i - 11 * floor(i / 11)))
+    return round(53 + 60 * (s - 11 * floor(s / 11)))
 ```
 
 ### LogCoordY
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if t > 98:
-    return round(92 + 50 * floor(i / 15))
-elif t > 84:
-    return round(92 + 50 * floor(i / 14))
-elif t > 72:
-    return round(92 + 60 * floor(i / 14))
-elif t > 66:
-    return round(92 + 60 * floor(i / 12))
+if i > 98:
+    return round(92 + 50 * floor(s / 15))
+elif i > 84:
+    return round(92 + 50 * floor(s / 14))
+elif i > 72:
+    return round(92 + 60 * floor(s / 14))
+elif i > 66:
+    return round(92 + 60 * floor(s / 12))
 else:
-    return round(92 + 60 * floor(i / 11))
+    return round(92 + 60 * floor(s / 11))
 ```
 
 ### LogGameMulti
@@ -271,25 +271,25 @@ max(1, pow(1.2, save.OptionsListAccount[497] - 1))
 
 ### LVreq
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0 then -1 else if t == 1 then 10 else if t == 2 then 20 else if t == 3 then 40 else if t == 4 then 150 else 99999
+if i == 0 then -1 else if i == 1 then 10 else if i == 2 then 20 else if i == 3 then 40 else if i == 4 then 150 else 99999
 ```
 
 ### LVupChance
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 GamingStatType("PaletteLuck", 0, 0)
     * (
         1
         / (
-            CustomLists.GamingPalette[floor(t)][6]
+            CustomLists.GamingPalette[floor(i)][6]
             * pow(
-                max(1.2, CustomLists.GamingPalette[floor(t)][7] - 0.05),
-                save.Spelunk[9][floor(t)]
+                max(1.2, CustomLists.GamingPalette[floor(i)][7] - 0.05),
+                save.Spelunk[9][floor(i)]
             )
         )
     )
@@ -315,37 +315,37 @@ round(
 
 ### MSA_Bonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 if len(save.PixelHelperActor[8].ActorEvents_481._GenINFO) > 114:
     PixelHelperActor_value = floor(save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
       / 10)
-    if t == 0 and GamingStatType("SuperBitType", 7, 0) == 1:
+    if i == 0 and GamingStatType("SuperBitType", 7, 0) == 1:
         return PixelHelperActor_value
-    if t == 1 and GamingStatType("SuperBitType", 13, 0) == 1:
+    if i == 1 and GamingStatType("SuperBitType", 13, 0) == 1:
         return 13 * PixelHelperActor_value
-    if t == 2 and GamingStatType("SuperBitType", 3, 0) == 1:
+    if i == 2 and GamingStatType("SuperBitType", 3, 0) == 1:
         return PixelHelperActor_value
-    if t == 3 and GamingStatType("SuperBitType", 20, 0) == 1:
+    if i == 3 and GamingStatType("SuperBitType", 20, 0) == 1:
         return 50 * PixelHelperActor_value
-    if t == 4 and GamingStatType("SuperBitType", 11, 0) == 1:
+    if i == 4 and GamingStatType("SuperBitType", 11, 0) == 1:
         return 1.12 * PixelHelperActor_value
-    if t == 5 and GamingStatType("SuperBitType", 16, 0) == 1:
+    if i == 5 and GamingStatType("SuperBitType", 16, 0) == 1:
         return PixelHelperActor_value
-    if t == 6 and Ninja("EmporiumBonus", 12, 0) == 1:
+    if i == 6 and Ninja("EmporiumBonus", 12, 0) == 1:
         return 1.75 * PixelHelperActor_value
-    if t == 7 and Ninja("EmporiumBonus", 13, 0) == 1:
+    if i == 7 and Ninja("EmporiumBonus", 13, 0) == 1:
         return 2 * PixelHelperActor_value
-    if t == 8 and Ninja("EmporiumBonus", 14, 0) == 1:
+    if i == 8 and Ninja("EmporiumBonus", 14, 0) == 1:
         return 1.5 * PixelHelperActor_value
-    if t == 9 and GamingStatType("SuperBitType", 27, 0) == 1:
+    if i == 9 and GamingStatType("SuperBitType", 27, 0) == 1:
         return 2.5 * max(0, floor((save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
           - 300) / 10))
-    if t == 10 and GamingStatType("SuperBitType", 44, 0) == 1:
+    if i == 10 and GamingStatType("SuperBitType", 44, 0) == 1:
         return 0.3 * max(0, floor((save.PixelHelperActor[8].ActorEvents_481._GenINFO[114]
           - 300) / 10))
-    if t == 11:
+    if i == 11:
         GamingStatType("SuperBitType", 46, 0)
 return 0
 ```
@@ -406,10 +406,10 @@ if save.Gaming[4] == 0
 
 ### PaletteBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if cache.DNSM.PaletteBonz is not set or t == -1:
+if cache.DNSM.PaletteBonz is not set or i == -1:
     cache.DNSM.PaletteBonz = []
     cache.DNSM.PaletteDNz = 0
     for index in range(37):
@@ -449,7 +449,7 @@ if cache.DNSM.PaletteBonz is not set or t == -1:
     cache.DNSM.PaletteBonz.push(round(cache.DNSM.PaletteDNz))
     if cache.DNSM.PaletteDNz is set:
         deletee.PaletteDNz
-return if t == -1 then 0 else cache.DNSM.PaletteBonz[floor(t)]
+return if i == -1 then 0 else cache.DNSM.PaletteBonz[floor(i)]
 ```
 
 **Uses:** `GamingStatType`, `Spelunk`, `Thingies`, `push`  
@@ -492,11 +492,11 @@ return if t == -1 then 0 else cache.DNSM.PaletteBonz[floor(t)]
 
 ### PalUnlockChance
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 GamingStatType("PaletteLuck", 0, 0)
-    * (1 / CustomLists.GamingPalette[floor(t)][8])
+    * (1 / CustomLists.GamingPalette[floor(i)][8])
 ```
 
 **Uses:** `GamingStatType`  
@@ -504,16 +504,16 @@ GamingStatType("PaletteLuck", 0, 0)
 
 ### PongScore
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 cache.DNSM.RallyHitsP = save.PixelHelperActor[23].ActorEvents_577._GenINFO[62]
 cache.DNSM.GoalsP = save.PixelHelperActor[23].ActorEvents_577._GenINFO[65]
-if t == 0:
+if i == 0:
     return 5 * (1 + cache.DNSM.GoalsP)
-elif t == 1:
+elif i == 1:
     return 2 * (1 + cache.DNSM.GoalsP)
-elif t == 2 or t == 2:
+elif i == 2 or i == 2:
     return 50 * (1 + cache.DNSM.GoalsP)
 else:
     return 0
@@ -541,7 +541,7 @@ max(
 
 ### RatCrownOdds
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 min(
@@ -551,7 +551,7 @@ min(
     * (1 + JellyOperation("RoG_BonusQTY", 42, 0) / 100)
     * (1 + (GamingStatType("RatShopBonuses", 2, 0)
       + (save.GamingSprout[33][0] + ArcadeBonus(65 = +{% New Crown Chance)))
-      / 100) * pow(1.5, t)
+      / 100) * pow(1.5, i)
 )
 ```
 
@@ -566,7 +566,7 @@ if ResearchStuff("KingRatUnlocked", 0, 0) == 0 then 0
     * (
         1
         + (
-            GamingStatType("PaletteBonus", 34, 0)
+            GamingStatType("PaletteBonus", 36, 0)
             + ResearchStuff("Grid_Bonus", 108, 0)
         ) / 100
     )
@@ -579,26 +579,26 @@ if ResearchStuff("KingRatUnlocked", 0, 0) == 0 then 0
 
 ### RatShopBonuses
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0 then 5
-    * save.GamingSprout[33][round(t + 1)] else if t == 1 then 3
-    * save.GamingSprout[33][round(t + 1)] else 2
-    * save.GamingSprout[33][round(t + 1)]
+if i == 0 then 5
+    * save.GamingSprout[33][round(i + 1)] else if i == 1 then 3
+    * save.GamingSprout[33][round(i + 1)] else 2
+    * save.GamingSprout[33][round(i + 1)]
 ```
 
 **Reads:** `GamingSprout`  
 
 ### RatShopCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 2
     * (
-        pow(1.15, save.GamingSprout[33][round(t + 1)])
-        + save.GamingSprout[33][round(t + 1)]
+        pow(1.15, save.GamingSprout[33][round(i + 1)])
+        + save.GamingSprout[33][round(i + 1)]
     )
 ```
 
@@ -617,18 +617,18 @@ if save.GemItemsPurchased[131] == 1 then 0.3
 
 ### ShellRankREQ
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t <= 0 then 0 else (15 * t + pow(5 * t, 1.2)) * pow(1.25, t) - 17
+if i <= 0 then 0 else (15 * i + pow(5 * i, 1.2)) * pow(1.25, i) - 17
 ```
 
 ### SnailStuff
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if t == 0:
+if i == 0:
     return if save.GamingSprout[32][1] > 24
         then min(
             1,
@@ -650,7 +650,7 @@ if t == 0:
                 / (25 + save.GamingSprout[32][2]) / 100
             )
         )
-elif t == 1:
+elif i == 1:
     return if save.GamingSprout[32][1] > 24
         then max(
             0,
@@ -670,13 +670,13 @@ elif t == 1:
                 / (100 + save.GamingSprout[32][2]) / 100
             )
         )
-elif t == 2:
+elif i == 2:
     return pow(2, max(0, min(25, save.GamingSprout[32][1])))
         * pow(1.5, max(0, min(25, save.GamingSprout[32][1] - 25)))
-elif t == 3:
+elif i == 3:
     return if save.GamingSprout[32][1] < 25
         or GamingStatType("MaxSnailLV", 0, 0) == 25 then round(3
-          - 2 * i) else round(5 + 25 * i)
+          - 2 * s) else round(5 + 25 * s)
 else:
     return 0
 ```
@@ -694,12 +694,12 @@ round(min(24, 3 + save.Gaming[3] + save.GemItemsPurchased[133]))
 
 ### SproutGrowthCHANCE
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-GamingSprout_entry2 = save.GamingSprout[floor(t)][1]
-GamingSprout_entry = save.GamingSprout[floor(t)][3]
-return if t == -1
+GamingSprout_entry2 = save.GamingSprout[floor(i)][1]
+GamingSprout_entry = save.GamingSprout[floor(i)][3]
+return if i == -1
     then min(
         1,
         GamingStatType("SproutGrowthCHANCEperMUT", 0, 0)
@@ -884,20 +884,20 @@ min(
 
 ### SproutValueTOTAL
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 cache.DNSM.SproutzEvo = 3
 cache.DNSM.SproutzVal = 1
-if save.GamingSprout[floor(t)][1] == 3:
+if save.GamingSprout[floor(i)][1] == 3:
     cache.DNSM.SproutzEvo += 1
-if save.GamingSprout[floor(t)][1] == 2:
+if save.GamingSprout[floor(i)][1] == 2:
     cache.DNSM.SproutzVal = 3
-elif save.GamingSprout[floor(t)][1] == 5:
+elif save.GamingSprout[floor(i)][1] == 5:
     cache.DNSM.SproutzVal = 2
-elif save.GamingSprout[floor(t)][1] == 7:
+elif save.GamingSprout[floor(i)][1] == 7:
     cache.DNSM.SproutzVal = 7
-elif save.GamingSprout[floor(t)][1] == 8:
+elif save.GamingSprout[floor(i)][1] == 8:
     cache.DNSM.SproutzVal = 1
     for index in range(7):
         if randomFloat() >= 0.7 - 0.08 * index:
@@ -912,7 +912,7 @@ return GamingStatType("SproutValueBase", 0, 0)
     * cache.DNSM.SproutzVal
     * pow(
         cache.DNSM.SproutzEvo,
-        save.GamingSprout[floor(t)][3]
+        save.GamingSprout[floor(i)][3]
     )
     * (1 / (1 + 2 * save.GamingSprout[29][1]))
     * cache.DNSM.SproutzDNz
@@ -925,21 +925,21 @@ return GamingStatType("SproutValueBase", 0, 0)
 
 ### SuperbitCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-CustomLists.GamingUpg[floor(t)][1]
-    * pow(10, CustomLists.GamingUpg[floor(t)][2])
+CustomLists.GamingUpg[floor(i)][1]
+    * pow(10, CustomLists.GamingUpg[floor(i)][2])
 ```
 
 **Reads:** `CustomLists`  
 
 ### SuperBitType
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if str(save.Number2Letter[floor(t)]) in str(save.Gaming[12]) then 1 else 0
+if str(save.Number2Letter[floor(i)]) in str(save.Gaming[12]) then 1 else 0
 ```
 
 **Reads:** `Gaming`, `Number2Letter`  

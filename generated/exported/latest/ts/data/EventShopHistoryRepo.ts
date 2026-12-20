@@ -146,6 +146,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Equinox_Enhancement"),
                     "price": 15,
                     "position": 0
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Equinox_Enhancement"),
+                    "price": 15,
+                    "position": 0
                 }
             ]
         }),
@@ -755,6 +764,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Coolral"),
                     "price": 30,
                     "position": 6
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Coolral"),
+                    "price": 30,
+                    "position": 1
                 }
             ]
         }),
@@ -1040,6 +1058,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Glimbo_Coupon"),
                     "price": 60,
                     "position": 7
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Glimbo_Coupon"),
+                    "price": 60,
+                    "position": 4
                 }
             ]
         }),
@@ -1103,6 +1130,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Golden_Registrant"),
                     "price": 15,
                     "position": 3
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Golden_Registrant"),
+                    "price": 15,
+                    "position": 2
                 }
             ]
         }),
@@ -1118,6 +1154,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Glass_Dice"),
                     "price": 35,
                     "position": 7
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Glass_Dice"),
+                    "price": 35,
+                    "position": 5
                 }
             ]
         }),
@@ -1187,6 +1232,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Research_Registrant"),
                     "price": 150,
                     "position": 10
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Research_Registrant"),
+                    "price": 180,
+                    "position": 9
                 }
             ]
         }),
@@ -1202,6 +1256,15 @@ export const initEventShopHistoryRepo = () => {
                     "name": new GameText("Monumental_Reverence"),
                     "price": 100,
                     "position": 11
+                },
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Monumental_Reverence"),
+                    "price": 175,
+                    "position": 10
                 }
             ]
         }),
@@ -1486,6 +1549,81 @@ export const initEventShopHistoryRepo = () => {
                     "edition": "Halloween 2026",
                     "name": new GameText("Slot_of_Friendship"),
                     "price": 200,
+                    "position": 11
+                }
+            ]
+        }),
+        new EventShopHistoryBase(67, <EventShopHistoryModel>{
+            "index": 68,
+            "name": new GameText("Sharp_Pickaxe"),
+            "editions": [
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Sharp_Pickaxe"),
+                    "price": 25,
+                    "position": 3
+                }
+            ]
+        }),
+        new EventShopHistoryBase(68, <EventShopHistoryModel>{
+            "index": 69,
+            "name": new GameText("Golden_Vine"),
+            "editions": [
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Golden_Vine"),
+                    "price": 60,
+                    "position": 6
+                }
+            ]
+        }),
+        new EventShopHistoryBase(69, <EventShopHistoryModel>{
+            "index": 70,
+            "name": new GameText("Lil_Sack"),
+            "editions": [
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Lil_Sack"),
+                    "price": 70,
+                    "position": 7
+                }
+            ]
+        }),
+        new EventShopHistoryBase(70, <EventShopHistoryModel>{
+            "index": 71,
+            "name": new GameText("Omega_Balls"),
+            "editions": [
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Omega_Balls"),
+                    "price": 200,
+                    "position": 8
+                }
+            ]
+        }),
+        new EventShopHistoryBase(71, <EventShopHistoryModel>{
+            "index": 72,
+            "name": new GameText("Nametag_Opus"),
+            "editions": [
+                {
+                    "build": "1.27",
+                    "event": "Snowgoog",
+                    "eventName": new GameText("The_Ticket"),
+                    "edition": "Giftmas 2026",
+                    "name": new GameText("Nametag_Opus"),
+                    "price": 300,
                     "position": 11
                 }
             ]

@@ -21,7 +21,7 @@
 
 ### BossKilledNice
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
 if "zFishingD" != getCurrentSceneName():
@@ -35,16 +35,16 @@ while e < floor(cache.DNSM.RandomEventqDNz):
     if save.PixelHelperActor[8].ActorEvents_481._GenINFO[72] >= 0
         and save.PixelHelperActor[8].ActorEvents_481._GenINFO[72] <= 4:
         for index in range(len(CustomLists.RANDOlist[round(82 + save.PixelHelperActor[8].ActorEvents_481._GenINFO[72])])):
-            s = CustomMaps.RandoMap
-            if randomInt(1, round(s[str(CustomLists.RANDOlist[round(82 + save.PixelHelperActor[8].ActorEvents_481._GenINFO[72])][index])])) == 1:
+            r = CustomMaps.RandoMap
+            if randomInt(1, round(r[str(CustomLists.RANDOlist[round(82 + save.PixelHelperActor[8].ActorEvents_481._GenINFO[72])][index])])) == 1:
                 DropSomething(
                     str(CustomLists.RANDOlist[round(82
                       + save.PixelHelperActor[8].ActorEvents_481._GenINFO[72])][index]), 1, 0, 6
-                      * index, 6, 0, 0, i, t
+                      * index, 6, 0, 0, s, i
                 )
-        r = []
-        temp = cache.DNSM
-        cache.DNSM.RandomEventqDL = r
+        temp = []
+        o = cache.DNSM
+        cache.DNSM.RandomEventqDL = temp
         cache.DNSM.RandomEventqDL2 = []
         if randomFloat() < 0.12:
             if randomInt(1, 2) == 1:
@@ -87,17 +87,17 @@ while e < floor(cache.DNSM.RandomEventqDNz):
             else:
                 cache.DNSM.RandomEventqDL.push("SnowC4a")
             cache.DNSM.RandomEventqDL2.push(randomInt(1, 3))
-        for temp in range(len(cache.DNSM.RandomEventqDL)):
+        for o in range(len(cache.DNSM.RandomEventqDL)):
             DropSomething(
-                str(cache.DNSM.RandomEventqDL[temp]),
-                cache.DNSM.RandomEventqDL2[temp], 0, temp,
-                len(cache.DNSM.RandomEventqDL), 0, 0, i, t
+                str(cache.DNSM.RandomEventqDL[o]),
+                cache.DNSM.RandomEventqDL2[o], 0, o,
+                len(cache.DNSM.RandomEventqDL), 0, 0, s, i
             )
         if GetBribeBonus("27" = Random Garbage) == 1:
-            s = 0
-            while s < randomInt(1, 4):
-                s += 1
-                DropSomething("Island0", 1, 0, randomInt(1, 8), 10, 0, 0, i, t)
+            r = 0
+            while r < randomInt(1, 4):
+                r += 1
+                DropSomething("Island0", 1, 0, randomInt(1, 8), 10, 0, 0, s, i)
         if save.Dream[11] > 0:
             save.OptionsListAccount[193 = Bosses killed for Food Lust] += 1
 ```
@@ -151,11 +151,11 @@ else:
 
 ### FractalIslandBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 if cache.DNSM.FracIsBn is set
-    then cache.DNSM.FracIsBn[floor(t)] else 0
+    then cache.DNSM.FracIsBn[floor(i)] else 0
 ```
 
 **Reads:** `DNSM`  
@@ -173,37 +173,37 @@ round(
 
 ### KillroyBonuses
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0:
+if i == 0:
     return 1 + save.OptionsListAccount[228 = Killroy Skull Shop purchases, Artifact Find]
         / (300 + save.OptionsListAccount[228 = Killroy Skull Shop purchases, Artifact Find])
-elif t == 1:
+elif i == 1:
     return 1 + save.OptionsListAccount[229 = Killroy Skull Shop purchases, Crop Evolution]
         / (300 + save.OptionsListAccount[229 = Killroy Skull Shop purchases, Crop Evolution])
           * 9
-elif t == 2:
+elif i == 2:
     return 1 + save.OptionsListAccount[230 = Killroy Skull Shop purchases, Jade Gain]
         / (300 + save.OptionsListAccount[230 = Killroy Skull Shop purchases, Jade Gain])
           * 2
-elif t == 3:
+elif i == 3:
     return save.OptionsListAccount[467 = Killroy Skull Shop purchases, Gallery]
         / (200 + save.OptionsListAccount[467 = Killroy Skull Shop purchases, Gallery])
           * 10
-elif t == 4:
+elif i == 4:
     return 1 + save.OptionsListAccount[468 = Killroy Skull Shop purchases, Masterclass drops]
         / (200 + save.OptionsListAccount[468 = Killroy Skull Shop purchases, Masterclass drops])
           * 1.3
-elif t == 5:
+elif i == 5:
     return 1 + save.OptionsListAccount[469 = Killroy Skull Shop purchases, World 7 skill EXP]
         / (150 + save.OptionsListAccount[469 = Killroy Skull Shop purchases, World 7 skill EXP])
           * 0.8
-elif t == 6:
+elif i == 6:
     return save.OptionsListAccount[470 = Killroy Skull Shop purchases, daily coral]
         / (250 + save.OptionsListAccount[470 = Killroy Skull Shop purchases, daily coral])
           * 25
-elif t == 7:
+elif i == 7:
     return 1 + save.OptionsListAccount[471 = Killroy Skull Shop purchases, last offer]
         / (200 + save.OptionsListAccount[471 = Killroy Skull Shop purchases, last offer])
           * 2
@@ -215,33 +215,33 @@ else:
 
 ### MapOfEvent
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 cache.DNSM.RandomEventqDL = []
 cache.DNSM.RandomEventqDT = []
-if t in (0, 1, 3, 4):
+if i in (0, 1, 3, 4):
     e = 0
-    o = CustomLists.RANDOlist[68]
-    while e < len(o):
-        i = o[e]
+    u = CustomLists.RANDOlist[68]
+    while e < len(u):
+        s = u[e]
         e += 1
-        cache.DNSM.RandomEventqDL.push(i)
-if t == 0 or t == 1 or t == 3:
+        cache.DNSM.RandomEventqDL.push(s)
+if i == 0 or i == 1 or i == 3:
     e = 0
-    o = CustomLists.RANDOlist[69]
-    while e < len(o):
-        i = o[e]
+    u = CustomLists.RANDOlist[69]
+    while e < len(u):
+        s = u[e]
         e += 1
-        cache.DNSM.RandomEventqDL.push(i)
-if t == 0 or t == 2:
+        cache.DNSM.RandomEventqDL.push(s)
+if i == 0 or i == 2:
     e = 0
-    o = CustomLists.RANDOlist[70]
-    while e < len(o):
-        i = o[e]
+    u = CustomLists.RANDOlist[70]
+    while e < len(u):
+        s = u[e]
         e += 1
-        cache.DNSM.RandomEventqDL.push(i)
-if t == -1 or len(cache.DNSM.RandomEventqDL) == 0:
+        cache.DNSM.RandomEventqDL.push(s)
+if i == -1 or len(cache.DNSM.RandomEventqDL) == 0:
     return 1
 else:
     FirebaseStorage.makeRandom(round(floor(save.TimeAway.GlobalTime / 3600)
@@ -260,15 +260,15 @@ else:
 
 ### PlayerSwapBG
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t >= len(save.GetPlayersUsernames):
+if i >= len(save.GetPlayersUsernames):
     return 0
-if save.GetPlayersUsernames[floor(t)] == save.UserInfo[0]:
+if save.GetPlayersUsernames[floor(i)] == save.UserInfo[0]:
     cache.DNSM.RandomEventqDN = save.CurrentMap
 else:
-    cache.DNSM.RandomEventqDN = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(t)])].CurrentMap
+    cache.DNSM.RandomEventqDN = save.PlayerDATABASE[str(save.GetPlayersUsernames[floor(i)])].CurrentMap
 if cache.DNSM.RandomEventqDN >= 300:
     return 14
 elif cache.DNSM.RandomEventqDN >= 250:
@@ -301,6 +301,18 @@ elif cache.DNSM.RandomEventqDN in (26, 27, 28, 29):
     return 3
 elif cache.DNSM.RandomEventqDN in (8, 9, 15, 38):
     return 9
+elif cache.DNSM.RandomEventqDN == 3:
+    return 15
+elif cache.DNSM.RandomEventqDN == 25:
+    return 16
+elif cache.DNSM.RandomEventqDN == 33 or cache.DNSM.RandomEventqDN == 34:
+    return 17
+elif cache.DNSM.RandomEventqDN == 35:
+    return 18
+elif cache.DNSM.RandomEventqDN == 44:
+    return 19
+elif cache.DNSM.RandomEventqDN == 45:
+    return 20
 else:
     return 0
 ```
@@ -309,21 +321,21 @@ else:
 
 ### PtySizeHPBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 if "zFishingD" == getCurrentSceneName() then floor(100 * pow(1, 1.5))
-  / 100 else floor(100 * pow(max(1, t), 1.5))
+  / 100 else floor(100 * pow(max(1, i), 1.5))
   / 100
 ```
 
 ### PtySizeLootBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 floor(
-    100 * pow(max(1, t), 0.177)
+    100 * pow(max(1, i), 0.177)
     + 5 * save.OptionsListAccount[166]
     + GetBribeBonus("39" = Loot Table Tampering)
 ) / 100

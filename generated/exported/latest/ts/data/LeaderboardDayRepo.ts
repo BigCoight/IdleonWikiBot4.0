@@ -10,6 +10,42 @@ export const initLeaderboardDayRepo = () => {
         new LeaderboardDayBase(0, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
+            "slot": "R0:178",
+            "day": 178,
+            "first": {
+                "name": "ryujinsan",
+                "score": 91
+            },
+            "second": {
+                "name": "TheReturnedxD",
+                "score": 89
+            },
+            "third": {
+                "name": "Cassarcy1",
+                "score": 89
+            }
+        }),
+        new LeaderboardDayBase(1, <LeaderboardDayModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
+            "slot": "R0:177",
+            "day": 177,
+            "first": {
+                "name": "TheReturnedxD",
+                "score": 89
+            },
+            "second": {
+                "name": "Cassarcy1",
+                "score": 89
+            },
+            "third": {
+                "name": "F1N4L_8",
+                "score": 88
+            }
+        }),
+        new LeaderboardDayBase(2, <LeaderboardDayModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
             "slot": "R0:165",
             "day": 165,
             "first": {
@@ -25,7 +61,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 87
             }
         }),
-        new LeaderboardDayBase(1, <LeaderboardDayModel>{
+        new LeaderboardDayBase(3, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:160",
@@ -43,7 +79,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 87
             }
         }),
-        new LeaderboardDayBase(2, <LeaderboardDayModel>{
+        new LeaderboardDayBase(4, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:153",
@@ -61,7 +97,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 87
             }
         }),
-        new LeaderboardDayBase(3, <LeaderboardDayModel>{
+        new LeaderboardDayBase(5, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:145",
@@ -79,7 +115,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 86
             }
         }),
-        new LeaderboardDayBase(4, <LeaderboardDayModel>{
+        new LeaderboardDayBase(6, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:136",
@@ -97,7 +133,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 86
             }
         }),
-        new LeaderboardDayBase(5, <LeaderboardDayModel>{
+        new LeaderboardDayBase(7, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:135",
@@ -115,7 +151,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 86
             }
         }),
-        new LeaderboardDayBase(6, <LeaderboardDayModel>{
+        new LeaderboardDayBase(8, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:130",
@@ -133,7 +169,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 86
             }
         }),
-        new LeaderboardDayBase(7, <LeaderboardDayModel>{
+        new LeaderboardDayBase(9, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:124",
@@ -151,7 +187,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 87
             }
         }),
-        new LeaderboardDayBase(8, <LeaderboardDayModel>{
+        new LeaderboardDayBase(10, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:120",
@@ -169,7 +205,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 88
             }
         }),
-        new LeaderboardDayBase(9, <LeaderboardDayModel>{
+        new LeaderboardDayBase(11, <LeaderboardDayModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:114",
@@ -187,7 +223,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 87
             }
         }),
-        new LeaderboardDayBase(10, <LeaderboardDayModel>{
+        new LeaderboardDayBase(12, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:171",
@@ -205,7 +241,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 72
             }
         }),
-        new LeaderboardDayBase(11, <LeaderboardDayModel>{
+        new LeaderboardDayBase(13, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:168",
@@ -223,7 +259,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 71
             }
         }),
-        new LeaderboardDayBase(12, <LeaderboardDayModel>{
+        new LeaderboardDayBase(14, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:146",
@@ -241,7 +277,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 70
             }
         }),
-        new LeaderboardDayBase(13, <LeaderboardDayModel>{
+        new LeaderboardDayBase(15, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:140",
@@ -259,7 +295,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 70
             }
         }),
-        new LeaderboardDayBase(14, <LeaderboardDayModel>{
+        new LeaderboardDayBase(16, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:138",
@@ -277,7 +313,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 70
             }
         }),
-        new LeaderboardDayBase(15, <LeaderboardDayModel>{
+        new LeaderboardDayBase(17, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:131",
@@ -295,7 +331,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 70
             }
         }),
-        new LeaderboardDayBase(16, <LeaderboardDayModel>{
+        new LeaderboardDayBase(18, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:130",
@@ -313,7 +349,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 69
             }
         }),
-        new LeaderboardDayBase(17, <LeaderboardDayModel>{
+        new LeaderboardDayBase(19, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:128",
@@ -331,7 +367,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 69
             }
         }),
-        new LeaderboardDayBase(18, <LeaderboardDayModel>{
+        new LeaderboardDayBase(20, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:126",
@@ -349,7 +385,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 69
             }
         }),
-        new LeaderboardDayBase(19, <LeaderboardDayModel>{
+        new LeaderboardDayBase(21, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:125",
@@ -367,7 +403,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 68
             }
         }),
-        new LeaderboardDayBase(20, <LeaderboardDayModel>{
+        new LeaderboardDayBase(22, <LeaderboardDayModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:114",
@@ -385,7 +421,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 69
             }
         }),
-        new LeaderboardDayBase(21, <LeaderboardDayModel>{
+        new LeaderboardDayBase(23, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:169",
@@ -403,7 +439,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 25
             }
         }),
-        new LeaderboardDayBase(22, <LeaderboardDayModel>{
+        new LeaderboardDayBase(24, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:140",
@@ -421,7 +457,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 24
             }
         }),
-        new LeaderboardDayBase(23, <LeaderboardDayModel>{
+        new LeaderboardDayBase(25, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:132",
@@ -439,7 +475,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 22
             }
         }),
-        new LeaderboardDayBase(24, <LeaderboardDayModel>{
+        new LeaderboardDayBase(26, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:128",
@@ -457,7 +493,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 21
             }
         }),
-        new LeaderboardDayBase(25, <LeaderboardDayModel>{
+        new LeaderboardDayBase(27, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:127",
@@ -475,7 +511,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 19
             }
         }),
-        new LeaderboardDayBase(26, <LeaderboardDayModel>{
+        new LeaderboardDayBase(28, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:126",
@@ -493,7 +529,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 18
             }
         }),
-        new LeaderboardDayBase(27, <LeaderboardDayModel>{
+        new LeaderboardDayBase(29, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:120",
@@ -511,7 +547,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 31
             }
         }),
-        new LeaderboardDayBase(28, <LeaderboardDayModel>{
+        new LeaderboardDayBase(30, <LeaderboardDayModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:114",
@@ -529,7 +565,79 @@ export const initLeaderboardDayRepo = () => {
                 "score": 31
             }
         }),
-        new LeaderboardDayBase(29, <LeaderboardDayModel>{
+        new LeaderboardDayBase(31, <LeaderboardDayModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:304",
+            "day": 304,
+            "first": {
+                "name": "heyoooooooooo",
+                "score": 2
+            },
+            "second": {
+                "name": "YinYang1357",
+                "score": 2
+            },
+            "third": {
+                "name": "szillaz",
+                "score": 2
+            }
+        }),
+        new LeaderboardDayBase(32, <LeaderboardDayModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:303",
+            "day": 303,
+            "first": {
+                "name": "YinYang1357",
+                "score": 1
+            },
+            "second": {
+                "name": "GrumpiestHippo",
+                "score": 1
+            },
+            "third": {
+                "name": "AlThane",
+                "score": 1
+            }
+        }),
+        new LeaderboardDayBase(33, <LeaderboardDayModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:302",
+            "day": 302,
+            "first": {
+                "name": "Objekt_01",
+                "score": 0
+            },
+            "second": {
+                "name": "Zenos0",
+                "score": 0
+            },
+            "third": {
+                "name": "szillaz",
+                "score": 0
+            }
+        }),
+        new LeaderboardDayBase(34, <LeaderboardDayModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:301",
+            "day": 301,
+            "first": {
+                "name": "heyoooooooooo",
+                "score": 0
+            },
+            "second": {
+                "name": "Faeturim",
+                "score": 0
+            },
+            "third": {
+                "name": "Objekt_01",
+                "score": 0
+            }
+        }),
+        new LeaderboardDayBase(35, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:299",
@@ -547,7 +655,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 15
             }
         }),
-        new LeaderboardDayBase(30, <LeaderboardDayModel>{
+        new LeaderboardDayBase(36, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:298",
@@ -565,7 +673,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 15
             }
         }),
-        new LeaderboardDayBase(31, <LeaderboardDayModel>{
+        new LeaderboardDayBase(37, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:291",
@@ -583,7 +691,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 14
             }
         }),
-        new LeaderboardDayBase(32, <LeaderboardDayModel>{
+        new LeaderboardDayBase(38, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:289",
@@ -601,7 +709,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 14
             }
         }),
-        new LeaderboardDayBase(33, <LeaderboardDayModel>{
+        new LeaderboardDayBase(39, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:288",
@@ -619,7 +727,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 14
             }
         }),
-        new LeaderboardDayBase(34, <LeaderboardDayModel>{
+        new LeaderboardDayBase(40, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:283",
@@ -637,7 +745,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 14
             }
         }),
-        new LeaderboardDayBase(35, <LeaderboardDayModel>{
+        new LeaderboardDayBase(41, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:281",
@@ -655,7 +763,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 14
             }
         }),
-        new LeaderboardDayBase(36, <LeaderboardDayModel>{
+        new LeaderboardDayBase(42, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:280",
@@ -673,7 +781,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(37, <LeaderboardDayModel>{
+        new LeaderboardDayBase(43, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:279",
@@ -691,7 +799,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(38, <LeaderboardDayModel>{
+        new LeaderboardDayBase(44, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:274",
@@ -709,7 +817,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(39, <LeaderboardDayModel>{
+        new LeaderboardDayBase(45, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:269",
@@ -727,7 +835,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 12
             }
         }),
-        new LeaderboardDayBase(40, <LeaderboardDayModel>{
+        new LeaderboardDayBase(46, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:268",
@@ -745,7 +853,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 11
             }
         }),
-        new LeaderboardDayBase(41, <LeaderboardDayModel>{
+        new LeaderboardDayBase(47, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:266",
@@ -763,7 +871,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 11
             }
         }),
-        new LeaderboardDayBase(42, <LeaderboardDayModel>{
+        new LeaderboardDayBase(48, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:264",
@@ -781,7 +889,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 10
             }
         }),
-        new LeaderboardDayBase(43, <LeaderboardDayModel>{
+        new LeaderboardDayBase(49, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:263",
@@ -799,7 +907,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 10
             }
         }),
-        new LeaderboardDayBase(44, <LeaderboardDayModel>{
+        new LeaderboardDayBase(50, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:262",
@@ -817,7 +925,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 9
             }
         }),
-        new LeaderboardDayBase(45, <LeaderboardDayModel>{
+        new LeaderboardDayBase(51, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:261",
@@ -835,7 +943,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 9
             }
         }),
-        new LeaderboardDayBase(46, <LeaderboardDayModel>{
+        new LeaderboardDayBase(52, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:260",
@@ -853,7 +961,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 8
             }
         }),
-        new LeaderboardDayBase(47, <LeaderboardDayModel>{
+        new LeaderboardDayBase(53, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:259",
@@ -871,7 +979,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 8
             }
         }),
-        new LeaderboardDayBase(48, <LeaderboardDayModel>{
+        new LeaderboardDayBase(54, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:258",
@@ -889,7 +997,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 7
             }
         }),
-        new LeaderboardDayBase(49, <LeaderboardDayModel>{
+        new LeaderboardDayBase(55, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:257",
@@ -907,7 +1015,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 7
             }
         }),
-        new LeaderboardDayBase(50, <LeaderboardDayModel>{
+        new LeaderboardDayBase(56, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:256",
@@ -925,7 +1033,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 6
             }
         }),
-        new LeaderboardDayBase(51, <LeaderboardDayModel>{
+        new LeaderboardDayBase(57, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:255",
@@ -943,7 +1051,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 6
             }
         }),
-        new LeaderboardDayBase(52, <LeaderboardDayModel>{
+        new LeaderboardDayBase(58, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:254",
@@ -961,7 +1069,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 5
             }
         }),
-        new LeaderboardDayBase(53, <LeaderboardDayModel>{
+        new LeaderboardDayBase(59, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:253",
@@ -979,7 +1087,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 4
             }
         }),
-        new LeaderboardDayBase(54, <LeaderboardDayModel>{
+        new LeaderboardDayBase(60, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:252",
@@ -997,7 +1105,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 4
             }
         }),
-        new LeaderboardDayBase(55, <LeaderboardDayModel>{
+        new LeaderboardDayBase(61, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:251",
@@ -1015,7 +1123,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 3
             }
         }),
-        new LeaderboardDayBase(56, <LeaderboardDayModel>{
+        new LeaderboardDayBase(62, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:250",
@@ -1033,7 +1141,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 2
             }
         }),
-        new LeaderboardDayBase(57, <LeaderboardDayModel>{
+        new LeaderboardDayBase(63, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:249",
@@ -1051,7 +1159,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 1
             }
         }),
-        new LeaderboardDayBase(58, <LeaderboardDayModel>{
+        new LeaderboardDayBase(64, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:248",
@@ -1069,7 +1177,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 0
             }
         }),
-        new LeaderboardDayBase(59, <LeaderboardDayModel>{
+        new LeaderboardDayBase(65, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:247",
@@ -1087,7 +1195,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 0
             }
         }),
-        new LeaderboardDayBase(60, <LeaderboardDayModel>{
+        new LeaderboardDayBase(66, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:246",
@@ -1105,7 +1213,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 14
             }
         }),
-        new LeaderboardDayBase(61, <LeaderboardDayModel>{
+        new LeaderboardDayBase(67, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:245",
@@ -1123,7 +1231,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(62, <LeaderboardDayModel>{
+        new LeaderboardDayBase(68, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:244",
@@ -1141,7 +1249,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(63, <LeaderboardDayModel>{
+        new LeaderboardDayBase(69, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:242",
@@ -1159,7 +1267,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(64, <LeaderboardDayModel>{
+        new LeaderboardDayBase(70, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:239",
@@ -1177,7 +1285,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(65, <LeaderboardDayModel>{
+        new LeaderboardDayBase(71, <LeaderboardDayModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:238",
@@ -1195,7 +1303,79 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(66, <LeaderboardDayModel>{
+        new LeaderboardDayBase(72, <LeaderboardDayModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:304",
+            "day": 304,
+            "first": {
+                "name": "yuguito",
+                "score": 12
+            },
+            "second": {
+                "name": "Smilehul",
+                "score": 12
+            },
+            "third": {
+                "name": "Witt187",
+                "score": 12
+            }
+        }),
+        new LeaderboardDayBase(73, <LeaderboardDayModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:303",
+            "day": 303,
+            "first": {
+                "name": "Schmerzy",
+                "score": 10
+            },
+            "second": {
+                "name": "grimmdus",
+                "score": 10
+            },
+            "third": {
+                "name": "or3301",
+                "score": 10
+            }
+        }),
+        new LeaderboardDayBase(74, <LeaderboardDayModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:302",
+            "day": 302,
+            "first": {
+                "name": "Bjhop",
+                "score": 7
+            },
+            "second": {
+                "name": "yuguito",
+                "score": 7
+            },
+            "third": {
+                "name": "stan23",
+                "score": 7
+            }
+        }),
+        new LeaderboardDayBase(75, <LeaderboardDayModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:301",
+            "day": 301,
+            "first": {
+                "name": "elizoas",
+                "score": 4
+            },
+            "second": {
+                "name": "roke91",
+                "score": 4
+            },
+            "third": {
+                "name": "MuffinSamurai",
+                "score": 4
+            }
+        }),
+        new LeaderboardDayBase(76, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:299",
@@ -1213,7 +1393,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 111
             }
         }),
-        new LeaderboardDayBase(67, <LeaderboardDayModel>{
+        new LeaderboardDayBase(77, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:298",
@@ -1231,7 +1411,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 109
             }
         }),
-        new LeaderboardDayBase(68, <LeaderboardDayModel>{
+        new LeaderboardDayBase(78, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:297",
@@ -1249,7 +1429,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 108
             }
         }),
-        new LeaderboardDayBase(69, <LeaderboardDayModel>{
+        new LeaderboardDayBase(79, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:296",
@@ -1267,7 +1447,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 107
             }
         }),
-        new LeaderboardDayBase(70, <LeaderboardDayModel>{
+        new LeaderboardDayBase(80, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:295",
@@ -1285,7 +1465,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 105
             }
         }),
-        new LeaderboardDayBase(71, <LeaderboardDayModel>{
+        new LeaderboardDayBase(81, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:294",
@@ -1303,7 +1483,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 104
             }
         }),
-        new LeaderboardDayBase(72, <LeaderboardDayModel>{
+        new LeaderboardDayBase(82, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:293",
@@ -1321,7 +1501,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 102
             }
         }),
-        new LeaderboardDayBase(73, <LeaderboardDayModel>{
+        new LeaderboardDayBase(83, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:292",
@@ -1339,7 +1519,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 101
             }
         }),
-        new LeaderboardDayBase(74, <LeaderboardDayModel>{
+        new LeaderboardDayBase(84, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:291",
@@ -1357,7 +1537,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 100
             }
         }),
-        new LeaderboardDayBase(75, <LeaderboardDayModel>{
+        new LeaderboardDayBase(85, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:290",
@@ -1375,7 +1555,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 98
             }
         }),
-        new LeaderboardDayBase(76, <LeaderboardDayModel>{
+        new LeaderboardDayBase(86, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:289",
@@ -1393,7 +1573,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 97
             }
         }),
-        new LeaderboardDayBase(77, <LeaderboardDayModel>{
+        new LeaderboardDayBase(87, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:288",
@@ -1411,7 +1591,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 95
             }
         }),
-        new LeaderboardDayBase(78, <LeaderboardDayModel>{
+        new LeaderboardDayBase(88, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:287",
@@ -1429,7 +1609,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 94
             }
         }),
-        new LeaderboardDayBase(79, <LeaderboardDayModel>{
+        new LeaderboardDayBase(89, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:286",
@@ -1447,7 +1627,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 92
             }
         }),
-        new LeaderboardDayBase(80, <LeaderboardDayModel>{
+        new LeaderboardDayBase(90, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:285",
@@ -1465,7 +1645,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 90
             }
         }),
-        new LeaderboardDayBase(81, <LeaderboardDayModel>{
+        new LeaderboardDayBase(91, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:284",
@@ -1483,7 +1663,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 89
             }
         }),
-        new LeaderboardDayBase(82, <LeaderboardDayModel>{
+        new LeaderboardDayBase(92, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:283",
@@ -1501,7 +1681,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 87
             }
         }),
-        new LeaderboardDayBase(83, <LeaderboardDayModel>{
+        new LeaderboardDayBase(93, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:282",
@@ -1519,7 +1699,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 86
             }
         }),
-        new LeaderboardDayBase(84, <LeaderboardDayModel>{
+        new LeaderboardDayBase(94, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:281",
@@ -1537,7 +1717,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 84
             }
         }),
-        new LeaderboardDayBase(85, <LeaderboardDayModel>{
+        new LeaderboardDayBase(95, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:280",
@@ -1555,7 +1735,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 82
             }
         }),
-        new LeaderboardDayBase(86, <LeaderboardDayModel>{
+        new LeaderboardDayBase(96, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:279",
@@ -1573,7 +1753,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 80
             }
         }),
-        new LeaderboardDayBase(87, <LeaderboardDayModel>{
+        new LeaderboardDayBase(97, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:278",
@@ -1591,7 +1771,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 79
             }
         }),
-        new LeaderboardDayBase(88, <LeaderboardDayModel>{
+        new LeaderboardDayBase(98, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:277",
@@ -1609,7 +1789,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 77
             }
         }),
-        new LeaderboardDayBase(89, <LeaderboardDayModel>{
+        new LeaderboardDayBase(99, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:276",
@@ -1627,7 +1807,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 75
             }
         }),
-        new LeaderboardDayBase(90, <LeaderboardDayModel>{
+        new LeaderboardDayBase(100, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:275",
@@ -1645,7 +1825,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 73
             }
         }),
-        new LeaderboardDayBase(91, <LeaderboardDayModel>{
+        new LeaderboardDayBase(101, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:274",
@@ -1663,7 +1843,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 71
             }
         }),
-        new LeaderboardDayBase(92, <LeaderboardDayModel>{
+        new LeaderboardDayBase(102, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:273",
@@ -1681,7 +1861,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 69
             }
         }),
-        new LeaderboardDayBase(93, <LeaderboardDayModel>{
+        new LeaderboardDayBase(103, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:272",
@@ -1699,7 +1879,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 67
             }
         }),
-        new LeaderboardDayBase(94, <LeaderboardDayModel>{
+        new LeaderboardDayBase(104, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:271",
@@ -1717,7 +1897,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 65
             }
         }),
-        new LeaderboardDayBase(95, <LeaderboardDayModel>{
+        new LeaderboardDayBase(105, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:270",
@@ -1735,7 +1915,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 63
             }
         }),
-        new LeaderboardDayBase(96, <LeaderboardDayModel>{
+        new LeaderboardDayBase(106, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:269",
@@ -1753,7 +1933,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 61
             }
         }),
-        new LeaderboardDayBase(97, <LeaderboardDayModel>{
+        new LeaderboardDayBase(107, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:268",
@@ -1771,7 +1951,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 59
             }
         }),
-        new LeaderboardDayBase(98, <LeaderboardDayModel>{
+        new LeaderboardDayBase(108, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:267",
@@ -1789,7 +1969,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 57
             }
         }),
-        new LeaderboardDayBase(99, <LeaderboardDayModel>{
+        new LeaderboardDayBase(109, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:266",
@@ -1807,7 +1987,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 55
             }
         }),
-        new LeaderboardDayBase(100, <LeaderboardDayModel>{
+        new LeaderboardDayBase(110, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:265",
@@ -1825,7 +2005,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 53
             }
         }),
-        new LeaderboardDayBase(101, <LeaderboardDayModel>{
+        new LeaderboardDayBase(111, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:264",
@@ -1843,7 +2023,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 51
             }
         }),
-        new LeaderboardDayBase(102, <LeaderboardDayModel>{
+        new LeaderboardDayBase(112, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:263",
@@ -1861,7 +2041,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 48
             }
         }),
-        new LeaderboardDayBase(103, <LeaderboardDayModel>{
+        new LeaderboardDayBase(113, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:262",
@@ -1879,7 +2059,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 46
             }
         }),
-        new LeaderboardDayBase(104, <LeaderboardDayModel>{
+        new LeaderboardDayBase(114, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:261",
@@ -1897,7 +2077,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 44
             }
         }),
-        new LeaderboardDayBase(105, <LeaderboardDayModel>{
+        new LeaderboardDayBase(115, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:260",
@@ -1915,7 +2095,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 41
             }
         }),
-        new LeaderboardDayBase(106, <LeaderboardDayModel>{
+        new LeaderboardDayBase(116, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:259",
@@ -1933,7 +2113,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 38
             }
         }),
-        new LeaderboardDayBase(107, <LeaderboardDayModel>{
+        new LeaderboardDayBase(117, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:258",
@@ -1951,7 +2131,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 36
             }
         }),
-        new LeaderboardDayBase(108, <LeaderboardDayModel>{
+        new LeaderboardDayBase(118, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:257",
@@ -1969,7 +2149,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 33
             }
         }),
-        new LeaderboardDayBase(109, <LeaderboardDayModel>{
+        new LeaderboardDayBase(119, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:256",
@@ -1987,7 +2167,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 30
             }
         }),
-        new LeaderboardDayBase(110, <LeaderboardDayModel>{
+        new LeaderboardDayBase(120, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:255",
@@ -2005,7 +2185,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 28
             }
         }),
-        new LeaderboardDayBase(111, <LeaderboardDayModel>{
+        new LeaderboardDayBase(121, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:254",
@@ -2023,7 +2203,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 25
             }
         }),
-        new LeaderboardDayBase(112, <LeaderboardDayModel>{
+        new LeaderboardDayBase(122, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:253",
@@ -2041,7 +2221,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 22
             }
         }),
-        new LeaderboardDayBase(113, <LeaderboardDayModel>{
+        new LeaderboardDayBase(123, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:252",
@@ -2059,7 +2239,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 19
             }
         }),
-        new LeaderboardDayBase(114, <LeaderboardDayModel>{
+        new LeaderboardDayBase(124, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:251",
@@ -2077,7 +2257,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 16
             }
         }),
-        new LeaderboardDayBase(115, <LeaderboardDayModel>{
+        new LeaderboardDayBase(125, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:250",
@@ -2095,7 +2275,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 13
             }
         }),
-        new LeaderboardDayBase(116, <LeaderboardDayModel>{
+        new LeaderboardDayBase(126, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:249",
@@ -2113,7 +2293,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 10
             }
         }),
-        new LeaderboardDayBase(117, <LeaderboardDayModel>{
+        new LeaderboardDayBase(127, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:248",
@@ -2131,7 +2311,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 7
             }
         }),
-        new LeaderboardDayBase(118, <LeaderboardDayModel>{
+        new LeaderboardDayBase(128, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:247",
@@ -2149,7 +2329,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 4
             }
         }),
-        new LeaderboardDayBase(119, <LeaderboardDayModel>{
+        new LeaderboardDayBase(129, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:246",
@@ -2167,7 +2347,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 86
             }
         }),
-        new LeaderboardDayBase(120, <LeaderboardDayModel>{
+        new LeaderboardDayBase(130, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:245",
@@ -2185,7 +2365,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 84
             }
         }),
-        new LeaderboardDayBase(121, <LeaderboardDayModel>{
+        new LeaderboardDayBase(131, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:244",
@@ -2203,7 +2383,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 82
             }
         }),
-        new LeaderboardDayBase(122, <LeaderboardDayModel>{
+        new LeaderboardDayBase(132, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:243",
@@ -2221,7 +2401,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 79
             }
         }),
-        new LeaderboardDayBase(123, <LeaderboardDayModel>{
+        new LeaderboardDayBase(133, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:242",
@@ -2239,7 +2419,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 77
             }
         }),
-        new LeaderboardDayBase(124, <LeaderboardDayModel>{
+        new LeaderboardDayBase(134, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:241",
@@ -2257,7 +2437,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 75
             }
         }),
-        new LeaderboardDayBase(125, <LeaderboardDayModel>{
+        new LeaderboardDayBase(135, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:240",
@@ -2275,7 +2455,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 72
             }
         }),
-        new LeaderboardDayBase(126, <LeaderboardDayModel>{
+        new LeaderboardDayBase(136, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:239",
@@ -2293,7 +2473,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 70
             }
         }),
-        new LeaderboardDayBase(127, <LeaderboardDayModel>{
+        new LeaderboardDayBase(137, <LeaderboardDayModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:238",
@@ -2311,7 +2491,79 @@ export const initLeaderboardDayRepo = () => {
                 "score": 68
             }
         }),
-        new LeaderboardDayBase(128, <LeaderboardDayModel>{
+        new LeaderboardDayBase(138, <LeaderboardDayModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:304",
+            "day": 304,
+            "first": {
+                "name": "kynta",
+                "score": 67
+            },
+            "second": {
+                "name": "Kharzark",
+                "score": 62
+            },
+            "third": {
+                "name": "Polarthief",
+                "score": 61
+            }
+        }),
+        new LeaderboardDayBase(139, <LeaderboardDayModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:303",
+            "day": 303,
+            "first": {
+                "name": "kynta",
+                "score": 54
+            },
+            "second": {
+                "name": "Recursively",
+                "score": 53
+            },
+            "third": {
+                "name": "Mijolnir",
+                "score": 51
+            }
+        }),
+        new LeaderboardDayBase(140, <LeaderboardDayModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:302",
+            "day": 302,
+            "first": {
+                "name": "Recursively",
+                "score": 48
+            },
+            "second": {
+                "name": "Lucyler",
+                "score": 47
+            },
+            "third": {
+                "name": "Polarthief",
+                "score": 44
+            }
+        }),
+        new LeaderboardDayBase(141, <LeaderboardDayModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:301",
+            "day": 301,
+            "first": {
+                "name": "Lucyler",
+                "score": 38
+            },
+            "second": {
+                "name": "Polarthief",
+                "score": 35
+            },
+            "third": {
+                "name": "DoggoYT",
+                "score": 31
+            }
+        }),
+        new LeaderboardDayBase(142, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:299",
@@ -2329,7 +2581,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 590
             }
         }),
-        new LeaderboardDayBase(129, <LeaderboardDayModel>{
+        new LeaderboardDayBase(143, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:298",
@@ -2347,7 +2599,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 574
             }
         }),
-        new LeaderboardDayBase(130, <LeaderboardDayModel>{
+        new LeaderboardDayBase(144, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:297",
@@ -2365,7 +2617,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 558
             }
         }),
-        new LeaderboardDayBase(131, <LeaderboardDayModel>{
+        new LeaderboardDayBase(145, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:296",
@@ -2383,7 +2635,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 545
             }
         }),
-        new LeaderboardDayBase(132, <LeaderboardDayModel>{
+        new LeaderboardDayBase(146, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:295",
@@ -2401,7 +2653,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 532
             }
         }),
-        new LeaderboardDayBase(133, <LeaderboardDayModel>{
+        new LeaderboardDayBase(147, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:294",
@@ -2419,7 +2671,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 521
             }
         }),
-        new LeaderboardDayBase(134, <LeaderboardDayModel>{
+        new LeaderboardDayBase(148, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:293",
@@ -2437,7 +2689,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 511
             }
         }),
-        new LeaderboardDayBase(135, <LeaderboardDayModel>{
+        new LeaderboardDayBase(149, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:292",
@@ -2455,7 +2707,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 499
             }
         }),
-        new LeaderboardDayBase(136, <LeaderboardDayModel>{
+        new LeaderboardDayBase(150, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:291",
@@ -2473,7 +2725,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 490
             }
         }),
-        new LeaderboardDayBase(137, <LeaderboardDayModel>{
+        new LeaderboardDayBase(151, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:290",
@@ -2491,7 +2743,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 473
             }
         }),
-        new LeaderboardDayBase(138, <LeaderboardDayModel>{
+        new LeaderboardDayBase(152, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:289",
@@ -2509,7 +2761,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 461
             }
         }),
-        new LeaderboardDayBase(139, <LeaderboardDayModel>{
+        new LeaderboardDayBase(153, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:288",
@@ -2527,7 +2779,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 452
             }
         }),
-        new LeaderboardDayBase(140, <LeaderboardDayModel>{
+        new LeaderboardDayBase(154, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:287",
@@ -2545,7 +2797,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 438
             }
         }),
-        new LeaderboardDayBase(141, <LeaderboardDayModel>{
+        new LeaderboardDayBase(155, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:286",
@@ -2563,7 +2815,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 430
             }
         }),
-        new LeaderboardDayBase(142, <LeaderboardDayModel>{
+        new LeaderboardDayBase(156, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:285",
@@ -2581,7 +2833,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 416
             }
         }),
-        new LeaderboardDayBase(143, <LeaderboardDayModel>{
+        new LeaderboardDayBase(157, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:284",
@@ -2599,7 +2851,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 407
             }
         }),
-        new LeaderboardDayBase(144, <LeaderboardDayModel>{
+        new LeaderboardDayBase(158, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:283",
@@ -2617,7 +2869,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 399
             }
         }),
-        new LeaderboardDayBase(145, <LeaderboardDayModel>{
+        new LeaderboardDayBase(159, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:282",
@@ -2635,7 +2887,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 391
             }
         }),
-        new LeaderboardDayBase(146, <LeaderboardDayModel>{
+        new LeaderboardDayBase(160, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:281",
@@ -2653,7 +2905,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 376
             }
         }),
-        new LeaderboardDayBase(147, <LeaderboardDayModel>{
+        new LeaderboardDayBase(161, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:280",
@@ -2671,7 +2923,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 364
             }
         }),
-        new LeaderboardDayBase(148, <LeaderboardDayModel>{
+        new LeaderboardDayBase(162, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:279",
@@ -2689,7 +2941,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 358
             }
         }),
-        new LeaderboardDayBase(149, <LeaderboardDayModel>{
+        new LeaderboardDayBase(163, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:278",
@@ -2707,7 +2959,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 347
             }
         }),
-        new LeaderboardDayBase(150, <LeaderboardDayModel>{
+        new LeaderboardDayBase(164, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:277",
@@ -2725,7 +2977,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 338
             }
         }),
-        new LeaderboardDayBase(151, <LeaderboardDayModel>{
+        new LeaderboardDayBase(165, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:276",
@@ -2743,7 +2995,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 327
             }
         }),
-        new LeaderboardDayBase(152, <LeaderboardDayModel>{
+        new LeaderboardDayBase(166, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:275",
@@ -2761,7 +3013,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 320
             }
         }),
-        new LeaderboardDayBase(153, <LeaderboardDayModel>{
+        new LeaderboardDayBase(167, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:274",
@@ -2779,7 +3031,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 306
             }
         }),
-        new LeaderboardDayBase(154, <LeaderboardDayModel>{
+        new LeaderboardDayBase(168, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:273",
@@ -2797,7 +3049,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 295
             }
         }),
-        new LeaderboardDayBase(155, <LeaderboardDayModel>{
+        new LeaderboardDayBase(169, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:272",
@@ -2815,7 +3067,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 283
             }
         }),
-        new LeaderboardDayBase(156, <LeaderboardDayModel>{
+        new LeaderboardDayBase(170, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:271",
@@ -2833,7 +3085,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 277
             }
         }),
-        new LeaderboardDayBase(157, <LeaderboardDayModel>{
+        new LeaderboardDayBase(171, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:270",
@@ -2851,7 +3103,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 269
             }
         }),
-        new LeaderboardDayBase(158, <LeaderboardDayModel>{
+        new LeaderboardDayBase(172, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:269",
@@ -2869,7 +3121,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 258
             }
         }),
-        new LeaderboardDayBase(159, <LeaderboardDayModel>{
+        new LeaderboardDayBase(173, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:268",
@@ -2887,7 +3139,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 246
             }
         }),
-        new LeaderboardDayBase(160, <LeaderboardDayModel>{
+        new LeaderboardDayBase(174, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:267",
@@ -2905,7 +3157,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 239
             }
         }),
-        new LeaderboardDayBase(161, <LeaderboardDayModel>{
+        new LeaderboardDayBase(175, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:266",
@@ -2923,7 +3175,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 230
             }
         }),
-        new LeaderboardDayBase(162, <LeaderboardDayModel>{
+        new LeaderboardDayBase(176, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:265",
@@ -2941,7 +3193,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 221
             }
         }),
-        new LeaderboardDayBase(163, <LeaderboardDayModel>{
+        new LeaderboardDayBase(177, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:264",
@@ -2959,7 +3211,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 212
             }
         }),
-        new LeaderboardDayBase(164, <LeaderboardDayModel>{
+        new LeaderboardDayBase(178, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:263",
@@ -2977,7 +3229,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 200
             }
         }),
-        new LeaderboardDayBase(165, <LeaderboardDayModel>{
+        new LeaderboardDayBase(179, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:262",
@@ -2995,7 +3247,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 188
             }
         }),
-        new LeaderboardDayBase(166, <LeaderboardDayModel>{
+        new LeaderboardDayBase(180, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:261",
@@ -3013,7 +3265,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 181
             }
         }),
-        new LeaderboardDayBase(167, <LeaderboardDayModel>{
+        new LeaderboardDayBase(181, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:260",
@@ -3031,7 +3283,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 171
             }
         }),
-        new LeaderboardDayBase(168, <LeaderboardDayModel>{
+        new LeaderboardDayBase(182, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:259",
@@ -3049,7 +3301,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 164
             }
         }),
-        new LeaderboardDayBase(169, <LeaderboardDayModel>{
+        new LeaderboardDayBase(183, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:258",
@@ -3067,7 +3319,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 152
             }
         }),
-        new LeaderboardDayBase(170, <LeaderboardDayModel>{
+        new LeaderboardDayBase(184, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:257",
@@ -3085,7 +3337,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 140
             }
         }),
-        new LeaderboardDayBase(171, <LeaderboardDayModel>{
+        new LeaderboardDayBase(185, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:256",
@@ -3103,7 +3355,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 127
             }
         }),
-        new LeaderboardDayBase(172, <LeaderboardDayModel>{
+        new LeaderboardDayBase(186, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:255",
@@ -3121,7 +3373,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 121
             }
         }),
-        new LeaderboardDayBase(173, <LeaderboardDayModel>{
+        new LeaderboardDayBase(187, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:254",
@@ -3139,7 +3391,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 109
             }
         }),
-        new LeaderboardDayBase(174, <LeaderboardDayModel>{
+        new LeaderboardDayBase(188, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:253",
@@ -3157,7 +3409,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 96
             }
         }),
-        new LeaderboardDayBase(175, <LeaderboardDayModel>{
+        new LeaderboardDayBase(189, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:252",
@@ -3175,7 +3427,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 89
             }
         }),
-        new LeaderboardDayBase(176, <LeaderboardDayModel>{
+        new LeaderboardDayBase(190, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:251",
@@ -3193,7 +3445,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 72
             }
         }),
-        new LeaderboardDayBase(177, <LeaderboardDayModel>{
+        new LeaderboardDayBase(191, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:250",
@@ -3211,7 +3463,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 62
             }
         }),
-        new LeaderboardDayBase(178, <LeaderboardDayModel>{
+        new LeaderboardDayBase(192, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:249",
@@ -3229,7 +3481,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 52
             }
         }),
-        new LeaderboardDayBase(179, <LeaderboardDayModel>{
+        new LeaderboardDayBase(193, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:248",
@@ -3247,7 +3499,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 43
             }
         }),
-        new LeaderboardDayBase(180, <LeaderboardDayModel>{
+        new LeaderboardDayBase(194, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:247",
@@ -3265,7 +3517,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 32
             }
         }),
-        new LeaderboardDayBase(181, <LeaderboardDayModel>{
+        new LeaderboardDayBase(195, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:246",
@@ -3283,7 +3535,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 373
             }
         }),
-        new LeaderboardDayBase(182, <LeaderboardDayModel>{
+        new LeaderboardDayBase(196, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:245",
@@ -3301,7 +3553,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 343
             }
         }),
-        new LeaderboardDayBase(183, <LeaderboardDayModel>{
+        new LeaderboardDayBase(197, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:244",
@@ -3319,7 +3571,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 341
             }
         }),
-        new LeaderboardDayBase(184, <LeaderboardDayModel>{
+        new LeaderboardDayBase(198, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:243",
@@ -3337,7 +3589,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 326
             }
         }),
-        new LeaderboardDayBase(185, <LeaderboardDayModel>{
+        new LeaderboardDayBase(199, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:242",
@@ -3355,7 +3607,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 321
             }
         }),
-        new LeaderboardDayBase(186, <LeaderboardDayModel>{
+        new LeaderboardDayBase(200, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:241",
@@ -3373,7 +3625,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 317
             }
         }),
-        new LeaderboardDayBase(187, <LeaderboardDayModel>{
+        new LeaderboardDayBase(201, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:240",
@@ -3391,7 +3643,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 310
             }
         }),
-        new LeaderboardDayBase(188, <LeaderboardDayModel>{
+        new LeaderboardDayBase(202, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:239",
@@ -3409,7 +3661,7 @@ export const initLeaderboardDayRepo = () => {
                 "score": 294
             }
         }),
-        new LeaderboardDayBase(189, <LeaderboardDayModel>{
+        new LeaderboardDayBase(203, <LeaderboardDayModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:238",

@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 1",
  "system": "Statues",
@@ -3550,6 +3550,421 @@
     }
    ],
    "size": 2890
+  },
+  {
+   "build": "0.2.31",
+   "old": "0.2.30",
+   "tables": [
+    {
+     "name": "Statue",
+     "new": [
+      {
+       "name": "Villager Statue",
+       "key": "28",
+       "picture": "Villager Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Villager Exp"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Statue",
+     "place": [
+      "World 1",
+      "Statues"
+     ],
+     "repository": "Statue"
+    }
+   ],
+   "size": 1715
+  },
+  {
+   "build": "0.2.20",
+   "old": "0.2.12b",
+   "tables": [
+    {
+     "name": "Statue",
+     "changed": [
+      {
+       "name": "Boat Statue",
+       "key": "24",
+       "picture": "Boat Statue.png",
+       "fields": [
+        {
+         "label": "Dk",
+         "before": "{{Numdisplay|160}}",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Dragon Statue",
+       "key": "28",
+       "picture": "Villager Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Statues Bonus"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|270}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Statue",
+     "place": [
+      "World 1",
+      "Statues"
+     ],
+     "repository": "Statue"
+    }
+   ],
+   "size": 2575
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Statue",
+     "new": [
+      {
+       "name": "Compost Statue",
+       "key": "25",
+       "picture": "Compost Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Farming Exp"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.4}}"
+        }
+       ]
+      },
+      {
+       "name": "Stealth Statue",
+       "key": "26",
+       "picture": "Stealth Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Stealth"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|185}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.3}}"
+        }
+       ]
+      },
+      {
+       "name": "Essence Statue",
+       "key": "27",
+       "picture": "Essence Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>White Ess"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|160}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Statue",
+     "place": [
+      "World 1",
+      "Statues"
+     ],
+     "repository": "Statue"
+    }
+   ],
+   "size": 4015
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Statue",
+     "new": [
+      {
+       "name": "Pecunia Statue",
+       "key": "19",
+       "picture": "Pecunia Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Coins"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mutton Statue",
+       "key": "20",
+       "picture": "Mutton Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Cooking Exp"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.3}}"
+        }
+       ]
+      },
+      {
+       "name": "Egg Statue",
+       "key": "21",
+       "picture": "Egg Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Breeding Exp"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.4}}"
+        }
+       ]
+      },
+      {
+       "name": "Battleaxe Statue",
+       "key": "22",
+       "picture": "Battleaxe Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Damage"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.2}}"
+        }
+       ]
+      },
+      {
+       "name": "Spiral Statue",
+       "key": "23",
+       "picture": "Spiral Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Divinity Exp"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Boat Statue",
+       "key": "24",
+       "picture": "Boat Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Sailing Spd"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|160}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Statue",
+     "place": [
+      "World 1",
+      "Statues"
+     ],
+     "repository": "Statue"
+    }
+   ],
+   "size": 7185
+  },
+  {
+   "build": "0.1.20b",
+   "old": "0.1.20a",
+   "tables": [
+    {
+     "name": "Statue",
+     "changed": [
+      {
+       "name": "Twosoul Statue",
+       "key": "16",
+       "picture": "Twosoul Statue.png",
+       "fields": [
+        {
+         "label": "Dk",
+         "before": "{{Numdisplay|307}}",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      }
+     ],
+     "table": "Statue",
+     "place": [
+      "World 1",
+      "Statues"
+     ],
+     "repository": "Statue"
+    }
+   ],
+   "size": 1375
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Statue",
+     "new": [
+      {
+       "name": "Box Statue",
+       "key": "15",
+       "picture": "Box Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "Trappin Power"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|180}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.3}}"
+        }
+       ]
+      },
+      {
+       "name": "Twosoul Statue",
+       "key": "16",
+       "picture": "Twosoul Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "Worship Power"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|307}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.3}}"
+        }
+       ]
+      },
+      {
+       "name": "Ehexpee Statue",
+       "key": "17",
+       "picture": "EhExPee Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Skill Exp"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.1}}"
+        }
+       ]
+      },
+      {
+       "name": "Seesaw Statue",
+       "key": "18",
+       "picture": "Seesaw Statue.png",
+       "fields": [
+        {
+         "label": "Effect",
+         "after": "%<br>Cons Exp"
+        },
+        {
+         "label": "Dk",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|0.5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Statue",
+     "place": [
+      "World 1",
+      "Statues"
+     ],
+     "repository": "Statue"
+    }
+   ],
+   "size": 5110
   }
  ]
 }

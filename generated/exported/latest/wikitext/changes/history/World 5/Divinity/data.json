@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 5",
  "system": "Divinity",
@@ -1593,6 +1593,224 @@
     }
    ],
    "size": 1865
+  },
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "God Rank Term",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Form",
+         "after": "times"
+        },
+        {
+         "label": "Scale",
+         "after": "{{Numdisplay|0.05}}"
+        }
+       ]
+      }
+     ],
+     "table": "God Rank Term",
+     "place": [
+      "World 5",
+      "Divinity"
+     ],
+     "repository": "GodRankTermRepo"
+    }
+   ],
+   "size": 1285
+  },
+  {
+   "build": "0.1.77",
+   "old": "0.1.76a",
+   "tables": [
+    {
+     "name": "God Rank Term",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Form",
+         "after": "times"
+        },
+        {
+         "label": "Scale",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "God Rank Term",
+     "place": [
+      "World 5",
+      "Divinity"
+     ],
+     "repository": "GodRankTermRepo"
+    }
+   ],
+   "size": 1270
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Style",
+     "new": [
+      {
+       "name": "Kinesis",
+       "key": "Kinesis",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "The beginner approach of flailing your arms around!<br>Gives 1 Divinity and 1 EXP per hour"
+        }
+       ]
+      },
+      {
+       "name": "Chakra",
+       "key": "Chakra",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Keep your internal wheel rotating at all times!<br>Gives 2 Divinity and 2 EXP per hour"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Focus",
+       "key": "Focus",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Block out all unwanted stimulus and information!<br>Gives 4 Divinity and 1 EXP per hour"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Mantra",
+       "key": "Mantra",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "One for all, one for all, one for all...<br>Gives 1 EXP to ALL characters per hour"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Vitalic",
+       "key": "Vitalic",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Open your heart and grow as a player!<br>Gives 2 Divinity and 7 EXP per hour"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "TranQi",
+       "key": "TranQi",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Exude raw tranquility at all times!<br>Gives 3 EXP per hour even when not meditating"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Zen",
+       "key": "Zen",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Find inner peace and become one with the divine!<br>Gives 8 Divinity and 8 EXP per hour"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Mindful",
+       "key": "Mindful",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Feel connected to every atom of the universe!<br>Gives 15 Divinity and 10 EXP per hour"
+        },
+        {
+         "label": "Level required",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      }
+     ],
+     "table": "Divinity Style",
+     "place": [
+      "World 5",
+      "Divinity"
+     ],
+     "repository": "DivinityStyleRepo",
+     "arrived": true
+    },
+    {
+     "name": "God Rank Term",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Form",
+         "after": "times"
+        },
+        {
+         "label": "Scale",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "God Rank Term",
+     "place": [
+      "World 5",
+      "Divinity"
+     ],
+     "repository": "GodRankTermRepo",
+     "arrived": true
+    }
+   ],
+   "size": 11020,
+   "arrived": true
   }
  ]
 }

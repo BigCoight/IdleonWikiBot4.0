@@ -2099,6 +2099,41 @@ export const initPetMartGemHistoryRepo = () => {
             "gems": 11,
             "multiplier": 1,
             "multiplierFrom": MultiplierFromEnum.RECORDED
+        }),
+        new PetMartGemDayBase(299, <PetMartGemDayModel>{
+            "shopDay": 300,
+            "date": "2026-12-14",
+            "gems": 115,
+            "multiplier": 1,
+            "multiplierFrom": MultiplierFromEnum.RECORDED
+        }),
+        new PetMartGemDayBase(300, <PetMartGemDayModel>{
+            "shopDay": 301,
+            "date": "2026-12-15",
+            "gems": 10,
+            "multiplier": 1,
+            "multiplierFrom": MultiplierFromEnum.RECORDED
+        }),
+        new PetMartGemDayBase(301, <PetMartGemDayModel>{
+            "shopDay": 302,
+            "date": "2026-12-16",
+            "gems": 16,
+            "multiplier": 1,
+            "multiplierFrom": MultiplierFromEnum.RECORDED
+        }),
+        new PetMartGemDayBase(302, <PetMartGemDayModel>{
+            "shopDay": 303,
+            "date": "2026-12-17",
+            "gems": 15,
+            "multiplier": 1,
+            "multiplierFrom": MultiplierFromEnum.RECORDED
+        }),
+        new PetMartGemDayBase(303, <PetMartGemDayModel>{
+            "shopDay": 304,
+            "date": "2026-12-18",
+            "gems": 31,
+            "multiplier": 1,
+            "multiplierFrom": MultiplierFromEnum.RECORDED
         })    
 ]
 }

@@ -16,6 +16,7 @@ export const initCapeVineRulesFacts = () => {
             "boughtSlot": 669,
             "bundleVines": 3,
             "bundle": "ban_o",
+            "eventShopVine": 69,
             "stats": [
                 "Weapon_Power",
                 "STR",

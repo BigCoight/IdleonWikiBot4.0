@@ -296,7 +296,7 @@ export const initArcadeShopTopBonus = () => {
         }),
         new RuleTestedBase(72, <RuleTestedModel>{
             "level": 102,
-            "value": 30.2970297029703
+            "value": 151.4851485148515
         }),
         new RuleTestedBase(73, <RuleTestedModel>{
             "level": 102,

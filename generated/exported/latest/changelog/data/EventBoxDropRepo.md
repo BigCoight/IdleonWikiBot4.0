@@ -1,8 +1,10 @@
 # Event Box Drop — Events
 
-1.25 → 1.26. *1 changed.*
+1.26 → 1.27. *1 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
 |  | **drop** | | |
-| | Gates 4 | "On"==""+p._customBlock_eventStatus() | "On"==""+q._customBlock_eventStatus() |
+| | Item | Quest79 | Quest113 |
+| | Tokens 1 | -- | -- |
+| | Tokens from level | -- | 15 |

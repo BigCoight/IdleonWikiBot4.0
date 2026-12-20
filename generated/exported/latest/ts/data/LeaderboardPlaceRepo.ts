@@ -11,23 +11,17 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:1",
-            "day": 165,
+            "day": 178,
             "place": 1,
-            "name": "F1N4L_8",
-            "score": 88,
-            "petPower": 14081,
+            "name": "ryujinsan",
+            "score": 91,
+            "petPower": 13841,
             "pets": [
                 {
                     "name": "Pipsqueak"
                 },
                 {
-                    "name": "Guppy"
-                },
-                {
                     "name": "Magni Pufferfin"
-                },
-                {
-                    "name": "Imperial Ogre"
                 },
                 {
                     "name": "Crystal Glunko"
@@ -43,9 +37,6 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Bubba the Seal"
-                },
-                {
-                    "name": "Boomy Mine"
                 },
                 {
                     "name": "Verminous"
@@ -75,6 +66,15 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Rift Stalker"
                 },
                 {
+                    "name": "Magician Grub"
+                },
+                {
+                    "name": "Imperial Ogre"
+                },
+                {
+                    "name": "Samurai Guardian"
+                },
+                {
                     "name": "RIP Tide"
                 },
                 {
@@ -82,6 +82,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Coralcave Guardian"
+                },
+                {
+                    "name": "Boomy Mine"
                 },
                 {
                     "name": "Whale"
@@ -126,9 +129,6 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Leek Spirit"
                 },
                 {
-                    "name": "Mr Pig"
-                },
-                {
                     "name": "Rift Spooker"
                 },
                 {
@@ -159,25 +159,16 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Whallamus"
                 },
                 {
-                    "name": "Samurai Guardian"
-                },
-                {
                     "name": "Koi Fish"
                 },
                 {
                     "name": "Rift Jocund"
                 },
                 {
-                    "name": "Sheepie"
-                },
-                {
                     "name": "Balloonfish"
                 },
                 {
                     "name": "Santas Little Helper"
-                },
-                {
-                    "name": "Magician Grub"
                 },
                 {
                     "name": "Jellofish"
@@ -187,6 +178,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Axolotl"
+                },
+                {
+                    "name": "Mr Pig"
                 },
                 {
                     "name": "Panda"
@@ -231,6 +225,9 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Baby Troll"
                 },
                 {
+                    "name": "Ore Muncher"
+                },
+                {
                     "name": "Bored Bean"
                 },
                 {
@@ -238,6 +235,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Valenslime"
+                },
+                {
+                    "name": "Sheepie"
                 },
                 {
                     "name": "Sandy Pot"
@@ -267,6 +267,9 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mashed Potato"
                 },
                 {
+                    "name": "Quenchie"
+                },
+                {
                     "name": "Purp Mushroom"
                 },
                 {
@@ -289,9 +292,6 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Slime"
-                },
-                {
-                    "name": "Quenchie"
                 },
                 {
                     "name": "Green Mushroom"
@@ -302,11 +302,11 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:2",
-            "day": 165,
+            "day": 178,
             "place": 2,
-            "name": "ZildaXwar",
-            "score": 87,
-            "petPower": 13991,
+            "name": "TheReturnedxD",
+            "score": 89,
+            "petPower": 13232,
             "pets": [
                 {
                     "name": "Pipsqueak"
@@ -324,22 +324,10 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Dreadnaught Captain"
                 },
                 {
-                    "name": "Royal Egg"
-                },
-                {
                     "name": "Smoke Devil"
                 },
                 {
-                    "name": "Bubba the Seal"
-                },
-                {
-                    "name": "Boomy Mine"
-                },
-                {
                     "name": "Verminous"
-                },
-                {
-                    "name": "Abacus Frog"
                 },
                 {
                     "name": "Gelatinous Cuboid"
@@ -357,19 +345,10 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Poppy"
                 },
                 {
-                    "name": "Ancient Golem"
-                },
-                {
                     "name": "Glunko The Massive"
                 },
                 {
                     "name": "Rift Stalker"
-                },
-                {
-                    "name": "Magician Grub"
-                },
-                {
-                    "name": "Samurai Guardian"
                 },
                 {
                     "name": "RIP Tide"
@@ -381,19 +360,22 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Coralcave Guardian"
                 },
                 {
-                    "name": "Whale"
+                    "name": "Royal Egg"
+                },
+                {
+                    "name": "Boomy Mine"
                 },
                 {
                     "name": "Glowfish"
-                },
-                {
-                    "name": "Rift Slug"
                 },
                 {
                     "name": "Eggroll"
                 },
                 {
                     "name": "Armadillo"
+                },
+                {
+                    "name": "Abacus Frog"
                 },
                 {
                     "name": "Mama Troll"
@@ -414,289 +396,7 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Pufferblob"
                 },
                 {
-                    "name": "Neonscale"
-                },
-                {
-                    "name": "Wickerlight Spirit"
-                },
-                {
-                    "name": "Leek Spirit"
-                },
-                {
-                    "name": "Mr Pig"
-                },
-                {
-                    "name": "Rift Spooker"
-                },
-                {
-                    "name": "Maccie"
-                },
-                {
-                    "name": "Mantaray"
-                },
-                {
-                    "name": "Glimbo"
-                },
-                {
-                    "name": "Crystal Custard"
-                },
-                {
-                    "name": "Cool Bird"
-                },
-                {
-                    "name": "Spirit Reindeer"
-                },
-                {
-                    "name": "Whallamus"
-                },
-                {
-                    "name": "Koi Fish"
-                },
-                {
-                    "name": "Rift Jocund"
-                },
-                {
-                    "name": "Sheepie"
-                },
-                {
-                    "name": "Balloonfish"
-                },
-                {
-                    "name": "Santas Little Helper"
-                },
-                {
-                    "name": "Jellofish"
-                },
-                {
-                    "name": "Crystal Capybara"
-                },
-                {
-                    "name": "Axolotl"
-                },
-                {
-                    "name": "Panda"
-                },
-                {
-                    "name": "Shellslug"
-                },
-                {
-                    "name": "Mechanical Mouse"
-                },
-                {
-                    "name": "Potluck"
-                },
-                {
-                    "name": "Crystal Cuttlefish"
-                },
-                {
-                    "name": "Molti"
-                },
-                {
-                    "name": "Biggole Mole"
-                },
-                {
-                    "name": "Mallay"
-                },
-                {
-                    "name": "Chippy"
-                },
-                {
-                    "name": "Hedgehog"
-                },
-                {
-                    "name": "Cryosnake"
-                },
-                {
-                    "name": "Catherine"
-                },
-                {
-                    "name": "Clammie"
-                },
-                {
-                    "name": "Baby Troll"
-                },
-                {
-                    "name": "Bored Bean"
-                },
-                {
-                    "name": "Eamsy Earl"
-                },
-                {
-                    "name": "Valenslime"
-                },
-                {
-                    "name": "Sandy Pot"
-                },
-                {
-                    "name": "Gigafrog"
-                },
-                {
-                    "name": "Poisonic Frog"
-                },
-                {
-                    "name": "Bunny"
-                },
-                {
-                    "name": "Litterfish"
-                },
-                {
-                    "name": "Santa Snake"
-                },
-                {
-                    "name": "Bloque"
-                },
-                {
-                    "name": "Spearfish"
-                },
-                {
-                    "name": "Frog"
-                },
-                {
-                    "name": "Mashed Potato"
-                },
-                {
-                    "name": "Quenchie"
-                },
-                {
-                    "name": "Purp Mushroom"
-                },
-                {
-                    "name": "Equinox Broadbass"
-                },
-                {
-                    "name": "Lucky Slug"
-                },
-                {
-                    "name": "Flying Worm"
-                },
-                {
-                    "name": "Mafioso"
-                },
-                {
-                    "name": "Baby Boa"
-                },
-                {
-                    "name": "Slime"
-                },
-                {
-                    "name": "Green Mushroom"
-                }
-            ]
-        }),
-        new LeaderboardPlaceBase(2, <LeaderboardPlaceModel>{
-            "board": "R0",
-            "boardName": "Beginner Raid",
-            "slot": "R0:3",
-            "day": 165,
-            "place": 3,
-            "name": "Coedry",
-            "score": 87,
-            "petPower": 13431,
-            "pets": [
-                {
-                    "name": "Pipsqueak"
-                },
-                {
-                    "name": "Magni Pufferfin"
-                },
-                {
-                    "name": "Imperial Ogre"
-                },
-                {
-                    "name": "Crystal Glunko"
-                },
-                {
-                    "name": "Dreadnaught Captain"
-                },
-                {
-                    "name": "Royal Egg"
-                },
-                {
-                    "name": "Smoke Devil"
-                },
-                {
                     "name": "Bubba the Seal"
-                },
-                {
-                    "name": "Boomy Mine"
-                },
-                {
-                    "name": "Verminous"
-                },
-                {
-                    "name": "Abacus Frog"
-                },
-                {
-                    "name": "Gelatinous Cuboid"
-                },
-                {
-                    "name": "Rift Hivemind"
-                },
-                {
-                    "name": "Bin Goosey"
-                },
-                {
-                    "name": "King Doot"
-                },
-                {
-                    "name": "Poppy"
-                },
-                {
-                    "name": "Ancient Golem"
-                },
-                {
-                    "name": "Glunko The Massive"
-                },
-                {
-                    "name": "Rift Stalker"
-                },
-                {
-                    "name": "Magician Grub"
-                },
-                {
-                    "name": "Samurai Guardian"
-                },
-                {
-                    "name": "RIP Tide"
-                },
-                {
-                    "name": "Pirate Deckhand"
-                },
-                {
-                    "name": "Coralcave Guardian"
-                },
-                {
-                    "name": "Whale"
-                },
-                {
-                    "name": "Glowfish"
-                },
-                {
-                    "name": "Rift Slug"
-                },
-                {
-                    "name": "Eggroll"
-                },
-                {
-                    "name": "Armadillo"
-                },
-                {
-                    "name": "Mama Troll"
-                },
-                {
-                    "name": "Vanillie"
-                },
-                {
-                    "name": "Dedotated Ram"
-                },
-                {
-                    "name": "Squirrel"
-                },
-                {
-                    "name": "Wild Boar"
-                },
-                {
-                    "name": "Pufferblob"
                 },
                 {
                     "name": "Neonscale"
@@ -729,6 +429,9 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Crystal Custard"
                 },
                 {
+                    "name": "Ancient Golem"
+                },
+                {
                     "name": "Cool Bird"
                 },
                 {
@@ -736,6 +439,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Whallamus"
+                },
+                {
+                    "name": "Samurai Guardian"
                 },
                 {
                     "name": "Koi Fish"
@@ -751,6 +457,15 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Santas Little Helper"
+                },
+                {
+                    "name": "Magician Grub"
+                },
+                {
+                    "name": "Rift Slug"
+                },
+                {
+                    "name": "Whale"
                 },
                 {
                     "name": "Jellofish"
@@ -798,10 +513,10 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Catherine"
                 },
                 {
-                    "name": "Clammie"
+                    "name": "Baby Troll"
                 },
                 {
-                    "name": "Baby Troll"
+                    "name": "Ore Muncher"
                 },
                 {
                     "name": "Bored Bean"
@@ -817,9 +532,6 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Gigafrog"
-                },
-                {
-                    "name": "Poisonic Frog"
                 },
                 {
                     "name": "Bunny"
@@ -843,7 +555,295 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mashed Potato"
                 },
                 {
+                    "name": "Purp Mushroom"
+                },
+                {
+                    "name": "Equinox Broadbass"
+                },
+                {
+                    "name": "Lucky Slug"
+                },
+                {
+                    "name": "Flying Worm"
+                },
+                {
+                    "name": "Mafioso"
+                },
+                {
+                    "name": "Clammie"
+                },
+                {
+                    "name": "Poisonic Frog"
+                },
+                {
+                    "name": "Baby Boa"
+                },
+                {
+                    "name": "Slime"
+                },
+                {
                     "name": "Quenchie"
+                },
+                {
+                    "name": "Green Mushroom"
+                }
+            ]
+        }),
+        new LeaderboardPlaceBase(2, <LeaderboardPlaceModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
+            "slot": "R0:3",
+            "day": 178,
+            "place": 3,
+            "name": "Cassarcy1",
+            "score": 89,
+            "petPower": 12922,
+            "pets": [
+                {
+                    "name": "Pipsqueak"
+                },
+                {
+                    "name": "Crystal Glunko"
+                },
+                {
+                    "name": "Dreadnaught Captain"
+                },
+                {
+                    "name": "Smoke Devil"
+                },
+                {
+                    "name": "Verminous"
+                },
+                {
+                    "name": "Abacus Frog"
+                },
+                {
+                    "name": "Magni Pufferfin"
+                },
+                {
+                    "name": "Rift Hivemind"
+                },
+                {
+                    "name": "Bin Goosey"
+                },
+                {
+                    "name": "King Doot"
+                },
+                {
+                    "name": "Poppy"
+                },
+                {
+                    "name": "Glunko The Massive"
+                },
+                {
+                    "name": "Rift Stalker"
+                },
+                {
+                    "name": "Imperial Ogre"
+                },
+                {
+                    "name": "RIP Tide"
+                },
+                {
+                    "name": "Pirate Deckhand"
+                },
+                {
+                    "name": "Coralcave Guardian"
+                },
+                {
+                    "name": "Royal Egg"
+                },
+                {
+                    "name": "Boomy Mine"
+                },
+                {
+                    "name": "Glowfish"
+                },
+                {
+                    "name": "Gelatinous Cuboid"
+                },
+                {
+                    "name": "Eggroll"
+                },
+                {
+                    "name": "Armadillo"
+                },
+                {
+                    "name": "Mama Troll"
+                },
+                {
+                    "name": "Vanillie"
+                },
+                {
+                    "name": "Dedotated Ram"
+                },
+                {
+                    "name": "Squirrel"
+                },
+                {
+                    "name": "Wild Boar"
+                },
+                {
+                    "name": "Bubba the Seal"
+                },
+                {
+                    "name": "Neonscale"
+                },
+                {
+                    "name": "Wickerlight Spirit"
+                },
+                {
+                    "name": "Rift Spooker"
+                },
+                {
+                    "name": "Maccie"
+                },
+                {
+                    "name": "Ricecake"
+                },
+                {
+                    "name": "Mantaray"
+                },
+                {
+                    "name": "Glimbo"
+                },
+                {
+                    "name": "Crystal Custard"
+                },
+                {
+                    "name": "Ancient Golem"
+                },
+                {
+                    "name": "Cool Bird"
+                },
+                {
+                    "name": "Spirit Reindeer"
+                },
+                {
+                    "name": "Whallamus"
+                },
+                {
+                    "name": "Samurai Guardian"
+                },
+                {
+                    "name": "Koi Fish"
+                },
+                {
+                    "name": "Rift Jocund"
+                },
+                {
+                    "name": "Balloonfish"
+                },
+                {
+                    "name": "Santas Little Helper"
+                },
+                {
+                    "name": "Magician Grub"
+                },
+                {
+                    "name": "Rift Slug"
+                },
+                {
+                    "name": "Whale"
+                },
+                {
+                    "name": "Jellofish"
+                },
+                {
+                    "name": "Pufferblob"
+                },
+                {
+                    "name": "Leek Spirit"
+                },
+                {
+                    "name": "Crystal Capybara"
+                },
+                {
+                    "name": "Axolotl"
+                },
+                {
+                    "name": "Mr Pig"
+                },
+                {
+                    "name": "Panda"
+                },
+                {
+                    "name": "Shellslug"
+                },
+                {
+                    "name": "Mechanical Mouse"
+                },
+                {
+                    "name": "Potluck"
+                },
+                {
+                    "name": "Crystal Cuttlefish"
+                },
+                {
+                    "name": "Molti"
+                },
+                {
+                    "name": "Biggole Mole"
+                },
+                {
+                    "name": "Mallay"
+                },
+                {
+                    "name": "Chippy"
+                },
+                {
+                    "name": "Hedgehog"
+                },
+                {
+                    "name": "Cryosnake"
+                },
+                {
+                    "name": "Catherine"
+                },
+                {
+                    "name": "Clammie"
+                },
+                {
+                    "name": "Baby Troll"
+                },
+                {
+                    "name": "Ore Muncher"
+                },
+                {
+                    "name": "Bored Bean"
+                },
+                {
+                    "name": "Eamsy Earl"
+                },
+                {
+                    "name": "Valenslime"
+                },
+                {
+                    "name": "Sheepie"
+                },
+                {
+                    "name": "Sandy Pot"
+                },
+                {
+                    "name": "Gigafrog"
+                },
+                {
+                    "name": "Bunny"
+                },
+                {
+                    "name": "Litterfish"
+                },
+                {
+                    "name": "Santa Snake"
+                },
+                {
+                    "name": "Bloque"
+                },
+                {
+                    "name": "Spearfish"
+                },
+                {
+                    "name": "Mashed Potato"
                 },
                 {
                     "name": "Purp Mushroom"
@@ -861,10 +861,19 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mafioso"
                 },
                 {
+                    "name": "Poisonic Frog"
+                },
+                {
                     "name": "Baby Boa"
                 },
                 {
                     "name": "Slime"
+                },
+                {
+                    "name": "Quenchie"
+                },
+                {
+                    "name": "Frog"
                 },
                 {
                     "name": "Green Mushroom"
@@ -2573,20 +2582,149 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:1",
-            "day": 299,
+            "day": 304,
             "place": 1,
-            "name": "t4v1nho",
-            "score": 15,
+            "name": "heyoooooooooo",
+            "score": 2,
             "petPower": undefined,
             "pets": [
-                {
-                    "name": "King Doot"
-                },
                 {
                     "name": "Whallamus"
                 },
                 {
                     "name": "Balloonfish"
+                },
+                {
+                    "name": "Rift Slug"
+                },
+                {
+                    "name": "Dedotated Ram"
+                },
+                {
+                    "name": "Crystal Custard"
+                },
+                {
+                    "name": "Crystal Cuttlefish"
+                },
+                {
+                    "name": "Eamsy Earl"
+                },
+                {
+                    "name": "Sheepie"
+                },
+                {
+                    "name": "Litterfish"
+                },
+                {
+                    "name": "Spearfish"
+                },
+                {
+                    "name": "Molti"
+                },
+                {
+                    "name": "Mashed Potato"
+                },
+                {
+                    "name": "Bored Bean"
+                },
+                {
+                    "name": "Equinox Broadbass"
+                },
+                {
+                    "name": "Mafioso"
+                },
+                {
+                    "name": "Poisonic Frog"
+                },
+                {
+                    "name": "Baby Boa"
+                },
+                {
+                    "name": "Quenchie"
+                },
+                {
+                    "name": "Purp Mushroom"
+                },
+                {
+                    "name": "Green Mushroom"
+                }
+            ]
+        }),
+        new LeaderboardPlaceBase(10, <LeaderboardPlaceModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:2",
+            "day": 304,
+            "place": 2,
+            "name": "YinYang1357",
+            "score": 2,
+            "petPower": undefined,
+            "pets": [
+                {
+                    "name": "Rift Slug"
+                },
+                {
+                    "name": "Dedotated Ram"
+                },
+                {
+                    "name": "Crystal Custard"
+                },
+                {
+                    "name": "Eamsy Earl"
+                },
+                {
+                    "name": "Sheepie"
+                },
+                {
+                    "name": "Litterfish"
+                },
+                {
+                    "name": "Molti"
+                },
+                {
+                    "name": "Bored Bean"
+                },
+                {
+                    "name": "Mafioso"
+                },
+                {
+                    "name": "Baby Boa"
+                },
+                {
+                    "name": "Slime"
+                },
+                {
+                    "name": "Sandy Pot"
+                },
+                {
+                    "name": "Bloque"
+                },
+                {
+                    "name": "Purp Mushroom"
+                }
+            ]
+        }),
+        new LeaderboardPlaceBase(11, <LeaderboardPlaceModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:3",
+            "day": 304,
+            "place": 3,
+            "name": "szillaz",
+            "score": 2,
+            "petPower": undefined,
+            "pets": [
+                {
+                    "name": "RIP Tide"
+                },
+                {
+                    "name": "Ancient Golem"
+                },
+                {
+                    "name": "Spirit Reindeer"
+                },
+                {
+                    "name": "Whallamus"
                 },
                 {
                     "name": "Magician Grub"
@@ -2601,22 +2739,7 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Crystal Custard"
                 },
                 {
-                    "name": "Leek Spirit"
-                },
-                {
-                    "name": "Crystal Capybara"
-                },
-                {
-                    "name": "Shellslug"
-                },
-                {
-                    "name": "Crystal Cuttlefish"
-                },
-                {
-                    "name": "Cool Bird"
-                },
-                {
-                    "name": "Eamsy Earl"
+                    "name": "Axolotl"
                 },
                 {
                     "name": "Sheepie"
@@ -2625,13 +2748,16 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Gigafrog"
                 },
                 {
-                    "name": "Litterfish"
+                    "name": "Bunny"
                 },
                 {
                     "name": "Spearfish"
                 },
                 {
                     "name": "Molti"
+                },
+                {
+                    "name": "Mashed Potato"
                 },
                 {
                     "name": "Bored Bean"
@@ -2677,150 +2803,81 @@ export const initLeaderboardPlaceRepo = () => {
                 }
             ]
         }),
-        new LeaderboardPlaceBase(10, <LeaderboardPlaceModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:2",
-            "day": 299,
-            "place": 2,
-            "name": "Chick3n_ch1cken",
-            "score": 15,
-            "petPower": undefined,
-            "pets": [
-                {
-                    "name": "Balloonfish"
-                },
-                {
-                    "name": "Dedotated Ram"
-                },
-                {
-                    "name": "Crystal Custard"
-                },
-                {
-                    "name": "Shellslug"
-                },
-                {
-                    "name": "Crystal Cuttlefish"
-                },
-                {
-                    "name": "Eamsy Earl"
-                },
-                {
-                    "name": "Sheepie"
-                },
-                {
-                    "name": "Spearfish"
-                },
-                {
-                    "name": "Molti"
-                },
-                {
-                    "name": "Bored Bean"
-                },
-                {
-                    "name": "Equinox Broadbass"
-                },
-                {
-                    "name": "Mafioso"
-                },
-                {
-                    "name": "Baby Boa"
-                },
-                {
-                    "name": "Slime"
-                },
-                {
-                    "name": "Sandy Pot"
-                },
-                {
-                    "name": "Bloque"
-                },
-                {
-                    "name": "Purp Mushroom"
-                },
-                {
-                    "name": "Frog"
-                }
-            ]
-        }),
-        new LeaderboardPlaceBase(11, <LeaderboardPlaceModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:3",
-            "day": 299,
-            "place": 3,
-            "name": "Fredmzd",
-            "score": 15,
-            "petPower": undefined,
-            "pets": [
-                {
-                    "name": "Crystal Glunko"
-                },
-                {
-                    "name": "Pufferblob"
-                },
-                {
-                    "name": "Eamsy Earl"
-                },
-                {
-                    "name": "Sheepie"
-                },
-                {
-                    "name": "Litterfish"
-                },
-                {
-                    "name": "Spearfish"
-                },
-                {
-                    "name": "Molti"
-                },
-                {
-                    "name": "Equinox Broadbass"
-                },
-                {
-                    "name": "Mafioso"
-                },
-                {
-                    "name": "Baby Boa"
-                },
-                {
-                    "name": "Purp Mushroom"
-                }
-            ]
-        }),
         new LeaderboardPlaceBase(12, <LeaderboardPlaceModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:1",
-            "day": 299,
+            "day": 304,
             "place": 1,
-            "name": "jurti",
-            "score": 111,
+            "name": "yuguito",
+            "score": 12,
             "petPower": undefined,
             "pets": [
+                {
+                    "name": "Pipsqueak"
+                },
+                {
+                    "name": "Verminous"
+                },
                 {
                     "name": "Magni Pufferfin"
                 },
                 {
-                    "name": "Gelatinous Cuboid"
+                    "name": "Bin Goosey"
                 },
                 {
-                    "name": "King Doot"
+                    "name": "Poppy"
+                },
+                {
+                    "name": "Glunko The Massive"
+                },
+                {
+                    "name": "Rift Stalker"
                 },
                 {
                     "name": "Imperial Ogre"
                 },
                 {
+                    "name": "Crystal Glunko"
+                },
+                {
+                    "name": "RIP Tide"
+                },
+                {
+                    "name": "Pirate Deckhand"
+                },
+                {
+                    "name": "Coralcave Guardian"
+                },
+                {
+                    "name": "Smoke Devil"
+                },
+                {
                     "name": "Abacus Frog"
                 },
                 {
-                    "name": "Pufferblob"
+                    "name": "Vanillie"
+                },
+                {
+                    "name": "King Doot"
                 },
                 {
                     "name": "Bubba the Seal"
                 },
                 {
-                    "name": "Leek Spirit"
+                    "name": "Neonscale"
+                },
+                {
+                    "name": "Wickerlight Spirit"
+                },
+                {
+                    "name": "Rift Spooker"
+                },
+                {
+                    "name": "Ricecake"
+                },
+                {
+                    "name": "Glimbo"
                 },
                 {
                     "name": "Ancient Golem"
@@ -2856,16 +2913,31 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Dedotated Ram"
                 },
                 {
+                    "name": "Jellofish"
+                },
+                {
                     "name": "Squirrel"
+                },
+                {
+                    "name": "Pufferblob"
                 },
                 {
                     "name": "Crystal Custard"
                 },
                 {
+                    "name": "Leek Spirit"
+                },
+                {
                     "name": "Crystal Capybara"
                 },
                 {
+                    "name": "Axolotl"
+                },
+                {
                     "name": "Mr Pig"
+                },
+                {
+                    "name": "Panda"
                 },
                 {
                     "name": "Shellslug"
@@ -2889,7 +2961,13 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Chippy"
                 },
                 {
-                    "name": "Hedgehog"
+                    "name": "Cryosnake"
+                },
+                {
+                    "name": "Catherine"
+                },
+                {
+                    "name": "Baby Troll"
                 },
                 {
                     "name": "Eamsy Earl"
@@ -2901,13 +2979,7 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Gigafrog"
                 },
                 {
-                    "name": "Bunny"
-                },
-                {
                     "name": "Litterfish"
-                },
-                {
-                    "name": "Santa Snake"
                 },
                 {
                     "name": "Spearfish"
@@ -2934,7 +3006,7 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mafioso"
                 },
                 {
-                    "name": "Valenslime"
+                    "name": "Santa Snake"
                 },
                 {
                     "name": "Poisonic Frog"
@@ -2969,32 +3041,53 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:2",
-            "day": 299,
+            "day": 304,
             "place": 2,
-            "name": "Bjhop",
-            "score": 111,
+            "name": "Smilehul",
+            "score": 12,
             "petPower": undefined,
             "pets": [
                 {
                     "name": "Verminous"
                 },
                 {
-                    "name": "Magni Pufferfin"
+                    "name": "Poppy"
+                },
+                {
+                    "name": "Glunko The Massive"
                 },
                 {
                     "name": "Rift Stalker"
                 },
                 {
-                    "name": "Imperial Ogre"
+                    "name": "Crystal Glunko"
                 },
                 {
-                    "name": "Crystal Glunko"
+                    "name": "RIP Tide"
+                },
+                {
+                    "name": "Pirate Deckhand"
+                },
+                {
+                    "name": "Royal Egg"
+                },
+                {
+                    "name": "Boomy Mine"
+                },
+                {
+                    "name": "Smoke Devil"
+                },
+                {
+                    "name": "Eggroll"
+                },
+                {
+                    "name": "Mama Troll"
                 },
                 {
                     "name": "Vanillie"
                 },
                 {
-                    "name": "Pufferblob"
+                    "name": "Rift Hivemind"
                 },
                 {
                     "name": "King Doot"
@@ -3003,166 +3096,22 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Bubba the Seal"
                 },
                 {
-                    "name": "Rift Spooker"
+                    "name": "Neonscale"
                 },
                 {
-                    "name": "Maccie"
+                    "name": "Wickerlight Spirit"
                 },
                 {
-                    "name": "Ricecake"
+                    "name": "Mantaray"
+                },
+                {
+                    "name": "Glimbo"
                 },
                 {
                     "name": "Ancient Golem"
                 },
                 {
-                    "name": "Whallamus"
-                },
-                {
-                    "name": "Samurai Guardian"
-                },
-                {
-                    "name": "Rift Jocund"
-                },
-                {
-                    "name": "Magician Grub"
-                },
-                {
-                    "name": "Rift Slug"
-                },
-                {
-                    "name": "Whale"
-                },
-                {
-                    "name": "Dedotated Ram"
-                },
-                {
-                    "name": "Jellofish"
-                },
-                {
-                    "name": "Squirrel"
-                },
-                {
-                    "name": "Crystal Custard"
-                },
-                {
-                    "name": "Leek Spirit"
-                },
-                {
-                    "name": "Mr Pig"
-                },
-                {
-                    "name": "Shellslug"
-                },
-                {
-                    "name": "Potluck"
-                },
-                {
-                    "name": "Crystal Cuttlefish"
-                },
-                {
-                    "name": "Biggole Mole"
-                },
-                {
                     "name": "Cool Bird"
-                },
-                {
-                    "name": "Chippy"
-                },
-                {
-                    "name": "Catherine"
-                },
-                {
-                    "name": "Eamsy Earl"
-                },
-                {
-                    "name": "Sheepie"
-                },
-                {
-                    "name": "Gigafrog"
-                },
-                {
-                    "name": "Litterfish"
-                },
-                {
-                    "name": "Spearfish"
-                },
-                {
-                    "name": "Molti"
-                },
-                {
-                    "name": "Mashed Potato"
-                },
-                {
-                    "name": "Bored Bean"
-                },
-                {
-                    "name": "Equinox Broadbass"
-                },
-                {
-                    "name": "Flying Worm"
-                },
-                {
-                    "name": "Mafioso"
-                },
-                {
-                    "name": "Santa Snake"
-                },
-                {
-                    "name": "Poisonic Frog"
-                },
-                {
-                    "name": "Baby Boa"
-                },
-                {
-                    "name": "Slime"
-                },
-                {
-                    "name": "Sandy Pot"
-                },
-                {
-                    "name": "Bloque"
-                },
-                {
-                    "name": "Quenchie"
-                },
-                {
-                    "name": "Purp Mushroom"
-                },
-                {
-                    "name": "Frog"
-                },
-                {
-                    "name": "Green Mushroom"
-                }
-            ]
-        }),
-        new LeaderboardPlaceBase(14, <LeaderboardPlaceModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:3",
-            "day": 299,
-            "place": 3,
-            "name": "elizoas",
-            "score": 111,
-            "petPower": undefined,
-            "pets": [
-                {
-                    "name": "Magni Pufferfin"
-                },
-                {
-                    "name": "Imperial Ogre"
-                },
-                {
-                    "name": "Boomy Mine"
-                },
-                {
-                    "name": "Vanillie"
-                },
-                {
-                    "name": "King Doot"
-                },
-                {
-                    "name": "Wickerlight Spirit"
                 },
                 {
                     "name": "Spirit Reindeer"
@@ -3180,13 +3129,19 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Rift Jocund"
                 },
                 {
+                    "name": "Sheepie"
+                },
+                {
                     "name": "Balloonfish"
                 },
                 {
-                    "name": "Magician Grub"
+                    "name": "Santas Little Helper"
                 },
                 {
                     "name": "Rift Slug"
+                },
+                {
+                    "name": "Whale"
                 },
                 {
                     "name": "Dedotated Ram"
@@ -3207,13 +3162,25 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Crystal Capybara"
                 },
                 {
+                    "name": "Axolotl"
+                },
+                {
+                    "name": "Mr Pig"
+                },
+                {
+                    "name": "Panda"
+                },
+                {
                     "name": "Shellslug"
                 },
                 {
-                    "name": "Potluck"
+                    "name": "Mechanical Mouse"
                 },
                 {
                     "name": "Crystal Cuttlefish"
+                },
+                {
+                    "name": "Molti"
                 },
                 {
                     "name": "Biggole Mole"
@@ -3222,22 +3189,46 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mallay"
                 },
                 {
+                    "name": "Chippy"
+                },
+                {
+                    "name": "Hedgehog"
+                },
+                {
                     "name": "Cryosnake"
+                },
+                {
+                    "name": "Clammie"
+                },
+                {
+                    "name": "Baby Troll"
                 },
                 {
                     "name": "Eamsy Earl"
                 },
                 {
-                    "name": "Sheepie"
+                    "name": "Sandy Pot"
+                },
+                {
+                    "name": "Gigafrog"
+                },
+                {
+                    "name": "Bunny"
                 },
                 {
                     "name": "Litterfish"
                 },
                 {
+                    "name": "Santa Snake"
+                },
+                {
                     "name": "Spearfish"
                 },
                 {
-                    "name": "Molti"
+                    "name": "Mashed Potato"
+                },
+                {
+                    "name": "Quenchie"
                 },
                 {
                     "name": "Bored Bean"
@@ -3246,13 +3237,13 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Equinox Broadbass"
                 },
                 {
+                    "name": "Lucky Slug"
+                },
+                {
+                    "name": "Flying Worm"
+                },
+                {
                     "name": "Mafioso"
-                },
-                {
-                    "name": "Santa Snake"
-                },
-                {
-                    "name": "Clammie"
                 },
                 {
                     "name": "Poisonic Frog"
@@ -3261,13 +3252,274 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Baby Boa"
                 },
                 {
+                    "name": "Slime"
+                },
+                {
+                    "name": "Bloque"
+                },
+                {
+                    "name": "Purp Mushroom"
+                },
+                {
+                    "name": "Frog"
+                },
+                {
+                    "name": "Green Mushroom"
+                }
+            ]
+        }),
+        new LeaderboardPlaceBase(14, <LeaderboardPlaceModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:3",
+            "day": 304,
+            "place": 3,
+            "name": "Witt187",
+            "score": 12,
+            "petPower": undefined,
+            "pets": [
+                {
+                    "name": "Magni Pufferfin"
+                },
+                {
+                    "name": "Imperial Ogre"
+                },
+                {
+                    "name": "Crystal Glunko"
+                },
+                {
+                    "name": "Dreadnaught Captain"
+                },
+                {
+                    "name": "Royal Egg"
+                },
+                {
+                    "name": "Smoke Devil"
+                },
+                {
+                    "name": "Bubba the Seal"
+                },
+                {
+                    "name": "Boomy Mine"
+                },
+                {
+                    "name": "Gelatinous Cuboid"
+                },
+                {
+                    "name": "Rift Hivemind"
+                },
+                {
+                    "name": "King Doot"
+                },
+                {
+                    "name": "Ancient Golem"
+                },
+                {
+                    "name": "Rift Stalker"
+                },
+                {
+                    "name": "Magician Grub"
+                },
+                {
+                    "name": "Samurai Guardian"
+                },
+                {
+                    "name": "Pirate Deckhand"
+                },
+                {
+                    "name": "Coralcave Guardian"
+                },
+                {
+                    "name": "Whale"
+                },
+                {
+                    "name": "Glowfish"
+                },
+                {
+                    "name": "Rift Slug"
+                },
+                {
+                    "name": "Eggroll"
+                },
+                {
+                    "name": "Armadillo"
+                },
+                {
+                    "name": "Mama Troll"
+                },
+                {
+                    "name": "Vanillie"
+                },
+                {
+                    "name": "Dedotated Ram"
+                },
+                {
+                    "name": "Squirrel"
+                },
+                {
+                    "name": "Wild Boar"
+                },
+                {
+                    "name": "Pufferblob"
+                },
+                {
+                    "name": "Neonscale"
+                },
+                {
+                    "name": "Wickerlight Spirit"
+                },
+                {
+                    "name": "Leek Spirit"
+                },
+                {
+                    "name": "Mr Pig"
+                },
+                {
+                    "name": "Rift Spooker"
+                },
+                {
+                    "name": "Maccie"
+                },
+                {
+                    "name": "Ricecake"
+                },
+                {
+                    "name": "Mantaray"
+                },
+                {
+                    "name": "Glimbo"
+                },
+                {
+                    "name": "Crystal Custard"
+                },
+                {
+                    "name": "Spirit Reindeer"
+                },
+                {
+                    "name": "Whallamus"
+                },
+                {
+                    "name": "Koi Fish"
+                },
+                {
+                    "name": "Rift Jocund"
+                },
+                {
+                    "name": "Sheepie"
+                },
+                {
+                    "name": "Balloonfish"
+                },
+                {
+                    "name": "Santas Little Helper"
+                },
+                {
+                    "name": "Jellofish"
+                },
+                {
+                    "name": "Crystal Capybara"
+                },
+                {
+                    "name": "Panda"
+                },
+                {
+                    "name": "Shellslug"
+                },
+                {
+                    "name": "Mechanical Mouse"
+                },
+                {
+                    "name": "Potluck"
+                },
+                {
+                    "name": "Crystal Cuttlefish"
+                },
+                {
+                    "name": "Molti"
+                },
+                {
+                    "name": "Biggole Mole"
+                },
+                {
+                    "name": "Mallay"
+                },
+                {
+                    "name": "Chippy"
+                },
+                {
+                    "name": "Hedgehog"
+                },
+                {
+                    "name": "Cryosnake"
+                },
+                {
+                    "name": "Catherine"
+                },
+                {
+                    "name": "Clammie"
+                },
+                {
+                    "name": "Baby Troll"
+                },
+                {
+                    "name": "Ore Muncher"
+                },
+                {
+                    "name": "Bored Bean"
+                },
+                {
+                    "name": "Eamsy Earl"
+                },
+                {
                     "name": "Sandy Pot"
+                },
+                {
+                    "name": "Gigafrog"
+                },
+                {
+                    "name": "Poisonic Frog"
+                },
+                {
+                    "name": "Bunny"
+                },
+                {
+                    "name": "Litterfish"
+                },
+                {
+                    "name": "Bloque"
+                },
+                {
+                    "name": "Spearfish"
+                },
+                {
+                    "name": "Frog"
+                },
+                {
+                    "name": "Mashed Potato"
                 },
                 {
                     "name": "Quenchie"
                 },
                 {
                     "name": "Purp Mushroom"
+                },
+                {
+                    "name": "Equinox Broadbass"
+                },
+                {
+                    "name": "Flying Worm"
+                },
+                {
+                    "name": "Mafioso"
+                },
+                {
+                    "name": "Baby Boa"
+                },
+                {
+                    "name": "Slime"
+                },
+                {
+                    "name": "Green Mushroom"
                 }
             ]
         }),
@@ -3275,10 +3527,10 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:1",
-            "day": 299,
+            "day": 304,
             "place": 1,
-            "name": "Synthmind",
-            "score": 600,
+            "name": "kynta",
+            "score": 67,
             "petPower": undefined,
             "pets": [
                 {
@@ -3490,6 +3742,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Baby Troll"
+                },
+                {
+                    "name": "Ore Muncher"
                 },
                 {
                     "name": "Bored Bean"
@@ -3556,15 +3811,6 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Green Mushroom"
-                },
-                {
-                    "name": "Bronze Champion Earl"
-                },
-                {
-                    "name": "Silver Champion Earl"
-                },
-                {
-                    "name": "Gold Champion Earl"
                 }
             ]
         }),
@@ -3572,10 +3818,10 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:2",
-            "day": 299,
+            "day": 304,
             "place": 2,
-            "name": "TamasanZZ",
-            "score": 596,
+            "name": "Kharzark",
+            "score": 62,
             "petPower": undefined,
             "pets": [
                 {
@@ -3787,6 +4033,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Baby Troll"
+                },
+                {
+                    "name": "Ore Muncher"
                 },
                 {
                     "name": "Bored Bean"
@@ -3860,10 +4109,10 @@ export const initLeaderboardPlaceRepo = () => {
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:3",
-            "day": 299,
+            "day": 304,
             "place": 3,
-            "name": "zerog2",
-            "score": 590,
+            "name": "Polarthief",
+            "score": 61,
             "petPower": undefined,
             "pets": [
                 {
@@ -3915,19 +4164,10 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Poppy"
                 },
                 {
-                    "name": "Ancient Golem"
-                },
-                {
                     "name": "Glunko The Massive"
                 },
                 {
                     "name": "Rift Stalker"
-                },
-                {
-                    "name": "Magician Grub"
-                },
-                {
-                    "name": "Samurai Guardian"
                 },
                 {
                     "name": "RIP Tide"
@@ -3939,13 +4179,7 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Coralcave Guardian"
                 },
                 {
-                    "name": "Whale"
-                },
-                {
                     "name": "Glowfish"
-                },
-                {
-                    "name": "Rift Slug"
                 },
                 {
                     "name": "Eggroll"
@@ -3981,9 +4215,6 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Leek Spirit"
                 },
                 {
-                    "name": "Mr Pig"
-                },
-                {
                     "name": "Rift Spooker"
                 },
                 {
@@ -4002,6 +4233,9 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Crystal Custard"
                 },
                 {
+                    "name": "Ancient Golem"
+                },
+                {
                     "name": "Cool Bird"
                 },
                 {
@@ -4009,6 +4243,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Whallamus"
+                },
+                {
+                    "name": "Samurai Guardian"
                 },
                 {
                     "name": "Koi Fish"
@@ -4026,6 +4263,15 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Santas Little Helper"
                 },
                 {
+                    "name": "Magician Grub"
+                },
+                {
+                    "name": "Rift Slug"
+                },
+                {
+                    "name": "Whale"
+                },
+                {
                     "name": "Jellofish"
                 },
                 {
@@ -4033,6 +4279,9 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Axolotl"
+                },
+                {
+                    "name": "Mr Pig"
                 },
                 {
                     "name": "Panda"
@@ -4077,6 +4326,9 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Baby Troll"
                 },
                 {
+                    "name": "Ore Muncher"
+                },
+                {
                     "name": "Bored Bean"
                 },
                 {
@@ -4090,9 +4342,6 @@ export const initLeaderboardPlaceRepo = () => {
                 },
                 {
                     "name": "Gigafrog"
-                },
-                {
-                    "name": "Poisonic Frog"
                 },
                 {
                     "name": "Bunny"
@@ -4116,9 +4365,6 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mashed Potato"
                 },
                 {
-                    "name": "Quenchie"
-                },
-                {
                     "name": "Purp Mushroom"
                 },
                 {
@@ -4134,22 +4380,28 @@ export const initLeaderboardPlaceRepo = () => {
                     "name": "Mafioso"
                 },
                 {
+                    "name": "Poisonic Frog"
+                },
+                {
                     "name": "Baby Boa"
                 },
                 {
                     "name": "Slime"
                 },
                 {
+                    "name": "Quenchie"
+                },
+                {
                     "name": "Green Mushroom"
                 },
                 {
-                    "name": "Bronze Champion Earl"
+                    "name": "Bronze Champion Troll"
                 },
                 {
-                    "name": "Silver Champion Earl"
+                    "name": "Silver Champion Troll"
                 },
                 {
-                    "name": "Gold Champion Earl"
+                    "name": "Gold Champion Troll"
                 }
             ]
         })    

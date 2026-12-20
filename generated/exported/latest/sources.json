@@ -267,6 +267,10 @@
   "source": "code",
   "folder": "World 3/Atom Collider"
  },
+ "AttackFramesRepo": {
+  "source": "table",
+  "folder": "Items"
+ },
  "BallotBonusRepo": {
   "source": "table",
   "folder": "World 2/Bonus Ballot"
@@ -808,7 +812,7 @@
   "folder": "Account/Daily Gifts"
  },
  "DailyGiftMiscRewardRepo": {
-  "source": "code",
+  "source": "derived",
   "folder": "Account/Daily Gifts"
  },
  "DailyGiftOddsCapeOwnedRepo": {
@@ -1152,7 +1156,7 @@
   "folder": "World 1/Forge"
  },
  "ForgeOreRepo": {
-  "source": "table",
+  "source": "derived",
   "folder": "World 1/Forge"
  },
  "ForgeUpgradeRepo": {
@@ -2065,51 +2069,51 @@
  },
  "OreMunchCostItemRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMunchCostTypeRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMunchFoodRepo": {
   "source": "table",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMunchFoods": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMunchPriceRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMunchRankRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMuncherExpCalculatorRepo": {
   "source": "code",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMuncherExpRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMuncherFirstRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMuncherListRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMuncherNameRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OreMuncherRepo": {
   "source": "derived",
-  "folder": "World 7/Ore Muncher"
+  "folder": "World 1/Ore Muncher"
  },
  "OrganicLabelsFacts": {
   "source": "code",
@@ -3078,6 +3082,10 @@
  "VillagerRepo": {
   "source": "table",
   "folder": "World 5/The Caverns"
+ },
+ "WeaponTypeFrameRepo": {
+  "source": "table",
+  "folder": "Items"
  },
  "WeeklyBattleRules": {
   "source": "derived",

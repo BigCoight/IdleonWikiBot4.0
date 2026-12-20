@@ -243,7 +243,7 @@ export const initMenagerieMissionRepo = () => {
             "text": new GameText("Claim_{_Celestial_Skulls_from_the_Rift"),
             "base": 10,
             "step": 15,
-            "unit": new GameText("")
+            "unit": new GameText("total_Celestial_Skulls")
         })    
 ]
 }

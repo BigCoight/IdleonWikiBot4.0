@@ -35,5 +35,5 @@
   {"read": true},
   {"read": true},
   {"read": true},
-  {"read": false}
+  {"read": true}
 ]

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -10222,6 +10222,366 @@
      "craft": 24,
      "exp": 1000000,
      "level": 90,
+     "costs": [
+      {
+       "item": "Persephones Bouquet",
+       "quantity": 1
+      },
+      {
+       "item": "Spiritlord Horn Chain",
+       "quantity": 1
+      },
+      {
+       "item": "Royal Fabric",
+       "quantity": 10000000
+      },
+      {
+       "item": "Dark Lantern",
+       "quantity": 50
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Fullhelm",
+     "tab": 7,
+     "craft": 25,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Emperor Kabuto",
+       "quantity": 1
+      },
+      {
+       "item": "Prehistrium Bar",
+       "quantity": 150000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Armament",
+     "tab": 7,
+     "craft": 26,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Emperor Sokutai Ho",
+       "quantity": 1
+      },
+      {
+       "item": "Litterbug",
+       "quantity": 2000000
+      },
+      {
+       "item": "Prehistrium Bar",
+       "quantity": 100000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Stronguards",
+     "tab": 7,
+     "craft": 27,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Emperor Zubon",
+       "quantity": 1
+      },
+      {
+       "item": "Seaweed Logs",
+       "quantity": 5000000
+      },
+      {
+       "item": "Prehistrium Bar",
+       "quantity": 100000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Battleboots",
+     "tab": 7,
+     "craft": 28,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Emperor Geta",
+       "quantity": 1
+      },
+      {
+       "item": "Chapter One 'The Fear Within'",
+       "quantity": 100000
+      },
+      {
+       "item": "Prehistrium Bar",
+       "quantity": 100000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Bruisers",
+     "tab": 7,
+     "craft": 29,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Mittens of the Gods",
+       "quantity": 1
+      },
+      {
+       "item": "Guardian Mace",
+       "quantity": 500000000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Warraxe",
+     "tab": 7,
+     "craft": 30,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Massive Godbreaker",
+       "quantity": 1
+      },
+      {
+       "item": "Deepsea Soul",
+       "quantity": 2000
+      },
+      {
+       "item": "Earl Tail",
+       "quantity": 100000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Launcher",
+     "tab": 7,
+     "craft": 31,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Doublestring Godshooter",
+       "quantity": 1
+      },
+      {
+       "item": "Deepsea Soul",
+       "quantity": 2000
+      },
+      {
+       "item": "Cracked Shell",
+       "quantity": 100000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Aegistaff",
+     "tab": 7,
+     "craft": 32,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Magnifique Godcaster",
+       "quantity": 1
+      },
+      {
+       "item": "Deepsea Soul",
+       "quantity": 2000
+      },
+      {
+       "item": "Scaled Fragment",
+       "quantity": 100000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Pickaxe",
+     "tab": 7,
+     "craft": 33,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Destroyer of the Mollo Gomme",
+       "quantity": 1
+      },
+      {
+       "item": "Prehistrium Bar",
+       "quantity": 50000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Choppah",
+     "tab": 7,
+     "craft": 35,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Annihilator of the Yggdrasil",
+       "quantity": 1
+      },
+      {
+       "item": "Seaweed Logs",
+       "quantity": 3000000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Rod",
+     "tab": 7,
+     "craft": 37,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Angler of the Iliunne",
+       "quantity": 1
+      },
+      {
+       "item": "Caulifish",
+       "quantity": 100000000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Netting",
+     "tab": 7,
+     "craft": 39,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Wrangler of the Qoxzul",
+       "quantity": 1
+      },
+      {
+       "item": "Litterbug",
+       "quantity": 20000000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Traps",
+     "tab": 7,
+     "craft": 41,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Containment of the Zrgyios",
+       "quantity": 1
+      },
+      {
+       "item": "Voodofish",
+       "quantity": 1000
+      },
+      {
+       "item": "Purple Salt",
+       "quantity": 10000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Brimstone Skull",
+     "tab": 7,
+     "craft": 43,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "Crystal Skull of Esquire Vnoze",
+       "quantity": 1
+      },
+      {
+       "item": "Deepsea Soul",
+       "quantity": 50000
+      },
+      {
+       "item": "Nullo Salt",
+       "quantity": 5000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Demented Emperor Opal",
+     "tab": 7,
+     "craft": 47,
+     "exp": null,
+     "level": null,
+     "costs": [
+      {
+       "item": "The Emperor's Opal",
+       "quantity": 1
+      },
+      {
+       "item": "Royal Headpiece",
+       "quantity": 10000000
+      }
+     ],
+     "monsters": [],
+     "others": [],
+     "others_before": ""
+    },
+    {
+     "item": "Anvil Tab 8",
+     "tab": 7,
+     "craft": 48,
+     "exp": null,
+     "level": null,
      "costs": [
       {
        "item": "Persephones Bouquet",
@@ -20696,6 +21056,318 @@
        "item": "Bramble of the Emperor",
        "exp": 1000000,
        "level": 90,
+       "costs": [
+        {
+         "item": "Persephones Bouquet",
+         "quantity": 1
+        },
+        {
+         "item": "Spiritlord Horn Chain",
+         "quantity": 1
+        },
+        {
+         "item": "Royal Fabric",
+         "quantity": 10000000
+        },
+        {
+         "item": "Dark Lantern",
+         "quantity": 50
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 25,
+       "item": "Brimstone Fullhelm",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Emperor Kabuto",
+         "quantity": 1
+        },
+        {
+         "item": "Prehistrium Bar",
+         "quantity": 150000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 26,
+       "item": "Brimstone Armament",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Emperor Sokutai Ho",
+         "quantity": 1
+        },
+        {
+         "item": "Litterbug",
+         "quantity": 2000000
+        },
+        {
+         "item": "Prehistrium Bar",
+         "quantity": 100000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 27,
+       "item": "Brimstone Stronguards",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Emperor Zubon",
+         "quantity": 1
+        },
+        {
+         "item": "Seaweed Logs",
+         "quantity": 5000000
+        },
+        {
+         "item": "Prehistrium Bar",
+         "quantity": 100000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 28,
+       "item": "Brimstone Battleboots",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Emperor Geta",
+         "quantity": 1
+        },
+        {
+         "item": "Chapter One 'The Fear Within'",
+         "quantity": 100000
+        },
+        {
+         "item": "Prehistrium Bar",
+         "quantity": 100000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 29,
+       "item": "Brimstone Bruisers",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Mittens of the Gods",
+         "quantity": 1
+        },
+        {
+         "item": "Guardian Mace",
+         "quantity": 500000000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 30,
+       "item": "Brimstone Warraxe",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Massive Godbreaker",
+         "quantity": 1
+        },
+        {
+         "item": "Deepsea Soul",
+         "quantity": 2000
+        },
+        {
+         "item": "Earl Tail",
+         "quantity": 100000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 31,
+       "item": "Brimstone Launcher",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Doublestring Godshooter",
+         "quantity": 1
+        },
+        {
+         "item": "Deepsea Soul",
+         "quantity": 2000
+        },
+        {
+         "item": "Cracked Shell",
+         "quantity": 100000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 32,
+       "item": "Brimstone Aegistaff",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Magnifique Godcaster",
+         "quantity": 1
+        },
+        {
+         "item": "Deepsea Soul",
+         "quantity": 2000
+        },
+        {
+         "item": "Scaled Fragment",
+         "quantity": 100000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 33,
+       "item": "Brimstone Pickaxe",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Destroyer of the Mollo Gomme",
+         "quantity": 1
+        },
+        {
+         "item": "Prehistrium Bar",
+         "quantity": 50000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 35,
+       "item": "Brimstone Choppah",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Annihilator of the Yggdrasil",
+         "quantity": 1
+        },
+        {
+         "item": "Seaweed Logs",
+         "quantity": 3000000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 37,
+       "item": "Brimstone Rod",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Angler of the Iliunne",
+         "quantity": 1
+        },
+        {
+         "item": "Caulifish",
+         "quantity": 100000000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 39,
+       "item": "Brimstone Netting",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Wrangler of the Qoxzul",
+         "quantity": 1
+        },
+        {
+         "item": "Litterbug",
+         "quantity": 20000000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 41,
+       "item": "Brimstone Traps",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Containment of the Zrgyios",
+         "quantity": 1
+        },
+        {
+         "item": "Voodofish",
+         "quantity": 1000
+        },
+        {
+         "item": "Purple Salt",
+         "quantity": 10000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 43,
+       "item": "Brimstone Skull",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "Crystal Skull of Esquire Vnoze",
+         "quantity": 1
+        },
+        {
+         "item": "Deepsea Soul",
+         "quantity": 50000
+        },
+        {
+         "item": "Nullo Salt",
+         "quantity": 5000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 47,
+       "item": "Demented Emperor Opal",
+       "exp": null,
+       "level": null,
+       "costs": [
+        {
+         "item": "The Emperor's Opal",
+         "quantity": 1
+        },
+        {
+         "item": "Royal Headpiece",
+         "quantity": 10000000
+        }
+       ],
+       "from": []
+      },
+      {
+       "craft": 48,
+       "item": "Anvil Tab 8",
+       "exp": null,
+       "level": null,
        "costs": [
         {
          "item": "Persephones Bouquet",

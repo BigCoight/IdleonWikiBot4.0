@@ -7,8 +7,8 @@ export class PetMartScreenBase { constructor(public index: number, public data: 
 export const initPetMartScreenRepo = () => {
     return [    
         new PetMartScreenBase(0, <PetMartScreenModel>{
-            "day": 299,
-            "date": "2026-12-13",
+            "day": 304,
+            "date": "2026-12-18",
             "badges": [
                 10,
                 15,

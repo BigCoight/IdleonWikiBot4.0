@@ -603,5 +603,40 @@
     "gems": 11,
     "multiplier": 1,
     "multiplierFrom": "recorded"
+  },
+  {
+    "shopDay": 300,
+    "date": "2026-12-14",
+    "gems": 115,
+    "multiplier": 1,
+    "multiplierFrom": "recorded"
+  },
+  {
+    "shopDay": 301,
+    "date": "2026-12-15",
+    "gems": 10,
+    "multiplier": 1,
+    "multiplierFrom": "recorded"
+  },
+  {
+    "shopDay": 302,
+    "date": "2026-12-16",
+    "gems": 16,
+    "multiplier": 1,
+    "multiplierFrom": "recorded"
+  },
+  {
+    "shopDay": 303,
+    "date": "2026-12-17",
+    "gems": 15,
+    "multiplier": 1,
+    "multiplierFrom": "recorded"
+  },
+  {
+    "shopDay": 304,
+    "date": "2026-12-18",
+    "gems": 31,
+    "multiplier": 1,
+    "multiplierFrom": "recorded"
   }
 ]

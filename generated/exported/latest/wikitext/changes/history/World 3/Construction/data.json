@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 3",
  "system": "Construction",
@@ -3476,6 +3476,6297 @@
     }
    ],
    "size": 14780
+  },
+  {
+   "build": "0.2.41",
+   "old": "0.2.40a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "3D Printer",
+       "key": "3D Printer",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|15}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space to unlock the 3D Printer.<br>First, you need to 'build' to raise its 'Max Lv', then you can upgrade it. So there's 2 steps here. Build, then Upgrade.",
+         "after": "Build this space to unlock the 3D Printer."
+        }
+       ]
+      },
+      {
+       "name": "Pulse Mage",
+       "key": "Pulse Mage",
+       "picture": "Pulse Mage.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Fireball Lobber",
+       "key": "Fireball Lobber",
+       "picture": "Fireball Lobber.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|700}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Boulder Roller",
+       "key": "Boulder Roller",
+       "picture": "Boulder Roller.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|4500}}",
+         "after": "{{Numdisplay|700}}"
+        }
+       ]
+      },
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|20000}}",
+         "after": "{{Numdisplay|5000}}"
+        }
+       ]
+      },
+      {
+       "name": "Woodular Shrine",
+       "key": "Woodular Shrine",
+       "picture": "Woodular Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|60}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Isaccian Shrine",
+       "key": "Isaccian Shrine",
+       "picture": "Isaccian Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|1250}}",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Shrine",
+       "key": "Crystal Shrine",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|6000}}",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pantheon Shrine",
+       "key": "Pantheon Shrine",
+       "picture": "Pantheon Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|27500}}",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "Clover Shrine",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|70000}}",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 11945
+  },
+  {
+   "build": "0.2.35",
+   "old": "0.2.34d",
+   "tables": [
+    {
+     "name": "Shrine",
+     "changed": [
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Increment",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|7.5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|1040}} · {{Numdisplay|10040}} · {{Numdisplay|100040}} · {{Numdisplay|1000040}}",
+         "after": "{{Numdisplay|792}} · {{Numdisplay|7542}} · {{Numdisplay|75042}} · {{Numdisplay|750042}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Shrine",
+     "place": [
+      "World 3",
+      "Construction",
+      "Shrines"
+     ],
+     "repository": "ConstructionShrineRepo"
+    }
+   ],
+   "size": 3045
+  },
+  {
+   "build": "0.2.28",
+   "old": "0.2.27a",
+   "tables": [
+    {
+     "name": "Lick",
+     "changed": [
+      {
+       "name": "Explosive Salts",
+       "key": "2",
+       "picture": "Explosive Salts.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|2.2}}",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo"
+    }
+   ],
+   "size": 1970
+  },
+  {
+   "build": "0.2.25",
+   "old": "0.2.24a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "This shrine increases the AFK Gain Rate of all characters on the same map, but only if you have less than 150%.",
+         "after": "This shrine increases the AFK Gain Rate of all characters on the same map."
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Shrine",
+     "changed": [
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Boosts AFK Gain Rate on this map by +{floor(0.9 + 0.1 per level)}%, up to 150% tot.<br>AFK Time to next Lv:<br>{1 + 0.009 + 0.001 per level}",
+         "after": "Boosts AFK Gain Rate on this map by +{floor(0.9 + 0.1 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.009 + 0.001 per level}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Shrine",
+     "place": [
+      "World 3",
+      "Construction",
+      "Shrines"
+     ],
+     "repository": "ConstructionShrineRepo"
+    }
+   ],
+   "size": 5325
+  },
+  {
+   "build": "0.1.81",
+   "old": "0.1.80a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "3D Printer",
+       "key": "3D Printer",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Talent Book Library",
+       "key": "Talent Book Library",
+       "picture": "Talent Book Library.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|101}}"
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.34}}",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|201}}"
+        }
+       ]
+      },
+      {
+       "name": "Death Note",
+       "key": "Death Note",
+       "picture": "Death Note.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|51}}"
+        }
+       ]
+      },
+      {
+       "name": "Salt Lick",
+       "key": "Salt Lick",
+       "picture": "Salt Lick.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Chest Space",
+       "key": "Chest Space",
+       "picture": "Chest Space.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Cost Cruncher",
+       "key": "Cost Cruncher",
+       "picture": "Cost Cruncher.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Trapper Drone",
+       "key": "Trapper Drone",
+       "picture": "Trapper Drone.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|1.95}}"
+        },
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Automation Arm",
+       "key": "Automation Arm",
+       "picture": "Automation Arm.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Pulse Mage",
+       "key": "Pulse Mage",
+       "picture": "Pulse Mage.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Fireball Lobber",
+       "key": "Fireball Lobber",
+       "picture": "Fireball Lobber.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Boulder Roller",
+       "key": "Boulder Roller",
+       "picture": "Boulder Roller.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Stormcaller",
+       "key": "Stormcaller",
+       "picture": "Stormcaller.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Misc",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 17290
+  },
+  {
+   "build": "0.1.76",
+   "old": "0.1.75b",
+   "tables": [
+    {
+     "name": "Cog Tier",
+     "changed": [
+      {
+       "name": "Superb",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Stats 4",
+         "inside": [
+          {
+           "label": "Label",
+           "before": "% Nothing! LOL",
+           "after": "% Nothing sowwy"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Cog Tier",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "CogTier"
+    },
+    {
+     "name": "Lick",
+     "changed": [
+      {
+       "name": "Dune Soul",
+       "key": "3",
+       "picture": "Explosive Salts.png",
+       "fields": [
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.3}}",
+         "after": "{{Numdisplay|1.079}}"
+        }
+       ]
+      },
+      {
+       "name": "Mousey",
+       "key": "5",
+       "picture": "Spontaneity Salts.png",
+       "fields": [
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.2}}",
+         "after": "{{Numdisplay|1.122}}"
+        }
+       ]
+      },
+      {
+       "name": "Frigid Soul",
+       "key": "7",
+       "picture": "Dioxide Synthesis.png",
+       "fields": [
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.3}}",
+         "after": "{{Numdisplay|1.15}}"
+        }
+       ]
+      },
+      {
+       "name": "Pingy",
+       "key": "9",
+       "picture": "Purple Salt.png",
+       "fields": [
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.1}}",
+         "after": "{{Numdisplay|1.04}}"
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo"
+    }
+   ],
+   "size": 5380
+  },
+  {
+   "build": "0.1.75",
+   "old": "0.1.74",
+   "tables": [
+    {
+     "name": "Cog Tier",
+     "new": [
+      {
+       "name": "Nooby",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Boost chance",
+         "after": "0.1"
+        },
+        {
+         "label": "Areas",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "adjacent"
+            },
+            {
+             "label": "Name",
+             "after": "Adjay"
+            },
+            {
+             "label": "Chance",
+             "after": "0.5"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "diagonal"
+            },
+            {
+             "label": "Name",
+             "after": "Diggle"
+            },
+            {
+             "label": "Chance",
+             "after": "0.5"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Stats 1",
+         "inside": [
+          {
+           "label": "Letter",
+           "after": "e"
+          },
+          {
+           "label": "Label",
+           "after": "% Build Rate"
+          },
+          {
+           "label": "Chance",
+           "after": "1"
+          },
+          {
+           "label": "Low",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "High",
+           "after": "{{Numdisplay|10}}"
+          }
+         ]
+        },
+        {
+         "label": "Most",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Decent",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Boost chance",
+         "after": "0.25"
+        },
+        {
+         "label": "Areas",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "adjacent"
+            },
+            {
+             "label": "Name",
+             "after": "Adjay"
+            },
+            {
+             "label": "Chance",
+             "after": "0.4"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "diagonal"
+            },
+            {
+             "label": "Name",
+             "after": "Diggle"
+            },
+            {
+             "label": "Chance",
+             "after": "0.4"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "up"
+            },
+            {
+             "label": "Name",
+             "after": "Uppy"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04999999999999999"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "down"
+            },
+            {
+             "label": "Name",
+             "after": "Downer"
+            },
+            {
+             "label": "Chance",
+             "after": "0.05009999999999999"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "left"
+            },
+            {
+             "label": "Name",
+             "after": "Leff"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04994999999999998"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "right"
+            },
+            {
+             "label": "Name",
+             "after": "Rite"
+            },
+            {
+             "label": "Chance",
+             "after": "0.04994999999999998"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Stats",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "e"
+            },
+            {
+             "label": "Label",
+             "after": "% Build Rate"
+            },
+            {
+             "label": "Chance",
+             "after": "0.7"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|15}}"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "g"
+            },
+            {
+             "label": "Label",
+             "after": "% Flaggy Rate"
+            },
+            {
+             "label": "Chance",
+             "after": "0.30000000000000004"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|15}}"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "From level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Most",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Superb",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Boost chance",
+         "after": "0.1"
+        },
+        {
+         "label": "Areas",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "adjacent"
+            },
+            {
+             "label": "Name",
+             "after": "Adjay"
+            },
+            {
+             "label": "Chance",
+             "after": "0.3"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "diagonal"
+            },
+            {
+             "label": "Name",
+             "after": "Diggle"
+            },
+            {
+             "label": "Chance",
+             "after": "0.3"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "up"
+            },
+            {
+             "label": "Name",
+             "after": "Uppy"
+            },
+            {
+             "label": "Chance",
+             "after": "0.08000000000000002"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "down"
+            },
+            {
+             "label": "Name",
+             "after": "Downer"
+            },
+            {
+             "label": "Chance",
+             "after": "0.08016000000000002"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "left"
+            },
+            {
+             "label": "Name",
+             "after": "Leff"
+            },
+            {
+             "label": "Chance",
+             "after": "0.07992"
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "right"
+            },
+            {
+             "label": "Name",
+             "after": "Rite"
+            },
+            {
+             "label": "Chance",
+             "after": "0.07992"
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "row"
+            },
+            {
+             "label": "Name",
+             "after": "Rowow"
+            },
+            {
+             "label": "Chance",
+             "after": "0.039999999999999994"
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "Area",
+             "after": "column"
+            },
+            {
+             "label": "Name",
+             "after": "Collumm"
+            },
+            {
+             "label": "Chance",
+             "after": "0.039999999999999994"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "Stats",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "e"
+            },
+            {
+             "label": "Label",
+             "after": "% Build Rate"
+            },
+            {
+             "label": "Chance",
+             "after": "0.65"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|12}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|40}}"
+            }
+           ]
+          },
+          {
+           "label": "2",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "g"
+            },
+            {
+             "label": "Label",
+             "after": "% Flaggy Rate"
+            },
+            {
+             "label": "Chance",
+             "after": "0.13999999999999999"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|12}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|40}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "f"
+            },
+            {
+             "label": "Label",
+             "after": "% Player Construct XP"
+            },
+            {
+             "label": "Chance",
+             "after": "0.105"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|12}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|40}}"
+            }
+           ]
+          },
+          {
+           "label": "4",
+           "inside": [
+            {
+             "label": "Letter",
+             "after": "k"
+            },
+            {
+             "label": "Label",
+             "after": "% Nothing! LOL"
+            },
+            {
+             "label": "Chance",
+             "after": "0.105"
+            },
+            {
+             "label": "Low",
+             "after": "{{Numdisplay|12}}"
+            },
+            {
+             "label": "High",
+             "after": "{{Numdisplay|40}}"
+            }
+           ]
+          }
+         ]
+        },
+        {
+         "label": "From level",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Most",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cog Tier",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "CogTier",
+     "arrived": true
+    },
+    {
+     "name": "Refinery Salt Rank",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|800}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|3000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|8000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|14000}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|20000}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|30000}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|50000}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|65000}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|80000}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|76}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|600000}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|82}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|89}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|96}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|900000}}"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|103}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|110}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Cost multiplier",
+         "after": "{{Numdisplay|117}}"
+        },
+        {
+         "label": "Cost multiplier with merit",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Power per cycle",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Power cap",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Refinery Salt Rank",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "RefinerySaltRankRepo",
+     "arrived": true
+    }
+   ],
+   "size": 60000
+  },
+  {
+   "build": "0.1.72",
+   "old": "0.1.71a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Talent Book Library",
+       "key": "Talent Book Library",
+       "picture": "Talent Book Library.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Atom Collider",
+       "key": "Atom Collider",
+       "picture": "Atom Collider.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "+x% chance for an extra atom upon collision",
+         "after": "Upgrade costs for atoms are x% cheaper (Increases every 10 lvs)."
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Shattered Skull}}",
+           "after": "25x"
+          }
+         ]
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.2}}",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Bonus increment",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|10}}",
+           "after": "{{Numdisplay|0.1}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|5}}",
+           "after": "{{Numdisplay|0.1}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Fireball Lobber",
+       "key": "Fireball Lobber",
+       "picture": "Fireball Lobber.png",
+       "fields": [
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space to get your second Wizard Defender. This one will throw exploding fireballs toward monsters, which explode! Did I mention the fireballs EXPLODE??!",
+         "after": "Build this space to get your second Wizard Defender. This one will throw exploding fireballs toward monsters, which explode! Did I mention the fireballs EXPLODE!"
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 8310
+  },
+  {
+   "build": "0.1.71",
+   "old": "0.1.70b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "construction",
+       "key": "construction",
+       "fields": [
+        {
+         "label": "Power caps",
+         "inside": [
+          {
+           "label": "22",
+           "before": "{{Numdisplay|800000}}",
+           "after": "{{Numdisplay|900000}}"
+          },
+          {
+           "label": "23",
+           "before": "{{Numdisplay|800000}}",
+           "after": "{{Numdisplay|1000000}}"
+          },
+          {
+           "label": "24",
+           "before": "{{Numdisplay|800000}}",
+           "after": "{{Numdisplay|1000000}}"
+          },
+          {
+           "label": "25",
+           "before": "{{Numdisplay|800000}}",
+           "after": "{{Numdisplay|1000000}}"
+          },
+          {
+           "label": "26",
+           "before": "{{Numdisplay|800000}}",
+           "after": "{{Numdisplay|1000000}}"
+          },
+          {
+           "label": "27",
+           "before": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "28",
+           "before": "{{Numdisplay|800000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Construction Rules",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionRules"
+    }
+   ],
+   "size": 3860
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Automation Arm",
+       "key": "Automation Arm",
+       "picture": "Automation Arm.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|50000}}",
+         "after": "{{Numdisplay|150000}}"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|1250000}}",
+         "after": "{{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|500000}}",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Teleports monsters back to the start, and sets them all to a certain amount of HP.",
+         "after": "Casts a wave of null and void, removing enemy colours."
+        },
+        {
+         "label": "Bonus",
+         "before": "+x% Recharge Speed<br>+x% Lower Upgrade Costs in Worship",
+         "after": "+x% Range<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Nullo Salt}}",
+           "before": "10000x",
+           "after": "20x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Suggma Ashes}}",
+           "after": "5000x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.19}}",
+         "after": "{{Numdisplay|1.4}}"
+        },
+        {
+         "label": "Bonus increment",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|0.7}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|1.6}}",
+           "after": "{{Numdisplay|0.8}}"
+          }
+         ]
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|35000000}}",
+         "after": "{{Numdisplay|3500000}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Atom Collider",
+       "key": "Atom Collider",
+       "picture": "Atom Collider.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Accelerate enough material to high speeds, and you can create the first physical atoms in this pixellated world!"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% chance for an extra atom upon collision"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Nullo Salt}}",
+           "after": "10x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 5"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space because it's the last one... I mean what else are you gonna do?"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Coming Soon",
+       "key": "Coming Soon",
+       "picture": "Coming Soon.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Don't worry, by the time you read this I'll probably have already added this building into the game! Actually wait no, I probably won't."
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus increment",
+         "before": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|15000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space because it's the last one... I mean what else are you gonna do?"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 16475
+  },
+  {
+   "build": "0.1.60",
+   "old": "0.1.59",
+   "tables": [
+    {
+     "name": "Refinery Cost",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Spontaneity Salts}}",
+       "key": "Refinery3",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "before": "3x",
+           "after": "2x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Nullo Salt}}",
+       "key": "Refinery6",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "6",
+           "subject": "{{ItemDisplay|Purple Salt}}",
+           "before": "3x",
+           "after": "2x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Refinery Cost",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "RefineryCostRepo"
+    }
+   ],
+   "size": 2665
+  },
+  {
+   "build": "0.1.59",
+   "old": "0.1.57b",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space to get your last Shrine. Honestly it's not even that good, just wait for a future update to make it good before using it.",
+         "after": "Build this space to get your last Shrine. Yep, definitely the last one. No need to look for a 10th shrine anywhere... yet..."
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 2895
+  },
+  {
+   "build": "0.1.57b",
+   "old": "0.1.57a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "3D Printer",
+       "key": "3D Printer",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|9}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 1595
+  },
+  {
+   "build": "0.1.561",
+   "old": "0.1.56",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "This shrine increases the AFK Gain Rate of all characters on the same map, but only if you have less than 80%.",
+         "after": "This shrine increases the AFK Gain Rate of all characters on the same map, but only if you have less than 150%."
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Shrine",
+     "changed": [
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Boosts AFK Gain Rate on this map by +{floor(0.9 + 0.1 per level)}%, up to 80% total.<br>AFK Time to next Lv:<br>{1 + 0.009 + 0.001 per level}",
+         "after": "Boosts AFK Gain Rate on this map by +{floor(0.9 + 0.1 per level)}%, up to 150% tot.<br>AFK Time to next Lv:<br>{1 + 0.009 + 0.001 per level}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Shrine",
+     "place": [
+      "World 3",
+      "Construction",
+      "Shrines"
+     ],
+     "repository": "ConstructionShrineRepo"
+    }
+   ],
+   "size": 5590
+  },
+  {
+   "build": "0.1.54",
+   "old": "0.1.53a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Death Note",
+       "key": "Death Note",
+       "picture": "Death Note.png",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|51}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 1600
+  },
+  {
+   "build": "0.1.50c",
+   "old": "0.1.50b",
+   "tables": [
+    {
+     "name": "Shrine",
+     "changed": [
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Base bonus",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Increment",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|104}} · {{Numdisplay|1004}} · {{Numdisplay|10004}} · {{Numdisplay|100004}}",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Shrine",
+     "place": [
+      "World 3",
+      "Construction",
+      "Shrines"
+     ],
+     "repository": "ConstructionShrineRepo"
+    }
+   ],
+   "size": 3450
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Chest Space",
+       "key": "Chest Space",
+       "picture": "Chest Space.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Just gives more Storage Chest slots, straight up. Better late than never, eh? (Passive Upgrade)",
+         "after": "Just gives more Storage Chest slots, straight up. I gotchu dawg, yeh. (Passive Upgrade)"
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Poisons enemies.<br>Has slow speed, and deals big damage over time.",
+         "after": "Poisons enemies.<br>Has slow speed, but great AoE for hitting large crowds of mobs."
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Purple Mush Cap}}",
+           "after": "600x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Nullo Salt}}",
+           "before": "10x",
+           "after": "10000x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Black Lense}}",
+           "before": "1x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Trapper Drone",
+       "key": "Trapper Drone",
+       "picture": "Trapper Drone.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Remotely deploy AND collect traps to and from any discovered critter location! Collect-all is based on Hunter's Eagle Eye Talent."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Extra critters from all traps"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "30x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Crescent Scorpie}}",
+           "after": "5x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 1"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to remotely place, collect and remove Critter Traps to and from any location! This done changin' the Trap Game fo' real yo!"
+        }
+       ]
+      },
+      {
+       "name": "Automation Arm",
+       "key": "Automation Arm",
+       "picture": "Automation Arm.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Automate some of the more tedious actions with the flip of a switch! Let the robots do the dirty work!"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x Automated System, controlled via<br>the Robotic Arm."
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "50x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Cryosnake Skin}}",
+           "after": "300x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 1 · 2) 1"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to harness the power of Automation! Good thing you're a gamer, thats a job that robots will never replace."
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Junk Pile",
+       "key": "Junk Pile",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Every day, you can claim a random item from the pile! It could be a ton of different things, even Gems!"
+        },
+        {
+         "label": "Bonus",
+         "before": "+x% Chance for 2 items instead"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Dioxide Synthesis}}",
+           "before": "30x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.105}}"
+        },
+        {
+         "label": "Bonus increment",
+         "before": "1) 10 · 2) 1"
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space later. Don't worry, I'm adding all missing content like this one before I make world 4!"
+        }
+       ]
+      },
+      {
+       "name": "Candy Pile",
+       "key": "Candy Pile",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Every day, you can claim a random candy from the pile! It could even be 72 hour candy!"
+        },
+        {
+         "label": "Bonus",
+         "before": "+x% Chance for 2 candies instead"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Purple Salt}}",
+           "before": "20x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Veiny Logs}}",
+           "before": "0x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus increment",
+         "before": "1) 10 · 2) 1"
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space to finally catch up with those no good Candy buyers!"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 23350
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Refinery Cost",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Purple Salt}}",
+       "key": "Refinery5",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Red Salt",
+         "after": "Purple Salt"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Nullo Salt}}",
+       "key": "Refinery6",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Red Salt",
+         "after": "Nullo Salt"
+        }
+       ]
+      }
+     ],
+     "table": "Refinery Cost",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "RefineryCostRepo"
+    },
+    {
+     "name": "Lick",
+     "changed": [
+      {
+       "name": "Froge",
+       "key": "1",
+       "picture": "Redox Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "+4 Obol slots per upgrade! Circle, Square, Hexagon, then Sparkle, in that order.",
+         "after": "+4 Obol storage slots per upgrade! Circle, Square, Hexagon, then Sparkle, in that order."
+        }
+       ]
+      },
+      {
+       "name": "Purple Salt",
+       "key": "8",
+       "picture": "Purple Salt.png",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Red Salt",
+         "after": "Purple Salt"
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo"
+    }
+   ],
+   "size": 5005
+  },
+  {
+   "build": "0.1.22e",
+   "old": "0.1.22d",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "before": "10x",
+           "after": "9x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Dioxide Synthesis}}",
+           "before": "12x",
+           "after": "7x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "before": "14x",
+           "after": "10x"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 4215
+  },
+  {
+   "build": "0.1.22d",
+   "old": "0.1.22c",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Salt Lick",
+       "key": "Salt Lick",
+       "picture": "Salt Lick.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|15000}}",
+         "after": "{{Numdisplay|12000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chest Space",
+       "key": "Chest Space",
+       "picture": "Chest Space.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "before": "50x",
+           "after": "25x"
+          }
+         ]
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|90000}}",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cost Cruncher",
+       "key": "Cost Cruncher",
+       "picture": "Cost Cruncher.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Reduces the cost of upgrading all buildings. Doesn't affect the actual 'building' requirement, just the resource costs. (Passive Upgrade)",
+         "after": "Reduces the resource costs of upgrading buildings. Doesn't affect 'building' phase cost (Passive Upgrade)"
+        },
+        {
+         "label": "Bonus",
+         "before": "+x% Building Resource Cost Reduction",
+         "after": "-10% Resource Cost<br>-x% more Resource Cost"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "before": "25x",
+           "after": "20x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Bonus increment 1",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|350000}}",
+         "after": "{{Numdisplay|60000}}"
+        }
+       ]
+      },
+      {
+       "name": "Junk Pile",
+       "key": "Junk Pile",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|1000000}}",
+         "after": "{{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Candy Pile",
+       "key": "Candy Pile",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|4000000}}",
+         "after": "{{Numdisplay|3000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Coming Soon",
+       "key": "Coming Soon",
+       "picture": "Coming Soon.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|20000000}}",
+         "after": "{{Numdisplay|15000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|25000}}",
+         "after": "{{Numdisplay|20000}}"
+        }
+       ]
+      },
+      {
+       "name": "Stormcaller",
+       "key": "Stormcaller",
+       "picture": "Stormcaller.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|120000}}",
+         "after": "{{Numdisplay|40000}}"
+        }
+       ]
+      },
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|450000}}",
+         "after": "{{Numdisplay|125000}}"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|1750000}}",
+         "after": "{{Numdisplay|1250000}}"
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|6500000}}",
+         "after": "{{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|55000000}}",
+         "after": "{{Numdisplay|35000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Shrine",
+       "key": "Crystal Shrine",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|7000}}",
+         "after": "{{Numdisplay|6000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pantheon Shrine",
+       "key": "Pantheon Shrine",
+       "picture": "Pantheon Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|40000}}",
+         "after": "{{Numdisplay|27500}}"
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "Clover Shrine",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|150000}}",
+         "after": "{{Numdisplay|70000}}"
+        }
+       ]
+      },
+      {
+       "name": "Summereading Shrine",
+       "key": "Summereading Shrine",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|550000}}",
+         "after": "{{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|2700000}}",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "Undead Shrine",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|9000000}}",
+         "after": "{{Numdisplay|7000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|100000000}}",
+         "after": "{{Numdisplay|60000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    }
+   ],
+   "size": 23945
+  },
+  {
+   "build": "0.1.22c",
+   "old": "0.1.22b",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "+x% Lower Upgrade Costs in Worship",
+         "after": "+x% Range<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Bonus increment 1",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Shrine",
+     "changed": [
+      {
+       "name": "Crystal Shrine",
+       "key": "Crystal Shrine",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Boosts Shrine Lv Up Rate of all Shrines on this map by +{floor(16 + 4 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.16 + 0.04 per level}",
+         "after": "Boosts the Lv Up Rate of all Shrines on this map by +{floor(16 + 4 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.16 + 0.04 per level}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Boosts Crystal and Giant Mob Spawn chances on this map by +{floor(40 + 10 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.4 + 0.1 per level}",
+         "after": "Boosts Crystal and Giant Spawn chance on this map by +{floor(40 + 10 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.4 + 0.1 per level}"
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Boosts AFK Gain Rate of players on this map by +{floor(4 + 1 per level)}%, up to 80%.<br>AFK Time to next Lv:<br>{1 + 0.04 + 0.01 per level}",
+         "after": "Boosts AFK Gain Rate on this map by +{floor(4 + 1 per level)}%, up to 80% total.<br>AFK Time to next Lv:<br>{1 + 0.04 + 0.01 per level}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Shrine",
+     "place": [
+      "World 3",
+      "Construction",
+      "Shrines"
+     ],
+     "repository": "ConstructionShrineRepo"
+    },
+    {
+     "name": "Lick",
+     "changed": [
+      {
+       "name": "Dune Soul",
+       "key": "3",
+       "picture": "Explosive Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "+{0.2 per level}% Class EXP. Not really sure what those blobulytes do with these souls...",
+         "after": "+{0.2 per level}% Class EXP and Skill EXP. Not really sure what those blobulytes do with these souls..."
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo"
+    }
+   ],
+   "size": 11715
+  },
+  {
+   "build": "0.1.21",
+   "old": "0.1.20b",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Death Note",
+       "key": "Death Note",
+       "picture": "Death Note.png",
+       "fields": [
+        {
+         "label": "Bonus increment 1",
+         "before": "{{Numdisplay|3}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Cost Cruncher",
+       "key": "Cost Cruncher",
+       "picture": "Cost Cruncher.png",
+       "fields": [
+        {
+         "label": "Unbuilt description",
+         "before": "Build this space to make upgrading other Buildings way easier. Ok, maybe just easier, not 'way easier.",
+         "after": "Build this space to make upgrading other Buildings way easier. Ok, maybe just easier, not 'way easier'."
+        }
+       ]
+      },
+      {
+       "name": "Pulse Mage",
+       "key": "Pulse Mage",
+       "picture": "Pulse Mage.png",
+       "fields": [
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.345}}",
+         "after": "{{Numdisplay|1.365}}"
+        },
+        {
+         "label": "Bonus increment 2",
+         "before": "{{Numdisplay|1.6}}",
+         "after": "{{Numdisplay|1.4}}"
+        }
+       ]
+      },
+      {
+       "name": "Fireball Lobber",
+       "key": "Fireball Lobber",
+       "picture": "Fireball Lobber.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "before": "5x",
+           "after": "4x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Froge}}",
+           "before": "150x",
+           "after": "50x"
+          }
+         ]
+        },
+        {
+         "label": "Cost increment",
+         "before": "{{Numdisplay|1.32}}",
+         "after": "{{Numdisplay|1.33}}"
+        },
+        {
+         "label": "Bonus increment",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|20}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|1.6}}",
+           "after": "{{Numdisplay|1.5}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Boulder Roller",
+       "key": "Boulder Roller",
+       "picture": "Boulder Roller.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "before": "100x",
+           "after": "30x"
+          }
+         ]
+        },
+        {
+         "label": "Bonus increment 1",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "before": "400x",
+           "after": "200x"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Stormcaller",
+       "key": "Stormcaller",
+       "picture": "Stormcaller.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Scorpie}}",
+           "before": "250x",
+           "after": "200x"
+          }
+         ]
+        },
+        {
+         "label": "Bonus increment",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|20}}",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|1.6}}",
+           "after": "{{Numdisplay|1.7}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Mosquisnow}}",
+           "before": "350x",
+           "after": "300x"
+          }
+         ]
+        },
+        {
+         "label": "Bonus increment 2",
+         "before": "{{Numdisplay|1.6}}",
+         "after": "{{Numdisplay|1.7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "construction",
+       "key": "construction",
+       "fields": [
+        {
+         "label": "Power caps",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|50}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|50}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|200}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|800}}"
+          },
+          {
+           "label": "5",
+           "after": "{{Numdisplay|3000}}"
+          },
+          {
+           "label": "6",
+           "after": "{{Numdisplay|8000}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|14000}}"
+          },
+          {
+           "label": "8",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|30000}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|40000}}"
+          },
+          {
+           "label": "11",
+           "after": "{{Numdisplay|50000}}"
+          },
+          {
+           "label": "12",
+           "after": "{{Numdisplay|65000}}"
+          },
+          {
+           "label": "13",
+           "after": "{{Numdisplay|80000}}"
+          },
+          {
+           "label": "14",
+           "after": "{{Numdisplay|100000}}"
+          },
+          {
+           "label": "15",
+           "after": "{{Numdisplay|200000}}"
+          },
+          {
+           "label": "16",
+           "after": "{{Numdisplay|300000}}"
+          },
+          {
+           "label": "17",
+           "after": "{{Numdisplay|400000}}"
+          },
+          {
+           "label": "18",
+           "after": "{{Numdisplay|500000}}"
+          },
+          {
+           "label": "19",
+           "after": "{{Numdisplay|600000}}"
+          },
+          {
+           "label": "20",
+           "after": "{{Numdisplay|700000}}"
+          },
+          {
+           "label": "21",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "22",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "23",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "24",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "25",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "26",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "27",
+           "after": "{{Numdisplay|800000}}"
+          },
+          {
+           "label": "28",
+           "after": "{{Numdisplay|800000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Construction Rules",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionRules"
+    },
+    {
+     "name": "Lick",
+     "changed": [
+      {
+       "name": "Froge",
+       "key": "1",
+       "picture": "Redox Salts.png",
+       "fields": [
+        {
+         "label": "Cost inc",
+         "before": "{{Numdisplay|1.8}}",
+         "after": "{{Numdisplay|1.92}}"
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo"
+    }
+   ],
+   "size": 23890
+  },
+  {
+   "build": "0.1.20b",
+   "old": "0.1.20a",
+   "tables": [
+    {
+     "name": "Building",
+     "changed": [
+      {
+       "name": "Death Note",
+       "key": "Death Note",
+       "picture": "Death Note.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|2000}}",
+         "after": "{{Numdisplay|2250}}"
+        }
+       ]
+      },
+      {
+       "name": "Salt Lick",
+       "key": "Salt Lick",
+       "picture": "Salt Lick.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "before": "25x",
+           "after": "20x"
+          }
+         ]
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|10000}}",
+         "after": "{{Numdisplay|15000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chest Space",
+       "key": "Chest Space",
+       "picture": "Chest Space.png",
+       "fields": [
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "50x"
+          }
+         ]
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|60000}}",
+         "after": "{{Numdisplay|90000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cost Cruncher",
+       "key": "Cost Cruncher",
+       "picture": "Cost Cruncher.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "+x% Building Resource Costs",
+         "after": "+x% Building Resource Cost Reduction"
+        },
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|180000}}",
+         "after": "{{Numdisplay|350000}}"
+        }
+       ]
+      },
+      {
+       "name": "Junk Pile",
+       "key": "Junk Pile",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|350000}}",
+         "after": "{{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Candy Pile",
+       "key": "Candy Pile",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|1000000}}",
+         "after": "{{Numdisplay|4000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Coming Soon",
+       "key": "Coming Soon",
+       "picture": "Coming Soon.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|5000000}}",
+         "after": "{{Numdisplay|20000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Stormcaller",
+       "key": "Stormcaller",
+       "picture": "Stormcaller.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|90000}}",
+         "after": "{{Numdisplay|120000}}"
+        }
+       ]
+      },
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|250000}}",
+         "after": "{{Numdisplay|450000}}"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|700000}}",
+         "after": "{{Numdisplay|1750000}}"
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|2500000}}",
+         "after": "{{Numdisplay|6500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|7500000}}",
+         "after": "{{Numdisplay|55000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "Clover Shrine",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|110000}}",
+         "after": "{{Numdisplay|150000}}"
+        }
+       ]
+      },
+      {
+       "name": "Summereading Shrine",
+       "key": "Summereading Shrine",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|450000}}",
+         "after": "{{Numdisplay|550000}}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|1500000}}",
+         "after": "{{Numdisplay|2700000}}"
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "Undead Shrine",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|6000000}}",
+         "after": "{{Numdisplay|9000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Build requirement base",
+         "before": "{{Numdisplay|12000000}}",
+         "after": "{{Numdisplay|100000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo"
+    },
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "construction",
+       "key": "construction",
+       "fields": [
+        {
+         "label": "Cog shelf levels 4",
+         "before": "{{Numdisplay|59}}",
+         "after": "{{Numdisplay|69}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Rules",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionRules"
+    }
+   ],
+   "size": 21165
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Building",
+     "new": [
+      {
+       "name": "3D Printer",
+       "key": "3D Printer",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Using the new Star Talent (on the 2nd tab of Star Talents), you can collect samples to start printing resources!"
+        },
+        {
+         "label": "Bonus",
+         "after": "$ Player Slots Unlocked"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "3x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 1 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to unlock the 3D Printer.<br>First, you need to 'build' to raise its 'Max Lv', then you can upgrade it. So there's 2 steps here. Build, then Upgrade."
+        }
+       ]
+      },
+      {
+       "name": "Talent Book Library",
+       "key": "Talent Book Library",
+       "picture": "Talent Book Library.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Relive your youth by checking out books, and further relive your youth by never returning them! Instead, use them to boost your talent max levels."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Checkout Refresh Speed"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "6x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Froge}}",
+           "after": "100x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.34}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 5 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to unlock the Library. Wow! What a game changer!"
+        }
+       ]
+      },
+      {
+       "name": "Death Note",
+       "key": "Death Note",
+       "picture": "Death Note.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Defeat TONS of monsters to boost your Multikill Rate for each world. Upgrading this tower also boosts your base Multikill Bonus in all worlds."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Multikill Bonus"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Forest Soul}}",
+           "after": "200x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.23}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 3 · 2) 50"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your very own Death Note thingy. Anime doesn't actually exist around here, so wipe that smirk off your face!"
+        }
+       ]
+      },
+      {
+       "name": "Salt Lick",
+       "key": "Salt Lick",
+       "picture": "Salt Lick.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Spend refinery salts and other World 3 Resources in return for bonuses from the hungry blobulytes!"
+        },
+        {
+         "label": "Bonus",
+         "after": "$ Available Upgrades"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "25x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Crabbo}}",
+           "after": "60x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 1 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to unlock a way to unlock other bonuses using Salt! Its almost like you're Summoning more bonuses with Salt, so you can speedrun the game faster!"
+        }
+       ]
+      },
+      {
+       "name": "Chest Space",
+       "key": "Chest Space",
+       "picture": "Chest Space.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Just gives more Storage Chest slots, straight up. Better late than never, eh? (Passive Upgrade)"
+        },
+        {
+         "label": "Bonus",
+         "after": "+2 Storage Chest Slots<br>+x more Storage Chest Slots"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Oak Logs}}",
+           "after": "500x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.27}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 2 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|60000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get more Storage Chest slots! I KNOW RIGHT? It's about time!!"
+        }
+       ]
+      },
+      {
+       "name": "Cost Cruncher",
+       "key": "Cost Cruncher",
+       "picture": "Cost Cruncher.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Reduces the cost of upgrading all buildings. Doesn't affect the actual 'building' requirement, just the resource costs. (Passive Upgrade)"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Building Resource Costs"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "25x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Fruitfly}}",
+           "after": "500x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.106}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|180000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to make upgrading other Buildings way easier. Ok, maybe just easier, not 'way easier."
+        }
+       ]
+      },
+      {
+       "name": "Junk Pile",
+       "key": "Junk Pile",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Every day, you can claim a random item from the pile! It could be a ton of different things, even Gems!"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Chance for 2 items instead"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Dioxide Synthesis}}",
+           "after": "30x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.105}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 1"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|350000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space later. Don't worry, I'm adding all missing content like this one before I make world 4!"
+        }
+       ]
+      },
+      {
+       "name": "Candy Pile",
+       "key": "Candy Pile",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Every day, you can claim a random candy from the pile! It could even be 72 hour candy!"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Chance for 2 candies instead"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "after": "20x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Veiny Logs}}",
+           "after": "0x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 1"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to finally catch up with those no good Candy buyers!"
+        }
+       ]
+      },
+      {
+       "name": "Coming Soon",
+       "key": "Coming Soon",
+       "picture": "Coming Soon.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Don't worry, by the time you read this I'll probably have already added this building into the game! Actually wait no, I probably won't."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space because it's the last one... I mean what else are you gonna do?"
+        }
+       ]
+      },
+      {
+       "name": "Pulse Mage",
+       "key": "Pulse Mage",
+       "picture": "Pulse Mage.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Zaps a single nearby monster.<br>Has fast speed, and low damage."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Damage<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.345}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 15 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your first Wizard Defender. This one will zap nearby monsters as they run by!"
+        }
+       ]
+      },
+      {
+       "name": "Fireball Lobber",
+       "key": "Fireball Lobber",
+       "picture": "Fireball Lobber.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Lobs exploding fireballs.<br>Has medium speed, and medium damage."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Damage<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Froge}}",
+           "after": "150x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.32}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 15 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your second Wizard Defender. This one will throw exploding fireballs toward monsters, which explode! Did I mention the fireballs EXPLODE??!"
+        }
+       ]
+      },
+      {
+       "name": "Boulder Roller",
+       "key": "Boulder Roller",
+       "picture": "Boulder Roller.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Rolls a boulder forward.<br>Has slow speed, and medium damage, but reliably hits multiple enemies."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Damage<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "4x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Iron Bar}}",
+           "after": "100x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.276}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 20 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|4500}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your third Wizard Defender. This one will roll a boulder at the monsters, squashing them into inedible pancakes!"
+        }
+       ]
+      },
+      {
+       "name": "Frozone Malone",
+       "key": "Frozone Malone",
+       "picture": "Frozone Malone.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Casts a wave of freezing snow.<br>Has slow speed, but can stack it's effect with other Freeze Towers."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "7x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Bleach Logs}}",
+           "after": "400x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.246}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your fourth Wizard Defender. This one will freeze monsters... pretty cool, right?"
+        }
+       ]
+      },
+      {
+       "name": "Stormcaller",
+       "key": "Stormcaller",
+       "picture": "Stormcaller.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Smites enemies with lightning<br>Has super slow speed, but high damage."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Damage<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Scorpie}}",
+           "after": "250x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.23}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 20 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|90000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your fifth Wizard Defender. This one will smite the monsters for their sins! I mean, sure, you're the one murdering them, but they're monsters!"
+        }
+       ]
+      },
+      {
+       "name": "Party Starter",
+       "key": "Party Starter",
+       "picture": "Party Starter.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Confetti!<br>Has no function other than its Trait Boosts."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Range<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Mosquisnow}}",
+           "after": "350x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.222}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 4 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your sixth Wizard Defender. This one will rock and roll all night, and party every day! I don't know how he got his wizarding license, but he did and now that's your problem!"
+        }
+       ]
+      },
+      {
+       "name": "Kraken Cosplayer",
+       "key": "Kraken Cosplayer",
+       "picture": "Kraken Cosplayer.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Summons eyeball defenders.<br>Has slow speed, and just keeps monsters away."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Spawn Rate<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Dioxide Synthesis}}",
+           "after": "12x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Dementia Ore}}",
+           "after": "200x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.22}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 3 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|700000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your seventh Wizard Defender. This one will summon giant eyeballs, which boop into enemies! Eye think you're gonna love this one!"
+        }
+       ]
+      },
+      {
+       "name": "Poisonic Elder",
+       "key": "Poisonic Elder",
+       "picture": "Poisonic Elder.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Poisons enemies.<br>Has slow speed, and deals big damage over time."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Damage<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "after": "14x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.21}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 15 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|2500000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your eigth Wizard Defender. This one is real smelly. That's his thing, he stinks."
+        }
+       ]
+      },
+      {
+       "name": "Voidinator",
+       "key": "Voidinator",
+       "picture": "Voidinator.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Teleports monsters back to the start, and sets them all to a certain amount of HP."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Recharge Speed<br>+x% Lower Upgrade Costs in Worship"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Black Lense}}",
+           "after": "1x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.19}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 15 · 2) 1.6"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|7500000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your last Wizard Defender. This one is crazy good... kinda makes all the other tower wizards pointless."
+        }
+       ]
+      },
+      {
+       "name": "Woodular Shrine",
+       "key": "Woodular Shrine",
+       "picture": "Woodular Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases the Total Damage of all characters on the same map. Level it up by claiming AFK Gains on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your first Shrine. You can place it anywhere in the game, and it will boost all characters in that map! This one boosts damage!"
+        }
+       ]
+      },
+      {
+       "name": "Isaccian Shrine",
+       "key": "Isaccian Shrine",
+       "picture": "Isaccian Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases the Max HP and Total Defence of characters on the same map. Level it up by claiming AFK Gains on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Forest Soul}}",
+           "after": "30x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|1250}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your second Shrine. This one is full of life, as well as pulmonary veins and arteries."
+        }
+       ]
+      },
+      {
+       "name": "Crystal Shrine",
+       "key": "Crystal Shrine",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases Shrine Level Up Rate for all other shrines on the same map. Level it up by claiming AFK Gains on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "4x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Gold Bar}}",
+           "after": "25x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|7000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your third Shrine! This one is a bit of a brain bender, it's kinda like a shrine for shrines."
+        }
+       ]
+      },
+      {
+       "name": "Pantheon Shrine",
+       "key": "Pantheon Shrine",
+       "picture": "Pantheon Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases the Carry Capacity of all characters on the same map. Level it up by claiming AFK Gains on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "7x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Jungle Logs}}",
+           "after": "300x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.115}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|40000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your fourth Shrine. This one's for all you institutional bankers out there! I'm sure I speak for everyone born after 2008 when I say, you're the best!"
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "Clover Shrine",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases the Drop Rate of all characters on the same map. Level it up by claiming AFK Gains on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Rooted Soul}}",
+           "after": "50x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|110000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your fifth Shrine. This one is green."
+        }
+       ]
+      },
+      {
+       "name": "Summereading Shrine",
+       "key": "Summereading Shrine",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases all EXP gain for all characters on the same map. Level it up by claiming AFK Gains on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Flycicle}}",
+           "after": "100x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.106}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|450000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your sixth Shrine. This one is a pile of books, which will somehow give you a boost even though we both know you don't read."
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases Crystal and Giant Spawn chance, and Active EXP gain, of all characters on the same map. U know how to lvl it up lol."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Dioxide Synthesis}}",
+           "after": "12x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Void Ore}}",
+           "after": "200x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.106}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your seventh Shrine. This one is practically worthless, and will be forgotten about within a week of being unlocked."
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "Undead Shrine",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases the Respawn rate of all monsters on the same map."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "after": "14x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Wispy Lumber}}",
+           "after": "350x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|6000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your eigth Shrine! Dang, we're close to the end, I'm gonna miss vaguely describing upcoming shrines to you! Anyway, this one's spooky and scary."
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "This shrine increases the AFK Gain Rate of all characters on the same map, but only if you have less than 80%."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Level Up Rate"
+        },
+        {
+         "label": "Level up req",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Black Lense}}",
+           "after": "1x"
+          }
+         ]
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost increment",
+         "after": "{{Numdisplay|1.09}}"
+        },
+        {
+         "label": "Bonus increment",
+         "after": "1) 10 · 2) 30"
+        },
+        {
+         "label": "Build requirement base",
+         "after": "{{Numdisplay|12000000}}"
+        },
+        {
+         "label": "Unbuilt description",
+         "after": "Build this space to get your last Shrine. Honestly it's not even that good, just wait for a future update to make it good before using it."
+        }
+       ]
+      }
+     ],
+     "table": "Construction Building",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionBuildingRepo",
+     "arrived": true
+    },
+    {
+     "name": "Cog Boost Area",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 0 · 2) 1"
+          },
+          {
+           "label": "2",
+           "after": "1) 0 · 2) -1"
+          },
+          {
+           "label": "3",
+           "after": "1) 1 · 2) 0"
+          },
+          {
+           "label": "4",
+           "after": "1) -1 · 2) 0"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "adjacent"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 1 · 2) 1"
+          },
+          {
+           "label": "2",
+           "after": "1) 1 · 2) -1"
+          },
+          {
+           "label": "3",
+           "after": "1) -1 · 2) -1"
+          },
+          {
+           "label": "4",
+           "after": "1) -1 · 2) 1"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "diagonal"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) -1 · 2) 0"
+          },
+          {
+           "label": "2",
+           "after": "1) -2 · 2) 0"
+          },
+          {
+           "label": "3",
+           "after": "1) -1 · 2) 1"
+          },
+          {
+           "label": "4",
+           "after": "1) -1 · 2) -1"
+          },
+          {
+           "label": "5",
+           "after": "1) -2 · 2) 1"
+          },
+          {
+           "label": "6",
+           "after": "1) -2 · 2) -1"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "left"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 1 · 2) 0"
+          },
+          {
+           "label": "2",
+           "after": "1) 2 · 2) 0"
+          },
+          {
+           "label": "3",
+           "after": "1) 1 · 2) 1"
+          },
+          {
+           "label": "4",
+           "after": "1) 1 · 2) -1"
+          },
+          {
+           "label": "5",
+           "after": "1) 2 · 2) 1"
+          },
+          {
+           "label": "6",
+           "after": "1) 2 · 2) -1"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "right"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 0 · 2) -1"
+          },
+          {
+           "label": "2",
+           "after": "1) 0 · 2) -2"
+          },
+          {
+           "label": "3",
+           "after": "1) -1 · 2) -1"
+          },
+          {
+           "label": "4",
+           "after": "1) 1 · 2) -1"
+          },
+          {
+           "label": "5",
+           "after": "1) -1 · 2) -2"
+          },
+          {
+           "label": "6",
+           "after": "1) 1 · 2) -2"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "up"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 0 · 2) 1"
+          },
+          {
+           "label": "2",
+           "after": "1) 0 · 2) 2"
+          },
+          {
+           "label": "3",
+           "after": "1) 1 · 2) 1"
+          },
+          {
+           "label": "4",
+           "after": "1) -1 · 2) 1"
+          },
+          {
+           "label": "5",
+           "after": "1) 1 · 2) 2"
+          },
+          {
+           "label": "6",
+           "after": "1) -1 · 2) 2"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "down"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Offsets 1",
+         "after": "1) 0 · 2) 0"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Offsets 1",
+         "after": "1) 0 · 2) 0"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 2 · 2) 2"
+          },
+          {
+           "label": "2",
+           "after": "1) 2 · 2) -2"
+          },
+          {
+           "label": "3",
+           "after": "1) -2 · 2) 2"
+          },
+          {
+           "label": "4",
+           "after": "1) -2 · 2) -2"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "corners"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 0 · 2) 1"
+          },
+          {
+           "label": "2",
+           "after": "1) 0 · 2) -1"
+          },
+          {
+           "label": "3",
+           "after": "1) 1 · 2) 0"
+          },
+          {
+           "label": "4",
+           "after": "1) -1 · 2) 0"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Offsets",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 0 · 2) 1"
+          },
+          {
+           "label": "2",
+           "after": "1) 0 · 2) -1"
+          },
+          {
+           "label": "3",
+           "after": "1) 1 · 2) 0"
+          },
+          {
+           "label": "4",
+           "after": "1) -1 · 2) 0"
+          },
+          {
+           "label": "5",
+           "after": "1) 1 · 2) 1"
+          },
+          {
+           "label": "6",
+           "after": "1) 1 · 2) -1"
+          },
+          {
+           "label": "7",
+           "after": "1) -1 · 2) -1"
+          },
+          {
+           "label": "8",
+           "after": "1) -1 · 2) 1"
+          },
+          {
+           "label": "9",
+           "after": "1) 0 · 2) 2"
+          },
+          {
+           "label": "10",
+           "after": "1) 0 · 2) -2"
+          },
+          {
+           "label": "11",
+           "after": "1) 2 · 2) 0"
+          },
+          {
+           "label": "12",
+           "after": "1) -2 · 2) 0"
+          }
+         ]
+        },
+        {
+         "label": "Area word",
+         "after": "around"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Cog Boost Area",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionCogBoostAreaRepo",
+     "arrived": true
+    },
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "construction",
+       "key": "construction",
+       "fields": [
+        {
+         "label": "Cog shelf levels",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|0}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|14}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|39}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|59}}"
+          }
+         ]
+        },
+        {
+         "label": "Cog build bases",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|200}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|1500}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|10000}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Construction Rules",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "ConstructionRules"
+    },
+    {
+     "name": "Refinery Cost",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Redox Salts}}",
+       "key": "Refinery1",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Ore}}",
+           "after": "5x"
+          }
+         ]
+        },
+        {
+         "label": "Display name",
+         "after": "Redox Salts",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Explosive Salts}}",
+       "key": "Refinery2",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Bullfrog Horn}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Forest Fibres}}",
+           "after": "5x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Redox Salts}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Display name",
+         "after": "Explosive Salts",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Spontaneity Salts}}",
+       "key": "Refinery3",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Pocket Sand}}",
+           "after": "50x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Goldfish}}",
+           "after": "30x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Fly}}",
+           "after": "40x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Explosive Salts}}",
+           "after": "3x"
+          }
+         ]
+        },
+        {
+         "label": "Display name",
+         "after": "Spontaneity Salts",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dioxide Synthesis}}",
+       "key": "Refinery4",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Floof Ploof}}",
+           "after": "10x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Dune Soul}}",
+           "after": "2x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Scorpie}}",
+           "after": "1x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Spontaneity Salts}}",
+           "after": "1x"
+          }
+         ]
+        },
+        {
+         "label": "Display name",
+         "after": "Dioxide Synthesis",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Red Salt}}",
+       "key": "Refinery5",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Cracked Glass}}",
+           "after": "25x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Bloach}}",
+           "after": "5x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Sentient Cereal}}",
+           "after": "5x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Mousey}}",
+           "after": "5x"
+          },
+          {
+           "label": "5",
+           "subject": "{{ItemDisplay|Dioxide Synthesis}}",
+           "after": "2x"
+          }
+         ]
+        },
+        {
+         "label": "Display name",
+         "after": "Red Salt",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Red Salt}}",
+       "key": "Refinery6",
+       "fields": [
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Spore Cap}}",
+           "before": "10x"
+          },
+          {
+           "label": "1",
+           "subject": "{{ItemDisplay|Contact Lense}}",
+           "after": "50x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Copper Bar}}",
+           "before": "5x"
+          },
+          {
+           "label": "2",
+           "subject": "{{ItemDisplay|Void Bar}}",
+           "after": "5x"
+          },
+          {
+           "label": "3",
+           "subject": "{{ItemDisplay|Wispy Lumber}}",
+           "after": "5x"
+          },
+          {
+           "label": "4",
+           "subject": "{{ItemDisplay|Flycicle}}",
+           "after": "5x"
+          },
+          {
+           "label": "5",
+           "subject": "{{ItemDisplay|Frigid Soul}}",
+           "after": "5x"
+          },
+          {
+           "label": "6",
+           "subject": "{{ItemDisplay|Red Salt}}",
+           "after": "3x"
+          }
+         ]
+        },
+        {
+         "label": "Display name",
+         "after": "Red Salt",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Refinery Cost",
+     "place": [
+      "World 3",
+      "Construction"
+     ],
+     "repository": "RefineryCostRepo"
+    },
+    {
+     "name": "Shrine",
+     "new": [
+      {
+       "name": "Woodular Shrine",
+       "key": "Woodular Shrine",
+       "picture": "Woodular Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Total Damage of players on this map by +{floor(9 + 3 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.09 + 0.03 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|309}} · {{Numdisplay|3009}} · {{Numdisplay|30009}} · {{Numdisplay|300009}}"
+        }
+       ]
+      },
+      {
+       "name": "Isaccian Shrine",
+       "key": "Isaccian Shrine",
+       "picture": "Isaccian Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Max HP and DEF of players on this map by +{floor(9 + 3 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.09 + 0.03 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|309}} · {{Numdisplay|3009}} · {{Numdisplay|30009}} · {{Numdisplay|300009}}"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Shrine",
+       "key": "Crystal Shrine",
+       "picture": "Crystal Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Shrine Lv Up Rate of all Shrines on this map by +{floor(16 + 4 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.16 + 0.04 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|416}} · {{Numdisplay|4016}} · {{Numdisplay|40016}} · {{Numdisplay|400016}}"
+        }
+       ]
+      },
+      {
+       "name": "Pantheon Shrine",
+       "key": "Pantheon Shrine",
+       "picture": "Pantheon Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Carry Capacity of players on this map by +{floor(8 + 2 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.08 + 0.02 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|208}} · {{Numdisplay|2008}} · {{Numdisplay|20008}} · {{Numdisplay|200008}}"
+        }
+       ]
+      },
+      {
+       "name": "Clover Shrine",
+       "key": "Clover Shrine",
+       "picture": "Clover Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Drop Rate of players on this map by +{floor(12 + 3 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.12 + 0.03 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|312}} · {{Numdisplay|3012}} · {{Numdisplay|30012}} · {{Numdisplay|300012}}"
+        }
+       ]
+      },
+      {
+       "name": "Summereading Shrine",
+       "key": "Summereading Shrine",
+       "picture": "Summereading Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts ALL Exp Gain of players on this map by +{floor(5 + 1 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.05 + 0.01 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|105}} · {{Numdisplay|1005}} · {{Numdisplay|10005}} · {{Numdisplay|100005}}"
+        }
+       ]
+      },
+      {
+       "name": "Crescent Shrine",
+       "key": "Crescent Shrine",
+       "picture": "Crescent Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Crystal and Giant Mob Spawn chances on this map by +{floor(40 + 10 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.4 + 0.1 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1040}} · {{Numdisplay|10040}} · {{Numdisplay|100040}} · {{Numdisplay|1000040}}"
+        }
+       ]
+      },
+      {
+       "name": "Undead Shrine",
+       "key": "Undead Shrine",
+       "picture": "Undead Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Respawn Rate of monsters on this map by +{floor(4 + 1 per level)}%.<br>AFK Time to next Lv:<br>{1 + 0.04 + 0.01 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|104}} · {{Numdisplay|1004}} · {{Numdisplay|10004}} · {{Numdisplay|100004}}"
+        }
+       ]
+      },
+      {
+       "name": "Primordial Shrine",
+       "key": "Primordial Shrine",
+       "picture": "Primordial Shrine.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts AFK Gain Rate of players on this map by +{floor(4 + 1 per level)}%, up to 80%.<br>AFK Time to next Lv:<br>{1 + 0.04 + 0.01 per level}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Increment",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|104}} · {{Numdisplay|1004}} · {{Numdisplay|10004}} · {{Numdisplay|100004}}"
+        }
+       ]
+      }
+     ],
+     "table": "Construction Shrine",
+     "place": [
+      "World 3",
+      "Construction",
+      "Shrines"
+     ],
+     "repository": "ConstructionShrineRepo",
+     "arrived": true
+    },
+    {
+     "name": "Lick",
+     "new": [
+      {
+       "name": "Redox Salts",
+       "key": "0",
+       "picture": "Redox Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Samples taken for the 3D printer are +{0.5 per level}% bigger!"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|0.5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Froge",
+       "key": "1",
+       "picture": "Redox Salts.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Desc",
+         "after": "+4 Obol slots per upgrade! Circle, Square, Hexagon, then Sparkle, in that order."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "At level 8",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Explosive Salts",
+       "key": "2",
+       "picture": "Explosive Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{2 per level}% Refinery Speed for all cycle types. In other words, cycles take less time."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|2.2}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Dune Soul",
+       "key": "3",
+       "picture": "Explosive Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{0.2 per level}% Class EXP. Not really sure what those blobulytes do with these souls..."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|0.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Spontaneity Salts",
+       "key": "4",
+       "picture": "Spontaneity Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{2 per level} Max level for talent books from the library. RNG be with you!"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|2.2}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Mousey",
+       "key": "5",
+       "picture": "Spontaneity Salts.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{1 per level}% Liquid rate and Capacity for all liquids in Alchemy."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Dioxide Synthesis",
+       "key": "6",
+       "picture": "Dioxide Synthesis.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{5 per level}% Points Earned during Worship Tower Defense from killing monsters."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Frigid Soul",
+       "key": "7",
+       "picture": "Dioxide Synthesis.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{0.4 per level}% Movement Speed. Doesn't work if you're above 170% move speed already."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|0.4}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "At level 25",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Red Salt",
+       "key": "8",
+       "picture": "Purple Salt.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{3 per level}% Multikill Rate for all worlds. All of them!"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|2.2}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Pingy",
+       "key": "9",
+       "picture": "Purple Salt.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+{0.1 per level}% Total Damage dealt."
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Base bonus",
+         "after": "{{Numdisplay|0.1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Cost inc",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "At level 100 · 250",
+         "after": "{{Numdisplay|10}} · {{Numdisplay|25}}"
+        }
+       ]
+      }
+     ],
+     "table": "Salt Lick",
+     "place": [
+      "World 3",
+      "Construction",
+      "Salt Lick"
+     ],
+     "repository": "SaltLickRepo",
+     "arrived": true
+    }
+   ],
+   "size": 207720
   }
  ]
 }

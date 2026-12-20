@@ -556,13 +556,13 @@
     "speaker": "Lava_Flame2",
     "group": "ActorEvents_38._customEvent_OpenEventBox3",
     "index": 0,
-    "text": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Gingerbread Nametag from Starry Night Delight, it's a different nametag!"
+    "text": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Wreath Nametag from Starry Night Delight, it's a different one lol"
   },
   "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:1": {
     "speaker": "Lava_Flame2",
     "group": "ActorEvents_38._customEvent_OpenEventBox3",
     "index": 1,
-    "text": "That's 500 boxes opened! Enjoy the Frostyman Nametag!"
+    "text": "That's 500 boxes opened! Enjoy the Gingerbread Nametag!"
   },
   "Lava_Flame2:ActorEvents_38._customEvent_OpenEventBox3:2": {
     "speaker": "Lava_Flame2",

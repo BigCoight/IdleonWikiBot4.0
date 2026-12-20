@@ -12,7 +12,7 @@ export const initEventBoxDropRepo = () => {
     return [    
         new EventBoxDropBase(0, <EventBoxDropModel>{
             "key": "drop",
-            "item": "Quest79",
+            "item": "Quest113",
             "itemFrom": "Event_BoxDrop",
             "place": "ActorEvents_1._event_KILL",
             "gates": [
@@ -59,22 +59,26 @@ export const initEventBoxDropRepo = () => {
             "tokens": [
                 {
                     "item": "Quest111",
-                    "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest111\")",
+                    "unless": undefined,
+                    "when": "!D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest111\")||0<c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[672])",
                     "sets": {}
                 },
                 {
                     "item": "Quest114",
                     "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest114\")",
+                    "when": undefined,
                     "sets": {}
                 },
                 {
                     "item": "Quest119",
                     "unless": "D.contains(a.engine.getGameAttribute(\"InventoryOrder\"),\"Quest119\")&&0!=a.engine.getGameAttribute(\"OptionsListAccount\")[605]",
+                    "when": undefined,
                     "sets": {
                         "605": 1
                     }
                 }
-            ]
+            ],
+            "tokensFromLevel": 15
         })    
 ]
 }

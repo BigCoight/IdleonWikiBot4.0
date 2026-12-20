@@ -3830,7 +3830,7 @@ export const initBonusTermRepo = () => {
             "save": "",
             "dispatch": "BasketUpgQTY,0",
             "prefix": "",
-            "key": undefined,
+            "key": 2,
             "keyMin": undefined,
             "keyMax": undefined,
             "keyOffset": 0,

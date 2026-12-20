@@ -6451,7 +6451,7 @@ export const initCardRepo = () => {
         new CardBase(322, <CardModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 3,
+                "per": 2,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
@@ -6459,12 +6459,12 @@ export const initCardRepo = () => {
                 "round": "",
                 "formula": ""
             },
-            "monster": "Blank",
-            "id": "A0",
-            "tierRequirement": 10,
-            "effect": new GameText("+{%_Base_HP"),
-            "bonus": 3,
-            "displayName": "Green Mushroom Card",
+            "monster": "xmasEvent5",
+            "id": "Y26",
+            "tierRequirement": 6,
+            "effect": new GameText("+{%_Class_EXP_(Passive)"),
+            "bonus": 2,
+            "displayName": "Giftmas Snowman Friend Card",
             "category": "Event",
             "order": 27
         }),

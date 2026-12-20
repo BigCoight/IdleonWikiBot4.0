@@ -1,0 +1,189 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 2",
+ "system": "Fishing",
+ "builds": [
+  {
+   "build": "0.1.561",
+   "old": "0.1.56",
+   "tables": [
+    {
+     "name": "Toolkit",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Gold Twine}}",
+       "key": "Line3",
+       "fields": [
+        {
+         "label": "Depth3",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Depth4",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Fishing exp",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Fishing speed",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Fishing power",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Platinum Twine}}",
+       "key": "Line4",
+       "fields": [
+        {
+         "label": "Depth3",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Depth4",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Fishing exp",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Fishing speed",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Fishing power",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Fishing Toolkit",
+     "place": [
+      "World 2",
+      "Fishing"
+     ],
+     "repository": "FishingToolkitRepo"
+    }
+   ],
+   "size": 5575
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Toolkit",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Scripticus Spoons}}",
+       "key": "Line11",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "Spoons Lol",
+         "after": "Scripticus Spoons"
+        }
+       ]
+      }
+     ],
+     "table": "Fishing Toolkit",
+     "place": [
+      "World 2",
+      "Fishing"
+     ],
+     "repository": "FishingToolkitRepo"
+    }
+   ],
+   "size": 1440
+  },
+  {
+   "build": "0.1.22",
+   "old": "0.1.21a",
+   "tables": [
+    {
+     "name": "Toolkit",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Literal Elephant}}",
+       "key": "Weight8",
+       "fields": [
+        {
+         "label": "Fishing exp",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|0}}"
+        },
+        {
+         "label": "Fishing power",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Silver Twine}}",
+       "key": "Line2",
+       "fields": [
+        {
+         "label": "Depth3",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Fishing exp",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Electrical Wiring}}",
+       "key": "Line7",
+       "fields": [
+        {
+         "label": "Depth1",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|0}}"
+        },
+        {
+         "label": "Depth3",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Depth4",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      }
+     ],
+     "table": "Fishing Toolkit",
+     "place": [
+      "World 2",
+      "Fishing"
+     ],
+     "repository": "FishingToolkitRepo"
+    }
+   ],
+   "size": 4665
+  }
+ ]
+}

@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 1",
  "system": "Orion",
@@ -66,6 +66,1151 @@
     }
    ],
    "size": 4795
+  },
+  {
+   "build": "0.2.29",
+   "old": "0.2.28a",
+   "tables": [
+    {
+     "name": "Feather",
+     "changed": [
+      {
+       "name": "Feather Generation",
+       "key": "Feather Generation",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "Generates +1 feather per second",
+         "after": "Generates x feather per second"
+        }
+       ]
+      },
+      {
+       "name": "Feather Multiplier",
+       "key": "Feather Multiplier",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "Boosts feather generation by +5%",
+         "after": "Boosts feather generation by +x%"
+        }
+       ]
+      },
+      {
+       "name": "Feather Cheapener",
+       "key": "Feather Cheapener",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "All feather upgrades are 10% cheaper",
+         "after": "All feather upgrades are<br>% cheaper"
+        }
+       ]
+      },
+      {
+       "name": "Super Feather Production",
+       "key": "Super Feather Production",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "Generates +5 feathers per second",
+         "after": "Generates +x more feathers per second"
+        }
+       ]
+      },
+      {
+       "name": "Shiny Feathers",
+       "key": "Shiny Feathers",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "Rare chance for a Shiny Feather, each one gives +1% feather generation",
+         "after": "Rare chance for a Shiny Feather, each one gives +x% feather generation"
+        }
+       ]
+      },
+      {
+       "name": "Super Feather Cheapener",
+       "key": "Super Feather Cheapener",
+       "fields": [
+        {
+         "label": "Bonus2",
+         "before": "All feather upgrades are 20% cheaper",
+         "after": "All feather upgrades are x% cheaper"
+        }
+       ]
+      }
+     ],
+     "table": "Orion Feather",
+     "place": [
+      "World 1",
+      "Orion"
+     ],
+     "repository": "OrionFeatherRepo"
+    }
+   ],
+   "size": 6705
+  },
+  {
+   "build": "0.2.25",
+   "old": "0.2.24a",
+   "tables": [
+    {
+     "name": "Feather",
+     "new": [
+      {
+       "name": "Multihook Fishing",
+       "key": "Multihook Fishing",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|80000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch +x more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Mutlihook Fishing",
+       "key": "Mutlihook Fishing",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|20000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Feather requirement",
+         "before": "{{Numdisplay|80000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "before": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "before": "Catch +x more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|200}}"
+        }
+       ]
+      }
+     ],
+     "table": "Orion Feather",
+     "place": [
+      "World 1",
+      "Orion"
+     ],
+     "repository": "OrionFeatherRepo"
+    }
+   ],
+   "size": 5020
+  },
+  {
+   "build": "0.2.1a",
+   "old": "0.2.1",
+   "tables": [
+    {
+     "name": "Feather",
+     "new": [
+      {
+       "name": "Feather Generation",
+       "key": "Feather Generation",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "x/sec"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Generates +1 feather per second"
+        }
+       ]
+      },
+      {
+       "name": "Bonuses of Orion",
+       "key": "Bonuses of Orion",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Class XP"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Gain a permanent bonus for outside this map! This upgrade never resets..."
+        }
+       ]
+      },
+      {
+       "name": "Feather Multiplier",
+       "key": "Feather Multiplier",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x Base DMG"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Boosts feather generation by +5%"
+        }
+       ]
+      },
+      {
+       "name": "Feather Cheapener",
+       "key": "Feather Cheapener",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Total DMG"
+        },
+        {
+         "label": "Bonus2",
+         "after": "All feather upgrades are 10% cheaper"
+        }
+       ]
+      },
+      {
+       "name": "Feather Restart",
+       "key": "Feather Restart",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Skill XP"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Reset almost all Upgrades and Feathers. Generate xx Feathers"
+        }
+       ]
+      },
+      {
+       "name": "Super Feather Production",
+       "key": "Super Feather Production",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|10000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Drop Rate"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Generates +5 feathers per second"
+        }
+       ]
+      },
+      {
+       "name": "Shiny Feathers",
+       "key": "Shiny Feathers",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.4}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|250000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x All Stat"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Rare chance for a Shiny Feather, each one gives +1% feather generation"
+        }
+       ]
+      },
+      {
+       "name": "Super Feather Cheapener",
+       "key": "Super Feather Cheapener",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.27}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|5000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "x"
+        },
+        {
+         "label": "Bonus2",
+         "after": "All feather upgrades are 20% cheaper"
+        }
+       ]
+      },
+      {
+       "name": "The Great Mega Reset",
+       "key": "The Great Mega Reset",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|250000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|100000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Reset almost everything. Gain a permanent Megafeather"
+        }
+       ]
+      },
+      {
+       "name": "tasty Fishbait",
+       "key": "tasty Fishbait",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.06}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "x/minute"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch x Fish every 30 seconds"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Quick Reeling",
+       "key": "Quick Reeling",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Fish Efficiency"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Bluefin fishing speed is ]x Faster"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Shiny Lure",
+       "key": "Shiny Lure",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3.5}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x Defence"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch Shiny Fish at a rate of x%/hr"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonuses from Poppy",
+       "key": "Bonuses from Poppy",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Fishing XP"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Gain a permanent bonus for outside this map!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "fishy discount",
+       "key": "fishy discount",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Accuracy"
+        },
+        {
+         "label": "Bonus2",
+         "after": "All fish upgrades are ~% cheaper"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Juicy Worm",
+       "key": "Juicy Worm",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|3000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Total DMG"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch +x more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Fisheroo Reset",
+       "key": "Fisheroo Reset",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|25000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% AFK Gains"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Reset all upgrades and fish for bonuses!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Fishing Buddy",
+       "key": "Fishing Buddy",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1200000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|7.5}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|600000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Cash"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Recruit a new Bluefin fisherman!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Lightning Quickness",
+       "key": "Lightning Quickness",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|600000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|4000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Shiny fishing speed is ]x faster"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Fisheroo Investing",
+       "key": "Fisheroo Investing",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|7500000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.7}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|14000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Next Fisheroo Reset gives +x more pts!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mutlihook Fishing",
+       "key": "Mutlihook Fishing",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|80000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch +x more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Greatest Catch",
+       "key": "Greatest Catch",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1500000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "{{Numdisplay|400000000000.0}}"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Reset it all. Gain a permanent Megafish"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Super Yummy bait",
+       "key": "Super Yummy bait",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Accuracy"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch +x more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus Catching",
+       "key": "Bonus Catching",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Total DMG"
+        },
+        {
+         "label": "Bonus2",
+         "after": "+?% chance for extra shiny catches"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|700}}"
+        }
+       ]
+      },
+      {
+       "name": "Bluefin Frenzy",
+       "key": "Bluefin Frenzy",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% AFK Gains"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Boosts the amount of Bluefin Fish caught by +x%"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Fishy Reductions",
+       "key": "Fishy Reductions",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "+x% Cash"
+        },
+        {
+         "label": "Bonus2",
+         "after": "All bluefin fish upgrades are ~% cheaper"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Super Tarbait",
+       "key": "Super Tarbait",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch Tartar Fish ]x faster"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Tarrific Resets",
+       "key": "Tarrific Resets",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Next Fisheroo Reset gives +x more pts to spend!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mongo Multipliers",
+       "key": "Mongo Multipliers",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Multipliers in Shiny Fishing show up ?% more often!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "King Worm",
+       "key": "King Worm",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Feather requirement",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus1",
+         "after": "Nah"
+        },
+        {
+         "label": "Bonus2",
+         "after": "Catch +x more Bluefin Fish every 100 seconds"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Orion Feather",
+     "place": [
+      "World 1",
+      "Orion"
+     ],
+     "repository": "OrionFeatherRepo",
+     "arrived": true
+    }
+   ],
+   "size": 59020
+  },
+  {
+   "build": "0.2.1",
+   "old": "0.2.09a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Class XP"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{10 per level} Base DMG"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% Total DMG"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{4 per level}% Skill XP"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% Drop Rate"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{2 per level} All Stat"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Orion Bonus",
+     "place": [
+      "World 1",
+      "Orion"
+     ],
+     "repository": "OrionBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 9870,
+   "arrived": true
   }
  ]
 }

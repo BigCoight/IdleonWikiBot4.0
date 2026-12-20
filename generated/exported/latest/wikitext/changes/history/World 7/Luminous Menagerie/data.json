@@ -1,10 +1,70 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 7",
  "system": "Luminous Menagerie",
  "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Mission",
+     "changed": [
+      {
+       "name": "Claim 10 (+15 each time) Celestial Skulls from the Rift",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Unit",
+         "after": "total Celestial Skulls"
+        }
+       ]
+      }
+     ],
+     "table": "Menagerie Mission",
+     "place": [
+      "World 7",
+      "Luminous Menagerie"
+     ],
+     "repository": "MenagerieMissionRepo"
+    }
+   ],
+   "size": 1470
+  },
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Mission",
+     "new": [
+      {
+       "name": "Claim 10 (+15 each time) Celestial Skulls from the Rift",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Base",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Step",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      }
+     ],
+     "table": "Menagerie Mission",
+     "place": [
+      "World 7",
+      "Luminous Menagerie"
+     ],
+     "repository": "MenagerieMissionRepo"
+    }
+   ],
+   "size": 1670
+  },
   {
    "build": "1.25",
    "old": "1.24",

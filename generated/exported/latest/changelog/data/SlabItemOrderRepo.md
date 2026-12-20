@@ -1,808 +1,808 @@
 # Slab Item Order — World 5/The Slab
 
-1.25 → 1.26. *44 added.*
+1.26 → 1.27. *1 added, 6 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-| **new** | **Sparkie Ore  (Ore1)** | | |
+|  | **Brimstone Fullhelm  (EquipmentHats151)** | | |
+| | Display name | -- | Brimstone Fullhelm |
+| **new** | **Comfy Fur Hat  (EquipmentHats153)** | | |
 | | *2 more, not shown* | | |
-| **new** | **Flintil Ore  (Ore2)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Lunarite Ore  (Ore3)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Celestium Ore  (Ore4)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Faberge Ore  (Ore5)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Vampirium Ore  (Ore6)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Glausse Ore  (Ore7)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Evermere Ore  (Ore8)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Molt Ore  (Ore9)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Bauble Ore  (Ore10)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Gemerald Ore  (Ore11)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Topazium Ore  (Ore12)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Quartz Ore  (Ore13)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Behemoure Ore  (Ore14)** | | |
-| | *2 more, not shown* | | |
-|  | **Copper Bar  (CopperBar)** | | |
+|  | **Deathbringer Hood of Death  (EquipmentHats112)** | | |
 | | *1 more, not shown* | | |
-|  | **Iron Bar  (IronBar)** | | |
+|  | **Windwalker Hood  (EquipmentHats118)** | | |
 | | *1 more, not shown* | | |
-|  | **Gold Bar  (GoldBar)** | | |
+|  | **Arcanist Crown  (EquipmentHats122)** | | |
 | | *1 more, not shown* | | |
-|  | **Platinum Bar  (PlatBar)** | | |
+|  | **Seal Team Skipper Hat  (EquipmentHats127)** | | |
 | | *1 more, not shown* | | |
-|  | **Dementia Bar  (DementiaBar)** | | |
+|  | **Time Traveler Top Hat  (EquipmentHats132)** | | |
 | | *1 more, not shown* | | |
-|  | **Void Bar  (VoidBar)** | | |
+|  | **Legion Commander Bicorne  (EquipmentHats140)** | | |
 | | *1 more, not shown* | | |
-|  | **Lustre Bar  (LustreBar)** | | |
+|  | **Warlock Hat  (EquipmentHats147)** | | |
 | | *1 more, not shown* | | |
-|  | **Starfire Bar  (StarfireBar)** | | |
+|  | **Diggy Diggy Hat  (EquipmentHats152)** | | |
 | | *1 more, not shown* | | |
-|  | **Marble Bar  (MarbleBar)** | | |
+|  | **Straw Hat  (EquipmentHats90)** | | |
 | | *1 more, not shown* | | |
-|  | **Dreadlo Bar  (DreadloBar)** | | |
+|  | **Wig Bandana  (EquipmentHats91)** | | |
 | | *1 more, not shown* | | |
-|  | **Godshard Bar  (GodshardBar)** | | |
+|  | **Funky Hat  (EquipmentHats92)** | | |
 | | *1 more, not shown* | | |
-|  | **Prehistrium Bar  (PrehistriumBar)** | | |
+|  | **Reinforced Headband  (EquipmentHats93)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Sparkie Bar  (Ore1Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Flintil Bar  (Ore2Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Lunarite Bar  (Ore3Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Celestium Bar  (Ore4Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Faberge Bar  (Ore5Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Vampirium Bar  (Ore6Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Glausse Bar  (Ore7Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Evermere Bar  (Ore8Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Molt Bar  (Ore9Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Bauble Bar  (Ore10Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Gemerald Bar  (Ore11Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Topazium Bar  (Ore12Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Quartz Bar  (Ore13Bar)** | | |
-| | *2 more, not shown* | | |
-| **new** | **Behemoure Bar  (Ore14Bar)** | | |
-| | *2 more, not shown* | | |
-|  | **Oak Logs  (OakTree)** | | |
+|  | **Shogun Helmet  (EquipmentHats94)** | | |
 | | *1 more, not shown* | | |
-|  | **Bleach Logs  (BirchTree)** | | |
+|  | **Gilded Headband  (EquipmentHats95)** | | |
 | | *1 more, not shown* | | |
-|  | **Jungle Logs  (JungleTree)** | | |
+|  | **Bamboo Hat  (EquipmentHats96)** | | |
 | | *1 more, not shown* | | |
-|  | **Forest Fibres  (ForestTree)** | | |
+|  | **Festive Beast Mask  (EquipmentHats97)** | | |
 | | *1 more, not shown* | | |
-|  | **Potty Rolls  (ToiletTree)** | | |
+|  | **Heiress Headdress  (EquipmentHats98)** | | |
 | | *1 more, not shown* | | |
-|  | **Tropilogs  (PalmTree)** | | |
+|  | **Spirited Mane  (EquipmentHats99)** | | |
 | | *1 more, not shown* | | |
-|  | **Veiny Logs  (StumpTree)** | | |
+|  | **Fiery Mane  (EquipmentHats100)** | | |
 | | *1 more, not shown* | | |
-|  | **Tundra Logs  (SaharanFoal)** | | |
+|  | **Guardian Mane  (EquipmentHats101)** | | |
 | | *1 more, not shown* | | |
-|  | **Wispy Lumber  (Tree7)** | | |
+|  | **Fanned Blossomage  (EquipmentHats102)** | | |
 | | *1 more, not shown* | | |
-|  | **Alien Hive Chunk  (AlienTree)** | | |
+|  | **Dainty Brim  (EquipmentHats103)** | | |
 | | *1 more, not shown* | | |
-|  | **Cubed Logs  (Tree8)** | | |
+|  | **Charcoal Hat  (EquipmentHats104)** | | |
 | | *1 more, not shown* | | |
-|  | **Maple Logs  (Tree9)** | | |
+|  | **Boxing Gloves  (EquipmentPunching1)** | | |
 | | *1 more, not shown* | | |
-|  | **Willow Logs  (Tree11)** | | |
+|  | **The Stingers  (EquipmentPunching2)** | | |
 | | *1 more, not shown* | | |
-|  | **Dandielogs  (Tree10)** | | |
+|  | **Bandage Wraps  (EquipmentPunching3)** | | |
 | | *1 more, not shown* | | |
-|  | **Bamboo Logs  (Tree12)** | | |
+|  | **Uninflated Glove  (EquipmentPunching4)** | | |
 | | *1 more, not shown* | | |
-|  | **Effervescent Logs  (Tree13)** | | |
+|  | **Eclectic Ordeal  (EquipmentPunching5)** | | |
 | | *1 more, not shown* | | |
-|  | **Seaweed Logs  (Tree14)** | | |
+|  | **Knuckle Sabers  (EquipmentPunching6)** | | |
 | | *1 more, not shown* | | |
-|  | **Everlog  (MotherlodeTREE)** | | |
+|  | **Diabolical Gauntlet  (EquipmentPunching7)** | | |
 | | *1 more, not shown* | | |
-|  | **Grass Leaf  (Leaf1)** | | |
+|  | **Molten Core Knucklers  (EquipmentPunching8)** | | |
 | | *1 more, not shown* | | |
-|  | **Twisty Leaf  (Leaf2)** | | |
+|  | **Crackled Skull Destroyer  (EquipmentPunching9)** | | |
 | | *1 more, not shown* | | |
-|  | **Arctic Leaf  (Leaf3)** | | |
+|  | **Pentastud Slapper  (EquipmentPunching10)** | | |
 | | *1 more, not shown* | | |
-|  | **Galactic Leaf  (Leaf4)** | | |
+|  | **Mittens of the Gods  (EquipmentPunching11)** | | |
 | | *1 more, not shown* | | |
-|  | **Magma Leaf  (Leaf5)** | | |
+|  | **Talon of the Hawk  (EquipmentPunching12)** | | |
 | | *1 more, not shown* | | |
-|  | **Spirit Leaf  (Leaf6)** | | |
+|  | **Brimstone Bruisers  (EquipmentPunching13)** | | |
 | | *1 more, not shown* | | |
-|  | **Goldfish  (Fish1)** | | |
+|  | **Wooden Spear  (TestObj1)** | | |
 | | *1 more, not shown* | | |
-|  | **Hermit Can  (Fish2)** | | |
+|  | **Steel Axe  (TestObj7)** | | |
 | | *1 more, not shown* | | |
-|  | **Jellyfish  (Fish3)** | | |
+|  | **Royal Bayonet  (TestObj3)** | | |
 | | *1 more, not shown* | | |
-|  | **Bloach  (Fish4)** | | |
+|  | **Enforced Slasher  (EquipmentSword1)** | | |
 | | *1 more, not shown* | | |
-|  | **Skelefish  (Fish5)** | | |
+|  | **The Ice Breaker  (EquipmentSword2)** | | |
 | | *1 more, not shown* | | |
-|  | **Sand Shark  (Fish6)** | | |
+|  | **Deuscythe  (EquipmentSword3)** | | |
 | | *1 more, not shown* | | |
-|  | **Manta Ray  (Fish7)** | | |
+|  | **Slimsharp Fin  (EquipmentSword4)** | | |
 | | *1 more, not shown* | | |
-|  | **Kraken  (Fish8)** | | |
+|  | **Diabolical Flesh Ripper  (EquipmentSword5)** | | |
 | | *1 more, not shown* | | |
-|  | **Icefish  (Fish9)** | | |
+|  | **Magma Maul  (EquipmentSword6)** | | |
 | | *1 more, not shown* | | |
-|  | **Shellfish  (Fish10)** | | |
+|  | **Skull Lance  (EquipmentSword7)** | | |
 | | *1 more, not shown* | | |
-|  | **Jumbo Shrimp  (Fish11)** | | |
+|  | **Elegant Spear  (EquipmentSword8)** | | |
 | | *1 more, not shown* | | |
-|  | **Caulifish  (Fish12)** | | |
+|  | **Massive Godbreaker  (EquipmentSword9)** | | |
 | | *1 more, not shown* | | |
-|  | **Equinox Fish  (Fish13)** | | |
+|  | **Sabertoothed Gorehacker  (EquipmentSword10)** | | |
 | | *1 more, not shown* | | |
-|  | **Trench fish  (Fish14)** | | |
+|  | **Brimstone Warraxe  (EquipmentSword11)** | | |
 | | *1 more, not shown* | | |
-|  | **Fly  (Bug1)** | | |
+|  | **Wooden Bow  (EquipmentBows1)** | | |
 | | *1 more, not shown* | | |
-|  | **Butterfly  (Bug2)** | | |
+|  | **Birch Longbow  (EquipmentBows3)** | | |
 | | *1 more, not shown* | | |
-|  | **Sentient Cereal  (Bug3)** | | |
+|  | **Carrot Launcher  (EquipmentBows4)** | | |
 | | *1 more, not shown* | | |
-|  | **Fruitfly  (Bug4)** | | |
+|  | **Spiked Menace  (EquipmentBows5)** | | |
 | | *1 more, not shown* | | |
-|  | **Mosquisnow  (Bug5)** | | |
+|  | **Pharaoh Bow  (EquipmentBows6)** | | |
 | | *1 more, not shown* | | |
-|  | **Flycicle  (Bug6)** | | |
+|  | **Blizzard Bow  (EquipmentBows7)** | | |
 | | *1 more, not shown* | | |
-|  | **Worker Bee  (Bug7)** | | |
+|  | **Blackhole Bow  (EquipmentBows8)** | | |
 | | *1 more, not shown* | | |
-|  | **Fairy  (Bug8)** | | |
+|  | **Shardsure Leif  (EquipmentBows9)** | | |
 | | *1 more, not shown* | | |
-|  | **Scarab  (Bug9)** | | |
+|  | **Diabolical Continuit  (EquipmentBows10)** | | |
 | | *1 more, not shown* | | |
-|  | **Dream Particulate  (Bug11)** | | |
+|  | **Sediment Core Grunkler  (EquipmentBows11)** | | |
 | | *1 more, not shown* | | |
-|  | **Dust Mote  (Bug10)** | | |
+|  | **Spine Tingler Sniper  (EquipmentBows12)** | | |
 | | *1 more, not shown* | | |
-|  | **Ladybug  (Bug12)** | | |
+|  | **Pristine Longbow  (EquipmentBows13)** | | |
 | | *1 more, not shown* | | |
-|  | **Firefly  (Bug13)** | | |
+|  | **Doublestring Godshooter  (EquipmentBows14)** | | |
 | | *1 more, not shown* | | |
-|  | **Fractal Fly  (Bug14)** | | |
+|  | **Raptor Shardslinger  (EquipmentBows15)** | | |
 | | *1 more, not shown* | | |
-|  | **Litterbug  (Bug15)** | | |
+|  | **Brimstone Launcher  (EquipmentBows16)** | | |
 | | *1 more, not shown* | | |
-|  | **Froge  (Critter1)** | | |
+|  | **Gnarled Wand  (EquipmentWands1)** | | |
 | | *1 more, not shown* | | |
-|  | **Poison Froge  (Critter1A)** | | |
+|  | **Quarterstaff  (EquipmentWands2)** | | |
 | | *1 more, not shown* | | |
-|  | **Crabbo  (Critter2)** | | |
+|  | **Starlight  (EquipmentWands5)** | | |
 | | *1 more, not shown* | | |
-|  | **Mutant Crabbo  (Critter2A)** | | |
+|  | **Crows Nest  (EquipmentWands6)** | | |
 | | *1 more, not shown* | | |
-|  | **Scorpie  (Critter3)** | | |
+|  | **Spriggly Storm  (EquipmentWands3)** | | |
 | | *1 more, not shown* | | |
-|  | **Crescent Scorpie  (Critter3A)** | | |
+|  | **Grey Gatsby  (EquipmentWands7)** | | |
 | | *1 more, not shown* | | |
-|  | **Mousey  (Critter4)** | | |
+|  | **Skullslip Hallow  (EquipmentWands8)** | | |
 | | *1 more, not shown* | | |
-|  | **Nakeo Moleo  (Critter4A)** | | |
+|  | **Diabolical Opticule  (EquipmentWands9)** | | |
 | | *1 more, not shown* | | |
-|  | **Owlio  (Critter5)** | | |
+|  | **Cattle Core Soothsayer Staff  (EquipmentWands10)** | | |
 | | *1 more, not shown* | | |
-|  | **Minervowl  (Critter5A)** | | |
+|  | **Staff of the Undead Plague  (EquipmentWands11)** | | |
 | | *1 more, not shown* | | |
-|  | **Pingy  (Critter6)** | | |
+|  | **Sparky Marble Staff  (EquipmentWands12)** | | |
 | | *1 more, not shown* | | |
-|  | **Eternal Lord of The Undying Ember  (Critter6A)** | | |
+|  | **Magnifique Godcaster  (EquipmentWands13)** | | |
 | | *1 more, not shown* | | |
-|  | **Bunny  (Critter7)** | | |
+|  | **Beastly Orblauncher  (EquipmentWands14)** | | |
 | | *1 more, not shown* | | |
-|  | **Purbunni  (Critter7A)** | | |
+|  | **Brimstone Aegistaff  (EquipmentWands15)** | | |
 | | *1 more, not shown* | | |
-|  | **Dung Beat  (Critter8)** | | |
+|  | **Orange Tee  (EquipmentShirts1)** | | |
 | | *1 more, not shown* | | |
-|  | **Jade Scarab  (Critter8A)** | | |
+|  | **MCR Tshirt  (EquipmentShirts17)** | | |
 | | *1 more, not shown* | | |
-|  | **Honker  (Critter9)** | | |
+|  | **Planktop  (EquipmentShirts19)** | | |
 | | *1 more, not shown* | | |
-|  | **Diamond Duck  (Critter9A)** | | |
+|  | **Hide Shirt  (EquipmentShirts20)** | | |
 | | *1 more, not shown* | | |
-|  | **Blobfish  (Critter10)** | | |
+|  | **Green Tee  (EquipmentShirts24)** | | |
 | | *1 more, not shown* | | |
-|  | **Voodofish  (Critter10A)** | | |
+|  | **Purple Tee  (EquipmentShirts25)** | | |
 | | *1 more, not shown* | | |
-|  | **Tuttle  (Critter11)** | | |
+|  | **Blue Tee  (EquipmentShirts2)** | | |
 | | *1 more, not shown* | | |
-|  | **Tottoise  (Critter11A)** | | |
+|  | **Spore Tee  (EquipmentShirts16)** | | |
 | | *1 more, not shown* | | |
-|  | **Forest Soul  (Soul1)** | | |
+|  | **Black Tee  (EquipmentShirts3)** | | |
 | | *1 more, not shown* | | |
-|  | **Dune Soul  (Soul2)** | | |
+|  | **Tattered Cloth  (EquipmentShirts21)** | | |
 | | *1 more, not shown* | | |
-|  | **Rooted Soul  (Soul3)** | | |
+|  | **Fur Shirt  (EquipmentShirts10)** | | |
 | | *1 more, not shown* | | |
-|  | **Frigid Soul  (Soul4)** | | |
+|  | **Copper Platebody  (EquipmentShirts11)** | | |
 | | *1 more, not shown* | | |
-|  | **Squishy Soul  (Soul5)** | | |
+|  | **Iron Platebody  (EquipmentShirts12)** | | |
 | | *1 more, not shown* | | |
-|  | **Oozie Soul  (Soul6)** | | |
+|  | **Gold Platebody  (EquipmentShirts13)** | | |
 | | *1 more, not shown* | | |
-|  | **Breezy Soul  (Soul7)** | | |
+|  | **Amarok Bodyplate  (EquipmentShirts18)** | | |
 | | *1 more, not shown* | | |
-|  | **Deepsea Soul  (Soul8)** | | |
+|  | **Platinum Platbody  (EquipmentShirts14)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter One 'The Fear Within'  (Spelunking0)** | | |
+|  | **Mining Overalls  (EquipmentShirts40)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter Two 'Decay Surrounds'  (Spelunking1)** | | |
+|  | **Studded Hide  (EquipmentShirts5)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter Three 'This is Gospel'  (Spelunking2)** | | |
+|  | **Feral Leathering  (EquipmentShirts23)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter Four 'No Escape'  (Spelunking3)** | | |
+|  | **Furled Robes  (EquipmentShirts22)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter Five 'Sunken Plunder'  (Spelunking4)** | | |
+|  | **Dementia Body  (EquipmentShirts15)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter Six 'Kelp Primeval'  (Spelunking5)** | | |
+|  | **Efaunt Ribcage  (EquipmentShirts26)** | | |
 | | *1 more, not shown* | | |
-|  | **Chapter Seven 'Burning Crusade'  (Spelunking6)** | | |
+|  | **Void Imperium Platebody  (EquipmentShirts27)** | | |
 | | *1 more, not shown* | | |
-|  | **Redox Salts  (Refinery1)** | | |
+|  | **Member Hoodie  (EquipmentShirts31)** | | |
 | | *1 more, not shown* | | |
-|  | **Explosive Salts  (Refinery2)** | | |
+|  | **Damascus Plates  (EquipmentShirts28)** | | |
 | | *1 more, not shown* | | |
-|  | **Spontaneity Salts  (Refinery3)** | | |
+|  | **Evergreen Wraps  (EquipmentShirts29)** | | |
 | | *1 more, not shown* | | |
-|  | **Dioxide Synthesis  (Refinery4)** | | |
+|  | **Elegantine Robes  (EquipmentShirts30)** | | |
 | | *1 more, not shown* | | |
-|  | **Purple Salt  (Refinery5)** | | |
+|  | **Chizoar Bodyplate  (EquipmentShirts6)** | | |
 | | *1 more, not shown* | | |
-|  | **Nullo Salt  (Refinery6)** | | |
+|  | **Lustre Chestplate  (EquipmentShirts32)** | | |
 | | *1 more, not shown* | | |
-|  | **Crosslink Salt  (Refinery7)** | | |
+|  | **Diabolical Abdomen  (EquipmentShirts33)** | | |
 | | *1 more, not shown* | | |
-|  | **Propagated Salt  (Refinery8)** | | |
+|  | **Trollish Garb  (EquipmentShirts34)** | | |
 | | *1 more, not shown* | | |
-|  | **Anionic Salt  (Refinery9)** | | |
+|  | **Magma Core Wavemaille  (EquipmentShirts35)** | | |
 | | *1 more, not shown* | | |
-|  | **Thread  (CraftMat1)** | | |
+|  | **Serrated Chest of the Divine  (EquipmentShirts36)** | | |
 | | *1 more, not shown* | | |
-|  | **Crimson String  (CraftMat2)** | | |
+|  | **Marbiglass Tunic  (EquipmentShirts37)** | | |
 | | *1 more, not shown* | | |
-|  | **Cue Tape  (CraftMat3)** | | |
+|  | **Robe of the Gods  (EquipmentShirts38)** | | |
 | | *1 more, not shown* | | |
-|  | **Trusty Nails  (CraftMat5)** | | |
+|  | **Emperor Sokutai Ho  (EquipmentShirts39)** | | |
 | | *1 more, not shown* | | |
-|  | **Boring Brick  (CraftMat6)** | | |
+|  | **Prehistoric Parka  (EquipmentShirts41)** | | |
 | | *1 more, not shown* | | |
-|  | **Chain Link  (CraftMat7)** | | |
+|  | **Brimstone Armament  (EquipmentShirts42)** | | |
 | | *1 more, not shown* | | |
-|  | **Leather Hide  (CraftMat9)** | | |
+|  | **Torn Jeans  (EquipmentPants1)** | | |
 | | *1 more, not shown* | | |
-|  | **Pinion Spur  (CraftMat8)** | | |
+|  | **Copper Platelegs  (EquipmentPants2)** | | |
 | | *1 more, not shown* | | |
-|  | **Lugi Bracket  (CraftMat10)** | | |
+|  | **Iron Platelegs  (EquipmentPants3)** | | |
 | | *1 more, not shown* | | |
-|  | **Purple Screw  (CraftMat11)** | | |
+|  | **Gold Platelegs  (EquipmentPants4)** | | |
 | | *1 more, not shown* | | |
-|  | **Thingymabob  (CraftMat12)** | | |
+|  | **Amarok Hinds  (EquipmentPants17)** | | |
 | | *1 more, not shown* | | |
-|  | **Tangled Cords  (CraftMat13)** | | |
+|  | **Platinum Shins  (EquipmentPants5)** | | |
 | | *1 more, not shown* | | |
-|  | **PVC Pipe  (CraftMat14)** | | |
+|  | **Dementia Shins  (EquipmentPants6)** | | |
 | | *1 more, not shown* | | |
-|  | **Crude Oil  (OilBarrel1)** | | |
+|  | **Efaunt Hipilium  (EquipmentPants20)** | | |
 | | *1 more, not shown* | | |
-|  | **Toxic Sludge  (OilBarrel2)** | | |
+|  | **Void Imperium Shardshins  (EquipmentPants21)** | | |
 | | *1 more, not shown* | | |
-|  | **Radioactive Waste  (OilBarrel3)** | | |
+|  | **Give Up On Life Pants  (EquipmentPants10)** | | |
 | | *1 more, not shown* | | |
-|  | **Glumlee's Special Tutorial Oil  (OilBarrel4)** | | |
+|  | **Bleached Designer Wode Patch Pants  (EquipmentPants15)** | | |
 | | *1 more, not shown* | | |
-|  | **Eco Friendly Oil  (OilBarrel5)** | | |
+|  | **Adam's Leaf  (EquipmentPants16)** | | |
 | | *1 more, not shown* | | |
-|  | **Magma Barrel  (OilBarrel6)** | | |
+|  | **Dirty Coal Miner Baggy Soot Pants  (EquipmentPants18)** | | |
 | | *1 more, not shown* | | |
-|  | **Plasma Barrel  (OilBarrel7)** | | |
+|  | **Trimmed Rune Platelegs  (EquipmentPants19)** | | |
 | | *1 more, not shown* | | |
-|  | **Distilled Water  (PureWater)** | | |
+|  | **Fishing Overalls  (EquipmentPants22)** | | |
 | | *1 more, not shown* | | |
-|  | **Dense Water  (PureWater2)** | | |
+|  | **Bandito Pantaloon  (EquipmentPants23)** | | |
 | | *1 more, not shown* | | |
-|  | **Spore Cap  (Grasslands1)** | | |
+|  | **Chizoar Scaled Leggings  (EquipmentPants9)** | | |
 | | *1 more, not shown* | | |
-|  | **Frog Leg  (Grasslands2)** | | |
+|  | **Lustre Scales  (EquipmentPants24)** | | |
 | | *1 more, not shown* | | |
-|  | **Bean Slices  (Grasslands3)** | | |
+|  | **Diabolical Trimed Leg Guards  (EquipmentPants25)** | | |
 | | *1 more, not shown* | | |
-|  | **Red Spore Cap  (Grasslands4)** | | |
+|  | **Twisted Scales  (EquipmentPants8)** | | |
 | | *1 more, not shown* | | |
-|  | **Slime Sludge  (Jungle1)** | | |
+|  | **Magma Core Battleskirt  (EquipmentPants26)** | | |
 | | *1 more, not shown* | | |
-|  | **Snake Skin  (Jungle2)** | | |
+|  | **Spiked Leggings of the Divine  (EquipmentPants27)** | | |
 | | *1 more, not shown* | | |
-|  | **Carrot Cube  (Jungle3)** | | |
+|  | **Marbiglass Legplates  (EquipmentPants29)** | | |
 | | *1 more, not shown* | | |
-|  | **Glublin Ear  (Forest1)** | | |
+|  | **Tatters of the Gods  (EquipmentPants30)** | | |
 | | *1 more, not shown* | | |
-|  | **Plank  (Forest2)** | | |
+|  | **Emperor Zubon  (EquipmentPants31)** | | |
 | | *1 more, not shown* | | |
-|  | **Bullfrog Horn  (Forest3)** | | |
+|  | **Prehistoric Pantaloons  (EquipmentPants32)** | | |
 | | *1 more, not shown* | | |
-|  | **Corn Kernels  (Sewers1)** | | |
+|  | **Brimstone Stronguards  (EquipmentPants33)** | | |
 | | *1 more, not shown* | | |
-|  | **Golden Plop  (Sewers1b)** | | |
+|  | **Copper Boots  (EquipmentShoes1)** | | |
 | | *1 more, not shown* | | |
-|  | **Rats Tail  (Sewers2)** | | |
+|  | **Flip Flops  (EquipmentShoes9)** | | |
 | | *1 more, not shown* | | |
-|  | **Bonemeal  (Sewers3)** | | |
+|  | **Iron Boots  (EquipmentShoes15)** | | |
 | | *1 more, not shown* | | |
-|  | **Stick  (TreeInterior1)** | | |
+|  | **Gold Boots  (EquipmentShoes3)** | | |
 | | *1 more, not shown* | | |
-|  | **Woodular Circle  (TreeInterior1b)** | | |
+|  | **Amarok Paws  (EquipmentShoes20)** | | |
 | | *1 more, not shown* | | |
-|  | **Acorn  (TreeInterior2)** | | |
+|  | **Platinum Boots  (EquipmentShoes4)** | | |
 | | *1 more, not shown* | | |
-|  | **Pocket Sand  (DesertA1)** | | |
+|  | **Dementia Boots  (EquipmentShoes5)** | | |
 | | *1 more, not shown* | | |
-|  | **Glass Shard  (DesertA1b)** | | |
+|  | **Efaunts Broken Ankles  (EquipmentShoes21)** | | |
 | | *1 more, not shown* | | |
-|  | **Megalodon Tooth  (DesertA2)** | | |
+|  | **Void Imperium Kicks  (EquipmentShoes22)** | | |
 | | *1 more, not shown* | | |
-|  | **Crabby Cakey  (DesertA3)** | | |
+|  | **Goo Galoshes  (EquipmentShoes7)** | | |
 | | *1 more, not shown* | | |
-|  | **Nuget Cake  (DesertA3b)** | | |
+|  | **Cavern Trekkers  (EquipmentShoes16)** | | |
 | | *1 more, not shown* | | |
-|  | **Coconotnotto  (DesertB1)** | | |
+|  | **Logger Heels  (EquipmentShoes17)** | | |
 | | *1 more, not shown* | | |
-|  | **Furled Flag  (DesertB2)** | | |
+|  | **Angler Boots  (EquipmentShoes18)** | | |
 | | *1 more, not shown* | | |
-|  | **Pincer Arm  (DesertB3)** | | |
+|  | **Bandito Boots  (EquipmentShoes19)** | | |
 | | *1 more, not shown* | | |
-|  | **Potato Remains  (DesertB4)** | | |
+|  | **Eyern Boots  (EquipmentShoes2)** | | |
 | | *1 more, not shown* | | |
-|  | **High Steaks  (DesertC1)** | | |
+|  | **Cauldrunners  (EquipmentShoes14)** | | |
 | | *1 more, not shown* | | |
-|  | **Wakka Cherry  (DesertC2)** | | |
+|  | **Chizoar Walkers  (EquipmentShoes23)** | | |
 | | *1 more, not shown* | | |
-|  | **Ghost  (DesertC2b)** | | |
+|  | **Rough Rockers  (EquipmentShoes26)** | | |
 | | *1 more, not shown* | | |
-|  | **Singlecle  (DesertC3)** | | |
+|  | **Fiberous Footings  (EquipmentShoes27)** | | |
 | | *1 more, not shown* | | |
-|  | **Shrapshell  (DesertC4)** | | |
+|  | **Deep Sea Galoshes  (EquipmentShoes28)** | | |
 | | *1 more, not shown* | | |
-|  | **Floof Ploof  (SnowA1)** | | |
+|  | **Spaggy Westerados  (EquipmentShoes29)** | | |
 | | *1 more, not shown* | | |
-|  | **Melty Cube  (SnowA2)** | | |
+|  | **Cooking Clogs  (EquipmentShoes30)** | | |
 | | *1 more, not shown* | | |
-|  | **Yellow Snowflake  (SnowA2a)** | | |
+|  | **Chef Hat Shoes  (EquipmentShoes31)** | | |
 | | *1 more, not shown* | | |
-|  | **Moustache Comb  (SnowA3)** | | |
+|  | **Laboratory Scrubs  (EquipmentShoes32)** | | |
 | | *1 more, not shown* | | |
-|  | **Ram Wool  (SnowA4)** | | |
+|  | **Sheek Scrubs  (EquipmentShoes33)** | | |
 | | *1 more, not shown* | | |
-|  | **Sticky Stick  (SnowB1)** | | |
+|  | **Divvy Slippers  (EquipmentShoes39)** | | |
 | | *1 more, not shown* | | |
-|  | **Mamooth Tusk  (SnowB2)** | | |
+|  | **Lustre Shieldshoe  (EquipmentShoes24)** | | |
 | | *1 more, not shown* | | |
-|  | **Ice Age 3  (SnowB2a)** | | |
+|  | **Diabolical Toe Tips  (EquipmentShoes25)** | | |
 | | *1 more, not shown* | | |
-|  | **Snow Ball  (SnowB5)** | | |
+|  | **Soles of the Troll  (EquipmentShoes34)** | | |
 | | *1 more, not shown* | | |
-|  | **Pen  (SnowB3)** | | |
+|  | **Magma Core Lavarunners  (EquipmentShoes35)** | | |
 | | *1 more, not shown* | | |
-|  | **Cracked Glass  (SnowB4)** | | |
+|  | **Devious Slippers of the Divine  (EquipmentShoes36)** | | |
 | | *1 more, not shown* | | |
-|  | **Sippy Straw  (SnowC1)** | | |
+|  | **Marbiglass Soles  (EquipmentShoes37)** | | |
 | | *1 more, not shown* | | |
-|  | **Cryosnake Skin  (SnowC2)** | | |
+|  | **Drip of the Gods  (EquipmentShoes38)** | | |
 | | *1 more, not shown* | | |
-|  | **Audio Cord  (SnowC3)** | | |
+|  | **Emperor Geta  (EquipmentShoes40)** | | |
 | | *1 more, not shown* | | |
-|  | **Contact Lense  (SnowC4)** | | |
+|  | **Prehistoric Bracers  (EquipmentShoes41)** | | |
 | | *1 more, not shown* | | |
-|  | **Black Lense  (SnowC4a)** | | |
+|  | **Brimstone Battleboots  (EquipmentShoes42)** | | |
 | | *1 more, not shown* | | |
-|  | **Blood Bone  (SnowC5)** | | |
+|  | **Little Wooden Katana  (EquipmentPendant9)** | | |
 | | *1 more, not shown* | | |
-|  | **Purple Mush Cap  (GalaxyA1)** | | |
+|  | **Slimy Necklace  (EquipmentPendant32)** | | |
 | | *1 more, not shown* | | |
-|  | **TV Remote  (GalaxyA2)** | | |
+|  | **Sleek Shank  (EquipmentPendant10)** | | |
 | | *1 more, not shown* | | |
-|  | **Lost Batteries  (GalaxyA2b)** | | |
+|  | **Carrot Horror  (EquipmentPendant11)** | | |
 | | *1 more, not shown* | | |
-|  | **Half Eaten Donut  (GalaxyA3)** | | |
+|  | **Tarantulight  (EquipmentPendant12)** | | |
 | | *1 more, not shown* | | |
-|  | **Genie Lamp  (GalaxyA4)** | | |
+|  | **Fuscismatia  (EquipmentPendant14)** | | |
 | | *1 more, not shown* | | |
-|  | **Bottle Cap  (GalaxyB1)** | | |
+|  | **Strung Bludgeon  (EquipmentPendant16)** | | |
 | | *1 more, not shown* | | |
-|  | **Wurm Tail  (GalaxyB2)** | | |
+|  | **Chaotic Amarok Pendant  (EquipmentPendant17)** | | |
 | | *1 more, not shown* | | |
-|  | **Tongue Bone  (GalaxyB3)** | | |
+|  | **Strung Steamy  (EquipmentPendant18)** | | |
 | | *1 more, not shown* | | |
-|  | **Crumpled Wrapper  (GalaxyB4)** | | |
+|  | **Cedar Pendant  (EquipmentPendant19)** | | |
 | | *1 more, not shown* | | |
-|  | **Smol Worm  (GalaxyB5)** | | |
+|  | **Charred Pendant  (EquipmentPendant34)** | | |
 | | *1 more, not shown* | | |
-|  | **Empty Oyster Shell  (GalaxyC1)** | | |
+|  | **Fishhead Pendant  (EquipmentPendant20)** | | |
 | | *1 more, not shown* | | |
-|  | **Pearler Shell  (GalaxyC1b)** | | |
+|  | **Deathly Cluster Pendant  (EquipmentPendant21)** | | |
 | | *1 more, not shown* | | |
-|  | **Wriggly Ball  (GalaxyC2)** | | |
+|  | **Hallowed Tail Pendant  (EquipmentPendant22)** | | |
 | | *1 more, not shown* | | |
-|  | **Gel Chunk  (GalaxyC3)** | | |
+|  | **Persephones Bouquet  (EquipmentPendant23)** | | |
 | | *1 more, not shown* | | |
-|  | **Condensed Zap  (GalaxyC4)** | | |
+|  | **Chizoars Blankie  (EquipmentPendant24)** | | |
 | | *1 more, not shown* | | |
-|  | **Suggma Ashes  (LavaA1)** | | |
+|  | **Chizoars Caustic Scarf  (EquipmentPendant25)** | | |
 | | *1 more, not shown* | | |
-|  | **Royal Suggma Urn  (LavaA1b)** | | |
+|  | **Polished Bludgeon  (EquipmentPendant26)** | | |
 | | *1 more, not shown* | | |
-|  | **Plated Crumbs  (LavaA2)** | | |
+|  | **Skullfish Pendant  (EquipmentPendant27)** | | |
 | | *1 more, not shown* | | |
-|  | **Sundried Glass  (LavaA3)** | | |
+|  | **Butterfly Pendant  (EquipmentPendant36)** | | |
 | | *1 more, not shown* | | |
-|  | **Cheesy Crumbs  (LavaA4)** | | |
+|  | **Crescent Moon Pendant  (EquipmentPendant28)** | | |
 | | *1 more, not shown* | | |
-|  | **Stilt Pole  (LavaA5)** | | |
+|  | **Deathbloom Flower Pendant  (EquipmentPendant31)** | | |
 | | *1 more, not shown* | | |
-|  | **Hampter  (LavaA5b)** | | |
+|  | **Strung Tooth of the Divine  (EquipmentPendant29)** | | |
 | | *1 more, not shown* | | |
-|  | **Meteorite  (LavaB1)** | | |
+|  | **The Divine Scarf  (EquipmentPendant30)** | | |
 | | *1 more, not shown* | | |
-|  | **Shattered Skull  (LavaB2)** | | |
+|  | **Emerald Bling Pendant  (EquipmentPendant33)** | | |
 | | *1 more, not shown* | | |
-|  | **Orange Slice  (LavaB3)** | | |
+|  | **Bramble of the Emperor  (EquipmentPendant35)** | | |
 | | *1 more, not shown* | | |
-|  | **OJ Juice  (LavaB3b)** | | |
+|  | **Copper Band  (EquipmentRings2)** | | |
 | | *1 more, not shown* | | |
-|  | **Molten Lamp  (LavaB4)** | | |
+|  | **Steel Band  (EquipmentRings3)** | | |
 | | *1 more, not shown* | | |
-|  | **Spitfire  (LavaB5)** | | |
+|  | **Death Wish  (EquipmentRings6)** | | |
 | | *1 more, not shown* | | |
-|  | **Hard Hat  (LavaB6)** | | |
+|  | **Pugilist Demise  (EquipmentRings7)** | | |
 | | *1 more, not shown* | | |
-|  | **Wormie Slices  (LavaC1)** | | |
+|  | **Defenders Dignity  (EquipmentRings11)** | | |
 | | *1 more, not shown* | | |
-|  | **Mongo Worm Slices  (LavaC2)** | | |
+|  | **Frisbee Ring  (EquipmentRings12)** | | |
 | | *1 more, not shown* | | |
-|  | **Leafy Droplet  (SpiA1)** | | |
+|  | **Silver Stopwatch  (EquipmentRings13)** | | |
 | | *1 more, not shown* | | |
-|  | **Rice Cake  (SpiA2)** | | |
+|  | **Dooble Goopi  (EquipmentRings14)** | | |
 | | *1 more, not shown* | | |
-|  | **Stacked Rice Cake  (SpiA2b)** | | |
+|  | **Sanic Ring  (EquipmentRings15)** | | |
 | | *1 more, not shown* | | |
-|  | **Bamboo  (SpiA3)** | | |
+|  | **Efaunt Trunculus  (EquipmentRings16)** | | |
 | | *1 more, not shown* | | |
-|  | **Leafy Horn  (SpiA4)** | | |
+|  | **Elf Twist Ring  (EquipmentRings21)** | | |
 | | *1 more, not shown* | | |
-|  | **Wooden Aortic Mass  (SpiA5)** | | |
+|  | **Rex Ring  (EquipmentRings20)** | | |
 | | *1 more, not shown* | | |
-|  | **Leafy Branch  (SpiB1)** | | |
+|  | **Bejeweled Ring  (EquipmentRings19)** | | |
 | | *1 more, not shown* | | |
-|  | **Light Lantern  (SpiB2)** | | |
+|  | **Starstrut Ring  (EquipmentRings38)** | | |
 | | *1 more, not shown* | | |
-|  | **Dark Lantern  (SpiB2b)** | | |
+|  | **Shallow Watering  (EquipmentRingsFishing1)** | | |
 | | *1 more, not shown* | | |
-|  | **Troll Flower  (SpiB3)** | | |
+|  | **Oceanic Ring  (EquipmentRingsFishing2)** | | |
 | | *1 more, not shown* | | |
-|  | **Chopped Leek  (SpiB4)** | | |
+|  | **Deepwater Trench Ring  (EquipmentRingsFishing3)** | | |
 | | *1 more, not shown* | | |
-|  | **Shattered Ceramic  (SpiC1)** | | |
+|  | **Tenacity Ring  (EquipmentRings22)** | | |
 | | *1 more, not shown* | | |
-|  | **Eviscerated Chunk  (SpiC2)** | | |
+|  | **The Emperor's Opal  (EquipmentRings18)** | | |
 | | *1 more, not shown* | | |
-|  | **Royal Yolk  (SpiD1)** | | |
+|  | **Demented Emperor Opal  (EquipmentRings36)** | | |
 | | *1 more, not shown* | | |
-|  | **Royal Fabric  (SpiD2)** | | |
+|  | **Neutron Ice Ring  (EquipmentRings23)** | | |
 | | *1 more, not shown* | | |
-|  | **Royal Headpiece  (SpiD3)** | | |
+|  | **Lab Ring  (EquipmentRings24)** | | |
 | | *1 more, not shown* | | |
-|  | **Equinox Flesh  (w7A1)** | | |
+|  | **Chef Ring  (EquipmentRings25)** | | |
 | | *1 more, not shown* | | |
-|  | **Doodlefins  (w7A2)** | | |
+|  | **Serrated Rex Ring  (EquipmentRings26)** | | |
 | | *1 more, not shown* | | |
-|  | **Earl Tail  (w7A3)** | | |
+|  | **Protectors Pride  (EquipmentRings27)** | | |
 | | *1 more, not shown* | | |
-|  | **Cracked Shell  (w7A4)** | | |
+|  | **Midnight Stopwatch  (EquipmentRings28)** | | |
 | | *1 more, not shown* | | |
-|  | **Scaled Fragment  (w7A5)** | | |
+|  | **Dawn Stopwatch  (EquipmentRings29)** | | |
 | | *1 more, not shown* | | |
-|  | **Clammy Chunk  (w7A6)** | | |
+|  | **Zero Point Stopwatch  (EquipmentRings35)** | | |
 | | *1 more, not shown* | | |
-|  | **Plastic Litter  (w7A7)** | | |
+|  | **Souped Lab Ring  (EquipmentRings30)** | | |
 | | *1 more, not shown* | | |
-|  | **Pufferflesh  (w7A8)** | | |
+|  | **Dune Killer Ring  (EquipmentRings33)** | | |
 | | *1 more, not shown* | | |
-|  | **Demonflesh  (w7A9)** | | |
+|  | **Tundra Killer Ring  (EquipmentRings31)** | | |
 | | *1 more, not shown* | | |
-|  | **Fishfork  (w7A10)** | | |
+|  | **Nebula Killer Ring  (EquipmentRings32)** | | |
 | | *1 more, not shown* | | |
-|  | **Crabclaw  (w7A11)** | | |
+|  | **Magma Killer Ring  (EquipmentRings34)** | | |
 | | *1 more, not shown* | | |
-|  | **Guardian Mace  (w7A12)** | | |
+|  | **Spirit Killer Ring  (EquipmentRings37)** | | |
 | | *1 more, not shown* | | |
-|  | **Eye of Koi  (w7B1)** | | |
+|  | **Meteorite Ring  (EquipmentRingsChat10)** | | |
 | | *1 more, not shown* | | |
-|  | **Immaculate Eye  (w7B1b)** | | |
+|  | **Love Ring  (EquipmentRingsChat1)** | | |
 | | *1 more, not shown* | | |
-|  | **Bubble N Chains  (w7B2)** | | |
+|  | **Leafy Ring  (EquipmentRingsChat2)** | | |
 | | *1 more, not shown* | | |
-|  | **Pirate Emblem I  (w7B3)** | | |
+|  | **Wealth Ring  (EquipmentRingsChat3)** | | |
 | | *1 more, not shown* | | |
-|  | **Caviar  (w7B4)** | | |
+|  | **Bob Ring  (EquipmentRingsChat4)** | | |
 | | *1 more, not shown* | | |
-|  | **Jelly Cube  (w7B5)** | | |
+|  | **Bubble Ring  (EquipmentRingsChat5)** | | |
 | | *1 more, not shown* | | |
-|  | **Tuft of Kelp  (w7B6)** | | |
+|  | **Equinox Ring  (EquipmentRingsChat11)** | | |
 | | *1 more, not shown* | | |
-|  | **Mantacakes  (w7B7)** | | |
+|  | **HONK Ring  (EquipmentRingsChat9)** | | |
 | | *1 more, not shown* | | |
-|  | **Glowfish Tail  (w7B8)** | | |
+|  | **Cthulu's Ring  (EquipmentRingsChat6)** | | |
 | | *1 more, not shown* | | |
-|  | **Ancient Scales  (w7B9)** | | |
+|  | **Radiant Amarok Backstabber  (EquipmentCape3)** | | |
 | | *1 more, not shown* | | |
-|  | **Magmaspike  (w7B10)** | | |
+|  | **Gilded Efaunt Dislodged Tusks  (EquipmentCape4)** | | |
 | | *1 more, not shown* | | |
-|  | **Pirate Mark II  (w7B11)** | | |
+|  | **Blighted Chizoar Shard Cape  (EquipmentCape5)** | | |
 | | *1 more, not shown* | | |
-|  | **Pirate Anchor  (w7B11b)** | | |
+|  | **Cascading Scaled Cape of Krieg  (EquipmentCape6)** | | |
 | | *1 more, not shown* | | |
-|  | **Pirate Mark III  (w7B12)** | | |
+|  | **Eternal Flames of The Divine  (EquipmentCape13)** | | |
 | | *1 more, not shown* | | |
-|  | **Pirate Ship Figurine  (w7B12b)** | | |
+|  | **Gilded Emperor Wings  (EquipmentCape17)** | | |
 | | *1 more, not shown* | | |
-|  | **Baba Yaga Baby Eggs  (BabaYagaETC)** | | |
+|  | **Angel Wings  (EquipmentCape0)** | | |
 | | *1 more, not shown* | | |
-|  | **Minuteglass  (Hgg)** | | |
+|  | **Easter Egg Backpack  (EquipmentCape2)** | | |
 | | *1 more, not shown* | | |
-|  | **Amarok Slab  (Quest17)** | | |
+|  | **Molten Cloak  (EquipmentCape7)** | | |
 | | *1 more, not shown* | | |
-|  | **Chaotic Amarok Slab  (Quest29)** | | |
+|  | **Giant Rose  (EquipmentCape8)** | | |
 | | *1 more, not shown* | | |
-|  | **Ripped Tunic  (EfauntDrop1)** | | |
+|  | **Giant Violet  (EquipmentCape9)** | | |
 | | *1 more, not shown* | | |
-|  | **Ribbed Tunic  (EfauntDrop2)** | | |
+|  | **Giant Starflower  (EquipmentCape10)** | | |
 | | *1 more, not shown* | | |
-|  | **Chizoar Spike  (Chiz0)** | | |
+|  | **Riftwalker Wings  (EquipmentCape11)** | | |
 | | *1 more, not shown* | | |
-|  | **Chizoar Stalagmite  (Chiz1)** | | |
+|  | **Blooming Vine  (EquipmentCape12)** | | |
 | | *1 more, not shown* | | |
-|  | **Troll Scales  (TrollPart)** | | |
+|  | **Phoenix Wings  (EquipmentCape14)** | | |
 | | *1 more, not shown* | | |
-|  | **Kruk Tooth  (KrukPart)** | | |
+|  | **Giant Nightshade  (EquipmentCape15)** | | |
 | | *1 more, not shown* | | |
-|  | **Kruk Cavity Tooth  (KrukPart2)** | | |
+|  | **Timeless Watch  (EquipmentCape16)** | | |
 | | *1 more, not shown* | | |
-|  | **Emperor Ribbon  (EmpPart)** | | |
+|  | **Chains of the Gilded Vaultguard  (EquipmentCape18)** | | |
 | | *1 more, not shown* | | |
-|  | **Grey Beret  (EquipmentHats11)** | | |
+|  | **Dragonroll Mantlepiece  (EquipmentCape19)** | | |
 | | *1 more, not shown* | | |
-|  | **Traffic Cone  (EquipmentHats12)** | | |
+|  | **Beeg Egg  (EquipmentCape20)** | | |
 | | *1 more, not shown* | | |
-|  | **Propeller Cap  (EquipmentHats13)** | | |
+|  | **Crystal Crescent  (EquipmentCape21)** | | |
 | | *1 more, not shown* | | |
-|  | **Baseball Hat  (EquipmentHats14)** | | |
+|  | **Bladed Rucksack  (EquipmentCape22)** | | |
 | | *1 more, not shown* | | |
-|  | **Farmer Brim  (EquipmentHats1)** | | |
+|  | **Lovely Balloon  (EquipmentCape23)** | | |
 | | *1 more, not shown* | | |
-|  | **Leather Cap  (EquipmentHats15)** | | |
+|  | **Haven Pickaxe  (EquipmentCape24)** | | |
 | | *1 more, not shown* | | |
-|  | **Copper Helmet  (EquipmentHats17)** | | |
+|  | **Simple Key Chain  (EquipmentKeychain0)** | | |
 | | *1 more, not shown* | | |
-|  | **Militia Helm  (EquipmentHats20)** | | |
+|  | **Leafy Chain  (EquipmentKeychain1)** | | |
 | | *1 more, not shown* | | |
-|  | **Thief Hood  (EquipmentHats3)** | | |
+|  | **Red Sneaker Chain  (EquipmentKeychain2)** | | |
 | | *1 more, not shown* | | |
-|  | **Top Hat  (EquipmentHats16)** | | |
+|  | **Wartooth Chain  (EquipmentKeychain3)** | | |
 | | *1 more, not shown* | | |
-|  | **Birthday Hat  (EquipmentHats21)** | | |
+|  | **8 Ball Chain  (EquipmentKeychain4)** | | |
 | | *1 more, not shown* | | |
-|  | **Iron Helmet  (EquipmentHats18)** | | |
+|  | **Piggy Chain  (EquipmentKeychain5)** | | |
 | | *1 more, not shown* | | |
-|  | **Amarok Helmet  (EquipmentHats22)** | | |
+|  | **Dumbphone Chain  (EquipmentKeychain6)** | | |
 | | *1 more, not shown* | | |
-|  | **Gold Helmet  (EquipmentHats28)** | | |
+|  | **Horn Chain  (EquipmentKeychain7)** | | |
 | | *1 more, not shown* | | |
-|  | **Platinum Helmet  (EquipmentHats19)** | | |
+|  | **Rustic Key Chain  (EquipmentKeychain8)** | | |
 | | *1 more, not shown* | | |
-|  | **Viking Cap  (TestObj13)** | | |
+|  | **Taco Chain  (EquipmentKeychain9)** | | |
 | | *1 more, not shown* | | |
-|  | **Sleek Coif  (EquipmentHats41)** | | |
+|  | **Cactus Chain  (EquipmentKeychain10)** | | |
 | | *1 more, not shown* | | |
-|  | **Witch Hat  (EquipmentHats26)** | | |
+|  | **Relic Chain  (EquipmentKeychain11)** | | |
 | | *1 more, not shown* | | |
-|  | **Efaunt Helmet  (EquipmentHats52)** | | |
+|  | **Balloon Dog Chain  (EquipmentKeychain12)** | | |
 | | *1 more, not shown* | | |
-|  | **Dementia Helmet  (EquipmentHats53)** | | |
+|  | **Frozen Tart Chain  (EquipmentKeychain13)** | | |
 | | *1 more, not shown* | | |
-|  | **Void Imperium Helmet  (EquipmentHats54)** | | |
+|  | **Whatamelon Chain  (EquipmentKeychain14)** | | |
 | | *1 more, not shown* | | |
-|  | **Mark of Member  (EquipmentHats61)** | | |
+|  | **9 Ball Chain  (EquipmentKeychain15)** | | |
 | | *1 more, not shown* | | |
-|  | **Murmillo Helm  (EquipmentHats58)** | | |
+|  | **Pincer Hand Chain  (EquipmentKeychain16)** | | |
 | | *1 more, not shown* | | |
-|  | **Conquistador Plume  (EquipmentHats59)** | | |
+|  | **Gilded Key Chain  (EquipmentKeychain17)** | | |
 | | *1 more, not shown* | | |
-|  | **Adornment of the High Priest  (EquipmentHats60)** | | |
+|  | **Sushi Chain  (EquipmentKeychain18)** | | |
 | | *1 more, not shown* | | |
-|  | **Chizoar Helmet  (EquipmentHats68)** | | |
+|  | **Time Candy Chain  (EquipmentKeychain19)** | | |
 | | *1 more, not shown* | | |
-|  | **Lustre Veil  (EquipmentHats70)** | | |
+|  | **Star Blobulyte Galaxy Chain  (EquipmentKeychain20)** | | |
 | | *1 more, not shown* | | |
-|  | **Diabolical Headcase  (EquipmentHats71)** | | |
+|  | **Mmm Donut Chain  (EquipmentKeychain21)** | | |
 | | *1 more, not shown* | | |
-|  | **Thin Veil of The Troll  (EquipmentHats74)** | | |
+|  | **Negative 7 Chain  (EquipmentKeychain22)** | | |
 | | *1 more, not shown* | | |
-|  | **Magma Core Headdress  (EquipmentHats77)** | | |
+|  | **Diamond Honker Chain  (EquipmentKeychain23)** | | |
 | | *1 more, not shown* | | |
-|  | **Skulled Helmet of the Divine  (EquipmentHats83)** | | |
+|  | **BobGoldPickle Chain  (EquipmentKeychain24)** | | |
 | | *1 more, not shown* | | |
-|  | **Marbiglass Headdress  (EquipmentHats105)** | | |
+|  | **Eye Owe Ess Chain  (EquipmentKeychain25)** | | |
 | | *1 more, not shown* | | |
-|  | **Crown of the Gods  (EquipmentHats106)** | | |
+|  | **Key to Desert Chain  (EquipmentKeychain26)** | | |
 | | *1 more, not shown* | | |
-|  | **Emperor Kabuto  (EquipmentHats119)** | | |
+|  | **Key to Mountains Chain  (EquipmentKeychain27)** | | |
 | | *1 more, not shown* | | |
-|  | **Prehistoric Battlehair  (EquipmentHats123)** | | |
+|  | **Key to Purgatory Chain  (EquipmentKeychain28)** | | |
 | | *1 more, not shown* | | |
-| **new** | **EquipmentHats151** | | |
-| | *2 more, not shown* | | |
-|  | **White Headband  (EquipmentHats5)** | | |
+|  | **Spiritlord Horn Chain  (EquipmentKeychain29)** | | |
 | | *1 more, not shown* | | |
-|  | **Green Headband  (EquipmentHats6)** | | |
+|  | **King of Food  (Trophy1)** | | |
 | | *1 more, not shown* | | |
-|  | **Red Headband  (EquipmentHats7)** | | |
+|  | **Lucky Lad  (Trophy2)** | | |
 | | *1 more, not shown* | | |
-|  | **Purple Tupacband  (EquipmentHats8)** | | |
+|  | **Club Member  (Trophy3)** | | |
 | | *1 more, not shown* | | |
-|  | **Yellow Headband  (EquipmentHats9)** | | |
+|  | **Dice Dynamo  (Trophy5)** | | |
 | | *1 more, not shown* | | |
-|  | **Pink Headband  (EquipmentHats10)** | | |
+|  | **Blunder Hero  (Trophy6)** | | |
 | | *1 more, not shown* | | |
-|  | **Stump Prop  (EquipmentHats4Choppin)** | | |
+|  | **Original Gamer  (Trophy7)** | | |
 | | *1 more, not shown* | | |
-|  | **Bored Beanie  (EquipmentHats25)** | | |
+|  | **Trailblazer  (Trophy8)** | | |
 | | *1 more, not shown* | | |
-|  | **Shiny Bored Beanie  (EquipmentHats107)** | | |
+|  | **Ultra Unboxer  (Trophy9)** | | |
 | | *1 more, not shown* | | |
-|  | **Alien Headband  (EquipmentHats29)** | | |
+|  | **Critter Baron  (Trophy10)** | | |
 | | *1 more, not shown* | | |
-|  | **Grandma Disguise  (EquipmentHats39)** | | |
+|  | **YumYum Sheriff  (Trophy11)** | | |
 | | *1 more, not shown* | | |
-|  | **Paper Boat  (EquipmentHats27)** | | |
+|  | **Megalodon  (Trophy12)** | | |
 | | *1 more, not shown* | | |
-|  | **Cowbo Galloneer  (EquipmentHats30)** | | |
+|  | **Club Maestro  (Trophy13)** | | |
 | | *1 more, not shown* | | |
-|  | **Jar  (EquipmentHats44)** | | |
+|  | **Beach Bro  (Trophy14)** | | |
 | | *1 more, not shown* | | |
-|  | **Royal Turban  (EquipmentHats2)** | | |
+|  | **Frost Prince  (Trophy15)** | | |
 | | *1 more, not shown* | | |
-|  | **Acorn Topper  (EquipmentHats67)** | | |
+|  | **Idle Skiller  (Trophy16)** | | |
 | | *1 more, not shown* | | |
-|  | **Nuget Cake Fedora  (EquipmentHats64)** | | |
+|  | **One of the Divine  (Trophy17)** | | |
 | | *1 more, not shown* | | |
-|  | **Honker Hat  (EquipmentHats66)** | | |
+|  | **Master of Nothing  (Trophy18)** | | |
 | | *1 more, not shown* | | |
-|  | **Ice Guard Helmet  (EquipmentHats79)** | | |
+|  | **Nebula Royal  (Trophy19)** | | |
 | | *1 more, not shown* | | |
-|  | **Engineer Helmet  (EquipmentHats73)** | | |
+|  | **Luckier Lad  (Trophy20)** | | |
 | | *1 more, not shown* | | |
-|  | **Big Pretty Bow  (EquipmentHats51)** | | |
+|  | **Baller  (Trophy21)** | | |
 | | *1 more, not shown* | | |
-|  | **Ice Cream Sundae  (EquipmentHatsBeg1)** | | |
+|  | **Gladiator  (Trophy22)** | | |
 | | *1 more, not shown* | | |
-|  | **Bunny Ears  (EquipmentHats56)** | | |
+|  | **Heroic Spirit  (Trophy23)** | | |
 | | *1 more, not shown* | | |
-|  | **Summer Shell  (EquipmentHats63)** | | |
+|  | **Nine Dart Finish  (Trophy24)** | | |
 | | *1 more, not shown* | | |
-|  | **Bedsheet with Holes  (EquipmentHats85)** | | |
+|  | **Luckiest Lad  (Trophy25)** | | |
 | | *1 more, not shown* | | |
-|  | **Carrotman Mask  (EquipmentHats86)** | | |
+|  | **Riftwalker Nametag  (EquipmentNametag1)** | | |
 | | *1 more, not shown* | | |
-|  | **Glublin Mask  (EquipmentHats87)** | | |
+|  | **Balling Nametag  (EquipmentNametag3)** | | |
 | | *1 more, not shown* | | |
-|  | **Bloque Mask  (EquipmentHats88)** | | |
+|  | **Vman Nametag  (EquipmentNametag4)** | | |
 | | *1 more, not shown* | | |
-|  | **Santa Hat  (EquipmentHats42)** | | |
+|  | **Spring Flowers Nametag  (EquipmentNametag5)** | | |
 | | *1 more, not shown* | | |
-|  | **Giftmas Snoozy Cap  (EquipmentHats69)** | | |
+|  | **Trash Tuna Nametag  (EquipmentNametag6b)** | | |
 | | *1 more, not shown* | | |
-|  | **3rd Anniversary Ice Cream Topper  (EquipmentHats108)** | | |
+|  | **Island Adventurer Nametag  (EquipmentNametag7)** | | |
 | | *1 more, not shown* | | |
-|  | **Bloo Creamer  (EquipmentHats121)** | | |
+|  | **Summer Shovel Nametag  (EquipmentNametag8)** | | |
 | | *1 more, not shown* | | |
-|  | **Steam Cap  (EquipmentHats55)** | | |
+|  | **Falloween Nametag  (EquipmentNametag9)** | | |
 | | *1 more, not shown* | | |
-|  | **Apple Launch Hat  (EquipmentHats75)** | | |
+|  | **3rd Anniversary IdleOn Nametag  (EquipmentNametag10)** | | |
 | | *1 more, not shown* | | |
-|  | **Funny Hat  (EquipmentHats76)** | | |
+|  | **Nightshade Nametag  (EquipmentNametag11)** | | |
 | | *1 more, not shown* | | |
-|  | **The Red Boaty  (EquipmentHats65)** | | |
+|  | **Megafeather Nametag  (EquipmentNametag12)** | | |
 | | *1 more, not shown* | | |
-|  | **Corgi Topper  (EquipmentHats80)** | | |
+|  | **Timeless Nametag  (EquipmentNametag13)** | | |
 | | *1 more, not shown* | | |
-|  | **Siege Captain Cap  (EquipmentHats81)** | | |
+|  | **Snowflake Nametag  (EquipmentNametag14)** | | |
 | | *1 more, not shown* | | |
-|  | **Ele Sorcerer Pointed Hat  (EquipmentHats82)** | | |
+|  | **Frostyman Nametag  (EquipmentNametag15)** | | |
 | | *1 more, not shown* | | |
-|  | **Meteorhead  (EquipmentHats78)** | | |
+|  | **Lovely Day Nametag  (EquipmentNametag16)** | | |
 | | *1 more, not shown* | | |
-|  | **Diamond Horns  (EquipmentHats35)** | | |
+|  | **Spectacular 4th Year Nametag  (EquipmentNametag17)** | | |
 | | *1 more, not shown* | | |
-|  | **Invisible Hat  (EquipmentHats38)** | | |
+|  | **4th Anniversary IdleOn Nametag  (EquipmentNametag18)** | | |
 | | *1 more, not shown* | | |
-|  | **Pop Cat  (EquipmentHats47)** | | |
+|  | **Aethermoon Nametag  (EquipmentNametag19)** | | |
 | | *1 more, not shown* | | |
-|  | **Dairy Dunk  (EquipmentHats48)** | | |
+|  | **Deadbones Nametag  (EquipmentNametag20)** | | |
 | | *1 more, not shown* | | |
-|  | **Strawbiggy  (EquipmentHats46)** | | |
+|  | **Treasure Nametag  (EquipmentNametag21)** | | |
 | | *1 more, not shown* | | |
-|  | **Goldberry  (EquipmentHats116)** | | |
+|  | **Tome Apprentice Nametag  (EquipmentNametag22)** | | |
 | | *1 more, not shown* | | |
-|  | **Paper Bag  (EquipmentHats33)** | | |
+|  | **Tome Journeyman Nametag  (EquipmentNametag23)** | | |
 | | *1 more, not shown* | | |
-|  | **The Classic  (EquipmentHats49)** | | |
+|  | **Tome Expert Nametag  (EquipmentNametag24)** | | |
 | | *1 more, not shown* | | |
-|  | **Green Beanie  (EquipmentHats50)** | | |
+|  | **Tome Elite Nametag  (EquipmentNametag25)** | | |
 | | *1 more, not shown* | | |
-|  | **Yellow Beanie  (EquipmentHats110)** | | |
+|  | **Tome Pro Nametag  (EquipmentNametag26)** | | |
 | | *1 more, not shown* | | |
-|  | **Pink Beanie  (EquipmentHats113)** | | |
+|  | **Tome Master Nametag  (EquipmentNametag27)** | | |
 | | *1 more, not shown* | | |
-|  | **Orange Beanie  (EquipmentHats117)** | | |
+|  | **Tome Legend Nametag  (EquipmentNametag28)** | | |
 | | *1 more, not shown* | | |
-|  | **Farmer Brimest  (EquipmentHats24)** | | |
+|  | **Reliquarium Nametag  (EquipmentNametag29)** | | |
 | | *1 more, not shown* | | |
-|  | **True Crown  (EquipmentHats114)** | | |
+|  | **Cropfall Nametag  (EquipmentNametag30)** | | |
 | | *1 more, not shown* | | |
-|  | **Celebration Mane  (EquipmentHats115)** | | |
+|  | **Gingerbread Nametag  (EquipmentNametag31)** | | |
 | | *1 more, not shown* | | |
-|  | **Umbrella Brim  (EquipmentHats120)** | | |
+|  | **Sweet Chocolate Nametag  (EquipmentNametag32)** | | |
 | | *1 more, not shown* | | |
-|  | **Big Bunny  (EquipmentHats57)** | | |
+|  | **Pot of Gold Nametag  (EquipmentNametag33)** | | |
 | | *1 more, not shown* | | |
-|  | **Giftmas Tree  (EquipmentHats45)** | | |
+|  | **Emerald Nametag  (EquipmentNametag34)** | | |
 | | *1 more, not shown* | | |
-|  | **Fluffy Ramsy  (EquipmentHats62)** | | |
+|  | **5th Anniversary IdleOn Nametag  (EquipmentNametag35)** | | |
 | | *1 more, not shown* | | |
-|  | **Bandit Bob Mask  (EquipmentHats32)** | | |
+|  | **Wonderful 5th Year Nametag  (EquipmentNametag36)** | | |
 | | *1 more, not shown* | | |
-|  | **Hotdog Hero  (EquipmentHats37)** | | |
+|  | **Grand Egg Nametag  (EquipmentNametag37)** | | |
 | | *1 more, not shown* | | |
-|  | **Borzoi Topper  (EquipmentHats89)** | | |
+|  | **All That Glitters Nametag  (EquipmentNametag41)** | | |
 | | *1 more, not shown* | | |
-|  | **Parasite  (EquipmentHats34)** | | |
+|  | **Singed Nametag  (EquipmentNametag42)** | | |
 | | *1 more, not shown* | | |
-|  | **Husky Hat  (EquipmentHats109)** | | |
+|  | **Spooky Scary Nametag  (EquipmentNametag44)** | | |
 | | *1 more, not shown* | | |
-|  | **The Crow Perch  (EquipmentHats84)** | | |
+|  | **Cobalt Robe  (EquipmentGown1)** | | |
 | | *1 more, not shown* | | |
-|  | **Smitty's Bubble Blowing Hat  (EquipmentHats31)** | | |
+|  | **Abyssal Robe  (EquipmentGown2)** | | |
 | | *1 more, not shown* | | |
-|  | **Epic Santa Hat  (EquipmentHats111)** | | |
+|  | **Evergreen Robe  (EquipmentGown3)** | | |
 | | *1 more, not shown* | | |
-|  | **Alpine Beanie  (EquipmentHats124)** | | |
+|  | **Silkshard Robe  (EquipmentGown4)** | | |
 | | *1 more, not shown* | | |
-|  | **Rudolph Antlers  (EquipmentHats125)** | | |
+|  | **Corsair Uniform  (EquipmentGown5)** | | |
+| | *1 more, not shown* | | |
+|  | **Bulwark Armor  (EquipmentGown6)** | | |
+| | *1 more, not shown* | | |
+|  | **Time Traveler Outfit  (EquipmentGown7)** | | |
+| | *1 more, not shown* | | |
+|  | **Arctic Furcoat  (EquipmentGown8)** | | |
+| | *1 more, not shown* | | |
+|  | **Celebration Gown  (EquipmentGown9)** | | |
+| | *1 more, not shown* | | |
+|  | **Junk Pickaxe  (EquipmentTools1)** | | |
+| | *1 more, not shown* | | |
+|  | **Copper Pickaxe  (EquipmentTools2)** | | |
+| | *1 more, not shown* | | |
+|  | **Iron Pickaxe  (EquipmentTools3)** | | |
+| | *1 more, not shown* | | |
+|  | **Gold Pickaxe  (EquipmentTools5)** | | |
+| | *1 more, not shown* | | |
+|  | **Platinum Pickaxe  (EquipmentTools6)** | | |
+| | *1 more, not shown* | | |
+|  | **Dementia Pickaxe  (EquipmentTools7)** | | |
+| | *1 more, not shown* | | |
+|  | **Void Imperium Pik  (EquipmentTools11)** | | |
+| | *1 more, not shown* | | |
+|  | **Lustre Pickaxe  (EquipmentTools8)** | | |
+| | *1 more, not shown* | | |
+|  | **Starfire Pickaxe  (EquipmentTools12)** | | |
+| | *1 more, not shown* | | |
+|  | **Dreadlo Pickolo  (EquipmentTools9)** | | |
+| | *1 more, not shown* | | |
+|  | **Marbiglass Pickaxe  (EquipmentTools14)** | | |
+| | *1 more, not shown* | | |
+|  | **Destroyer of the Mollo Gomme  (EquipmentTools15)** | | |
+| | *1 more, not shown* | | |
+|  | **Poopy Pickaxe  (EquipmentTools10)** | | |
+| | *1 more, not shown* | | |
+|  | **Skewered Snek  (EquipmentTools13)** | | |
+| | *1 more, not shown* | | |
+|  | **Prehistoric Pickaxe  (EquipmentTools16)** | | |
+| | *1 more, not shown* | | |
+|  | **Brimstone Pickaxe  (EquipmentTools17)** | | |
+| | *1 more, not shown* | | |
+|  | **Old Hatchet  (EquipmentToolsHatchet0)** | | |
+| | *1 more, not shown* | | |
+|  | **Copper Chopper  (EquipmentToolsHatchet3)** | | |
+| | *1 more, not shown* | | |
+|  | **Iron Hatchet  (EquipmentToolsHatchet1)** | | |
+| | *1 more, not shown* | | |
+|  | **Stinky Axe  (EquipmentToolsHatchet2b)** | | |
+| | *1 more, not shown* | | |
+|  | **Golden Axe  (EquipmentToolsHatchet2)** | | |
+| | *1 more, not shown* | | |
+|  | **Plat Hatchet  (EquipmentToolsHatchet4)** | | |
+| | *1 more, not shown* | | |
+|  | **Dementia Dicer  (EquipmentToolsHatchet5)** | | |
 | | *1 more, not shown* | | |
 
-…and 1569 more, not listed.
+…and 1159 more, not listed.

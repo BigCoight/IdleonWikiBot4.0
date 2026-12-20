@@ -3669,7 +3669,7 @@
     "was": 3500,
     "discount": 10,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart:299:2": {
     "mart": "Pet Mart",
@@ -3681,7 +3681,7 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart:299:3": {
     "mart": "Pet Mart",
@@ -3693,7 +3693,7 @@
     "was": 1250,
     "discount": 30,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart:299:4": {
     "mart": "Pet Mart",
@@ -3705,7 +3705,7 @@
     "was": 550,
     "discount": 20,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart:299:5": {
     "mart": "Pet Mart",
@@ -3717,6 +3717,306 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
+    "latest": false
+  },
+  "Pet Mart:300:1": {
+    "mart": "Pet Mart",
+    "day": 300,
+    "slot": 1,
+    "name": "Ancient Golem",
+    "price": 3800,
+    "base": 3800,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart:300:2": {
+    "mart": "Pet Mart",
+    "day": 300,
+    "slot": 2,
+    "name": "Bloque",
+    "price": 250,
+    "base": 250,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart:300:3": {
+    "mart": "Pet Mart",
+    "day": 300,
+    "slot": 3,
+    "name": "Quenchie",
+    "price": 125,
+    "base": 125,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart:300:4": {
+    "mart": "Pet Mart",
+    "day": 300,
+    "slot": 4,
+    "name": "Crystal Capybara",
+    "price": 1200,
+    "base": 1200,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart:300:5": {
+    "mart": "Pet Mart",
+    "day": 300,
+    "slot": 5,
+    "name": "Crystal Custard",
+    "price": 1250,
+    "base": 1250,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart:301:1": {
+    "mart": "Pet Mart",
+    "day": 301,
+    "slot": 1,
+    "name": "Rift Slug",
+    "price": 3500,
+    "base": 3500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:301:2": {
+    "mart": "Pet Mart",
+    "day": 301,
+    "slot": 2,
+    "name": "Bored Bean",
+    "price": 325,
+    "base": 325,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:301:3": {
+    "mart": "Pet Mart",
+    "day": 301,
+    "slot": 3,
+    "name": "Sandy Pot",
+    "price": 260,
+    "base": 260,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:301:4": {
+    "mart": "Pet Mart",
+    "day": 301,
+    "slot": 4,
+    "name": "Crystal Cuttlefish",
+    "price": 1200,
+    "base": 1200,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:301:5": {
+    "mart": "Pet Mart",
+    "day": 301,
+    "slot": 5,
+    "name": "Mafioso",
+    "price": 150,
+    "base": 150,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:302:1": {
+    "mart": "Pet Mart",
+    "day": 302,
+    "slot": 1,
+    "name": "Pufferblob",
+    "price": 2750,
+    "base": 2750,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:302:2": {
+    "mart": "Pet Mart",
+    "day": 302,
+    "slot": 2,
+    "name": "Leek Spirit",
+    "price": 1250,
+    "base": 1250,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:302:3": {
+    "mart": "Pet Mart",
+    "day": 302,
+    "slot": 3,
+    "name": "Poisonic Frog",
+    "price": 150,
+    "base": 150,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:302:4": {
+    "mart": "Pet Mart",
+    "day": 302,
+    "slot": 4,
+    "name": "Baby Boa",
+    "price": 125,
+    "base": 125,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:302:5": {
+    "mart": "Pet Mart",
+    "day": 302,
+    "slot": 5,
+    "name": "Molti",
+    "price": 350,
+    "base": 350,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart:303:1": {
+    "mart": "Pet Mart",
+    "day": 303,
+    "slot": 1,
+    "name": "Rift Slug",
+    "price": 3500,
+    "base": 3500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart:303:2": {
+    "mart": "Pet Mart",
+    "day": 303,
+    "slot": 2,
+    "name": "Quenchie",
+    "price": 125,
+    "base": 125,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart:303:3": {
+    "mart": "Pet Mart",
+    "day": 303,
+    "slot": 3,
+    "name": "Flying Worm",
+    "price": 450,
+    "base": 500,
+    "was": 500,
+    "discount": 10,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart:303:4": {
+    "mart": "Pet Mart",
+    "day": 303,
+    "slot": 4,
+    "name": "Crystal Capybara",
+    "price": 960,
+    "base": 1200,
+    "was": 1200,
+    "discount": 20,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart:303:5": {
+    "mart": "Pet Mart",
+    "day": 303,
+    "slot": 5,
+    "name": "Gigafrog",
+    "price": 600,
+    "base": 600,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart:304:1": {
+    "mart": "Pet Mart",
+    "day": 304,
+    "slot": 1,
+    "name": "Pufferblob",
+    "price": 2750,
+    "base": 2750,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart:304:2": {
+    "mart": "Pet Mart",
+    "day": 304,
+    "slot": 2,
+    "name": "Molti",
+    "price": 350,
+    "base": 350,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart:304:3": {
+    "mart": "Pet Mart",
+    "day": 304,
+    "slot": 3,
+    "name": "Litterfish",
+    "price": 480,
+    "base": 600,
+    "was": 600,
+    "discount": 20,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart:304:4": {
+    "mart": "Pet Mart",
+    "day": 304,
+    "slot": 4,
+    "name": "Mafioso",
+    "price": 150,
+    "base": 150,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart:304:5": {
+    "mart": "Pet Mart",
+    "day": 304,
+    "slot": 5,
+    "name": "Spearfish",
+    "price": 550,
+    "base": 550,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
     "latest": true
   },
   "Pet Mart+:238:1": {
@@ -7389,7 +7689,7 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart+:299:2": {
     "mart": "Pet Mart+",
@@ -7401,7 +7701,7 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart+:299:3": {
     "mart": "Pet Mart+",
@@ -7413,7 +7713,7 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart+:299:4": {
     "mart": "Pet Mart+",
@@ -7425,7 +7725,7 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
-    "latest": true
+    "latest": false
   },
   "Pet Mart+:299:5": {
     "mart": "Pet Mart+",
@@ -7437,6 +7737,306 @@
     "was": null,
     "discount": null,
     "date": "2026-12-13",
+    "latest": false
+  },
+  "Pet Mart+:300:1": {
+    "mart": "Pet Mart+",
+    "day": 300,
+    "slot": 1,
+    "name": "Bubba the Seal",
+    "price": 4500,
+    "base": 4500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart+:300:2": {
+    "mart": "Pet Mart+",
+    "day": 300,
+    "slot": 2,
+    "name": "Purp Mushroom",
+    "price": 600,
+    "base": 600,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart+:300:3": {
+    "mart": "Pet Mart+",
+    "day": 300,
+    "slot": 3,
+    "name": "Molti",
+    "price": 1190,
+    "base": 1400,
+    "was": 1400,
+    "discount": 15,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart+:300:4": {
+    "mart": "Pet Mart+",
+    "day": 300,
+    "slot": 4,
+    "name": "Cool Bird",
+    "price": 2500,
+    "base": 2500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart+:300:5": {
+    "mart": "Pet Mart+",
+    "day": 300,
+    "slot": 5,
+    "name": "Dedotated Ram",
+    "price": 2100,
+    "base": 2100,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-15",
+    "latest": false
+  },
+  "Pet Mart+:301:1": {
+    "mart": "Pet Mart+",
+    "day": 301,
+    "slot": 1,
+    "name": "Rift Hivemind",
+    "price": 3500,
+    "base": 3500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:301:2": {
+    "mart": "Pet Mart+",
+    "day": 301,
+    "slot": 2,
+    "name": "Poisonic Frog",
+    "price": 1050,
+    "base": 1500,
+    "was": 1500,
+    "discount": 30,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:301:3": {
+    "mart": "Pet Mart+",
+    "day": 301,
+    "slot": 3,
+    "name": "Frog",
+    "price": 600,
+    "base": 600,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:301:4": {
+    "mart": "Pet Mart+",
+    "day": 301,
+    "slot": 4,
+    "name": "Sheepie",
+    "price": 1500,
+    "base": 1500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:301:5": {
+    "mart": "Pet Mart+",
+    "day": 301,
+    "slot": 5,
+    "name": "Gelatinous Cuboid",
+    "price": 2125,
+    "base": 2500,
+    "was": 2500,
+    "discount": 15,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:302:1": {
+    "mart": "Pet Mart+",
+    "day": 302,
+    "slot": 1,
+    "name": "Crystal Glunko",
+    "price": 3600,
+    "base": 4000,
+    "was": 4000,
+    "discount": 10,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:302:2": {
+    "mart": "Pet Mart+",
+    "day": 302,
+    "slot": 2,
+    "name": "Santa Snake",
+    "price": 450,
+    "base": 450,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:302:3": {
+    "mart": "Pet Mart+",
+    "day": 302,
+    "slot": 3,
+    "name": "Dedotated Ram",
+    "price": 2100,
+    "base": 2100,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:302:4": {
+    "mart": "Pet Mart+",
+    "day": 302,
+    "slot": 4,
+    "name": "Bloque",
+    "price": 700,
+    "base": 700,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:302:5": {
+    "mart": "Pet Mart+",
+    "day": 302,
+    "slot": 5,
+    "name": "Purp Mushroom",
+    "price": 540,
+    "base": 600,
+    "was": 600,
+    "discount": 10,
+    "date": "2026-12-16",
+    "latest": false
+  },
+  "Pet Mart+:303:1": {
+    "mart": "Pet Mart+",
+    "day": 303,
+    "slot": 1,
+    "name": "Boomy Mine",
+    "price": 2960,
+    "base": 3700,
+    "was": 3700,
+    "discount": 20,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart+:303:2": {
+    "mart": "Pet Mart+",
+    "day": 303,
+    "slot": 2,
+    "name": "Abacus Frog",
+    "price": 800,
+    "base": 1000,
+    "was": 1000,
+    "discount": 20,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart+:303:3": {
+    "mart": "Pet Mart+",
+    "day": 303,
+    "slot": 3,
+    "name": "Gelatinous Cuboid",
+    "price": 2500,
+    "base": 2500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart+:303:4": {
+    "mart": "Pet Mart+",
+    "day": 303,
+    "slot": 4,
+    "name": "Cool Bird",
+    "price": 2000,
+    "base": 2500,
+    "was": 2500,
+    "discount": 20,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart+:303:5": {
+    "mart": "Pet Mart+",
+    "day": 303,
+    "slot": 5,
+    "name": "Clammie",
+    "price": 1200,
+    "base": 1200,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-17",
+    "latest": false
+  },
+  "Pet Mart+:304:1": {
+    "mart": "Pet Mart+",
+    "day": 304,
+    "slot": 1,
+    "name": "Ancient Golem",
+    "price": 4700,
+    "base": 4700,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart+:304:2": {
+    "mart": "Pet Mart+",
+    "day": 304,
+    "slot": 2,
+    "name": "Sandy Pot",
+    "price": 800,
+    "base": 800,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart+:304:3": {
+    "mart": "Pet Mart+",
+    "day": 304,
+    "slot": 3,
+    "name": "Bloque",
+    "price": 630,
+    "base": 700,
+    "was": 700,
+    "discount": 10,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart+:304:4": {
+    "mart": "Pet Mart+",
+    "day": 304,
+    "slot": 4,
+    "name": "Whale",
+    "price": 2520,
+    "base": 2800,
+    "was": 2800,
+    "discount": 10,
+    "date": "2026-12-18",
+    "latest": true
+  },
+  "Pet Mart+:304:5": {
+    "mart": "Pet Mart+",
+    "day": 304,
+    "slot": 5,
+    "name": "Valenslime",
+    "price": 500,
+    "base": 500,
+    "was": null,
+    "discount": null,
+    "date": "2026-12-18",
     "latest": true
   }
 }

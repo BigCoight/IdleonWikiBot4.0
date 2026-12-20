@@ -1,0 +1,302 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "Account",
+ "system": "Guild Bonuses",
+ "builds": [
+  {
+   "build": "0.2.01",
+   "old": "0.2.00",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Skilley Skillet",
+       "key": "Skilley Skillet",
+       "picture": "Skilley Skillet.png",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{30 × level ÷ (120 + level)}% Skill EXP for all skills"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Req level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Gp base cost",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Gp increase",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "At level 100 · 200",
+         "after": "{{Numdisplay|13.63636364}} · {{Numdisplay|18.75}}"
+        },
+        {
+         "label": "At level 100 · 200",
+         "after": "{{Numdisplay|13.63636364}} · {{Numdisplay|18.75}}"
+        }
+       ]
+      }
+     ],
+     "table": "Guild Bonus",
+     "place": [
+      "Account",
+      "Guild Bonuses"
+     ],
+     "repository": "GuildBonus"
+    }
+   ],
+   "size": 3630
+  },
+  {
+   "build": "0.1.40",
+   "old": "0.1.30d",
+   "tables": [
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "Defeat Crystal Mobs",
+       "key": "Defeat Crystal Mobs",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Play Party Dungeon",
+       "key": "Play Party Dungeon",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Guild points",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Play Party Dungeons",
+       "key": "Play Party Dungeons",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Guild points",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      }
+     ],
+     "table": "Guild Task",
+     "place": [
+      "Account",
+      "Guild Bonuses"
+     ],
+     "repository": "GuildTaskRepo"
+    }
+   ],
+   "size": 3285
+  },
+  {
+   "build": "0.1.22d",
+   "old": "0.1.22c",
+   "tables": [
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "Choppin Minigame Score",
+       "key": "Choppin Minigame Score",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|40}}",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Pick up Item Drops",
+       "key": "Pick up Item Drops",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|450}}",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      },
+      {
+       "name": "Fishing Minigame Score",
+       "key": "Fishing Minigame Score",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Catching Minigame Score",
+       "key": "Catching Minigame Score",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|15}}",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      },
+      {
+       "name": "Mining Minigame Score",
+       "key": "Mining Minigame Score",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|8}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Play W1 Colosseum",
+       "key": "Play W1 Colosseum",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Guild points",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Play W2 Colosseum",
+       "key": "Play W2 Colosseum",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Guild points",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Clear W1 Colosseum",
+       "key": "Clear W1 Colosseum",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Guild points",
+         "before": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Clear W2 Colosseum",
+       "key": "Clear W2 Colosseum",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Guild points",
+         "before": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Guild Task",
+     "place": [
+      "Account",
+      "Guild Bonuses"
+     ],
+     "repository": "GuildTaskRepo"
+    }
+   ],
+   "size": 8450
+  },
+  {
+   "build": "0.1.22c",
+   "old": "0.1.22b",
+   "tables": [
+    {
+     "name": "Task",
+     "new": [
+      {
+       "name": "Claim 5+ Hour AFK gain",
+       "key": "Claim 5+ Hour AFK gain",
+       "fields": [
+        {
+         "label": "Quantity",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Guild points",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Claim 6+ Hour AFK gain",
+       "key": "Claim 6+ Hour AFK gain",
+       "fields": [
+        {
+         "label": "Quantity",
+         "before": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Guild points",
+         "before": "{{Numdisplay|30}}"
+        }
+       ]
+      }
+     ],
+     "table": "Guild Task",
+     "place": [
+      "Account",
+      "Guild Bonuses"
+     ],
+     "repository": "GuildTaskRepo"
+    }
+   ],
+   "size": 2585
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -10,58 +10,58 @@
    "rows": [
     {
      "number": "1",
-     "shown_name": "Heracles the Mighty",
      "text": "}千 TOTAL DAMAGE",
+     "restore_item": "Leafy Marble",
+     "restore_chance": 0.04,
+     "enchant_chance": 0.03333333333333333,
+     "shown_name": "Heracles the Mighty",
      "curve": {
       "kind": "add",
       "per": 0.15,
       "base": 2.85
      },
-     "restore_item": "Leafy Marble",
-     "restore_chance": 0.04,
-     "enchant_chance": 0.03333333333333333,
      "enchant_line": "1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10)), n = 0"
     },
     {
      "number": "2",
-     "shown_name": "Plutus the Prosperous",
      "text": "}千 DROP RATE",
+     "restore_item": "Sandy Marble",
+     "restore_chance": 0.02,
+     "enchant_chance": 0.025,
+     "shown_name": "Plutus the Prosperous",
      "curve": {
       "kind": "add",
       "per": 0.05,
       "base": 1.45
      },
-     "restore_item": "Sandy Marble",
-     "restore_chance": 0.02,
-     "enchant_chance": 0.025,
      "enchant_line": "1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10)), n = 1"
     },
     {
      "number": "3",
-     "shown_name": "Ymir the Frostborne",
      "text": "}千 EXTRA KILLS",
+     "restore_item": "Frosty Marble",
+     "restore_chance": 0.01,
+     "enchant_chance": 0.011111111111111112,
+     "shown_name": "Ymir the Frostborne",
      "curve": {
       "kind": "add",
       "per": 0.03,
       "base": 1.27
      },
-     "restore_item": "Frosty Marble",
-     "restore_chance": 0.01,
-     "enchant_chance": 0.011111111111111112,
      "enchant_line": "1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10)), n = 2"
     },
     {
      "number": "4",
-     "shown_name": "Minerva the Resolute",
      "text": "}千 CLASS EXP",
+     "restore_item": "Sparkly Marble",
+     "restore_chance": 0.004,
+     "enchant_chance": 0.00625,
+     "shown_name": "Minerva the Resolute",
      "curve": {
       "kind": "add",
       "per": 0.2,
       "base": 3.8
      },
-     "restore_item": "Sparkly Marble",
-     "restore_chance": 0.004,
-     "enchant_chance": 0.00625,
      "enchant_line": "1 / (10 · ceil((25 + 15 · n^2) · max(1, 1 + (L − 1) / 4) / 10)), n = 3"
     }
    ],
@@ -92,13 +92,13 @@
      "text": "{% chance to get 1M statues worth of Statue EXP when a Zenith Cluster is formed!",
      "per_level": 1,
      "max_level": 5,
-     "level_box": 5,
-     "cost_formula": "ifless(L + 2 * pow(50, L), 1000000, floor(L + 2 * pow(50, L)), L + 2 * pow(50, L))",
-     "cost_to_max": 12755112,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 2 * pow(50, L), 1000000, floor(L + 2 * pow(50, L)), L + 2 * pow(50, L))",
+     "cost_to_max": 12755112,
+     "level_box": 5,
      "price_note": null
     },
     {
@@ -108,13 +108,13 @@
      "text": "+{% Resource Collection for all Outposts",
      "per_level": 5,
      "max_level": 200,
-     "level_box": 200,
-     "cost_formula": "ifless(L + 3 * pow(1.08, L), 1000000, floor(L + 3 * pow(1.08, L)), L + 3 * pow(1.08, L))",
-     "cost_to_max": 181480392.66978616,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 3 * pow(1.08, L), 1000000, floor(L + 3 * pow(1.08, L)), L + 3 * pow(1.08, L))",
+     "cost_to_max": 181480392.66978616,
+     "level_box": 200,
      "price_note": null
     },
     {
@@ -124,13 +124,13 @@
      "text": "+{ Talent Points for Royal Guardians",
      "per_level": 1,
      "max_level": 100,
-     "level_box": 100,
-     "cost_formula": "ifless(L + 5 * pow(1.12, L), 1000000, floor(L + 5 * pow(1.12, L)), L + 5 * pow(1.12, L))",
-     "cost_to_max": 3484954,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 5 * pow(1.12, L), 1000000, floor(L + 5 * pow(1.12, L)), L + 5 * pow(1.12, L))",
+     "cost_to_max": 3484954,
+     "level_box": 100,
      "price_note": null
     },
     {
@@ -140,13 +140,13 @@
      "text": "+{% extra kills for Clearing Mobs in order to build new outposts!",
      "per_level": 1,
      "max_level": 50,
-     "level_box": 50,
-     "cost_formula": "ifless(L + 10 * pow(1.25, L), 1000000, floor(L + 10 * pow(1.25, L)), L + 10 * pow(1.25, L))",
-     "cost_to_max": 2803756,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 10 * pow(1.25, L), 1000000, floor(L + 10 * pow(1.25, L)), L + 10 * pow(1.25, L))",
+     "cost_to_max": 2803756,
+     "level_box": 50,
      "price_note": null
     },
     {
@@ -156,13 +156,13 @@
      "text": "$",
      "per_level": 4,
      "max_level": null,
-     "level_box": null,
-     "cost_formula": null,
-     "cost_to_max": null,
+     "price": 32,
      "offer": "10% chance to Glorify the current Outpost",
      "glorified": "This outpost is Glorified! It gets +10 PTS, 2x Rank EXP, and +1 Worker.",
      "no_outpost": "This map has no outpost.",
-     "price": 32,
+     "cost_formula": null,
+     "cost_to_max": null,
+     "level_box": null,
      "price_note": "The shop shows 25 before the first; every purchase takes 32."
     },
     {
@@ -172,13 +172,13 @@
      "text": "}x higher chance for Regal Intervention to trigger!",
      "per_level": 1,
      "max_level": 100,
-     "level_box": 100,
-     "cost_formula": "ifless(L + 20 * pow(1.125, L), 1000000, floor(L + 20 * pow(1.125, L)), L + 20 * pow(1.125, L))",
-     "cost_to_max": 20867526.949180398,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 20 * pow(1.125, L), 1000000, floor(L + 20 * pow(1.125, L)), L + 20 * pow(1.125, L))",
+     "cost_to_max": 20867526.949180398,
+     "level_box": 100,
      "price_note": null
     },
     {
@@ -188,13 +188,13 @@
      "text": "All kingdom units generate Rank EXP +{% faster",
      "per_level": 5,
      "max_level": 50,
-     "level_box": 50,
-     "cost_formula": "ifless(L + 50 * pow(1.2, L), 1000000, floor(L + 50 * pow(1.2, L)), L + 50 * pow(1.2, L))",
-     "cost_to_max": 2276060,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 50 * pow(1.2, L), 1000000, floor(L + 50 * pow(1.2, L)), L + 50 * pow(1.2, L))",
+     "cost_to_max": 2276060,
+     "level_box": 50,
      "price_note": null
     },
     {
@@ -204,13 +204,13 @@
      "text": "All Masterclass upgrades cost +{% less than before",
      "per_level": 10,
      "max_level": 25,
-     "level_box": 25,
-     "cost_formula": "ifless(L + 100 * pow(1.5, L), 1000000, floor(L + 100 * pow(1.5, L)), L + 100 * pow(1.5, L))",
-     "cost_to_max": 5050323.366004705,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 100 * pow(1.5, L), 1000000, floor(L + 100 * pow(1.5, L)), L + 100 * pow(1.5, L))",
+     "cost_to_max": 5050323.366004705,
+     "level_box": 25,
      "price_note": null
     },
     {
@@ -220,13 +220,13 @@
      "text": "All Outposts get +{px longer connection range",
      "per_level": 1,
      "max_level": 20,
-     "level_box": 20,
-     "cost_formula": "ifless(L + 200 * pow(1.105, L), 1000000, floor(L + 200 * pow(1.105, L)), L + 200 * pow(1.105, L))",
-     "cost_to_max": 12308,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 200 * pow(1.105, L), 1000000, floor(L + 200 * pow(1.105, L)), L + 200 * pow(1.105, L))",
+     "cost_to_max": 12308,
+     "level_box": 20,
      "price_note": null
     },
     {
@@ -236,13 +236,13 @@
      "text": "+{% Parchment of Enchantment Drop Rate from Verminous Rats",
      "per_level": 1,
      "max_level": 100,
-     "level_box": 100,
-     "cost_formula": "ifless(L + 500 * pow(1.15, L), 1000000, floor(L + 500 * pow(1.15, L)), L + 500 * pow(1.15, L))",
-     "cost_to_max": 3914379755.7212076,
+     "price": null,
      "offer": null,
      "glorified": null,
      "no_outpost": null,
-     "price": null,
+     "cost_formula": "ifless(L + 500 * pow(1.15, L), 1000000, floor(L + 500 * pow(1.15, L)), L + 500 * pow(1.15, L))",
+     "cost_to_max": 3914379755.7212076,
+     "level_box": 100,
      "price_note": null
     }
    ],
@@ -767,7 +767,7 @@
      "position": 3,
      "map": "Firespark Gulch",
      "world": "Blunder Hills",
-     "kills": 471.1456284666359
+     "kills": 5000000
     },
     {
      "position": 4,
@@ -851,7 +851,7 @@
      "position": 17,
      "map": "Astronomer Passageway",
      "world": "Blunder Hills",
-     "kills": 2677.7580000000003
+     "kills": 75000000
     },
     {
      "position": 18,
@@ -893,19 +893,19 @@
      "position": 24,
      "map": "Dwarven Upper Village",
      "world": "Blunder Hills",
-     "kills": 6502.195079276952
+     "kills": 350000000
     },
     {
      "position": 25,
      "map": "Dwarven Lower Village",
      "world": "Blunder Hills",
-     "kills": 9516.122675141522
+     "kills": 1500000000
     },
     {
      "position": 26,
      "map": "Crimsondrop Cave",
      "world": "Blunder Hills",
-     "kills": 14718.416325000004
+     "kills": 8000000000
     },
     {
      "position": 27,
@@ -917,13 +917,13 @@
      "position": 28,
      "map": "Glistening Gallows",
      "world": "Blunder Hills",
-     "kills": 30922.19464197835
+     "kills": 25000000000
     },
     {
      "position": 29,
      "map": "Blunder Mountain Core",
      "world": "Blunder Hills",
-     "kills": 48470.247178500016
+     "kills": 100000000000
     },
     {
      "position": 30,

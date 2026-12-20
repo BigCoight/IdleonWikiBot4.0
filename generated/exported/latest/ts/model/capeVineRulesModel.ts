@@ -8,6 +8,7 @@ export interface CapeVineRulesModel {
     boughtSlot: number,
     bundleVines: number,
     bundle: string,
+    eventShopVine?: number,
     stats: string[],
     total: string,
     statStart: string,

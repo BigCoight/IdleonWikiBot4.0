@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -14,13 +14,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 1,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 1
       },
       "id": 49,
       "name": "Enhancement Eclipse",
@@ -50,13 +44,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 25,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 50,
       "name": "Power Orb",
@@ -86,13 +75,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       },
       "id": 51,
       "name": "Eternal Str",
@@ -111,13 +94,7 @@
       },
       "secondCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       }
      },
      "tab": "Voidwalker",
@@ -140,13 +117,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       },
       "id": 52,
       "name": "Eternal Agi",
@@ -165,13 +136,7 @@
       },
       "secondCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       }
      },
      "tab": "Voidwalker",
@@ -194,13 +159,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       },
       "id": 53,
       "name": "Eternal Wis",
@@ -219,13 +178,7 @@
       },
       "secondCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       }
      },
      "tab": "Voidwalker",
@@ -248,13 +201,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       },
       "id": 54,
       "name": "Eternal Luk",
@@ -273,13 +220,7 @@
       },
       "secondCurve": {
        "kind": "add",
-       "per": 2,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 2
       }
      },
      "tab": "Voidwalker",
@@ -302,13 +243,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 400,
-       "x2": 250,
-       "round": "",
-       "formula": ""
+       "x2": 250
       },
       "id": 55,
       "name": "Exp Cultivation",
@@ -338,13 +274,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 200,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 56,
       "name": "Voodoo Statufication",
@@ -374,13 +305,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 10,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 57,
       "name": "Species Epoch",
@@ -410,13 +336,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 20,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 58,
       "name": "Master Of The System",
@@ -446,13 +367,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 2.1,
-       "x2": 220,
-       "round": "",
-       "formula": ""
+       "x2": 220
       },
       "id": 59,
       "name": "Blood Marrow",
@@ -482,13 +398,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "intervalAdd",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 1,
-       "x2": 20,
-       "round": "",
-       "formula": ""
+       "x2": 20
       },
       "id": 149,
       "name": "Symbols Of Beyond ~r",
@@ -518,13 +429,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "intervalAdd",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 1,
-       "x2": 20,
-       "round": "",
-       "formula": ""
+       "x2": 20
       },
       "id": 374,
       "name": "Symbols Of Beyond ~g",
@@ -554,13 +460,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 70,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 505,
       "name": "Polytheism",
@@ -590,13 +491,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "intervalAdd",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 1,
-       "x2": 20,
-       "round": "",
-       "formula": ""
+       "x2": 20
       },
       "id": 539,
       "name": "Symbols Of Beyond ~p",
@@ -627,12 +523,7 @@
       "bonusCurve": {
        "kind": "add",
        "per": -2,
-       "base": 600,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "base": 600
       },
       "id": 615,
       "name": "Bored To Death",
@@ -662,13 +553,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 1,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 1
       },
       "id": 616,
       "name": "Beginner Best Class",
@@ -697,13 +582,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 0.4,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 0.4
       },
       "id": 617,
       "name": "Studious Quester",
@@ -732,13 +611,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 4,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 4
       },
       "id": 618,
       "name": "Quest Chungus",
@@ -767,13 +640,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 174,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 619,
       "name": "Crystals 4 Dayys",
@@ -803,13 +671,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 1,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 1
       },
       "id": 620,
       "name": "Will Of The Eldest",
@@ -838,13 +700,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 8,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 621,
       "name": "Tick Tock",
@@ -874,13 +731,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 130,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 622,
       "name": "Stonks!",
@@ -911,12 +763,7 @@
       "bonusCurve": {
        "kind": "add",
        "per": -25,
-       "base": 10000,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "base": 10000
       },
       "id": 623,
       "name": "Roll Da Dice",
@@ -934,7 +781,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 200,
       "castTime": 0.5,
       "manaCost": 1,
@@ -960,13 +806,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 40,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 624,
       "name": "Attacks On Simmer",
@@ -996,13 +837,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 0.7,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 625,
       "name": "Toilet Paper Postage",
@@ -1032,13 +868,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 150,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 626,
       "name": "Exp Converter",
@@ -1056,7 +887,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 3,
       "castTime": 0.1,
       "manaCost": 1,
@@ -1082,13 +912,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 6,
-       "x2": 66,
-       "round": "",
-       "formula": ""
+       "x2": 66
       },
       "id": 627,
       "name": "Goblet Of Hemoglobin",
@@ -1118,13 +943,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 60,
-       "x2": 60,
-       "round": "",
-       "formula": ""
+       "x2": 60
       },
       "id": 628,
       "name": "Cardiovascular!",
@@ -1154,13 +974,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 75,
-       "x2": 60,
-       "round": "",
-       "formula": ""
+       "x2": 60
       },
       "id": 629,
       "name": "Pulsation",
@@ -1190,13 +1005,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 1.7,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 630,
       "name": "Convert Better, Darnit!",
@@ -1226,13 +1036,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 50,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 631,
       "name": "Frothy Malk",
@@ -1262,13 +1067,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 30,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 632,
       "name": "Just Exp",
@@ -1298,13 +1098,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 200,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 633,
       "name": "Milkyway Candies",
@@ -1334,13 +1129,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 30,
-       "x2": 60,
-       "round": "",
-       "formula": ""
+       "x2": 60
       },
       "id": 634,
       "name": "Telekinetic Storage",
@@ -1358,7 +1148,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 1800,
       "castTime": 0.1,
       "manaCost": 1,
@@ -1385,12 +1174,7 @@
       "bonusCurve": {
        "kind": "add",
        "per": 0.075,
-       "base": 10,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "base": 10
       },
       "id": 635,
       "name": "Printer Sampling",
@@ -1408,7 +1192,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 2,
       "castTime": 0.1,
       "manaCost": 1,
@@ -1434,13 +1217,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 250,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 636,
       "name": "Supersource",
@@ -1470,13 +1248,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 60,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 637,
       "name": "Action Frenzy",
@@ -1506,13 +1279,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 15,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 638,
       "name": "Dungeonic Damage",
@@ -1542,13 +1310,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 50,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 639,
       "name": "Shrine Architect",
@@ -1566,7 +1329,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 6,
       "castTime": 0.1,
       "manaCost": 1,
@@ -1592,13 +1354,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 20,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 640,
       "name": "Mega Crit",
@@ -1618,12 +1375,7 @@
       "secondCurve": {
        "kind": "add",
        "per": 2,
-       "base": 200,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "base": 200
       }
      },
      "tab": "Special Talent 2",
@@ -1648,13 +1400,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 25,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 641,
       "name": "Tiptoe Quickness",
@@ -1673,13 +1420,8 @@
       },
       "secondCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 30,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       }
      },
      "tab": "Special Talent 3",
@@ -1704,13 +1446,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "addRising",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 2,
-       "x2": 0.2,
-       "round": "",
-       "formula": ""
+       "x2": 0.2
       },
       "id": 642,
       "name": "Ubercharged Health",
@@ -1740,13 +1477,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 25,
-       "x2": 75,
-       "round": "",
-       "formula": ""
+       "x2": 75
       },
       "id": 643,
       "name": "Coins For Charon",
@@ -1776,13 +1508,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 80,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 644,
       "name": "American Tipper",
@@ -1812,13 +1539,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 8,
-       "x2": 70,
-       "round": "",
-       "formula": ""
+       "x2": 70
       },
       "id": 645,
       "name": "Overaccurate Crit",
@@ -1848,13 +1570,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 50,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 646,
       "name": "Ancient Multitool",
@@ -1884,13 +1601,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 15,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 647,
       "name": "Statue Metallurgy",
@@ -1920,13 +1632,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 20,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 649,
       "name": "Filthy Damage",
@@ -1956,13 +1663,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 0.75,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 650,
       "name": "Rando Event Looty",
@@ -1992,13 +1694,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 200,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 651,
       "name": "Spice Spillage",
@@ -2028,13 +1725,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 1,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 1
       },
       "id": 652,
       "name": "Stat Overload",
@@ -2063,13 +1754,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 0.35,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 653,
       "name": "Dummy Thicc Stats",
@@ -2099,13 +1785,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 30,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 654,
       "name": "Monolithialism",
@@ -2135,13 +1816,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 25,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 655,
       "name": "Boss Battle Spillover",
@@ -2171,13 +1847,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 5,
-       "x2": 100,
-       "round": "",
-       "formula": ""
+       "x2": 100
       },
       "id": 656,
       "name": "Dreamer Damage",
@@ -2207,13 +1878,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 70,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 657,
       "name": "Cash Money",
@@ -2243,13 +1909,7 @@
      "detail": {
       "bonusCurve": {
        "kind": "add",
-       "per": 5,
-       "base": 0,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "per": 5
       },
       "id": 658,
       "name": "Quest KAPOW!",
@@ -2306,13 +1966,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 120,
-       "x2": 50,
-       "round": "",
-       "formula": ""
+       "x2": 50
       },
       "id": 225,
       "name": "Castle Convene",
@@ -2330,7 +1985,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 3,
       "castTime": 1,
       "manaCost": 1,
@@ -2354,13 +2008,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 150,
-       "x2": 300,
-       "round": "",
-       "formula": ""
+       "x2": 300
       },
       "id": 226,
       "name": "Royal Armory",
@@ -2378,7 +2027,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 3,
       "castTime": 1,
       "manaCost": 1,
@@ -2403,12 +2051,7 @@
       "bonusCurve": {
        "kind": "add",
        "per": 0.1,
-       "base": 15,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "base": 15
       },
       "id": 227,
       "name": "Guardian Disciple",
@@ -2426,13 +2069,11 @@
       "k": 1.2,
       "d": 1.4,
       "s": 1.2,
-      "inputReq": 0,
       "cooldown": 40,
       "castTime": 1,
       "manaCost": 60,
       "afkRange": 230,
-      "afkType": "line",
-      "afkActivity": 0
+      "afkType": "line"
      },
      "usableInDungeons": false,
      "picture": "Guardian Disciple.png",
@@ -2450,13 +2091,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 60,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 228,
       "name": "Orb Of Verisimilitude",
@@ -2484,13 +2120,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 5,
-       "x2": 150,
-       "round": "",
-       "formula": ""
+       "x2": 150
       },
       "id": 229,
       "name": "Regal Intervention",
@@ -2509,13 +2140,8 @@
       },
       "secondCurve": {
        "kind": "intervalAdd",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 5,
-       "x2": 20,
-       "round": "",
-       "formula": ""
+       "x2": 20
       }
      },
      "picture": "Regal Intervention.png",
@@ -2538,13 +2164,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 6,
-       "x2": 300,
-       "round": "",
-       "formula": ""
+       "x2": 300
       },
       "id": 230,
       "name": "Industrial Politics",
@@ -2572,13 +2193,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 5,
-       "x2": 400,
-       "round": "",
-       "formula": ""
+       "x2": 400
       },
       "id": 231,
       "name": "Warbound Politics",
@@ -2606,13 +2222,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 1.6,
-       "x2": 400,
-       "round": "",
-       "formula": ""
+       "x2": 400
       },
       "id": 232,
       "name": "Aesthetic Politics",
@@ -2640,13 +2251,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 110,
-       "x2": 300,
-       "round": "",
-       "formula": ""
+       "x2": 300
       },
       "id": 234,
       "name": "Lil' Orblets",
@@ -2664,7 +2270,6 @@
       "k": 1,
       "d": 1,
       "s": 1,
-      "inputReq": 0,
       "cooldown": 5,
       "castTime": 0.5,
       "manaCost": 1,
@@ -2688,13 +2293,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 50,
-       "x2": 200,
-       "round": "",
-       "formula": ""
+       "x2": 200
       },
       "id": 235,
       "name": "Amber Hoard",
@@ -2722,13 +2322,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 200,
-       "x2": 250,
-       "round": "",
-       "formula": ""
+       "x2": 250
       },
       "id": 236,
       "name": "Spelunking Specialty",
@@ -2747,13 +2342,8 @@
       },
       "secondCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 15,
-       "x2": 250,
-       "round": "",
-       "formula": ""
+       "x2": 250
       }
      },
      "picture": "Spelunking Specialty.png",
@@ -2776,13 +2366,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 5,
-       "x2": 300,
-       "round": "",
-       "formula": ""
+       "x2": 300
       },
       "id": 237,
       "name": "Pit O' Pages",
@@ -2802,12 +2387,7 @@
       "secondCurve": {
        "kind": "add",
        "per": 2,
-       "base": 30,
-       "every": 0,
-       "x1": 0,
-       "x2": 0,
-       "round": "",
-       "formula": ""
+       "base": 30
       }
      },
      "picture": "Pit O' Pages.png",
@@ -2830,13 +2410,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decayMulti",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 20,
-       "x2": 400,
-       "round": "",
-       "formula": ""
+       "x2": 400
       },
       "id": 238,
       "name": "Grand Vein",
@@ -2864,13 +2439,8 @@
      "detail": {
       "bonusCurve": {
        "kind": "decay",
-       "per": 0,
-       "base": 0,
-       "every": 0,
        "x1": 3,
-       "x2": 500,
-       "round": "",
-       "formula": ""
+       "x2": 500
       },
       "id": 239,
       "name": "Graded Rate",

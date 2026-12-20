@@ -1330,6 +1330,13 @@
     "decidedBy": "game"
   },
   {
+    "key": "item:EquipmentHats151",
+    "namespace": "item",
+    "internalName": "EquipmentHats151",
+    "displayName": "Brimstone Fullhelm",
+    "decidedBy": "game"
+  },
+  {
     "key": "item:EquipmentHats84",
     "namespace": "item",
     "internalName": "EquipmentHats84",
@@ -12855,35 +12862,35 @@
     "key": "item:DungWeaponPunchF1",
     "namespace": "item",
     "internalName": "DungWeaponPunchF1",
-    "displayName": "Eclectic Ordeal I",
+    "displayName": "Knuckle Sabres I",
     "decidedBy": "game"
   },
   {
     "key": "item:DungWeaponPunchF2",
     "namespace": "item",
     "internalName": "DungWeaponPunchF2",
-    "displayName": "Eclectic Ordeal II",
+    "displayName": "Knuckle Sabres II",
     "decidedBy": "game"
   },
   {
     "key": "item:DungWeaponPunchF3",
     "namespace": "item",
     "internalName": "DungWeaponPunchF3",
-    "displayName": "Eclectic Ordeal III",
+    "displayName": "Knuckle Sabres III",
     "decidedBy": "game"
   },
   {
     "key": "item:DungWeaponPunchF4",
     "namespace": "item",
     "internalName": "DungWeaponPunchF4",
-    "displayName": "Eclectic Ordeal IV",
+    "displayName": "Knuckle Sabres IV",
     "decidedBy": "game"
   },
   {
     "key": "item:DungWeaponPunchF5",
     "namespace": "item",
     "internalName": "DungWeaponPunchF5",
-    "displayName": "Eclectic Ordeal V",
+    "displayName": "Knuckle Sabres V",
     "decidedBy": "game"
   },
   {
@@ -14735,6 +14742,13 @@
     "decidedBy": "game"
   },
   {
+    "key": "item:EquipmentNametag46",
+    "namespace": "item",
+    "internalName": "EquipmentNametag46",
+    "displayName": "Wreath Nametag",
+    "decidedBy": "game"
+  },
+  {
     "key": "item:EquipmentNametagReplica0",
     "namespace": "item",
     "internalName": "EquipmentNametagReplica0",
@@ -15054,6 +15068,13 @@
     "namespace": "item",
     "internalName": "EquipmentNametagReplica45",
     "displayName": "Evermine Nametag",
+    "decidedBy": "game"
+  },
+  {
+    "key": "item:EquipmentNametagReplica46",
+    "namespace": "item",
+    "internalName": "EquipmentNametagReplica46",
+    "displayName": "Wreath Nametag",
     "decidedBy": "game"
   },
   {
@@ -15575,6 +15596,13 @@
     "decidedBy": "game"
   },
   {
+    "key": "item:EquipmentHats153",
+    "namespace": "item",
+    "internalName": "EquipmentHats153",
+    "displayName": "Comfy Fur Hat",
+    "decidedBy": "game"
+  },
+  {
     "key": "item:EquipmentHats136",
     "namespace": "item",
     "internalName": "EquipmentHats136",
@@ -15635,6 +15663,27 @@
     "namespace": "item",
     "internalName": "EquipmentHats150",
     "displayName": "Gold Tournament Conehead",
+    "decidedBy": "game"
+  },
+  {
+    "key": "item:EquipmentHats154",
+    "namespace": "item",
+    "internalName": "EquipmentHats154",
+    "displayName": "Bronze Tournament Honker",
+    "decidedBy": "game"
+  },
+  {
+    "key": "item:EquipmentHats155",
+    "namespace": "item",
+    "internalName": "EquipmentHats155",
+    "displayName": "Silver Tournament Honker",
+    "decidedBy": "game"
+  },
+  {
+    "key": "item:EquipmentHats156",
+    "namespace": "item",
+    "internalName": "EquipmentHats156",
+    "displayName": "Gold Tournament Honker",
     "decidedBy": "game"
   },
   {
@@ -17315,6 +17364,13 @@
     "namespace": "monster",
     "internalName": "fallEvent2",
     "displayName": "Halloween Grave",
+    "decidedBy": "game"
+  },
+  {
+    "key": "monster:xmasEvent5",
+    "namespace": "monster",
+    "internalName": "xmasEvent5",
+    "displayName": "Giftmas Snowman Friend",
     "decidedBy": "game"
   },
   {
@@ -23636,6 +23692,20 @@
     "namespace": "item",
     "internalName": "CardsY25",
     "displayName": "Halloween Grave Card",
+    "decidedBy": "card"
+  },
+  {
+    "key": "card:Y26",
+    "namespace": "card",
+    "internalName": "Y26",
+    "displayName": "Giftmas Snowman Friend Card",
+    "decidedBy": "card"
+  },
+  {
+    "key": "item:CardsY26",
+    "namespace": "item",
+    "internalName": "CardsY26",
+    "displayName": "Giftmas Snowman Friend Card",
     "decidedBy": "card"
   }
 ]

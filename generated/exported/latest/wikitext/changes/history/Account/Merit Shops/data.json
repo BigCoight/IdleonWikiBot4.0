@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Account",
  "system": "Merit Shops",
@@ -277,6 +277,602 @@
     }
    ],
    "size": 1740
+  },
+  {
+   "build": "0.2.37",
+   "old": "0.2.36c",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "changed": [
+      {
+       "name": "5:5",
+       "key": "5:5",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|9}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Level text",
+         "before": "Shoes Pants Torso Helmet Spear Bow Wand Gloves Scarf SoldOut",
+         "after": "Shoes Pants Torso Helmet SoldOut"
+        },
+        {
+         "label": "Recipes",
+         "after": "1) EquipmentShoes40 · 2) EquipmentPants31 · 3) EquipmentShirts39 · 4) EquipmentHats119",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 2785
+  },
+  {
+   "build": "0.2.26",
+   "old": "0.2.25",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "changed": [
+      {
+       "name": "5:0",
+       "key": "5:0",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 1400
+  },
+  {
+   "build": "0.2.06",
+   "old": "0.2.05a",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "changed": [
+      {
+       "name": "1:3",
+       "key": "1:3",
+       "fields": [
+        {
+         "label": "Description 2",
+         "before": "Darnit' Talent. Probs still stinks...",
+         "after": "Darnit' Talent."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "5:0",
+       "key": "5:0",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Classes that aren't out yet! Exciting!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "{{ItemDisplay|Talent Point Tab 5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "5:1",
+       "key": "5:1",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "faster. This boosts AFK kills per hour!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSz1"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "5:2",
+       "key": "5:2",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "first 3 purchases give +1 Land Plot."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSz2"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "5:3",
+       "key": "5:3",
+       "fields": [
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSz3"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "5:4",
+       "key": "5:4",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Winner's Bonuses from Summoning"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSz4"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "5:5",
+       "key": "5:5",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Descline2"
+        },
+        {
+         "label": "Requires task",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Required task",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Required task count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level text",
+         "after": "Shoes Pants Torso Helmet Spear Bow Wand Gloves Scarf SoldOut"
+        },
+        {
+         "label": "Reward",
+         "after": "{{ItemDisplay|Master Recipe}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 13435
+  },
+  {
+   "build": "0.1.86",
+   "old": "0.1.85a",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "changed": [
+      {
+       "name": "4:5",
+       "key": "4:5",
+       "fields": [
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Level text",
+         "before": "Shoes Pants Torso Helmet SoldOut",
+         "after": "Shoes Pants Torso Helmet Spear Bow Wand Gloves Scarf SoldOut"
+        },
+        {
+         "label": "Recipes",
+         "after": "1) EquipmentShoes36 · 2) EquipmentPants27 · 3) EquipmentShirts36 · 4) EquipmentHats83 · 5) EquipmentSword7 · 6) EquipmentBows12 · 7) EquipmentWands11 · 8) EquipmentPunching9 · 9) EquipmentPendant30",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 3365
+  },
+  {
+   "build": "0.1.79",
+   "old": "0.1.78c",
+   "tables": [
+    {
+     "name": "Task Shop Upgrade",
+     "new": [
+      {
+       "name": "3:6",
+       "key": "3:6",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Behind' per day. Bubble blowin' baby!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSbd6"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "4:0",
+       "key": "4:0",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "max out those Elite Class talents!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "{{ItemDisplay|Talent Point Tab 4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "4:1",
+       "key": "4:1",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "faster. This boosts AFK kills per hour!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSe1"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "4:2",
+       "key": "4:2",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "chest storage ain't bad, eh?"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSe2"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "4:3",
+       "key": "4:3",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Talent. Get those 10k stats!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSe4"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "4:4",
+       "key": "4:4",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Gaming skills. Experience POINTS!!!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSe3"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "4:5",
+       "key": "4:5",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "Descline2"
+        },
+        {
+         "label": "Requires task",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Required task",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Required task count",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level text",
+         "after": "Shoes Pants Torso Helmet SoldOut"
+        },
+        {
+         "label": "Reward",
+         "after": "{{ItemDisplay|Adept Recipe}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "4:6",
+       "key": "4:6",
+       "fields": [
+        {
+         "label": "Description 2",
+         "after": "so you can upgrade Atoms more!!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Reward",
+         "after": "TaskSe5"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Shop",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Task Shop Upgrade",
+     "place": [
+      "Account",
+      "Merit Shops"
+     ],
+     "repository": "TaskShopUpgradeRepo"
+    }
+   ],
+   "size": 16450
   }
  ]
 }

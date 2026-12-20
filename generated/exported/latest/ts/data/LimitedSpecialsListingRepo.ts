@@ -10,7 +10,7 @@ export const initLimitedSpecialsListingRepo = () => {
     return [    
         new LimitedSpecialsListingBase(0, <LimitedSpecialsListingModel>{
             "first": "1.24",
-            "last": "1.26",
+            "last": "1.27",
             "started": "2026-10-21",
             "ended": undefined,
             "current": true,
@@ -31,7 +31,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(1, <LimitedSpecialsListingModel>{
             "first": "1.24",
-            "last": "1.26",
+            "last": "1.27",
             "started": "2026-10-21",
             "ended": undefined,
             "current": true,
@@ -52,7 +52,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(2, <LimitedSpecialsListingModel>{
             "first": "1.24",
-            "last": "1.26",
+            "last": "1.27",
             "started": "2026-10-21",
             "ended": undefined,
             "current": true,
@@ -73,7 +73,7 @@ export const initLimitedSpecialsListingRepo = () => {
         }),
         new LimitedSpecialsListingBase(3, <LimitedSpecialsListingModel>{
             "first": "1.24",
-            "last": "1.26",
+            "last": "1.27",
             "started": "2026-10-21",
             "ended": undefined,
             "current": true,

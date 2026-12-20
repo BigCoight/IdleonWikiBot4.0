@@ -43,13 +43,13 @@ if save.KillsLeft2Advance[100][0] <= 0 then 1 else 0
 ```python
 if Stuff2("GoldCapeVinesOwned", 0, 0) > t or t == 999
     then 1 + (
-        len(save.Spelunk[54])
+        len(save.Spelunk[54 = Capes on the Cape Vine])
         + Companions(105 = Catherine)
     ) / 100 else 0.25
     * (
         1
         + (
-            len(save.Spelunk[54])
+            len(save.Spelunk[54 = Capes on the Cape Vine])
             + Companions(105 = Catherine)
         ) / 100
     )
@@ -88,7 +88,7 @@ if save.KillsLeft2Advance[250][0] <= 0 then 1 else 0
 
 ```python
 1 + (
-    len(save.Spelunk[46])
+    len(save.Spelunk[46 = Hats on the Hat Rack])
     + Companions(31 = Wild Boar)
     + 10 * Summoning("EventShopOwned", 30, 0)
     + Minehead("BonusQTY", 21, 0)
@@ -113,10 +113,10 @@ if i:
     n = cache.DNSM
     s = new StringMap()
     n.CapeVineBonTOT = s
-    for temp in range(len(save.Spelunk[54])):
+    for temp in range(len(save.Spelunk[54 = Capes on the Cape Vine])):
         cache.DNSM.GalleryDN1 = temp
         n = cache.DNSM
-        s = save.Spelunk[54][temp]
+        s = save.Spelunk[54 = Capes on the Cape Vine][temp]
         n.GalleryDT2 = s
         for index in range(2):
             s = save.ItemDefinitionsGET
@@ -173,12 +173,14 @@ if i:
     n = cache.DNSM
     s = new StringMap()
     n.GalleryNametagBonTOT = s
-    for temp in range(len(save.Spelunk[17])):
-        if save.Spelunk[17][temp] >= 1:
+    for temp in range(len(save.Spelunk[17 = Nametag copies owned])):
+        if save.Spelunk[17 = Nametag copies owned][temp] >= 1:
             cache.DNSM.GalleryDN1 = temp
             cache.DNSM.GalleryDT = "1,1.6,2,2.3,2.5"
+            if Summoning("EventShopOwned", 72, 0) == 1:
+                cache.DNSM.GalleryDT = "1,1.6,2,2.3,3"
             n = cache.DNSM
-            n.GalleryDN2 = str(cache.DNSM.GalleryDT).split(",")[floor(min(4, round(save.Spelunk[17][temp]
+            n.GalleryDN2 = str(cache.DNSM.GalleryDT).split(",")[floor(min(4, round(save.Spelunk[17 = Nametag copies owned][temp]
               - 1)))]
             s = cache.DNSM
             n = cache.DNSM.GalleryDN2
@@ -217,7 +219,7 @@ if i:
 return 1
 ```
 
-**Uses:** `Gallery`, `split`  
+**Uses:** `Gallery`, `Summoning`, `split`  
 **Reads:** `DNSM`, `ItemDefinitionsGET`, `Spelunk`  
 
 ### InitializePremHatBonuses
@@ -234,9 +236,9 @@ if i:
     n = cache.DNSM
     s = new StringMap()
     n.PremHatBonTOT = s
-    for temp in range(len(save.Spelunk[46])):
+    for temp in range(len(save.Spelunk[46 = Hats on the Hat Rack])):
         n = cache.DNSM
-        s = save.Spelunk[46][temp]
+        s = save.Spelunk[46 = Hats on the Hat Rack][temp]
         n.GalleryDT2 = s
         for index in range(2):
             s = save.ItemDefinitionsGET

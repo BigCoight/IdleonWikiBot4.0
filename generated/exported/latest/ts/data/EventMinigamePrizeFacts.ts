@@ -10,7 +10,7 @@ export const initEventMinigamePrizeFacts = () => {
         new EventMinigamePrizeBase(0, <EventMinigamePrizeModel>{
             "index": 0,
             "minigame": 0,
-            "live": true,
+            "live": false,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 0,
@@ -31,13 +31,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "1.510%",
-            "chance": 0.0151
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(1, <EventMinigamePrizeModel>{
             "index": 1,
             "minigame": 0,
-            "live": true,
+            "live": false,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 1,
@@ -58,13 +58,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "2.706%",
-            "chance": 0.02706
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(2, <EventMinigamePrizeModel>{
             "index": 2,
             "minigame": 0,
-            "live": true,
+            "live": false,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 2,
@@ -85,13 +85,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "8.002%",
-            "chance": 0.08002000000000001
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(3, <EventMinigamePrizeModel>{
             "index": 3,
             "minigame": 0,
-            "live": true,
+            "live": false,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 3,
@@ -112,13 +112,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "13.004%",
-            "chance": 0.13004
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(4, <EventMinigamePrizeModel>{
             "index": 4,
             "minigame": 0,
-            "live": true,
+            "live": false,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 4,
@@ -135,13 +135,13 @@ export const initEventMinigamePrizeFacts = () => {
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "24.000%",
-            "chance": 0.24
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(5, <EventMinigamePrizeModel>{
             "index": 5,
             "minigame": 0,
-            "live": true,
+            "live": false,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 5,
@@ -153,17 +153,17 @@ export const initEventMinigamePrizeFacts = () => {
             "items": [],
             "ribbons": [],
             "computed": [],
-            "chanceShown": "50.778%",
-            "chance": 0.50778
+            "chanceShown": undefined,
+            "chance": undefined
         }),
         new EventMinigamePrizeBase(6, <EventMinigamePrizeModel>{
             "index": 6,
             "minigame": 1,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 0,
-            "test": "5555<=Math.ceil(i._DN3*i._DN4)",
+            "test": "0==i._GenINFO[249]",
             "row": 0,
             "accountSlots": {
                 "310": 10,
@@ -171,124 +171,112 @@ export const initEventMinigamePrizeFacts = () => {
             },
             "items": [
                 {
-                    "item": "EquipmentNametag36",
+                    "item": "EquipmentNametag46",
                     "quantity": 1
                 }
             ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "2.100%",
+            "chance": 0.021
         }),
         new EventMinigamePrizeBase(7, <EventMinigamePrizeModel>{
             "index": 7,
             "minigame": 1,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 1,
-            "test": "3500<=Math.ceil(i._DN3*i._DN4)",
+            "test": "1==i._GenINFO[249]",
             "row": 1,
             "accountSlots": {
                 "310": 7,
                 "324": 3
             },
-            "items": [
-                {
-                    "item": "EquipmentNametag35",
-                    "quantity": 1
-                }
-            ],
+            "items": [],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "3.050%",
+            "chance": 0.0305
         }),
         new EventMinigamePrizeBase(8, <EventMinigamePrizeModel>{
             "index": 8,
             "minigame": 1,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 2,
-            "test": "2e3<=Math.ceil(i._DN3*i._DN4)",
+            "test": "2==i._GenINFO[249]",
             "row": 2,
             "accountSlots": {
                 "310": 4,
                 "324": 2
             },
-            "items": [
-                {
-                    "item": "EquipmentNametag18",
-                    "quantity": 1
-                }
-            ],
+            "items": [],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "5.850%",
+            "chance": 0.058499999999999996
         }),
         new EventMinigamePrizeBase(9, <EventMinigamePrizeModel>{
             "index": 9,
             "minigame": 1,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 3,
-            "test": "1250<=Math.ceil(i._DN3*i._DN4)",
+            "test": "3==i._GenINFO[249]",
             "row": 3,
             "accountSlots": {
                 "310": 3,
                 "324": 1
             },
-            "items": [
-                {
-                    "item": "EquipmentNametag10",
-                    "quantity": 1
-                }
-            ],
+            "items": [],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "16.300%",
+            "chance": 0.163
         }),
         new EventMinigamePrizeBase(10, <EventMinigamePrizeModel>{
             "index": 10,
             "minigame": 1,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 4,
-            "test": "750<=Math.ceil(i._DN3*i._DN4)",
+            "test": "4==i._GenINFO[249]",
             "row": 4,
             "accountSlots": {
-                "310": 2,
-                "75": 4000
+                "310": 2
             },
-            "items": [],
+            "items": [
+                {
+                    "item": "Gfoodcoupon",
+                    "quantity": 200
+                }
+            ],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "33.000%",
+            "chance": 0.33
         }),
         new EventMinigamePrizeBase(11, <EventMinigamePrizeModel>{
             "index": 11,
             "minigame": 1,
-            "live": false,
+            "live": true,
             "method": "_event_Events",
             "trigger": undefined,
             "tier": 5,
             "test": undefined,
             "row": 5,
             "accountSlots": {
-                "310": 1,
-                "75": 2000
+                "310": 1
             },
             "items": [],
             "ribbons": [],
             "computed": [],
-            "chanceShown": undefined,
-            "chance": undefined
+            "chanceShown": "39.700%",
+            "chance": 0.397
         }),
         new EventMinigamePrizeBase(12, <EventMinigamePrizeModel>{
             "index": 12,
@@ -297,7 +285,7 @@ export const initEventMinigamePrizeFacts = () => {
             "method": "_event_7",
             "trigger": undefined,
             "tier": 0,
-            "test": "5==n",
+            "test": "5==i",
             "row": 0,
             "accountSlots": {
                 "310": 10,
@@ -321,7 +309,7 @@ export const initEventMinigamePrizeFacts = () => {
             "method": "_event_7",
             "trigger": undefined,
             "tier": 1,
-            "test": "4==n",
+            "test": "4==i",
             "row": 1,
             "accountSlots": {
                 "310": 7,
@@ -345,7 +333,7 @@ export const initEventMinigamePrizeFacts = () => {
             "method": "_event_7",
             "trigger": undefined,
             "tier": 2,
-            "test": "3==n",
+            "test": "3==i",
             "row": 2,
             "accountSlots": {
                 "310": 4
@@ -368,7 +356,7 @@ export const initEventMinigamePrizeFacts = () => {
             "method": "_event_7",
             "trigger": undefined,
             "tier": 3,
-            "test": "0==n",
+            "test": "0==i",
             "row": 3,
             "accountSlots": {
                 "310": 3,
@@ -387,7 +375,7 @@ export const initEventMinigamePrizeFacts = () => {
             "method": "_event_7",
             "trigger": undefined,
             "tier": 4,
-            "test": "2==n",
+            "test": "2==i",
             "row": 4,
             "accountSlots": {
                 "310": 2

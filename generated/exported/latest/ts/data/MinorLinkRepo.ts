@@ -20,7 +20,7 @@ export const initMinorLinkRepo = () => {
                     "character": 0
                 }
             },
-            "shown": "1 + (1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
+            "shown": "(1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
             "upgrade": new GameText("Divinity_Skill_Lv_boosts_Minor_Link_Bonuses_a_bit_more!_@_(Your_Divinity_LV_of_$_boosts_Minor_Link_Bonuses_by_^x)")
         })    
 ]

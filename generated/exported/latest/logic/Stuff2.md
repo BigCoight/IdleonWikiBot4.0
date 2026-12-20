@@ -54,28 +54,28 @@
 
 ### AFK_Hardmode
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t > 1 then 1 + pow(t - 1, 0.2) else 1
+if i > 1 then 1 + pow(i - 1, 0.2) else 1
 ```
 
 ### AFK_Hardmode_Reversal
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-1 + pow(t - 1, 5)
+1 + pow(i - 1, 5)
 ```
 
 ### AllDepthTOT
 
 ```python
 cache.DNSM.Stf2_DN = 0
-for r in range(len(save.Spelunk[47])):
-    cache.DNSM.Stf2_DN += save.Spelunk[47][r]
-for r in range(len(save.Spelunk[1])):
-    cache.DNSM.Stf2_DN += save.Spelunk[1][r]
+for temp in range(len(save.Spelunk[47])):
+    cache.DNSM.Stf2_DN += save.Spelunk[47][temp]
+for temp in range(len(save.Spelunk[1])):
+    cache.DNSM.Stf2_DN += save.Spelunk[1][temp]
 return round(cache.DNSM.Stf2_DN)
 ```
 
@@ -83,11 +83,11 @@ return round(cache.DNSM.Stf2_DN)
 
 ### CardsCollected
 
-**Inputs:** `t` (read, then reused as a counter)
+**Inputs:** `i` (read, then reused as a counter)
 
 ```python
 e = cache.DNSM
-if cache.DNSM.UnqCardzCol is not set or t == -1:
+if cache.DNSM.UnqCardzCol is not set or i == -1:
     cache.DNSM.UnqCardzCol = 0
     for index in range(len(CustomLists.CardStuff)):
         cache.DNSM.Stf2_DN1 = index
@@ -135,10 +135,10 @@ round(
 
 ### Celestial_TargetName
 
-**Inputs:** `t` (read, then reused as a counter)
+**Inputs:** `i` (read, then reused as a counter)
 
 ```python
-if cache.DNSM.CelSkl_T is not set or t == 1:
+if cache.DNSM.CelSkl_T is not set or i == 1:
     cache.DNSM.Stf2_DN = 0
     cache.DNSM.Stf2_DN2 = 0
     cache.DNSM.CelSkl_T = "Nah"
@@ -155,14 +155,14 @@ return 1
 
 ### CelestialSkullBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0:
+if i == 0:
     return max(1, 1 + 5 * save.OptionsListAccount[670] / 100)
-elif t == 1:
+elif i == 1:
     return max(1, 1 + (save.OptionsListAccount[670] - 19) / 100)
-elif t == 2:
+elif i == 2:
     return max(1, 1 + 3 * (save.OptionsListAccount[670] - 39) / 100)
 else:
     return 1
@@ -180,10 +180,10 @@ else:
 
 ### GemRewardfromPetMart
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-FirebaseStorage.makeRandom(round(t))
+FirebaseStorage.makeRandom(round(i))
 cache.DNSM.Stf2_DN = FirebaseStorage.getRandom()
 cache.DNSM.Stf2_DN = min(
     500,
@@ -209,10 +209,11 @@ round(
     1
     + save.OptionsListAccount[669]
     + 3 * Thingies("Have_ban_o", 0, 0)
+    + Summoning("EventShopOwned", 69, 0)
 )
 ```
 
-**Uses:** `Thingies`  
+**Uses:** `Summoning`, `Thingies`  
 **Reads:** `OptionsListAccount`  
 
 ### ManicDepthTOT
@@ -246,6 +247,7 @@ if "" != save.OptionsListAccount[606]
 round(
     min(1, save.OptionsListAccount[605])
     + min(1, save.OptionsListAccount[615])
+    + min(1, save.OptionsListAccount[674])
 )
 ```
 
@@ -253,12 +255,12 @@ round(
 
 ### PetTournyPOW
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `n`
 
 ```python
-if i == 1
-    then CustomLists.CompanionDB[floor(t)][9]
-    else CustomLists.CompanionDB[floor(t)][7]
+if n == 1
+    then CustomLists.CompanionDB[floor(i)][9]
+    else CustomLists.CompanionDB[floor(i)][7]
 ```
 
 **Reads:** `CustomLists`  
@@ -267,12 +269,12 @@ if i == 1
 
 ```python
 cache.DNSM.Stf2_DN = 0
-n = keys(save.KRbest)
-s = len(n)
-r = 0
-while r < s:
-    if "SummzTrz" not in str((t = n[r++])):
-        cache.DNSM.Stf2_DN += save.KRbest[str(t)]
+s = keys(save.KRbest)
+r = len(s)
+temp = 0
+while temp < r:
+    if "SummzTrz" not in str((i = s[temp++])):
+        cache.DNSM.Stf2_DN += save.KRbest[str(i)]
 return round(cache.DNSM.Stf2_DN)
 ```
 
@@ -290,33 +292,33 @@ round(Summoning("EventShopOwned", 48, 0))
 
 ### ResFund_BonTOT
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `n`
 
 ```python
-if cache.DNSM.ResFund_TOT is not set or t == -1:
+if cache.DNSM.ResFund_TOT is not set or i == -1:
     cache.DNSM.ResFund_TOT = []
-    temp = []
-    cache.DNSM.ResFund_TOTcomp = temp
+    o = []
+    cache.DNSM.ResFund_TOTcomp = o
     cache.DNSM.ResFund_TOTcomp.push(0)
     cache.DNSM.ResFund_TOTcomp.push(0)
     cache.DNSM.ResFund_TOTcomp.push(0)
     cache.DNSM.ResFund_TOTcomp.push(0)
     cache.DNSM.ResFund_TOTcomp.push(0)
-    for r in range(5):
+    for temp in range(5):
         cache.DNSM.ResFund_TOT.push([])
-        cache.DNSM.ResFnd_DN = r
-        s = 0
-        while s < len(CustomLists.ResourceFundInfo[floor(cache.DNSM.ResFnd_DN)]):
-            s += 1
+        cache.DNSM.ResFnd_DN = temp
+        r = 0
+        while r < len(CustomLists.ResourceFundInfo[floor(cache.DNSM.ResFnd_DN)]):
+            r += 1
             cache.DNSM.ResFund_TOT[floor(cache.DNSM.ResFnd_DN)].push(0)
-    for r in range(5):
-        cache.DNSM.ResFnd_DN = r
+    for temp in range(5):
+        cache.DNSM.ResFnd_DN = temp
         for index in range(len(save.ResFund[floor(cache.DNSM.ResFnd_DN)])):
             if save.ResFund[floor(cache.DNSM.ResFnd_DN)][index] == 1:
                 cache.DNSM.ResFund_TOT[floor(cache.DNSM.ResFnd_DN)][floor(CustomLists.ResourceFund[floor(cache.DNSM.ResFnd_DN)][index][3])] += Stuff2("ResFund_Bonuses", cache.DNSM.ResFnd_DN, index)
                 cache.DNSM.ResFund_TOTcomp[floor(cache.DNSM.ResFnd_DN)] = round(cache.DNSM.ResFund_TOTcomp[floor(cache.DNSM.ResFnd_DN)]
                   + 1)
-return if t == -1 then 0 else cache.DNSM.ResFund_TOT[floor(t)][floor(i)]
+return if i == -1 then 0 else cache.DNSM.ResFund_TOT[floor(i)][floor(n)]
 ```
 
 **Uses:** `Stuff2`, `push`  
@@ -326,10 +328,10 @@ return if t == -1 then 0 else cache.DNSM.ResFund_TOT[floor(t)][floor(i)]
 
 ### ResFund_Bonuses
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `n`
 
 ```python
-CustomLists.ResourceFund[floor(t)][floor(i)][4]
+CustomLists.ResourceFund[floor(i)][floor(n)][4]
 ```
 
 **Reads:** `CustomLists`  

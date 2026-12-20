@@ -54,7 +54,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TestObj1", <RecipeModel>{
             "internalName": "TestObj1",
@@ -86,7 +87,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows1", <RecipeModel>{
             "internalName": "EquipmentBows1",
@@ -118,7 +120,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands1", <RecipeModel>{
             "internalName": "EquipmentWands1",
@@ -150,7 +153,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats1", <RecipeModel>{
             "internalName": "EquipmentHats1",
@@ -182,7 +186,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts1", <RecipeModel>{
             "internalName": "EquipmentShirts1",
@@ -214,7 +219,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants1", <RecipeModel>{
             "internalName": "EquipmentPants1",
@@ -246,7 +252,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes9", <RecipeModel>{
             "internalName": "EquipmentShoes9",
@@ -293,7 +300,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools2", <RecipeModel>{
             "internalName": "EquipmentTools2",
@@ -325,7 +333,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag1", <RecipeModel>{
             "internalName": "MaxCapBag1",
@@ -357,7 +366,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet3", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet3",
@@ -389,7 +399,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag7", <RecipeModel>{
             "internalName": "MaxCapBag7",
@@ -421,7 +432,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats15", <RecipeModel>{
             "internalName": "EquipmentHats15",
@@ -453,7 +465,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching2", <RecipeModel>{
             "internalName": "EquipmentPunching2",
@@ -500,7 +513,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag8", <RecipeModel>{
             "internalName": "MaxCapBag8",
@@ -562,7 +576,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM2", <RecipeModel>{
             "internalName": "MaxCapBagM2",
@@ -609,7 +624,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats17", <RecipeModel>{
             "internalName": "EquipmentHats17",
@@ -656,7 +672,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts11", <RecipeModel>{
             "internalName": "EquipmentShirts11",
@@ -703,7 +720,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants2", <RecipeModel>{
             "internalName": "EquipmentPants2",
@@ -750,7 +768,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes1", <RecipeModel>{
             "internalName": "EquipmentShoes1",
@@ -782,7 +801,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats20", <RecipeModel>{
             "internalName": "EquipmentHats20",
@@ -854,7 +874,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats3", <RecipeModel>{
             "internalName": "EquipmentHats3",
@@ -931,7 +952,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats16", <RecipeModel>{
             "internalName": "EquipmentHats16",
@@ -1008,7 +1030,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats21", <RecipeModel>{
             "internalName": "EquipmentHats21",
@@ -1070,7 +1093,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TestObj7", <RecipeModel>{
             "internalName": "TestObj7",
@@ -1117,7 +1141,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows3", <RecipeModel>{
             "internalName": "EquipmentBows3",
@@ -1164,7 +1189,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands2", <RecipeModel>{
             "internalName": "EquipmentWands2",
@@ -1211,7 +1237,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings2", <RecipeModel>{
             "internalName": "EquipmentRings2",
@@ -1243,7 +1270,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools3", <RecipeModel>{
             "internalName": "EquipmentTools3",
@@ -1275,7 +1303,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag2", <RecipeModel>{
             "internalName": "MaxCapBag2",
@@ -1307,7 +1336,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet1", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet1",
@@ -1339,7 +1369,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag9", <RecipeModel>{
             "internalName": "MaxCapBag9",
@@ -1371,7 +1402,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats18", <RecipeModel>{
             "internalName": "EquipmentHats18",
@@ -1418,7 +1450,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts12", <RecipeModel>{
             "internalName": "EquipmentShirts12",
@@ -1465,7 +1498,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants3", <RecipeModel>{
             "internalName": "EquipmentPants3",
@@ -1512,7 +1546,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSmithingTabs2", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs2",
@@ -1589,7 +1624,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts2", <RecipeModel>{
             "internalName": "EquipmentShirts2",
@@ -1656,7 +1692,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant10", <RecipeModel>{
             "internalName": "EquipmentPendant10",
@@ -1738,7 +1775,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes15", <RecipeModel>{
             "internalName": "EquipmentShoes15",
@@ -1805,7 +1843,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings3", <RecipeModel>{
             "internalName": "EquipmentRings3",
@@ -1837,7 +1876,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats8", <RecipeModel>{
             "internalName": "EquipmentHats8",
@@ -1899,7 +1939,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodMining1", <RecipeModel>{
             "internalName": "FoodMining1",
@@ -1946,7 +1987,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodChoppin1", <RecipeModel>{
             "internalName": "FoodChoppin1",
@@ -1993,7 +2035,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes7", <RecipeModel>{
             "internalName": "EquipmentShoes7",
@@ -2060,7 +2103,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts10", <RecipeModel>{
             "internalName": "EquipmentShirts10",
@@ -2107,7 +2151,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts20", <RecipeModel>{
             "internalName": "EquipmentShirts20",
@@ -2194,7 +2239,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("OilBarrel5", <RecipeModel>{
             "internalName": "OilBarrel5",
@@ -2241,7 +2287,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings14", <RecipeModel>{
             "internalName": "EquipmentRings14",
@@ -2313,7 +2360,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants15", <RecipeModel>{
             "internalName": "EquipmentPants15",
@@ -2380,7 +2428,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants18", <RecipeModel>{
             "internalName": "EquipmentPants18",
@@ -2432,7 +2481,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Peanut", <RecipeModel>{
             "internalName": "Peanut",
@@ -2494,7 +2544,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("PeanutG", <RecipeModel>{
             "internalName": "PeanutG",
@@ -2566,7 +2617,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("InvBag102", <RecipeModel>{
             "internalName": "InvBag102",
@@ -2628,7 +2680,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts25", <RecipeModel>{
             "internalName": "EquipmentShirts25",
@@ -2695,7 +2748,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts24", <RecipeModel>{
             "internalName": "EquipmentShirts24",
@@ -2757,7 +2811,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts3", <RecipeModel>{
             "internalName": "EquipmentShirts3",
@@ -2909,7 +2964,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeG1", <RecipeModel>{
             "internalName": "BadgeG1",
@@ -3076,7 +3132,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeG2", <RecipeModel>{
             "internalName": "BadgeG2",
@@ -3163,7 +3220,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeG3", <RecipeModel>{
             "internalName": "BadgeG3",
@@ -3280,7 +3338,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats67", <RecipeModel>{
             "internalName": "EquipmentHats67",
@@ -3327,7 +3386,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken1", <RecipeModel>{
             "internalName": "NPCtoken1",
@@ -3404,7 +3464,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken2", <RecipeModel>{
             "internalName": "NPCtoken2",
@@ -3481,7 +3542,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken3", <RecipeModel>{
             "internalName": "NPCtoken3",
@@ -3558,7 +3620,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings26", <RecipeModel>{
             "internalName": "EquipmentRings26",
@@ -3605,7 +3668,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats22", <RecipeModel>{
             "internalName": "EquipmentHats22",
@@ -3667,7 +3731,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts18", <RecipeModel>{
             "internalName": "EquipmentShirts18",
@@ -3729,7 +3794,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants17", <RecipeModel>{
             "internalName": "EquipmentPants17",
@@ -3791,7 +3857,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes20", <RecipeModel>{
             "internalName": "EquipmentShoes20",
@@ -3883,7 +3950,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants22", <RecipeModel>{
             "internalName": "EquipmentPants22",
@@ -3960,7 +4028,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants23", <RecipeModel>{
             "internalName": "EquipmentPants23",
@@ -4027,7 +4096,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant34", <RecipeModel>{
             "internalName": "EquipmentPendant34",
@@ -4074,7 +4144,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant17", <RecipeModel>{
             "internalName": "EquipmentPendant17",
@@ -4136,7 +4207,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod2", <RecipeModel>{
             "internalName": "FishingRod2",
@@ -4183,7 +4255,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi1", <RecipeModel>{
             "internalName": "MaxCapBagFi1",
@@ -4215,7 +4288,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet2", <RecipeModel>{
             "internalName": "CatchingNet2",
@@ -4262,7 +4336,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB1", <RecipeModel>{
             "internalName": "MaxCapBagB1",
@@ -4294,7 +4369,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod3", <RecipeModel>{
             "internalName": "FishingRod3",
@@ -4356,7 +4432,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi2", <RecipeModel>{
             "internalName": "MaxCapBagFi2",
@@ -4403,7 +4480,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet3", <RecipeModel>{
             "internalName": "CatchingNet3",
@@ -4465,7 +4543,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB2", <RecipeModel>{
             "internalName": "MaxCapBagB2",
@@ -4512,7 +4591,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet2", <RecipeModel>{
             "internalName": "TrapBoxSet2",
@@ -4559,7 +4639,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr1", <RecipeModel>{
             "internalName": "MaxCapBagTr1",
@@ -4606,7 +4687,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull2", <RecipeModel>{
             "internalName": "WorshipSkull2",
@@ -4653,7 +4735,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS1", <RecipeModel>{
             "internalName": "MaxCapBagS1",
@@ -4700,7 +4783,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats28", <RecipeModel>{
             "internalName": "EquipmentHats28",
@@ -4777,7 +4861,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts13", <RecipeModel>{
             "internalName": "EquipmentShirts13",
@@ -4854,7 +4939,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants4", <RecipeModel>{
             "internalName": "EquipmentPants4",
@@ -4931,7 +5017,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes3", <RecipeModel>{
             "internalName": "EquipmentShoes3",
@@ -5023,7 +5110,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching3", <RecipeModel>{
             "internalName": "EquipmentPunching3",
@@ -5100,7 +5188,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TestObj3", <RecipeModel>{
             "internalName": "TestObj3",
@@ -5177,7 +5266,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows5", <RecipeModel>{
             "internalName": "EquipmentBows5",
@@ -5254,7 +5344,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands5", <RecipeModel>{
             "internalName": "EquipmentWands5",
@@ -5331,7 +5422,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools5", <RecipeModel>{
             "internalName": "EquipmentTools5",
@@ -5398,7 +5490,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag3", <RecipeModel>{
             "internalName": "MaxCapBag3",
@@ -5430,7 +5523,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet2", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet2",
@@ -5497,7 +5591,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT3", <RecipeModel>{
             "internalName": "MaxCapBagT3",
@@ -5529,7 +5624,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod4", <RecipeModel>{
             "internalName": "FishingRod4",
@@ -5611,7 +5707,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi3", <RecipeModel>{
             "internalName": "MaxCapBagFi3",
@@ -5643,7 +5740,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet4", <RecipeModel>{
             "internalName": "CatchingNet4",
@@ -5725,7 +5823,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB3", <RecipeModel>{
             "internalName": "MaxCapBagB3",
@@ -5757,7 +5856,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings11", <RecipeModel>{
             "internalName": "EquipmentRings11",
@@ -5819,7 +5919,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant16", <RecipeModel>{
             "internalName": "EquipmentPendant16",
@@ -5921,7 +6022,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF3", <RecipeModel>{
             "internalName": "MaxCapBagF3",
@@ -6013,7 +6115,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM4", <RecipeModel>{
             "internalName": "MaxCapBagM4",
@@ -6060,7 +6163,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats19", <RecipeModel>{
             "internalName": "EquipmentHats19",
@@ -6137,7 +6241,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts14", <RecipeModel>{
             "internalName": "EquipmentShirts14",
@@ -6214,7 +6319,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants5", <RecipeModel>{
             "internalName": "EquipmentPants5",
@@ -6291,7 +6397,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes4", <RecipeModel>{
             "internalName": "EquipmentShoes4",
@@ -6408,7 +6515,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant26", <RecipeModel>{
             "internalName": "EquipmentPendant26",
@@ -6515,7 +6623,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword1", <RecipeModel>{
             "internalName": "EquipmentSword1",
@@ -6617,7 +6726,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows6", <RecipeModel>{
             "internalName": "EquipmentBows6",
@@ -6719,7 +6829,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands6", <RecipeModel>{
             "internalName": "EquipmentWands6",
@@ -6821,7 +6932,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools6", <RecipeModel>{
             "internalName": "EquipmentTools6",
@@ -6913,7 +7025,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag4", <RecipeModel>{
             "internalName": "MaxCapBag4",
@@ -6945,7 +7058,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet4", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet4",
@@ -7037,7 +7151,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT4", <RecipeModel>{
             "internalName": "MaxCapBagT4",
@@ -7069,7 +7184,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod5", <RecipeModel>{
             "internalName": "FishingRod5",
@@ -7176,7 +7292,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi4", <RecipeModel>{
             "internalName": "MaxCapBagFi4",
@@ -7223,7 +7340,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet5", <RecipeModel>{
             "internalName": "CatchingNet5",
@@ -7330,7 +7448,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB4", <RecipeModel>{
             "internalName": "MaxCapBagB4",
@@ -7362,7 +7481,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF4", <RecipeModel>{
             "internalName": "MaxCapBagF4",
@@ -7409,7 +7529,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM5", <RecipeModel>{
             "internalName": "MaxCapBagM5",
@@ -7456,7 +7577,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes14", <RecipeModel>{
             "internalName": "EquipmentShoes14",
@@ -7548,7 +7670,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSmithingTabs3", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs3",
@@ -7625,7 +7748,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Quest13", <RecipeModel>{
             "internalName": "Quest13",
@@ -7687,7 +7811,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Quest35", <RecipeModel>{
             "internalName": "Quest35",
@@ -7749,7 +7874,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Bullet", <RecipeModel>{
             "internalName": "Bullet",
@@ -7796,7 +7922,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BulletB", <RecipeModel>{
             "internalName": "BulletB",
@@ -7858,7 +7985,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats64", <RecipeModel>{
             "internalName": "EquipmentHats64",
@@ -7940,7 +8068,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TestObj13", <RecipeModel>{
             "internalName": "TestObj13",
@@ -8037,7 +8166,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats41", <RecipeModel>{
             "internalName": "EquipmentHats41",
@@ -8139,7 +8269,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats26", <RecipeModel>{
             "internalName": "EquipmentHats26",
@@ -8241,7 +8372,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts40", <RecipeModel>{
             "internalName": "EquipmentShirts40",
@@ -8308,7 +8440,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts5", <RecipeModel>{
             "internalName": "EquipmentShirts5",
@@ -8420,7 +8553,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts23", <RecipeModel>{
             "internalName": "EquipmentShirts23",
@@ -8497,7 +8631,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts22", <RecipeModel>{
             "internalName": "EquipmentShirts22",
@@ -8559,7 +8694,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes16", <RecipeModel>{
             "internalName": "EquipmentShoes16",
@@ -8686,7 +8822,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes18", <RecipeModel>{
             "internalName": "EquipmentShoes18",
@@ -8813,7 +8950,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes19", <RecipeModel>{
             "internalName": "EquipmentShoes19",
@@ -8940,7 +9078,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes17", <RecipeModel>{
             "internalName": "EquipmentShoes17",
@@ -9067,7 +9206,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodFish1", <RecipeModel>{
             "internalName": "FoodFish1",
@@ -9114,7 +9254,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodCatch1", <RecipeModel>{
             "internalName": "FoodCatch1",
@@ -9161,7 +9302,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Quest36", <RecipeModel>{
             "internalName": "Quest36",
@@ -9223,7 +9365,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("InvBag103", <RecipeModel>{
             "internalName": "InvBag103",
@@ -9285,7 +9428,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats52", <RecipeModel>{
             "internalName": "EquipmentHats52",
@@ -9387,7 +9531,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts26", <RecipeModel>{
             "internalName": "EquipmentShirts26",
@@ -9449,7 +9594,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants20", <RecipeModel>{
             "internalName": "EquipmentPants20",
@@ -9511,7 +9657,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes21", <RecipeModel>{
             "internalName": "EquipmentShoes21",
@@ -9653,7 +9800,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings16", <RecipeModel>{
             "internalName": "EquipmentRings16",
@@ -9835,7 +9983,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings27", <RecipeModel>{
             "internalName": "EquipmentRings27",
@@ -9917,7 +10066,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant27", <RecipeModel>{
             "internalName": "EquipmentPendant27",
@@ -9964,7 +10114,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant36", <RecipeModel>{
             "internalName": "EquipmentPendant36",
@@ -10011,7 +10162,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet3", <RecipeModel>{
             "internalName": "TrapBoxSet3",
@@ -10058,7 +10210,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr3", <RecipeModel>{
             "internalName": "MaxCapBagTr3",
@@ -10105,7 +10258,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull3", <RecipeModel>{
             "internalName": "WorshipSkull3",
@@ -10152,7 +10306,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS3", <RecipeModel>{
             "internalName": "MaxCapBagS3",
@@ -10199,7 +10354,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeD1", <RecipeModel>{
             "internalName": "BadgeD1",
@@ -10366,7 +10522,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeD2", <RecipeModel>{
             "internalName": "BadgeD2",
@@ -10428,7 +10585,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeD3", <RecipeModel>{
             "internalName": "BadgeD3",
@@ -10560,7 +10718,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("ResetCompletedS", <RecipeModel>{
             "internalName": "ResetCompletedS",
@@ -10607,7 +10766,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken28", <RecipeModel>{
             "internalName": "NPCtoken28",
@@ -10684,7 +10844,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken29", <RecipeModel>{
             "internalName": "NPCtoken29",
@@ -10761,7 +10922,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken30", <RecipeModel>{
             "internalName": "NPCtoken30",
@@ -10838,7 +11000,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings38", <RecipeModel>{
             "internalName": "EquipmentRings38",
@@ -10915,7 +11078,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats53", <RecipeModel>{
             "internalName": "EquipmentHats53",
@@ -10962,7 +11126,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts15", <RecipeModel>{
             "internalName": "EquipmentShirts15",
@@ -11009,7 +11174,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants6", <RecipeModel>{
             "internalName": "EquipmentPants6",
@@ -11056,7 +11222,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes5", <RecipeModel>{
             "internalName": "EquipmentShoes5",
@@ -11103,7 +11270,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching4", <RecipeModel>{
             "internalName": "EquipmentPunching4",
@@ -11190,7 +11358,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword2", <RecipeModel>{
             "internalName": "EquipmentSword2",
@@ -11317,7 +11486,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows7", <RecipeModel>{
             "internalName": "EquipmentBows7",
@@ -11444,7 +11614,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands3", <RecipeModel>{
             "internalName": "EquipmentWands3",
@@ -11571,7 +11742,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools7", <RecipeModel>{
             "internalName": "EquipmentTools7",
@@ -11688,7 +11860,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBag5", <RecipeModel>{
             "internalName": "MaxCapBag5",
@@ -11720,7 +11893,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet5", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet5",
@@ -11837,7 +12011,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT5", <RecipeModel>{
             "internalName": "MaxCapBagT5",
@@ -11869,7 +12044,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod6", <RecipeModel>{
             "internalName": "FishingRod6",
@@ -12001,7 +12177,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi5", <RecipeModel>{
             "internalName": "MaxCapBagFi5",
@@ -12048,7 +12225,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet6", <RecipeModel>{
             "internalName": "CatchingNet6",
@@ -12180,7 +12358,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB5", <RecipeModel>{
             "internalName": "MaxCapBagB5",
@@ -12212,7 +12391,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet4", <RecipeModel>{
             "internalName": "TrapBoxSet4",
@@ -12284,7 +12464,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr4", <RecipeModel>{
             "internalName": "MaxCapBagTr4",
@@ -12316,7 +12497,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull4", <RecipeModel>{
             "internalName": "WorshipSkull4",
@@ -12388,7 +12570,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS4", <RecipeModel>{
             "internalName": "MaxCapBagS4",
@@ -12420,7 +12603,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings28", <RecipeModel>{
             "internalName": "EquipmentRings28",
@@ -12497,7 +12681,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings29", <RecipeModel>{
             "internalName": "EquipmentRings29",
@@ -12574,7 +12759,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF5", <RecipeModel>{
             "internalName": "MaxCapBagF5",
@@ -12666,7 +12852,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM6", <RecipeModel>{
             "internalName": "MaxCapBagM6",
@@ -12713,7 +12900,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats54", <RecipeModel>{
             "internalName": "EquipmentHats54",
@@ -12805,7 +12993,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts27", <RecipeModel>{
             "internalName": "EquipmentShirts27",
@@ -12897,7 +13086,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants21", <RecipeModel>{
             "internalName": "EquipmentPants21",
@@ -12989,7 +13179,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes22", <RecipeModel>{
             "internalName": "EquipmentShoes22",
@@ -13081,7 +13272,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching5", <RecipeModel>{
             "internalName": "EquipmentPunching5",
@@ -13183,7 +13375,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword3", <RecipeModel>{
             "internalName": "EquipmentSword3",
@@ -13350,7 +13543,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows8", <RecipeModel>{
             "internalName": "EquipmentBows8",
@@ -13517,7 +13711,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands7", <RecipeModel>{
             "internalName": "EquipmentWands7",
@@ -13684,7 +13879,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools11", <RecipeModel>{
             "internalName": "EquipmentTools11",
@@ -13826,7 +14022,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi6", <RecipeModel>{
             "internalName": "MaxCapBagMi6",
@@ -13858,7 +14055,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet7", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet7",
@@ -14000,7 +14198,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT6", <RecipeModel>{
             "internalName": "MaxCapBagT6",
@@ -14032,7 +14231,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod7", <RecipeModel>{
             "internalName": "FishingRod7",
@@ -14204,7 +14404,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi6", <RecipeModel>{
             "internalName": "MaxCapBagFi6",
@@ -14236,7 +14437,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet7", <RecipeModel>{
             "internalName": "CatchingNet7",
@@ -14393,7 +14595,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB6", <RecipeModel>{
             "internalName": "MaxCapBagB6",
@@ -14425,7 +14628,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet5", <RecipeModel>{
             "internalName": "TrapBoxSet5",
@@ -14522,7 +14726,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr5", <RecipeModel>{
             "internalName": "MaxCapBagTr5",
@@ -14554,7 +14759,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull5", <RecipeModel>{
             "internalName": "WorshipSkull5",
@@ -14651,7 +14857,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS5", <RecipeModel>{
             "internalName": "MaxCapBagS5",
@@ -14683,7 +14890,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF6", <RecipeModel>{
             "internalName": "MaxCapBagF6",
@@ -14770,7 +14978,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM7", <RecipeModel>{
             "internalName": "MaxCapBagM7",
@@ -14817,7 +15026,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Trophy20", <RecipeModel>{
             "internalName": "Trophy20",
@@ -14849,7 +15059,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSmithingTabs4", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs4",
@@ -14926,7 +15137,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats61", <RecipeModel>{
             "internalName": "EquipmentHats61",
@@ -15038,7 +15250,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats58", <RecipeModel>{
             "internalName": "EquipmentHats58",
@@ -15135,7 +15348,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats59", <RecipeModel>{
             "internalName": "EquipmentHats59",
@@ -15232,7 +15446,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats60", <RecipeModel>{
             "internalName": "EquipmentHats60",
@@ -15329,7 +15544,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts31", <RecipeModel>{
             "internalName": "EquipmentShirts31",
@@ -15496,7 +15712,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts28", <RecipeModel>{
             "internalName": "EquipmentShirts28",
@@ -15593,7 +15810,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts29", <RecipeModel>{
             "internalName": "EquipmentShirts29",
@@ -15690,7 +15908,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts30", <RecipeModel>{
             "internalName": "EquipmentShirts30",
@@ -15787,7 +16006,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodTrapping1", <RecipeModel>{
             "internalName": "FoodTrapping1",
@@ -15834,7 +16054,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodWorship1", <RecipeModel>{
             "internalName": "FoodWorship1",
@@ -15881,7 +16102,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("InvBag109", <RecipeModel>{
             "internalName": "InvBag109",
@@ -15943,7 +16165,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats66", <RecipeModel>{
             "internalName": "EquipmentHats66",
@@ -16005,7 +16228,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeI1", <RecipeModel>{
             "internalName": "BadgeI1",
@@ -16132,7 +16356,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeI2", <RecipeModel>{
             "internalName": "BadgeI2",
@@ -16194,7 +16419,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("BadgeI3", <RecipeModel>{
             "internalName": "BadgeI3",
@@ -16356,7 +16582,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Quest68", <RecipeModel>{
             "internalName": "Quest68",
@@ -16418,7 +16645,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken39", <RecipeModel>{
             "internalName": "NPCtoken39",
@@ -16480,7 +16708,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken40", <RecipeModel>{
             "internalName": "NPCtoken40",
@@ -16542,7 +16771,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("NPCtoken41", <RecipeModel>{
             "internalName": "NPCtoken41",
@@ -16589,7 +16819,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant25", <RecipeModel>{
             "internalName": "EquipmentPendant25",
@@ -16651,7 +16882,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats68", <RecipeModel>{
             "internalName": "EquipmentHats68",
@@ -16778,7 +17010,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts6", <RecipeModel>{
             "internalName": "EquipmentShirts6",
@@ -16905,7 +17138,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants9", <RecipeModel>{
             "internalName": "EquipmentPants9",
@@ -17032,7 +17266,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes23", <RecipeModel>{
             "internalName": "EquipmentShoes23",
@@ -17159,7 +17394,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats70", <RecipeModel>{
             "internalName": "EquipmentHats70",
@@ -17271,7 +17507,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts32", <RecipeModel>{
             "internalName": "EquipmentShirts32",
@@ -17383,7 +17620,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants24", <RecipeModel>{
             "internalName": "EquipmentPants24",
@@ -17495,7 +17733,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes24", <RecipeModel>{
             "internalName": "EquipmentShoes24",
@@ -17607,7 +17846,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching6", <RecipeModel>{
             "internalName": "EquipmentPunching6",
@@ -17729,7 +17969,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword4", <RecipeModel>{
             "internalName": "EquipmentSword4",
@@ -17916,7 +18157,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows9", <RecipeModel>{
             "internalName": "EquipmentBows9",
@@ -18103,7 +18345,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands8", <RecipeModel>{
             "internalName": "EquipmentWands8",
@@ -18290,7 +18533,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools8", <RecipeModel>{
             "internalName": "EquipmentTools8",
@@ -18457,7 +18701,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi7", <RecipeModel>{
             "internalName": "MaxCapBagMi7",
@@ -18504,7 +18749,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet6", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet6",
@@ -18671,7 +18917,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT7", <RecipeModel>{
             "internalName": "MaxCapBagT7",
@@ -18718,7 +18965,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod8", <RecipeModel>{
             "internalName": "FishingRod8",
@@ -18910,7 +19158,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi7", <RecipeModel>{
             "internalName": "MaxCapBagFi7",
@@ -18957,7 +19206,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet8", <RecipeModel>{
             "internalName": "CatchingNet8",
@@ -19139,7 +19389,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB7", <RecipeModel>{
             "internalName": "MaxCapBagB7",
@@ -19186,7 +19437,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet6", <RecipeModel>{
             "internalName": "TrapBoxSet6",
@@ -19308,7 +19560,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr6", <RecipeModel>{
             "internalName": "MaxCapBagTr6",
@@ -19355,7 +19608,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull6", <RecipeModel>{
             "internalName": "WorshipSkull6",
@@ -19472,7 +19726,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS6", <RecipeModel>{
             "internalName": "MaxCapBagS6",
@@ -19519,7 +19774,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes26", <RecipeModel>{
             "internalName": "EquipmentShoes26",
@@ -19736,7 +19992,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes27", <RecipeModel>{
             "internalName": "EquipmentShoes27",
@@ -19958,7 +20215,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes28", <RecipeModel>{
             "internalName": "EquipmentShoes28",
@@ -20175,7 +20433,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes29", <RecipeModel>{
             "internalName": "EquipmentShoes29",
@@ -20392,7 +20651,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes31", <RecipeModel>{
             "internalName": "EquipmentShoes31",
@@ -20514,7 +20774,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes33", <RecipeModel>{
             "internalName": "EquipmentShoes33",
@@ -20636,7 +20897,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF7", <RecipeModel>{
             "internalName": "MaxCapBagF7",
@@ -20713,7 +20975,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM8", <RecipeModel>{
             "internalName": "MaxCapBagM8",
@@ -20775,7 +21038,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats71", <RecipeModel>{
             "internalName": "EquipmentHats71",
@@ -20927,7 +21191,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts33", <RecipeModel>{
             "internalName": "EquipmentShirts33",
@@ -21079,7 +21344,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants25", <RecipeModel>{
             "internalName": "EquipmentPants25",
@@ -21231,7 +21497,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes25", <RecipeModel>{
             "internalName": "EquipmentShoes25",
@@ -21383,7 +21650,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching7", <RecipeModel>{
             "internalName": "EquipmentPunching7",
@@ -21530,7 +21798,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword5", <RecipeModel>{
             "internalName": "EquipmentSword5",
@@ -21757,7 +22026,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows10", <RecipeModel>{
             "internalName": "EquipmentBows10",
@@ -21984,7 +22254,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands9", <RecipeModel>{
             "internalName": "EquipmentWands9",
@@ -22211,7 +22482,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools12", <RecipeModel>{
             "internalName": "EquipmentTools12",
@@ -22403,7 +22675,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi8", <RecipeModel>{
             "internalName": "MaxCapBagMi8",
@@ -22465,7 +22738,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet8", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet8",
@@ -22657,7 +22931,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT8", <RecipeModel>{
             "internalName": "MaxCapBagT8",
@@ -22719,7 +22994,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod9", <RecipeModel>{
             "internalName": "FishingRod9",
@@ -22936,7 +23212,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi8", <RecipeModel>{
             "internalName": "MaxCapBagFi8",
@@ -22983,7 +23260,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet9", <RecipeModel>{
             "internalName": "CatchingNet9",
@@ -23190,7 +23468,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB8", <RecipeModel>{
             "internalName": "MaxCapBagB8",
@@ -23237,7 +23516,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet7", <RecipeModel>{
             "internalName": "TrapBoxSet7",
@@ -23369,7 +23649,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr7", <RecipeModel>{
             "internalName": "MaxCapBagTr7",
@@ -23416,7 +23697,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull7", <RecipeModel>{
             "internalName": "WorshipSkull7",
@@ -23543,7 +23825,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS7", <RecipeModel>{
             "internalName": "MaxCapBagS7",
@@ -23590,7 +23873,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF8", <RecipeModel>{
             "internalName": "MaxCapBagF8",
@@ -23652,7 +23936,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM9", <RecipeModel>{
             "internalName": "MaxCapBagM9",
@@ -23714,7 +23999,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings30", <RecipeModel>{
             "internalName": "EquipmentRings30",
@@ -23776,7 +24062,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSmithingTabs5", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs5",
@@ -23853,7 +24140,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("InvBag111", <RecipeModel>{
             "internalName": "InvBag111",
@@ -23930,7 +24218,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("DNAgun1", <RecipeModel>{
             "internalName": "DNAgun1",
@@ -23977,7 +24266,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("DNAgun2", <RecipeModel>{
             "internalName": "DNAgun2",
@@ -24039,7 +24329,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("DNAgun3", <RecipeModel>{
             "internalName": "DNAgun3",
@@ -24116,7 +24407,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Timecandy2", <RecipeModel>{
             "internalName": "Timecandy2",
@@ -24148,7 +24440,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Timecandy3", <RecipeModel>{
             "internalName": "Timecandy3",
@@ -24185,7 +24478,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Timecandy4", <RecipeModel>{
             "internalName": "Timecandy4",
@@ -24227,7 +24521,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Timecandy5", <RecipeModel>{
             "internalName": "Timecandy5",
@@ -24274,7 +24569,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats74", <RecipeModel>{
             "internalName": "EquipmentHats74",
@@ -24351,7 +24647,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts34", <RecipeModel>{
             "internalName": "EquipmentShirts34",
@@ -24428,7 +24725,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants8", <RecipeModel>{
             "internalName": "EquipmentPants8",
@@ -24505,7 +24803,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes34", <RecipeModel>{
             "internalName": "EquipmentShoes34",
@@ -24582,7 +24881,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats77", <RecipeModel>{
             "internalName": "EquipmentHats77",
@@ -24679,7 +24979,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts35", <RecipeModel>{
             "internalName": "EquipmentShirts35",
@@ -24776,7 +25077,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants26", <RecipeModel>{
             "internalName": "EquipmentPants26",
@@ -24873,7 +25175,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes35", <RecipeModel>{
             "internalName": "EquipmentShoes35",
@@ -24970,7 +25273,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching8", <RecipeModel>{
             "internalName": "EquipmentPunching8",
@@ -25142,7 +25446,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword6", <RecipeModel>{
             "internalName": "EquipmentSword6",
@@ -25389,7 +25694,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows11", <RecipeModel>{
             "internalName": "EquipmentBows11",
@@ -25636,7 +25942,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands10", <RecipeModel>{
             "internalName": "EquipmentWands10",
@@ -25883,7 +26190,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools9", <RecipeModel>{
             "internalName": "EquipmentTools9",
@@ -26085,7 +26393,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi9", <RecipeModel>{
             "internalName": "MaxCapBagMi9",
@@ -26117,7 +26426,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet9", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet9",
@@ -26319,7 +26629,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT9", <RecipeModel>{
             "internalName": "MaxCapBagT9",
@@ -26351,7 +26662,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod10", <RecipeModel>{
             "internalName": "FishingRod10",
@@ -26578,7 +26890,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi9", <RecipeModel>{
             "internalName": "MaxCapBagFi9",
@@ -26610,7 +26923,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet10", <RecipeModel>{
             "internalName": "CatchingNet10",
@@ -26827,7 +27141,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB9", <RecipeModel>{
             "internalName": "MaxCapBagB9",
@@ -26859,7 +27174,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet8", <RecipeModel>{
             "internalName": "TrapBoxSet8",
@@ -27021,7 +27337,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr8", <RecipeModel>{
             "internalName": "MaxCapBagTr8",
@@ -27068,7 +27385,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull9", <RecipeModel>{
             "internalName": "WorshipSkull9",
@@ -27240,7 +27558,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS8", <RecipeModel>{
             "internalName": "MaxCapBagS8",
@@ -27287,7 +27606,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF9", <RecipeModel>{
             "internalName": "MaxCapBagF9",
@@ -27349,7 +27669,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM10", <RecipeModel>{
             "internalName": "MaxCapBagM10",
@@ -27411,7 +27732,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("Bullet3", <RecipeModel>{
             "internalName": "Bullet3",
@@ -27473,7 +27795,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSmithingTabs6", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs6",
@@ -27550,7 +27873,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats83", <RecipeModel>{
             "internalName": "EquipmentHats83",
@@ -27672,7 +27996,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts36", <RecipeModel>{
             "internalName": "EquipmentShirts36",
@@ -27779,7 +28104,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants27", <RecipeModel>{
             "internalName": "EquipmentPants27",
@@ -27886,7 +28212,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes36", <RecipeModel>{
             "internalName": "EquipmentShoes36",
@@ -27993,7 +28320,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching9", <RecipeModel>{
             "internalName": "EquipmentPunching9",
@@ -28205,7 +28533,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword7", <RecipeModel>{
             "internalName": "EquipmentSword7",
@@ -28492,7 +28821,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows12", <RecipeModel>{
             "internalName": "EquipmentBows12",
@@ -28779,7 +29109,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands11", <RecipeModel>{
             "internalName": "EquipmentWands11",
@@ -29066,7 +29397,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant30", <RecipeModel>{
             "internalName": "EquipmentPendant30",
@@ -29168,7 +29500,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats107", <RecipeModel>{
             "internalName": "EquipmentHats107",
@@ -29230,7 +29563,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes39", <RecipeModel>{
             "internalName": "EquipmentShoes39",
@@ -29437,7 +29771,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings35", <RecipeModel>{
             "internalName": "EquipmentRings35",
@@ -29569,7 +29904,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats105", <RecipeModel>{
             "internalName": "EquipmentHats105",
@@ -29716,7 +30052,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts37", <RecipeModel>{
             "internalName": "EquipmentShirts37",
@@ -29853,7 +30190,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants29", <RecipeModel>{
             "internalName": "EquipmentPants29",
@@ -29990,7 +30328,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes37", <RecipeModel>{
             "internalName": "EquipmentShoes37",
@@ -30127,7 +30466,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching10", <RecipeModel>{
             "internalName": "EquipmentPunching10",
@@ -30359,7 +30699,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword8", <RecipeModel>{
             "internalName": "EquipmentSword8",
@@ -30666,7 +31007,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows13", <RecipeModel>{
             "internalName": "EquipmentBows13",
@@ -30973,7 +31315,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands12", <RecipeModel>{
             "internalName": "EquipmentWands12",
@@ -31280,7 +31623,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools14", <RecipeModel>{
             "internalName": "EquipmentTools14",
@@ -31497,7 +31841,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi10", <RecipeModel>{
             "internalName": "MaxCapBagMi10",
@@ -31529,7 +31874,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet12", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet12",
@@ -31746,7 +32092,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT10", <RecipeModel>{
             "internalName": "MaxCapBagT10",
@@ -31778,7 +32125,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod11", <RecipeModel>{
             "internalName": "FishingRod11",
@@ -32020,7 +32368,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi10", <RecipeModel>{
             "internalName": "MaxCapBagFi10",
@@ -32052,7 +32401,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet11", <RecipeModel>{
             "internalName": "CatchingNet11",
@@ -32284,7 +32634,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB10", <RecipeModel>{
             "internalName": "MaxCapBagB10",
@@ -32316,7 +32667,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet9", <RecipeModel>{
             "internalName": "TrapBoxSet9",
@@ -32503,7 +32855,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr9", <RecipeModel>{
             "internalName": "MaxCapBagTr9",
@@ -32550,7 +32903,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull10", <RecipeModel>{
             "internalName": "WorshipSkull10",
@@ -32737,7 +33091,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS9", <RecipeModel>{
             "internalName": "MaxCapBagS9",
@@ -32784,7 +33139,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF10", <RecipeModel>{
             "internalName": "MaxCapBagF10",
@@ -32831,7 +33187,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM11", <RecipeModel>{
             "internalName": "MaxCapBagM11",
@@ -32893,7 +33250,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentRings36", <RecipeModel>{
             "internalName": "EquipmentRings36",
@@ -32940,7 +33298,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPendant35", <RecipeModel>{
             "internalName": "EquipmentPendant35",
@@ -33017,7 +33376,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats106", <RecipeModel>{
             "internalName": "EquipmentHats106",
@@ -33204,7 +33564,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts38", <RecipeModel>{
             "internalName": "EquipmentShirts38",
@@ -33381,7 +33742,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants30", <RecipeModel>{
             "internalName": "EquipmentPants30",
@@ -33558,7 +33920,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes38", <RecipeModel>{
             "internalName": "EquipmentShoes38",
@@ -33735,7 +34098,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching11", <RecipeModel>{
             "internalName": "EquipmentPunching11",
@@ -34007,7 +34371,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword9", <RecipeModel>{
             "internalName": "EquipmentSword9",
@@ -34339,7 +34704,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows14", <RecipeModel>{
             "internalName": "EquipmentBows14",
@@ -34671,7 +35037,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands13", <RecipeModel>{
             "internalName": "EquipmentWands13",
@@ -35003,7 +35370,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools15", <RecipeModel>{
             "internalName": "EquipmentTools15",
@@ -35250,7 +35618,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi11", <RecipeModel>{
             "internalName": "MaxCapBagMi11",
@@ -35282,7 +35651,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet10", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet10",
@@ -35544,7 +35914,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT11", <RecipeModel>{
             "internalName": "MaxCapBagT11",
@@ -35576,7 +35947,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod12", <RecipeModel>{
             "internalName": "FishingRod12",
@@ -35848,7 +36220,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi11", <RecipeModel>{
             "internalName": "MaxCapBagFi11",
@@ -35880,7 +36253,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet12", <RecipeModel>{
             "internalName": "CatchingNet12",
@@ -36142,7 +36516,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB11", <RecipeModel>{
             "internalName": "MaxCapBagB11",
@@ -36174,7 +36549,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet10", <RecipeModel>{
             "internalName": "TrapBoxSet10",
@@ -36381,7 +36757,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr10", <RecipeModel>{
             "internalName": "MaxCapBagTr10",
@@ -36413,7 +36790,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull11", <RecipeModel>{
             "internalName": "WorshipSkull11",
@@ -36625,7 +37003,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS10", <RecipeModel>{
             "internalName": "MaxCapBagS10",
@@ -36657,7 +37036,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF11", <RecipeModel>{
             "internalName": "MaxCapBagF11",
@@ -36704,7 +37084,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM12", <RecipeModel>{
             "internalName": "MaxCapBagM12",
@@ -36766,7 +37147,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FoodG13", <RecipeModel>{
             "internalName": "FoodG13",
@@ -36843,7 +37225,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSmithingTabs7", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs7",
@@ -36920,7 +37303,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats119", <RecipeModel>{
             "internalName": "EquipmentHats119",
@@ -37112,7 +37496,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts39", <RecipeModel>{
             "internalName": "EquipmentShirts39",
@@ -37294,7 +37679,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants31", <RecipeModel>{
             "internalName": "EquipmentPants31",
@@ -37476,7 +37862,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes40", <RecipeModel>{
             "internalName": "EquipmentShoes40",
@@ -37658,7 +38045,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats123", <RecipeModel>{
             "internalName": "EquipmentHats123",
@@ -37865,7 +38253,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts41", <RecipeModel>{
             "internalName": "EquipmentShirts41",
@@ -38077,7 +38466,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants32", <RecipeModel>{
             "internalName": "EquipmentPants32",
@@ -38289,7 +38679,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes41", <RecipeModel>{
             "internalName": "EquipmentShoes41",
@@ -38501,7 +38892,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching12", <RecipeModel>{
             "internalName": "EquipmentPunching12",
@@ -38778,7 +39170,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword10", <RecipeModel>{
             "internalName": "EquipmentSword10",
@@ -39135,7 +39528,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows15", <RecipeModel>{
             "internalName": "EquipmentBows15",
@@ -39492,7 +39886,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands14", <RecipeModel>{
             "internalName": "EquipmentWands14",
@@ -39849,7 +40244,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools16", <RecipeModel>{
             "internalName": "EquipmentTools16",
@@ -40106,7 +40502,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi12", <RecipeModel>{
             "internalName": "MaxCapBagMi12",
@@ -40138,7 +40535,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentToolsHatchet13", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet13",
@@ -40405,7 +40803,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT12", <RecipeModel>{
             "internalName": "MaxCapBagT12",
@@ -40437,7 +40836,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("FishingRod13", <RecipeModel>{
             "internalName": "FishingRod13",
@@ -40719,7 +41119,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi12", <RecipeModel>{
             "internalName": "MaxCapBagFi12",
@@ -40751,7 +41152,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("CatchingNet13", <RecipeModel>{
             "internalName": "CatchingNet13",
@@ -41023,7 +41425,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB12", <RecipeModel>{
             "internalName": "MaxCapBagB12",
@@ -41055,7 +41458,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("TrapBoxSet11", <RecipeModel>{
             "internalName": "TrapBoxSet11",
@@ -41282,7 +41686,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr11", <RecipeModel>{
             "internalName": "MaxCapBagTr11",
@@ -41329,7 +41734,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("WorshipSkull12", <RecipeModel>{
             "internalName": "WorshipSkull12",
@@ -41561,7 +41967,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS11", <RecipeModel>{
             "internalName": "MaxCapBagS11",
@@ -41608,7 +42015,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagF12", <RecipeModel>{
             "internalName": "MaxCapBagF12",
@@ -41655,7 +42063,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagM13", <RecipeModel>{
             "internalName": "MaxCapBagM13",
@@ -41717,7 +42126,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentHats151", <RecipeModel>{
             "internalName": "EquipmentHats151",
@@ -41733,7 +42143,7 @@ export const initAnvilRecipeRepo = () => {
                     "kind": ComponentKindEnum.Item
                 }
             ],
-            "displayName": undefined,
+            "displayName": "Brimstone Fullhelm",
             "levelReqToCraft": undefined,
             "expGiven": undefined,
             "craftNumber": 25,
@@ -41924,7 +42334,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShirts42", <RecipeModel>{
             "internalName": "EquipmentShirts42",
@@ -42136,7 +42547,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPants33", <RecipeModel>{
             "internalName": "EquipmentPants33",
@@ -42348,7 +42760,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentShoes42", <RecipeModel>{
             "internalName": "EquipmentShoes42",
@@ -42560,7 +42973,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentPunching13", <RecipeModel>{
             "internalName": "EquipmentPunching13",
@@ -42837,7 +43251,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentSword11", <RecipeModel>{
             "internalName": "EquipmentSword11",
@@ -43194,7 +43609,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentBows16", <RecipeModel>{
             "internalName": "EquipmentBows16",
@@ -43551,7 +43967,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentWands15", <RecipeModel>{
             "internalName": "EquipmentWands15",
@@ -43908,7 +44325,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("EquipmentTools17", <RecipeModel>{
             "internalName": "EquipmentTools17",
@@ -44165,7 +44583,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagMi13", <RecipeModel>{
             "internalName": "MaxCapBagMi13",
@@ -44197,7 +44616,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("EquipmentToolsHatchet14", <RecipeModel>{
             "internalName": "EquipmentToolsHatchet14",
@@ -44464,7 +44884,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagT13", <RecipeModel>{
             "internalName": "MaxCapBagT13",
@@ -44496,7 +44917,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("FishingRod14", <RecipeModel>{
             "internalName": "FishingRod14",
@@ -44778,7 +45200,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagFi13", <RecipeModel>{
             "internalName": "MaxCapBagFi13",
@@ -44810,7 +45233,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("CatchingNet14", <RecipeModel>{
             "internalName": "CatchingNet14",
@@ -45082,7 +45506,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagB13", <RecipeModel>{
             "internalName": "MaxCapBagB13",
@@ -45114,7 +45539,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("TrapBoxSet12", <RecipeModel>{
             "internalName": "TrapBoxSet12",
@@ -45341,7 +45767,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagTr12", <RecipeModel>{
             "internalName": "MaxCapBagTr12",
@@ -45388,7 +45815,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("WorshipSkull13", <RecipeModel>{
             "internalName": "WorshipSkull13",
@@ -45620,7 +46048,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         }),
         new RecipeBase("MaxCapBagS12", <RecipeModel>{
             "internalName": "MaxCapBagS12",
@@ -45667,7 +46096,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("MaxCapBagF13", <RecipeModel>{
             "internalName": "MaxCapBagF13",
@@ -45714,7 +46144,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("MaxCapBagM14", <RecipeModel>{
             "internalName": "MaxCapBagM14",
@@ -45776,7 +46207,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": false
         }),
         new RecipeBase("EquipmentSmithingTabs8", <RecipeModel>{
             "internalName": "EquipmentSmithingTabs8",
@@ -45853,7 +46285,8 @@ export const initAnvilRecipeRepo = () => {
                         "kind": ComponentKindEnum.Item
                     }
                 ]
-            }
+            },
+            "defined": true
         })    
 ]
 }

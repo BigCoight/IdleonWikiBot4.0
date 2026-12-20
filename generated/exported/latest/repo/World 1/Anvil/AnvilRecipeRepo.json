@@ -20,7 +20,8 @@
         {"item": "CraftMat2", "quantity": 1, "kind": "Item"},
         {"item": "CraftMat3", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TestObj1": {
     "internalName": "TestObj1",
@@ -40,7 +41,8 @@
       "totals": [
         {"item": "Grasslands3", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows1": {
     "internalName": "EquipmentBows1",
@@ -60,7 +62,8 @@
       "totals": [
         {"item": "Grasslands3", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands1": {
     "internalName": "EquipmentWands1",
@@ -80,7 +83,8 @@
       "totals": [
         {"item": "Grasslands3", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats1": {
     "internalName": "EquipmentHats1",
@@ -100,7 +104,8 @@
       "totals": [
         {"item": "Grasslands1", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts1": {
     "internalName": "EquipmentShirts1",
@@ -120,7 +125,8 @@
       "totals": [
         {"item": "CraftMat1", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants1": {
     "internalName": "EquipmentPants1",
@@ -140,7 +146,8 @@
       "totals": [
         {"item": "Grasslands2", "quantity": 6, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes9": {
     "internalName": "EquipmentShoes9",
@@ -163,7 +170,8 @@
         {"item": "Grasslands3", "quantity": 12, "kind": "Item"},
         {"item": "CraftMat1", "quantity": 10, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools2": {
     "internalName": "EquipmentTools2",
@@ -183,7 +191,8 @@
       "totals": [
         {"item": "Copper", "quantity": 8, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag1": {
     "internalName": "MaxCapBag1",
@@ -203,7 +212,8 @@
       "totals": [
         {"item": "Copper", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet3": {
     "internalName": "EquipmentToolsHatchet3",
@@ -223,7 +233,8 @@
       "totals": [
         {"item": "OakTree", "quantity": 6, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag7": {
     "internalName": "MaxCapBag7",
@@ -243,7 +254,8 @@
       "totals": [
         {"item": "OakTree", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats15": {
     "internalName": "EquipmentHats15",
@@ -263,7 +275,8 @@
       "totals": [
         {"item": "Grasslands2", "quantity": 20, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching2": {
     "internalName": "EquipmentPunching2",
@@ -286,7 +299,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 20, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag8": {
     "internalName": "MaxCapBag8",
@@ -312,7 +326,8 @@
         {"item": "FoodHealth3", "quantity": 20, "kind": "Item"},
         {"item": "Copper", "quantity": 10, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM2": {
     "internalName": "MaxCapBagM2",
@@ -335,7 +350,8 @@
         {"item": "CraftMat1", "quantity": 50, "kind": "Item"},
         {"item": "Grasslands2", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats17": {
     "internalName": "EquipmentHats17",
@@ -358,7 +374,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts11": {
     "internalName": "EquipmentShirts11",
@@ -381,7 +398,8 @@
         {"item": "Copper", "quantity": 25, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 120, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants2": {
     "internalName": "EquipmentPants2",
@@ -404,7 +422,8 @@
         {"item": "CopperBar", "quantity": 10, "kind": "Item"},
         {"item": "OakTree", "quantity": 150, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes1": {
     "internalName": "EquipmentShoes1",
@@ -424,7 +443,8 @@
       "totals": [
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats20": {
     "internalName": "EquipmentHats20",
@@ -452,7 +472,8 @@
         {"item": "Copper", "quantity": 100, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats3": {
     "internalName": "EquipmentHats3",
@@ -481,7 +502,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats16": {
     "internalName": "EquipmentHats16",
@@ -510,7 +532,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats21": {
     "internalName": "EquipmentHats21",
@@ -536,7 +559,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TestObj7": {
     "internalName": "TestObj7",
@@ -559,7 +583,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows3": {
     "internalName": "EquipmentBows3",
@@ -582,7 +607,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands2": {
     "internalName": "EquipmentWands2",
@@ -605,7 +631,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings2": {
     "internalName": "EquipmentRings2",
@@ -625,7 +652,8 @@
       "totals": [
         {"item": "CopperBar", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools3": {
     "internalName": "EquipmentTools3",
@@ -645,7 +673,8 @@
       "totals": [
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag2": {
     "internalName": "MaxCapBag2",
@@ -665,7 +694,8 @@
       "totals": [
         {"item": "Iron", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet1": {
     "internalName": "EquipmentToolsHatchet1",
@@ -685,7 +715,8 @@
       "totals": [
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag9": {
     "internalName": "MaxCapBag9",
@@ -705,7 +736,8 @@
       "totals": [
         {"item": "BirchTree", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats18": {
     "internalName": "EquipmentHats18",
@@ -728,7 +760,8 @@
         {"item": "IronBar", "quantity": 20, "kind": "Item"},
         {"item": "Forest1", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts12": {
     "internalName": "EquipmentShirts12",
@@ -751,7 +784,8 @@
         {"item": "IronBar", "quantity": 25, "kind": "Item"},
         {"item": "JungleTree", "quantity": 60, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants3": {
     "internalName": "EquipmentPants3",
@@ -774,7 +808,8 @@
         {"item": "IronBar", "quantity": 10, "kind": "Item"},
         {"item": "CraftMat6", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSmithingTabs2": {
     "internalName": "EquipmentSmithingTabs2",
@@ -803,7 +838,8 @@
         {"item": "JungleTree", "quantity": 100, "kind": "Item"},
         {"item": "Forest3", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts2": {
     "internalName": "EquipmentShirts2",
@@ -830,7 +866,8 @@
         {"item": "OakTree", "quantity": 50, "kind": "Item"},
         {"item": "CraftMat1", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant10": {
     "internalName": "EquipmentPendant10",
@@ -860,7 +897,8 @@
         {"item": "CraftMat1", "quantity": 300, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes15": {
     "internalName": "EquipmentShoes15",
@@ -887,7 +925,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings3": {
     "internalName": "EquipmentRings3",
@@ -907,7 +946,8 @@
       "totals": [
         {"item": "IronBar", "quantity": 600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats8": {
     "internalName": "EquipmentHats8",
@@ -933,7 +973,8 @@
         {"item": "Iron", "quantity": 50, "kind": "Item"},
         {"item": "OilBarrel1", "quantity": 60, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodMining1": {
     "internalName": "FoodMining1",
@@ -956,7 +997,8 @@
         {"item": "Iron", "quantity": 5, "kind": "Item"},
         {"item": "FoodPotMana1", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodChoppin1": {
     "internalName": "FoodChoppin1",
@@ -979,7 +1021,8 @@
         {"item": "JungleTree", "quantity": 6, "kind": "Item"},
         {"item": "FoodPotRe1", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes7": {
     "internalName": "EquipmentShoes7",
@@ -1006,7 +1049,8 @@
         {"item": "JungleTree", "quantity": 40, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts10": {
     "internalName": "EquipmentShirts10",
@@ -1029,7 +1073,8 @@
         {"item": "Forest1", "quantity": 500, "kind": "Item"},
         {"item": "IronBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts20": {
     "internalName": "EquipmentShirts20",
@@ -1060,7 +1105,8 @@
         {"item": "CraftMat5", "quantity": 245, "kind": "Item"},
         {"item": "Jungle1", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "OilBarrel5": {
     "internalName": "OilBarrel5",
@@ -1083,7 +1129,8 @@
         {"item": "OilBarrel1", "quantity": 1, "kind": "Item"},
         {"item": "Leaf1", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings14": {
     "internalName": "EquipmentRings14",
@@ -1111,7 +1158,8 @@
         {"item": "CopperBar", "quantity": 100, "kind": "Item"},
         {"item": "IronBar", "quantity": 600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants15": {
     "internalName": "EquipmentPants15",
@@ -1138,7 +1186,8 @@
         {"item": "BirchTree", "quantity": 700, "kind": "Item"},
         {"item": "Grasslands2", "quantity": 18, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants18": {
     "internalName": "EquipmentPants18",
@@ -1162,7 +1211,8 @@
         {"item": "Iron", "quantity": 200, "kind": "Item"},
         {"item": "Grasslands2", "quantity": 18, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Peanut": {
     "internalName": "Peanut",
@@ -1188,7 +1238,8 @@
         {"item": "Copper", "quantity": 1, "kind": "Item"},
         {"item": "BirchTree", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "PeanutG": {
     "internalName": "PeanutG",
@@ -1216,7 +1267,8 @@
         {"item": "Copper", "quantity": 100, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "InvBag102": {
     "internalName": "InvBag102",
@@ -1242,7 +1294,8 @@
         {"item": "EquipmentHats6", "quantity": 2, "kind": "Item"},
         {"item": "Grasslands1", "quantity": 150, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts25": {
     "internalName": "EquipmentShirts25",
@@ -1269,7 +1322,8 @@
         {"item": "BirchTree", "quantity": 100, "kind": "Item"},
         {"item": "CraftMat1", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts24": {
     "internalName": "EquipmentShirts24",
@@ -1295,7 +1349,8 @@
         {"item": "EquipmentShirts16", "quantity": 1, "kind": "Item"},
         {"item": "CraftMat1", "quantity": 151, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts3": {
     "internalName": "EquipmentShirts3",
@@ -1339,7 +1394,8 @@
         {"item": "BirchTree", "quantity": 200, "kind": "Item"},
         {"item": "EquipmentShirts16", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeG1": {
     "internalName": "BadgeG1",
@@ -1386,7 +1442,8 @@
         {"item": "NPCtoken12", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken14", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeG2": {
     "internalName": "BadgeG2",
@@ -1417,7 +1474,8 @@
         {"item": "ForestTree", "quantity": 2500, "kind": "Item"},
         {"item": "TreeInterior1b", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeG3": {
     "internalName": "BadgeG3",
@@ -1454,7 +1512,8 @@
         {"item": "Copper", "quantity": 3000, "kind": "Item"},
         {"item": "BirchTree", "quantity": 3000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats67": {
     "internalName": "EquipmentHats67",
@@ -1477,7 +1536,8 @@
         {"item": "TreeInterior2", "quantity": 25000, "kind": "Item"},
         {"item": "TreeInterior1b", "quantity": 15, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken1": {
     "internalName": "NPCtoken1",
@@ -1506,7 +1566,8 @@
         {"item": "NPCtoken4", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken9", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken2": {
     "internalName": "NPCtoken2",
@@ -1535,7 +1596,8 @@
         {"item": "NPCtoken13", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken7", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken3": {
     "internalName": "NPCtoken3",
@@ -1564,7 +1626,8 @@
         {"item": "NPCtoken12", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken14", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings26": {
     "internalName": "EquipmentRings26",
@@ -1587,7 +1650,8 @@
         {"item": "EquipmentRings20", "quantity": 1, "kind": "Item"},
         {"item": "IronBar", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats22": {
     "internalName": "EquipmentHats22",
@@ -1613,7 +1677,8 @@
         {"item": "ForestTree", "quantity": 2500, "kind": "Item"},
         {"item": "TreeInterior1b", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts18": {
     "internalName": "EquipmentShirts18",
@@ -1639,7 +1704,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "Sewers1", "quantity": 600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants17": {
     "internalName": "EquipmentPants17",
@@ -1665,7 +1731,8 @@
         {"item": "CraftMat7", "quantity": 300, "kind": "Item"},
         {"item": "Forest3", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes20": {
     "internalName": "EquipmentShoes20",
@@ -1697,7 +1764,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants22": {
     "internalName": "EquipmentPants22",
@@ -1726,7 +1794,8 @@
         {"item": "BirchTree", "quantity": 1400, "kind": "Item"},
         {"item": "Grasslands2", "quantity": 36, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants23": {
     "internalName": "EquipmentPants23",
@@ -1753,7 +1822,8 @@
         {"item": "Iron", "quantity": 400, "kind": "Item"},
         {"item": "Grasslands2", "quantity": 36, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant34": {
     "internalName": "EquipmentPendant34",
@@ -1776,7 +1846,8 @@
         {"item": "EquipmentPendant19", "quantity": 1, "kind": "Item"},
         {"item": "CopperBar", "quantity": 25, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant17": {
     "internalName": "EquipmentPendant17",
@@ -1802,7 +1873,8 @@
         {"item": "Quest17", "quantity": 10, "kind": "Item"},
         {"item": "PureWater", "quantity": 25, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod2": {
     "internalName": "FishingRod2",
@@ -1825,7 +1897,8 @@
         {"item": "CopperBar", "quantity": 200, "kind": "Item"},
         {"item": "Fish1", "quantity": 180, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi1": {
     "internalName": "MaxCapBagFi1",
@@ -1845,7 +1918,8 @@
       "totals": [
         {"item": "Fish1", "quantity": 180, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet2": {
     "internalName": "CatchingNet2",
@@ -1868,7 +1942,8 @@
         {"item": "JungleTree", "quantity": 500, "kind": "Item"},
         {"item": "Bug1", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB1": {
     "internalName": "MaxCapBagB1",
@@ -1888,7 +1963,8 @@
       "totals": [
         {"item": "Bug1", "quantity": 180, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod3": {
     "internalName": "FishingRod3",
@@ -1914,7 +1990,8 @@
         {"item": "Fish2", "quantity": 650, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi2": {
     "internalName": "MaxCapBagFi2",
@@ -1937,7 +2014,8 @@
         {"item": "Fish2", "quantity": 425, "kind": "Item"},
         {"item": "PureWater", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet3": {
     "internalName": "CatchingNet3",
@@ -1963,7 +2041,8 @@
         {"item": "Bug2", "quantity": 850, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB2": {
     "internalName": "MaxCapBagB2",
@@ -1986,7 +2065,8 @@
         {"item": "Bug2", "quantity": 425, "kind": "Item"},
         {"item": "PureWater", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet2": {
     "internalName": "TrapBoxSet2",
@@ -2009,7 +2089,8 @@
         {"item": "Critter1A", "quantity": 1, "kind": "Item"},
         {"item": "Refinery1", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr1": {
     "internalName": "MaxCapBagTr1",
@@ -2032,7 +2113,8 @@
         {"item": "Critter1", "quantity": 200, "kind": "Item"},
         {"item": "Refinery1", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull2": {
     "internalName": "WorshipSkull2",
@@ -2055,7 +2137,8 @@
         {"item": "Soul1", "quantity": 250, "kind": "Item"},
         {"item": "Refinery1", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS1": {
     "internalName": "MaxCapBagS1",
@@ -2078,7 +2161,8 @@
         {"item": "Soul1", "quantity": 200, "kind": "Item"},
         {"item": "Refinery1", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats28": {
     "internalName": "EquipmentHats28",
@@ -2107,7 +2191,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts13": {
     "internalName": "EquipmentShirts13",
@@ -2136,7 +2221,8 @@
         {"item": "Copper", "quantity": 25, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 120, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants4": {
     "internalName": "EquipmentPants4",
@@ -2165,7 +2251,8 @@
         {"item": "CopperBar", "quantity": 10, "kind": "Item"},
         {"item": "OakTree", "quantity": 150, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes3": {
     "internalName": "EquipmentShoes3",
@@ -2197,7 +2284,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching3": {
     "internalName": "EquipmentPunching3",
@@ -2226,7 +2314,8 @@
         {"item": "Copper", "quantity": 60, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 60, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TestObj3": {
     "internalName": "TestObj3",
@@ -2255,7 +2344,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows5": {
     "internalName": "EquipmentBows5",
@@ -2284,7 +2374,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands5": {
     "internalName": "EquipmentWands5",
@@ -2313,7 +2404,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools5": {
     "internalName": "EquipmentTools5",
@@ -2340,7 +2432,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag3": {
     "internalName": "MaxCapBag3",
@@ -2360,7 +2453,8 @@
       "totals": [
         {"item": "Gold", "quantity": 2000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet2": {
     "internalName": "EquipmentToolsHatchet2",
@@ -2387,7 +2481,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT3": {
     "internalName": "MaxCapBagT3",
@@ -2407,7 +2502,8 @@
       "totals": [
         {"item": "ForestTree", "quantity": 2000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod4": {
     "internalName": "FishingRod4",
@@ -2437,7 +2533,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi3": {
     "internalName": "MaxCapBagFi3",
@@ -2457,7 +2554,8 @@
       "totals": [
         {"item": "Fish2", "quantity": 2000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet4": {
     "internalName": "CatchingNet4",
@@ -2487,7 +2585,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB3": {
     "internalName": "MaxCapBagB3",
@@ -2507,7 +2606,8 @@
       "totals": [
         {"item": "Bug2", "quantity": 2000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings11": {
     "internalName": "EquipmentRings11",
@@ -2533,7 +2633,8 @@
         {"item": "Sewers1b", "quantity": 4, "kind": "Item"},
         {"item": "PureWater", "quantity": 15, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant16": {
     "internalName": "EquipmentPendant16",
@@ -2567,7 +2668,8 @@
         {"item": "CraftMat1", "quantity": 300, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF3": {
     "internalName": "MaxCapBagF3",
@@ -2599,7 +2701,8 @@
         {"item": "JungleTree", "quantity": 4200, "kind": "Item"},
         {"item": "FoodPotRe1", "quantity": 2100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM4": {
     "internalName": "MaxCapBagM4",
@@ -2622,7 +2725,8 @@
         {"item": "DesertA1b", "quantity": 1, "kind": "Item"},
         {"item": "CraftMat7", "quantity": 1700, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats19": {
     "internalName": "EquipmentHats19",
@@ -2651,7 +2755,8 @@
         {"item": "IronBar", "quantity": 20, "kind": "Item"},
         {"item": "Forest1", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts14": {
     "internalName": "EquipmentShirts14",
@@ -2680,7 +2785,8 @@
         {"item": "IronBar", "quantity": 25, "kind": "Item"},
         {"item": "JungleTree", "quantity": 60, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants5": {
     "internalName": "EquipmentPants5",
@@ -2709,7 +2815,8 @@
         {"item": "IronBar", "quantity": 10, "kind": "Item"},
         {"item": "CraftMat6", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes4": {
     "internalName": "EquipmentShoes4",
@@ -2746,7 +2853,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant26": {
     "internalName": "EquipmentPendant26",
@@ -2781,7 +2889,8 @@
         {"item": "CraftMat1", "quantity": 300, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword1": {
     "internalName": "EquipmentSword1",
@@ -2815,7 +2924,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows6": {
     "internalName": "EquipmentBows6",
@@ -2849,7 +2959,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands6": {
     "internalName": "EquipmentWands6",
@@ -2883,7 +2994,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools6": {
     "internalName": "EquipmentTools6",
@@ -2915,7 +3027,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag4": {
     "internalName": "MaxCapBag4",
@@ -2935,7 +3048,8 @@
       "totals": [
         {"item": "Plat", "quantity": 7500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet4": {
     "internalName": "EquipmentToolsHatchet4",
@@ -2967,7 +3081,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT4": {
     "internalName": "MaxCapBagT4",
@@ -2987,7 +3102,8 @@
       "totals": [
         {"item": "PalmTree", "quantity": 7500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod5": {
     "internalName": "FishingRod5",
@@ -3022,7 +3138,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi4": {
     "internalName": "MaxCapBagFi4",
@@ -3045,7 +3162,8 @@
         {"item": "Fish4", "quantity": 2500, "kind": "Item"},
         {"item": "Fish1", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet5": {
     "internalName": "CatchingNet5",
@@ -3080,7 +3198,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB4": {
     "internalName": "MaxCapBagB4",
@@ -3100,7 +3219,8 @@
       "totals": [
         {"item": "Bug4", "quantity": 7500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF4": {
     "internalName": "MaxCapBagF4",
@@ -3123,7 +3243,8 @@
         {"item": "FoodG3", "quantity": 9, "kind": "Item"},
         {"item": "DesertA3b", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM5": {
     "internalName": "MaxCapBagM5",
@@ -3146,7 +3267,8 @@
         {"item": "Sewers1b", "quantity": 3, "kind": "Item"},
         {"item": "TreeInterior1b", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes14": {
     "internalName": "EquipmentShoes14",
@@ -3178,7 +3300,8 @@
         {"item": "JungleTree", "quantity": 40, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSmithingTabs3": {
     "internalName": "EquipmentSmithingTabs3",
@@ -3207,7 +3330,8 @@
         {"item": "Bug4", "quantity": 2000, "kind": "Item"},
         {"item": "DesertC1", "quantity": 1500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Quest13": {
     "internalName": "Quest13",
@@ -3233,7 +3357,8 @@
         {"item": "DesertA2", "quantity": 400, "kind": "Item"},
         {"item": "PureWater", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Quest35": {
     "internalName": "Quest35",
@@ -3259,7 +3384,8 @@
         {"item": "PureWater", "quantity": 5, "kind": "Item"},
         {"item": "InvBag105", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Bullet": {
     "internalName": "Bullet",
@@ -3282,7 +3408,8 @@
         {"item": "ForestTree", "quantity": 10, "kind": "Item"},
         {"item": "Bug1", "quantity": 10, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BulletB": {
     "internalName": "BulletB",
@@ -3308,7 +3435,8 @@
         {"item": "ForestTree", "quantity": 20, "kind": "Item"},
         {"item": "Bug1", "quantity": 20, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats64": {
     "internalName": "EquipmentHats64",
@@ -3338,7 +3466,8 @@
         {"item": "TreeInterior1b", "quantity": 2, "kind": "Item"},
         {"item": "InvBag105", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TestObj13": {
     "internalName": "TestObj13",
@@ -3371,7 +3500,8 @@
         {"item": "Copper", "quantity": 100, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats41": {
     "internalName": "EquipmentHats41",
@@ -3405,7 +3535,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats26": {
     "internalName": "EquipmentHats26",
@@ -3439,7 +3570,8 @@
         {"item": "Copper", "quantity": 20, "kind": "Item"},
         {"item": "Grasslands3", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts40": {
     "internalName": "EquipmentShirts40",
@@ -3466,7 +3598,8 @@
         {"item": "DesertA3b", "quantity": 1, "kind": "Item"},
         {"item": "CraftMat1", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts5": {
     "internalName": "EquipmentShirts5",
@@ -3502,7 +3635,8 @@
         {"item": "CraftMat5", "quantity": 245, "kind": "Item"},
         {"item": "Jungle1", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts23": {
     "internalName": "EquipmentShirts23",
@@ -3531,7 +3665,8 @@
         {"item": "Forest1", "quantity": 500, "kind": "Item"},
         {"item": "IronBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts22": {
     "internalName": "EquipmentShirts22",
@@ -3557,7 +3692,8 @@
         {"item": "CraftMat9", "quantity": 1500, "kind": "Item"},
         {"item": "DesertA3b", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes16": {
     "internalName": "EquipmentShoes16",
@@ -3596,7 +3732,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes18": {
     "internalName": "EquipmentShoes18",
@@ -3635,7 +3772,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes19": {
     "internalName": "EquipmentShoes19",
@@ -3674,7 +3812,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes17": {
     "internalName": "EquipmentShoes17",
@@ -3713,7 +3852,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodFish1": {
     "internalName": "FoodFish1",
@@ -3736,7 +3876,8 @@
         {"item": "Fish2", "quantity": 5, "kind": "Item"},
         {"item": "FoodPotOr2", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodCatch1": {
     "internalName": "FoodCatch1",
@@ -3759,7 +3900,8 @@
         {"item": "Bug2", "quantity": 5, "kind": "Item"},
         {"item": "FoodHealth6", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Quest36": {
     "internalName": "Quest36",
@@ -3785,7 +3927,8 @@
         {"item": "GoldBar", "quantity": 80, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "InvBag103": {
     "internalName": "InvBag103",
@@ -3811,7 +3954,8 @@
         {"item": "InvBag100", "quantity": 1, "kind": "Item"},
         {"item": "DesertA1", "quantity": 777, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats52": {
     "internalName": "EquipmentHats52",
@@ -3845,7 +3989,8 @@
         {"item": "GoldBar", "quantity": 240, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 15, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts26": {
     "internalName": "EquipmentShirts26",
@@ -3871,7 +4016,8 @@
         {"item": "MidnightCookie", "quantity": 10, "kind": "Item"},
         {"item": "PureWater", "quantity": 25, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants20": {
     "internalName": "EquipmentPants20",
@@ -3897,7 +4043,8 @@
         {"item": "Hgg", "quantity": 3, "kind": "Item"},
         {"item": "PureWater", "quantity": 25, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes21": {
     "internalName": "EquipmentShoes21",
@@ -3939,7 +4086,8 @@
         {"item": "IronBar", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings16": {
     "internalName": "EquipmentRings16",
@@ -3989,7 +4137,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings27": {
     "internalName": "EquipmentRings27",
@@ -4019,7 +4168,8 @@
         {"item": "Fish1", "quantity": 10000, "kind": "Item"},
         {"item": "Sewers1b", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant27": {
     "internalName": "EquipmentPendant27",
@@ -4042,7 +4192,8 @@
         {"item": "EquipmentPendant20", "quantity": 1, "kind": "Item"},
         {"item": "PureWater", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant36": {
     "internalName": "EquipmentPendant36",
@@ -4065,7 +4216,8 @@
         {"item": "Bug2", "quantity": 600, "kind": "Item"},
         {"item": "PureWater", "quantity": 20, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet3": {
     "internalName": "TrapBoxSet3",
@@ -4088,7 +4240,8 @@
         {"item": "Critter2A", "quantity": 2, "kind": "Item"},
         {"item": "Refinery1", "quantity": 20, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr3": {
     "internalName": "MaxCapBagTr3",
@@ -4111,7 +4264,8 @@
         {"item": "Critter2", "quantity": 1000, "kind": "Item"},
         {"item": "Refinery1", "quantity": 15, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull3": {
     "internalName": "WorshipSkull3",
@@ -4134,7 +4288,8 @@
         {"item": "Soul2", "quantity": 1200, "kind": "Item"},
         {"item": "Refinery1", "quantity": 25, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS3": {
     "internalName": "MaxCapBagS3",
@@ -4157,7 +4312,8 @@
         {"item": "Soul2", "quantity": 1500, "kind": "Item"},
         {"item": "Refinery1", "quantity": 20, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeD1": {
     "internalName": "BadgeD1",
@@ -4204,7 +4360,8 @@
         {"item": "NPCtoken26", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken23", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeD2": {
     "internalName": "BadgeD2",
@@ -4230,7 +4387,8 @@
         {"item": "Bug4", "quantity": 8000, "kind": "Item"},
         {"item": "PureWater2", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeD3": {
     "internalName": "BadgeD3",
@@ -4270,7 +4428,8 @@
         {"item": "Quest37", "quantity": 3, "kind": "Item"},
         {"item": "GoldBar", "quantity": 240, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "ResetCompletedS": {
     "internalName": "ResetCompletedS",
@@ -4293,7 +4452,8 @@
         {"item": "ResetFrag", "quantity": 25, "kind": "Item"},
         {"item": "PureWater", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken28": {
     "internalName": "NPCtoken28",
@@ -4322,7 +4482,8 @@
         {"item": "NPCtoken18", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken19", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken29": {
     "internalName": "NPCtoken29",
@@ -4351,7 +4512,8 @@
         {"item": "NPCtoken22", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken27", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken30": {
     "internalName": "NPCtoken30",
@@ -4380,7 +4542,8 @@
         {"item": "NPCtoken26", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken23", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings38": {
     "internalName": "EquipmentRings38",
@@ -4409,7 +4572,8 @@
         {"item": "Bug4", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 40, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats53": {
     "internalName": "EquipmentHats53",
@@ -4432,7 +4596,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts15": {
     "internalName": "EquipmentShirts15",
@@ -4455,7 +4620,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants6": {
     "internalName": "EquipmentPants6",
@@ -4478,7 +4644,8 @@
         {"item": "SnowA1", "quantity": 8000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes5": {
     "internalName": "EquipmentShoes5",
@@ -4501,7 +4668,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching4": {
     "internalName": "EquipmentPunching4",
@@ -4532,7 +4700,8 @@
         {"item": "Copper", "quantity": 120, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 120, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword2": {
     "internalName": "EquipmentSword2",
@@ -4571,7 +4740,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows7": {
     "internalName": "EquipmentBows7",
@@ -4610,7 +4780,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands3": {
     "internalName": "EquipmentWands3",
@@ -4649,7 +4820,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools7": {
     "internalName": "EquipmentTools7",
@@ -4686,7 +4858,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBag5": {
     "internalName": "MaxCapBag5",
@@ -4706,7 +4879,8 @@
       "totals": [
         {"item": "Dementia", "quantity": 15000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet5": {
     "internalName": "EquipmentToolsHatchet5",
@@ -4743,7 +4917,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT5": {
     "internalName": "MaxCapBagT5",
@@ -4763,7 +4938,8 @@
       "totals": [
         {"item": "SaharanFoal", "quantity": 20000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod6": {
     "internalName": "FishingRod6",
@@ -4803,7 +4979,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi5": {
     "internalName": "MaxCapBagFi5",
@@ -4826,7 +5003,8 @@
         {"item": "Critter3A", "quantity": 4, "kind": "Item"},
         {"item": "Refinery1", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet6": {
     "internalName": "CatchingNet6",
@@ -4866,7 +5044,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB5": {
     "internalName": "MaxCapBagB5",
@@ -4886,7 +5065,8 @@
       "totals": [
         {"item": "Bug5", "quantity": 10000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet4": {
     "internalName": "TrapBoxSet4",
@@ -4914,7 +5094,8 @@
         {"item": "Refinery1", "quantity": 70, "kind": "Item"},
         {"item": "Critter2A", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr4": {
     "internalName": "MaxCapBagTr4",
@@ -4934,7 +5115,8 @@
       "totals": [
         {"item": "Critter4", "quantity": 15000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull4": {
     "internalName": "WorshipSkull4",
@@ -4962,7 +5144,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS4": {
     "internalName": "MaxCapBagS4",
@@ -4982,7 +5165,8 @@
       "totals": [
         {"item": "Soul3", "quantity": 10000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings28": {
     "internalName": "EquipmentRings28",
@@ -5011,7 +5195,8 @@
         {"item": "PureWater2", "quantity": 20, "kind": "Item"},
         {"item": "Refinery3", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings29": {
     "internalName": "EquipmentRings29",
@@ -5040,7 +5225,8 @@
         {"item": "PureWater2", "quantity": 20, "kind": "Item"},
         {"item": "Refinery3", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF5": {
     "internalName": "MaxCapBagF5",
@@ -5072,7 +5258,8 @@
         {"item": "Bug2", "quantity": 7500, "kind": "Item"},
         {"item": "FoodHealth6", "quantity": 1500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM6": {
     "internalName": "MaxCapBagM6",
@@ -5095,7 +5282,8 @@
         {"item": "SnowB1", "quantity": 15000, "kind": "Item"},
         {"item": "SnowB2a", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats54": {
     "internalName": "EquipmentHats54",
@@ -5127,7 +5315,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts27": {
     "internalName": "EquipmentShirts27",
@@ -5159,7 +5348,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants21": {
     "internalName": "EquipmentPants21",
@@ -5191,7 +5381,8 @@
         {"item": "SnowA1", "quantity": 8000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes22": {
     "internalName": "EquipmentShoes22",
@@ -5223,7 +5414,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching5": {
     "internalName": "EquipmentPunching5",
@@ -5257,7 +5449,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword3": {
     "internalName": "EquipmentSword3",
@@ -5304,7 +5497,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows8": {
     "internalName": "EquipmentBows8",
@@ -5351,7 +5545,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands7": {
     "internalName": "EquipmentWands7",
@@ -5398,7 +5593,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools11": {
     "internalName": "EquipmentTools11",
@@ -5440,7 +5636,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi6": {
     "internalName": "MaxCapBagMi6",
@@ -5460,7 +5657,8 @@
       "totals": [
         {"item": "Void", "quantity": 40000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet7": {
     "internalName": "EquipmentToolsHatchet7",
@@ -5502,7 +5700,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT6": {
     "internalName": "MaxCapBagT6",
@@ -5522,7 +5721,8 @@
       "totals": [
         {"item": "Tree7", "quantity": 30000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod7": {
     "internalName": "FishingRod7",
@@ -5570,7 +5770,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi6": {
     "internalName": "MaxCapBagFi6",
@@ -5590,7 +5791,8 @@
       "totals": [
         {"item": "Fish4", "quantity": 40000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet7": {
     "internalName": "CatchingNet7",
@@ -5635,7 +5837,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB6": {
     "internalName": "MaxCapBagB6",
@@ -5655,7 +5858,8 @@
       "totals": [
         {"item": "Bug6", "quantity": 30000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet5": {
     "internalName": "TrapBoxSet5",
@@ -5688,7 +5892,8 @@
         {"item": "Refinery1", "quantity": 70, "kind": "Item"},
         {"item": "Critter2A", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr5": {
     "internalName": "MaxCapBagTr5",
@@ -5708,7 +5913,8 @@
       "totals": [
         {"item": "Critter6", "quantity": 30000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull5": {
     "internalName": "WorshipSkull5",
@@ -5741,7 +5947,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS5": {
     "internalName": "MaxCapBagS5",
@@ -5761,7 +5968,8 @@
       "totals": [
         {"item": "Soul3", "quantity": 30000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF6": {
     "internalName": "MaxCapBagF6",
@@ -5792,7 +6000,8 @@
         {"item": "PureWater", "quantity": 60, "kind": "Item"},
         {"item": "Soul2", "quantity": 2100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM7": {
     "internalName": "MaxCapBagM7",
@@ -5815,7 +6024,8 @@
         {"item": "SnowC3", "quantity": 20000, "kind": "Item"},
         {"item": "SnowC4a", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Trophy20": {
     "internalName": "Trophy20",
@@ -5835,7 +6045,8 @@
       "totals": [
         {"item": "Trophy2", "quantity": 75, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSmithingTabs4": {
     "internalName": "EquipmentSmithingTabs4",
@@ -5864,7 +6075,8 @@
         {"item": "Critter6A", "quantity": 10, "kind": "Item"},
         {"item": "Refinery3", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats61": {
     "internalName": "EquipmentHats61",
@@ -5900,7 +6112,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats58": {
     "internalName": "EquipmentHats58",
@@ -5933,7 +6146,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats59": {
     "internalName": "EquipmentHats59",
@@ -5966,7 +6180,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats60": {
     "internalName": "EquipmentHats60",
@@ -5999,7 +6214,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts31": {
     "internalName": "EquipmentShirts31",
@@ -6046,7 +6262,8 @@
         {"item": "Copper", "quantity": 240, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 240, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts28": {
     "internalName": "EquipmentShirts28",
@@ -6079,7 +6296,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts29": {
     "internalName": "EquipmentShirts29",
@@ -6112,7 +6330,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts30": {
     "internalName": "EquipmentShirts30",
@@ -6145,7 +6364,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodTrapping1": {
     "internalName": "FoodTrapping1",
@@ -6168,7 +6388,8 @@
         {"item": "Critter2", "quantity": 100, "kind": "Item"},
         {"item": "PureWater", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodWorship1": {
     "internalName": "FoodWorship1",
@@ -6191,7 +6412,8 @@
         {"item": "Soul2", "quantity": 70, "kind": "Item"},
         {"item": "PureWater", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "InvBag109": {
     "internalName": "InvBag109",
@@ -6217,7 +6439,8 @@
         {"item": "SnowA2", "quantity": 2000, "kind": "Item"},
         {"item": "SnowA2a", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats66": {
     "internalName": "EquipmentHats66",
@@ -6243,7 +6466,8 @@
         {"item": "Critter9A", "quantity": 1, "kind": "Item"},
         {"item": "PureWater2", "quantity": 25, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeI1": {
     "internalName": "BadgeI1",
@@ -6282,7 +6506,8 @@
         {"item": "NPCtoken33", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken37", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeI2": {
     "internalName": "BadgeI2",
@@ -6308,7 +6533,8 @@
         {"item": "Critter8A", "quantity": 4, "kind": "Item"},
         {"item": "Quest58", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "BadgeI3": {
     "internalName": "BadgeI3",
@@ -6354,7 +6580,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Quest68": {
     "internalName": "Quest68",
@@ -6380,7 +6607,8 @@
         {"item": "SnowB5", "quantity": 20, "kind": "Item"},
         {"item": "IronBar", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken39": {
     "internalName": "NPCtoken39",
@@ -6406,7 +6634,8 @@
         {"item": "NPCtoken32", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken34", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken40": {
     "internalName": "NPCtoken40",
@@ -6432,7 +6661,8 @@
         {"item": "NPCtoken36", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken38", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "NPCtoken41": {
     "internalName": "NPCtoken41",
@@ -6455,7 +6685,8 @@
         {"item": "NPCtoken33", "quantity": 1, "kind": "Item"},
         {"item": "NPCtoken37", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant25": {
     "internalName": "EquipmentPendant25",
@@ -6481,7 +6712,8 @@
         {"item": "Chiz1", "quantity": 15, "kind": "Item"},
         {"item": "Chiz0", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats68": {
     "internalName": "EquipmentHats68",
@@ -6520,7 +6752,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts6": {
     "internalName": "EquipmentShirts6",
@@ -6559,7 +6792,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants9": {
     "internalName": "EquipmentPants9",
@@ -6598,7 +6832,8 @@
         {"item": "SnowA1", "quantity": 8000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes23": {
     "internalName": "EquipmentShoes23",
@@ -6637,7 +6872,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats70": {
     "internalName": "EquipmentHats70",
@@ -6673,7 +6909,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts32": {
     "internalName": "EquipmentShirts32",
@@ -6709,7 +6946,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants24": {
     "internalName": "EquipmentPants24",
@@ -6745,7 +6983,8 @@
         {"item": "SnowA1", "quantity": 8000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes24": {
     "internalName": "EquipmentShoes24",
@@ -6781,7 +7020,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching6": {
     "internalName": "EquipmentPunching6",
@@ -6819,7 +7059,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword4": {
     "internalName": "EquipmentSword4",
@@ -6870,7 +7111,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows9": {
     "internalName": "EquipmentBows9",
@@ -6921,7 +7163,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands8": {
     "internalName": "EquipmentWands8",
@@ -6972,7 +7215,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools8": {
     "internalName": "EquipmentTools8",
@@ -7019,7 +7263,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi7": {
     "internalName": "MaxCapBagMi7",
@@ -7042,7 +7287,8 @@
         {"item": "Lustre", "quantity": 110000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet6": {
     "internalName": "EquipmentToolsHatchet6",
@@ -7089,7 +7335,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT7": {
     "internalName": "MaxCapBagT7",
@@ -7112,7 +7359,8 @@
         {"item": "AlienTree", "quantity": 110000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod8": {
     "internalName": "FishingRod8",
@@ -7164,7 +7412,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi7": {
     "internalName": "MaxCapBagFi7",
@@ -7187,7 +7436,8 @@
         {"item": "Fish5", "quantity": 120000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet8": {
     "internalName": "CatchingNet8",
@@ -7237,7 +7487,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB7": {
     "internalName": "MaxCapBagB7",
@@ -7260,7 +7511,8 @@
         {"item": "Bug7", "quantity": 110000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet6": {
     "internalName": "TrapBoxSet6",
@@ -7298,7 +7550,8 @@
         {"item": "Refinery1", "quantity": 70, "kind": "Item"},
         {"item": "Critter2A", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr6": {
     "internalName": "MaxCapBagTr6",
@@ -7321,7 +7574,8 @@
         {"item": "Critter9", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull6": {
     "internalName": "WorshipSkull6",
@@ -7358,7 +7612,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS6": {
     "internalName": "MaxCapBagS6",
@@ -7381,7 +7636,8 @@
         {"item": "Soul4", "quantity": 90000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes26": {
     "internalName": "EquipmentShoes26",
@@ -7438,7 +7694,8 @@
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes27": {
     "internalName": "EquipmentShoes27",
@@ -7496,7 +7753,8 @@
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes28": {
     "internalName": "EquipmentShoes28",
@@ -7553,7 +7811,8 @@
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes29": {
     "internalName": "EquipmentShoes29",
@@ -7610,7 +7869,8 @@
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes31": {
     "internalName": "EquipmentShoes31",
@@ -7648,7 +7908,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes33": {
     "internalName": "EquipmentShoes33",
@@ -7686,7 +7947,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF7": {
     "internalName": "MaxCapBagF7",
@@ -7715,7 +7977,8 @@
         {"item": "GalaxyA2b", "quantity": 10, "kind": "Item"},
         {"item": "Refinery4", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM8": {
     "internalName": "MaxCapBagM8",
@@ -7741,7 +8004,8 @@
         {"item": "GalaxyA2b", "quantity": 10, "kind": "Item"},
         {"item": "Refinery4", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats71": {
     "internalName": "EquipmentHats71",
@@ -7785,7 +8049,8 @@
         {"item": "Critter1", "quantity": 5000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts33": {
     "internalName": "EquipmentShirts33",
@@ -7829,7 +8094,8 @@
         {"item": "Soul1", "quantity": 1000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 350, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants25": {
     "internalName": "EquipmentPants25",
@@ -7873,7 +8139,8 @@
         {"item": "SnowA1", "quantity": 8000, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes25": {
     "internalName": "EquipmentShoes25",
@@ -7917,7 +8184,8 @@
         {"item": "Critter1A", "quantity": 3, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching7": {
     "internalName": "EquipmentPunching7",
@@ -7960,7 +8228,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword5": {
     "internalName": "EquipmentSword5",
@@ -8019,7 +8288,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows10": {
     "internalName": "EquipmentBows10",
@@ -8078,7 +8348,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands9": {
     "internalName": "EquipmentWands9",
@@ -8137,7 +8408,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools12": {
     "internalName": "EquipmentTools12",
@@ -8189,7 +8461,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi8": {
     "internalName": "MaxCapBagMi8",
@@ -8215,7 +8488,8 @@
         {"item": "GalaxyC1b", "quantity": 1, "kind": "Item"},
         {"item": "Refinery5", "quantity": 400, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet8": {
     "internalName": "EquipmentToolsHatchet8",
@@ -8267,7 +8541,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT8": {
     "internalName": "MaxCapBagT8",
@@ -8293,7 +8568,8 @@
         {"item": "GalaxyC1b", "quantity": 1, "kind": "Item"},
         {"item": "Refinery5", "quantity": 300, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod9": {
     "internalName": "FishingRod9",
@@ -8350,7 +8626,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi8": {
     "internalName": "MaxCapBagFi8",
@@ -8373,7 +8650,8 @@
         {"item": "Fish7", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet9": {
     "internalName": "CatchingNet9",
@@ -8428,7 +8706,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB8": {
     "internalName": "MaxCapBagB8",
@@ -8451,7 +8730,8 @@
         {"item": "Bug8", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet7": {
     "internalName": "TrapBoxSet7",
@@ -8491,7 +8771,8 @@
         {"item": "Refinery1", "quantity": 70, "kind": "Item"},
         {"item": "Critter2A", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr7": {
     "internalName": "MaxCapBagTr7",
@@ -8514,7 +8795,8 @@
         {"item": "Critter10", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull7": {
     "internalName": "WorshipSkull7",
@@ -8553,7 +8835,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS7": {
     "internalName": "MaxCapBagS7",
@@ -8576,7 +8859,8 @@
         {"item": "Soul5", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF8": {
     "internalName": "MaxCapBagF8",
@@ -8602,7 +8886,8 @@
         {"item": "Refinery6", "quantity": 800, "kind": "Item"},
         {"item": "GalaxyC1b", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM9": {
     "internalName": "MaxCapBagM9",
@@ -8628,7 +8913,8 @@
         {"item": "GalaxyC1b", "quantity": 5, "kind": "Item"},
         {"item": "Refinery6", "quantity": 800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings30": {
     "internalName": "EquipmentRings30",
@@ -8654,7 +8940,8 @@
         {"item": "GalaxyA1", "quantity": 100000, "kind": "Item"},
         {"item": "EquipmentRings25", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSmithingTabs5": {
     "internalName": "EquipmentSmithingTabs5",
@@ -8683,7 +8970,8 @@
         {"item": "Bug8", "quantity": 150000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "InvBag111": {
     "internalName": "InvBag111",
@@ -8712,7 +9000,8 @@
         {"item": "AlienTree", "quantity": 20000, "kind": "Item"},
         {"item": "Soul5", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "DNAgun1": {
     "internalName": "DNAgun1",
@@ -8735,7 +9024,8 @@
         {"item": "DesertC2b", "quantity": 100, "kind": "Item"},
         {"item": "DNAgun0", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "DNAgun2": {
     "internalName": "DNAgun2",
@@ -8761,7 +9051,8 @@
         {"item": "DesertC2b", "quantity": 100, "kind": "Item"},
         {"item": "DNAgun0", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "DNAgun3": {
     "internalName": "DNAgun3",
@@ -8790,7 +9081,8 @@
         {"item": "DesertC2b", "quantity": 100, "kind": "Item"},
         {"item": "DNAgun0", "quantity": 5, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Timecandy2": {
     "internalName": "Timecandy2",
@@ -8810,7 +9102,8 @@
       "totals": [
         {"item": "Timecandy1", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Timecandy3": {
     "internalName": "Timecandy3",
@@ -8831,7 +9124,8 @@
       "totals": [
         {"item": "Timecandy1", "quantity": 4, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Timecandy4": {
     "internalName": "Timecandy4",
@@ -8853,7 +9147,8 @@
       "totals": [
         {"item": "Timecandy1", "quantity": 12, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Timecandy5": {
     "internalName": "Timecandy5",
@@ -8876,7 +9171,8 @@
       "totals": [
         {"item": "Timecandy1", "quantity": 24, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats74": {
     "internalName": "EquipmentHats74",
@@ -8905,7 +9201,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts34": {
     "internalName": "EquipmentShirts34",
@@ -8934,7 +9231,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants8": {
     "internalName": "EquipmentPants8",
@@ -8963,7 +9261,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes34": {
     "internalName": "EquipmentShoes34",
@@ -8992,7 +9291,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats77": {
     "internalName": "EquipmentHats77",
@@ -9025,7 +9325,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts35": {
     "internalName": "EquipmentShirts35",
@@ -9058,7 +9359,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants26": {
     "internalName": "EquipmentPants26",
@@ -9091,7 +9393,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes35": {
     "internalName": "EquipmentShoes35",
@@ -9124,7 +9427,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching8": {
     "internalName": "EquipmentPunching8",
@@ -9172,7 +9476,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword6": {
     "internalName": "EquipmentSword6",
@@ -9235,7 +9540,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows11": {
     "internalName": "EquipmentBows11",
@@ -9298,7 +9604,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands10": {
     "internalName": "EquipmentWands10",
@@ -9361,7 +9668,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools9": {
     "internalName": "EquipmentTools9",
@@ -9415,7 +9723,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi9": {
     "internalName": "MaxCapBagMi9",
@@ -9435,7 +9744,8 @@
       "totals": [
         {"item": "Starfire", "quantity": 900000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet9": {
     "internalName": "EquipmentToolsHatchet9",
@@ -9489,7 +9799,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT9": {
     "internalName": "MaxCapBagT9",
@@ -9509,7 +9820,8 @@
       "totals": [
         {"item": "Tree9", "quantity": 900000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod10": {
     "internalName": "FishingRod10",
@@ -9568,7 +9880,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi9": {
     "internalName": "MaxCapBagFi9",
@@ -9588,7 +9901,8 @@
       "totals": [
         {"item": "Fish8", "quantity": 900000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet10": {
     "internalName": "CatchingNet10",
@@ -9645,7 +9959,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB9": {
     "internalName": "MaxCapBagB9",
@@ -9665,7 +9980,8 @@
       "totals": [
         {"item": "Bug9", "quantity": 900000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet8": {
     "internalName": "TrapBoxSet8",
@@ -9711,7 +10027,8 @@
         {"item": "Refinery1", "quantity": 70, "kind": "Item"},
         {"item": "Critter2A", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr8": {
     "internalName": "MaxCapBagTr8",
@@ -9734,7 +10051,8 @@
         {"item": "Critter10", "quantity": 900000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull9": {
     "internalName": "WorshipSkull9",
@@ -9782,7 +10100,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS8": {
     "internalName": "MaxCapBagS8",
@@ -9805,7 +10124,8 @@
         {"item": "Soul6", "quantity": 800000, "kind": "Item"},
         {"item": "Refinery4", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF9": {
     "internalName": "MaxCapBagF9",
@@ -9831,7 +10151,8 @@
         {"item": "FoodG9", "quantity": 50, "kind": "Item"},
         {"item": "FoodG10", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM10": {
     "internalName": "MaxCapBagM10",
@@ -9857,7 +10178,8 @@
         {"item": "LavaB1", "quantity": 600000, "kind": "Item"},
         {"item": "LavaA5b", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "Bullet3": {
     "internalName": "Bullet3",
@@ -9883,7 +10205,8 @@
         {"item": "Tree10", "quantity": 100, "kind": "Item"},
         {"item": "LavaB5", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSmithingTabs6": {
     "internalName": "EquipmentSmithingTabs6",
@@ -9912,7 +10235,8 @@
         {"item": "Bug10", "quantity": 1000000, "kind": "Item"},
         {"item": "KrukPart2", "quantity": 10, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats83": {
     "internalName": "EquipmentHats83",
@@ -9950,7 +10274,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts36": {
     "internalName": "EquipmentShirts36",
@@ -9985,7 +10310,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants27": {
     "internalName": "EquipmentPants27",
@@ -10020,7 +10346,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes36": {
     "internalName": "EquipmentShoes36",
@@ -10055,7 +10382,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching9": {
     "internalName": "EquipmentPunching9",
@@ -10111,7 +10439,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword7": {
     "internalName": "EquipmentSword7",
@@ -10182,7 +10511,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows12": {
     "internalName": "EquipmentBows12",
@@ -10253,7 +10583,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands11": {
     "internalName": "EquipmentWands11",
@@ -10324,7 +10655,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant30": {
     "internalName": "EquipmentPendant30",
@@ -10358,7 +10690,8 @@
         {"item": "Chiz1", "quantity": 15, "kind": "Item"},
         {"item": "Chiz0", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats107": {
     "internalName": "EquipmentHats107",
@@ -10384,7 +10717,8 @@
         {"item": "LavaA1", "quantity": 1000, "kind": "Item"},
         {"item": "LavaA1b", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes39": {
     "internalName": "EquipmentShoes39",
@@ -10439,7 +10773,8 @@
         {"item": "Critter1A", "quantity": 6, "kind": "Item"},
         {"item": "DementiaBar", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings35": {
     "internalName": "EquipmentRings35",
@@ -10479,7 +10814,8 @@
         {"item": "Refinery3", "quantity": 800, "kind": "Item"},
         {"item": "EquipmentKeychain24", "quantity": 1, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats105": {
     "internalName": "EquipmentHats105",
@@ -10522,7 +10858,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts37": {
     "internalName": "EquipmentShirts37",
@@ -10563,7 +10900,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants29": {
     "internalName": "EquipmentPants29",
@@ -10604,7 +10942,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes37": {
     "internalName": "EquipmentShoes37",
@@ -10645,7 +10984,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching10": {
     "internalName": "EquipmentPunching10",
@@ -10705,7 +11045,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword8": {
     "internalName": "EquipmentSword8",
@@ -10780,7 +11121,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows13": {
     "internalName": "EquipmentBows13",
@@ -10855,7 +11197,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands12": {
     "internalName": "EquipmentWands12",
@@ -10930,7 +11273,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools14": {
     "internalName": "EquipmentTools14",
@@ -10987,7 +11331,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi10": {
     "internalName": "MaxCapBagMi10",
@@ -11007,7 +11352,8 @@
       "totals": [
         {"item": "Marble", "quantity": 2000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet12": {
     "internalName": "EquipmentToolsHatchet12",
@@ -11064,7 +11410,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT10": {
     "internalName": "MaxCapBagT10",
@@ -11084,7 +11431,8 @@
       "totals": [
         {"item": "Tree12", "quantity": 2000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod11": {
     "internalName": "FishingRod11",
@@ -11146,7 +11494,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi10": {
     "internalName": "MaxCapBagFi10",
@@ -11166,7 +11515,8 @@
       "totals": [
         {"item": "Fish10", "quantity": 2000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet11": {
     "internalName": "CatchingNet11",
@@ -11226,7 +11576,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB10": {
     "internalName": "MaxCapBagB10",
@@ -11246,7 +11597,8 @@
       "totals": [
         {"item": "Bug11", "quantity": 2000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet9": {
     "internalName": "TrapBoxSet9",
@@ -11297,7 +11649,8 @@
         {"item": "Refinery1", "quantity": 70, "kind": "Item"},
         {"item": "Critter2A", "quantity": 2, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr9": {
     "internalName": "MaxCapBagTr9",
@@ -11320,7 +11673,8 @@
         {"item": "Critter9", "quantity": 1500000, "kind": "Item"},
         {"item": "Refinery2", "quantity": 300000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull10": {
     "internalName": "WorshipSkull10",
@@ -11371,7 +11725,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS9": {
     "internalName": "MaxCapBagS9",
@@ -11394,7 +11749,8 @@
         {"item": "Soul6", "quantity": 2000000, "kind": "Item"},
         {"item": "Refinery3", "quantity": 125000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF10": {
     "internalName": "MaxCapBagF10",
@@ -11417,7 +11773,8 @@
         {"item": "FoodHealth17", "quantity": 2000000, "kind": "Item"},
         {"item": "FoodG12", "quantity": 500, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM11": {
     "internalName": "MaxCapBagM11",
@@ -11443,7 +11800,8 @@
         {"item": "SpiA3", "quantity": 1200000, "kind": "Item"},
         {"item": "SpiA2b", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentRings36": {
     "internalName": "EquipmentRings36",
@@ -11466,7 +11824,8 @@
         {"item": "EquipmentRings18", "quantity": 1, "kind": "Item"},
         {"item": "SpiD3", "quantity": 10000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPendant35": {
     "internalName": "EquipmentPendant35",
@@ -11495,7 +11854,8 @@
         {"item": "SpiD2", "quantity": 10000000, "kind": "Item"},
         {"item": "SpiB2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats106": {
     "internalName": "EquipmentHats106",
@@ -11546,7 +11906,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts38": {
     "internalName": "EquipmentShirts38",
@@ -11595,7 +11956,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants30": {
     "internalName": "EquipmentPants30",
@@ -11644,7 +12006,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes38": {
     "internalName": "EquipmentShoes38",
@@ -11693,7 +12056,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching11": {
     "internalName": "EquipmentPunching11",
@@ -11761,7 +12125,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword9": {
     "internalName": "EquipmentSword9",
@@ -11841,7 +12206,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows14": {
     "internalName": "EquipmentBows14",
@@ -11921,7 +12287,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands13": {
     "internalName": "EquipmentWands13",
@@ -12001,7 +12368,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools15": {
     "internalName": "EquipmentTools15",
@@ -12064,7 +12432,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi11": {
     "internalName": "MaxCapBagMi11",
@@ -12084,7 +12453,8 @@
       "totals": [
         {"item": "Godshard", "quantity": 5000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet10": {
     "internalName": "EquipmentToolsHatchet10",
@@ -12150,7 +12520,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT11": {
     "internalName": "MaxCapBagT11",
@@ -12170,7 +12541,8 @@
       "totals": [
         {"item": "Tree13", "quantity": 5000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod12": {
     "internalName": "FishingRod12",
@@ -12238,7 +12610,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi11": {
     "internalName": "MaxCapBagFi11",
@@ -12258,7 +12631,8 @@
       "totals": [
         {"item": "Fish12", "quantity": 5000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet12": {
     "internalName": "CatchingNet12",
@@ -12324,7 +12698,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB11": {
     "internalName": "MaxCapBagB11",
@@ -12344,7 +12719,8 @@
       "totals": [
         {"item": "Bug13", "quantity": 5000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet10": {
     "internalName": "TrapBoxSet10",
@@ -12399,7 +12775,8 @@
         {"item": "Critter4A", "quantity": 5, "kind": "Item"},
         {"item": "Refinery1", "quantity": 70, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr10": {
     "internalName": "MaxCapBagTr10",
@@ -12419,7 +12796,8 @@
       "totals": [
         {"item": "Critter5", "quantity": 5555555, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull11": {
     "internalName": "WorshipSkull11",
@@ -12475,7 +12853,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS10": {
     "internalName": "MaxCapBagS10",
@@ -12495,7 +12874,8 @@
       "totals": [
         {"item": "Soul7", "quantity": 5000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF11": {
     "internalName": "MaxCapBagF11",
@@ -12518,7 +12898,8 @@
         {"item": "FoodHealth16", "quantity": 10000000, "kind": "Item"},
         {"item": "FoodG11", "quantity": 30000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM12": {
     "internalName": "MaxCapBagM12",
@@ -12544,7 +12925,8 @@
         {"item": "SpiD1", "quantity": 1000000, "kind": "Item"},
         {"item": "SpiB2b", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FoodG13": {
     "internalName": "FoodG13",
@@ -12573,7 +12955,8 @@
         {"item": "GalaxyC1b", "quantity": 1, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 10, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSmithingTabs7": {
     "internalName": "EquipmentSmithingTabs7",
@@ -12602,7 +12985,8 @@
         {"item": "Bug13", "quantity": 25000000, "kind": "Item"},
         {"item": "EmpPart", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats119": {
     "internalName": "EquipmentHats119",
@@ -12654,7 +13038,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts39": {
     "internalName": "EquipmentShirts39",
@@ -12704,7 +13089,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants31": {
     "internalName": "EquipmentPants31",
@@ -12754,7 +13140,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes40": {
     "internalName": "EquipmentShoes40",
@@ -12804,7 +13191,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats123": {
     "internalName": "EquipmentHats123",
@@ -12859,7 +13247,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts41": {
     "internalName": "EquipmentShirts41",
@@ -12915,7 +13304,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants32": {
     "internalName": "EquipmentPants32",
@@ -12971,7 +13361,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes41": {
     "internalName": "EquipmentShoes41",
@@ -13027,7 +13418,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching12": {
     "internalName": "EquipmentPunching12",
@@ -13096,7 +13488,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword10": {
     "internalName": "EquipmentSword10",
@@ -13181,7 +13574,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows15": {
     "internalName": "EquipmentBows15",
@@ -13266,7 +13660,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands14": {
     "internalName": "EquipmentWands14",
@@ -13351,7 +13746,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools16": {
     "internalName": "EquipmentTools16",
@@ -13416,7 +13812,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi12": {
     "internalName": "MaxCapBagMi12",
@@ -13436,7 +13833,8 @@
       "totals": [
         {"item": "Prehistrium", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentToolsHatchet13": {
     "internalName": "EquipmentToolsHatchet13",
@@ -13503,7 +13901,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT12": {
     "internalName": "MaxCapBagT12",
@@ -13523,7 +13922,8 @@
       "totals": [
         {"item": "Tree14", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "FishingRod13": {
     "internalName": "FishingRod13",
@@ -13593,7 +13993,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi12": {
     "internalName": "MaxCapBagFi12",
@@ -13613,7 +14014,8 @@
       "totals": [
         {"item": "Fish11", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "CatchingNet13": {
     "internalName": "CatchingNet13",
@@ -13681,7 +14083,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB12": {
     "internalName": "MaxCapBagB12",
@@ -13701,7 +14104,8 @@
       "totals": [
         {"item": "Bug15", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "TrapBoxSet11": {
     "internalName": "TrapBoxSet11",
@@ -13760,7 +14164,8 @@
         {"item": "Critter4A", "quantity": 5, "kind": "Item"},
         {"item": "Refinery1", "quantity": 70, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr11": {
     "internalName": "MaxCapBagTr11",
@@ -13783,7 +14188,8 @@
         {"item": "Critter11", "quantity": 1500000, "kind": "Item"},
         {"item": "Refinery5", "quantity": 10000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "WorshipSkull12": {
     "internalName": "WorshipSkull12",
@@ -13843,7 +14249,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS11": {
     "internalName": "MaxCapBagS11",
@@ -13866,7 +14273,8 @@
         {"item": "Soul8", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagF12": {
     "internalName": "MaxCapBagF12",
@@ -13889,7 +14297,8 @@
         {"item": "FoodHealth19", "quantity": 2000000, "kind": "Item"},
         {"item": "FoodG14", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagM13": {
     "internalName": "MaxCapBagM13",
@@ -13915,7 +14324,8 @@
         {"item": "w7A9", "quantity": 200000, "kind": "Item"},
         {"item": "w7A6", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentHats151": {
     "internalName": "EquipmentHats151",
@@ -13923,7 +14333,7 @@
       {"item": "EquipmentHats119", "quantity": 1, "kind": "Item"},
       {"item": "PrehistriumBar", "quantity": 150000, "kind": "Item"}
     ],
-    "displayName": null,
+    "displayName": "Brimstone Fullhelm",
     "levelReqToCraft": null,
     "expGiven": null,
     "craftNumber": 25,
@@ -13970,7 +14380,8 @@
         {"item": "StarfireBar", "quantity": 20000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 4000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShirts42": {
     "internalName": "EquipmentShirts42",
@@ -14026,7 +14437,8 @@
         {"item": "StarfireBar", "quantity": 10000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 2800, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPants33": {
     "internalName": "EquipmentPants33",
@@ -14082,7 +14494,8 @@
         {"item": "StarfireBar", "quantity": 5000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 1600, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentShoes42": {
     "internalName": "EquipmentShoes42",
@@ -14138,7 +14551,8 @@
         {"item": "StarfireBar", "quantity": 3000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 750, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentPunching13": {
     "internalName": "EquipmentPunching13",
@@ -14207,7 +14621,8 @@
         {"item": "GoldBar", "quantity": 800, "kind": "Item"},
         {"item": "DesertC2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentSword11": {
     "internalName": "EquipmentSword11",
@@ -14292,7 +14707,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CraftMat5", "quantity": 125, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentBows16": {
     "internalName": "EquipmentBows16",
@@ -14377,7 +14793,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "BirchTree", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentWands15": {
     "internalName": "EquipmentWands15",
@@ -14462,7 +14879,8 @@
         {"item": "Jungle1", "quantity": 125, "kind": "Item"},
         {"item": "CopperBar", "quantity": 30, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "EquipmentTools17": {
     "internalName": "EquipmentTools17",
@@ -14527,7 +14945,8 @@
         {"item": "GoldBar", "quantity": 400, "kind": "Item"},
         {"item": "Iron", "quantity": 100, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagMi13": {
     "internalName": "MaxCapBagMi13",
@@ -14547,7 +14966,8 @@
       "totals": [
         {"item": "Prehistrium", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "EquipmentToolsHatchet14": {
     "internalName": "EquipmentToolsHatchet14",
@@ -14614,7 +15034,8 @@
         {"item": "DesertA3", "quantity": 2000, "kind": "Item"},
         {"item": "JungleTree", "quantity": 200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagT13": {
     "internalName": "MaxCapBagT13",
@@ -14634,7 +15055,8 @@
       "totals": [
         {"item": "Tree14", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "FishingRod14": {
     "internalName": "FishingRod14",
@@ -14704,7 +15126,8 @@
         {"item": "IronBar", "quantity": 300, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagFi13": {
     "internalName": "MaxCapBagFi13",
@@ -14724,7 +15147,8 @@
       "totals": [
         {"item": "Fish11", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "CatchingNet14": {
     "internalName": "CatchingNet14",
@@ -14792,7 +15216,8 @@
         {"item": "ForestTree", "quantity": 800, "kind": "Item"},
         {"item": "PureWater", "quantity": 3, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagB13": {
     "internalName": "MaxCapBagB13",
@@ -14812,7 +15237,8 @@
       "totals": [
         {"item": "Bug15", "quantity": 50000000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "TrapBoxSet12": {
     "internalName": "TrapBoxSet12",
@@ -14871,7 +15297,8 @@
         {"item": "Critter4A", "quantity": 5, "kind": "Item"},
         {"item": "Refinery1", "quantity": 70, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagTr12": {
     "internalName": "MaxCapBagTr12",
@@ -14894,7 +15321,8 @@
         {"item": "Critter11", "quantity": 1500000, "kind": "Item"},
         {"item": "Refinery5", "quantity": 10000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "WorshipSkull13": {
     "internalName": "WorshipSkull13",
@@ -14954,7 +15382,8 @@
         {"item": "Refinery1", "quantity": 75, "kind": "Item"},
         {"item": "Soul2", "quantity": 1200, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   },
   "MaxCapBagS12": {
     "internalName": "MaxCapBagS12",
@@ -14977,7 +15406,8 @@
         {"item": "Soul8", "quantity": 100000, "kind": "Item"},
         {"item": "Refinery6", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "MaxCapBagF13": {
     "internalName": "MaxCapBagF13",
@@ -15000,7 +15430,8 @@
         {"item": "FoodHealth19", "quantity": 2000000, "kind": "Item"},
         {"item": "FoodG14", "quantity": 5000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "MaxCapBagM14": {
     "internalName": "MaxCapBagM14",
@@ -15026,7 +15457,8 @@
         {"item": "w7A9", "quantity": 200000, "kind": "Item"},
         {"item": "w7A6", "quantity": 1000, "kind": "Item"}
       ]
-    }
+    },
+    "defined": false
   },
   "EquipmentSmithingTabs8": {
     "internalName": "EquipmentSmithingTabs8",
@@ -15055,6 +15487,7 @@
         {"item": "SpiD2", "quantity": 10000000, "kind": "Item"},
         {"item": "SpiB2b", "quantity": 50, "kind": "Item"}
       ]
-    }
+    },
+    "defined": true
   }
 }

@@ -1,4 +1,22 @@
 {
+  "R0:178": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:178",
+    "day": 178,
+    "first": {"name": "ryujinsan", "score": 91},
+    "second": {"name": "TheReturnedxD", "score": 89},
+    "third": {"name": "Cassarcy1", "score": 89}
+  },
+  "R0:177": {
+    "board": "R0",
+    "boardName": "Beginner Raid",
+    "slot": "R0:177",
+    "day": 177,
+    "first": {"name": "TheReturnedxD", "score": 89},
+    "second": {"name": "Cassarcy1", "score": 89},
+    "third": {"name": "F1N4L_8", "score": 88}
+  },
   "R0:165": {
     "board": "R0",
     "boardName": "Beginner Raid",
@@ -259,6 +277,42 @@
     "first": {"name": "Tyjan", "score": 35},
     "second": {"name": "pdtin", "score": 31},
     "third": {"name": "PitBorn", "score": 31}
+  },
+  "T0:304": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:304",
+    "day": 304,
+    "first": {"name": "heyoooooooooo", "score": 2},
+    "second": {"name": "YinYang1357", "score": 2},
+    "third": {"name": "szillaz", "score": 2}
+  },
+  "T0:303": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:303",
+    "day": 303,
+    "first": {"name": "YinYang1357", "score": 1},
+    "second": {"name": "GrumpiestHippo", "score": 1},
+    "third": {"name": "AlThane", "score": 1}
+  },
+  "T0:302": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:302",
+    "day": 302,
+    "first": {"name": "Objekt_01", "score": 0},
+    "second": {"name": "Zenos0", "score": 0},
+    "third": {"name": "szillaz", "score": 0}
+  },
+  "T0:301": {
+    "board": "T0",
+    "boardName": "Bronze",
+    "slot": "T0:301",
+    "day": 301,
+    "first": {"name": "heyoooooooooo", "score": 0},
+    "second": {"name": "Faeturim", "score": 0},
+    "third": {"name": "Objekt_01", "score": 0}
   },
   "T0:299": {
     "board": "T0",
@@ -592,6 +646,42 @@
     "first": {"name": "heyoooooooooo", "score": 13},
     "second": {"name": "Rehummir", "score": 13},
     "third": {"name": "Chauntea666", "score": 13}
+  },
+  "T1:304": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:304",
+    "day": 304,
+    "first": {"name": "yuguito", "score": 12},
+    "second": {"name": "Smilehul", "score": 12},
+    "third": {"name": "Witt187", "score": 12}
+  },
+  "T1:303": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:303",
+    "day": 303,
+    "first": {"name": "Schmerzy", "score": 10},
+    "second": {"name": "grimmdus", "score": 10},
+    "third": {"name": "or3301", "score": 10}
+  },
+  "T1:302": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:302",
+    "day": 302,
+    "first": {"name": "Bjhop", "score": 7},
+    "second": {"name": "yuguito", "score": 7},
+    "third": {"name": "stan23", "score": 7}
+  },
+  "T1:301": {
+    "board": "T1",
+    "boardName": "Silver",
+    "slot": "T1:301",
+    "day": 301,
+    "first": {"name": "elizoas", "score": 4},
+    "second": {"name": "roke91", "score": 4},
+    "third": {"name": "MuffinSamurai", "score": 4}
   },
   "T1:299": {
     "board": "T1",
@@ -1150,6 +1240,42 @@
     "first": {"name": "bananafoot", "score": 68},
     "second": {"name": "nyanbinarys", "score": 68},
     "third": {"name": "Gonjathegray", "score": 68}
+  },
+  "T2:304": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:304",
+    "day": 304,
+    "first": {"name": "kynta", "score": 67},
+    "second": {"name": "Kharzark", "score": 62},
+    "third": {"name": "Polarthief", "score": 61}
+  },
+  "T2:303": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:303",
+    "day": 303,
+    "first": {"name": "kynta", "score": 54},
+    "second": {"name": "Recursively", "score": 53},
+    "third": {"name": "Mijolnir", "score": 51}
+  },
+  "T2:302": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:302",
+    "day": 302,
+    "first": {"name": "Recursively", "score": 48},
+    "second": {"name": "Lucyler", "score": 47},
+    "third": {"name": "Polarthief", "score": 44}
+  },
+  "T2:301": {
+    "board": "T2",
+    "boardName": "Gold",
+    "slot": "T2:301",
+    "day": 301,
+    "first": {"name": "Lucyler", "score": 38},
+    "second": {"name": "Polarthief", "score": 35},
+    "third": {"name": "DoggoYT", "score": 31}
   },
   "T2:299": {
     "board": "T2",

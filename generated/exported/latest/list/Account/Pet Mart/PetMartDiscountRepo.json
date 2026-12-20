@@ -1,12 +1,12 @@
 [
-  {"mart": "Pet Mart", "discount": 10, "times": 33, "share": 0.1064516129032258},
-  {"mart": "Pet Mart", "discount": 15, "times": 4, "share": 0.012903225806451613},
-  {"mart": "Pet Mart", "discount": 20, "times": 14, "share": 0.04516129032258064},
-  {"mart": "Pet Mart", "discount": 30, "times": 5, "share": 0.016129032258064516},
-  {"mart": "Pet Mart", "discount": 50, "times": 2, "share": 0.0064516129032258064},
-  {"mart": "Pet Mart+", "discount": 10, "times": 27, "share": 0.08709677419354839},
-  {"mart": "Pet Mart+", "discount": 15, "times": 12, "share": 0.03870967741935484},
-  {"mart": "Pet Mart+", "discount": 20, "times": 11, "share": 0.035483870967741936},
-  {"mart": "Pet Mart+", "discount": 30, "times": 5, "share": 0.016129032258064516},
-  {"mart": "Pet Mart+", "discount": 50, "times": 5, "share": 0.016129032258064516}
+  {"mart": "Pet Mart", "discount": 10, "times": 34, "share": 0.10149253731343283},
+  {"mart": "Pet Mart", "discount": 15, "times": 4, "share": 0.011940298507462687},
+  {"mart": "Pet Mart", "discount": 20, "times": 16, "share": 0.04776119402985075},
+  {"mart": "Pet Mart", "discount": 30, "times": 5, "share": 0.014925373134328358},
+  {"mart": "Pet Mart", "discount": 50, "times": 2, "share": 0.005970149253731343},
+  {"mart": "Pet Mart+", "discount": 10, "times": 31, "share": 0.09253731343283582},
+  {"mart": "Pet Mart+", "discount": 15, "times": 14, "share": 0.041791044776119404},
+  {"mart": "Pet Mart+", "discount": 20, "times": 14, "share": 0.041791044776119404},
+  {"mart": "Pet Mart+", "discount": 30, "times": 6, "share": 0.01791044776119403},
+  {"mart": "Pet Mart+", "discount": 50, "times": 5, "share": 0.014925373134328358}
 ]

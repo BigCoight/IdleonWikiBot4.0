@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 6",
  "system": "Tesseract",
@@ -64,6 +64,2638 @@
     }
    ],
    "size": 1515
+  },
+  {
+   "build": "0.2.41",
+   "old": "0.2.40a",
+   "tables": [
+    {
+     "name": "Rules",
+     "new": [
+      {
+       "name": "tesseract",
+       "key": "tesseract",
+       "picture": "Tesseract.png",
+       "fields": [
+        {
+         "label": "Prisma base",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Prisma growth",
+         "after": "{{Numdisplay|1.27}}"
+        },
+        {
+         "label": "Prisma mult base",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Prisma mult cap",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Charge start",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Charge floor",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Charge bonus cap",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Tenteyecle talent",
+         "after": "{{Numdisplay|483}}"
+        },
+        {
+         "label": "Cosmos base",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Maps without arcane energy",
+         "after": "1) ForestBOSS · 2) zDesertNightZboss · 3) ySnowCBOSS · 4) xSpaceaaTown · 5) wLavaCBOSS · 6) vSpiritCBOSS · 7) ySnowD3 · 8) xSpaceRift"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Rules",
+     "place": [
+      "World 6",
+      "Tesseract"
+     ],
+     "repository": "TesseractRulesRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Inviting a Plus One",
+       "key": "Inviting a Plus One",
+       "picture": "ArcaneUpg26.png",
+       "fields": [
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|500}}",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Upgrade",
+     "place": [
+      "World 6",
+      "Tesseract"
+     ],
+     "repository": "TesseractUpgradeRepo"
+    }
+   ],
+   "size": 6875
+  },
+  {
+   "build": "0.2.40a",
+   "old": "0.2.40",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Arcanist Accuracy III",
+       "key": "Arcanist Accuracy III",
+       "picture": "ArcaneUpg19.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}} · {{Numdisplay|3999996}}",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist of All Trades",
+       "key": "Arcanist of All Trades",
+       "picture": "ArcaneUpg22.png",
+       "fields": [
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|1.2}}",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Doubulon Hoarding",
+       "key": "Doubulon Hoarding",
+       "picture": "ArcaneUpg27.png",
+       "fields": [
+        {
+         "label": "Cost scaling",
+         "before": "{{Numdisplay|1.25}}",
+         "after": "{{Numdisplay|1.28}}"
+        },
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Parallel Golden Food",
+       "key": "Parallel Golden Food",
+       "picture": "ArcaneUpg30.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "{1 per level}% chance for Statues to drop with 2x Quantity",
+         "after": "{1 per level}% chance for Golden Food to drop with 2x Quantity"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy IV",
+       "key": "Arcanist Accuracy IV",
+       "picture": "ArcaneUpg38.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|7999992}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist of All Trades II",
+       "key": "Arcanist of All Trades II",
+       "picture": "ArcaneUpg44.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}} · {{Numdisplay|5999994}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy V",
+       "key": "Arcanist Accuracy V",
+       "picture": "ArcaneUpg52.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|10}}",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|9999990}}",
+         "after": "{{Numdisplay|1200}} · {{Numdisplay|12000}} · {{Numdisplay|120000}} · {{Numdisplay|1200000}} · {{Numdisplay|11999988}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Upgrade",
+     "place": [
+      "World 6",
+      "Tesseract"
+     ],
+     "repository": "TesseractUpgradeRepo"
+    }
+   ],
+   "size": 18480
+  },
+  {
+   "build": "0.2.40",
+   "old": "0.2.38b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Arcanist Damage",
+       "key": "Arcanist Damage",
+       "picture": "ArcaneUpg0.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Damage in Arcanist Form"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy",
+       "key": "Arcanist Accuracy",
+       "picture": "ArcaneUpg1.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Accuracy in Arcanist Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Defence",
+       "key": "Arcanist Defence",
+       "picture": "ArcaneUpg2.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Defence in Arcanist Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "The Prisma Bubble is Real",
+       "key": "The Prisma Bubble is Real",
+       "picture": "ArcaneUpg3.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "While in Arcanist Form, 1 in $ mobs drop Prisma Bubbles"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Cataclysm",
+       "key": "Arcanist Cataclysm",
+       "picture": "ArcaneUpg4.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Total Damage in Arcanist Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wand Drops",
+       "key": "Wand Drops",
+       "picture": "ArcaneUpg5.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Description",
+         "after": "Mobs can drop Arcanist Weapons up to {5 per level}% Quality"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Damage II",
+       "key": "Arcanist Damage II",
+       "picture": "ArcaneUpg6.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level} Base Damage in Arcanist Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Tenteyecle Nostalgia",
+       "key": "Tenteyecle Nostalgia",
+       "picture": "ArcaneUpg7.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{2 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.27}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Description",
+         "after": "Tenteyecle now works again, but only has a $% chance"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Crits",
+       "key": "Arcanist Crits",
+       "picture": "ArcaneUpg8.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.4}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|105}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Critical Hit chance in Arcanist Form"
+        },
+        {
+         "label": "At level 70",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy II",
+       "key": "Arcanist Accuracy II",
+       "picture": "ArcaneUpg9.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level} Base Accuracy in Arcanist Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "World Ender",
+       "key": "World Ender",
+       "picture": "ArcaneUpg10.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|130}}"
+        },
+        {
+         "label": "Description",
+         "after": "Defeating the World Boss now unlocks the next world"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Defence II",
+       "key": "Arcanist Defence II",
+       "picture": "ArcaneUpg11.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|160}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level} Base Defence in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Singulon Hoarding",
+       "key": "Singulon Hoarding",
+       "picture": "ArcaneUpg12.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Arcanist Damage per POW 10 Purple Tachyon owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcane Charging",
+       "key": "Arcane Charging",
+       "picture": "ArcaneUpg13.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|220}}"
+        },
+        {
+         "label": "Description",
+         "after": "Arcane Crystals take $ kills to charge instead of 200"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Supercharge",
+       "key": "Arcanist Supercharge",
+       "picture": "ArcaneUpg14.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Critical Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Damage III",
+       "key": "Arcanist Damage III",
+       "picture": "ArcaneUpg15.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|800}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|290}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{4 per level} Base Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}} · {{Numdisplay|3999996}}"
+        }
+       ]
+      },
+      {
+       "name": "Spheres of Gold",
+       "key": "Spheres of Gold",
+       "picture": "ArcaneUpg16.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1200}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|330}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% extra Gold Balls earned in the Arcade"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Ripple in Spacetime",
+       "key": "Ripple in Spacetime",
+       "picture": "ArcaneUpg17.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1550}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.23}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|375}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Extra Tachyons"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Parallel Statues",
+       "key": "Parallel Statues",
+       "picture": "ArcaneUpg18.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.55}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|415}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 per level}% chance for Statues to drop with 2x Quantity"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 40",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy III",
+       "key": "Arcanist Accuracy III",
+       "picture": "ArcaneUpg19.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|3500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|460}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{4 per level} Base Accuracy in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}} · {{Numdisplay|3999996}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcane Basics",
+       "key": "Arcane Basics",
+       "picture": "ArcaneUpg20.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{2 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|510}}"
+        },
+        {
+         "label": "Description",
+         "after": "Basic attacks now do Arcane damage"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Fastcasting",
+       "key": "Fastcasting",
+       "picture": "ArcaneUpg21.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5800}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|560}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% faster Attack Speed while in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist of All Trades",
+       "key": "Arcanist of All Trades",
+       "picture": "ArcaneUpg22.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|6250}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|610}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Defence and Accuracy in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Ring Drops",
+       "key": "Ring Drops",
+       "picture": "ArcaneUpg23.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|670}}"
+        },
+        {
+         "label": "Description",
+         "after": "Mobs can drop Arcanist Rings up to {5 per level}% Quality"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Cataclysm II",
+       "key": "Arcanist Cataclysm II",
+       "picture": "ArcaneUpg24.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.21}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|735}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level}% Total Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Ethereal Opals",
+       "key": "Ethereal Opals",
+       "picture": "ArcaneUpg25.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|800}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Opals to give to villagers"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 25",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Inviting a Plus One",
+       "key": "Inviting a Plus One",
+       "picture": "ArcaneUpg26.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|890}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% chance for crystals to spawn +1 more Arcane Mob"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Doubulon Hoarding",
+       "key": "Doubulon Hoarding",
+       "picture": "ArcaneUpg27.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|11000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|990}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Arcanist Accuracy per POW 10 Brown Tachyons owned"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Jewel of Deadly Wrath",
+       "key": "Jewel of Deadly Wrath",
+       "picture": "ArcaneUpg28.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1050}}"
+        },
+        {
+         "label": "Description",
+         "after": "Permanently unlocks a new Jewel in the Lab"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Defence III",
+       "key": "Arcanist Defence III",
+       "picture": "ArcaneUpg29.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|13900}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1150}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level} Base Defence in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Parallel Golden Food",
+       "key": "Parallel Golden Food",
+       "picture": "ArcaneUpg30.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|7000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.55}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1250}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 per level}% chance for Statues to drop with 2x Quantity"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 40",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Cataclysm III",
+       "key": "Arcanist Cataclysm III",
+       "picture": "ArcaneUpg31.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|14500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1350}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{4 per level}% Total Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}} · {{Numdisplay|3999996}}"
+        }
+       ]
+      },
+      {
+       "name": "Villager Indoctrination",
+       "key": "Villager Indoctrination",
+       "picture": "ArcaneUpg32.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|16500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x Villager EXP gain in World 5"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10000.99}}"
+        }
+       ]
+      },
+      {
+       "name": "My Talents, and Mine Alone",
+       "key": "My Talents, and Mine Alone",
+       "picture": "ArcaneUpg33.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|9000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1650}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Talent PTS for the Arcane Cultist class only"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 200",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Verdon Hoarding",
+       "key": "Verdon Hoarding",
+       "picture": "ArcaneUpg34.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|19750}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.26}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1800}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Extra Tachyon per POW 10 Green Tachyons owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Jewel of the North Winds",
+       "key": "Jewel of the North Winds",
+       "picture": "ArcaneUpg35.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{3 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Permanently unlocks a new Jewel in the Lab"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Damage IV",
+       "key": "Arcanist Damage IV",
+       "picture": "ArcaneUpg36.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|14000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.04}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2050}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{6 per level} Base Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}} · {{Numdisplay|5999994}}"
+        }
+       ]
+      },
+      {
+       "name": "Eternal Stream",
+       "key": "Eternal Stream",
+       "picture": "ArcaneUpg37.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|20000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2350}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x higher Equinox Bar Fill Rate"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10000.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy IV",
+       "key": "Arcanist Accuracy IV",
+       "picture": "ArcaneUpg38.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2600}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{5 per level} Base Accuracy in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Fractal Tesseract",
+       "key": "Fractal Tesseract",
+       "picture": "ArcaneUpg39.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|40000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|2.35}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2750}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x higher bonuses from most Tesseract upgrades"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Astrology Cultism",
+       "key": "Astrology Cultism",
+       "picture": "ArcaneUpg40.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2850}}"
+        },
+        {
+         "label": "Description",
+         "after": "Seraph Cosmos's multiplier is now $x instead of 1.10x"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Bludon Hoarding",
+       "key": "Bludon Hoarding",
+       "picture": "ArcaneUpg41.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|57000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level}% Arcanist DEF per POW 10 Red Tachyons owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Cataclysm IV",
+       "key": "Arcanist Cataclysm IV",
+       "picture": "ArcaneUpg42.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|63000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3350}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{6 per level}% Total Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}} · {{Numdisplay|5999994}}"
+        }
+       ]
+      },
+      {
+       "name": "Jewel of Eternal Energy",
+       "key": "Jewel of Eternal Energy",
+       "picture": "ArcaneUpg43.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{5 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.09}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3700}}"
+        },
+        {
+         "label": "Description",
+         "after": "Permanently unlocks a new Jewel in the Lab"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist of All Trades II",
+       "key": "Arcanist of All Trades II",
+       "picture": "ArcaneUpg44.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|85000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.22}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3850}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{5 per level}% Defence and Accuracy in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Pinnacle of Prisma",
+       "key": "Pinnacle of Prisma",
+       "picture": "ArcaneUpg45.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Prisma Bubbles give $x higher bonuses instead of 2.00x"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Defence IV",
+       "key": "Arcanist Defence IV",
+       "picture": "ArcaneUpg46.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|120000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4300}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{8 per level} Base Defence in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|7999992}}"
+        }
+       ]
+      },
+      {
+       "name": "Gambit Grandmaster",
+       "key": "Gambit Grandmaster",
+       "picture": "ArcaneUpg47.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4600}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x higher total PTS in the Gambit Cavern"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 200",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Vicar of the Emperor",
+       "key": "Vicar of the Emperor",
+       "picture": "ArcaneUpg48.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|4.5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4900}}"
+        },
+        {
+         "label": "Description",
+         "after": "All bonuses from defeating The Emperor are {1 + 0.01 per level}x higher"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Massivon Hoarding",
+       "key": "Massivon Hoarding",
+       "picture": "ArcaneUpg49.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5100}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% cheaper upgrades per POW 10 Silver Tachyons owned"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Damage V",
+       "key": "Arcanist Damage V",
+       "picture": "ArcaneUpg50.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5400}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{10 per level} Base Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|9999990}}"
+        }
+       ]
+      },
+      {
+       "name": "Drop Rate Crossfire",
+       "key": "Drop Rate Crossfire",
+       "picture": "ArcaneUpg51.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|600000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5700}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 per level}% of your Drop Rate affects Prisma Bubble drop chance"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Accuracy V",
+       "key": "Arcanist Accuracy V",
+       "picture": "ArcaneUpg52.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5900}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{10 per level} Base Accuracy in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|9999990}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist Cataclysm V",
+       "key": "Arcanist Cataclysm V",
+       "picture": "ArcaneUpg53.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|950000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|6200}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{10 per level}% Total Damage in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|9999990}}"
+        }
+       ]
+      },
+      {
+       "name": "Endless Reductions",
+       "key": "Endless Reductions",
+       "picture": "ArcaneUpg54.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1200000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|6500}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% cheaper Summoning upgrades per Endless Mode Victory"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Arcanist of All Trades III",
+       "key": "Arcanist of All Trades III",
+       "picture": "ArcaneUpg55.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|6750}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{8 per level}% Defence and Accuracy in Arcanist Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|7999992}}"
+        }
+       ]
+      },
+      {
+       "name": "Aurion Hoarding",
+       "key": "Aurion Hoarding",
+       "picture": "ArcaneUpg56.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Extra Tachyons per POW 10 Gold Tachyons owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Universe Talent",
+       "key": "Universe Talent",
+       "picture": "ArcaneUpg57.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7300}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Talent LVs for all characters, always!"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 5",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Beyond All Limits",
+       "key": "Beyond All Limits",
+       "picture": "ArcaneUpg58.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7600}}"
+        },
+        {
+         "label": "Description",
+         "after": "The max Arcane Crystal bonus is +$x higher"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Boundless Energy",
+       "key": "Boundless Energy",
+       "picture": "ArcaneUpg59.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1999999999}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|99999}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7800}}"
+        },
+        {
+         "label": "Description",
+         "after": "These pages are missing..."
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Tesseract Upgrade",
+     "place": [
+      "World 6",
+      "Tesseract"
+     ],
+     "repository": "TesseractUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 204835,
+   "arrived": true
   }
  ]
 }

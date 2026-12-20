@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -18,7 +18,7 @@
        "half": 12000
       },
       "first": "1.19",
-      "last": "1.26",
+      "last": "1.27",
       "from": "2026-06-21",
       "formulas": [
        {
@@ -202,7 +202,7 @@
     "until": null,
     "until_build": null,
     "server": true,
-    "server_read": "2026-12-14"
+    "server_read": "2026-12-18"
    },
    "fields": [
     "base",

@@ -828,7 +828,7 @@ export const initMapRepo = () => {
             "world": "Blunder Hills",
             "enemy": "Godshard",
             "portalRequirements": [
-                0
+                80
             ],
             "maxOnScreen": 15,
             "mainNpc": "",

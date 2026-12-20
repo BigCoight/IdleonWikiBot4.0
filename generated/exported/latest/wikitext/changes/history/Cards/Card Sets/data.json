@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Cards",
  "system": "Card Sets",
@@ -10,74 +10,23 @@
    "old": "1.25",
    "tables": [
     {
-     "name": "Bonus",
+     "name": "Set",
      "new": [
       {
-       "name": "Dungeons set bonus",
-       "key": "13",
+       "name": "Extreme Resources",
+       "key": "Extreme Resources",
        "fields": [
         {
          "label": "Bonus",
-         "after": "x% Skill Exp (Multi)"
-        }
-       ]
-      }
-     ],
-     "table": "Card Set Bonus",
-     "place": [
-      "Cards",
-      "Card Sets"
-     ],
-     "repository": "CardSetBonusRepo"
-    },
-    {
-     "name": "Set",
-     "changed": [
-      {
-       "name": "Dungeons",
-       "key": "Dungeons",
-       "fields": [
-        {
-         "label": "Bonus",
-         "before": "x% more Dungeon Credits",
-         "after": "x% Skill Exp (Multi)"
+         "after": "{25 per level}% Skill Exp (Multi)"
         },
         {
          "label": "Scaling",
-         "before": "{{Numdisplay|5}}",
          "after": "{{Numdisplay|25}}"
-        }
-       ]
-      },
-      {
-       "name": "Bosses",
-       "key": "Bosses",
-       "fields": [
-        {
-         "label": "Bonus",
-         "before": "x% Dmg, Drop, and EXP",
-         "after": "x% more Dungeon Credits"
         },
         {
-         "label": "Scaling",
-         "before": "{{Numdisplay|6}}",
-         "after": "{{Numdisplay|5}}"
-        }
-       ]
-      },
-      {
-       "name": "Event",
-       "key": "Event",
-       "fields": [
-        {
-         "label": "Bonus",
-         "before": "x% Drop Rate",
-         "after": "x% Dmg, Drop, and EXP"
-        },
-        {
-         "label": "Scaling",
-         "before": "{{Numdisplay|7}}",
-         "after": "{{Numdisplay|6}}"
+         "label": "Image",
+         "after": "CardSet11.png"
         }
        ]
       }
@@ -90,7 +39,7 @@
      "repository": "CardSetRepo"
     }
    ],
-   "size": 4995
+   "size": 1720
   },
   {
    "build": "1.00",
@@ -194,6 +143,588 @@
     }
    ],
    "size": 5890
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Spirited Valley set bonus",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Multikill Per Tier"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    },
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Spirited Valley",
+       "key": "Spirited Valley",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% more Dungeon Credits",
+         "after": "x% Multikill Per Tier"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Shimmerfin Deep",
+       "key": "Shimmerfin Deep",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% more Dungeon Credits"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Dungeons",
+       "key": "Dungeons",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|7}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Bosses",
+       "key": "Bosses",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 5875
+  },
+  {
+   "build": "0.1.75b",
+   "old": "0.1.75a",
+   "tables": [
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Dungeons",
+       "key": "Dungeons",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 1235
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Smolderin' Plateau set bonus",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Fight AFK Gain Rate"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    },
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Smolderin' Plateau",
+       "key": "Smolderin' Plateau",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% more Dungeon Credits",
+         "after": "x% Fight AFK Gain Rate"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Spirited Valley",
+       "key": "Spirited Valley",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% more Dungeon Credits"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Shimmerfin Deep",
+       "key": "Shimmerfin Deep",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 5350
+  },
+  {
+   "build": "0.1.51",
+   "old": "0.1.50c",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Hyperion Nebula set bonus",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Crit Chance"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    }
+   ],
+   "size": 1160
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Hyperion Nebula",
+       "key": "Hyperion Nebula",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% more Dungeon Credits",
+         "after": "x% Crit Chance"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Smolderin' Plateau",
+       "key": "Smolderin' Plateau",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% more Dungeon Credits"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Spirited Valley",
+       "key": "Spirited Valley",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Shimmerfin Deep",
+       "key": "Shimmerfin Deep",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Drop Rate"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Dungeons",
+       "key": "Dungeons",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Drop Rate"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Bosses",
+       "key": "Bosses",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Drop Rate"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 6420
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Hyperion Nebula set bonus",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% more Dungeon Credits"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    },
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Hyperion Nebula",
+       "key": "Hyperion Nebula",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% more Dungeon Credits"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Smolderin' Plateau",
+       "key": "Smolderin' Plateau",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Spirited Valley",
+       "key": "Spirited Valley",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Drop Rate"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 5100
+  },
+  {
+   "build": "0.1.22",
+   "old": "0.1.21a",
+   "tables": [
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Hard Resources",
+       "key": "Hard Resources",
+       "fields": [
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 1295
+  },
+  {
+   "build": "0.1.21",
+   "old": "0.1.20b",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Hard Resources set bonus",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Skill Prowess",
+         "after": "x% Skill AFK Gain Rate"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    }
+   ],
+   "size": 1365
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Set bonus 7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Skill Prowess"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set Bonus",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetBonusRepo"
+    },
+    {
+     "name": "Set",
+     "changed": [
+      {
+       "name": "Hard Resources",
+       "key": "Hard Resources",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Dmg, Drop, and EXP",
+         "after": "x% Skill AFK Gain Rate"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|6}}",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Hyperion Nebula",
+       "key": "Hyperion Nebula",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "x% Drop Rate",
+         "after": "x% Dmg, Drop, and EXP"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Smolderin' Plateau",
+       "key": "Smolderin' Plateau",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "x% Drop Rate"
+        },
+        {
+         "label": "Scaling",
+         "before": "{{Numdisplay|0}}",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Card Set",
+     "place": [
+      "Cards",
+      "Card Sets"
+     ],
+     "repository": "CardSetRepo"
+    }
+   ],
+   "size": 4980
   }
  ]
 }

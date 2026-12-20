@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 5",
  "system": "Gaming",
@@ -3630,6 +3630,685 @@
     }
    ],
    "size": 144230
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Import",
+     "changed": [
+      {
+       "name": "Pong Controller",
+       "key": "Pong Controller",
+       "fields": [
+        {
+         "label": "Flavour",
+         "before": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the other rectangle will not be able to replicate your feat of skill.",
+         "after": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the opposing rectangle wont do it as well."
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Import",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingImportRepo"
+    },
+    {
+     "name": "Mutation",
+     "changed": [
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Mark y",
+         "before": "{{Numdisplay|200}}",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Mutation",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingMutationRepo"
+    }
+   ],
+   "size": 4020
+  },
+  {
+   "build": "0.1.81",
+   "old": "0.1.80a",
+   "tables": [
+    {
+     "name": "Import",
+     "changed": [
+      {
+       "name": "Pong Controller",
+       "key": "Pong Controller",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Pong Controller",
+         "after": "No bonus. It's all skill."
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail",
+       "key": "Immortal Snail",
+       "fields": [
+        {
+         "label": "Flavour",
+         "before": "Slowly but surely, it will find its prey. With each kill, the snail grows stronger, and thanks to the Snail Sprout Treaty of 1951, so too does your garden.",
+         "after": "This snail will slowly drive you crazy. With each Lv, the snail grows stronger, and thanks to the Snail Sprout Treaty of 1951, your garden does too."
+        },
+        {
+         "label": "Effect",
+         "after": "Every day, the snail will collect mail. Spend the mail to upgrade the snail."
+        },
+        {
+         "label": "Bonus",
+         "before": "Snail",
+         "after": "+x% chance for extra daily mail"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|990000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|611000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Import",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingImportRepo"
+    }
+   ],
+   "size": 5185
+  },
+  {
+   "build": "0.1.77",
+   "old": "0.1.76a",
+   "tables": [
+    {
+     "name": "Import",
+     "changed": [
+      {
+       "name": "Dirty Shovel",
+       "key": "Dirty Shovel",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "Digs up gold nuggets when activated. Only the biggest nugget found affects á multi",
+         "after": "Digs up gold nuggets when activated. Only the biggest nugget found affects ₣ multi"
+        }
+       ]
+      },
+      {
+       "name": "Elegant Seashell",
+       "key": "Elegant Seashell",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "Boosts á from plants based on Shell Rank. Increase Shell Rank when enough plants evolve.",
+         "after": "Boosts ₣ from plants based on Shell Rank. Increase Shell Rank when enough plants evolve."
+        },
+        {
+         "label": "Bonus",
+         "before": "+x% á per Rank",
+         "after": "+x% ₣ per Rank"
+        }
+       ]
+      },
+      {
+       "name": "Kitsune Roxie",
+       "key": "Kitsune Roxie",
+       "fields": [
+        {
+         "label": "Effect",
+         "before": "Plants grow 4x faster but all give 3x less á Tap rock to turn this effect ON or OFF",
+         "after": "Plants grow 4x faster but all give 3x less ₣ Tap rock to turn this effect ON or OFF"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Import",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingImportRepo"
+    },
+    {
+     "name": "Mutation",
+     "changed": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gives 3x more á when picked, but gives no gaming exp. Usually, gaming exp is based on á gained",
+         "after": "Gives 3x more ₣ when picked, but gives no gaming exp. Usually, gaming exp is based on ₣ gained"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gives 4x á per evolution instead of the normal 3x á per evolution that other plants get",
+         "after": "Gives 4x ₣ per evolution instead of the normal 3x ₣ per evolution that other plants get"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gives 2x more á when picked, and 5x more gaming exp too.",
+         "after": "Gives 2x more ₣ when picked, and 5x more gaming exp too."
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gives 7x more á when picked, and 3x more gaming exp too.",
+         "after": "Gives 7x more ₣ when picked, and 3x more gaming exp too."
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Gives up to 100x more á when picked, but the exact multiplier is random. It could be as low as just 1x á.",
+         "after": "Gives up to 100x more ₣ when picked, but the exact multiplier is random. It could be as low as just 1x ₣."
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Mutation",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingMutationRepo"
+    }
+   ],
+   "size": 12330
+  },
+  {
+   "build": "0.1.71",
+   "old": "0.1.70b",
+   "tables": [
+    {
+     "name": "Import",
+     "changed": [
+      {
+       "name": "Little Sprinkler",
+       "key": "Little Sprinkler",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|300000}}",
+         "after": "{{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dirty Shovel",
+       "key": "Dirty Shovel",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|5000000}}",
+         "after": "{{Numdisplay|3000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Autumn Squirrel",
+       "key": "Autumn Squirrel",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000}}",
+         "after": "{{Numdisplay|500000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Elegant Seashell",
+       "key": "Elegant Seashell",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|7000000000000}}",
+         "after": "{{Numdisplay|1000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Import",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingImportRepo"
+    }
+   ],
+   "size": 3830
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Import",
+     "new": [
+      {
+       "name": "Little Sprinkler",
+       "key": "Little Sprinkler",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "A small metal sprinkler, and a trusty ally to have in the garden. It's heart is in the right place, but it won't do much if your garden has no space."
+        },
+        {
+         "label": "Effect",
+         "after": "Instantly grows sprouts when activated. Recharges over time."
+        },
+        {
+         "label": "Bonus",
+         "after": "Recharges +x% faster"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|300000}}",
+         "after": "{{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dirty Shovel",
+       "key": "Dirty Shovel",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "It may be rusty and old, but this reliable tool can find pure gold! With rumors of a million multiplier nugget, this is sure to come in handy!"
+        },
+        {
+         "label": "Effect",
+         "after": "Digs up gold nuggets when activated. Only the biggest nugget found affects á multi"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% big nugget luck"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|5000000}}",
+         "after": "{{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Autumn Squirrel",
+       "key": "Autumn Squirrel",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "Everyones favorite garden rodent, other than the king rat of olde. This furry fella just cant help but gather all the nuts it can find!"
+        },
+        {
+         "label": "Effect",
+         "after": "Gives all acorns it has found since your last visit. Acorns are spent in the Acorn Shop"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% acorns found"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|2000000000}}",
+         "after": "{{Numdisplay|2000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Elegant Seashell",
+       "key": "Elegant Seashell",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "The seashell emits a soothing ocean noise. The good vibes stop once you realize that ninja tsunamis will use this as a distraction to sneak up on you."
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts á from plants based on Shell Rank. Increase Shell Rank when enough plants evolve."
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% á per Rank"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|7000000000000}}",
+         "after": "{{Numdisplay|7000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Kitsune Roxie",
+       "key": "Kitsune Roxie",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "Totally kawaii, totally enjoys sleeping! IMPORTANT: Kitsune Rock cannot be toggled while plants are unpicked."
+        },
+        {
+         "label": "Effect",
+         "after": "Plants grow 4x faster but all give 3x less á Tap rock to turn this effect ON or OFF"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% faster active bonus"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|1500000000000000}}",
+         "after": "{{Numdisplay|1500000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bog Log",
+       "key": "Bog Log",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "Underneath each log lies either a star, which will give you instant garden growth, or death, which will end your career as a log flipper."
+        },
+        {
+         "label": "Bonus",
+         "after": "x% chance for free game"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|8000000000000000000}}",
+         "after": "{{Numdisplay|8000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pong Controller",
+       "key": "Pong Controller",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "Retro technology capable of moving a rectangle into the direct path of a circle, in the hopes that the other rectangle will not be able to replicate your feat of skill."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|375000000000000000000000}}",
+         "after": "{{Numdisplay|375000000000000000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Immortal Snail",
+       "key": "Immortal Snail",
+       "fields": [
+        {
+         "label": "Flavour",
+         "after": "Slowly but surely, it will find its prey. With each kill, the snail grows stronger, and thanks to the Snail Sprout Treaty of 1951, so too does your garden."
+        },
+        {
+         "label": "Bonus",
+         "after": "Snail"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|990000000000000000000000000000000000000000}}",
+         "after": "{{Numdisplay|990000000000000000000000000000000000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Import",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingImportRepo",
+     "arrived": true
+    },
+    {
+     "name": "Mutation",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives 3x more á when picked, but gives no gaming exp. Usually, gaming exp is based on á gained"
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|143}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives 4x á per evolution instead of the normal 3x á per evolution that other plants get"
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|162}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|165}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives growth cycles to surrounding plants within 230 pixels. The more evolutions the cactus has, the more cycles it gives!"
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|256}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives 2x more á when picked, and 5x more gaming exp too."
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|244}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|166}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Instantly grows plants, the amount based on Voraci's Evolution. These plants can be Sprouts, Fungi, Bonsai, Cactus, or Blossoms."
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|106}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|306}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives 7x more á when picked, and 3x more gaming exp too."
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|196}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|311}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Gives up to 100x more á when picked, but the exact multiplier is random. It could be as low as just 1x á."
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|325}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "Moves everything in garden ahead in time when picked. This includes import item cooldowns and growing all plants."
+        },
+        {
+         "label": "Mark x",
+         "after": "{{Numdisplay|279}}"
+        },
+        {
+         "label": "Mark y",
+         "after": "{{Numdisplay|328}}"
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Mutation",
+     "place": [
+      "World 5",
+      "Gaming"
+     ],
+     "repository": "GamingMutationRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Sprout Value",
+       "key": "Sprout Value",
+       "picture": "Gaming Fertilizer 1.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Sprouts give x when collected. This is known as their 'base value'."
+        }
+       ]
+      },
+      {
+       "name": "Sprout Speed",
+       "key": "Sprout Speed",
+       "picture": "Gaming Fertilizer 2.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Sprouts grow back every x on average. This time is also 1 growth cycle."
+        }
+       ]
+      },
+      {
+       "name": "Sprout Capacity",
+       "key": "Sprout Capacity",
+       "picture": "Gaming Fertilizer 3.png",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Your garden can hold up to x sprouts. Current storage shown in top left."
+        }
+       ]
+      }
+     ],
+     "table": "Gaming Upgrade",
+     "place": [
+      "World 5",
+      "Gaming",
+      "Gaming Fertilizer"
+     ],
+     "repository": "GamingUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 35100,
+   "arrived": true
   }
  ]
 }

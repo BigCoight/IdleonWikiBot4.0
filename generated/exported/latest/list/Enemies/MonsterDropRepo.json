@@ -3943,6 +3943,33 @@
     "displayName": "Halloween Grave"
   },
   {
+    "monster": "xmasEvent5",
+    "drops": [
+      {"item": "COIN", "chance": 0.5, "quantity": 69, "kind": "Coin", "questLink": null},
+      {"item": "CardsY21", "chance": 0, "quantity": 1, "kind": "Card", "questLink": null},
+      {
+        "item": "EquipmentNametag11",
+        "chance": 0.0005,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {
+        "item": "EquipmentNametag14",
+        "chance": 0.0005,
+        "quantity": 1,
+        "kind": "Item",
+        "questLink": null
+      },
+      {"item": "EquipmentHats153", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats111", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats124", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats125", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null},
+      {"item": "EquipmentHats126", "chance": 0.001, "quantity": 1, "kind": "Item", "questLink": null}
+    ],
+    "displayName": "Giftmas Snowman Friend"
+  },
+  {
     "monster": "Copper",
     "drops": [
       {"item": "COIN", "chance": 0, "quantity": 0, "kind": "Coin", "questLink": null},

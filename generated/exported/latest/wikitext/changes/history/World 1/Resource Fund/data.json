@@ -1,0 +1,6649 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 1",
+ "system": "Resource Fund",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Investment",
+     "new": [
+      {
+       "name": "Starting Copper Investment",
+       "key": "0:0",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Copper",
+       "key": "0:1",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Copper",
+       "key": "0:2",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Iron Investment",
+       "key": "0:3",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Copper Deposit",
+       "key": "0:4",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Iron",
+       "key": "0:5",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Gold Investment",
+       "key": "0:6",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Copper Stake",
+       "key": "0:7",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Iron",
+       "key": "0:8",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Copper Business",
+       "key": "0:9",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Gold",
+       "key": "0:10",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Iron Deposit",
+       "key": "0:11",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Plat Investment",
+       "key": "0:12",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|125}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Gold",
+       "key": "0:13",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "True Copper Capitalism",
+       "key": "0:14",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Iron Stake",
+       "key": "0:15",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Copper Magnate",
+       "key": "0:16",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Iron Business",
+       "key": "0:17",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Copper Empire",
+       "key": "0:18",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Gold Deposit",
+       "key": "0:19",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Plat",
+       "key": "0:20",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Gold Stake",
+       "key": "0:21",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "True Iron Capitalism",
+       "key": "0:22",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|520}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Plat",
+       "key": "0:23",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Iron Magnate",
+       "key": "0:24",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|700}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Dementia Investment",
+       "key": "0:25",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|55}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Iron Empire",
+       "key": "0:26",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|920}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Gold Business",
+       "key": "0:27",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Plat Deposit",
+       "key": "0:28",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Copper Billionaire",
+       "key": "0:29",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|380}}"
+        }
+       ]
+      },
+      {
+       "name": "True Gold Capitalism",
+       "key": "0:30",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Dementia",
+       "key": "0:31",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1200}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Plat Stake",
+       "key": "0:32",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Dementia",
+       "key": "0:33",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Plat Business",
+       "key": "0:34",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Gold Magnate",
+       "key": "0:35",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|55}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Void Investment",
+       "key": "0:36",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Iron Billionaire",
+       "key": "0:37",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1600}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Gold Empire",
+       "key": "0:38",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "True Plat Capitalism",
+       "key": "0:39",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Dementia Deposit",
+       "key": "0:40",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Dementia Stake",
+       "key": "0:41",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Plat Magnate",
+       "key": "0:42",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Void",
+       "key": "0:43",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3300}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Lustre Investment",
+       "key": "0:44",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Void",
+       "key": "0:45",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4200}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Dementia Business",
+       "key": "0:46",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|85}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Gold Billionaire",
+       "key": "0:47",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2600}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Lustre",
+       "key": "0:48",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Plat Empire",
+       "key": "0:49",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5300}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Void Deposit",
+       "key": "0:50",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "True Dementia Capitalism",
+       "key": "0:51",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|95}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Starfire Investment",
+       "key": "0:52",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Lustre",
+       "key": "0:53",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Void Stake",
+       "key": "0:54",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8400}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Dementia Magnate",
+       "key": "0:55",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|105}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Plat Billionaire",
+       "key": "0:56",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|6700}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Void Business",
+       "key": "0:57",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Dementia Empire",
+       "key": "0:58",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|11000}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Lustre Deposit",
+       "key": "0:59",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "True Void Capitalism",
+       "key": "0:60",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|13000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Starfire",
+       "key": "0:61",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|35}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Void Magnate",
+       "key": "0:62",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|16000}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Lustre Stake",
+       "key": "0:63",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Dreadlo Investment",
+       "key": "0:64",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|125}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Starfire",
+       "key": "0:65",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|140}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Dementia Billionaire",
+       "key": "0:66",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|115}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Lustre Business",
+       "key": "0:67",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|110}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Starfire Deposit",
+       "key": "0:68",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|135}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Dreadlo",
+       "key": "0:69",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Lustre Capitalism",
+       "key": "0:70",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Void Empire",
+       "key": "0:71",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Starfire Stake",
+       "key": "0:72",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Dreadlo",
+       "key": "0:73",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|45}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Starfire Business",
+       "key": "0:74",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|155}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Lustre Magnate",
+       "key": "0:75",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|160}}"
+        }
+       ]
+      },
+      {
+       "name": "True Starfire Capitalism",
+       "key": "0:76",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|180}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Void Billionaire",
+       "key": "0:77",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Godshard Investment",
+       "key": "0:78",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|32000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Lustre Empire",
+       "key": "0:79",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|170}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Sparkie Investment",
+       "key": "0:80",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|39000}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Dreadlo Deposit",
+       "key": "0:81",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|175}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Godshard",
+       "key": "0:82",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|48000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Godshard",
+       "key": "0:83",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Dreadlo Stake",
+       "key": "0:84",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Lustre Billionaire",
+       "key": "0:85",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Starfire Magnate",
+       "key": "0:86",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|140}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Godshard Deposit",
+       "key": "0:87",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|190}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Dreadlo Business",
+       "key": "0:88",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|73000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Sparkie",
+       "key": "0:89",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "True Dreadlo Capitalism",
+       "key": "0:90",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|90000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Starfire Empire",
+       "key": "0:91",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Sparkie",
+       "key": "0:92",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|205}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Godshard Stake",
+       "key": "0:93",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|110000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Starfire Billionaire",
+       "key": "0:94",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Godshard Business",
+       "key": "0:95",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|140000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Dreadlo Magnate",
+       "key": "0:96",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Sparkie Deposit",
+       "key": "0:97",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|230}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Flintil Investment",
+       "key": "0:98",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|170000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Godshard Capitalism",
+       "key": "0:99",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Dreadlo Empire",
+       "key": "0:100",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Godshard Magnate",
+       "key": "0:101",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Flintil",
+       "key": "0:102",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|250000}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Sparkie Stake",
+       "key": "0:103",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|220}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Dreadlo Billionaire",
+       "key": "0:104",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|310000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Flintil",
+       "key": "0:105",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Lunarite Investment",
+       "key": "0:106",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Sparkie Business",
+       "key": "0:107",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|280}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Flintil Deposit",
+       "key": "0:108",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|55}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Godshard Empire",
+       "key": "0:109",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|255}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Lunarite",
+       "key": "0:110",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|275}}"
+        }
+       ]
+      },
+      {
+       "name": "True Sparkie Capitalism",
+       "key": "0:111",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|370000}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Flintil Stake",
+       "key": "0:112",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|320}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Godshard Billionaire",
+       "key": "0:113",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|275}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Celestium Investment",
+       "key": "0:114",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|450000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Sparkie Magnate",
+       "key": "0:115",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Lunarite",
+       "key": "0:116",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|550000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Celestium",
+       "key": "0:117",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|45}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Flintil Business",
+       "key": "0:118",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|670000}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Lunarite Deposit",
+       "key": "0:119",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|295}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Sparkie Empire",
+       "key": "0:120",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Lunarite Stake",
+       "key": "0:121",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|315}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Sparkie Billionaire",
+       "key": "0:122",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|65}}"
+        }
+       ]
+      },
+      {
+       "name": "True Flintil Capitalism",
+       "key": "0:123",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|820000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Celestium",
+       "key": "0:124",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|335}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Flintil Magnate",
+       "key": "0:125",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Celestium Deposit",
+       "key": "0:126",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Lunarite Business",
+       "key": "0:127",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|355}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Flintil Empire",
+       "key": "0:128",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|990000}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Faberge Investment",
+       "key": "0:129",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|360}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Flintil Billionaire",
+       "key": "0:130",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|375}}"
+        }
+       ]
+      },
+      {
+       "name": "True Lunarite Capitalism",
+       "key": "0:131",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|55}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Faberge",
+       "key": "0:132",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|305}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Vampirium Investment",
+       "key": "0:133",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Celestium Stake",
+       "key": "0:134",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|400}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Faberge",
+       "key": "0:135",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Lunarite Magnate",
+       "key": "0:136",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|410}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Faberge Deposit",
+       "key": "0:137",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Celestium Business",
+       "key": "0:138",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|345}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Lunarite Empire",
+       "key": "0:139",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Vampirium",
+       "key": "0:140",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|380}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Faberge Stake",
+       "key": "0:141",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2600000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Celestium Capitalism",
+       "key": "0:142",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|340}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Vampirium",
+       "key": "0:143",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Lunarite Billionaire",
+       "key": "0:144",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|420}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Faberge Business",
+       "key": "0:145",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|450}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Celestium Magnate",
+       "key": "0:146",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Vampirium Deposit",
+       "key": "0:147",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Celestium Empire",
+       "key": "0:148",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|445}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Glausse Investment",
+       "key": "0:149",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4600000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Faberge Capitalism",
+       "key": "0:150",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|470}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Vampirium Stake",
+       "key": "0:151",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Faberge Magnate",
+       "key": "0:152",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|470}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Vampirium Business",
+       "key": "0:153",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|495}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Glausse",
+       "key": "0:154",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Celestium Billionaire",
+       "key": "0:155",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|6600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Glausse",
+       "key": "0:156",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Evermere Investment",
+       "key": "0:157",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|520}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Glausse Deposit",
+       "key": "0:158",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Evermere",
+       "key": "0:159",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|420}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Faberge Empire",
+       "key": "0:160",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|65}}"
+        }
+       ]
+      },
+      {
+       "name": "True Vampirium Capitalism",
+       "key": "0:161",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|465}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Faberge Billionaire",
+       "key": "0:162",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Glausse Stake",
+       "key": "0:163",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|9600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Vampirium Magnate",
+       "key": "0:164",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|560}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Glausse Business",
+       "key": "0:165",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|12000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Molt Investment",
+       "key": "0:166",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|510}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Evermere",
+       "key": "0:167",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|14000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Vampirium Empire",
+       "key": "0:168",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|610}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Evermere Deposit",
+       "key": "0:169",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|17000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Molt",
+       "key": "0:170",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|550}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Evermere Stake",
+       "key": "0:171",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|555}}"
+        }
+       ]
+      },
+      {
+       "name": "True Glausse Capitalism",
+       "key": "0:172",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Vampirium Billionaire",
+       "key": "0:173",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Evermere Business",
+       "key": "0:174",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|620}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Glausse Magnate",
+       "key": "0:175",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|24000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Molt",
+       "key": "0:176",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|575}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Glausse Empire",
+       "key": "0:177",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|605}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Bauble Investment",
+       "key": "0:178",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|29000000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Evermere Capitalism",
+       "key": "0:179",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|605}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Molt Deposit",
+       "key": "0:180",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|35000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Bauble",
+       "key": "0:181",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|635}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Molt Stake",
+       "key": "0:182",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Glausse Billionaire",
+       "key": "0:183",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|655}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Evermere Magnate",
+       "key": "0:184",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|42000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Bauble",
+       "key": "0:185",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|85}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Molt Business",
+       "key": "0:186",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Evermere Empire",
+       "key": "0:187",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|670}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Gemerald Investment",
+       "key": "0:188",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Evermere Billionaire",
+       "key": "0:189",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Gemerald",
+       "key": "0:190",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|665}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Bauble Deposit",
+       "key": "0:191",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|60000000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Molt Capitalism",
+       "key": "0:192",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|85}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Topazium Investment",
+       "key": "0:193",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|71000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Gemerald",
+       "key": "0:194",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|695}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Topazium",
+       "key": "0:195",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|730}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Bauble Stake",
+       "key": "0:196",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|85000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Quartz Investment",
+       "key": "0:197",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|705}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Molt Magnate",
+       "key": "0:198",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Starting Behemoure Investment",
+       "key": "0:199",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|725}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Bauble Business",
+       "key": "0:200",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|85}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Behemoure",
+       "key": "0:201",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|755}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stash of Quartz",
+       "key": "0:202",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|120000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Topazium",
+       "key": "0:203",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|790}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Gemerald Deposit",
+       "key": "0:204",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "True Bauble Capitalism",
+       "key": "0:205",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Quartz",
+       "key": "0:206",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|800}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Molt Empire",
+       "key": "0:207",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Gemerald Stake",
+       "key": "0:208",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|790}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Bauble Magnate",
+       "key": "0:209",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|170000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Gemerald Business",
+       "key": "0:210",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|860}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Topazium Deposit",
+       "key": "0:211",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|760}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Quartz Deposit",
+       "key": "0:212",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|210000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Two Fiddy Behemoure",
+       "key": "0:213",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|825}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Topazium Stake",
+       "key": "0:214",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|250000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Molt Billionaire",
+       "key": "0:215",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|820}}"
+        }
+       ]
+      },
+      {
+       "name": "Grand Behemoure Deposit",
+       "key": "0:216",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Gemerald Capitalism",
+       "key": "0:217",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|300000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Bauble Empire",
+       "key": "0:218",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|855}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Quartz Stake",
+       "key": "0:219",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Bauble Billionaire",
+       "key": "0:220",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|350000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Quartz Business",
+       "key": "0:221",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|95}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Topazium Business",
+       "key": "0:222",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|875}}"
+        }
+       ]
+      },
+      {
+       "name": "Equitable Behemoure Stake",
+       "key": "0:223",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|420000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Gemerald Magnate",
+       "key": "0:224",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Behemoure Business",
+       "key": "0:225",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|500000000}}"
+        }
+       ]
+      },
+      {
+       "name": "True Topazium Capitalism",
+       "key": "0:226",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|935}}"
+        }
+       ]
+      },
+      {
+       "name": "True Quartz Capitalism",
+       "key": "0:227",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|890}}"
+        }
+       ]
+      },
+      {
+       "name": "True Behemoure Capitalism",
+       "key": "0:228",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|590000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Topazium Magnate",
+       "key": "0:229",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|930}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Gemerald Empire",
+       "key": "0:230",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|710000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Quartz Magnate",
+       "key": "0:231",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Gemerald Billionaire",
+       "key": "0:232",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|925}}"
+        }
+       ]
+      },
+      {
+       "name": "Mega Behemoure Magnate",
+       "key": "0:233",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|840000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Topazium Empire",
+       "key": "0:234",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Quartz Empire",
+       "key": "0:235",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ultimate Behemoure Empire",
+       "key": "0:236",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Topazium Billionaire",
+       "key": "0:237",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|965}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Quartz Billionaire",
+       "key": "0:238",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Unstoppable Behemoure Billionaire",
+       "key": "0:239",
+       "fields": [
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Copper Class Grant",
+       "key": "4:0",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Copper Class Trust",
+       "key": "4:1",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Copper Class Endowment",
+       "key": "4:2",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Copper"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Iron Class Grant",
+       "key": "4:3",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Iron Class Trust",
+       "key": "4:4",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Iron Class Endowment",
+       "key": "4:5",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Iron"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Gold Class Grant",
+       "key": "4:6",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Gold Class Trust",
+       "key": "4:7",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|350}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Gold Class Endowment",
+       "key": "4:8",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Gold"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Platinum Class Grant",
+       "key": "4:9",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Platinum Class Trust",
+       "key": "4:10",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Platinum Class Endowment",
+       "key": "4:11",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Plat"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Dementia Class Grant",
+       "key": "4:12",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1500}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Dementia Class Trust",
+       "key": "4:13",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Dementia Class Endowment",
+       "key": "4:14",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Dementia"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Void Class Grant",
+       "key": "4:15",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Void Class Trust",
+       "key": "4:16",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Void Class Endowment",
+       "key": "4:17",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Void"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Lustre Class Grant",
+       "key": "4:18",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Lustre Class Trust",
+       "key": "4:19",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Lustre Class Endowment",
+       "key": "4:20",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Lustre"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Starfire Class Grant",
+       "key": "4:21",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|10000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Starfire Class Trust",
+       "key": "4:22",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|15000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Starfire Class Endowment",
+       "key": "4:23",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Starfire"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Dreadlo Class Grant",
+       "key": "4:24",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Dreadlo Class Trust",
+       "key": "4:25",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Dreadlo Class Endowment",
+       "key": "4:26",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Dreadlo"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|400}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Godshard Class Grant",
+       "key": "4:27",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Godshard Class Trust",
+       "key": "4:28",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Godshard Class Endowment",
+       "key": "4:29",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "Godshard"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|600}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Sparkie Class Grant",
+       "key": "4:30",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|32500}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Sparkie Class Trust",
+       "key": "4:31",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|730}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Sparkie Class Endowment",
+       "key": "4:32",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|900}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Flintil Class Grant",
+       "key": "4:33",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|42500}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Flintil Class Trust",
+       "key": "4:34",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1100}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Flintil Class Endowment",
+       "key": "4:35",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1300}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Lunarite Class Grant",
+       "key": "4:36",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|55000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Lunarite Class Trust",
+       "key": "4:37",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1500}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Lunarite Class Endowment",
+       "key": "4:38",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|1750}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Celestium Class Grant",
+       "key": "4:39",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|70000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Celestium Class Trust",
+       "key": "4:40",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Celestium Class Endowment",
+       "key": "4:41",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|2500}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Faberge Class Grant",
+       "key": "4:42",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|87500}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Faberge Class Trust",
+       "key": "4:43",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Faberge Class Endowment",
+       "key": "4:44",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|3500}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Vampirium Class Grant",
+       "key": "4:45",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|115000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Vampirium Class Trust",
+       "key": "4:46",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|4250}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Vampirium Class Endowment",
+       "key": "4:47",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|5000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Glausse Class Grant",
+       "key": "4:48",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|6000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Glausse Class Trust",
+       "key": "4:49",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Glausse Class Endowment",
+       "key": "4:50",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|9000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Evermere Class Grant",
+       "key": "4:51",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|11000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Evermere Class Trust",
+       "key": "4:52",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|13000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Evermere Class Endowment",
+       "key": "4:53",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|16000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Molt Class Grant",
+       "key": "4:54",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|20000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Molt Class Trust",
+       "key": "4:55",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Molt Class Endowment",
+       "key": "4:56",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|30000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Bauble Class Grant",
+       "key": "4:57",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|37500}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Bauble Class Trust",
+       "key": "4:58",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|45000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Bauble Class Endowment",
+       "key": "4:59",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|55000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Gemerald Class Grant",
+       "key": "4:60",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|67500}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Gemerald Class Trust",
+       "key": "4:61",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|82500}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Gemerald Class Endowment",
+       "key": "4:62",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Topazium Class Grant",
+       "key": "4:63",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|125000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Topazium Class Trust",
+       "key": "4:64",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|150000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Topazium Class Endowment",
+       "key": "4:65",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Topazium Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|180000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Quartz Class Grant",
+       "key": "4:66",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|210000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Quartz Class Trust",
+       "key": "4:67",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|250000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Quartz Class Endowment",
+       "key": "4:68",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Behemoure Class Grant",
+       "key": "4:69",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|350000}}"
+        }
+       ]
+      },
+      {
+       "name": "Medium Behemoure Class Trust",
+       "key": "4:70",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|405000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Behemoure Class Endowment",
+       "key": "4:71",
+       "fields": [
+        {
+         "label": "Fund",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Resource",
+         "after": "{{ItemDisplay|Behemoure Ore}}"
+        },
+        {
+         "label": "Cost tier",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus line",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "{{Numdisplay|475000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Resource Fund Investment",
+     "place": [
+      "World 1",
+      "Resource Fund"
+     ],
+     "repository": "ResourceFundInvestmentRepo",
+     "arrived": true
+    }
+   ],
+   "size": 416115,
+   "arrived": true
+  }
+ ]
+}

@@ -17,12 +17,18 @@
 **Inputs:** `e`
 
 ```python
-cache.DNSM.ArcadBonDL = CustomLists.ArcadeShopInfo[floor(e)]
+i = CustomLists.ArcadeShopInfo[floor(e)]
+cache.DNSM.ArcadBonDL = i
 cache.DNSM.ArcadBonDNz = 1
 if save.ArcadeUpg[floor(e)] == 101:
     cache.DNSM.ArcadBonDNz = 2 * cache.DNSM.ArcadBonDNz
 elif save.ArcadeUpg[floor(e)] == 102:
-    cache.DNSM.ArcadBonDNz = 6 * cache.DNSM.ArcadBonDNz
+    if Companions(178 = Guppy) >= 1:
+        i = cache.DNSM.ArcadBonDNz
+            * min(10, 6 + Companions(178 = Guppy))
+    else:
+        i = 6 * cache.DNSM.ArcadBonDNz
+    cache.DNSM.ArcadBonDNz = i
 if Companions(27 = Spirit Reindeer) == 1:
     cache.DNSM.ArcadBonDNz = 2 * cache.DNSM.ArcadBonDNz
 return cache.DNSM.ArcadBonDNz

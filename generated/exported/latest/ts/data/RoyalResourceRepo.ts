@@ -29,8 +29,8 @@ export const initRoyalResourceRepo = () => {
         }),
         new RoyalResourceBase(3, <RoyalResourceModel>{
             "index": 3,
-            "mapX": 343,
-            "mapY": 281,
+            "mapX": 352,
+            "mapY": 301,
             "baseCapacity": 50000,
             "resourceType": 3
         }),
@@ -43,8 +43,8 @@ export const initRoyalResourceRepo = () => {
         }),
         new RoyalResourceBase(5, <RoyalResourceModel>{
             "index": 5,
-            "mapX": 395,
-            "mapY": 198,
+            "mapX": 415,
+            "mapY": 193,
             "baseCapacity": 30000,
             "resourceType": 0
         }),

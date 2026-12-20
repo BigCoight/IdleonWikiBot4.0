@@ -1,3745 +1,457 @@
 {
-  "against": "1.25",
-  "version": "1.26",
+  "against": "1.26",
+  "version": "1.27",
   "art": [
     {
-      "key": "2CardsK1.png",
-      "id": "assets/data/2CardsK1.png",
-      "name": "",
-      "picture": "images/2CardsK1.png",
-      "bytes": 1330,
+      "key": "2CardsY26.png",
+      "id": "assets/data/2CardsY26.png",
+      "name": "Giftmas Snowman Friend Card",
+      "picture": "images/2CardsY26.png",
+      "bytes": 1235,
       "note": ""
     },
     {
-      "key": "2CardsK10.png",
-      "id": "assets/data/2CardsK10.png",
-      "name": "",
-      "picture": "images/2CardsK10.png",
-      "bytes": 1437,
-      "note": ""
-    },
-    {
-      "key": "2CardsK11.png",
-      "id": "assets/data/2CardsK11.png",
-      "name": "",
-      "picture": "images/2CardsK11.png",
-      "bytes": 1422,
-      "note": ""
-    },
-    {
-      "key": "2CardsK12.png",
-      "id": "assets/data/2CardsK12.png",
-      "name": "",
-      "picture": "images/2CardsK12.png",
-      "bytes": 1507,
-      "note": ""
-    },
-    {
-      "key": "2CardsK13.png",
-      "id": "assets/data/2CardsK13.png",
-      "name": "",
-      "picture": "images/2CardsK13.png",
-      "bytes": 1603,
-      "note": ""
-    },
-    {
-      "key": "2CardsK14.png",
-      "id": "assets/data/2CardsK14.png",
-      "name": "",
-      "picture": "images/2CardsK14.png",
-      "bytes": 1501,
-      "note": ""
-    },
-    {
-      "key": "2CardsK15.png",
-      "id": "assets/data/2CardsK15.png",
-      "name": "",
-      "picture": "images/2CardsK15.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK16.png",
-      "id": "assets/data/2CardsK16.png",
-      "name": "",
-      "picture": "images/2CardsK16.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK17.png",
-      "id": "assets/data/2CardsK17.png",
-      "name": "",
-      "picture": "images/2CardsK17.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK18.png",
-      "id": "assets/data/2CardsK18.png",
-      "name": "",
-      "picture": "images/2CardsK18.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK19.png",
-      "id": "assets/data/2CardsK19.png",
-      "name": "",
-      "picture": "images/2CardsK19.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK2.png",
-      "id": "assets/data/2CardsK2.png",
-      "name": "",
-      "picture": "images/2CardsK2.png",
-      "bytes": 1349,
-      "note": ""
-    },
-    {
-      "key": "2CardsK20.png",
-      "id": "assets/data/2CardsK20.png",
-      "name": "",
-      "picture": "images/2CardsK20.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK21.png",
-      "id": "assets/data/2CardsK21.png",
-      "name": "",
-      "picture": "images/2CardsK21.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK22.png",
-      "id": "assets/data/2CardsK22.png",
-      "name": "",
-      "picture": "images/2CardsK22.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK23.png",
-      "id": "assets/data/2CardsK23.png",
-      "name": "",
-      "picture": "images/2CardsK23.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK24.png",
-      "id": "assets/data/2CardsK24.png",
-      "name": "",
-      "picture": "images/2CardsK24.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK25.png",
-      "id": "assets/data/2CardsK25.png",
-      "name": "",
-      "picture": "images/2CardsK25.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK26.png",
-      "id": "assets/data/2CardsK26.png",
-      "name": "",
-      "picture": "images/2CardsK26.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK27.png",
-      "id": "assets/data/2CardsK27.png",
-      "name": "",
-      "picture": "images/2CardsK27.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK28.png",
-      "id": "assets/data/2CardsK28.png",
-      "name": "",
-      "picture": "images/2CardsK28.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK29.png",
-      "id": "assets/data/2CardsK29.png",
-      "name": "",
-      "picture": "images/2CardsK29.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK3.png",
-      "id": "assets/data/2CardsK3.png",
-      "name": "",
-      "picture": "images/2CardsK3.png",
-      "bytes": 1214,
-      "note": ""
-    },
-    {
-      "key": "2CardsK30.png",
-      "id": "assets/data/2CardsK30.png",
-      "name": "",
-      "picture": "images/2CardsK30.png",
-      "bytes": 731,
-      "note": ""
-    },
-    {
-      "key": "2CardsK4.png",
-      "id": "assets/data/2CardsK4.png",
-      "name": "",
-      "picture": "images/2CardsK4.png",
-      "bytes": 1457,
-      "note": ""
-    },
-    {
-      "key": "2CardsK5.png",
-      "id": "assets/data/2CardsK5.png",
-      "name": "",
-      "picture": "images/2CardsK5.png",
-      "bytes": 1400,
-      "note": ""
-    },
-    {
-      "key": "2CardsK6.png",
-      "id": "assets/data/2CardsK6.png",
-      "name": "",
-      "picture": "images/2CardsK6.png",
-      "bytes": 1565,
-      "note": ""
-    },
-    {
-      "key": "2CardsK7.png",
-      "id": "assets/data/2CardsK7.png",
-      "name": "",
-      "picture": "images/2CardsK7.png",
-      "bytes": 1353,
-      "note": ""
-    },
-    {
-      "key": "2CardsK8.png",
-      "id": "assets/data/2CardsK8.png",
-      "name": "",
-      "picture": "images/2CardsK8.png",
-      "bytes": 1411,
-      "note": ""
-    },
-    {
-      "key": "2CardsK9.png",
-      "id": "assets/data/2CardsK9.png",
-      "name": "",
-      "picture": "images/2CardsK9.png",
-      "bytes": 1296,
-      "note": ""
-    },
-    {
-      "key": "36bg.png",
-      "id": "assets/data/36bg.png",
-      "name": "",
-      "picture": "images/36bg.png",
-      "bytes": 35009,
-      "note": ""
-    },
-    {
-      "key": "37bg.png",
-      "id": "assets/data/37bg.png",
-      "name": "",
-      "picture": "images/37bg.png",
-      "bytes": 116291,
-      "note": ""
-    },
-    {
-      "key": "38bg.png",
-      "id": "assets/data/38bg.png",
-      "name": "",
-      "picture": "images/38bg.png",
-      "bytes": 124798,
-      "note": ""
-    },
-    {
-      "key": "39bg.png",
-      "id": "assets/data/39bg.png",
-      "name": "",
-      "picture": "images/39bg.png",
-      "bytes": 99806,
-      "note": ""
-    },
-    {
-      "key": "40bg.png",
-      "id": "assets/data/40bg.png",
-      "name": "",
-      "picture": "images/40bg.png",
-      "bytes": 106126,
-      "note": ""
-    },
-    {
-      "key": "41bg.png",
-      "id": "assets/data/41bg.png",
-      "name": "",
-      "picture": "images/41bg.png",
-      "bytes": 102003,
-      "note": ""
-    },
-    {
-      "key": "ArcBall_x1.png",
-      "id": "assets/data/ArcBall_x1.png",
-      "name": "",
-      "picture": "images/ArcBall_x1.png",
-      "bytes": 562,
-      "note": ""
-    },
-    {
-      "key": "CardSet11.png",
-      "id": "assets/data/CardSet11.png",
-      "name": "",
-      "picture": "images/CardSet11.png",
-      "bytes": 1381,
-      "note": ""
-    },
-    {
-      "key": "CardsK1.png",
-      "id": "assets/data/CardsK1.png",
-      "name": "",
-      "picture": "images/CardsK1.png",
-      "bytes": 1132,
-      "note": ""
-    },
-    {
-      "key": "CardsK10.png",
-      "id": "assets/data/CardsK10.png",
-      "name": "",
-      "picture": "images/CardsK10.png",
-      "bytes": 1219,
-      "note": ""
-    },
-    {
-      "key": "CardsK11.png",
-      "id": "assets/data/CardsK11.png",
-      "name": "",
-      "picture": "images/CardsK11.png",
-      "bytes": 1249,
-      "note": ""
-    },
-    {
-      "key": "CardsK12.png",
-      "id": "assets/data/CardsK12.png",
-      "name": "",
-      "picture": "images/CardsK12.png",
-      "bytes": 1299,
-      "note": ""
-    },
-    {
-      "key": "CardsK13.png",
-      "id": "assets/data/CardsK13.png",
-      "name": "",
-      "picture": "images/CardsK13.png",
-      "bytes": 1389,
-      "note": ""
-    },
-    {
-      "key": "CardsK14.png",
-      "id": "assets/data/CardsK14.png",
-      "name": "",
-      "picture": "images/CardsK14.png",
-      "bytes": 1310,
-      "note": ""
-    },
-    {
-      "key": "CardsK15.png",
-      "id": "assets/data/CardsK15.png",
-      "name": "",
-      "picture": "images/CardsK15.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK16.png",
-      "id": "assets/data/CardsK16.png",
-      "name": "",
-      "picture": "images/CardsK16.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK17.png",
-      "id": "assets/data/CardsK17.png",
-      "name": "",
-      "picture": "images/CardsK17.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK18.png",
-      "id": "assets/data/CardsK18.png",
-      "name": "",
-      "picture": "images/CardsK18.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK19.png",
-      "id": "assets/data/CardsK19.png",
-      "name": "",
-      "picture": "images/CardsK19.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK2.png",
-      "id": "assets/data/CardsK2.png",
-      "name": "",
-      "picture": "images/CardsK2.png",
-      "bytes": 1211,
-      "note": ""
-    },
-    {
-      "key": "CardsK20.png",
-      "id": "assets/data/CardsK20.png",
-      "name": "",
-      "picture": "images/CardsK20.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK21.png",
-      "id": "assets/data/CardsK21.png",
-      "name": "",
-      "picture": "images/CardsK21.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK22.png",
-      "id": "assets/data/CardsK22.png",
-      "name": "",
-      "picture": "images/CardsK22.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK23.png",
-      "id": "assets/data/CardsK23.png",
-      "name": "",
-      "picture": "images/CardsK23.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK24.png",
-      "id": "assets/data/CardsK24.png",
-      "name": "",
-      "picture": "images/CardsK24.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK25.png",
-      "id": "assets/data/CardsK25.png",
-      "name": "",
-      "picture": "images/CardsK25.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK26.png",
-      "id": "assets/data/CardsK26.png",
-      "name": "",
-      "picture": "images/CardsK26.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK27.png",
-      "id": "assets/data/CardsK27.png",
-      "name": "",
-      "picture": "images/CardsK27.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK28.png",
-      "id": "assets/data/CardsK28.png",
-      "name": "",
-      "picture": "images/CardsK28.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK29.png",
-      "id": "assets/data/CardsK29.png",
-      "name": "",
-      "picture": "images/CardsK29.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK3.png",
-      "id": "assets/data/CardsK3.png",
-      "name": "",
-      "picture": "images/CardsK3.png",
-      "bytes": 1100,
-      "note": ""
-    },
-    {
-      "key": "CardsK30.png",
-      "id": "assets/data/CardsK30.png",
-      "name": "",
-      "picture": "images/CardsK30.png",
-      "bytes": 569,
-      "note": ""
-    },
-    {
-      "key": "CardsK4.png",
-      "id": "assets/data/CardsK4.png",
-      "name": "",
-      "picture": "images/CardsK4.png",
-      "bytes": 1266,
-      "note": ""
-    },
-    {
-      "key": "CardsK5.png",
-      "id": "assets/data/CardsK5.png",
-      "name": "",
-      "picture": "images/CardsK5.png",
-      "bytes": 1256,
-      "note": ""
-    },
-    {
-      "key": "CardsK6.png",
-      "id": "assets/data/CardsK6.png",
-      "name": "",
-      "picture": "images/CardsK6.png",
-      "bytes": 1347,
-      "note": ""
-    },
-    {
-      "key": "CardsK7.png",
-      "id": "assets/data/CardsK7.png",
-      "name": "",
-      "picture": "images/CardsK7.png",
-      "bytes": 1168,
-      "note": ""
-    },
-    {
-      "key": "CardsK8.png",
-      "id": "assets/data/CardsK8.png",
-      "name": "",
-      "picture": "images/CardsK8.png",
-      "bytes": 1183,
-      "note": ""
-    },
-    {
-      "key": "CardsK9.png",
-      "id": "assets/data/CardsK9.png",
-      "name": "",
-      "picture": "images/CardsK9.png",
-      "bytes": 1166,
-      "note": ""
-    },
-    {
-      "key": "Cardsetbg15.png",
-      "id": "assets/data/Cardsetbg15.png",
-      "name": "",
-      "picture": "images/Cardsetbg15.png",
-      "bytes": 108,
-      "note": ""
+      "key": "CardsY26.png",
+      "id": "assets/data/CardsY26.png",
+      "name": "Giftmas Snowman Friend Card",
+      "picture": "",
+      "bytes": 1018,
+      "note": "1x copy (a family in overrides/layout/scale_families.toml)"
     },
     {
-      "key": "CatchingNet14.png",
-      "id": "assets/data/CatchingNet14.png",
-      "name": "Brimstone Netting",
-      "picture": "images/CatchingNet14.png",
-      "bytes": 1123,
+      "key": "EquipmentHats153.png",
+      "id": "assets/data/EquipmentHats153.png",
+      "name": "Comfy Fur Hat",
+      "picture": "images/EquipmentHats153.png",
+      "bytes": 1162,
       "note": ""
     },
     {
-      "key": "CatchingNet14_x1.png",
-      "id": "assets/data/CatchingNet14_x1.png",
+      "key": "EquipmentHats153_x1.png",
+      "id": "assets/data/EquipmentHats153_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 856,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "DG_BG.png",
-      "id": "assets/data/DG_BG.png",
-      "name": "",
-      "picture": "images/DG_BG.png",
-      "bytes": 31876,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon0.png",
-      "id": "assets/data/DG_Bon0.png",
-      "name": "",
-      "picture": "images/DG_Bon0.png",
-      "bytes": 953,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon1.png",
-      "id": "assets/data/DG_Bon1.png",
-      "name": "",
-      "picture": "images/DG_Bon1.png",
-      "bytes": 1414,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon2.png",
-      "id": "assets/data/DG_Bon2.png",
-      "name": "",
-      "picture": "images/DG_Bon2.png",
-      "bytes": 1098,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon3.png",
-      "id": "assets/data/DG_Bon3.png",
-      "name": "",
-      "picture": "images/DG_Bon3.png",
-      "bytes": 970,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon4.png",
-      "id": "assets/data/DG_Bon4.png",
-      "name": "",
-      "picture": "images/DG_Bon4.png",
-      "bytes": 851,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon5.png",
-      "id": "assets/data/DG_Bon5.png",
-      "name": "",
-      "picture": "images/DG_Bon5.png",
-      "bytes": 851,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon6.png",
-      "id": "assets/data/DG_Bon6.png",
-      "name": "",
-      "picture": "images/DG_Bon6.png",
-      "bytes": 851,
-      "note": ""
-    },
-    {
-      "key": "DG_Bon7.png",
-      "id": "assets/data/DG_Bon7.png",
-      "name": "",
-      "picture": "images/DG_Bon7.png",
-      "bytes": 851,
-      "note": ""
-    },
-    {
-      "key": "DG_BonGlow0.png",
-      "id": "assets/data/DG_BonGlow0.png",
-      "name": "",
-      "picture": "images/DG_BonGlow0.png",
-      "bytes": 1213,
-      "note": ""
-    },
-    {
-      "key": "DG_BonGlow1.png",
-      "id": "assets/data/DG_BonGlow1.png",
-      "name": "",
-      "picture": "images/DG_BonGlow1.png",
-      "bytes": 1169,
-      "note": ""
-    },
-    {
-      "key": "DG_BonGlow2.png",
-      "id": "assets/data/DG_BonGlow2.png",
-      "name": "",
-      "picture": "images/DG_BonGlow2.png",
-      "bytes": 1179,
-      "note": ""
-    },
-    {
-      "key": "DG_BonGlow3.png",
-      "id": "assets/data/DG_BonGlow3.png",
-      "name": "",
-      "picture": "images/DG_BonGlow3.png",
-      "bytes": 1192,
-      "note": ""
-    },
-    {
-      "key": "DG_BonGlow4.png",
-      "id": "assets/data/DG_BonGlow4.png",
-      "name": "",
-      "picture": "images/DG_BonGlow4.png",
-      "bytes": 1183,
-      "note": ""
-    },
-    {
-      "key": "DG_BonGlow5.png",
-      "id": "assets/data/DG_BonGlow5.png",
-      "name": "",
-      "picture": "images/DG_BonGlow5.png",
-      "bytes": 1179,
-      "note": ""
-    },
-    {
-      "key": "DG_CalStatus0.png",
-      "id": "assets/data/DG_CalStatus0.png",
-      "name": "",
-      "picture": "images/DG_CalStatus0.png",
-      "bytes": 553,
-      "note": ""
-    },
-    {
-      "key": "DG_CalStatus1.png",
-      "id": "assets/data/DG_CalStatus1.png",
-      "name": "",
-      "picture": "images/DG_CalStatus1.png",
-      "bytes": 572,
-      "note": ""
-    },
-    {
-      "key": "DG_CalToday.png",
-      "id": "assets/data/DG_CalToday.png",
-      "name": "",
-      "picture": "images/DG_CalToday.png",
-      "bytes": 745,
-      "note": ""
-    },
-    {
-      "key": "DG_CodeBG.png",
-      "id": "assets/data/DG_CodeBG.png",
-      "name": "",
-      "picture": "images/DG_CodeBG.png",
-      "bytes": 6587,
-      "note": ""
-    },
-    {
-      "key": "DG_CodeButton.png",
-      "id": "assets/data/DG_CodeButton.png",
-      "name": "",
-      "picture": "images/DG_CodeButton.png",
-      "bytes": 1950,
-      "note": ""
-    },
-    {
-      "key": "DG_Content0.png",
-      "id": "assets/data/DG_Content0.png",
-      "name": "",
-      "picture": "images/DG_Content0.png",
-      "bytes": 985,
-      "note": ""
-    },
-    {
-      "key": "DG_Content1.png",
-      "id": "assets/data/DG_Content1.png",
-      "name": "",
-      "picture": "images/DG_Content1.png",
-      "bytes": 983,
-      "note": ""
-    },
-    {
-      "key": "DG_ContentBG.png",
-      "id": "assets/data/DG_ContentBG.png",
-      "name": "",
-      "picture": "images/DG_ContentBG.png",
-      "bytes": 6915,
-      "note": ""
-    },
-    {
-      "key": "DG_ContentSlot0.png",
-      "id": "assets/data/DG_ContentSlot0.png",
-      "name": "",
-      "picture": "images/DG_ContentSlot0.png",
-      "bytes": 5661,
-      "note": ""
-    },
-    {
-      "key": "DG_ContentSlot1.png",
-      "id": "assets/data/DG_ContentSlot1.png",
-      "name": "",
-      "picture": "images/DG_ContentSlot1.png",
-      "bytes": 5362,
-      "note": ""
-    },
-    {
-      "key": "DG_Descbox0.png",
-      "id": "assets/data/DG_Descbox0.png",
-      "name": "",
-      "picture": "images/DG_Descbox0.png",
-      "bytes": 11582,
-      "note": ""
-    },
-    {
-      "key": "DG_Descbox1.png",
-      "id": "assets/data/DG_Descbox1.png",
-      "name": "",
-      "picture": "images/DG_Descbox1.png",
-      "bytes": 10410,
-      "note": ""
-    },
-    {
-      "key": "DG_Descbox2.png",
-      "id": "assets/data/DG_Descbox2.png",
-      "name": "",
-      "picture": "images/DG_Descbox2.png",
-      "bytes": 9979,
-      "note": ""
-    },
-    {
-      "key": "DG_Descbox3.png",
-      "id": "assets/data/DG_Descbox3.png",
-      "name": "",
-      "picture": "images/DG_Descbox3.png",
-      "bytes": 7974,
-      "note": ""
-    },
-    {
-      "key": "DG_Gift0.png",
-      "id": "assets/data/DG_Gift0.png",
-      "name": "",
-      "picture": "images/DG_Gift0.png",
-      "bytes": 2730,
-      "note": ""
-    },
-    {
-      "key": "DG_Gift1.png",
-      "id": "assets/data/DG_Gift1.png",
-      "name": "",
-      "picture": "images/DG_Gift1.png",
-      "bytes": 2592,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftOpen0.png",
-      "id": "assets/data/DG_GiftOpen0.png",
-      "name": "",
-      "picture": "images/DG_GiftOpen0.png",
-      "bytes": 1516,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftOpen1.png",
-      "id": "assets/data/DG_GiftOpen1.png",
-      "name": "",
-      "picture": "images/DG_GiftOpen1.png",
-      "bytes": 1956,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftPreviewBG.png",
-      "id": "assets/data/DG_GiftPreviewBG.png",
-      "name": "",
-      "picture": "images/DG_GiftPreviewBG.png",
-      "bytes": 542,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftPreviewHg.png",
-      "id": "assets/data/DG_GiftPreviewHg.png",
-      "name": "",
-      "picture": "images/DG_GiftPreviewHg.png",
-      "bytes": 201,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftSmall0.png",
-      "id": "assets/data/DG_GiftSmall0.png",
-      "name": "",
-      "picture": "images/DG_GiftSmall0.png",
-      "bytes": 741,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftSmall1.png",
-      "id": "assets/data/DG_GiftSmall1.png",
-      "name": "",
-      "picture": "images/DG_GiftSmall1.png",
-      "bytes": 1025,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftTitleA0.png",
-      "id": "assets/data/DG_GiftTitleA0.png",
-      "name": "",
-      "picture": "images/DG_GiftTitleA0.png",
-      "bytes": 504,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftTitleA1.png",
-      "id": "assets/data/DG_GiftTitleA1.png",
-      "name": "",
-      "picture": "images/DG_GiftTitleA1.png",
-      "bytes": 534,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftTitleB0.png",
-      "id": "assets/data/DG_GiftTitleB0.png",
-      "name": "",
-      "picture": "images/DG_GiftTitleB0.png",
-      "bytes": 1569,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftTitleB1.png",
-      "id": "assets/data/DG_GiftTitleB1.png",
-      "name": "",
-      "picture": "images/DG_GiftTitleB1.png",
-      "bytes": 1568,
-      "note": ""
-    },
-    {
-      "key": "DG_GiftTitleBn.png",
-      "id": "assets/data/DG_GiftTitleBn.png",
-      "name": "",
-      "picture": "images/DG_GiftTitleBn.png",
-      "bytes": 622,
-      "note": ""
-    },
-    {
-      "key": "DG_InfoBG.png",
-      "id": "assets/data/DG_InfoBG.png",
-      "name": "",
-      "picture": "images/DG_InfoBG.png",
-      "bytes": 4087,
-      "note": ""
-    },
-    {
-      "key": "DG_PlushBlank.png",
-      "id": "assets/data/DG_PlushBlank.png",
-      "name": "",
-      "picture": "images/DG_PlushBlank.png",
-      "bytes": 389,
-      "note": ""
-    },
-    {
-      "key": "DG_Plushie0.png",
-      "id": "assets/data/DG_Plushie0.png",
-      "name": "",
-      "picture": "images/DG_Plushie0.png",
-      "bytes": 810,
-      "note": ""
-    },
-    {
-      "key": "DG_Plushie1.png",
-      "id": "assets/data/DG_Plushie1.png",
-      "name": "",
-      "picture": "images/DG_Plushie1.png",
-      "bytes": 1068,
-      "note": ""
-    },
-    {
-      "key": "DG_Plushie2.png",
-      "id": "assets/data/DG_Plushie2.png",
-      "name": "",
-      "picture": "images/DG_Plushie2.png",
-      "bytes": 1055,
-      "note": ""
-    },
-    {
-      "key": "DG_Plushie3.png",
-      "id": "assets/data/DG_Plushie3.png",
-      "name": "",
-      "picture": "images/DG_Plushie3.png",
-      "bytes": 943,
-      "note": ""
-    },
-    {
-      "key": "DG_Plushie4.png",
-      "id": "assets/data/DG_Plushie4.png",
-      "name": "",
-      "picture": "images/DG_Plushie4.png",
-      "bytes": 1275,
-      "note": ""
-    },
-    {
-      "key": "DG_PlushieBG0.png",
-      "id": "assets/data/DG_PlushieBG0.png",
-      "name": "",
-      "picture": "images/DG_PlushieBG0.png",
-      "bytes": 2181,
-      "note": ""
-    },
-    {
-      "key": "DG_PlushieBG1.png",
-      "id": "assets/data/DG_PlushieBG1.png",
-      "name": "",
-      "picture": "images/DG_PlushieBG1.png",
-      "bytes": 2840,
-      "note": ""
-    },
-    {
-      "key": "DG_PlushieBG2.png",
-      "id": "assets/data/DG_PlushieBG2.png",
-      "name": "",
-      "picture": "images/DG_PlushieBG2.png",
-      "bytes": 2553,
-      "note": ""
-    },
-    {
-      "key": "DG_PlushieBG3.png",
-      "id": "assets/data/DG_PlushieBG3.png",
-      "name": "",
-      "picture": "images/DG_PlushieBG3.png",
-      "bytes": 2804,
-      "note": ""
-    },
-    {
-      "key": "DG_RewardGlow0.png",
-      "id": "assets/data/DG_RewardGlow0.png",
-      "name": "",
-      "picture": "images/DG_RewardGlow0.png",
-      "bytes": 38463,
-      "note": ""
-    },
-    {
-      "key": "DG_RewardGlow1.png",
-      "id": "assets/data/DG_RewardGlow1.png",
-      "name": "",
-      "picture": "images/DG_RewardGlow1.png",
-      "bytes": 36051,
-      "note": ""
-    },
-    {
-      "key": "DG_RewardGlow2.png",
-      "id": "assets/data/DG_RewardGlow2.png",
-      "name": "",
-      "picture": "images/DG_RewardGlow2.png",
-      "bytes": 36102,
-      "note": ""
-    },
-    {
-      "key": "DG_RewardGlow3.png",
-      "id": "assets/data/DG_RewardGlow3.png",
-      "name": "",
-      "picture": "images/DG_RewardGlow3.png",
-      "bytes": 24993,
-      "note": ""
-    },
-    {
-      "key": "DG_RewardMisc.png",
-      "id": "assets/data/DG_RewardMisc.png",
-      "name": "",
-      "picture": "images/DG_RewardMisc.png",
-      "bytes": 2734,
-      "note": ""
-    },
-    {
-      "key": "DG_Skill0.png",
-      "id": "assets/data/DG_Skill0.png",
-      "name": "",
-      "picture": "images/DG_Skill0.png",
-      "bytes": 774,
-      "note": ""
-    },
-    {
-      "key": "DG_Skill1.png",
-      "id": "assets/data/DG_Skill1.png",
-      "name": "",
-      "picture": "images/DG_Skill1.png",
-      "bytes": 107,
-      "note": ""
-    },
-    {
-      "key": "DG_SkillSel.png",
-      "id": "assets/data/DG_SkillSel.png",
-      "name": "",
-      "picture": "images/DG_SkillSel.png",
-      "bytes": 924,
-      "note": ""
-    },
-    {
-      "key": "DG_SkillSmall0.png",
-      "id": "assets/data/DG_SkillSmall0.png",
-      "name": "",
-      "picture": "images/DG_SkillSmall0.png",
-      "bytes": 489,
-      "note": ""
-    },
-    {
-      "key": "DG_SkillSmall1.png",
-      "id": "assets/data/DG_SkillSmall1.png",
-      "name": "",
-      "picture": "images/DG_SkillSmall1.png",
-      "bytes": 475,
-      "note": ""
-    },
-    {
-      "key": "DG_SkillSmallDesc0.png",
-      "id": "assets/data/DG_SkillSmallDesc0.png",
-      "name": "",
-      "picture": "images/DG_SkillSmallDesc0.png",
-      "bytes": 1205,
-      "note": ""
-    },
-    {
-      "key": "DG_SkillSmallDesc1.png",
-      "id": "assets/data/DG_SkillSmallDesc1.png",
-      "name": "",
-      "picture": "images/DG_SkillSmallDesc1.png",
-      "bytes": 1199,
-      "note": ""
-    },
-    {
-      "key": "DG_StatusUp0.png",
-      "id": "assets/data/DG_StatusUp0.png",
-      "name": "",
-      "picture": "images/DG_StatusUp0.png",
-      "bytes": 6182,
-      "note": ""
-    },
-    {
-      "key": "DG_StatusUp1.png",
-      "id": "assets/data/DG_StatusUp1.png",
-      "name": "",
-      "picture": "images/DG_StatusUp1.png",
-      "bytes": 6286,
-      "note": ""
-    },
-    {
-      "key": "DropTblbg14.png",
-      "id": "assets/data/DropTblbg14.png",
-      "name": "",
-      "picture": "images/DropTblbg14.png",
-      "bytes": 1328,
-      "note": ""
-    },
-    {
-      "key": "EquipmentBows16.png",
-      "id": "assets/data/EquipmentBows16.png",
-      "name": "Brimstone Launcher",
-      "picture": "images/EquipmentBows16.png",
-      "bytes": 1682,
-      "note": ""
-    },
-    {
-      "key": "EquipmentBows16_x1.png",
-      "id": "assets/data/EquipmentBows16_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1444,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentCape24.png",
-      "id": "assets/data/EquipmentCape24.png",
-      "name": "Haven Pickaxe",
-      "picture": "images/EquipmentCape24.png",
-      "bytes": 1793,
-      "note": ""
-    },
-    {
-      "key": "EquipmentCape24_x1.png",
-      "id": "assets/data/EquipmentCape24_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1610,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentHats151.png",
-      "id": "assets/data/EquipmentHats151.png",
-      "name": "",
-      "picture": "images/EquipmentHats151.png",
-      "bytes": 1713,
-      "note": ""
-    },
-    {
-      "key": "EquipmentHats151_x1.png",
-      "id": "assets/data/EquipmentHats151_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1428,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentHats152.png",
-      "id": "assets/data/EquipmentHats152.png",
-      "name": "Diggy Diggy Hat",
-      "picture": "images/EquipmentHats152.png",
-      "bytes": 1439,
-      "note": ""
-    },
-    {
-      "key": "EquipmentHats152_x1.png",
-      "id": "assets/data/EquipmentHats152_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1205,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentNametag45.png",
-      "id": "assets/data/EquipmentNametag45.png",
-      "name": "Evermine Nametag",
-      "picture": "images/EquipmentNametag45.png",
-      "bytes": 1197,
-      "note": ""
-    },
-    {
-      "key": "EquipmentNametag45_x1.png",
-      "id": "assets/data/EquipmentNametag45_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1012,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentNametagReplica45.png",
-      "id": "assets/data/EquipmentNametagReplica45.png",
-      "name": "Evermine Nametag",
-      "picture": "images/EquipmentNametagReplica45.png",
-      "bytes": 1197,
-      "note": ""
-    },
-    {
-      "key": "EquipmentNametagReplica45_x1.png",
-      "id": "assets/data/EquipmentNametagReplica45_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1012,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentPants33.png",
-      "id": "assets/data/EquipmentPants33.png",
-      "name": "Brimstone Stronguards",
-      "picture": "images/EquipmentPants33.png",
-      "bytes": 1575,
-      "note": ""
-    },
-    {
-      "key": "EquipmentPants33_x1.png",
-      "id": "assets/data/EquipmentPants33_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1330,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentPunching13.png",
-      "id": "assets/data/EquipmentPunching13.png",
-      "name": "Brimstone Bruisers",
-      "picture": "images/EquipmentPunching13.png",
-      "bytes": 1370,
-      "note": ""
-    },
-    {
-      "key": "EquipmentPunching13_x1.png",
-      "id": "assets/data/EquipmentPunching13_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1153,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentShirts42.png",
-      "id": "assets/data/EquipmentShirts42.png",
-      "name": "Brimstone Armament",
-      "picture": "images/EquipmentShirts42.png",
-      "bytes": 1730,
-      "note": ""
-    },
-    {
-      "key": "EquipmentShirts42_x1.png",
-      "id": "assets/data/EquipmentShirts42_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1482,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentShoes42.png",
-      "id": "assets/data/EquipmentShoes42.png",
-      "name": "Brimstone Battleboots",
-      "picture": "images/EquipmentShoes42.png",
-      "bytes": 1328,
-      "note": ""
-    },
-    {
-      "key": "EquipmentShoes42_x1.png",
-      "id": "assets/data/EquipmentShoes42_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1161,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentSmithingTabs8.png",
-      "id": "assets/data/EquipmentSmithingTabs8.png",
-      "name": "Anvil Tab 8",
-      "picture": "images/EquipmentSmithingTabs8.png",
-      "bytes": 850,
-      "note": ""
-    },
-    {
-      "key": "EquipmentSword11.png",
-      "id": "assets/data/EquipmentSword11.png",
-      "name": "Brimstone Warraxe",
-      "picture": "images/EquipmentSword11.png",
-      "bytes": 1437,
-      "note": ""
-    },
-    {
-      "key": "EquipmentSword11_x1.png",
-      "id": "assets/data/EquipmentSword11_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1188,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentTools17.png",
-      "id": "assets/data/EquipmentTools17.png",
-      "name": "Brimstone Pickaxe",
-      "picture": "images/EquipmentTools17.png",
-      "bytes": 994,
-      "note": ""
-    },
-    {
-      "key": "EquipmentTools17_x1.png",
-      "id": "assets/data/EquipmentTools17_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 717,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentToolsHatchet14.png",
-      "id": "assets/data/EquipmentToolsHatchet14.png",
-      "name": "Brimstone Choppah",
-      "picture": "images/EquipmentToolsHatchet14.png",
-      "bytes": 1146,
-      "note": ""
-    },
-    {
-      "key": "EquipmentToolsHatchet14_x1.png",
-      "id": "assets/data/EquipmentToolsHatchet14_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 889,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "EquipmentWands15.png",
-      "id": "assets/data/EquipmentWands15.png",
-      "name": "Brimstone Aegistaff",
-      "picture": "images/EquipmentWands15.png",
-      "bytes": 1384,
-      "note": ""
-    },
-    {
-      "key": "EquipmentWands15_x1.png",
-      "id": "assets/data/EquipmentWands15_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1185,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "FishingRod14.png",
-      "id": "assets/data/FishingRod14.png",
-      "name": "Brimstone Rod",
-      "picture": "images/FishingRod14.png",
       "bytes": 990,
-      "note": ""
-    },
-    {
-      "key": "FishingRod14_x1.png",
-      "id": "assets/data/FishingRod14_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 700,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "MenaIconY35.png",
-      "id": "assets/data/MenaIconY35.png",
-      "name": "",
-      "picture": "images/MenaIconY35.png",
-      "bytes": 107,
+      "key": "EquipmentHats154.png",
+      "id": "assets/data/EquipmentHats154.png",
+      "name": "Bronze Tournament Honker",
+      "picture": "images/EquipmentHats154.png",
+      "bytes": 862,
       "note": ""
     },
     {
-      "key": "MenaIconY36.png",
-      "id": "assets/data/MenaIconY36.png",
-      "name": "",
-      "picture": "images/MenaIconY36.png",
-      "bytes": 107,
-      "note": ""
-    },
-    {
-      "key": "MenaIconY37.png",
-      "id": "assets/data/MenaIconY37.png",
-      "name": "",
-      "picture": "images/MenaIconY37.png",
-      "bytes": 107,
-      "note": ""
-    },
-    {
-      "key": "MenaIconY38.png",
-      "id": "assets/data/MenaIconY38.png",
-      "name": "",
-      "picture": "images/MenaIconY38.png",
-      "bytes": 107,
-      "note": ""
-    },
-    {
-      "key": "MenaIconY39.png",
-      "id": "assets/data/MenaIconY39.png",
-      "name": "",
-      "picture": "images/MenaIconY39.png",
-      "bytes": 107,
-      "note": ""
-    },
-    {
-      "key": "NametagLeft_45.png",
-      "id": "assets/data/NametagLeft_45.png",
-      "name": "",
-      "picture": "images/NametagLeft_45.png",
-      "bytes": 885,
-      "note": ""
-    },
-    {
-      "key": "NametagMiddle_45.png",
-      "id": "assets/data/NametagMiddle_45.png",
-      "name": "",
-      "picture": "images/NametagMiddle_45.png",
-      "bytes": 205,
-      "note": ""
-    },
-    {
-      "key": "NametagRight_45.png",
-      "id": "assets/data/NametagRight_45.png",
-      "name": "",
-      "picture": "images/NametagRight_45.png",
-      "bytes": 944,
-      "note": ""
-    },
-    {
-      "key": "NewCardK.png",
-      "id": "assets/data/NewCardK.png",
-      "name": "",
-      "picture": "images/NewCardK.png",
-      "bytes": 6303,
-      "note": ""
-    },
-    {
-      "key": "OM_BG.png",
-      "id": "assets/data/OM_BG.png",
-      "name": "",
-      "picture": "images/OM_BG.png",
-      "bytes": 7544,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar0.png",
-      "id": "assets/data/OM_Bar0.png",
-      "name": "",
-      "picture": "images/OM_Bar0.png",
-      "bytes": 6768,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar1.png",
-      "id": "assets/data/OM_Bar1.png",
-      "name": "",
-      "picture": "images/OM_Bar1.png",
-      "bytes": 6511,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar2.png",
-      "id": "assets/data/OM_Bar2.png",
-      "name": "",
-      "picture": "images/OM_Bar2.png",
-      "bytes": 7071,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar3.png",
-      "id": "assets/data/OM_Bar3.png",
-      "name": "",
-      "picture": "images/OM_Bar3.png",
-      "bytes": 6750,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar4.png",
-      "id": "assets/data/OM_Bar4.png",
-      "name": "",
-      "picture": "images/OM_Bar4.png",
-      "bytes": 7115,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar5.png",
-      "id": "assets/data/OM_Bar5.png",
-      "name": "",
-      "picture": "images/OM_Bar5.png",
-      "bytes": 7513,
-      "note": ""
-    },
-    {
-      "key": "OM_Bar6.png",
-      "id": "assets/data/OM_Bar6.png",
-      "name": "",
-      "picture": "images/OM_Bar6.png",
-      "bytes": 6806,
-      "note": ""
-    },
-    {
-      "key": "OM_BarFill.png",
-      "id": "assets/data/OM_BarFill.png",
-      "name": "",
-      "picture": "images/OM_BarFill.png",
-      "bytes": 119,
-      "note": ""
-    },
-    {
-      "key": "OM_Button0.png",
-      "id": "assets/data/OM_Button0.png",
-      "name": "",
-      "picture": "images/OM_Button0.png",
-      "bytes": 1297,
-      "note": ""
-    },
-    {
-      "key": "OM_Button1.png",
-      "id": "assets/data/OM_Button1.png",
-      "name": "",
-      "picture": "images/OM_Button1.png",
-      "bytes": 1350,
-      "note": ""
-    },
-    {
-      "key": "OM_Button2.png",
-      "id": "assets/data/OM_Button2.png",
-      "name": "",
-      "picture": "images/OM_Button2.png",
-      "bytes": 1365,
-      "note": ""
-    },
-    {
-      "key": "OM_Button3.png",
-      "id": "assets/data/OM_Button3.png",
-      "name": "",
-      "picture": "images/OM_Button3.png",
-      "bytes": 1278,
-      "note": ""
-    },
-    {
-      "key": "OM_Button4.png",
-      "id": "assets/data/OM_Button4.png",
-      "name": "",
-      "picture": "images/OM_Button4.png",
-      "bytes": 1353,
-      "note": ""
-    },
-    {
-      "key": "OM_Button5.png",
-      "id": "assets/data/OM_Button5.png",
-      "name": "",
-      "picture": "images/OM_Button5.png",
-      "bytes": 1473,
-      "note": ""
-    },
-    {
-      "key": "OM_Button6.png",
-      "id": "assets/data/OM_Button6.png",
-      "name": "",
-      "picture": "images/OM_Button6.png",
-      "bytes": 1421,
-      "note": ""
-    },
-    {
-      "key": "OM_Button7.png",
-      "id": "assets/data/OM_Button7.png",
-      "name": "",
-      "picture": "images/OM_Button7.png",
-      "bytes": 1421,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA0.png",
-      "id": "assets/data/OM_NameA0.png",
-      "name": "",
-      "picture": "images/OM_NameA0.png",
-      "bytes": 1546,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA1.png",
-      "id": "assets/data/OM_NameA1.png",
-      "name": "",
-      "picture": "images/OM_NameA1.png",
-      "bytes": 1494,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA2.png",
-      "id": "assets/data/OM_NameA2.png",
-      "name": "",
-      "picture": "images/OM_NameA2.png",
-      "bytes": 1849,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA3.png",
-      "id": "assets/data/OM_NameA3.png",
-      "name": "",
-      "picture": "images/OM_NameA3.png",
-      "bytes": 1735,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA4.png",
-      "id": "assets/data/OM_NameA4.png",
-      "name": "",
-      "picture": "images/OM_NameA4.png",
-      "bytes": 1651,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA5.png",
-      "id": "assets/data/OM_NameA5.png",
-      "name": "",
-      "picture": "images/OM_NameA5.png",
-      "bytes": 1995,
-      "note": ""
-    },
-    {
-      "key": "OM_NameA6.png",
-      "id": "assets/data/OM_NameA6.png",
-      "name": "",
-      "picture": "images/OM_NameA6.png",
-      "bytes": 1936,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB0.png",
-      "id": "assets/data/OM_NameB0.png",
-      "name": "",
-      "picture": "images/OM_NameB0.png",
-      "bytes": 1674,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB1.png",
-      "id": "assets/data/OM_NameB1.png",
-      "name": "",
-      "picture": "images/OM_NameB1.png",
-      "bytes": 1621,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB2.png",
-      "id": "assets/data/OM_NameB2.png",
-      "name": "",
-      "picture": "images/OM_NameB2.png",
-      "bytes": 1652,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB3.png",
-      "id": "assets/data/OM_NameB3.png",
-      "name": "",
-      "picture": "images/OM_NameB3.png",
-      "bytes": 1752,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB4.png",
-      "id": "assets/data/OM_NameB4.png",
-      "name": "",
-      "picture": "images/OM_NameB4.png",
-      "bytes": 1671,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB5.png",
-      "id": "assets/data/OM_NameB5.png",
-      "name": "",
-      "picture": "images/OM_NameB5.png",
-      "bytes": 1727,
-      "note": ""
-    },
-    {
-      "key": "OM_NameB6.png",
-      "id": "assets/data/OM_NameB6.png",
-      "name": "",
-      "picture": "images/OM_NameB6.png",
-      "bytes": 1803,
-      "note": ""
-    },
-    {
-      "key": "OM_Rank.png",
-      "id": "assets/data/OM_Rank.png",
-      "name": "",
-      "picture": "images/OM_Rank.png",
-      "bytes": 1768,
-      "note": ""
-    },
-    {
-      "key": "Ore1.png",
-      "id": "assets/data/Ore1.png",
-      "name": "Sparkie Ore",
-      "picture": "images/Ore1.png",
-      "bytes": 976,
-      "note": ""
-    },
-    {
-      "key": "Ore10.png",
-      "id": "assets/data/Ore10.png",
-      "name": "Bauble Ore",
-      "picture": "images/Ore10.png",
-      "bytes": 1094,
-      "note": ""
-    },
-    {
-      "key": "Ore10Bar.png",
-      "id": "assets/data/Ore10Bar.png",
-      "name": "Bauble Bar",
-      "picture": "images/Ore10Bar.png",
-      "bytes": 761,
-      "note": ""
-    },
-    {
-      "key": "Ore10Bar_x1.png",
-      "id": "assets/data/Ore10Bar_x1.png",
+      "key": "EquipmentHats154_x1.png",
+      "id": "assets/data/EquipmentHats154_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 600,
+      "bytes": 688,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "Ore10_x1.png",
-      "id": "assets/data/Ore10_x1.png",
+      "key": "EquipmentHats155.png",
+      "id": "assets/data/EquipmentHats155.png",
+      "name": "Silver Tournament Honker",
+      "picture": "images/EquipmentHats155.png",
+      "bytes": 962,
+      "note": ""
+    },
+    {
+      "key": "EquipmentHats155_x1.png",
+      "id": "assets/data/EquipmentHats155_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 932,
+      "bytes": 809,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "Ore11.png",
-      "id": "assets/data/Ore11.png",
-      "name": "Gemerald Ore",
-      "picture": "images/Ore11.png",
-      "bytes": 1090,
+      "key": "EquipmentHats156.png",
+      "id": "assets/data/EquipmentHats156.png",
+      "name": "Gold Tournament Honker",
+      "picture": "images/EquipmentHats156.png",
+      "bytes": 1001,
       "note": ""
     },
     {
-      "key": "Ore11Bar.png",
-      "id": "assets/data/Ore11Bar.png",
-      "name": "Gemerald Bar",
-      "picture": "images/Ore11Bar.png",
-      "bytes": 730,
-      "note": ""
-    },
-    {
-      "key": "Ore11Bar_x1.png",
-      "id": "assets/data/Ore11Bar_x1.png",
+      "key": "EquipmentHats156_x1.png",
+      "id": "assets/data/EquipmentHats156_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 574,
+      "bytes": 835,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "Ore11_x1.png",
-      "id": "assets/data/Ore11_x1.png",
+      "key": "EquipmentNametag46.png",
+      "id": "assets/data/EquipmentNametag46.png",
+      "name": "Wreath Nametag",
+      "picture": "images/EquipmentNametag46.png",
+      "bytes": 1346,
+      "note": ""
+    },
+    {
+      "key": "EquipmentNametag46_x1.png",
+      "id": "assets/data/EquipmentNametag46_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 946,
+      "bytes": 1141,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "Ore12.png",
-      "id": "assets/data/Ore12.png",
-      "name": "Topazium Ore",
-      "picture": "images/Ore12.png",
-      "bytes": 1239,
+      "key": "EquipmentNametagReplica46.png",
+      "id": "assets/data/EquipmentNametagReplica46.png",
+      "name": "Wreath Nametag",
+      "picture": "images/EquipmentNametagReplica46.png",
+      "bytes": 1197,
       "note": ""
     },
     {
-      "key": "Ore12Bar.png",
-      "id": "assets/data/Ore12Bar.png",
-      "name": "Topazium Bar",
-      "picture": "images/Ore12Bar.png",
-      "bytes": 709,
-      "note": ""
-    },
-    {
-      "key": "Ore12Bar_x1.png",
-      "id": "assets/data/Ore12Bar_x1.png",
+      "key": "EquipmentNametagReplica46_x1.png",
+      "id": "assets/data/EquipmentNametagReplica46_x1.png",
       "name": "",
       "picture": "",
-      "bytes": 582,
+      "bytes": 1141,
       "note": "1x copy (_x1)"
     },
     {
-      "key": "Ore12_x1.png",
-      "id": "assets/data/Ore12_x1.png",
+      "key": "EventShopBuy72.png",
+      "id": "assets/data/EventShopBuy72.png",
       "name": "",
-      "picture": "",
-      "bytes": 1068,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore13.png",
-      "id": "assets/data/Ore13.png",
-      "name": "Quartz Ore",
-      "picture": "images/Ore13.png",
-      "bytes": 1322,
+      "picture": "images/EventShopBuy72.png",
+      "bytes": 1269,
       "note": ""
     },
     {
-      "key": "Ore13Bar.png",
-      "id": "assets/data/Ore13Bar.png",
-      "name": "Quartz Bar",
-      "picture": "images/Ore13Bar.png",
-      "bytes": 924,
-      "note": ""
-    },
-    {
-      "key": "Ore13Bar_x1.png",
-      "id": "assets/data/Ore13Bar_x1.png",
+      "key": "EventShopBuy73.png",
+      "id": "assets/data/EventShopBuy73.png",
       "name": "",
-      "picture": "",
-      "bytes": 808,
-      "note": "1x copy (_x1)"
+      "picture": "images/EventShopBuy73.png",
+      "bytes": 106,
+      "note": ""
     },
     {
-      "key": "Ore13_x1.png",
-      "id": "assets/data/Ore13_x1.png",
+      "key": "EventShopBuy74.png",
+      "id": "assets/data/EventShopBuy74.png",
       "name": "",
-      "picture": "",
-      "bytes": 1136,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore14.png",
-      "id": "assets/data/Ore14.png",
-      "name": "Behemoure Ore",
-      "picture": "images/Ore14.png",
-      "bytes": 1201,
+      "picture": "images/EventShopBuy74.png",
+      "bytes": 106,
       "note": ""
     },
     {
-      "key": "Ore14Bar.png",
-      "id": "assets/data/Ore14Bar.png",
-      "name": "Behemoure Bar",
-      "picture": "images/Ore14Bar.png",
-      "bytes": 921,
-      "note": ""
-    },
-    {
-      "key": "Ore14Bar_x1.png",
-      "id": "assets/data/Ore14Bar_x1.png",
+      "key": "EventShopBuy75.png",
+      "id": "assets/data/EventShopBuy75.png",
       "name": "",
-      "picture": "",
-      "bytes": 801,
-      "note": "1x copy (_x1)"
+      "picture": "images/EventShopBuy75.png",
+      "bytes": 106,
+      "note": ""
     },
     {
-      "key": "Ore14_x1.png",
-      "id": "assets/data/Ore14_x1.png",
+      "key": "EventShopBuy76.png",
+      "id": "assets/data/EventShopBuy76.png",
       "name": "",
-      "picture": "",
-      "bytes": 1047,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore1Bar.png",
-      "id": "assets/data/Ore1Bar.png",
-      "name": "Sparkie Bar",
-      "picture": "images/Ore1Bar.png",
-      "bytes": 734,
+      "picture": "images/EventShopBuy76.png",
+      "bytes": 106,
       "note": ""
     },
     {
-      "key": "Ore1Bar_x1.png",
-      "id": "assets/data/Ore1Bar_x1.png",
+      "key": "NametagLeft_46.png",
+      "id": "assets/data/NametagLeft_46.png",
       "name": "",
-      "picture": "",
-      "bytes": 598,
-      "note": "1x copy (_x1)"
+      "picture": "images/NametagLeft_46.png",
+      "bytes": 1022,
+      "note": ""
     },
     {
-      "key": "Ore1_x1.png",
-      "id": "assets/data/Ore1_x1.png",
+      "key": "NametagMiddle_46.png",
+      "id": "assets/data/NametagMiddle_46.png",
       "name": "",
-      "picture": "",
-      "bytes": 794,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore2.png",
-      "id": "assets/data/Ore2.png",
-      "name": "Flintil Ore",
-      "picture": "images/Ore2.png",
-      "bytes": 977,
+      "picture": "images/NametagMiddle_46.png",
+      "bytes": 226,
       "note": ""
     },
     {
-      "key": "Ore2Bar.png",
-      "id": "assets/data/Ore2Bar.png",
-      "name": "Flintil Bar",
-      "picture": "images/Ore2Bar.png",
-      "bytes": 741,
-      "note": ""
-    },
-    {
-      "key": "Ore2Bar_x1.png",
-      "id": "assets/data/Ore2Bar_x1.png",
+      "key": "NametagRight_46.png",
+      "id": "assets/data/NametagRight_46.png",
       "name": "",
-      "picture": "",
-      "bytes": 635,
-      "note": "1x copy (_x1)"
+      "picture": "images/NametagRight_46.png",
+      "bytes": 1043,
+      "note": ""
     },
     {
-      "key": "Ore2_x1.png",
-      "id": "assets/data/Ore2_x1.png",
+      "key": "ban_r.png",
+      "id": "assets/data/ban_r.png",
       "name": "",
-      "picture": "",
-      "bytes": 858,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore3.png",
-      "id": "assets/data/Ore3.png",
-      "name": "Lunarite Ore",
-      "picture": "images/Ore3.png",
-      "bytes": 947,
+      "picture": "images/ban_r.png",
+      "bytes": 60949,
       "note": ""
     },
     {
-      "key": "Ore3Bar.png",
-      "id": "assets/data/Ore3Bar.png",
-      "name": "Lunarite Bar",
-      "picture": "images/Ore3Bar.png",
-      "bytes": 726,
-      "note": ""
-    },
-    {
-      "key": "Ore3Bar_x1.png",
-      "id": "assets/data/Ore3Bar_x1.png",
+      "key": "playerselect15.png",
+      "id": "assets/data/playerselect15.png",
       "name": "",
-      "picture": "",
-      "bytes": 611,
-      "note": "1x copy (_x1)"
+      "picture": "images/playerselect15.png",
+      "bytes": 11550,
+      "note": ""
     },
     {
-      "key": "Ore3_x1.png",
-      "id": "assets/data/Ore3_x1.png",
+      "key": "playerselect16.png",
+      "id": "assets/data/playerselect16.png",
       "name": "",
-      "picture": "",
-      "bytes": 868,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore4.png",
-      "id": "assets/data/Ore4.png",
-      "name": "Celestium Ore",
-      "picture": "images/Ore4.png",
-      "bytes": 1102,
+      "picture": "images/playerselect16.png",
+      "bytes": 22701,
       "note": ""
     },
     {
-      "key": "Ore4Bar.png",
-      "id": "assets/data/Ore4Bar.png",
-      "name": "Celestium Bar",
-      "picture": "images/Ore4Bar.png",
-      "bytes": 782,
-      "note": ""
-    },
-    {
-      "key": "Ore4Bar_x1.png",
-      "id": "assets/data/Ore4Bar_x1.png",
+      "key": "playerselect17.png",
+      "id": "assets/data/playerselect17.png",
       "name": "",
-      "picture": "",
-      "bytes": 653,
-      "note": "1x copy (_x1)"
+      "picture": "images/playerselect17.png",
+      "bytes": 23423,
+      "note": ""
     },
     {
-      "key": "Ore4_x1.png",
-      "id": "assets/data/Ore4_x1.png",
+      "key": "playerselect18.png",
+      "id": "assets/data/playerselect18.png",
       "name": "",
-      "picture": "",
-      "bytes": 832,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore5.png",
-      "id": "assets/data/Ore5.png",
-      "name": "Faberge Ore",
-      "picture": "images/Ore5.png",
-      "bytes": 1039,
+      "picture": "images/playerselect18.png",
+      "bytes": 19055,
       "note": ""
     },
     {
-      "key": "Ore5Bar.png",
-      "id": "assets/data/Ore5Bar.png",
-      "name": "Faberge Bar",
-      "picture": "images/Ore5Bar.png",
-      "bytes": 816,
-      "note": ""
-    },
-    {
-      "key": "Ore5Bar_x1.png",
-      "id": "assets/data/Ore5Bar_x1.png",
+      "key": "playerselect19.png",
+      "id": "assets/data/playerselect19.png",
       "name": "",
-      "picture": "",
-      "bytes": 683,
-      "note": "1x copy (_x1)"
+      "picture": "images/playerselect19.png",
+      "bytes": 23538,
+      "note": ""
     },
     {
-      "key": "Ore5_x1.png",
-      "id": "assets/data/Ore5_x1.png",
+      "key": "playerselect20.png",
+      "id": "assets/data/playerselect20.png",
       "name": "",
-      "picture": "",
-      "bytes": 918,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore6.png",
-      "id": "assets/data/Ore6.png",
-      "name": "Vampirium Ore",
-      "picture": "images/Ore6.png",
-      "bytes": 1251,
-      "note": ""
-    },
-    {
-      "key": "Ore6Bar.png",
-      "id": "assets/data/Ore6Bar.png",
-      "name": "Vampirium Bar",
-      "picture": "images/Ore6Bar.png",
-      "bytes": 796,
-      "note": ""
-    },
-    {
-      "key": "Ore6Bar_x1.png",
-      "id": "assets/data/Ore6Bar_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 682,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore6_x1.png",
-      "id": "assets/data/Ore6_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1129,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore7.png",
-      "id": "assets/data/Ore7.png",
-      "name": "Glausse Ore",
-      "picture": "images/Ore7.png",
-      "bytes": 941,
-      "note": ""
-    },
-    {
-      "key": "Ore7Bar.png",
-      "id": "assets/data/Ore7Bar.png",
-      "name": "Glausse Bar",
-      "picture": "images/Ore7Bar.png",
-      "bytes": 721,
-      "note": ""
-    },
-    {
-      "key": "Ore7Bar_x1.png",
-      "id": "assets/data/Ore7Bar_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 617,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore7_x1.png",
-      "id": "assets/data/Ore7_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 834,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore8.png",
-      "id": "assets/data/Ore8.png",
-      "name": "Evermere Ore",
-      "picture": "images/Ore8.png",
-      "bytes": 1002,
-      "note": ""
-    },
-    {
-      "key": "Ore8Bar.png",
-      "id": "assets/data/Ore8Bar.png",
-      "name": "Evermere Bar",
-      "picture": "images/Ore8Bar.png",
-      "bytes": 779,
-      "note": ""
-    },
-    {
-      "key": "Ore8Bar_x1.png",
-      "id": "assets/data/Ore8Bar_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 638,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore8_x1.png",
-      "id": "assets/data/Ore8_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 866,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore9.png",
-      "id": "assets/data/Ore9.png",
-      "name": "Molt Ore",
-      "picture": "images/Ore9.png",
-      "bytes": 969,
-      "note": ""
-    },
-    {
-      "key": "Ore9Bar.png",
-      "id": "assets/data/Ore9Bar.png",
-      "name": "Molt Bar",
-      "picture": "images/Ore9Bar.png",
-      "bytes": 796,
-      "note": ""
-    },
-    {
-      "key": "Ore9Bar_x1.png",
-      "id": "assets/data/Ore9Bar_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 669,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Ore9_x1.png",
-      "id": "assets/data/Ore9_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 828,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "Pigbank.png",
-      "id": "assets/data/Pigbank.png",
-      "name": "",
-      "picture": "images/Pigbank.png",
-      "bytes": 1751,
-      "note": ""
-    },
-    {
-      "key": "Plat205.png",
-      "id": "assets/data/Plat205.png",
-      "name": "",
-      "picture": "images/Plat205.png",
-      "bytes": 29305,
-      "note": ""
-    },
-    {
-      "key": "Plat206.png",
-      "id": "assets/data/Plat206.png",
-      "name": "",
-      "picture": "images/Plat206.png",
-      "bytes": 24576,
-      "note": ""
-    },
-    {
-      "key": "Plat207.png",
-      "id": "assets/data/Plat207.png",
-      "name": "",
-      "picture": "images/Plat207.png",
-      "bytes": 26257,
-      "note": ""
-    },
-    {
-      "key": "Plat208.png",
-      "id": "assets/data/Plat208.png",
-      "name": "",
-      "picture": "images/Plat208.png",
-      "bytes": 28813,
-      "note": ""
-    },
-    {
-      "key": "Plat209.png",
-      "id": "assets/data/Plat209.png",
-      "name": "",
-      "picture": "images/Plat209.png",
-      "bytes": 28867,
-      "note": ""
-    },
-    {
-      "key": "Plat210.png",
-      "id": "assets/data/Plat210.png",
-      "name": "",
-      "picture": "images/Plat210.png",
-      "bytes": 27181,
-      "note": ""
-    },
-    {
-      "key": "Plat211.png",
-      "id": "assets/data/Plat211.png",
-      "name": "",
-      "picture": "images/Plat211.png",
-      "bytes": 33319,
-      "note": ""
-    },
-    {
-      "key": "PopupNum24.png",
-      "id": "assets/data/PopupNum24.png",
-      "name": "",
-      "picture": "images/PopupNum24.png",
-      "bytes": 1654,
-      "note": ""
-    },
-    {
-      "key": "PremGem_x1.png",
-      "id": "assets/data/PremGem_x1.png",
-      "name": "",
-      "picture": "images/PremGem_x1.png",
-      "bytes": 866,
-      "note": ""
-    },
-    {
-      "key": "Quest121.png",
-      "id": "assets/data/Quest121.png",
-      "name": "Crystal Skull",
-      "picture": "images/Quest121.png",
-      "bytes": 1862,
-      "note": ""
-    },
-    {
-      "key": "Quest121_x1.png",
-      "id": "assets/data/Quest121_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1862,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "RF_BG.png",
-      "id": "assets/data/RF_BG.png",
-      "name": "",
-      "picture": "images/RF_BG.png",
-      "bytes": 1108,
-      "note": ""
-    },
-    {
-      "key": "RF_Rect0.png",
-      "id": "assets/data/RF_Rect0.png",
-      "name": "",
-      "picture": "images/RF_Rect0.png",
-      "bytes": 2164,
-      "note": ""
-    },
-    {
-      "key": "RF_Rect1.png",
-      "id": "assets/data/RF_Rect1.png",
-      "name": "",
-      "picture": "images/RF_Rect1.png",
-      "bytes": 2178,
-      "note": ""
-    },
-    {
-      "key": "RF_Rect2.png",
-      "id": "assets/data/RF_Rect2.png",
-      "name": "",
-      "picture": "images/RF_Rect2.png",
-      "bytes": 2218,
-      "note": ""
-    },
-    {
-      "key": "RF_Rect3.png",
-      "id": "assets/data/RF_Rect3.png",
-      "name": "",
-      "picture": "images/RF_Rect3.png",
-      "bytes": 2146,
-      "note": ""
-    },
-    {
-      "key": "RF_Rect4.png",
-      "id": "assets/data/RF_Rect4.png",
-      "name": "",
-      "picture": "images/RF_Rect4.png",
-      "bytes": 2319,
-      "note": ""
-    },
-    {
-      "key": "RF_RectC0.png",
-      "id": "assets/data/RF_RectC0.png",
-      "name": "",
-      "picture": "images/RF_RectC0.png",
-      "bytes": 3582,
-      "note": ""
-    },
-    {
-      "key": "RF_RectC1.png",
-      "id": "assets/data/RF_RectC1.png",
-      "name": "",
-      "picture": "images/RF_RectC1.png",
-      "bytes": 3582,
-      "note": ""
-    },
-    {
-      "key": "RF_RectC2.png",
-      "id": "assets/data/RF_RectC2.png",
-      "name": "",
-      "picture": "images/RF_RectC2.png",
-      "bytes": 3582,
-      "note": ""
-    },
-    {
-      "key": "RF_RectC3.png",
-      "id": "assets/data/RF_RectC3.png",
-      "name": "",
-      "picture": "images/RF_RectC3.png",
-      "bytes": 3582,
-      "note": ""
-    },
-    {
-      "key": "RF_RectC4.png",
-      "id": "assets/data/RF_RectC4.png",
-      "name": "",
-      "picture": "images/RF_RectC4.png",
-      "bytes": 3724,
-      "note": ""
-    },
-    {
-      "key": "RF_Tab0.png",
-      "id": "assets/data/RF_Tab0.png",
-      "name": "",
-      "picture": "images/RF_Tab0.png",
-      "bytes": 2515,
-      "note": ""
-    },
-    {
-      "key": "RF_Tab1.png",
-      "id": "assets/data/RF_Tab1.png",
-      "name": "",
-      "picture": "images/RF_Tab1.png",
-      "bytes": 2675,
-      "note": ""
-    },
-    {
-      "key": "RF_Tab2.png",
-      "id": "assets/data/RF_Tab2.png",
-      "name": "",
-      "picture": "images/RF_Tab2.png",
-      "bytes": 2784,
-      "note": ""
-    },
-    {
-      "key": "RF_Tab3.png",
-      "id": "assets/data/RF_Tab3.png",
-      "name": "",
-      "picture": "images/RF_Tab3.png",
-      "bytes": 2725,
-      "note": ""
-    },
-    {
-      "key": "RF_Tab4.png",
-      "id": "assets/data/RF_Tab4.png",
-      "name": "",
-      "picture": "images/RF_Tab4.png",
-      "bytes": 2046,
-      "note": ""
-    },
-    {
-      "key": "RF_Title0.png",
-      "id": "assets/data/RF_Title0.png",
-      "name": "",
-      "picture": "images/RF_Title0.png",
-      "bytes": 1667,
-      "note": ""
-    },
-    {
-      "key": "RF_Title1.png",
-      "id": "assets/data/RF_Title1.png",
-      "name": "",
-      "picture": "images/RF_Title1.png",
-      "bytes": 1589,
-      "note": ""
-    },
-    {
-      "key": "RF_Title2.png",
-      "id": "assets/data/RF_Title2.png",
-      "name": "",
-      "picture": "images/RF_Title2.png",
-      "bytes": 1572,
-      "note": ""
-    },
-    {
-      "key": "RF_Title3.png",
-      "id": "assets/data/RF_Title3.png",
-      "name": "",
-      "picture": "images/RF_Title3.png",
-      "bytes": 1626,
-      "note": ""
-    },
-    {
-      "key": "RF_Title4.png",
-      "id": "assets/data/RF_Title4.png",
-      "name": "",
-      "picture": "images/RF_Title4.png",
-      "bytes": 1727,
-      "note": ""
-    },
-    {
-      "key": "TempestSparkQ.png",
-      "id": "assets/data/TempestSparkQ.png",
-      "name": "",
-      "picture": "images/TempestSparkQ.png",
-      "bytes": 317,
-      "note": ""
-    },
-    {
-      "key": "TempestSparkZ.png",
-      "id": "assets/data/TempestSparkZ.png",
-      "name": "",
-      "picture": "images/TempestSparkZ.png",
-      "bytes": 445,
-      "note": ""
-    },
-    {
-      "key": "TrapBoxSet12.png",
-      "id": "assets/data/TrapBoxSet12.png",
-      "name": "Brimstone Traps",
-      "picture": "images/TrapBoxSet12.png",
-      "bytes": 1539,
-      "note": ""
-    },
-    {
-      "key": "TrapBoxSet12_x1.png",
-      "id": "assets/data/TrapBoxSet12_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1217,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "WorshipSkull13.png",
-      "id": "assets/data/WorshipSkull13.png",
-      "name": "Brimstone Skull",
-      "picture": "images/WorshipSkull13.png",
-      "bytes": 1573,
-      "note": ""
-    },
-    {
-      "key": "WorshipSkull13_x1.png",
-      "id": "assets/data/WorshipSkull13_x1.png",
-      "name": "",
-      "picture": "",
-      "bytes": 1313,
-      "note": "1x copy (_x1)"
-    },
-    {
-      "key": "ban_p.png",
-      "id": "assets/data/ban_p.png",
-      "name": "",
-      "picture": "images/ban_p.png",
-      "bytes": 57189,
-      "note": ""
-    },
-    {
-      "key": "ban_q.png",
-      "id": "assets/data/ban_q.png",
-      "name": "",
-      "picture": "images/ban_q.png",
-      "bytes": 56799,
-      "note": ""
-    },
-    {
-      "key": "scene-163.mbs",
-      "id": "assets/data/scene-163.mbs",
-      "name": "Miningz1",
-      "picture": "",
-      "bytes": 735,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-163.scn",
-      "id": "assets/data/scene-163.scn",
-      "name": "Miningz1",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-164.mbs",
-      "id": "assets/data/scene-164.mbs",
-      "name": "Miningz3",
-      "picture": "",
-      "bytes": 764,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-164.scn",
-      "id": "assets/data/scene-164.scn",
-      "name": "Miningz3",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-165.mbs",
-      "id": "assets/data/scene-165.mbs",
-      "name": "Miningz2",
-      "picture": "",
-      "bytes": 644,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-165.scn",
-      "id": "assets/data/scene-165.scn",
-      "name": "Miningz2",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-166.mbs",
-      "id": "assets/data/scene-166.mbs",
-      "name": "Miningz4",
-      "picture": "",
-      "bytes": 734,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-166.scn",
-      "id": "assets/data/scene-166.scn",
-      "name": "Miningz4",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-167.mbs",
-      "id": "assets/data/scene-167.mbs",
-      "name": "Miningz5",
-      "picture": "",
-      "bytes": 708,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-167.scn",
-      "id": "assets/data/scene-167.scn",
-      "name": "Miningz5",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-168.mbs",
-      "id": "assets/data/scene-168.mbs",
-      "name": "Miningz6",
-      "picture": "",
-      "bytes": 707,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-168.scn",
-      "id": "assets/data/scene-168.scn",
-      "name": "Miningz6",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-169.mbs",
-      "id": "assets/data/scene-169.mbs",
-      "name": "Miningz7",
-      "picture": "",
-      "bytes": 736,
-      "note": "not a picture"
-    },
-    {
-      "key": "scene-169.scn",
-      "id": "assets/data/scene-169.scn",
-      "name": "Miningz7",
-      "picture": "",
-      "bytes": 37,
-      "note": "not a picture"
-    },
-    {
-      "key": "font-792.fnt",
-      "id": "assets/graphics/1x/font-792.fnt",
-      "name": "",
-      "picture": "",
-      "bytes": 1537,
-      "note": "not a picture"
-    },
-    {
-      "key": "font-792.png",
-      "id": "assets/graphics/1x/font-792.png",
-      "name": "",
-      "picture": "images/font-792.png",
-      "bytes": 60863,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-255.png",
-      "id": "assets/graphics/1x/sprite-2-255.png",
-      "name": "Sparkie",
-      "picture": "images/sprite-2-255.png",
-      "bytes": 725,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-256.png",
-      "id": "assets/graphics/1x/sprite-2-256.png",
-      "name": "Flintil",
-      "picture": "images/sprite-2-256.png",
-      "bytes": 912,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-257.png",
-      "id": "assets/graphics/1x/sprite-2-257.png",
-      "name": "Lunarite",
-      "picture": "images/sprite-2-257.png",
-      "bytes": 873,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-258.png",
-      "id": "assets/graphics/1x/sprite-2-258.png",
-      "name": "Celestium",
-      "picture": "images/sprite-2-258.png",
-      "bytes": 1155,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-259.png",
-      "id": "assets/graphics/1x/sprite-2-259.png",
-      "name": "Faberge",
-      "picture": "images/sprite-2-259.png",
-      "bytes": 1081,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-260.png",
-      "id": "assets/graphics/1x/sprite-2-260.png",
-      "name": "Vampirium",
-      "picture": "images/sprite-2-260.png",
-      "bytes": 1427,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-261.png",
-      "id": "assets/graphics/1x/sprite-2-261.png",
-      "name": "Glausse",
-      "picture": "images/sprite-2-261.png",
-      "bytes": 1220,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-262.png",
-      "id": "assets/graphics/1x/sprite-2-262.png",
-      "name": "Evermere",
-      "picture": "images/sprite-2-262.png",
-      "bytes": 1516,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-263.png",
-      "id": "assets/graphics/1x/sprite-2-263.png",
-      "name": "Molt",
-      "picture": "images/sprite-2-263.png",
-      "bytes": 1479,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-264.png",
-      "id": "assets/graphics/1x/sprite-2-264.png",
-      "name": "Bauble",
-      "picture": "images/sprite-2-264.png",
-      "bytes": 1759,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-265.png",
-      "id": "assets/graphics/1x/sprite-2-265.png",
-      "name": "Gemerald",
-      "picture": "images/sprite-2-265.png",
-      "bytes": 2280,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-266.png",
-      "id": "assets/graphics/1x/sprite-2-266.png",
-      "name": "Topazium",
-      "picture": "images/sprite-2-266.png",
-      "bytes": 2841,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-267.png",
-      "id": "assets/graphics/1x/sprite-2-267.png",
-      "name": "Quartz",
-      "picture": "images/sprite-2-267.png",
-      "bytes": 2541,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-268.png",
-      "id": "assets/graphics/1x/sprite-2-268.png",
-      "name": "Behemoure",
-      "picture": "images/sprite-2-268.png",
-      "bytes": 3068,
-      "note": ""
-    },
-    {
-      "key": "sprite-2-269.png",
-      "id": "assets/graphics/1x/sprite-2-269.png",
-      "name": "Ore Muncher",
-      "picture": "images/sprite-2-269.png",
-      "bytes": 25507,
-      "note": ""
-    },
-    {
-      "key": "sprite-574-25.png",
-      "id": "assets/graphics/1x/sprite-574-25.png",
-      "name": "WeaponCape",
-      "picture": "images/sprite-574-25.png",
-      "bytes": 1166,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-64.png",
-      "id": "assets/graphics/1x/sprite-673-64.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-64.png",
-      "bytes": 325,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-65.png",
-      "id": "assets/graphics/1x/sprite-673-65.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-65.png",
-      "bytes": 371,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-66.png",
-      "id": "assets/graphics/1x/sprite-673-66.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-66.png",
-      "bytes": 12256,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-67.png",
-      "id": "assets/graphics/1x/sprite-673-67.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-67.png",
-      "bytes": 12015,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-68.png",
-      "id": "assets/graphics/1x/sprite-673-68.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-68.png",
-      "bytes": 12391,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-69.png",
-      "id": "assets/graphics/1x/sprite-673-69.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-69.png",
-      "bytes": 12537,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-70.png",
-      "id": "assets/graphics/1x/sprite-673-70.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-70.png",
-      "bytes": 12681,
-      "note": ""
-    },
-    {
-      "key": "sprite-673-71.png",
-      "id": "assets/graphics/1x/sprite-673-71.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-71.png",
-      "bytes": 12800,
+      "picture": "images/playerselect20.png",
+      "bytes": 21050,
       "note": ""
     },
     {
-      "key": "sprite-673-72.png",
-      "id": "assets/graphics/1x/sprite-673-72.png",
-      "name": "Scenery3",
-      "picture": "images/sprite-673-72.png",
-      "bytes": 12907,
+      "key": "xmasEvent5.png",
+      "id": "assets/data/xmasEvent5.png",
+      "name": "Giftmas Snowman Friend",
+      "picture": "images/xmasEvent5.png",
+      "bytes": 8496,
       "note": ""
     }
   ],
-  "sheets": [
-    {
-      "key": "sprite-2-255.png",
-      "name": "Sparkie",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-256.png",
-      "name": "Flintil",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-257.png",
-      "name": "Lunarite",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-258.png",
-      "name": "Celestium",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-259.png",
-      "name": "Faberge",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-260.png",
-      "name": "Vampirium",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-261.png",
-      "name": "Glausse",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-262.png",
-      "name": "Evermere",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-263.png",
-      "name": "Molt",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-264.png",
-      "name": "Bauble",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-265.png",
-      "name": "Gemerald",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-266.png",
-      "name": "Topazium",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-267.png",
-      "name": "Quartz",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-268.png",
-      "name": "Behemoure",
-      "animations": 0
-    },
-    {
-      "key": "sprite-2-269.png",
-      "name": "Ore Muncher",
-      "animations": 3
-    }
-  ],
+  "sheets": [],
   "rules": [
-    "ActionBlock.GiveGiftbox",
-    "RunCodeOfType.CelestSkullBon",
-    "RunCodeOfType.DamageDisplayFRFR",
-    "RunCodeOfType.ExpMultiFRFR",
-    "RunCodeOfTypeXforThingY.MaxOverkillTierz",
-    "Stuff2.AFK_Hardmode",
-    "Stuff2.AFK_Hardmode_Reversal",
-    "Stuff2.CelestialSkullBonus",
-    "Stuff2.Celestial_KillsREQ",
-    "Stuff2.Celestial_SkullDR",
-    "Stuff2.Celestial_SkullsReq",
-    "Stuff2.Celestial_TargetName",
-    "Stuff2.ResFund_BonTOT",
-    "Stuff2.ResFund_Bonuses",
-    "fontorealz.DG_BonusFonty"
+    "RunCodeOfType.EventShop_Rotation",
+    "RunCodeOfType.Event_GameAnimation"
   ],
-  "functions": [
-    {
-      "name": "DailyGifts",
-      "rules": 17
-    },
-    {
-      "name": "OreMunch",
-      "rules": 9
-    }
-  ],
+  "functions": [],
   "rows": {
-    "Companion": [
-      "Ore Muncher  (OM1)"
+    "Daily Gift Code": [
+      "5"
     ],
-    "Card Set Bonus": [
-      "13"
-    ],
-    "Card Drop Chance": [
-      "Sparkie Ore Card  (CardsK1)",
-      "Bauble Ore Card  (CardsK10)",
-      "Gemerald Ore Card  (CardsK11)",
-      "Topazium Ore Card  (CardsK12)",
-      "Quartz Ore Card  (CardsK13)",
-      "Behemoure Ore Card  (CardsK14)",
-      "Flintil Ore Card  (CardsK2)",
-      "Lunarite Ore Card  (CardsK3)",
-      "Celestium Ore Card  (CardsK4)",
-      "Faberge Ore Card  (CardsK5)",
-      "Vampirium Ore Card  (CardsK6)",
-      "Glausse Ore Card  (CardsK7)",
-      "Evermere Ore Card  (CardsK8)",
-      "Molt Ore Card  (CardsK9)"
+    "Card Chance": [
+      "CardsY26"
     ],
     "Card": [
-      "Sparkie Ore Card  (K1)",
-      "Flintil Ore Card  (K2)",
-      "Lunarite Ore Card  (K3)",
-      "Celestium Ore Card  (K4)",
-      "Faberge Ore Card  (K5)",
-      "Vampirium Ore Card  (K6)",
-      "Glausse Ore Card  (K7)",
-      "Evermere Ore Card  (K8)",
-      "Molt Ore Card  (K9)",
-      "Bauble Ore Card  (K10)",
-      "Gemerald Ore Card  (K11)",
-      "Topazium Ore Card  (K12)",
-      "Quartz Ore Card  (K13)",
-      "Behemoure Ore Card  (K14)"
+      "Giftmas Snowman Friend Card  (Y26)"
     ],
-    "Enemy Nav": [
-      "Poisonic Frog  (frogP)",
-      "Globohopper  (frogD)",
-      "King Frog  (frogY)",
-      "Lava Slimer  (frogR)",
-      "Chromatium Frog  (frogW)",
-      "Eldritch Croaker  (frogGG)",
-      "Grandfrogger  (frogGR)",
-      "Rotting Grandfrogger  (frogGR2)",
-      "Forlorn Grandfrogger  (frogGR3)",
-      "Vengeful Grandfrogger  (frogGR4)",
-      "Target  (target)",
-      "Grumblo  (rocky)",
-      "Beefie  (steakR)",
-      "Lazlo  (totem)",
-      "Cactopunk  (cactus)",
-      "Crescent Spud  (potatoB)",
-      "Snakenhotep  (snakeZ)",
-      "Enraged Snakenhotep  (snakeZ2)",
-      "Inevitable Snakenhotep  (snakeZ3)",
-      "Ice Guard  (iceknight)",
-      "Glaciaxus  (iceBossZ)",
-      "Golden Glaciaxus  (iceBossZ2)",
-      "Caustic Glaciaxus  (iceBossZ3)"
+    "Class Drop": [
+      "xmasEvent5/1",
+      "xmasEvent5/2",
+      "xmasEvent5/3",
+      "xmasEvent5/4"
+    ],
+    "Enemy Entry": [
+      "xmasEvent5"
     ],
     "Enemy": [
-      "Ore Muncher  (OM1)",
-      "Sparkie  (Ore1)",
-      "Flintil  (Ore2)",
-      "Lunarite  (Ore3)",
-      "Celestium  (Ore4)",
-      "Faberge  (Ore5)",
-      "Vampirium  (Ore6)",
-      "Glausse  (Ore7)",
-      "Evermere  (Ore8)",
-      "Molt  (Ore9)",
-      "Bauble  (Ore10)",
-      "Gemerald  (Ore11)",
-      "Topazium  (Ore12)",
-      "Quartz  (Ore13)",
-      "Behemoure  (Ore14)"
+      "Giftmas Snowman Friend  (xmasEvent5)"
     ],
     "Monster Drop": [
-      "Sparkie  (Ore1)",
-      "Flintil  (Ore2)",
-      "Lunarite  (Ore3)",
-      "Celestium  (Ore4)",
-      "Faberge  (Ore5)",
-      "Vampirium  (Ore6)",
-      "Glausse  (Ore7)",
-      "Evermere  (Ore8)",
-      "Molt  (Ore9)",
-      "Bauble  (Ore10)",
-      "Gemerald  (Ore11)",
-      "Topazium  (Ore12)",
-      "Quartz  (Ore13)",
-      "Behemoure  (Ore14)"
-    ],
-    "Monster Map": [
-      "Sparkie  (Ore1)",
-      "Lunarite  (Ore3)",
-      "Faberge  (Ore5)",
-      "Glausse  (Ore7)",
-      "Molt  (Ore9)",
-      "Gemerald  (Ore11)",
-      "Quartz  (Ore13)"
+      "Giftmas Snowman Friend  (xmasEvent5)"
     ],
     "Monster": [
-      "OM1",
-      "Ore1",
-      "Ore2",
-      "Ore3",
-      "Ore4",
-      "Ore5",
-      "Ore6",
-      "Ore7",
-      "Ore8",
-      "Ore9",
-      "Ore10",
-      "Ore11",
-      "Ore12",
-      "Ore13",
-      "Ore14"
+      "xmasEvent5"
     ],
-    "Scene Spawn Facts": [
-      "Ore1:163",
-      "Ore2:163",
-      "Ore5:164",
-      "Ore6:164",
-      "Ore3:165",
-      "Ore4:165",
-      "Ore7:166",
-      "Ore8:166",
-      "Ore9:167",
-      "Ore10:167",
-      "Ore11:168",
-      "Ore12:168",
-      "Ore13:169",
-      "Ore14:169",
-      "Ore8:169"
+    "Event Shop Upgrade": [
+      "Sharp Pickaxe",
+      "Golden Vine",
+      "Lil Sack",
+      "Omega Balls",
+      "Nametag Opus"
     ],
-    "Area Feature": [
-      "3:area:Firespark Gulch",
-      "3:node:Ore1",
-      "3:node:Ore2",
-      "8:area:Ploppy Sewers",
-      "25:area:Astronomer Passageway",
-      "25:node:Ore3",
-      "25:node:Ore4",
-      "33:area:Dwarven Upper Village",
-      "33:node:Ore5",
-      "33:node:Ore6",
-      "34:area:Dwarven Lower Village",
-      "34:node:Ore7",
-      "34:node:Ore8",
-      "35:area:Crimsondrop Cave",
-      "35:node:Ore9",
-      "35:node:Ore10",
-      "44:area:Glistening Gallows",
-      "44:node:Ore11",
-      "44:node:Ore12",
-      "45:area:Blunder Mountain Core",
-      "45:node:Ore8",
-      "45:node:Ore13",
-      "45:node:Ore14"
+    "Event Box Facts": [
+      "Quest113:67",
+      "Quest113:68",
+      "Quest113:69",
+      "Quest113:70",
+      "Quest113:71",
+      "Quest113:72"
     ],
-    "Area Node": [
-      "3:node:Ore1",
-      "3:node:Ore2",
-      "25:node:Ore3",
-      "25:node:Ore4",
-      "33:node:Ore5",
-      "33:node:Ore6",
-      "34:node:Ore7",
-      "34:node:Ore8",
-      "35:node:Ore9",
-      "35:node:Ore10",
-      "44:node:Ore11",
-      "44:node:Ore12",
-      "45:node:Ore8",
-      "45:node:Ore13",
-      "45:node:Ore14"
-    ],
-    "Map Exit": [
-      "3:0",
-      "3:1",
-      "25:0",
-      "25:1",
-      "32:1",
-      "33:0",
-      "33:1",
-      "34:0",
-      "34:1",
-      "35:0",
-      "35:1",
-      "44:0",
-      "44:1",
-      "45:0",
-      "45:1"
-    ],
-    "Map Layout": [
-      "Miningz1",
-      "Miningz3",
-      "Miningz2",
-      "Miningz4",
-      "Miningz5",
-      "Miningz6",
-      "Miningz7"
-    ],
-    "Map Name": [
-      "Miningz1",
-      "Miningz2",
-      "Miningz3",
-      "Miningz4",
-      "Miningz5",
-      "Miningz6",
-      "Miningz7"
-    ],
-    "Map": [
-      "Firespark Gulch  (Miningz1)",
-      "Astronomer Passageway  (Miningz2)",
-      "Dwarven Upper Village  (Miningz3)",
-      "Dwarven Lower Village  (Miningz4)",
-      "Crimsondrop Cave  (Miningz5)",
-      "Glistening Gallows  (Miningz6)",
-      "Blunder Mountain Core  (Miningz7)"
-    ],
-    "Named Area": [
-      "3:area:Firespark Gulch",
-      "8:area:Ploppy Sewers",
-      "25:area:Astronomer Passageway",
-      "33:area:Dwarven Upper Village",
-      "34:area:Dwarven Lower Village",
-      "35:area:Crimsondrop Cave",
-      "44:area:Glistening Gallows",
-      "45:area:Blunder Mountain Core"
-    ],
-    "Portal Animation": [
-      "3:0",
-      "3:1",
-      "25:0",
-      "25:1",
-      "32:1",
-      "33:0",
-      "33:1",
-      "34:0",
-      "34:1",
-      "35:0",
-      "35:1",
-      "44:0",
-      "44:1",
-      "45:0",
-      "45:1"
-    ],
-    "Scene Monster": [
-      "3:Ore1",
-      "3:Ore2",
-      "33:Ore5",
-      "33:Ore6",
-      "25:Ore3",
-      "25:Ore4",
-      "34:Ore7",
-      "34:Ore8",
-      "35:Ore9",
-      "35:Ore10",
-      "44:Ore11",
-      "44:Ore12",
-      "45:Ore13",
-      "45:Ore14",
-      "45:Ore8"
-    ],
-    "Scene Picture": [
-      "3:OreMunchA",
-      "33:OreMunchC",
-      "25:OreMunchB",
-      "34:OreMunchD",
-      "35:OreMunchE",
-      "44:OreMunchF",
-      "45:OreMunchG"
-    ],
-    "Skilling Node": [
-      "Ore1",
-      "Ore2",
-      "Ore3",
-      "Ore4",
-      "Ore5",
-      "Ore6",
-      "Ore7",
-      "Ore8",
-      "Ore9",
-      "Ore10",
-      "Ore11",
-      "Ore12",
-      "Ore13",
-      "Ore14"
-    ],
-    "Det Drops": [
-      "Sparkie Ore Card  (CardsK1)",
-      "Flintil Ore Card  (CardsK2)",
-      "Lunarite Ore Card  (CardsK3)",
-      "Celestium Ore Card  (CardsK4)",
-      "Faberge Ore Card  (CardsK5)",
-      "Vampirium Ore Card  (CardsK6)",
-      "Glausse Ore Card  (CardsK7)",
-      "Evermere Ore Card  (CardsK8)",
-      "Molt Ore Card  (CardsK9)",
-      "Bauble Ore Card  (CardsK10)",
-      "Gemerald Ore Card  (CardsK11)",
-      "Topazium Ore Card  (CardsK12)",
-      "Quartz Ore Card  (CardsK13)",
-      "Behemoure Ore Card  (CardsK14)"
-    ],
-    "Etc Bonus": [
-      "109",
-      "110",
-      "111",
-      "112"
-    ],
-    "Item Code Grant": [
-      "Haven Pickaxe  (EquipmentCape24)",
-      "Diggy Diggy Hat  (EquipmentHats152)",
-      "Evermine Nametag  (EquipmentNametag45)",
-      "Crystal Skull  (Quest121)"
-    ],
-    "Item Detail": [
-      "Sparkie Ore  (Ore1)",
-      "Flintil Ore  (Ore2)",
-      "Lunarite Ore  (Ore3)",
-      "Celestium Ore  (Ore4)",
-      "Faberge Ore  (Ore5)",
-      "Vampirium Ore  (Ore6)",
-      "Glausse Ore  (Ore7)",
-      "Evermere Ore  (Ore8)",
-      "Molt Ore  (Ore9)",
-      "Bauble Ore  (Ore10)",
-      "Gemerald Ore  (Ore11)",
-      "Topazium Ore  (Ore12)",
-      "Quartz Ore  (Ore13)",
-      "Behemoure Ore  (Ore14)",
-      "Sparkie Bar  (Ore1Bar)",
-      "Flintil Bar  (Ore2Bar)",
-      "Lunarite Bar  (Ore3Bar)",
-      "Celestium Bar  (Ore4Bar)",
-      "Faberge Bar  (Ore5Bar)",
-      "Vampirium Bar  (Ore6Bar)",
-      "Glausse Bar  (Ore7Bar)",
-      "Evermere Bar  (Ore8Bar)",
-      "Molt Bar  (Ore9Bar)",
-      "Bauble Bar  (Ore10Bar)",
-      "Gemerald Bar  (Ore11Bar)",
-      "Topazium Bar  (Ore12Bar)",
-      "Quartz Bar  (Ore13Bar)",
-      "Behemoure Bar  (Ore14Bar)",
-      "Brimstone Bruisers  (EquipmentPunching13)",
-      "Brimstone Warraxe  (EquipmentSword11)",
-      "Brimstone Launcher  (EquipmentBows16)",
-      "Brimstone Aegistaff  (EquipmentWands15)",
-      "Brimstone Armament  (EquipmentShirts42)",
-      "Brimstone Stronguards  (EquipmentPants33)",
-      "Brimstone Battleboots  (EquipmentShoes42)",
-      "Haven Pickaxe  (EquipmentCape24)",
-      "Brimstone Pickaxe  (EquipmentTools17)",
-      "Brimstone Choppah  (EquipmentToolsHatchet14)",
-      "Brimstone Rod  (FishingRod14)",
-      "Brimstone Netting  (CatchingNet14)",
-      "Brimstone Traps  (TrapBoxSet12)",
-      "Brimstone Skull  (WorshipSkull13)",
-      "Anvil Tab 8  (EquipmentSmithingTabs8)",
-      "Crystal Skull  (Quest121)",
-      "Evermine Nametag  (EquipmentNametag45)",
-      "Evermine Nametag  (EquipmentNametagReplica45)",
-      "Diggy Diggy Hat  (EquipmentHats152)",
-      "CardsK1",
-      "CardsK2",
-      "CardsK3",
-      "CardsK4",
-      "CardsK5",
-      "CardsK6",
-      "CardsK7",
-      "CardsK8",
-      "CardsK9",
-      "CardsK10",
-      "CardsK11",
-      "CardsK12",
-      "CardsK13",
-      "CardsK14"
-    ],
-    "Item": [
-      "Sparkie Ore  (Ore1)",
-      "Flintil Ore  (Ore2)",
-      "Lunarite Ore  (Ore3)",
-      "Celestium Ore  (Ore4)",
-      "Faberge Ore  (Ore5)",
-      "Vampirium Ore  (Ore6)",
-      "Glausse Ore  (Ore7)",
-      "Evermere Ore  (Ore8)",
-      "Molt Ore  (Ore9)",
-      "Bauble Ore  (Ore10)",
-      "Gemerald Ore  (Ore11)",
-      "Topazium Ore  (Ore12)",
-      "Quartz Ore  (Ore13)",
-      "Behemoure Ore  (Ore14)",
-      "Sparkie Bar  (Ore1Bar)",
-      "Flintil Bar  (Ore2Bar)",
-      "Lunarite Bar  (Ore3Bar)",
-      "Celestium Bar  (Ore4Bar)",
-      "Faberge Bar  (Ore5Bar)",
-      "Vampirium Bar  (Ore6Bar)",
-      "Glausse Bar  (Ore7Bar)",
-      "Evermere Bar  (Ore8Bar)",
-      "Molt Bar  (Ore9Bar)",
-      "Bauble Bar  (Ore10Bar)",
-      "Gemerald Bar  (Ore11Bar)",
-      "Topazium Bar  (Ore12Bar)",
-      "Quartz Bar  (Ore13Bar)",
-      "Behemoure Bar  (Ore14Bar)",
-      "Brimstone Bruisers  (EquipmentPunching13)",
-      "Brimstone Warraxe  (EquipmentSword11)",
-      "Brimstone Launcher  (EquipmentBows16)",
-      "Brimstone Aegistaff  (EquipmentWands15)",
-      "Brimstone Armament  (EquipmentShirts42)",
-      "Brimstone Stronguards  (EquipmentPants33)",
-      "Brimstone Battleboots  (EquipmentShoes42)"
-    ],
-    "Item Source": [
-      "Sparkie Ore Card  (CardsK1)",
-      "Bauble Ore Card  (CardsK10)",
-      "Gemerald Ore Card  (CardsK11)",
-      "Topazium Ore Card  (CardsK12)",
-      "Quartz Ore Card  (CardsK13)",
-      "Behemoure Ore Card  (CardsK14)",
-      "Flintil Ore Card  (CardsK2)",
-      "Lunarite Ore Card  (CardsK3)",
-      "Celestium Ore Card  (CardsK4)",
-      "Faberge Ore Card  (CardsK5)",
-      "Vampirium Ore Card  (CardsK6)",
-      "Glausse Ore Card  (CardsK7)",
-      "Evermere Ore Card  (CardsK8)",
-      "Molt Ore Card  (CardsK9)",
-      "Haven Pickaxe  (EquipmentCape24)",
-      "Diggy Diggy Hat  (EquipmentHats152)",
-      "Evermine Nametag  (EquipmentNametag45)",
-      "Sparkie Ore  (Ore1)",
-      "Bauble Ore  (Ore10)",
-      "Bauble Bar  (Ore10Bar)",
-      "Gemerald Ore  (Ore11)",
-      "Gemerald Bar  (Ore11Bar)",
-      "Topazium Ore  (Ore12)",
-      "Topazium Bar  (Ore12Bar)",
-      "Quartz Ore  (Ore13)",
-      "Quartz Bar  (Ore13Bar)",
-      "Behemoure Ore  (Ore14)",
-      "Behemoure Bar  (Ore14Bar)",
-      "Sparkie Bar  (Ore1Bar)",
-      "Flintil Ore  (Ore2)",
-      "Flintil Bar  (Ore2Bar)",
-      "Lunarite Ore  (Ore3)",
-      "Lunarite Bar  (Ore3Bar)",
-      "Celestium Ore  (Ore4)",
-      "Celestium Bar  (Ore4Bar)",
-      "Faberge Ore  (Ore5)",
-      "Faberge Bar  (Ore5Bar)",
-      "Vampirium Ore  (Ore6)",
-      "Vampirium Bar  (Ore6Bar)",
-      "Glausse Ore  (Ore7)",
-      "Glausse Bar  (Ore7Bar)",
-      "Evermere Ore  (Ore8)",
-      "Evermere Bar  (Ore8Bar)",
-      "Molt Ore  (Ore9)",
-      "Molt Bar  (Ore9Bar)",
-      "Crystal Skull  (Quest121)"
-    ],
-    "Specific Item": [
-      "Sparkie Ore  (Ore1)",
-      "Flintil Ore  (Ore2)",
-      "Lunarite Ore  (Ore3)",
-      "Celestium Ore  (Ore4)",
-      "Faberge Ore  (Ore5)",
-      "Vampirium Ore  (Ore6)",
-      "Glausse Ore  (Ore7)",
-      "Evermere Ore  (Ore8)",
-      "Molt Ore  (Ore9)",
-      "Bauble Ore  (Ore10)",
-      "Gemerald Ore  (Ore11)",
-      "Topazium Ore  (Ore12)",
-      "Quartz Ore  (Ore13)",
-      "Behemoure Ore  (Ore14)",
-      "Sparkie Bar  (Ore1Bar)",
-      "Flintil Bar  (Ore2Bar)",
-      "Lunarite Bar  (Ore3Bar)",
-      "Celestium Bar  (Ore4Bar)",
-      "Faberge Bar  (Ore5Bar)",
-      "Vampirium Bar  (Ore6Bar)",
-      "Glausse Bar  (Ore7Bar)",
-      "Evermere Bar  (Ore8Bar)",
-      "Molt Bar  (Ore9Bar)",
-      "Bauble Bar  (Ore10Bar)",
-      "Gemerald Bar  (Ore11Bar)",
-      "Topazium Bar  (Ore12Bar)",
-      "Quartz Bar  (Ore13Bar)",
-      "Behemoure Bar  (Ore14Bar)",
-      "Brimstone Bruisers  (EquipmentPunching13)",
-      "Brimstone Warraxe  (EquipmentSword11)",
-      "Brimstone Launcher  (EquipmentBows16)",
-      "Brimstone Aegistaff  (EquipmentWands15)",
-      "Brimstone Armament  (EquipmentShirts42)",
-      "Brimstone Stronguards  (EquipmentPants33)",
-      "Brimstone Battleboots  (EquipmentShoes42)",
-      "Haven Pickaxe  (EquipmentCape24)",
-      "Brimstone Pickaxe  (EquipmentTools17)",
-      "Brimstone Choppah  (EquipmentToolsHatchet14)",
-      "Brimstone Rod  (FishingRod14)",
-      "Brimstone Netting  (CatchingNet14)",
-      "Brimstone Traps  (TrapBoxSet12)",
-      "Brimstone Skull  (WorshipSkull13)",
-      "Anvil Tab 8  (EquipmentSmithingTabs8)",
-      "Crystal Skull  (Quest121)",
-      "Evermine Nametag  (EquipmentNametag45)",
-      "Evermine Nametag  (EquipmentNametagReplica45)",
-      "Diggy Diggy Hat  (EquipmentHats152)",
-      "Sparkie Ore Card  (CardsK1)",
-      "Flintil Ore Card  (CardsK2)",
-      "Lunarite Ore Card  (CardsK3)",
-      "Celestium Ore Card  (CardsK4)",
-      "Faberge Ore Card  (CardsK5)",
-      "Vampirium Ore Card  (CardsK6)",
-      "Glausse Ore Card  (CardsK7)",
-      "Evermere Ore Card  (CardsK8)",
-      "Molt Ore Card  (CardsK9)",
-      "Bauble Ore Card  (CardsK10)",
-      "Gemerald Ore Card  (CardsK11)",
-      "Topazium Ore Card  (CardsK12)",
-      "Quartz Ore Card  (CardsK13)",
-      "Behemoure Ore Card  (CardsK14)"
-    ],
-    "Behaviour": [
-      "SceneEvents_163",
-      "SceneEvents_164",
-      "SceneEvents_165",
-      "SceneEvents_166",
-      "SceneEvents_167",
-      "SceneEvents_168",
-      "SceneEvents_169"
-    ],
-    "Game Attribute": [
-      "ResFund",
-      "DailyGiftPlush",
-      "DailyGifts"
-    ],
-    "Display Name": [
-      "Sparkie Ore  (item:Ore1)",
-      "Flintil Ore  (item:Ore2)",
-      "Lunarite Ore  (item:Ore3)",
-      "Celestium Ore  (item:Ore4)",
-      "Faberge Ore  (item:Ore5)",
-      "Vampirium Ore  (item:Ore6)",
-      "Glausse Ore  (item:Ore7)",
-      "Evermere Ore  (item:Ore8)",
-      "Molt Ore  (item:Ore9)",
-      "Bauble Ore  (item:Ore10)",
-      "Gemerald Ore  (item:Ore11)",
-      "Topazium Ore  (item:Ore12)",
-      "Quartz Ore  (item:Ore13)",
-      "Behemoure Ore  (item:Ore14)",
-      "Sparkie Bar  (item:Ore1Bar)",
-      "Flintil Bar  (item:Ore2Bar)",
-      "Lunarite Bar  (item:Ore3Bar)",
-      "Celestium Bar  (item:Ore4Bar)",
-      "Faberge Bar  (item:Ore5Bar)",
-      "Vampirium Bar  (item:Ore6Bar)",
-      "Glausse Bar  (item:Ore7Bar)",
-      "Evermere Bar  (item:Ore8Bar)",
-      "Molt Bar  (item:Ore9Bar)",
-      "Bauble Bar  (item:Ore10Bar)",
-      "Gemerald Bar  (item:Ore11Bar)",
-      "Topazium Bar  (item:Ore12Bar)",
-      "Quartz Bar  (item:Ore13Bar)",
-      "Behemoure Bar  (item:Ore14Bar)",
-      "Brimstone Bruisers  (item:EquipmentPunching13)",
-      "Brimstone Warraxe  (item:EquipmentSword11)",
-      "Brimstone Launcher  (item:EquipmentBows16)",
-      "Brimstone Aegistaff  (item:EquipmentWands15)",
-      "Brimstone Armament  (item:EquipmentShirts42)",
-      "Brimstone Stronguards  (item:EquipmentPants33)",
-      "Brimstone Battleboots  (item:EquipmentShoes42)",
-      "Haven Pickaxe  (item:EquipmentCape24)",
-      "Brimstone Pickaxe  (item:EquipmentTools17)",
-      "Brimstone Choppah  (item:EquipmentToolsHatchet14)",
-      "Brimstone Rod  (item:FishingRod14)",
-      "Brimstone Netting  (item:CatchingNet14)",
-      "Brimstone Traps  (item:TrapBoxSet12)",
-      "Brimstone Skull  (item:WorshipSkull13)",
-      "Anvil Tab 8  (item:EquipmentSmithingTabs8)",
-      "Crystal Skull  (item:Quest121)",
-      "Evermine Nametag  (item:EquipmentNametag45)",
-      "Evermine Nametag  (item:EquipmentNametagReplica45)",
-      "Diggy Diggy Hat  (item:EquipmentHats152)",
-      "Ore Muncher  (monster:OM1)",
-      "Sparkie  (monster:Ore1)",
-      "Flintil  (monster:Ore2)",
-      "Lunarite  (monster:Ore3)",
-      "Celestium  (monster:Ore4)",
-      "Faberge  (monster:Ore5)",
-      "Vampirium  (monster:Ore6)",
-      "Glausse  (monster:Ore7)",
-      "Evermere  (monster:Ore8)",
-      "Molt  (monster:Ore9)",
-      "Bauble  (monster:Ore10)",
-      "Gemerald  (monster:Ore11)",
-      "Topazium  (monster:Ore12)",
-      "Quartz  (monster:Ore13)",
-      "Behemoure  (monster:Ore14)",
-      "Sparkie Ore Card  (card:K1)",
-      "Sparkie Ore Card  (item:CardsK1)",
-      "Flintil Ore Card  (card:K2)",
-      "Flintil Ore Card  (item:CardsK2)",
-      "Lunarite Ore Card  (card:K3)",
-      "Lunarite Ore Card  (item:CardsK3)",
-      "Celestium Ore Card  (card:K4)",
-      "Celestium Ore Card  (item:CardsK4)",
-      "Faberge Ore Card  (card:K5)",
-      "Faberge Ore Card  (item:CardsK5)",
-      "Vampirium Ore Card  (card:K6)",
-      "Vampirium Ore Card  (item:CardsK6)",
-      "Glausse Ore Card  (card:K7)",
-      "Glausse Ore Card  (item:CardsK7)",
-      "Evermere Ore Card  (card:K8)",
-      "Evermere Ore Card  (item:CardsK8)",
-      "Molt Ore Card  (card:K9)",
-      "Molt Ore Card  (item:CardsK9)",
-      "Bauble Ore Card  (card:K10)",
-      "Bauble Ore Card  (item:CardsK10)",
-      "Gemerald Ore Card  (card:K11)",
-      "Gemerald Ore Card  (item:CardsK11)",
-      "Topazium Ore Card  (card:K12)",
-      "Topazium Ore Card  (item:CardsK12)",
-      "Quartz Ore Card  (card:K13)",
-      "Quartz Ore Card  (item:CardsK13)",
-      "Behemoure Ore Card  (card:K14)",
-      "Behemoure Ore Card  (item:CardsK14)"
-    ],
-    "Font Glyph": [
-      "74:31565",
-      "80:24425",
-      "80:24427",
-      "80:24433",
-      "80:24441",
-      "80:24444",
-      "80:24536",
-      "80:24565",
-      "151:31565",
-      "220:37",
-      "220:43",
-      "221:37",
-      "221:43",
-      "222:37",
-      "222:43",
-      "318:28382",
-      "472:27578",
-      "472:28460",
-      "472:28508",
-      "472:29260",
-      "472:29275",
-      "472:29281",
-      "472:29942",
-      "472:30058",
-      "472:38041",
-      "472:44808",
-      "472:45817",
-      "472:45825",
-      "472:45908",
-      "472:45929",
-      "749:37",
-      "749:43",
-      "749:120",
-      "753:37",
-      "753:43",
-      "779:37",
-      "779:43",
-      "792:32",
-      "792:33",
-      "792:34",
-      "792:35",
-      "792:36",
-      "792:37",
-      "792:38",
-      "792:39",
-      "792:40",
-      "792:41",
-      "792:42",
-      "792:43",
-      "792:44",
-      "792:45",
-      "792:46",
-      "792:47",
-      "792:60",
-      "792:61",
-      "792:62",
-      "792:63",
-      "792:91",
-      "792:92",
-      "792:93",
-      "792:94",
-      "792:123",
-      "792:124",
-      "792:125",
-      "792:126",
-      "792:22353",
-      "792:22478",
-      "792:22570",
-      "792:24425",
-      "792:26223",
-      "792:29256",
-      "792:30123",
-      "792:30127",
-      "792:31105",
-      "792:31169",
-      "792:31204",
-      "792:31215",
-      "792:31216",
-      "792:31565",
-      "792:31570",
-      "792:31572",
-      "792:31574",
-      "792:31636",
-      "792:31639",
-      "792:31649",
-      "792:31665",
-      "792:32773",
-      "792:32887",
-      "792:32905",
-      "792:32907",
-      "792:32918",
-      "792:32930",
-      "792:32933",
-      "792:32963",
-      "792:33655",
-      "792:33707",
-      "792:33853",
-      "792:33865",
-      "792:44220",
-      "792:45825",
-      "792:50500",
-      "792:52237",
-      "792:52259",
-      "792:52265"
-    ],
-    "Forge Ore": [
-      "Ore1",
-      "Ore2",
-      "Ore3",
-      "Ore4",
-      "Ore5",
-      "Ore6",
-      "Ore7",
-      "Ore8",
-      "Ore9",
-      "Ore10",
-      "Ore11",
-      "Ore12",
-      "Ore13",
-      "Ore14"
-    ],
-    "Arcade Bonus": [
-      "Bonus 74",
-      "Bonus 75",
-      "Bonus 76"
-    ],
-    "Arcade Bonus Cost": [
-      "74",
-      "75",
-      "76"
-    ],
-    "Hat Rack Hat": [
-      "Diggy Diggy Hat  (EquipmentHats152)"
-    ],
-    "Cape Vine Cape": [
-      "Haven Pickaxe  (EquipmentCape24)"
-    ],
-    "Rift Bonus": [
-      "Celestial Skulls"
-    ],
-    "Rift Bonus Detail": [
-      "Celestial Skulls"
-    ],
-    "Rift Level": [
-      "66",
-      "67",
+    "Event Shop History": [
       "68",
       "69",
       "70",
-      "71"
+      "71",
+      "72"
     ],
-    "Slab Item Order": [
-      "Sparkie Ore  (Ore1)",
-      "Flintil Ore  (Ore2)",
-      "Lunarite Ore  (Ore3)",
-      "Celestium Ore  (Ore4)",
-      "Faberge Ore  (Ore5)",
-      "Vampirium Ore  (Ore6)",
-      "Glausse Ore  (Ore7)",
-      "Evermere Ore  (Ore8)",
-      "Molt Ore  (Ore9)",
-      "Bauble Ore  (Ore10)",
-      "Gemerald Ore  (Ore11)",
-      "Topazium Ore  (Ore12)",
-      "Quartz Ore  (Ore13)",
-      "Behemoure Ore  (Ore14)",
-      "Sparkie Bar  (Ore1Bar)",
-      "Flintil Bar  (Ore2Bar)",
-      "Lunarite Bar  (Ore3Bar)",
-      "Celestium Bar  (Ore4Bar)",
-      "Faberge Bar  (Ore5Bar)",
-      "Vampirium Bar  (Ore6Bar)",
-      "Glausse Bar  (Ore7Bar)",
-      "Evermere Bar  (Ore8Bar)",
-      "Molt Bar  (Ore9Bar)",
-      "Bauble Bar  (Ore10Bar)",
-      "Gemerald Bar  (Ore11Bar)",
-      "Topazium Bar  (Ore12Bar)",
-      "Quartz Bar  (Ore13Bar)",
-      "Behemoure Bar  (Ore14Bar)",
+    "Card Entry": [
+      "CardsY26"
+    ],
+    "Det Drops": [
+      "Comfy Fur Hat  (EquipmentHats153)",
+      "Alpine Beanie  (EquipmentHats124)"
+    ],
+    "Item Code Grant": [
+      "Wreath Nametag  (EquipmentNametag46)",
+      "Gold Food Coupon  (Gfoodcoupon)",
+      "Giftmas Gift  (Quest113)"
+    ],
+    "Item Detail": [
+      "Brimstone Fullhelm  (EquipmentHats151)",
+      "Wreath Nametag  (EquipmentNametag46)",
+      "Wreath Nametag  (EquipmentNametagReplica46)",
+      "Comfy Fur Hat  (EquipmentHats153)",
+      "Bronze Tournament Honker  (EquipmentHats154)",
+      "Silver Tournament Honker  (EquipmentHats155)",
+      "Gold Tournament Honker  (EquipmentHats156)",
+      "CardsY26"
+    ],
+    "Item Entry": [
       "EquipmentHats151"
     ],
-    "Royal Outpost": [
-      "3",
-      "25",
-      "33",
-      "34",
-      "35",
-      "44",
-      "45"
+    "Item": [
+      "Brimstone Fullhelm  (EquipmentHats151)"
+    ],
+    "Item Source Entry": [
+      "CardsY21:3",
+      "CardsY26:1",
+      "EquipmentHats111:4",
+      "EquipmentHats124:2",
+      "EquipmentHats124:3",
+      "EquipmentHats125:3",
+      "EquipmentHats126:3",
+      "EquipmentHats129:3",
+      "EquipmentHats153:1",
+      "EquipmentHats153:2",
+      "EquipmentNametag11:5",
+      "EquipmentNametag14:4",
+      "EquipmentNametag31:3",
+      "EquipmentNametag46:1",
+      "EquipmentNametag46:2",
+      "FoodEvent1:7",
+      "FoodEvent2:9",
+      "FoodEvent3:7",
+      "FoodEvent4:9",
+      "Quest113:1",
+      "Quest113:2"
+    ],
+    "Item Source": [
+      "Giftmas Snowman Friend Card  (CardsY26)",
+      "Comfy Fur Hat  (EquipmentHats153)",
+      "Wreath Nametag  (EquipmentNametag46)",
+      "Giftmas Gift  (Quest113)"
+    ],
+    "Specific Item": [
+      "Brimstone Fullhelm  (EquipmentHats151)",
+      "Wreath Nametag  (EquipmentNametag46)",
+      "Wreath Nametag  (EquipmentNametagReplica46)",
+      "Comfy Fur Hat  (EquipmentHats153)",
+      "Bronze Tournament Honker  (EquipmentHats154)",
+      "Silver Tournament Honker  (EquipmentHats155)",
+      "Gold Tournament Honker  (EquipmentHats156)",
+      "Giftmas Snowman Friend Card  (CardsY26)"
+    ],
+    "Timely Source": [
+      "EventBox:Quest113:FoodEvent1",
+      "EventBox:Quest113:FoodEvent2",
+      "EventBox:Quest113:FoodEvent3",
+      "EventBox:Quest113:FoodEvent4",
+      "EventBox:Quest113:EquipmentHats124",
+      "EventBox:Quest113:EquipmentHats129",
+      "EventBox:Quest113:EquipmentHats153",
+      "EventBox:Quest113:CardsY26",
+      "EventBox:Quest113:EquipmentNametag31",
+      "EventMinigame::EquipmentNametag46"
+    ],
+    "Worn Item": [
+      "ItemRepo|EquipmentHats151",
+      "ItemRepo|EquipmentHats154",
+      "ItemRepo|EquipmentHats155",
+      "ItemRepo|EquipmentHats156"
+    ],
+    "Bonus Entry": [
+      "ItemRepo | EquipmentHats123 |  | 25% All Afk Gain",
+      "ItemRepo | EquipmentNametag46 |  | 100% Total Damage",
+      "ItemRepo | EquipmentNametagReplica46 |  | 100% Total Damage",
+      "CardRepo | Y26 |  | +{% Class EXP (Passive)",
+      "ItemRepo | EquipmentHats123 |  | 30% Class Exp Multi",
+      "ItemRepo | EquipmentHats151 |  | 50% Class Exp Multi",
+      "ItemRepo | EquipmentHats153 |  | 1% Class Exp Multi",
+      "HatRackHatRepo | EquipmentHats153 | 0 | %_CLASS_EXP_MULTI",
+      "EventShopUpgradeRepo | Nametag Opus |  | Having 5 of the same nametag now gives 3.00x bonus",
+      "EventShopUpgradeRepo | Golden Vine |  | +1 Golden Vine slot for the Cape Vine in W4",
+      "GamingPalette | Magenta |  | }x extra King Tokens per hour",
+      "ArmoryUpgradeRepo | State-Wide Propoganda |  | Boost EXP/hr of your chosen Rank Type by }x, which can be freely changed with the arrows above.",
+      "EventShopUpgradeRepo | Sharp Pickaxe |  | Boosts Mining Efficiency by 2x",
+      "ClamworksPromotionRepo | 2 |  | +10 LV/day for Kattlekruk bubbles",
+      "ItemRepo | EquipmentHats151 |  | ",
+      "ItemRepo | EquipmentHats154 |  | ",
+      "ItemRepo | EquipmentHats155 |  | ",
+      "ItemRepo | EquipmentHats156 |  | ",
+      "ItemRepo | EquipmentHats151 |  | 70% Drop Rate",
+      "CompanionRepo | w7c3 |  | Omega Balls now give 7x Arcade Bonus, and gives you {10 Omega Balls",
+      "ResearchGridBonusRepo | 210 |  | All of Mining's Ore Munchers now earn }x more EXP for Rank up! More ranks, lower costs, bigger bonuses, better pizza papa jon",
+      "EventShopUpgradeRepo | Lil Sack |  | All Ore Muncher costs are reduced by 3x"
+    ],
+    "Stat Bonus": [
+      "Gallery.InitializeNametagBonuses",
+      "Stuff2.GoldCapeVinesOwned"
+    ],
+    "Server Var": [
+      "tgt_p"
+    ],
+    "Display Name": [
+      "Brimstone Fullhelm  (item:EquipmentHats151)",
+      "Wreath Nametag  (item:EquipmentNametag46)",
+      "Wreath Nametag  (item:EquipmentNametagReplica46)",
+      "Comfy Fur Hat  (item:EquipmentHats153)",
+      "Bronze Tournament Honker  (item:EquipmentHats154)",
+      "Silver Tournament Honker  (item:EquipmentHats155)",
+      "Gold Tournament Honker  (item:EquipmentHats156)",
+      "Giftmas Snowman Friend  (monster:xmasEvent5)",
+      "Giftmas Snowman Friend Card  (card:Y26)",
+      "Giftmas Snowman Friend Card  (item:CardsY26)"
+    ],
+    "Font Glyph": [
+      "109:25197",
+      "109:33639",
+      "109:33655",
+      "472:31070",
+      "496:38626",
+      "734:33750",
+      "734:33756",
+      "734:35780",
+      "734:36716",
+      "734:38556",
+      "777:69",
+      "777:81",
+      "777:113"
+    ],
+    "Hat Rack Hat": [
+      "Comfy Fur Hat  (EquipmentHats153)"
+    ],
+    "Slab Item Order": [
+      "Comfy Fur Hat  (EquipmentHats153)"
+    ],
+    "Research Grid Bonus": [
+      "Oresome Munchers  (210)"
     ]
   },
-  "sections": [
-    "GiftCodes",
-    "GiftsPlushies",
-    "GiftsSets",
-    "OreMunch",
-    "ResourceFund",
-    "ResourceFundInfo",
-    "_customblocks.tiny_cog_bonus"
-  ],
+  "sections": [],
   "not_comparable": []
 }

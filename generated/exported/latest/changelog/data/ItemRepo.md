@@ -1,525 +1,41 @@
 # Item — Items
 
-1.25 → 1.26. *61 added, 1 changed.*
+1.26 → 1.27. *8 added, 6 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-| **new** | **Sparkie Ore  (Ore1)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 25000 S… |
-| | *5 more, not shown* | | |
-| **new** | **Flintil Ore  (Ore2)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 50000 S… |
-| | *5 more, not shown* | | |
-| **new** | **Lunarite Ore  (Ore3)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 100000 … |
-| | *5 more, not shown* | | |
-| **new** | **Celestium Ore  (Ore4)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 250000 … |
-| | *5 more, not shown* | | |
-| **new** | **Faberge Ore  (Ore5)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1e+06 S… |
-| | *5 more, not shown* | | |
-| **new** | **Vampirium Ore  (Ore6)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 2e+06 S… |
-| | *5 more, not shown* | | |
-| **new** | **Glausse Ore  (Ore7)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 5e+06 S… |
-| | *5 more, not shown* | | |
-| **new** | **Evermere Ore  (Ore8)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1e+07 S… |
-| | *5 more, not shown* | | |
-| **new** | **Molt Ore  (Ore9)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 3e+07 S… |
-| | *5 more, not shown* | | |
-| **new** | **Bauble Ore  (Ore10)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1.25e+0… |
-| | *5 more, not shown* | | |
-| **new** | **Gemerald Ore  (Ore11)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 2.5e+08… |
-| | *5 more, not shown* | | |
-| **new** | **Topazium Ore  (Ore12)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 8e+08 S… |
-| | *5 more, not shown* | | |
-| **new** | **Quartz Ore  (Ore13)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 1.2e+09… |
-| | *5 more, not shown* | | |
-| **new** | **Behemoure Ore  (Ore14)** | | |
-| | Sell price | -- | 3 |
-| | Type | -- | Ore |
-| | Kind | -- | Consumable |
-| | Description | -- | Smelt down 2 Ores into 1 Bar at the Forge. Smelting will take 2e+09 S… |
-| | *5 more, not shown* | | |
-|  | **Fractal Fly  (Bug14)** | | |
-| | *1 more, not shown* | | |
-|  | **Everlog  (MotherlodeTREE)** | | |
-| | *1 more, not shown* | | |
-|  | **Trench fish  (Fish14)** | | |
-| | *1 more, not shown* | | |
-|  | **Copper Bar  (CopperBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Iron Bar  (IronBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Gold Bar  (GoldBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Platinum Bar  (PlatBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Dementia Bar  (DementiaBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Void Bar  (VoidBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Lustre Bar  (LustreBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Starfire Bar  (StarfireBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Dreadlo Bar  (DreadloBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Godshard Bar  (GodshardBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Marble Bar  (MarbleBar)** | | |
-| | *1 more, not shown* | | |
-|  | **Prehistrium Bar  (PrehistriumBar)** | | |
-| | *1 more, not shown* | | |
-| **new** | **Sparkie Bar  (Ore1Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Flintil Bar  (Ore2Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Lunarite Bar  (Ore3Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Celestium Bar  (Ore4Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Faberge Bar  (Ore5Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Vampirium Bar  (Ore6Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Glausse Bar  (Ore7Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Evermere Bar  (Ore8Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Molt Bar  (Ore9Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Bauble Bar  (Ore10Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Gemerald Bar  (Ore11Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Topazium Bar  (Ore12Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Quartz Bar  (Ore13Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-| **new** | **Behemoure Bar  (Ore14Bar)** | | |
-| | Sell price | -- | 1 |
-| | Type | -- | Bar |
-| | Kind | -- | Item |
-| | *5 more, not shown* | | |
-|  | **Crude Oil  (OilBarrel1)** | | |
-| | *1 more, not shown* | | |
-|  | **Toxic Sludge  (OilBarrel2)** | | |
-| | *1 more, not shown* | | |
-|  | **Radioactive Waste  (OilBarrel3)** | | |
-| | *1 more, not shown* | | |
-|  | **Glumlee's Special Tutorial Oil  (OilBarrel4)** | | |
-| | *1 more, not shown* | | |
-|  | **Eco Friendly Oil  (OilBarrel5)** | | |
-| | *1 more, not shown* | | |
-|  | **Magma Barrel  (OilBarrel6)** | | |
-| | *1 more, not shown* | | |
-|  | **Plasma Barrel  (OilBarrel7)** | | |
-| | *1 more, not shown* | | |
-|  | **Oak Logs  (OakTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Bleach Logs  (BirchTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Jungle Logs  (JungleTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Forest Fibres  (ForestTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Potty Rolls  (ToiletTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Tropilogs  (PalmTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Veiny Logs  (StumpTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Tundra Logs  (SaharanFoal)** | | |
-| | *1 more, not shown* | | |
-|  | **Wispy Lumber  (Tree7)** | | |
-| | *1 more, not shown* | | |
-|  | **Alien Hive Chunk  (AlienTree)** | | |
-| | *1 more, not shown* | | |
-|  | **Cubed Logs  (Tree8)** | | |
-| | *1 more, not shown* | | |
-|  | **Maple Logs  (Tree9)** | | |
-| | *1 more, not shown* | | |
-|  | **Dandielogs  (Tree10)** | | |
-| | *1 more, not shown* | | |
-|  | **Willow Logs  (Tree11)** | | |
-| | *1 more, not shown* | | |
-|  | **Bamboo Logs  (Tree12)** | | |
-| | *1 more, not shown* | | |
-|  | **Effervescent Logs  (Tree13)** | | |
-| | *1 more, not shown* | | |
-|  | **Seaweed Logs  (Tree14)** | | |
-| | *1 more, not shown* | | |
-|  | **Grass Leaf  (Leaf1)** | | |
-| | *1 more, not shown* | | |
-|  | **Twisty Leaf  (Leaf2)** | | |
-| | *1 more, not shown* | | |
-|  | **Arctic Leaf  (Leaf3)** | | |
-| | *1 more, not shown* | | |
-|  | **Galactic Leaf  (Leaf4)** | | |
-| | *1 more, not shown* | | |
-|  | **Magma Leaf  (Leaf5)** | | |
-| | *1 more, not shown* | | |
-|  | **Spirit Leaf  (Leaf6)** | | |
-| | *1 more, not shown* | | |
-|  | **Goldfish  (Fish1)** | | |
-| | *1 more, not shown* | | |
-|  | **Hermit Can  (Fish2)** | | |
-| | *1 more, not shown* | | |
-|  | **Jellyfish  (Fish3)** | | |
-| | *1 more, not shown* | | |
-|  | **Bloach  (Fish4)** | | |
-| | *1 more, not shown* | | |
-|  | **Skelefish  (Fish5)** | | |
-| | *1 more, not shown* | | |
-|  | **Sand Shark  (Fish6)** | | |
-| | *1 more, not shown* | | |
-|  | **Manta Ray  (Fish7)** | | |
-| | *1 more, not shown* | | |
-|  | **Kraken  (Fish8)** | | |
-| | *1 more, not shown* | | |
-|  | **Icefish  (Fish9)** | | |
-| | *1 more, not shown* | | |
-|  | **Shellfish  (Fish10)** | | |
-| | *1 more, not shown* | | |
-|  | **Jumbo Shrimp  (Fish11)** | | |
-| | *1 more, not shown* | | |
-|  | **Caulifish  (Fish12)** | | |
-| | *1 more, not shown* | | |
-|  | **Equinox Fish  (Fish13)** | | |
-| | *1 more, not shown* | | |
-|  | **Fly  (Bug1)** | | |
-| | *1 more, not shown* | | |
-|  | **Butterfly  (Bug2)** | | |
-| | *1 more, not shown* | | |
-|  | **Sentient Cereal  (Bug3)** | | |
-| | *1 more, not shown* | | |
-|  | **Fruitfly  (Bug4)** | | |
-| | *1 more, not shown* | | |
-|  | **Mosquisnow  (Bug5)** | | |
-| | *1 more, not shown* | | |
-|  | **Flycicle  (Bug6)** | | |
-| | *1 more, not shown* | | |
-|  | **Worker Bee  (Bug7)** | | |
-| | *1 more, not shown* | | |
-|  | **Fairy  (Bug8)** | | |
-| | *1 more, not shown* | | |
-|  | **Scarab  (Bug9)** | | |
-| | *1 more, not shown* | | |
-|  | **Dust Mote  (Bug10)** | | |
-| | *1 more, not shown* | | |
-|  | **Dream Particulate  (Bug11)** | | |
-| | *1 more, not shown* | | |
-|  | **Ladybug  (Bug12)** | | |
-| | *1 more, not shown* | | |
-|  | **Firefly  (Bug13)** | | |
-| | *1 more, not shown* | | |
-|  | **Litterbug  (Bug15)** | | |
-| | *1 more, not shown* | | |
-|  | **Froge  (Critter1)** | | |
-| | *1 more, not shown* | | |
-|  | **Poison Froge  (Critter1A)** | | |
-| | *1 more, not shown* | | |
-|  | **Crabbo  (Critter2)** | | |
-| | *1 more, not shown* | | |
-|  | **Mutant Crabbo  (Critter2A)** | | |
-| | *1 more, not shown* | | |
-|  | **Scorpie  (Critter3)** | | |
-| | *1 more, not shown* | | |
-|  | **Crescent Scorpie  (Critter3A)** | | |
-| | *1 more, not shown* | | |
-|  | **Mousey  (Critter4)** | | |
-| | *1 more, not shown* | | |
-|  | **Nakeo Moleo  (Critter4A)** | | |
-| | *1 more, not shown* | | |
-|  | **Owlio  (Critter5)** | | |
-| | *1 more, not shown* | | |
-|  | **Minervowl  (Critter5A)** | | |
-| | *1 more, not shown* | | |
-|  | **Pingy  (Critter6)** | | |
-| | *1 more, not shown* | | |
-|  | **Eternal Lord of The Undying Ember  (Critter6A)** | | |
-| | *1 more, not shown* | | |
-|  | **Bunny  (Critter7)** | | |
-| | *1 more, not shown* | | |
-|  | **Purbunni  (Critter7A)** | | |
-| | *1 more, not shown* | | |
-|  | **Dung Beat  (Critter8)** | | |
-| | *1 more, not shown* | | |
-|  | **Jade Scarab  (Critter8A)** | | |
-| | *1 more, not shown* | | |
-|  | **Honker  (Critter9)** | | |
-| | *1 more, not shown* | | |
-|  | **Diamond Duck  (Critter9A)** | | |
-| | *1 more, not shown* | | |
-|  | **Blobfish  (Critter10)** | | |
-| | *1 more, not shown* | | |
-|  | **Voodofish  (Critter10A)** | | |
-| | *1 more, not shown* | | |
-|  | **Tuttle  (Critter11)** | | |
-| | *1 more, not shown* | | |
-|  | **Tottoise  (Critter11A)** | | |
-| | *1 more, not shown* | | |
-|  | **Forest Soul  (Soul1)** | | |
-| | *1 more, not shown* | | |
-|  | **Dune Soul  (Soul2)** | | |
-| | *1 more, not shown* | | |
-|  | **Rooted Soul  (Soul3)** | | |
-| | *1 more, not shown* | | |
-|  | **Frigid Soul  (Soul4)** | | |
-| | *1 more, not shown* | | |
-|  | **Squishy Soul  (Soul5)** | | |
-| | *1 more, not shown* | | |
-|  | **Oozie Soul  (Soul6)** | | |
-| | *1 more, not shown* | | |
-|  | **Breezy Soul  (Soul7)** | | |
-| | *1 more, not shown* | | |
-|  | **Deepsea Soul  (Soul8)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter One 'The Fear Within'  (Spelunking0)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter Two 'Decay Surrounds'  (Spelunking1)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter Three 'This is Gospel'  (Spelunking2)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter Four 'No Escape'  (Spelunking3)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter Five 'Sunken Plunder'  (Spelunking4)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter Six 'Kelp Primeval'  (Spelunking5)** | | |
-| | *1 more, not shown* | | |
-|  | **Chapter Seven 'Burning Crusade'  (Spelunking6)** | | |
-| | *1 more, not shown* | | |
-|  | **Farmer Brim  (EquipmentHats1)** | | |
-| | *1 more, not shown* | | |
-|  | **Ice Cream Sundae  (EquipmentHatsBeg1)** | | |
-| | *1 more, not shown* | | |
-|  | **Mark of Member  (EquipmentHats61)** | | |
-| | *1 more, not shown* | | |
-|  | **Leather Cap  (EquipmentHats15)** | | |
-| | *1 more, not shown* | | |
-|  | **White Headband  (EquipmentHats5)** | | |
-| | *1 more, not shown* | | |
-|  | **Green Headband  (EquipmentHats6)** | | |
-| | *1 more, not shown* | | |
-|  | **Red Headband  (EquipmentHats7)** | | |
-| | *1 more, not shown* | | |
-|  | **Purple Tupacband  (EquipmentHats8)** | | |
-| | *1 more, not shown* | | |
-|  | **Yellow Headband  (EquipmentHats9)** | | |
-| | *1 more, not shown* | | |
-|  | **Pink Headband  (EquipmentHats10)** | | |
-| | *1 more, not shown* | | |
-|  | **Grey Beret  (EquipmentHats11)** | | |
-| | *1 more, not shown* | | |
-|  | **Traffic Cone  (EquipmentHats12)** | | |
-| | *1 more, not shown* | | |
-|  | **Propeller Cap  (EquipmentHats13)** | | |
-| | *1 more, not shown* | | |
-|  | **Baseball Hat  (EquipmentHats14)** | | |
-| | *1 more, not shown* | | |
-|  | **Stump Prop  (EquipmentHats4Choppin)** | | |
-| | *1 more, not shown* | | |
-|  | **Copper Helmet  (EquipmentHats17)** | | |
-| | *1 more, not shown* | | |
-|  | **Iron Helmet  (EquipmentHats18)** | | |
-| | *1 more, not shown* | | |
-|  | **Gold Helmet  (EquipmentHats28)** | | |
-| | *1 more, not shown* | | |
-|  | **Amarok Helmet  (EquipmentHats22)** | | |
-| | *1 more, not shown* | | |
-|  | **Platinum Helmet  (EquipmentHats19)** | | |
-| | *1 more, not shown* | | |
-|  | **Dementia Helmet  (EquipmentHats53)** | | |
-| | *1 more, not shown* | | |
-|  | **Efaunt Helmet  (EquipmentHats52)** | | |
-| | *1 more, not shown* | | |
-|  | **Void Imperium Helmet  (EquipmentHats54)** | | |
-| | *1 more, not shown* | | |
-|  | **Chizoar Helmet  (EquipmentHats68)** | | |
-| | *1 more, not shown* | | |
-|  | **Lustre Veil  (EquipmentHats70)** | | |
-| | *1 more, not shown* | | |
-|  | **Diabolical Headcase  (EquipmentHats71)** | | |
-| | *1 more, not shown* | | |
-|  | **Thin Veil of The Troll  (EquipmentHats74)** | | |
-| | *1 more, not shown* | | |
-|  | **Magma Core Headdress  (EquipmentHats77)** | | |
-| | *1 more, not shown* | | |
-|  | **Skulled Helmet of the Divine  (EquipmentHats83)** | | |
-| | *1 more, not shown* | | |
-|  | **Marbiglass Headdress  (EquipmentHats105)** | | |
-| | *1 more, not shown* | | |
-|  | **Crown of the Gods  (EquipmentHats106)** | | |
-| | *1 more, not shown* | | |
-|  | **Emperor Kabuto  (EquipmentHats119)** | | |
-| | *1 more, not shown* | | |
 |  | **Prehistoric Battlehair  (EquipmentHats123)** | | |
-| | Agility | 140 | 210 |
-| | Defence | 450 | 600 |
-| | Luck | 140 | 210 |
-| | Misc1 | 25% All Afk Gain | 70% Drop Rate |
-| | Misc1 value | 25 | 70 |
-| | Misc2 | 30% Class Exp Multi | 50% Class Exp Multi |
-| | Strength | 140 | 210 |
-| | Weapon power | 32 | 50 |
-| | Wisdom | 140 | 210 |
-| | *1 more, not shown* | | |
-|  | **The Crow Perch  (EquipmentHats84)** | | |
-| | *1 more, not shown* | | |
-|  | **Birthday Hat  (EquipmentHats21)** | | |
-| | *1 more, not shown* | | |
-|  | **Farmer Brimest  (EquipmentHats24)** | | |
-| | *1 more, not shown* | | |
-|  | **Bored Beanie  (EquipmentHats25)** | | |
-| | *1 more, not shown* | | |
-|  | **Shiny Bored Beanie  (EquipmentHats107)** | | |
-| | *1 more, not shown* | | |
-|  | **Royal Turban  (EquipmentHats2)** | | |
-| | *1 more, not shown* | | |
-|  | **Paper Boat  (EquipmentHats27)** | | |
-| | *1 more, not shown* | | |
-|  | **Alien Headband  (EquipmentHats29)** | | |
-| | *1 more, not shown* | | |
-|  | **Cowbo Galloneer  (EquipmentHats30)** | | |
-| | *1 more, not shown* | | |
-|  | **Grandma Disguise  (EquipmentHats39)** | | |
-| | *1 more, not shown* | | |
+| | Agility | 210 | 140 |
+| | Defence | 600 | 450 |
+| | Luck | 210 | 140 |
+| | Misc1 | 70% Drop Rate | 25% All Afk Gain |
+| | Misc1 value | 70 | 25 |
+| | Misc2 | 50% Class Exp Multi | 30% Class Exp Multi |
+| | Strength | 210 | 140 |
+| | Weapon power | 50 | 32 |
+| | Wisdom | 210 | 140 |
+| **new** | **Brimstone Fullhelm  (EquipmentHats151)** | | |
+| | Sell price | -- | 1 |
+| | Type | -- | Helmet |
+| | Kind | -- | Equip |
+| | Level req to craft | -- | 5 |
+| | Level req to equip | -- | 1000 |
+| | Item class | -- | All |
+| | Weapon power | -- | 50 |
+| | Strength | -- | 210 |
+| | Agility | -- | 210 |
+| | Wisdom | -- | 210 |
+| | Luck | -- | 210 |
+| | Defence | -- | 600 |
+| | Misc1 | -- | 70% Drop Rate |
+| | Misc2 | -- | 50% Class Exp Multi |
+| | Misc1 value | -- | 70 |
+| | Upgrade slots left | -- | 13 |
+| | Recipe | -- | {"internalName": "EquipmentHats151", "components": [{"item": "Equipme… |
+| | *6 more, not shown* | | |
 |  | **Santa Hat  (EquipmentHats42)** | | |
 | | *1 more, not shown* | | |
 |  | **Epic Santa Hat  (EquipmentHats111)** | | |
-| | *1 more, not shown* | | |
-|  | **Jar  (EquipmentHats44)** | | |
-| | *1 more, not shown* | | |
-|  | **Big Pretty Bow  (EquipmentHats51)** | | |
-| | *1 more, not shown* | | |
-|  | **Steam Cap  (EquipmentHats55)** | | |
-| | *1 more, not shown* | | |
-|  | **3rd Anniversary Ice Cream Topper  (EquipmentHats108)** | | |
-| | *1 more, not shown* | | |
-|  | **Bunny Ears  (EquipmentHats56)** | | |
-| | *1 more, not shown* | | |
-|  | **Summer Shell  (EquipmentHats63)** | | |
-| | *1 more, not shown* | | |
-|  | **Nuget Cake Fedora  (EquipmentHats64)** | | |
-| | *1 more, not shown* | | |
-|  | **Honker Hat  (EquipmentHats66)** | | |
-| | *1 more, not shown* | | |
-|  | **Acorn Topper  (EquipmentHats67)** | | |
-| | *1 more, not shown* | | |
-|  | **Engineer Helmet  (EquipmentHats73)** | | |
-| | *1 more, not shown* | | |
-|  | **Apple Launch Hat  (EquipmentHats75)** | | |
-| | *1 more, not shown* | | |
-|  | **Funny Hat  (EquipmentHats76)** | | |
-| | *1 more, not shown* | | |
-|  | **Meteorhead  (EquipmentHats78)** | | |
-| | *1 more, not shown* | | |
-|  | **Ice Guard Helmet  (EquipmentHats79)** | | |
-| | *1 more, not shown* | | |
-|  | **Militia Helm  (EquipmentHats20)** | | |
-| | *1 more, not shown* | | |
-|  | **Viking Cap  (TestObj13)** | | |
-| | *1 more, not shown* | | |
-|  | **Murmillo Helm  (EquipmentHats58)** | | |
-| | *1 more, not shown* | | |
-|  | **Thief Hood  (EquipmentHats3)** | | |
-| | *1 more, not shown* | | |
-|  | **Sleek Coif  (EquipmentHats41)** | | |
-| | *1 more, not shown* | | |
-|  | **Conquistador Plume  (EquipmentHats59)** | | |
-| | *1 more, not shown* | | |
-|  | **Top Hat  (EquipmentHats16)** | | |
-| | *1 more, not shown* | | |
-|  | **Witch Hat  (EquipmentHats26)** | | |
-| | *1 more, not shown* | | |
-|  | **Adornment of the High Priest  (EquipmentHats60)** | | |
 | | *1 more, not shown* | | |
 |  | **Boxing Gloves  (EquipmentPunching1)** | | |
 | | *1 more, not shown* | | |
@@ -545,22 +61,8 @@
 | | *1 more, not shown* | | |
 |  | **Talon of the Hawk  (EquipmentPunching12)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Bruisers  (EquipmentPunching13)** | | |
-| | Sell price | -- | 7800 |
-| | Type | -- | Fisticuff |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 10 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | Beginner |
-| | Weapon power | -- | 135 |
-| | Luck | -- | 125 |
-| | Misc1 | -- | 75% Damage Bonus |
-| | Misc2 | -- | 50% Class Exp Multi |
-| | Misc1 value | -- | 75 |
-| | Upgrade slots left | -- | 7 |
-| | Speed | -- | 10 |
-| | Reach | -- | 96 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Bruisers  (EquipmentPunching13)** | | |
+| | *1 more, not shown* | | |
 |  | **Wooden Spear  (TestObj1)** | | |
 | | *1 more, not shown* | | |
 |  | **Steel Axe  (TestObj7)** | | |
@@ -587,22 +89,8 @@
 | | *1 more, not shown* | | |
 |  | **Sabertoothed Gorehacker  (EquipmentSword10)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Warraxe  (EquipmentSword11)** | | |
-| | Sell price | -- | 26000 |
-| | Type | -- | Spear |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 50 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | Warrior |
-| | Weapon power | -- | 180 |
-| | Strength | -- | 175 |
-| | Misc1 | -- | 50% Damage Bonus |
-| | Misc2 | -- | 40% Class Exp Multi |
-| | Misc1 value | -- | 50 |
-| | Upgrade slots left | -- | 7 |
-| | Speed | -- | 9 |
-| | Reach | -- | 112 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Warraxe  (EquipmentSword11)** | | |
+| | *1 more, not shown* | | |
 |  | **Wooden Bow  (EquipmentBows1)** | | |
 | | *1 more, not shown* | | |
 |  | **Birch Longbow  (EquipmentBows3)** | | |
@@ -631,23 +119,8 @@
 | | *1 more, not shown* | | |
 |  | **Raptor Shardslinger  (EquipmentBows15)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Launcher  (EquipmentBows16)** | | |
-| | Sell price | -- | 15000 |
-| | Type | -- | Bow |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 22 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | Archer |
-| | Weapon power | -- | 180 |
-| | Strength | -- | 75 |
-| | Agility | -- | 160 |
-| | Misc1 | -- | 50% Damage Bonus |
-| | Misc2 | -- | 40% Class Exp Multi |
-| | Misc1 value | -- | 50 |
-| | Upgrade slots left | -- | 7 |
-| | Speed | -- | 10 |
-| | Reach | -- | 370 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Launcher  (EquipmentBows16)** | | |
+| | *1 more, not shown* | | |
 |  | **Gnarled Wand  (EquipmentWands1)** | | |
 | | *1 more, not shown* | | |
 |  | **Quarterstaff  (EquipmentWands2)** | | |
@@ -674,23 +147,8 @@
 | | *1 more, not shown* | | |
 |  | **Beastly Orblauncher  (EquipmentWands14)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Aegistaff  (EquipmentWands15)** | | |
-| | Sell price | -- | 200 |
-| | Type | -- | Wand |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 22 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | Mage |
-| | Weapon power | -- | 193 |
-| | Agility | -- | 75 |
-| | Wisdom | -- | 200 |
-| | Misc1 | -- | 50% Damage Bonus |
-| | Misc2 | -- | 40% Class Exp Multi |
-| | Misc1 value | -- | 50 |
-| | Upgrade slots left | -- | 7 |
-| | Speed | -- | 9 |
-| | Reach | -- | 80 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Aegistaff  (EquipmentWands15)** | | |
+| | *1 more, not shown* | | |
 |  | **Orange Tee  (EquipmentShirts1)** | | |
 | | *1 more, not shown* | | |
 |  | **MCR Tshirt  (EquipmentShirts17)** | | |
@@ -765,24 +223,8 @@
 | | *1 more, not shown* | | |
 |  | **Prehistoric Parka  (EquipmentShirts41)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Armament  (EquipmentShirts42)** | | |
-| | Sell price | -- | 200 |
-| | Type | -- | Shirt |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 55 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | All |
-| | Weapon power | -- | 40 |
-| | Strength | -- | 200 |
-| | Agility | -- | 200 |
-| | Wisdom | -- | 200 |
-| | Luck | -- | 200 |
-| | Defence | -- | 500 |
-| | Misc1 | -- | 60% Drop Rate |
-| | Misc2 | -- | 40% Class Exp Multi |
-| | Misc1 value | -- | 60 |
-| | Upgrade slots left | -- | 12 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Armament  (EquipmentShirts42)** | | |
+| | *1 more, not shown* | | |
 |  | **Torn Jeans  (EquipmentPants1)** | | |
 | | *1 more, not shown* | | |
 |  | **Copper Platelegs  (EquipmentPants2)** | | |
@@ -835,24 +277,8 @@
 | | *1 more, not shown* | | |
 |  | **Prehistoric Pantaloons  (EquipmentPants32)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Stronguards  (EquipmentPants33)** | | |
-| | Sell price | -- | 200 |
-| | Type | -- | Pants |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 55 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | All |
-| | Weapon power | -- | 30 |
-| | Strength | -- | 190 |
-| | Agility | -- | 190 |
-| | Wisdom | -- | 190 |
-| | Luck | -- | 190 |
-| | Defence | -- | 375 |
-| | Misc1 | -- | 50% Drop Rate |
-| | Misc2 | -- | 30% Class Exp Multi |
-| | Misc1 value | -- | 50 |
-| | Upgrade slots left | -- | 12 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Stronguards  (EquipmentPants33)** | | |
+| | *1 more, not shown* | | |
 |  | **Copper Boots  (EquipmentShoes1)** | | |
 | | *1 more, not shown* | | |
 |  | **Flip Flops  (EquipmentShoes9)** | | |
@@ -923,24 +349,8 @@
 | | *1 more, not shown* | | |
 |  | **Prehistoric Bracers  (EquipmentShoes41)** | | |
 | | *1 more, not shown* | | |
-| **new** | **Brimstone Battleboots  (EquipmentShoes42)** | | |
-| | Sell price | -- | 200 |
-| | Type | -- | Shoes |
-| | Kind | -- | Equip |
-| | Level req to craft | -- | 55 |
-| | Level req to equip | -- | 1000 |
-| | Item class | -- | All |
-| | Weapon power | -- | 20 |
-| | Strength | -- | 150 |
-| | Agility | -- | 150 |
-| | Wisdom | -- | 150 |
-| | Luck | -- | 150 |
-| | Defence | -- | 350 |
-| | Misc1 | -- | 50% Drop Rate |
-| | Misc2 | -- | 35% Class Exp Multi |
-| | Misc1 value | -- | 50 |
-| | Upgrade slots left | -- | 11 |
-| | *5 more, not shown* | | |
+|  | **Brimstone Battleboots  (EquipmentShoes42)** | | |
+| | *1 more, not shown* | | |
 |  | **Little Wooden Katana  (EquipmentPendant9)** | | |
 | | *1 more, not shown* | | |
 |  | **Sleek Shank  (EquipmentPendant10)** | | |
@@ -1017,5 +427,407 @@
 | | *1 more, not shown* | | |
 |  | **Sanic Ring  (EquipmentRings15)** | | |
 | | *1 more, not shown* | | |
+|  | **Efaunt Trunculus  (EquipmentRings16)** | | |
+| | *1 more, not shown* | | |
+|  | **Elf Twist Ring  (EquipmentRings21)** | | |
+| | *1 more, not shown* | | |
+|  | **Rex Ring  (EquipmentRings20)** | | |
+| | *1 more, not shown* | | |
+|  | **Bejeweled Ring  (EquipmentRings19)** | | |
+| | *1 more, not shown* | | |
+|  | **Tenacity Ring  (EquipmentRings22)** | | |
+| | *1 more, not shown* | | |
+|  | **The Emperor's Opal  (EquipmentRings18)** | | |
+| | *1 more, not shown* | | |
+|  | **Neutron Ice Ring  (EquipmentRings23)** | | |
+| | *1 more, not shown* | | |
+|  | **Lab Ring  (EquipmentRings24)** | | |
+| | *1 more, not shown* | | |
+|  | **Chef Ring  (EquipmentRings25)** | | |
+| | *1 more, not shown* | | |
+|  | **Serrated Rex Ring  (EquipmentRings26)** | | |
+| | *1 more, not shown* | | |
+|  | **Protectors Pride  (EquipmentRings27)** | | |
+| | *1 more, not shown* | | |
+|  | **Midnight Stopwatch  (EquipmentRings28)** | | |
+| | *1 more, not shown* | | |
+|  | **Dawn Stopwatch  (EquipmentRings29)** | | |
+| | *1 more, not shown* | | |
+|  | **Souped Lab Ring  (EquipmentRings30)** | | |
+| | *1 more, not shown* | | |
+|  | **Tundra Killer Ring  (EquipmentRings31)** | | |
+| | *1 more, not shown* | | |
+|  | **Nebula Killer Ring  (EquipmentRings32)** | | |
+| | *1 more, not shown* | | |
+|  | **Dune Killer Ring  (EquipmentRings33)** | | |
+| | *1 more, not shown* | | |
+|  | **Magma Killer Ring  (EquipmentRings34)** | | |
+| | *1 more, not shown* | | |
+|  | **Zero Point Stopwatch  (EquipmentRings35)** | | |
+| | *1 more, not shown* | | |
+|  | **Demented Emperor Opal  (EquipmentRings36)** | | |
+| | *1 more, not shown* | | |
+|  | **Spirit Killer Ring  (EquipmentRings37)** | | |
+| | *1 more, not shown* | | |
+|  | **Starstrut Ring  (EquipmentRings38)** | | |
+| | *1 more, not shown* | | |
+|  | **Love Ring  (EquipmentRingsChat1)** | | |
+| | *1 more, not shown* | | |
+|  | **Leafy Ring  (EquipmentRingsChat2)** | | |
+| | *1 more, not shown* | | |
+|  | **Wealth Ring  (EquipmentRingsChat3)** | | |
+| | *1 more, not shown* | | |
+|  | **Bob Ring  (EquipmentRingsChat4)** | | |
+| | *1 more, not shown* | | |
+|  | **Bubble Ring  (EquipmentRingsChat5)** | | |
+| | *1 more, not shown* | | |
+|  | **Cthulu's Ring  (EquipmentRingsChat6)** | | |
+| | *1 more, not shown* | | |
+|  | **HONK Ring  (EquipmentRingsChat9)** | | |
+| | *1 more, not shown* | | |
+|  | **Meteorite Ring  (EquipmentRingsChat10)** | | |
+| | *1 more, not shown* | | |
+|  | **Equinox Ring  (EquipmentRingsChat11)** | | |
+| | *1 more, not shown* | | |
+|  | **Angel Wings  (EquipmentCape0)** | | |
+| | *1 more, not shown* | | |
+|  | **Easter Egg Backpack  (EquipmentCape2)** | | |
+| | *1 more, not shown* | | |
+|  | **Radiant Amarok Backstabber  (EquipmentCape3)** | | |
+| | *1 more, not shown* | | |
+|  | **Gilded Efaunt Dislodged Tusks  (EquipmentCape4)** | | |
+| | *1 more, not shown* | | |
+|  | **Blighted Chizoar Shard Cape  (EquipmentCape5)** | | |
+| | *1 more, not shown* | | |
+|  | **Cascading Scaled Cape of Krieg  (EquipmentCape6)** | | |
+| | *1 more, not shown* | | |
+|  | **Molten Cloak  (EquipmentCape7)** | | |
+| | *1 more, not shown* | | |
+|  | **Giant Rose  (EquipmentCape8)** | | |
+| | *1 more, not shown* | | |
+|  | **Giant Violet  (EquipmentCape9)** | | |
+| | *1 more, not shown* | | |
+|  | **Giant Starflower  (EquipmentCape10)** | | |
+| | *1 more, not shown* | | |
+|  | **Riftwalker Wings  (EquipmentCape11)** | | |
+| | *1 more, not shown* | | |
+|  | **Blooming Vine  (EquipmentCape12)** | | |
+| | *1 more, not shown* | | |
+|  | **Eternal Flames of The Divine  (EquipmentCape13)** | | |
+| | *1 more, not shown* | | |
+|  | **Phoenix Wings  (EquipmentCape14)** | | |
+| | *1 more, not shown* | | |
+|  | **Giant Nightshade  (EquipmentCape15)** | | |
+| | *1 more, not shown* | | |
+|  | **Timeless Watch  (EquipmentCape16)** | | |
+| | *1 more, not shown* | | |
+|  | **Gilded Emperor Wings  (EquipmentCape17)** | | |
+| | *1 more, not shown* | | |
+|  | **Chains of the Gilded Vaultguard  (EquipmentCape18)** | | |
+| | *1 more, not shown* | | |
+|  | **Dragonroll Mantlepiece  (EquipmentCape19)** | | |
+| | *1 more, not shown* | | |
+|  | **Beeg Egg  (EquipmentCape20)** | | |
+| | *1 more, not shown* | | |
+|  | **Crystal Crescent  (EquipmentCape21)** | | |
+| | *1 more, not shown* | | |
+|  | **Bladed Rucksack  (EquipmentCape22)** | | |
+| | *1 more, not shown* | | |
+|  | **Lovely Balloon  (EquipmentCape23)** | | |
+| | *1 more, not shown* | | |
+|  | **Haven Pickaxe  (EquipmentCape24)** | | |
+| | *1 more, not shown* | | |
+|  | **Sword Stamp  (StampA1)** | | |
+| | *1 more, not shown* | | |
+|  | **Heart Stamp  (StampA2)** | | |
+| | *1 more, not shown* | | |
+|  | **Mana Stamp  (StampA3)** | | |
+| | *1 more, not shown* | | |
+|  | **Tomahawk Stamp  (StampA4)** | | |
+| | *1 more, not shown* | | |
+|  | **Target Stamp  (StampA5)** | | |
+| | *1 more, not shown* | | |
+|  | **Shield Stamp  (StampA6)** | | |
+| | *1 more, not shown* | | |
+|  | **Longsword Stamp  (StampA7)** | | |
+| | *1 more, not shown* | | |
+|  | **Kapow Stamp  (StampA8)** | | |
+| | *1 more, not shown* | | |
+|  | **Fist Stamp  (StampA9)** | | |
+| | *1 more, not shown* | | |
+|  | **Battleaxe Stamp  (StampA10)** | | |
+| | *1 more, not shown* | | |
+|  | **Agile Stamp  (StampA11)** | | |
+| | *1 more, not shown* | | |
+|  | **Vitality Stamp  (StampA12)** | | |
+| | *1 more, not shown* | | |
+|  | **Book Stamp  (StampA13)** | | |
+| | *1 more, not shown* | | |
+|  | **Manamoar Stamp  (StampA14)** | | |
+| | *1 more, not shown* | | |
+|  | **Clover Stamp  (StampA15)** | | |
+| | *1 more, not shown* | | |
+|  | **Scimitar Stamp  (StampA16)** | | |
+| | *1 more, not shown* | | |
+|  | **Bullseye Stamp  (StampA17)** | | |
+| | *1 more, not shown* | | |
+|  | **Feather Stamp  (StampA18)** | | |
+| | *1 more, not shown* | | |
+|  | **Polearm Stamp  (StampA19)** | | |
+| | *1 more, not shown* | | |
+|  | **Violence Stamp  (StampA20)** | | |
+| | *1 more, not shown* | | |
+|  | **Buckler Stamp  (StampA21)** | | |
+| | *1 more, not shown* | | |
+|  | **Hermes Stamp  (StampA22)** | | |
+| | *1 more, not shown* | | |
+|  | **Sukka Foo  (StampA23)** | | |
+| | *1 more, not shown* | | |
+|  | **Arcane Stamp  (StampA24)** | | |
+| | *1 more, not shown* | | |
+|  | **Avast Yar Stamp  (StampA25)** | | |
+| | *1 more, not shown* | | |
+|  | **Steve Sword  (StampA26)** | | |
+| | *1 more, not shown* | | |
+|  | **Blover Stamp  (StampA27)** | | |
+| | *1 more, not shown* | | |
+|  | **Stat Graph Stamp  (StampA28)** | | |
+| | *1 more, not shown* | | |
+|  | **Gilded Axe Stamp  (StampA29)** | | |
+| | *1 more, not shown* | | |
+|  | **Diamond Axe Stamp  (StampA30)** | | |
+| | *1 more, not shown* | | |
+|  | **Tripleshot Stamp  (StampA31)** | | |
+| | *1 more, not shown* | | |
+|  | **Blackheart Stamp  (StampA32)** | | |
+| | *1 more, not shown* | | |
+|  | **Maxo Slappo Stamp  (StampA33)** | | |
+| | *1 more, not shown* | | |
+|  | **Sashe Sidestamp  (StampA34)** | | |
+| | *1 more, not shown* | | |
+|  | **Intellectostampo  (StampA35)** | | |
+| | *1 more, not shown* | | |
+|  | **Conjocharmo Stamp  (StampA36)** | | |
+| | *1 more, not shown* | | |
+|  | **Dementia Sword Stamp  (StampA37)** | | |
+| | *1 more, not shown* | | |
+|  | **Golden Sixes Stamp  (StampA38)** | | |
+| | *1 more, not shown* | | |
+|  | **Stat Wallstreet Stamp  (StampA39)** | | |
+| | *1 more, not shown* | | |
+|  | **Void Sword Stamp  (StampA40)** | | |
+| | *1 more, not shown* | | |
+|  | **Void Axe Stamp  (StampA41)** | | |
+| | *1 more, not shown* | | |
+|  | **Captalist Stats Stamp  (StampA42)** | | |
+| | *1 more, not shown* | | |
+|  | **Splosion Stamp  (StampA43)** | | |
+| | *1 more, not shown* | | |
+|  | **Gud EXP Stamp  (StampA44)** | | |
+| | *1 more, not shown* | | |
+|  | **Pickaxe Stamp  (StampB1)** | | |
+| | *1 more, not shown* | | |
+|  | **Hatchet Stamp  (StampB2)** | | |
+| | *1 more, not shown* | | |
+|  | **Anvil Zoomer Stamp  (StampB3)** | | |
+| | *1 more, not shown* | | |
+|  | **Lil' Mining Baggy Stamp  (StampB4)** | | |
+| | *1 more, not shown* | | |
+|  | **Twin Ores Stamp  (StampB5)** | | |
+| | *1 more, not shown* | | |
+|  | **Choppin' Bag Stamp  (StampB6)** | | |
+| | *1 more, not shown* | | |
+|  | **Duplogs Stamp  (StampB7)** | | |
+| | *1 more, not shown* | | |
+|  | **Matty Bag Stamp  (StampB8)** | | |
+| | *1 more, not shown* | | |
+|  | **Smart Dirt Stamp  (StampB9)** | | |
+| | *1 more, not shown* | | |
+|  | **Cool Diggy Tool Stamp  (StampB10)** | | |
+| | *1 more, not shown* | | |
+|  | **High IQ Lumber Stamp  (StampB11)** | | |
+| | *1 more, not shown* | | |
+|  | **Swag Swingy Tool Stamp  (StampB12)** | | |
+| | *1 more, not shown* | | |
+|  | **Alch Go Brrr Stamp  (StampB13)** | | |
+| | *1 more, not shown* | | |
+|  | **Brainstew Stamps  (StampB14)** | | |
+| | *1 more, not shown* | | |
+|  | **Drippy Drop Stamp  (StampB15)** | | |
+| | *1 more, not shown* | | |
+|  | **Droplots Stamp  (StampB16)** | | |
+| | *1 more, not shown* | | |
+|  | **Fishing Rod Stamp  (StampB17)** | | |
+| | *1 more, not shown* | | |
+|  | **Fishhead Stamp  (StampB18)** | | |
+| | *1 more, not shown* | | |
+|  | **Catch Net Stamp  (StampB19)** | | |
+| | *1 more, not shown* | | |
+|  | **Fly Intel Stamp  (StampB20)** | | |
+| | *1 more, not shown* | | |
+|  | **Bag o Heads Stamp  (StampB21)** | | |
+| | *1 more, not shown* | | |
+|  | **Holy Mackerel Stamp  (StampB22)** | | |
+| | *1 more, not shown* | | |
+|  | **Bugsack Stamp  (StampB23)** | | |
+| | *1 more, not shown* | | |
+|  | **Buzz Buzz Stamp  (StampB24)** | | |
+| | *1 more, not shown* | | |
+|  | **Hidey Box Stamp  (StampB25)** | | |
+| | *1 more, not shown* | | |
+|  | **Purp Froge Stamp  (StampB26)** | | |
+| | *1 more, not shown* | | |
+|  | **Spikemouth Stamp  (StampB27)** | | |
+| | *1 more, not shown* | | |
+|  | **Shiny Crab Stamp  (StampB28)** | | |
+| | *1 more, not shown* | | |
+|  | **Gear Stamp  (StampB29)** | | |
+| | *1 more, not shown* | | |
+|  | **Stample Stamp  (StampB30)** | | |
+| | *1 more, not shown* | | |
+|  | **Saw Stamp  (StampB31)** | | |
+| | *1 more, not shown* | | |
+|  | **Amplestample Stamp  (StampB32)** | | |
+| | *1 more, not shown* | | |
+|  | **SpoOoky Stamp  (StampB33)** | | |
+| | *1 more, not shown* | | |
+|  | **Flowin Stamp  (StampB34)** | | |
+| | *1 more, not shown* | | |
+|  | **Prayday Stamp  (StampB35)** | | |
+| | *1 more, not shown* | | |
+|  | **Banked Pts Stamp  (StampB36)** | | |
+| | *1 more, not shown* | | |
+|  | **Cooked Meal Stamp  (StampB37)** | | |
+| | *1 more, not shown* | | |
+|  | **Spice Stamp  (StampB38)** | | |
+| | *1 more, not shown* | | |
+|  | **Ladle Stamp  (StampB39)** | | |
+| | *1 more, not shown* | | |
+|  | **Nest Eggs Stamp  (StampB40)** | | |
+| | *1 more, not shown* | | |
+|  | **Egg Stamp  (StampB41)** | | |
+| | *1 more, not shown* | | |
+|  | **Lab Tube Stamp  (StampB42)** | | |
+| | *1 more, not shown* | | |
+|  | **Sailboat Stamp  (StampB43)** | | |
+| | *1 more, not shown* | | |
+|  | **Gamejoy Stamp  (StampB44)** | | |
+| | *1 more, not shown* | | |
+|  | **Divine Stamp  (StampB45)** | | |
+| | *1 more, not shown* | | |
+|  | **Multitool Stamp  (StampB46)** | | |
+| | *1 more, not shown* | | |
+|  | **Skelefish Stamp  (StampB47)** | | |
+| | *1 more, not shown* | | |
+|  | **Crop Evo Stamp  (StampB48)** | | |
+| | *1 more, not shown* | | |
+|  | **Sneaky Peeky Stamp  (StampB49)** | | |
+| | *1 more, not shown* | | |
+|  | **Jade Mint Stamp  (StampB50)** | | |
+| | *1 more, not shown* | | |
+|  | **Summoner Stone Stamp  (StampB51)** | | |
+| | *1 more, not shown* | | |
+|  | **White Essence Stamp  (StampB52)** | | |
+| | *1 more, not shown* | | |
+|  | **Triad Essence Stamp  (StampB53)** | | |
+| | *1 more, not shown* | | |
+|  | **Dark Triad Essence Stamp  (StampB54)** | | |
+| | *1 more, not shown* | | |
+|  | **Amber Stamp  (StampB55)** | | |
+| | *1 more, not shown* | | |
+|  | **Little Rock Stamp  (StampB56)** | | |
+| | *1 more, not shown* | | |
+|  | **Hardhat Stamp  (StampB57)** | | |
+| | *1 more, not shown* | | |
+|  | **Questin Stamp  (StampC1)** | | |
+| | *1 more, not shown* | | |
+|  | **Mason Jar Stamp  (StampC2)** | | |
+| | *1 more, not shown* | | |
+|  | **Crystallin  (StampC3)** | | |
+| | *1 more, not shown* | | |
+|  | **Arcade Ball Stamp  (StampC4)** | | |
+| | *1 more, not shown* | | |
+|  | **Gold Ball Stamp  (StampC5)** | | |
+| | *1 more, not shown* | | |
+|  | **Potion Stamp  (StampC6)** | | |
+| | *1 more, not shown* | | |
+|  | **Golden Apple Stamp  (StampC7)** | | |
+| | *1 more, not shown* | | |
+|  | **Ball Timer Stamp  (StampC8)** | | |
+| | *1 more, not shown* | | |
+|  | **Card Stamp  (StampC9)** | | |
+| | *1 more, not shown* | | |
+|  | **Forge Stamp  (StampC10)** | | |
+| | *1 more, not shown* | | |
+|  | **Vendor Stamp  (StampC11)** | | |
+| | *1 more, not shown* | | |
+|  | **Sigil Stamp  (StampC12)** | | |
+| | *1 more, not shown* | | |
+|  | **Talent I Stamp  (StampC13)** | | |
+| | *1 more, not shown* | | |
+|  | **Talent II Stamp  (StampC14)** | | |
+| | *1 more, not shown* | | |
+|  | **Talent III Stamp  (StampC15)** | | |
+| | *1 more, not shown* | | |
+|  | **Talent IV Stamp  (StampC16)** | | |
+| | *1 more, not shown* | | |
+|  | **Talent V Stamp  (StampC17)** | | |
+| | *1 more, not shown* | | |
+|  | **Talent S Stamp  (StampC18)** | | |
+| | *1 more, not shown* | | |
+|  | **Multikill Stamp  (StampC19)** | | |
+| | *1 more, not shown* | | |
+|  | **Biblio Stamp  (StampC20)** | | |
+| | *1 more, not shown* | | |
+|  | **DNA Stamp  (StampC21)** | | |
+| | *1 more, not shown* | | |
+|  | **Refinery Stamp  (StampC22)** | | |
+| | *1 more, not shown* | | |
+|  | **Atomic Stamp  (StampC23)** | | |
+| | *1 more, not shown* | | |
+|  | **Cavern Resource Stamp  (StampC24)** | | |
+| | *1 more, not shown* | | |
+|  | **Study Hall Stamp  (StampC25)** | | |
+| | *1 more, not shown* | | |
+|  | **Kruker Stamp  (StampC26)** | | |
+| | *1 more, not shown* | | |
+|  | **Corale Stamp  (StampC27)** | | |
+| | *1 more, not shown* | | |
+|  | **Easter Weapon Stone  (StoneWe)** | | |
+| | *1 more, not shown* | | |
+|  | **Summer Weapon Stone  (StoneWeb)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone I  (StoneW1)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone II  (StoneW2)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone III  (StoneW3)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone C  (StoneW3b)** | | |
+| | *1 more, not shown* | | |
+|  | **Warped Weapon Upgrade Stone  (StoneW6)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone IV  (StoneW4)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone V  (StoneW5)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone SK  (StoneW7)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone VI  (StoneW8)** | | |
+| | *1 more, not shown* | | |
+|  | **Weapon Upgrade Stone VII  (StoneW9)** | | |
+| | *1 more, not shown* | | |
+|  | **Easter Armor Stone  (StoneAe)** | | |
+| | *1 more, not shown* | | |
+|  | **Summer Armor Stone  (StoneAeB)** | | |
+| | *1 more, not shown* | | |
+|  | **Armor Upgrade Stone I  (StoneA1)** | | |
+| | *1 more, not shown* | | |
+|  | **Armor Upgrade Stone G  (StoneA1b)** | | |
+| | *1 more, not shown* | | |
+|  | **Armor Upgrade Stone II  (StoneA2)** | | |
+| | *1 more, not shown* | | |
+|  | **Armor Upgrade Stone B  (StoneA2b)** | | |
+| | *1 more, not shown* | | |
 
-…and 1664 more, not listed.
+…and 1179 more, not listed.

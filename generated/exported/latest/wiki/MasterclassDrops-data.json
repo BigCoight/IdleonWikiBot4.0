@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -1225,7 +1225,7 @@
          "id": "w7b5",
          "name": "Jellofish",
          "area": "Jellofish Fields",
-         "hp": 5999999999999999529969516544,
+         "hp": 1000000000000000013287555072,
          "coins": 150000000,
          "item": {
           "id": "Bone3",
@@ -1237,7 +1237,7 @@
          "id": "w7b6",
          "name": "Kelpfish",
          "area": "Where the Kelp Meets Trench",
-         "hp": 99999999999999991433150857216,
+         "hp": 19999999999999999166239473664,
          "coins": 250000000,
          "item": {
           "id": "Bone3",
@@ -1249,7 +1249,7 @@
          "id": "w7b7",
          "name": "Mantaray",
          "area": "Trench Precipice",
-         "hp": 9999999999999999635896294965248,
+         "hp": 500000000000000009942312419328,
          "coins": 600000000,
          "item": {
           "id": "Bone2",
@@ -1261,7 +1261,7 @@
          "id": "w7b8",
          "name": "Glowfish",
          "area": "The Glowing Underbelly",
-         "hp": 4999999999999999727876154935214080,
+         "hp": 9999999999999999635896294965248,
          "coins": 2500000000,
          "item": {
           "id": "Bone0",
@@ -1273,7 +1273,7 @@
          "id": "w7b9",
          "name": "Ancientfish",
          "area": "Ancient Fissure",
-         "hp": 299999999999999990590098323753926656,
+         "hp": 499999999999999972787615493521408,
          "coins": 3500000000,
          "item": {
           "id": "Bone1",
@@ -1285,7 +1285,7 @@
          "id": "w7b10",
          "name": "Magni Pufferfin",
          "area": "Molten Edge",
-         "hp": 2000000000000000084841274748035923968,
+         "hp": 1999999999999999891150461974085632,
          "coins": 5000000000,
          "item": {
           "id": "Bone1",
@@ -2440,6 +2440,18 @@
       {
        "id": "fallEvent2",
        "name": "Halloween Grave",
+       "area": null,
+       "hp": 750000,
+       "coins": 69,
+       "item": {
+        "id": "Bone0",
+        "name": "Femur"
+       },
+       "quantity": 45.181867919765544
+      },
+      {
+       "id": "xmasEvent5",
+       "name": "Giftmas Snowman Friend",
        "area": null,
        "hp": 750000,
        "coins": 69,
@@ -4208,7 +4220,7 @@
          "id": "w7b5",
          "name": "Jellofish",
          "area": "Jellofish Fields",
-         "hp": 5999999999999999529969516544,
+         "hp": 1000000000000000013287555072,
          "coins": 150000000,
          "item": {
           "id": "Tach4",
@@ -4220,7 +4232,7 @@
          "id": "w7b6",
          "name": "Kelpfish",
          "area": "Where the Kelp Meets Trench",
-         "hp": 99999999999999991433150857216,
+         "hp": 19999999999999999166239473664,
          "coins": 250000000,
          "item": {
           "id": "Tach2",
@@ -4232,7 +4244,7 @@
          "id": "w7b7",
          "name": "Mantaray",
          "area": "Trench Precipice",
-         "hp": 9999999999999999635896294965248,
+         "hp": 500000000000000009942312419328,
          "coins": 600000000,
          "item": {
           "id": "Tach4",
@@ -4244,7 +4256,7 @@
          "id": "w7b8",
          "name": "Glowfish",
          "area": "The Glowing Underbelly",
-         "hp": 4999999999999999727876154935214080,
+         "hp": 9999999999999999635896294965248,
          "coins": 2500000000,
          "item": {
           "id": "Tach3",
@@ -4256,7 +4268,7 @@
          "id": "w7b9",
          "name": "Ancientfish",
          "area": "Ancient Fissure",
-         "hp": 299999999999999990590098323753926656,
+         "hp": 499999999999999972787615493521408,
          "coins": 3500000000,
          "item": {
           "id": "Tach2",
@@ -4268,7 +4280,7 @@
          "id": "w7b10",
          "name": "Magni Pufferfin",
          "area": "Molten Edge",
-         "hp": 2000000000000000084841274748035923968,
+         "hp": 1999999999999999891150461974085632,
          "coins": 5000000000,
          "item": {
           "id": "Tach1",
@@ -5339,6 +5351,18 @@
       {
        "id": "fallEvent2",
        "name": "Halloween Grave",
+       "area": null,
+       "hp": 750000,
+       "coins": 69,
+       "item": {
+        "id": "Tach0",
+        "name": "Singulon"
+       },
+       "quantity": 24.21236351211229
+      },
+      {
+       "id": "xmasEvent5",
+       "name": "Giftmas Snowman Friend",
        "area": null,
        "hp": 750000,
        "coins": 69,

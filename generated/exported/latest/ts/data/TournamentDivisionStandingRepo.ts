@@ -9,17 +9,17 @@ export const initTournamentDivisionStandingRepo = () => {
         new TournamentDivisionStandingBase(0, <TournamentDivisionStandingModel>{
             "name": "Bronze",
             "points": 0,
-            "season": 6
+            "season": 7
         }),
         new TournamentDivisionStandingBase(1, <TournamentDivisionStandingModel>{
             "name": "Silver",
-            "points": 16,
-            "season": 6
+            "points": 3,
+            "season": 7
         }),
         new TournamentDivisionStandingBase(2, <TournamentDivisionStandingModel>{
             "name": "Gold",
-            "points": 112,
-            "season": 6
+            "points": 13,
+            "season": 7
         })    
 ]
 }

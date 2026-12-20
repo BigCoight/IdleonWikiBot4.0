@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -14,23 +14,23 @@
    "rows": [
     {
      "number": 1,
-     "text": "+{% Damage to Monsters",
-     "cost_formula": "floor(1 + L / 20)"
+     "cost_formula": "floor(1 + L / 20)",
+     "text": "+{% Damage to Monsters"
     },
     {
      "number": 2,
-     "text": "+{% Coins dropped by monsters",
-     "cost_formula": "floor(1 + L / 20)"
+     "cost_formula": "floor(1 + L / 20)",
+     "text": "+{% Coins dropped by monsters"
     },
     {
      "number": 3,
-     "text": "+{% Class EXP when killing monsters",
-     "cost_formula": "floor(3 + L / 8)"
+     "cost_formula": "floor(3 + L / 8)",
+     "text": "+{% Class EXP when killing monsters"
     },
     {
      "number": 4,
-     "text": "+{% Efficiency for all Skills, like Mining and Choppin!",
-     "cost_formula": "floor(1 + L / 20)"
+     "cost_formula": "floor(1 + L / 20)",
+     "text": "+{% Efficiency for all Skills, like Mining and Choppin!"
     }
    ],
    "constant": {
@@ -52,23 +52,23 @@
    "rows": [
     {
      "number": 1,
-     "text": "+{% Extra Damage against Monsters!",
-     "cost_formula": "floor(2 + L / 12)"
+     "cost_formula": "floor(2 + L / 12)",
+     "text": "+{% Extra Damage against Monsters!"
     },
     {
      "number": 2,
-     "text": "+{ Talent PTS for the first page!",
-     "cost_formula": "floor(3 + L / 0.25)"
+     "cost_formula": "floor(3 + L / 0.25)",
+     "text": "+{ Talent PTS for the first page!"
     },
     {
      "number": 3,
-     "text": "All Vault upgrades are }x Cheaper!",
-     "cost_formula": "floor(2 + L / 12)"
+     "cost_formula": "floor(2 + L / 12)",
+     "text": "All Vault upgrades are }x Cheaper!"
     },
     {
      "number": 4,
-     "text": "+{% Movement Speed, so you can run faster!",
-     "cost_formula": "floor(5 + L / 0.05)"
+     "cost_formula": "floor(5 + L / 0.05)",
+     "text": "+{% Movement Speed, so you can run faster!"
     }
    ],
    "constant": {
@@ -93,26 +93,26 @@
    "rows": [
     {
      "ring": 1,
-     "ring_name": "Ring 1 (outermost)",
      "points": 1,
+     "ring_name": "Ring 1 (outermost)",
      "stops": "A miss after the 10th scoring hit"
     },
     {
      "ring": 2,
-     "ring_name": "Ring 2",
      "points": 2,
+     "ring_name": "Ring 2",
      "stops": "A miss after the 26th scoring hit"
     },
     {
      "ring": 3,
-     "ring_name": "Ring 3",
      "points": 3,
+     "ring_name": "Ring 3",
      "stops": "Never"
     },
     {
      "ring": 4,
-     "ring_name": "Ring 4 (bullseye)",
      "points": 5,
+     "ring_name": "Ring 4 (bullseye)",
      "stops": "Never"
     }
    ],

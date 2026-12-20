@@ -1042,7 +1042,7 @@ export const initGamingPalette = () => {
             "row": 4,
             "column": 6,
             "shifted": false,
-            "read": false
+            "read": true
         })    
 ]
 }

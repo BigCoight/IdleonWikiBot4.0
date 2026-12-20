@@ -1,153 +1,220 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 6",
  "system": "Royal Armory",
  "builds": [
   {
-   "build": "1.26",
-   "old": "1.25",
+   "build": "1.27",
+   "old": "1.26",
    "tables": [
     {
-     "name": "Outpost",
-     "new": [
+     "name": "Outpost Listing",
+     "changed": [
       {
-       "name": "3",
+       "name": "Firespark Gulch",
        "key": "3",
        "fields": [
         {
-         "label": "Map",
-         "after": "Miningz1"
-        },
-        {
          "label": "Kills",
-         "after": "{{Numdisplay|471.1456284666359}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
+         "before": "{{Numdisplay|471.1456284666359}}",
+         "after": "{{Numdisplay|5000000}}"
         }
        ]
       },
       {
-       "name": "25",
+       "name": "Astronomer Passageway",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Kills",
+         "before": "{{Numdisplay|2677.7580000000003}}",
+         "after": "{{Numdisplay|75000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dwarven Upper Village",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Kills",
+         "before": "{{Numdisplay|6502.195079276952}}",
+         "after": "{{Numdisplay|350000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dwarven Lower Village",
        "key": "25",
        "fields": [
         {
-         "label": "Map",
-         "after": "Miningz2"
-        },
-        {
          "label": "Kills",
-         "after": "{{Numdisplay|2677.7580000000003}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
+         "before": "{{Numdisplay|9516.122675141522}}",
+         "after": "{{Numdisplay|1500000000}}"
         }
        ]
       },
       {
-       "name": "33",
-       "key": "33",
+       "name": "Crimsondrop Cave",
+       "key": "26",
        "fields": [
         {
-         "label": "Map",
-         "after": "Miningz3"
-        },
-        {
          "label": "Kills",
-         "after": "{{Numdisplay|6502.195079276952}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
+         "before": "{{Numdisplay|14718.416325000004}}",
+         "after": "{{Numdisplay|8000000000}}"
         }
        ]
       },
       {
-       "name": "34",
-       "key": "34",
+       "name": "Glistening Gallows",
+       "key": "28",
        "fields": [
         {
-         "label": "Map",
-         "after": "Miningz4"
-        },
-        {
          "label": "Kills",
-         "after": "{{Numdisplay|9516.122675141522}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
+         "before": "{{Numdisplay|30922.19464197835}}",
+         "after": "{{Numdisplay|25000000000}}"
         }
        ]
       },
       {
-       "name": "35",
-       "key": "35",
+       "name": "Blunder Mountain Core",
+       "key": "29",
        "fields": [
         {
-         "label": "Map",
-         "after": "Miningz5"
-        },
-        {
          "label": "Kills",
-         "after": "{{Numdisplay|14718.416325000004}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
-        }
-       ]
-      },
-      {
-       "name": "44",
-       "key": "44",
-       "fields": [
-        {
-         "label": "Map",
-         "after": "Miningz6"
-        },
-        {
-         "label": "Kills",
-         "after": "{{Numdisplay|30922.19464197835}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
-        }
-       ]
-      },
-      {
-       "name": "45",
-       "key": "45",
-       "fields": [
-        {
-         "label": "Map",
-         "after": "Miningz7"
-        },
-        {
-         "label": "Kills",
-         "after": "{{Numdisplay|48470.247178500016}}"
-        },
-        {
-         "label": "World reached",
-         "after": "True"
+         "before": "{{Numdisplay|48470.247178500016}}",
+         "after": "{{Numdisplay|100000000000}}"
         }
        ]
       }
      ],
-     "table": "Royal Outpost",
+     "table": "Outpost Listing",
      "place": [
       "World 6",
       "Royal Armory"
      ],
-     "repository": "RoyalOutpostRepo"
+     "repository": "OutpostListingRepo"
     }
    ],
-   "size": 7295
+   "size": 6385
+  },
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Outpost Listing",
+     "new": [
+      {
+       "name": "Firespark Gulch",
+       "key": "3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|471.1456284666359}}"
+        }
+       ]
+      },
+      {
+       "name": "Astronomer Passageway",
+       "key": "17",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2677.7580000000003}}"
+        }
+       ]
+      },
+      {
+       "name": "Dwarven Upper Village",
+       "key": "24",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|6502.195079276952}}"
+        }
+       ]
+      },
+      {
+       "name": "Dwarven Lower Village",
+       "key": "25",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|9516.122675141522}}"
+        }
+       ]
+      },
+      {
+       "name": "Crimsondrop Cave",
+       "key": "26",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|14718.416325000004}}"
+        }
+       ]
+      },
+      {
+       "name": "Glistening Gallows",
+       "key": "28",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|30922.19464197835}}"
+        }
+       ]
+      },
+      {
+       "name": "Blunder Mountain Core",
+       "key": "29",
+       "fields": [
+        {
+         "label": "World",
+         "after": "Blunder Hills"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|48470.247178500016}}"
+        }
+       ]
+      }
+     ],
+     "table": "Outpost Listing",
+     "place": [
+      "World 6",
+      "Royal Armory"
+     ],
+     "repository": "OutpostListingRepo"
+    }
+   ],
+   "size": 6625
   },
   {
    "build": "1.25",

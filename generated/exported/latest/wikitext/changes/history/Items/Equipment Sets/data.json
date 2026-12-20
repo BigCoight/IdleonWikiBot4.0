@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Items",
  "system": "Equipment Sets",
@@ -73,6 +73,590 @@
     }
    ],
    "size": 5425
+  },
+  {
+   "build": "0.2.37",
+   "old": "0.2.36c",
+   "tables": [
+    {
+     "name": "Set",
+     "new": [
+      {
+       "name": "COPPER_SET",
+       "key": "COPPER_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats17 · 2) EquipmentShirts11 · 3) EquipmentPants2"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools2 · 2) EquipmentToolsHatchet3 · 3) FishingRod2 · 4) CatchingNet2 · 5) TrapBoxSet2 · 6) WorshipSkull2"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Mining and Chopping Efficiency"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Mining and Chopping Efficiency"
+        }
+       ]
+      },
+      {
+       "name": "IRON_SET",
+       "key": "IRON_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats18 · 2) EquipmentShirts12 · 3) EquipmentPants3"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools3 · 2) EquipmentToolsHatchet1 · 3) FishingRod3 · 4) CatchingNet3 · 5) WorshipSkull2"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Class EXP Gain"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Class EXP Gain"
+        }
+       ]
+      },
+      {
+       "name": "AMAROK_SET",
+       "key": "AMAROK_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats22 · 2) EquipmentShirts18 · 3) EquipmentPants17 · 4) EquipmentShoes20"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Accuracy and Defence"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Accuracy and Defence"
+        }
+       ]
+      },
+      {
+       "name": "GOLD_SET",
+       "key": "GOLD_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats28 · 2) EquipmentShirts13 · 3) EquipmentPants4 · 4) EquipmentShoes3"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools5 · 2) EquipmentToolsHatchet2 · 3) FishingRod4 · 4) CatchingNet4 · 5) WorshipSkull2"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching3 · 2) TestObj3 · 3) EquipmentBows5 · 4) EquipmentWands5"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Description",
+         "after": "xx Coins Dropped by Monsters"
+        },
+        {
+         "label": "Description wide",
+         "after": "xx Coins Dropped by Monsters"
+        }
+       ]
+      },
+      {
+       "name": "PLATINUM_SET",
+       "key": "PLATINUM_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats19 · 2) EquipmentShirts14 · 3) EquipmentPants5 · 4) EquipmentShoes4"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools6 · 2) EquipmentToolsHatchet4 · 3) FishingRod5 · 4) CatchingNet5 · 5) TrapBoxSet3 · 6) WorshipSkull3"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentSword1 · 2) EquipmentBows6 · 3) EquipmentWands6"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Fishing and Catching Efficiency"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Fishing and Catching Efficiency"
+        }
+       ]
+      },
+      {
+       "name": "EFAUNT_SET",
+       "key": "EFAUNT_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats52 · 2) EquipmentShirts26 · 3) EquipmentPants20 · 4) EquipmentShoes21"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Drop Rate"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Drop Rate"
+        }
+       ]
+      },
+      {
+       "name": "DEMENTIA_SET",
+       "key": "DEMENTIA_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats53 · 2) EquipmentShirts15 · 3) EquipmentPants6 · 4) EquipmentShoes5"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools7 · 2) EquipmentToolsHatchet5 · 3) FishingRod6 · 4) CatchingNet6 · 5) TrapBoxSet4 · 6) WorshipSkull4"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching4 · 2) EquipmentSword2 · 3) EquipmentBows7 · 4) EquipmentWands3"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Critters and Souls gained"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Critters and Souls gained"
+        }
+       ]
+      },
+      {
+       "name": "VOID_SET",
+       "key": "VOID_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats54 · 2) EquipmentShirts27 · 3) EquipmentPants21 · 4) EquipmentShoes22"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools11 · 2) EquipmentToolsHatchet7 · 3) FishingRod7 · 4) CatchingNet7 · 5) TrapBoxSet5 · 6) WorshipSkull5"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching5 · 2) EquipmentSword3 · 3) EquipmentBows8 · 4) EquipmentWands7"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% AFK Gains"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% AFK Gains"
+        }
+       ]
+      },
+      {
+       "name": "CHIZOAR_SET",
+       "key": "CHIZOAR_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats68 · 2) EquipmentShirts6 · 3) EquipmentPants9 · 4) EquipmentShoes23"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% All Skill EXP Gain"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% All Skill EXP Gain"
+        }
+       ]
+      },
+      {
+       "name": "LUSTRE_SET",
+       "key": "LUSTRE_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats70 · 2) EquipmentShirts32 · 3) EquipmentPants24 · 4) EquipmentShoes24"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools8 · 2) EquipmentToolsHatchet6 · 3) FishingRod8 · 4) CatchingNet8 · 5) TrapBoxSet6 · 6) WorshipSkull6"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching6 · 2) EquipmentSword4 · 3) EquipmentBows9 · 4) EquipmentWands8"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Total Damage"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Total Damage"
+        }
+       ]
+      },
+      {
+       "name": "DIABOLICAL_SET",
+       "key": "DIABOLICAL_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats71 · 2) EquipmentShirts33 · 3) EquipmentPants25 · 4) EquipmentShoes25"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools12 · 2) EquipmentToolsHatchet8 · 3) FishingRod9 · 4) CatchingNet9 · 5) TrapBoxSet7 · 6) WorshipSkull7"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching7 · 2) EquipmentSword5 · 3) EquipmentBows10 · 4) EquipmentWands9"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Faster Monster Respawning"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Faster Monster Respawning"
+        }
+       ]
+      },
+      {
+       "name": "TROLL_SET",
+       "key": "TROLL_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats74 · 2) EquipmentShirts34 · 3) EquipmentPants8 · 4) EquipmentShoes34"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "xx Higher Bonuses from Tome"
+        },
+        {
+         "label": "Description wide",
+         "after": "xx Higher Bonuses from Tome"
+        }
+       ]
+      },
+      {
+       "name": "MAGMA_SET",
+       "key": "MAGMA_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats77 · 2) EquipmentShirts35 · 3) EquipmentPants26 · 4) EquipmentShoes35"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools9 · 2) EquipmentToolsHatchet9 · 3) FishingRod10 · 4) CatchingNet10 · 5) TrapBoxSet8 · 6) WorshipSkull9"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching8 · 2) EquipmentSword6 · 3) EquipmentBows11 · 4) EquipmentWands10"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% Lab and Divinity EXP Gain"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% Lab and Divinity EXP Gain"
+        }
+       ]
+      },
+      {
+       "name": "KATTLEKRUK_SET",
+       "key": "KATTLEKRUK_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats83 · 2) EquipmentShirts36 · 3) EquipmentPants27 · 4) EquipmentShoes36 · 5) EquipmentCape13"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching9 · 2) EquipmentSword7 · 3) EquipmentBows12 · 4) EquipmentWands11"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x LV for all Talents"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x LV for all Talents"
+        }
+       ]
+      },
+      {
+       "name": "MARBIGLASS_SET",
+       "key": "MARBIGLASS_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats105 · 2) EquipmentShirts37 · 3) EquipmentPants29 · 4) EquipmentShoes37"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools14 · 2) EquipmentToolsHatchet12 · 3) FishingRod11 · 4) CatchingNet11 · 5) TrapBoxSet9 · 6) WorshipSkull10"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching10 · 2) EquipmentSword8 · 3) EquipmentBows13 · 4) EquipmentWands12"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "+x% All Stat"
+        },
+        {
+         "label": "Description wide",
+         "after": "+x% All Stat"
+        }
+       ]
+      },
+      {
+       "name": "GODSHARD_SET",
+       "key": "GODSHARD_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats106 · 2) EquipmentShirts38 · 3) EquipmentPants30 · 4) EquipmentShoes38"
+        },
+        {
+         "label": "Tools",
+         "after": "1) EquipmentTools15 · 2) EquipmentToolsHatchet10 · 3) FishingRod12 · 4) CatchingNet12 · 5) TrapBoxSet10 · 6) WorshipSkull11"
+        },
+        {
+         "label": "Weapons",
+         "after": "1) EquipmentPunching11 · 2) EquipmentSword9 · 3) EquipmentBows14 · 4) EquipmentWands13"
+        },
+        {
+         "label": "Tools required",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Weapons required",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Description",
+         "after": "xx Higher Winners Bonuses from Summoning"
+        },
+        {
+         "label": "Description wide",
+         "after": "xx Higher Winners Bonuses from Summoning"
+        }
+       ]
+      },
+      {
+       "name": "EMPEROR_SET",
+       "key": "EMPEROR_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats119 · 2) EquipmentShirts39 · 3) EquipmentPants31 · 4) EquipmentShoes40 · 5) EquipmentRings36 · 6) EquipmentCape17"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "Ribbons and Exalted Stamps give xx more multi"
+        },
+        {
+         "label": "Description wide",
+         "after": "Ribbons and Exalted Stamps give xx more multi"
+        }
+       ]
+      },
+      {
+       "name": "SECRET_SET",
+       "key": "SECRET_SET",
+       "fields": [
+        {
+         "label": "Armour",
+         "after": "1) EquipmentHats61 · 2) EquipmentPunching11 · 3) EquipmentShirts31 · 4) Trophy3 · 5) EquipmentNametag4"
+        },
+        {
+         "label": "Bonus value",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "xx Gold Food effect"
+        },
+        {
+         "label": "Description wide",
+         "after": "xx Gold Food effect"
+        }
+       ]
+      }
+     ],
+     "table": "Equipment Set",
+     "place": [
+      "Items",
+      "Equipment Sets"
+     ],
+     "repository": "EquipmentSetRepo",
+     "arrived": true
+    }
+   ],
+   "size": 54695,
+   "arrived": true
   }
  ]
 }

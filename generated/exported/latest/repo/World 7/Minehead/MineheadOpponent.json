@@ -7,8 +7,8 @@
     "title": "the honorable",
     "bonus": "}x Total Damage and }x Drop Rate! @ (NOTE:All Bonuses earned from beating Opponents affect the rest of the game)",
     "bonusAmount": 10,
-    "hitPoints": 5,
-    "depthCharges": 1
+    "hitPoints": null,
+    "depthCharges": null
   },
   "1": {
     "position": 1,
@@ -18,8 +18,8 @@
     "title": "the honorable",
     "bonus": "+{% AFK gains for Research! This affects offline Research, you get 100% gains if you're online! Current Research AFK rate: $%.",
     "bonusAmount": 2,
-    "hitPoints": 14.4,
-    "depthCharges": 1
+    "hitPoints": null,
+    "depthCharges": null
   },
   "2": {
     "position": 2,
@@ -29,8 +29,8 @@
     "title": "the honorable",
     "bonus": "+{ new Research Magnifier to study your Observations!",
     "bonusAmount": 1,
-    "hitPoints": 42.120000000000005,
-    "depthCharges": 1
+    "hitPoints": null,
+    "depthCharges": null
   },
   "3": {
     "position": 3,
@@ -40,8 +40,8 @@
     "title": "the honorable",
     "bonus": "Increases the Max LV of 'Blooming Axe' upgrade in Breeding by +{ LVs",
     "bonusAmount": 40,
-    "hitPoints": 116.64000000000001,
-    "depthCharges": 2
+    "hitPoints": null,
+    "depthCharges": null
   },
   "4": {
     "position": 4,
@@ -51,8 +51,8 @@
     "title": "the honorable",
     "bonus": "+{% Damage per Weapon POW. Based on your current weapon, you're getting $x Damage",
     "bonusAmount": 1,
-    "hitPoints": 304.4304,
-    "depthCharges": 2
+    "hitPoints": null,
+    "depthCharges": null
   },
   "5": {
     "position": 5,
@@ -62,8 +62,8 @@
     "title": "the honorable",
     "bonus": "All of Bubba the Seal's upgrades are }x cheaper than normal",
     "bonusAmount": 100,
-    "hitPoints": 755.8272000000001,
-    "depthCharges": 2
+    "hitPoints": null,
+    "depthCharges": null
   },
   "6": {
     "position": 6,
@@ -73,8 +73,8 @@
     "title": "the honorable",
     "bonus": "Multiplies Minehead Currency gain by }x",
     "bonusAmount": 50,
-    "hitPoints": 1802.6478720000002,
-    "depthCharges": 3
+    "hitPoints": null,
+    "depthCharges": null
   },
   "7": {
     "position": 7,
@@ -84,8 +84,8 @@
     "title": "the honorable",
     "bonus": "Unlock another Atom for your Atom Collider, which boosts minehead currency gain when upgraded",
     "bonusAmount": 1,
-    "hitPoints": 7701.728002560001,
-    "depthCharges": 4
+    "hitPoints": null,
+    "depthCharges": null
   },
   "8": {
     "position": 8,
@@ -95,8 +95,8 @@
     "title": "the honorable",
     "bonus": "+{ more weekly Exotic Market purchases for Farming, and first few purchases cost no crops",
     "bonusAmount": 2,
-    "hitPoints": 17328.888005760004,
-    "depthCharges": 4
+    "hitPoints": null,
+    "depthCharges": null
   },
   "9": {
     "position": 9,
@@ -106,8 +106,8 @@
     "title": "the honorable",
     "bonus": "+{ Max LVs for blessing upgrades, for all Divinities",
     "bonusAmount": 80,
-    "hitPoints": 38164.32746680321,
-    "depthCharges": 5
+    "hitPoints": null,
+    "depthCharges": null
   },
   "10": {
     "position": 10,
@@ -117,8 +117,8 @@
     "title": "the honorable",
     "bonus": "+{% extra AFK gains for research",
     "bonusAmount": 3,
-    "hitPoints": 154276.54154939813,
-    "depthCharges": 5
+    "hitPoints": null,
+    "depthCharges": null
   },
   "11": {
     "position": 11,
@@ -128,8 +128,8 @@
     "title": "the honorable",
     "bonus": "}x multiplier to Bucks gained in the Sushi Station",
     "bonusAmount": 25,
-    "hitPoints": 332082.10700357804,
-    "depthCharges": 5
+    "hitPoints": null,
+    "depthCharges": null
   },
   "12": {
     "position": 12,
@@ -139,8 +139,8 @@
     "title": "the honorable",
     "bonus": "+{ new Magnifier, with which you can more carefully observe your Observations!",
     "bonusAmount": 1,
-    "hitPoints": 2822823.5622195513,
-    "depthCharges": 6
+    "hitPoints": null,
+    "depthCharges": null
   },
   "13": {
     "position": 13,
@@ -150,8 +150,8 @@
     "title": "the honorable",
     "bonus": "+{ LVs for your Grind Time bubble every day",
     "bonusAmount": 30,
-    "hitPoints": 10975725.41828094,
-    "depthCharges": 7
+    "hitPoints": null,
+    "depthCharges": null
   },
   "14": {
     "position": 14,
@@ -161,8 +161,8 @@
     "title": "the honorable",
     "bonus": "+{% grand discovery chance per Spelunking LV",
     "bonusAmount": 2,
-    "hitPoints": 22847179.787947796,
-    "depthCharges": 8
+    "hitPoints": null,
+    "depthCharges": null
   },
   "15": {
     "position": 15,
@@ -172,8 +172,8 @@
     "title": "the honorable",
     "bonus": "+{ daily bubble LVs from Kattlekruk divinity",
     "bonusAmount": 10,
-    "hitPoints": 47158973.5465815,
-    "depthCharges": 10
+    "hitPoints": null,
+    "depthCharges": null
   },
   "16": {
     "position": 16,
@@ -183,8 +183,8 @@
     "title": "the honorable",
     "bonus": "The trapping bonus from your Magnesium Atom keeps increasing for +{ extra days",
     "bonusAmount": 20,
-    "hitPoints": 178741016.494849,
-    "depthCharges": 10
+    "hitPoints": null,
+    "depthCharges": null
   },
   "17": {
     "position": 17,
@@ -194,8 +194,8 @@
     "title": "the honorable",
     "bonus": "}x higher chance to grow Chemical Plants in Gaming",
     "bonusAmount": 5,
-    "hitPoints": 363767860.4093668,
-    "depthCharges": 11
+    "hitPoints": null,
+    "depthCharges": null
   },
   "18": {
     "position": 18,
@@ -205,8 +205,8 @@
     "title": "the honorable",
     "bonus": "+{ more Trimmed Construction Slot, which build things $x faster",
     "bonusAmount": 1,
-    "hitPoints": 735931216.8653764,
-    "depthCharges": 12
+    "hitPoints": null,
+    "depthCharges": null
   },
   "19": {
     "position": 19,
@@ -216,8 +216,8 @@
     "title": "the honorable",
     "bonus": "}x extra Monument AFK Hours gained from all sources for all monuments",
     "bonusAmount": 25,
-    "hitPoints": 10958505364.603415,
-    "depthCharges": 12
+    "hitPoints": null,
+    "depthCharges": null
   },
   "20": {
     "position": 20,
@@ -227,8 +227,8 @@
     "title": "the honorable",
     "bonus": "+{ new Magnifier, further expanding your capacity to scrutinize and systematically examine your Observations",
     "bonusAmount": 1,
-    "hitPoints": 21944406992.61834,
-    "depthCharges": 12
+    "hitPoints": null,
+    "depthCharges": null
   },
   "21": {
     "position": 21,
@@ -238,8 +238,8 @@
     "title": "the honorable",
     "bonus": "+{% Hat Rack bonus multi",
     "bonusAmount": 2,
-    "hitPoints": 43749947805.25642,
-    "depthCharges": 14
+    "hitPoints": null,
+    "depthCharges": null
   },
   "22": {
     "position": 22,
@@ -249,8 +249,8 @@
     "title": "the honorable",
     "bonus": "}x daily amber gains from your Biggest Hauls in Spelunking",
     "bonusAmount": 50,
-    "hitPoints": 160712824403.017,
-    "depthCharges": 14
+    "hitPoints": null,
+    "depthCharges": null
   },
   "23": {
     "position": 23,
@@ -260,8 +260,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 23,
-    "hitPoints": 317940019818.98175,
-    "depthCharges": 14
+    "hitPoints": null,
+    "depthCharges": null
   },
   "24": {
     "position": 24,
@@ -271,8 +271,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 24,
-    "hitPoints": 626847254040.4166,
-    "depthCharges": 15
+    "hitPoints": null,
+    "depthCharges": null
   },
   "25": {
     "position": 25,
@@ -282,8 +282,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 25,
-    "hitPoints": 2279216615690.955,
-    "depthCharges": 15
+    "hitPoints": null,
+    "depthCharges": null
   },
   "26": {
     "position": 26,
@@ -293,8 +293,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 26,
-    "hitPoints": 17866296392765.133,
-    "depthCharges": 16
+    "hitPoints": null,
+    "depthCharges": null
   },
   "27": {
     "position": 27,
@@ -304,8 +304,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 27,
-    "hitPoints": 34918104163073.73,
-    "depthCharges": 17
+    "hitPoints": null,
+    "depthCharges": null
   },
   "28": {
     "position": 28,
@@ -315,8 +315,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 28,
-    "hitPoints": 125935089433068.12,
-    "depthCharges": 18
+    "hitPoints": null,
+    "depthCharges": null
   },
   "29": {
     "position": 29,
@@ -326,8 +326,8 @@
     "title": "the honorable",
     "bonus": "Nothing... yet...",
     "bonusAmount": 29,
-    "hitPoints": 244935850060051.3,
-    "depthCharges": 18
+    "hitPoints": null,
+    "depthCharges": null
   },
   "30": {
     "position": 30,
@@ -337,8 +337,8 @@
     "title": "the big man himself",
     "bonus": "Nothing... yet...",
     "bonusAmount": 30,
-    "hitPoints": 475340826625942.75,
-    "depthCharges": 19
+    "hitPoints": null,
+    "depthCharges": null
   },
   "31": {
     "position": 31,
@@ -348,7 +348,7 @@
     "title": "the never ending",
     "bonus": "Nothing... yet...",
     "bonusAmount": 31,
-    "hitPoints": 1703085791349619,
-    "depthCharges": 19
+    "hitPoints": null,
+    "depthCharges": null
   }
 }

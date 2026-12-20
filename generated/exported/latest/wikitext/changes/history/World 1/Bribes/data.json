@@ -1,0 +1,1078 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 1",
+ "system": "Bribes",
+ "builds": [
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Bribe",
+     "changed": [
+      {
+       "name": "The Art of the Bail",
+       "key": "The Art of the Bail",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "You must unlock the next Bribe Set from the Garbage Tuna on Trash Island in World 2.",
+         "after": "Unlock the next Bribe Set from the Garbage Tuna on Trash Island in World 2 to buy."
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Grail",
+       "key": "The Art of the Grail",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Look buddy, I ain't got no more bribes, maybe an associate of mine will sort it out later...",
+         "after": "You must unlock the next Bribe set from the Jade Emporium in World 6 to buy this."
+        },
+        {
+         "label": "Amount",
+         "before": "34&0",
+         "after": "34&7"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Artifact Pilfering",
+       "key": "Artifact Pilfering",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Artifact find chance by a pleasantly large +20%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|300000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "world5"
+        },
+        {
+         "label": "Int name",
+         "after": "New1"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Forge Cap Smuggling",
+       "key": "Forge Cap Smuggling",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Forge Capacity by a smoking hot 1.30x"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4400000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "smithing"
+        },
+        {
+         "label": "Int name",
+         "after": "New2"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Gold from Lead",
+       "key": "Gold from Lead",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts all Golden Food bonuses by +10%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|71000000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "New3"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Nugget Fabrication",
+       "key": "Nugget Fabrication",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts the rate at which the Shovel generates Nuggets in Gaming by +20%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|350000000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "world5"
+        },
+        {
+         "label": "Int name",
+         "after": "New4"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Divine PTS Miscounting",
+       "key": "Divine PTS Miscounting",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Divinity PTS gain rate by +30%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5000000000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "world5"
+        },
+        {
+         "label": "Int name",
+         "after": "New5"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Loot Table Tampering",
+       "key": "Loot Table Tampering",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "All items from Random Event Bosses are 1.20x more likely to drop than before."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|100000000000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "New6"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Flail",
+       "key": "The Art of the Flail",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Look buddy, I ain't got no more bribes, maybe an associate of mine will sort it out later..."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|99999999}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "BribeExpansion"
+        },
+        {
+         "label": "Amount",
+         "after": "41&0"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 16405
+  },
+  {
+   "build": "0.1.88",
+   "old": "0.1.87a",
+   "tables": [
+    {
+     "name": "Bribe",
+     "changed": [
+      {
+       "name": "The Art of the Bail",
+       "key": "The Art of the Bail",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Look, I'm in a bit of a situation right now and need time to clean it up... come back later.",
+         "after": "You must unlock the next Bribe Set from the Garbage Tuna on Trash Island in World 2."
+        },
+        {
+         "label": "Type",
+         "before": "pigbank",
+         "after": "fish"
+        },
+        {
+         "label": "Amount",
+         "before": "27&0",
+         "after": "27&7"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Random Garbage",
+       "key": "Random Garbage",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "All random event bosses now drop Garbage Piles to give to the Garbage Tuna."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|8000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "fish"
+        },
+        {
+         "label": "Int name",
+         "after": "RandoGarbo"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Godlier Creation",
+       "key": "Godlier Creation",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "The Godly Creation talent now gives up to +12 Stat bonus, instead of up to +4"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|12121212121212}}"
+        },
+        {
+         "label": "Type",
+         "after": "smithing"
+        },
+        {
+         "label": "Int name",
+         "after": "GodlyCreation"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Fishermaster",
+       "key": "Fishermaster",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+25% Fishing EXP, and +15% Fishing Efficiency, now and forever."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|251500000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "fish"
+        },
+        {
+         "label": "Int name",
+         "after": "FishingStats"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Muscles on Muscles",
+       "key": "Muscles on Muscles",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Total Damage by +2%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20000000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "TotalDmgB"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Bottle Service",
+       "key": "Bottle Service",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Bottles, used to buy maps to new islands, wash up at the docks +10% more often."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "fish"
+        },
+        {
+         "label": "Int name",
+         "after": "BottleMore"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Star Scraper",
+       "key": "Star Scraper",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Get +33 Star Talent points, right now, for all characters, no questions asked."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3300000000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "StarTalz"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|33}}"
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Grail",
+       "key": "The Art of the Grail",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Look buddy, I ain't got no more bribes, maybe an associate of mine will sort it out later..."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|99999999}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "BribeExpansion"
+        },
+        {
+         "label": "Amount",
+         "after": "34&0"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 15345
+  },
+  {
+   "build": "0.1.55",
+   "old": "0.1.54a",
+   "tables": [
+    {
+     "name": "Bribe",
+     "changed": [
+      {
+       "name": "Weighted Marbles",
+       "key": "Weighted Marbles",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 1295
+  },
+  {
+   "build": "0.1.40",
+   "old": "0.1.30d",
+   "tables": [
+    {
+     "name": "Bribe",
+     "changed": [
+      {
+       "name": "The Art of the Fail",
+       "key": "The Art of the Fail",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Look, I'm in a bit of a situation right now and need time to clean it up... come back later.",
+         "after": "Unlocks the next set of 7 Bribes to be purchased."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|99999999}}",
+         "after": "{{Numdisplay|25000000}}"
+        },
+        {
+         "label": "Amount",
+         "before": "20&0",
+         "after": "20&7"
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Bail",
+       "key": "The Art of the Bail",
+       "fields": [
+        {
+         "label": "Amount",
+         "before": "20&0",
+         "after": "27&0"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Photoshopped Dmg Range",
+       "key": "Photoshopped Dmg Range",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Total Damage by +2%."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "TotalDmg"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Glitched Acc Formula",
+       "key": "Glitched Acc Formula",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Total Accuracy by +2%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|300000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "TotalAcc"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Firewalled Defence",
+       "key": "Firewalled Defence",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Total Defence by +2%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|700000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "TotalDef"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Bottomless Bags",
+       "key": "Bottomless Bags",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Carry Capacity by +5%"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1200000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "CarryCap"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "AFKeylogging",
+       "key": "AFKeylogging",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Boosts Skill AFK Gains Rate by +2%."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20000000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "afk"
+        },
+        {
+         "label": "Int name",
+         "after": "SkillAFK"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Guild GP Hack",
+       "key": "Guild GP Hack",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Logging in each day now contributes 30 GP to your guild, instead of 20."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2500000000}}"
+        },
+        {
+         "label": "Type",
+         "after": "afk"
+        },
+        {
+         "label": "Int name",
+         "after": "Guild2"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 13090
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Bribe",
+     "changed": [
+      {
+       "name": "Weighted Marbles",
+       "key": "Weighted Marbles",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "+2 daily pachinko balls for the Arcade. It's not open yet, consider this a preorder.",
+         "after": "+10% arcade balls recharge rate. You'll be drowning in balls in no time!"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 1900
+  },
+  {
+   "build": "0.1.22d",
+   "old": "0.1.22c",
+   "tables": [
+    {
+     "name": "Bribe",
+     "changed": [
+      {
+       "name": "Fake Teleport Tickets",
+       "key": "Fake Teleport Tickets",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Get +1 Map Teleport every 24 hours. Caps at 3, so being gone for 4 days will only give +3.",
+         "after": "Get +2 Map Teleport every 24 hours. Caps at 6, so being gone for 4 days only gives 6 tele."
+        }
+       ]
+      },
+      {
+       "name": "Counterfeit Telepassports",
+       "key": "Counterfeit Telepassports",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "You now get +2 Map Teleports every 24 hours, and caps at 6 before you need to login.",
+         "after": "You now get +4 Map Teleports every 24 hours, and caps at 12 before you need to login."
+        },
+        {
+         "label": "Amount",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 3980
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Bribe",
+     "new": [
+      {
+       "name": "The Art of the Steal",
+       "key": "The Art of the Steal",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Unlocks the next set of 7 Bribes to be purchased."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "BribeExpansion"
+        },
+        {
+         "label": "Amount",
+         "after": "13&7"
+        }
+       ]
+      },
+      {
+       "name": "Counterfeit Telepassports",
+       "key": "Counterfeit Telepassports",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You now get +2 Map Teleports every 24 hours, and caps at 6 before you need to login."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "FreeTeleport2"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Weighted Marbles",
+       "key": "Weighted Marbles",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+2 daily pachinko balls for the Arcade. It's not open yet, consider this a preorder."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|725000}}"
+        },
+        {
+         "label": "Type",
+         "after": "world3"
+        },
+        {
+         "label": "Int name",
+         "after": "ArcadeBallz"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Changing the Code",
+       "key": "Changing the Code",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Unlock the 2nd Alchemy Bubble slot for ALL players. Don't go tellin' Lava 'bout this one..."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "BubbleSlot"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Taxidermied Cog Pouches",
+       "key": "Taxidermied Cog Pouches",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+4 Cog Inventory slots."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Type",
+         "after": "world3"
+        },
+        {
+         "label": "Int name",
+         "after": "CogInve"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Guild VIP Fraud",
+       "key": "Guild VIP Fraud",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Logging in each day now contributes 20 GP to your guild, instead of the normal 10."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|400000}}"
+        },
+        {
+         "label": "Type",
+         "after": "afk"
+        },
+        {
+         "label": "Int name",
+         "after": "BonusType"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Library Double Agent",
+       "key": "Library Double Agent",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "+4 minimum Lv for all Talent Books from the library, so you get more of the goood stuff."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|9156348}}"
+        },
+        {
+         "label": "Type",
+         "after": "world3"
+        },
+        {
+         "label": "Int name",
+         "after": "BonusType"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Fail",
+       "key": "The Art of the Fail",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Look, I'm in a bit of a situation right now and need time to clean it up... come back later."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|99999999}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "BribeExpansion"
+        },
+        {
+         "label": "Amount",
+         "after": "20&0"
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Bail",
+       "key": "The Art of the Bail",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Look, I'm in a bit of a situation right now and need time to clean it up... come back later."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|99999999}}"
+        },
+        {
+         "label": "Type",
+         "after": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "after": "BribeExpansion"
+        },
+        {
+         "label": "Amount",
+         "after": "20&0"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "FBI Investigation",
+       "key": "FBI Investigation",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "The feds are onto us. Lets lie low for now, new bribes will be in stock next update."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|99999999}}"
+        },
+        {
+         "label": "Type",
+         "before": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "before": "BribeExpansion"
+        },
+        {
+         "label": "Amount",
+         "before": "13&0"
+        }
+       ]
+      },
+      {
+       "name": "The Art of the Deal III",
+       "key": "The Art of the Deal III",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Unlocks the next set of Bribes to be purchased."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Type",
+         "before": "pigbank"
+        },
+        {
+         "label": "Int name",
+         "before": "BonusType"
+        },
+        {
+         "label": "Amount",
+         "before": "BonusAmount"
+        }
+       ]
+      }
+     ],
+     "table": "Bribe",
+     "place": [
+      "World 1",
+      "Bribes"
+     ],
+     "repository": "BribeRepo"
+    }
+   ],
+   "size": 20810
+  }
+ ]
+}

@@ -383,10 +383,10 @@
     "name": "Dreamcatcher",
     "baseBonus": 10,
     "baseFindChance": 200,
-    "qtyBonus": 2,
+    "qtyBonus": 1,
     "bonus": "Your loot pile can hold +{ more sailing chests at once! What a dream situation!",
     "ancientBonus": "The artifact's main bonus is doubled!",
-    "ancientBonusQty": 25,
+    "ancientBonusQty": 1,
     "eldritchBonus": "The artifact's main bonus is tripled!",
     "eldritchBonusQty": 1,
     "sovereignBonus": "The artifact's main bonus is quadrupled!",
@@ -397,7 +397,7 @@
     "transcendentBonusQty": 1,
     "verisimilitudeBonus": "The artifact's main bonus is seventupled!",
     "verisimilitudeBonusQty": 1,
-    "mainCap": 4
+    "mainCap": 12
   },
   "Gummy Orb": {
     "name": "Gummy Orb",

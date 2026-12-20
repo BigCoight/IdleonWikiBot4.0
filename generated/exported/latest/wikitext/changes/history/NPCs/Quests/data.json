@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "NPCs",
  "system": "Quests",
@@ -1174,6 +1174,4244 @@
     }
    ],
    "size": 12175
+  },
+  {
+   "build": "0.2.41",
+   "old": "0.2.40a",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "First Showdown...",
+       "key": "Potti3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Castle Cleanup",
+       "key": "Potti6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Glory to the Crop Depot",
+       "key": "Potti9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Star Master",
+       "key": "Potti12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "15 Time Champion",
+       "key": "Potti15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Armor of the Gods",
+       "key": "Potti18",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "Spirit of the Hero",
+       "key": "Potti21",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Potti"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 5805
+  },
+  {
+   "build": "0.2.30",
+   "old": "0.2.29a",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Warrior, Archer or Mage?",
+       "key": "Scripticus25",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1245
+  },
+  {
+   "build": "0.2.29",
+   "old": "0.2.28a",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Goofin' Around",
+       "key": "Sussy Gene3",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Messin' Around",
+       "key": "Sussy Gene6",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Loiterin' Around",
+       "key": "Sussy Gene9",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2440
+  },
+  {
+   "build": "0.2.26",
+   "old": "0.2.25",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Masterius",
+       "key": "Masterius",
+       "picture": "Masterius.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Mastering the Vibe Check",
+       "key": "Masterius2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Masterius"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Mastering the Class",
+       "key": "Masterius4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Masterius"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3920
+  },
+  {
+   "build": "0.2.22",
+   "old": "0.2.21",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Stiltzcho",
+       "key": "Stiltzcho",
+       "picture": "Stiltzcho.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|5}}",
+           "after": "{{Numdisplay|-7}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|10}}",
+           "after": "{{Numdisplay|-5}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|16}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    }
+   ],
+   "size": 2200
+  },
+  {
+   "build": "0.2.09",
+   "old": "0.2.08",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Glumlee",
+       "key": "Glumlee",
+       "picture": "Glumlee.gif",
+       "fields": [
+        {
+         "label": "Main story 3",
+         "before": "{{Numdisplay|9}}"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    }
+   ],
+   "size": 1270
+  },
+  {
+   "build": "0.2.08",
+   "old": "0.2.07",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Centurio Rank",
+       "key": "Centurion25",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Centurion"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Legatus Rank",
+       "key": "Centurion28",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Centurion"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Glorious Gladiator",
+       "key": "Centurion31",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Centurion"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2895
+  },
+  {
+   "build": "0.2.06",
+   "old": "0.2.05a",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Spirit Sungmin",
+       "key": "Spirit Sungmin",
+       "picture": "Spirit Sungmin.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 20 · 2) -6"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Mind, Body, Soul, Tasks",
+       "key": "Spirit Sungmin2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Spirit Sungmin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3250
+  },
+  {
+   "build": "0.2.04",
+   "old": "0.2.03",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Warrior, Archer or Mage?",
+       "key": "Scripticus25",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "The Unoccupied Picnic",
+         "after": "Warrior, Archer or Mage?"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1390
+  },
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "How It's Made, Episode 7. The Super Peanut",
+       "key": "Rocklyte2",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1320
+  },
+  {
+   "build": "0.2.01a",
+   "old": "0.2.01",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Live-Action Entertainment",
+       "key": "Picnic Stowaway12",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "True",
+         "after": "False"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1275
+  },
+  {
+   "build": "0.2.01",
+   "old": "0.2.00",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Picnic Stowaway",
+       "key": "Picnic Stowaway",
+       "picture": "Picnic Stowaway.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|5}}",
+           "after": "{{Numdisplay|-7}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|8}}",
+           "after": "{{Numdisplay|-5}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|12}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Three Right Answers",
+       "key": "Promotheus10",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Becoming the Best Beginner",
+       "key": "Rocklyte8",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Maestro! The Stro! Mman!",
+       "key": "Cactolyte15",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "VMAN ACHIEVED!",
+       "key": "Nebulyte12",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Onyx Statue Crafting",
+       "key": "Monolith4",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 6100
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Lafu Shi",
+       "key": "Lafu Shi",
+       "picture": "Lafu Shi.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 63 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 2 · 2) 5 · 3) 8 · 4) 11 · 5) 14 · 6) 17"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Normie Bidding",
+       "key": "Royal Worm28",
+       "fields": [
+        {
+         "label": "Difficulty",
+         "before": "{{Numdisplay|75}}",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Seed Planting",
+       "key": "Lafu Shi2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lafu Shi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Visiting the Farmer's Market",
+       "key": "Lafu Shi5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lafu Shi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Climbing the Ninja Hotel",
+       "key": "Lafu Shi8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lafu Shi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Emporium Investing",
+       "key": "Lafu Shi11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lafu Shi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Summoning Debut",
+       "key": "Lafu Shi14",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lafu Shi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Essence Juicing",
+       "key": "Lafu Shi17",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lafu Shi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Sneak Dropout",
+       "key": "Hoov2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoov"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Stealth Check 1 2 3",
+       "key": "Hoov5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoov"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Sneak Registration",
+       "key": "Hoov8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoov"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Sneak Graduate",
+       "key": "Hoov11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoov"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Portal Issues",
+       "key": "Woodlin Elder2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Woodlin Elder"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Lock Picking",
+       "key": "Woodlin Elder5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Woodlin Elder"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Fiddy",
+       "key": "Woodlin Elder8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Woodlin Elder"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Hunned Fiddy",
+       "key": "Woodlin Elder11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Woodlin Elder"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Triple Tre",
+       "key": "Woodlin Elder14",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Woodlin Elder"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Goofin' Around",
+       "key": "Sussy Gene3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Sussy Gene"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Messin' Around",
+       "key": "Sussy Gene6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Sussy Gene"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Loiterin' Around",
+       "key": "Sussy Gene9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Sussy Gene"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 17330
+  },
+  {
+   "build": "0.1.89",
+   "old": "0.1.88b",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Monolith",
+       "key": "Monolith",
+       "picture": "Monolith.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -25 · 2) -10"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Surface Level Jealousy",
+       "key": "Monolith1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Monolith"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Onyx Statue Crafting",
+       "key": "Monolith4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Monolith"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "A Lack of Modesty",
+       "key": "Monolith7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Monolith"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "Let the Tails Hit the Floor",
+       "key": "Royal Worm4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Bothering Mutants",
+       "key": "Royal Worm7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Royal Score",
+       "key": "Royal Worm10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Downfall of the Hammer Things",
+       "key": "Royal Worm13",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Kickin' the Can",
+       "key": "Royal Worm16",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "A Royal Gift",
+       "key": "Royal Worm19",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Bossin' the Boss",
+       "key": "Royal Worm22",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Normie Bidding",
+       "key": "Royal Worm28",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|75}}"
+        }
+       ]
+      },
+      {
+       "name": "Royal Bidding",
+       "key": "Royal Worm32",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Royal Worm"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 11930
+  },
+  {
+   "build": "0.1.88",
+   "old": "0.1.87a",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Whattso",
+       "key": "Whattso",
+       "picture": "Whattso.gif",
+       "fields": [
+        {
+         "label": "Marker 2",
+         "before": "{{Numdisplay|-70}}",
+         "after": "{{Numdisplay|-21}}"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Helping Omar",
+       "key": "Omar Da Ogar2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Omar Da Ogar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Helping Omar Again",
+       "key": "Omar Da Ogar5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Omar Da Ogar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Helping Omar A 3rd Time",
+       "key": "Omar Da Ogar8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Omar Da Ogar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Helping Omar Some More",
+       "key": "Omar Da Ogar11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Omar Da Ogar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Helping Omar Yet Again Deja Vu",
+       "key": "Omar Da Ogar14",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Omar Da Ogar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Helping Omar For the Final Time",
+       "key": "Omar Da Ogar17",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Omar Da Ogar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 7070
+  },
+  {
+   "build": "0.1.86",
+   "old": "0.1.85a",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Establishing Order among Molekind",
+       "key": "Tired Mole2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Tired Mole"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Like taking Keys from a Crawler",
+       "key": "Tired Mole5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Tired Mole"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Divine Endeavor",
+       "key": "Tired Mole8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Tired Mole"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3095
+  },
+  {
+   "build": "0.1.82c",
+   "old": "0.1.82b",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Spring Splendor",
+       "key": "Bubbulyte2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bubbulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1330
+  },
+  {
+   "build": "0.1.82",
+   "old": "0.1.81f",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Nebulyte",
+       "key": "Nebulyte",
+       "picture": "Nebulyte.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 15 · 2) -28"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Species Slayer",
+       "key": "Nebulyte3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Nebulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Chizoar Slayer",
+       "key": "Nebulyte6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Nebulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Oh Geez Lets Not Think About This One...",
+       "key": "Nebulyte9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Nebulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "VMAN ACHIEVED!",
+       "key": "Nebulyte12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Nebulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 5490
+  },
+  {
+   "build": "0.1.80",
+   "old": "0.1.79a",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Entering The Rift...",
+       "key": "Rift Ripper4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Rift Ripper"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1375
+  },
+  {
+   "build": "0.1.79",
+   "old": "0.1.78c",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Lava Larry",
+       "key": "Lava Larry",
+       "picture": "Lava Larry.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -7 · 2) -6"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "W5 Task Req Check",
+       "key": "Lava Larry2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lava Larry"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3120
+  },
+  {
+   "build": "0.1.76",
+   "old": "0.1.75b",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "The Witcher, but not Really",
+       "key": "Promotheus20",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1260
+  },
+  {
+   "build": "0.1.71",
+   "old": "0.1.70b",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Mayoral Movie Taste",
+       "key": "Shuvelle12",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Legislative Action",
+       "key": "Yondergreen12",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      },
+      {
+       "name": "Coin Shenanigans",
+       "key": "Bill Brr12",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2485
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Slargon",
+       "key": "Slargon",
+       "picture": "Slargon.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 16 · 2) 7"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Porkchop",
+       "key": "Pirate Porkchop",
+       "picture": "Pirate Porkchop.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -10 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Poigu",
+       "key": "Poigu",
+       "picture": "Poigu.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -10 · 2) -3"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Muhmuguh",
+       "key": "Muhmuguh",
+       "picture": "Muhmuguh.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 12 · 2) -45"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 2 · 2) 6 · 3) 10"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Shut up the Namecallers!",
+       "key": "Slargon3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Slargon"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Smack the meanies!",
+       "key": "Slargon6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Slargon"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Mess with the Misters!",
+       "key": "Slargon9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Slargon"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Assert Dominance over the Meek!",
+       "key": "Slargon12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Slargon"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Bring me the Booty",
+       "key": "Pirate Porkchop2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Pirate Porkchop"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Sailing for some Sparks",
+       "key": "Pirate Porkchop5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Pirate Porkchop"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Seeking Treasure Shrooms",
+       "key": "Pirate Porkchop8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Pirate Porkchop"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Ye finest treasure at once!",
+       "key": "Pirate Porkchop11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Pirate Porkchop"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Think twice speak once",
+       "key": "Poigu1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Poigu"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Speak from the heart not the mind",
+       "key": "Poigu4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Poigu"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Learn the Language of the Universe",
+       "key": "Poigu7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Poigu"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Wave after wave slowly Sailing",
+       "key": "Muhmuguh2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Muhmuguh"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Rising up and Growing as a Gamer",
+       "key": "Muhmuguh6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Muhmuguh"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Learn the Language of the Universe",
+       "key": "Muhmuguh10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Muhmuguh"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 17610
+  },
+  {
+   "build": "0.1.561a",
+   "old": "0.1.561",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Eliteus",
+       "key": "Eliteus",
+       "picture": "Eliteus.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -7 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "The Greenie Gucci Gang",
+       "key": "Eliteus2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Eliteus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Elite Class for the Elites in Class",
+       "key": "Eliteus4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Eliteus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3925
+  },
+  {
+   "build": "0.1.56",
+   "old": "0.1.55",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Stiltzcho, the Leaf Scout",
+       "key": "Scripticus33",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Seeking Foreign Aid",
+         "after": "Stiltzcho, the Leaf Scout"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1390
+  },
+  {
+   "build": "0.1.55",
+   "old": "0.1.54a",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Nebula Neddy",
+       "key": "Nebula Neddy",
+       "picture": "Nebula Neddy.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -7 · 2) -6"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Task Requirement Affirmative",
+       "key": "Nebula Neddy2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Nebula Neddy"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 3225
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Gobo",
+       "key": "Gobo",
+       "picture": "Gobo.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 65 · 2) -34"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 3 · 2) 6 · 3) 9 · 4) 12 · 5) 16"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Breeding in Outer Space",
+       "key": "Gobo3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gobo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Intense Pet Fighting",
+       "key": "Gobo6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gobo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Squirrel Tactics",
+       "key": "Gobo9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gobo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Spicy Cooking",
+       "key": "Gobo12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gobo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Lab Experimentation, Ft. You",
+       "key": "Gobo16",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gobo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Filling the Menu",
+       "key": "Oinkin2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Oinkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Diner Deliverer",
+       "key": "Oinkin5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Oinkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Recipe for Fattening Pastry",
+       "key": "Oinkin8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Oinkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Right side wrong side!",
+       "key": "Capital P2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Capital P"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "No room on the Dance Floor!",
+       "key": "Capital P5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Capital P"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Everybody move it move it!",
+       "key": "Capital P8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Capital P"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "A Honker Took mah Baby!",
+       "key": "Blobbo1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Blobbo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Glitter Critter",
+       "key": "Blobbo4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Blobbo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 12485
+  },
+  {
+   "build": "0.1.40c",
+   "old": "0.1.40b",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Restoring Power, once again, to a Portal",
+       "key": "Carpenter Cardinal1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Carpenter Cardinal"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1545
+  },
+  {
+   "build": "0.1.40b",
+   "old": "0.1.40",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Giftmas Time!",
+       "key": "Giftmas Blobulyte11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Giftmas Blobulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1405
+  },
+  {
+   "build": "0.1.40",
+   "old": "0.1.30d",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Hoggindaz",
+       "key": "Hoggindaz",
+       "picture": "Hoggindaz.gif",
+       "fields": [
+        {
+         "label": "Main story",
+         "inside": [
+          {
+           "label": "6",
+           "after": "{{Numdisplay|25}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|28}}"
+          },
+          {
+           "label": "8",
+           "after": "{{Numdisplay|31}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|36}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|39}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Shuvelle",
+       "key": "Shuvelle",
+       "picture": "Shuvelle.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 3 · 2) 6 · 3) 9 · 4) 12"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Yondergreen",
+       "key": "Yondergreen",
+       "picture": "Yondergreen.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 3 · 2) 6 · 3) 9 · 4) 12"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Bill Brr",
+       "key": "Bill Brr",
+       "picture": "Bill Brr.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 2 · 2) 5 · 3) 9 · 4) 12"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Bringing Bob's Boxes",
+       "key": "Bandit Bob14",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Opening Chests",
+       "key": "Lonely Hunter8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lonely Hunter"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Mana Plox",
+       "key": "Snouts16",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snouts"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Voter Recognition",
+       "key": "Hoggindaz25",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Voter Appeasement",
+       "key": "Hoggindaz28",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Voter Apathy",
+       "key": "Hoggindaz31",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Chizoar No More",
+       "key": "Hoggindaz36",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "The Fresh Prince of the Tundra",
+       "key": "Hoggindaz39",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Mayoral Luck",
+       "key": "Shuvelle3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Mayoral Skill",
+       "key": "Shuvelle6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Mayoral Sack Size",
+       "key": "Shuvelle9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Mayoral Movie Taste",
+       "key": "Shuvelle12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Diggy Hole!",
+       "key": "Shuvelle15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Diggy Diggy Hole!",
+       "key": "Shuvelle18",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Dig Diggily Diggy Dig Dig Hole!",
+       "key": "Shuvelle21",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Shuvelle"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Infrastructure Plan",
+       "key": "Yondergreen3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Economic Policy",
+       "key": "Yondergreen6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Stance on Big Tech",
+       "key": "Yondergreen9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Legislative Action",
+       "key": "Yondergreen12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "No Snapping Contract",
+       "key": "Yondergreen16",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Keep Away Contract",
+       "key": "Yondergreen19",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Ad Solidarity Contract",
+       "key": "Yondergreen22",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Yondergreen"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Fairly Odd Damage",
+       "key": "Bill Brr2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Laughin' Amphibian",
+       "key": "Bill Brr5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "The Spores are a Bore",
+       "key": "Bill Brr9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Coin Shenanigans",
+       "key": "Bill Brr12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Have a Candy",
+       "key": "Bill Brr15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Duckin' and Shatterin'",
+       "key": "Bill Brr18",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Hatin' on the Green One",
+       "key": "Bill Brr21",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bill Brr"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "Poking Some Eyes Out",
+       "key": "Bellows1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bellows"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Eyexperience",
+       "key": "Bellows4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bellows"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Veyebing",
+       "key": "Bellows7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bellows"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Optometric Hoarder",
+       "key": "Bellows10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bellows"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Melting the Snakes",
+       "key": "Crystalswine6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Crystalswine"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Sunrunning to Chizoar",
+       "key": "Crystalswine9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Crystalswine"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Global Warming",
+       "key": "Crystalswine12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Crystalswine"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Odd Jobs for Cold Hard Cash",
+       "key": "Worldo4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Worldo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Can't Guard if you're Dead!",
+       "key": "Worldo7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Worldo"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 36830
+  },
+  {
+   "build": "0.1.30c",
+   "old": "0.1.30b",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "The Spookyness",
+       "key": "Falloween Pumpkin3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Falloween Pumpkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "The Scaryness",
+       "key": "Falloween Pumpkin6",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Falloween Pumpkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "The Horroriness",
+       "key": "Falloween Pumpkin9",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Falloween Pumpkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "The Booeyness",
+       "key": "Falloween Pumpkin12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Falloween Pumpkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "The Afterparty",
+       "key": "Falloween Pumpkin15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Falloween Pumpkin"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 4830
+  },
+  {
+   "build": "0.1.30a",
+   "old": "0.1.30",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Perfect Progress Score",
+       "key": "Gangster Gus5",
+       "fields": [
+        {
+         "label": "Difficulty",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Sanke Revival Denial",
+       "key": "Gangster Gus10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gangster Gus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2235
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Gangster Gus",
+       "key": "Gangster Gus",
+       "picture": "Gangster Gus.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 50 · 2) -15"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Creating a Party!",
+       "key": "Toadstall4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toadstall"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Bigger Party Better Party!",
+       "key": "Toadstall7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toadstall"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Bother the Frogger!",
+       "key": "Toadstall10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Toadstall"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Plunderin Down Yonder",
+       "key": "Gangster Gus2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gangster Gus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Perfect Progress Score",
+       "key": "Gangster Gus5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Gangster Gus"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 6470
+  },
+  {
+   "build": "0.1.23",
+   "old": "0.1.22e",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Treasure Hunt 3",
+       "key": "Walupiggy7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Walupiggy"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Treasure Hunt 4",
+       "key": "Walupiggy10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Walupiggy"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2115
+  },
+  {
+   "build": "0.1.22e",
+   "old": "0.1.22d",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Treasure Hunt 1",
+       "key": "Walupiggy1",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Walupiggy"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Treasure Hunt 2",
+       "key": "Walupiggy4",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Walupiggy"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2110
+  },
+  {
+   "build": "0.1.22d",
+   "old": "0.1.22c",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Dress to Impress",
+       "key": "Goldric17",
+       "fields": [
+        {
+         "label": "Reclaimable",
+         "before": "False",
+         "after": "True"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1190
+  },
+  {
+   "build": "0.1.22c",
+   "old": "0.1.22b",
+   "tables": [
+    {
+     "name": "Name",
+     "changed": [
+      {
+       "name": "Blame it on the Glublins",
+       "key": "Tiki Chief11",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blame it on the Goblins",
+         "after": "Blame it on the Glublins"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 1400
+  },
+  {
+   "build": "0.1.22",
+   "old": "0.1.21a",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "changed": [
+      {
+       "name": "Cowbo Jones",
+       "key": "Cowbo Jones",
+       "picture": "Cowbo Jones.gif",
+       "fields": [
+        {
+         "label": "Main story 14",
+         "after": "{{Numdisplay|54}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Carpetiem",
+       "key": "Carpetiem",
+       "picture": "Carpetiem.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 5 · 2) 9 · 3) 13 · 4) 17"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      },
+      {
+       "name": "Coastiolyte",
+       "key": "Coastiolyte",
+       "picture": "Coastiolyte.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) 0 · 2) 0"
+        },
+        {
+         "label": "Main story",
+         "after": "1) -7 · 2) -5"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 1"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Helping 100 times over",
+       "key": "Carpetiem17",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Carpetiem"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Tomb Raid",
+       "key": "Cowbo Jones54",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Cowbo Jones"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "The New Sheriff",
+       "key": "Cowbo Jones59",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Cowbo Jones"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|9}}"
+        }
+       ]
+      },
+      {
+       "name": "The Desert Dungeon Prequest",
+       "key": "Bandit Bob19",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Bandit Bob"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "A Noob, served Medium Rare!",
+       "key": "Snake Jar16",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snake Jar"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Bobbin' Bobbers",
+       "key": "Whattso7",
+       "picture": "Bobbin' Bobbers.png",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Whattso"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "The Biggest Fish in the Sea...?",
+       "key": "Whattso10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Whattso"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Dont lay a finger on my Sheepies!!!",
+       "key": "Goldric24",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Goldric"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "The Mummy of Mystery",
+       "key": "Loominadi15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Loominadi"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "The Blue New World",
+       "key": "Djonnut13",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Djonnut"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Puzzles and Math, a Winning Combination!",
+       "key": "Wellington15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Wellington"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "A Normal Quest.",
+       "key": "Scubidew11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Scubidew"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Can you do the Can Can?",
+       "key": "Fishpaste978",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Fishpaste97"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Super Skillage",
+       "key": "Cactolyte5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Cactolyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Top Skillage",
+       "key": "Cactolyte8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Cactolyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Peanut De-Aging",
+       "key": "Cactolyte11",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Cactolyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Maestro! The Stro! Mman!",
+       "key": "Cactolyte15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Cactolyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Cooler than a Cooler!",
+       "key": "Coastiolyte2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Coastiolyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Vibe Check",
+       "key": "Coastiolyte5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Coastiolyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 20050
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Main Quest",
+     "new": [
+      {
+       "name": "Hoggindaz",
+       "key": "Hoggindaz",
+       "picture": "Hoggindaz.gif",
+       "fields": [
+        {
+         "label": "Marker",
+         "after": "1) -8 · 2) 15"
+        },
+        {
+         "label": "Main story",
+         "after": "1) 3 · 2) 7 · 3) 10 · 4) 15 · 5) 19"
+        },
+        {
+         "label": "Blue marker from",
+         "after": "1) 99999"
+        }
+       ]
+      }
+     ],
+     "table": "Main Quest",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "MainQuestRepo"
+    },
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Pelt for the Pelt God",
+       "key": "Lord of the Hunt3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Frogecoin to the MOON!",
+       "key": "Lord of the Hunt7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Yet another Cartoon Reference",
+       "key": "Lord of the Hunt10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Small Stingers, Big Owie",
+       "key": "Lord of the Hunt13",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "The Mouse n the Molerat",
+       "key": "Lord of the Hunt16",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Happy Tree Friend",
+       "key": "Lord of the Hunt19",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Noot Noot!",
+       "key": "Lord of the Hunt22",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Bunny you Should Say That!",
+       "key": "Lord of the Hunt25",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Rollin' Thunder!",
+       "key": "Lord of the Hunt28",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Untitled Quest",
+       "key": "Lord of the Hunt31",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "To Trap or not to Trap",
+       "key": "Lord of the Hunt35",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lord of the Hunt"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|7}}"
+        }
+       ]
+      },
+      {
+       "name": "Turn ON for what???",
+       "key": "Hoggindaz3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Trapping with the Lord",
+       "key": "Hoggindaz7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Constructing a Tower",
+       "key": "Hoggindaz10",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Monke Tower Time!",
+       "key": "Hoggindaz15",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Taking Samples",
+       "key": "Hoggindaz19",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Hoggindaz"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Leaf Him Alone!",
+       "key": "Lonely Hunter2",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lonely Hunter"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Skeleton? Skelegone!",
+       "key": "Lonely Hunter5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Lonely Hunter"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "A Salty Fall",
+       "key": "Snouts5",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snouts"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Gravity VS Salt",
+       "key": "Snouts8",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snouts"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Big Ol Chonker",
+       "key": "Snouts12",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Snouts"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 20020
+  },
+  {
+   "build": "0.1.14",
+   "old": "0.1.13",
+   "tables": [
+    {
+     "name": "Name",
+     "new": [
+      {
+       "name": "Egg Shaped Lootboxes!",
+       "key": "Egggulyte3",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Egggulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "I've Got a Golden Tickegg!",
+       "key": "Egggulyte7",
+       "fields": [
+        {
+         "label": "Npc",
+         "after": "Egggulyte"
+        },
+        {
+         "label": "Difficulty",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Quest Name",
+     "place": [
+      "NPCs",
+      "Quests"
+     ],
+     "repository": "QuestNameRepo"
+    }
+   ],
+   "size": 2195
   }
  ]
 }

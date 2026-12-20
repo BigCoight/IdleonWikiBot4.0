@@ -1,10 +1,49 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Account",
  "system": "Pets",
  "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Companion",
+     "changed": [
+      {
+       "name": "{{MonsterDisplay|Guppy}}",
+       "key": "w7c3",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Guppy got memory of goldfish... Guppy forgot what his bonus is, for now...",
+         "after": "Omega Balls now give 7x Arcade Bonus, and gives you {10 Omega Balls"
+        },
+        {
+         "label": "Second description",
+         "before": "Bonus still unknown... for now...",
+         "after": "Omega Balls now give 8x Arcade Bonus, and gives you {20 Omega Balls total"
+        },
+        {
+         "label": "Second bonus",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Companion",
+     "place": [
+      "Account",
+      "Pets"
+     ],
+     "repository": "CompanionRepo"
+    }
+   ],
+   "size": 3150
+  },
   {
    "build": "1.26",
    "old": "1.25",
@@ -13,7 +52,7 @@
      "name": "Companion",
      "new": [
       {
-       "name": "[[Pets|Ore Muncher]]",
+       "name": "{{MonsterDisplay|Ore Muncher}}",
        "key": "OM1",
        "fields": [
         {
@@ -51,6 +90,10 @@
         {
          "label": "Pool",
          "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Released",
+         "after": "True"
         }
        ]
       }
@@ -63,7 +106,7 @@
      "repository": "CompanionRepo"
     }
    ],
-   "size": 3605
+   "size": 3855
   },
   {
    "build": "1.25",

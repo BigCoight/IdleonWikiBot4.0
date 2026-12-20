@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Items",
  "system": "Vendors",
@@ -103,6 +103,1401 @@
     }
    ],
    "size": 5255
+  },
+  {
+   "build": "0.2.34b",
+   "old": "0.2.34a",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Magma Rivertown",
+       "key": "200",
+       "fields": [
+        {
+         "label": "Stock 8",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Spirit Village",
+       "key": "250",
+       "fields": [
+        {
+         "label": "Stock 10",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 2115
+  },
+  {
+   "build": "0.2.1a",
+   "old": "0.2.1",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock 21",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 1325
+  },
+  {
+   "build": "0.2.07",
+   "old": "0.2.06",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Blunder Hills",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Stock 23",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 1320
+  },
+  {
+   "build": "0.2.04",
+   "old": "0.2.03",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Outer World Town",
+       "key": "150",
+       "fields": [
+        {
+         "label": "Stock 17",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Magma Rivertown",
+       "key": "200",
+       "fields": [
+        {
+         "label": "Stock 8",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 2125
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock 18",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Outer World Town",
+       "key": "150",
+       "fields": [
+        {
+         "label": "Stock 16",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Spirit Village",
+       "key": "250",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7500000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7500000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|200000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|12}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|21}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 5810
+  },
+  {
+   "build": "0.1.74",
+   "old": "0.1.73",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock 23",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 1350
+  },
+  {
+   "build": "0.1.72",
+   "old": "0.1.71a",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Blunder Hills",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|3}}",
+           "after": "{{Numdisplay|12}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|6}}",
+           "after": "{{Numdisplay|24}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|16}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|50}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|3}}",
+           "after": "{{Numdisplay|12}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|6}}",
+           "after": "{{Numdisplay|24}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|16}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|12}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|10}}",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|7}}",
+           "after": "{{Numdisplay|21}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Outer World Town",
+       "key": "150",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|12}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|10}}",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|7}}",
+           "after": "{{Numdisplay|21}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Magma Rivertown",
+       "key": "200",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|12}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|10}}",
+           "after": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|7}}",
+           "after": "{{Numdisplay|21}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 9370
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Vendor",
+     "new": [
+      {
+       "name": "Magma Rivertown",
+       "key": "200",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7500000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7500000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|200000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 2880
+  },
+  {
+   "build": "0.1.51",
+   "old": "0.1.50c",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock 22",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 1350
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Encroaching Forest Villas",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Stock 13",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|30}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock 18",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|40}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|99}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|99}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|60}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Outer World Town",
+       "key": "150",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|5000000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|5000000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|300000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|300000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|300000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|300000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Frostbite Towndra",
+       "key": "old 100",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|99}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|99}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|7}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|20}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 19160
+  },
+  {
+   "build": "0.1.40",
+   "old": "0.1.30d",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock 21",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 1350
+  },
+  {
+   "build": "0.1.22e",
+   "old": "0.1.22d",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|3}}",
+           "after": "{{Numdisplay|6}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|6}}",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|20000}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|2}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 3895
+  },
+  {
+   "build": "0.1.22d",
+   "old": "0.1.22c",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|3}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|6}}",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|4}}",
+           "after": "{{Numdisplay|6}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|20000}}",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|2}}",
+           "after": "{{Numdisplay|15}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 4155
+  },
+  {
+   "build": "0.1.22c",
+   "old": "0.1.22b",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Blunder Hills",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|500}}",
+           "after": "{{Numdisplay|750}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|500}}",
+           "after": "{{Numdisplay|750}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|500}}",
+           "after": "{{Numdisplay|750}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock 18",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|2}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock 20",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|2}}",
+           "after": "{{Numdisplay|3}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 3975
+  },
+  {
+   "build": "0.1.22b",
+   "old": "0.1.22",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Encroaching Forest Villas",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Stock 13",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|15}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 1390
+  },
+  {
+   "build": "0.1.22",
+   "old": "0.1.21a",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Encroaching Forest Villas",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Stock 10",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|2}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Faraway Piers",
+       "key": "55",
+       "fields": [
+        {
+         "label": "Stock 12",
+         "inside": [
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}",
+           "first": true
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 2230
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "Frostbite Towndra",
+       "key": "100",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|25000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|99}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|99}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|4}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|7}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20000}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|20}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|2}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 9405
+  },
+  {
+   "build": "0.1.14",
+   "old": "0.1.13",
+   "tables": [
+    {
+     "name": "Vendor",
+     "changed": [
+      {
+       "name": "YumYum Grotto",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Stock",
+         "inside": [
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|15}}",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Quantity",
+           "before": "{{Numdisplay|1}}",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "Quantity",
+           "after": "{{Numdisplay|1}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Vendor",
+     "place": [
+      "Items",
+      "Vendors"
+     ],
+     "repository": "VendorRepo"
+    }
+   ],
+   "size": 2065
   }
  ]
 }

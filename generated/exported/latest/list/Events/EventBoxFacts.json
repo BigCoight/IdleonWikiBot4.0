@@ -20026,7 +20026,7 @@
   },
   {
     "index": 0,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20308,7 +20308,7 @@
   },
   {
     "index": 7,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20321,9 +20321,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.35353535353535354,
+    "chance": 0.010101010101010102,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 20, "stop": 55}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 20, "stop": 21}
     ],
     "picks": [],
     "states": [
@@ -20348,10 +20348,10 @@
   },
   {
     "index": 8,
-    "item": "GfoodcouponS",
-    "family": null,
-    "familyLow": null,
-    "familyHigh": null,
+    "item": null,
+    "family": "FoodEvent",
+    "familyLow": 1,
+    "familyHigh": 4,
     "familyExcept": [],
     "itemComputed": null,
     "monster": null,
@@ -20359,11 +20359,11 @@
     "spawnCount": null,
     "quantity": null,
     "quantityLow": 5,
-    "quantityHigh": 50,
+    "quantityHigh": 20,
     "quantityComputed": null,
-    "chance": 0.35353535353535354,
+    "chance": 0.010101010101010102,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 20, "stop": 55}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 20, "stop": 21}
     ],
     "picks": [],
     "states": [
@@ -20386,10 +20386,10 @@
   },
   {
     "index": 9,
-    "item": "GfoodcouponS",
-    "family": null,
-    "familyLow": null,
-    "familyHigh": null,
+    "item": null,
+    "family": "FoodEvent",
+    "familyLow": 1,
+    "familyHigh": 4,
     "familyExcept": [],
     "itemComputed": null,
     "monster": null,
@@ -20397,11 +20397,11 @@
     "spawnCount": null,
     "quantity": null,
     "quantityLow": 5,
-    "quantityHigh": 50,
+    "quantityHigh": 20,
     "quantityComputed": null,
-    "chance": 0.35353535353535354,
+    "chance": 0.010101010101010102,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 20, "stop": 55}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 20, "stop": 21}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -20420,7 +20420,7 @@
   },
   {
     "index": 10,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20433,9 +20433,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.010101010101010102,
+    "chance": 0.3434343434343434,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 55, "stop": 56}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 21, "stop": 55}
     ],
     "picks": [],
     "states": [
@@ -20460,7 +20460,7 @@
   },
   {
     "index": 11,
-    "item": "Timecandy1",
+    "item": "GfoodcouponS",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20469,13 +20469,13 @@
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 1,
-    "quantityLow": null,
-    "quantityHigh": null,
+    "quantity": null,
+    "quantityLow": 5,
+    "quantityHigh": 50,
     "quantityComputed": null,
-    "chance": 0.010101010101010102,
+    "chance": 0.3434343434343434,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 55, "stop": 56}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 21, "stop": 55}
     ],
     "picks": [],
     "states": [
@@ -20498,7 +20498,7 @@
   },
   {
     "index": 12,
-    "item": "Timecandy1",
+    "item": "GfoodcouponS",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20507,13 +20507,13 @@
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 1,
-    "quantityLow": null,
-    "quantityHigh": null,
+    "quantity": null,
+    "quantityLow": 5,
+    "quantityHigh": 50,
     "quantityComputed": null,
-    "chance": 0.010101010101010102,
+    "chance": 0.3434343434343434,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 55, "stop": 56}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 21, "stop": 55}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -20532,7 +20532,7 @@
   },
   {
     "index": 13,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20545,9 +20545,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.006060606060606075,
+    "chance": 0.010101010101010102,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56, "stop": 56.6}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 55, "stop": 56}
     ],
     "picks": [],
     "states": [
@@ -20572,7 +20572,7 @@
   },
   {
     "index": 14,
-    "item": "Timecandy2",
+    "item": "Timecandy1",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20585,9 +20585,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.006060606060606075,
+    "chance": 0.010101010101010102,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56, "stop": 56.6}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 55, "stop": 56}
     ],
     "picks": [],
     "states": [
@@ -20610,7 +20610,7 @@
   },
   {
     "index": 15,
-    "item": "Timecandy2",
+    "item": "Timecandy1",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20623,9 +20623,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.006060606060606075,
+    "chance": 0.010101010101010102,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56, "stop": 56.6}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 55, "stop": 56}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -20644,7 +20644,7 @@
   },
   {
     "index": 16,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20657,9 +20657,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0020202020202019773,
+    "chance": 0.006060606060606075,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.6, "stop": 56.8}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56, "stop": 56.6}
     ],
     "picks": [],
     "states": [
@@ -20684,7 +20684,7 @@
   },
   {
     "index": 17,
-    "item": "Timecandy3",
+    "item": "Timecandy2",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20697,9 +20697,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0020202020202019773,
+    "chance": 0.006060606060606075,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.6, "stop": 56.8}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56, "stop": 56.6}
     ],
     "picks": [],
     "states": [
@@ -20722,7 +20722,7 @@
   },
   {
     "index": 18,
-    "item": "Timecandy3",
+    "item": "Timecandy2",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20735,9 +20735,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0020202020202019773,
+    "chance": 0.006060606060606075,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.6, "stop": 56.8}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56, "stop": 56.6}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -20756,7 +20756,7 @@
   },
   {
     "index": 19,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20769,9 +20769,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0020202020202019773,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.8, "stop": 56.9}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.6, "stop": 56.8}
     ],
     "picks": [],
     "states": [
@@ -20796,7 +20796,7 @@
   },
   {
     "index": 20,
-    "item": "Timecandy4",
+    "item": "Timecandy3",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20809,9 +20809,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0020202020202019773,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.8, "stop": 56.9}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.6, "stop": 56.8}
     ],
     "picks": [],
     "states": [
@@ -20834,7 +20834,7 @@
   },
   {
     "index": 21,
-    "item": "Timecandy4",
+    "item": "Timecandy3",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20847,9 +20847,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0020202020202019773,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.8, "stop": 56.9}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.6, "stop": 56.8}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -20868,7 +20868,7 @@
   },
   {
     "index": 22,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20883,7 +20883,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.9, "stop": 57}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.8, "stop": 56.9}
     ],
     "picks": [],
     "states": [
@@ -20908,7 +20908,7 @@
   },
   {
     "index": 23,
-    "item": "Timecandy5",
+    "item": "Timecandy4",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20923,7 +20923,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.9, "stop": 57}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.8, "stop": 56.9}
     ],
     "picks": [],
     "states": [
@@ -20946,7 +20946,7 @@
   },
   {
     "index": 24,
-    "item": "Timecandy5",
+    "item": "Timecandy4",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20961,7 +20961,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.9, "stop": 57}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.8, "stop": 56.9}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -20980,7 +20980,7 @@
   },
   {
     "index": 25,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -20993,9 +20993,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.030303030303030304,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 57, "stop": 60}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.9, "stop": 57}
     ],
     "picks": [],
     "states": [
@@ -21020,7 +21020,7 @@
   },
   {
     "index": 26,
-    "item": "ExpBalloon3",
+    "item": "Timecandy5",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21033,9 +21033,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.030303030303030304,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 57, "stop": 60}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.9, "stop": 57}
     ],
     "picks": [],
     "states": [
@@ -21058,7 +21058,7 @@
   },
   {
     "index": 27,
-    "item": "ExpBalloon3",
+    "item": "Timecandy5",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21071,9 +21071,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.030303030303030304,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 57, "stop": 60}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 56.9, "stop": 57}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21092,7 +21092,7 @@
   },
   {
     "index": 28,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21105,9 +21105,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.030303030303030304,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60, "stop": 60.1}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 57, "stop": 60}
     ],
     "picks": [],
     "states": [
@@ -21132,7 +21132,7 @@
   },
   {
     "index": 29,
-    "item": "EquipmentNametag11",
+    "item": "ExpBalloon3",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21145,9 +21145,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.030303030303030304,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60, "stop": 60.1}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 57, "stop": 60}
     ],
     "picks": [],
     "states": [
@@ -21170,7 +21170,7 @@
   },
   {
     "index": 30,
-    "item": "EquipmentNametag11",
+    "item": "ExpBalloon3",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21183,9 +21183,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.030303030303030304,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60, "stop": 60.1}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 57, "stop": 60}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21204,7 +21204,7 @@
   },
   {
     "index": 31,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21217,9 +21217,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0005050505050504763,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.1, "stop": 60.2}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60, "stop": 60.05}
     ],
     "picks": [],
     "states": [
@@ -21244,7 +21244,7 @@
   },
   {
     "index": 32,
-    "item": "EquipmentNametag14",
+    "item": "EquipmentNametag11",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21257,9 +21257,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0005050505050504763,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.1, "stop": 60.2}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60, "stop": 60.05}
     ],
     "picks": [],
     "states": [
@@ -21282,7 +21282,7 @@
   },
   {
     "index": 33,
-    "item": "EquipmentNametag14",
+    "item": "EquipmentNametag11",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21295,9 +21295,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0005050505050504763,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.1, "stop": 60.2}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60, "stop": 60.05}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21316,7 +21316,7 @@
   },
   {
     "index": 34,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21329,9 +21329,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101009526,
+    "chance": 0.0005050505050505481,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.2, "stop": 60.3}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.05, "stop": 60.1}
     ],
     "picks": [],
     "states": [
@@ -21356,7 +21356,7 @@
   },
   {
     "index": 35,
-    "item": "EquipmentHats125",
+    "item": "EquipmentNametag14",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21369,9 +21369,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101009526,
+    "chance": 0.0005050505050505481,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.2, "stop": 60.3}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.05, "stop": 60.1}
     ],
     "picks": [],
     "states": [
@@ -21394,7 +21394,7 @@
   },
   {
     "index": 36,
-    "item": "EquipmentHats125",
+    "item": "EquipmentNametag14",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21407,9 +21407,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101009526,
+    "chance": 0.0005050505050505481,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.2, "stop": 60.3}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.05, "stop": 60.1}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21428,7 +21428,7 @@
   },
   {
     "index": 37,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21443,7 +21443,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.3, "stop": 60.4}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.1, "stop": 60.2}
     ],
     "picks": [],
     "states": [
@@ -21468,7 +21468,7 @@
   },
   {
     "index": 38,
-    "item": "EquipmentHats126",
+    "item": "EquipmentHats124",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21483,7 +21483,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.3, "stop": 60.4}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.1, "stop": 60.2}
     ],
     "picks": [],
     "states": [
@@ -21506,7 +21506,7 @@
   },
   {
     "index": 39,
-    "item": "EquipmentHats126",
+    "item": "EquipmentHats124",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21521,7 +21521,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.3, "stop": 60.4}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.1, "stop": 60.2}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21540,7 +21540,7 @@
   },
   {
     "index": 40,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21553,9 +21553,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0010101010101009526,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.4, "stop": 60.5}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.2, "stop": 60.3}
     ],
     "picks": [],
     "states": [
@@ -21580,7 +21580,7 @@
   },
   {
     "index": 41,
-    "item": "EquipmentHats42",
+    "item": "EquipmentHats125",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21593,9 +21593,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0010101010101009526,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.4, "stop": 60.5}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.2, "stop": 60.3}
     ],
     "picks": [],
     "states": [
@@ -21618,7 +21618,7 @@
   },
   {
     "index": 42,
-    "item": "EquipmentHats42",
+    "item": "EquipmentHats125",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21631,9 +21631,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101010244,
+    "chance": 0.0010101010101009526,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.4, "stop": 60.5}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.2, "stop": 60.3}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21652,7 +21652,7 @@
   },
   {
     "index": 43,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21667,7 +21667,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.5, "stop": 60.6}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.3, "stop": 60.4}
     ],
     "picks": [],
     "states": [
@@ -21692,7 +21692,7 @@
   },
   {
     "index": 44,
-    "item": "EquipmentHats88",
+    "item": "EquipmentHats126",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21707,7 +21707,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.5, "stop": 60.6}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.3, "stop": 60.4}
     ],
     "picks": [],
     "states": [
@@ -21730,7 +21730,7 @@
   },
   {
     "index": 45,
-    "item": "EquipmentHats88",
+    "item": "EquipmentHats126",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21745,7 +21745,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.5, "stop": 60.6}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.3, "stop": 60.4}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21764,7 +21764,7 @@
   },
   {
     "index": 46,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21779,7 +21779,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.6, "stop": 60.7}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.4, "stop": 60.5}
     ],
     "picks": [],
     "states": [
@@ -21804,7 +21804,7 @@
   },
   {
     "index": 47,
-    "item": "EquipmentHats85",
+    "item": "EquipmentHats129",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21819,7 +21819,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.6, "stop": 60.7}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.4, "stop": 60.5}
     ],
     "picks": [],
     "states": [
@@ -21842,7 +21842,7 @@
   },
   {
     "index": 48,
-    "item": "EquipmentHats85",
+    "item": "EquipmentHats129",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21857,7 +21857,7 @@
     "quantityComputed": null,
     "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.6, "stop": 60.7}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.4, "stop": 60.5}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21876,7 +21876,7 @@
   },
   {
     "index": 49,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -21889,9 +21889,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101009526,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.7, "stop": 60.8}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.5, "stop": 60.6}
     ],
     "picks": [],
     "states": [
@@ -21929,9 +21929,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101009526,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.7, "stop": 60.8}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.5, "stop": 60.6}
     ],
     "picks": [],
     "states": [
@@ -21967,9 +21967,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.0010101010101009526,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.7, "stop": 60.8}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.5, "stop": 60.6}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -21988,7 +21988,7 @@
   },
   {
     "index": 52,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22001,9 +22001,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.042424242424242455,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.8, "stop": 65}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.6, "stop": 60.7}
     ],
     "picks": [],
     "states": [
@@ -22028,7 +22028,7 @@
   },
   {
     "index": 53,
-    "item": "Gfoodcoupon",
+    "item": "EquipmentHats153",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22037,13 +22037,13 @@
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 2,
+    "quantity": 1,
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.042424242424242455,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.8, "stop": 65}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.6, "stop": 60.7}
     ],
     "picks": [],
     "states": [
@@ -22066,7 +22066,7 @@
   },
   {
     "index": 54,
-    "item": "Gfoodcoupon",
+    "item": "EquipmentHats153",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22075,13 +22075,13 @@
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 2,
+    "quantity": 1,
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.042424242424242455,
+    "chance": 0.0010101010101010244,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.8, "stop": 65}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.6, "stop": 60.7}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -22100,7 +22100,7 @@
   },
   {
     "index": 55,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22113,9 +22113,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.050505050505050504,
+    "chance": 0.04343434343434341,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 65, "stop": 70}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.7, "stop": 65}
     ],
     "picks": [],
     "states": [
@@ -22149,13 +22149,13 @@
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 5,
+    "quantity": 2,
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.050505050505050504,
+    "chance": 0.04343434343434341,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 65, "stop": 70}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.7, "stop": 65}
     ],
     "picks": [],
     "states": [
@@ -22187,13 +22187,13 @@
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 5,
+    "quantity": 2,
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.050505050505050504,
+    "chance": 0.04343434343434341,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 65, "stop": 70}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 60.7, "stop": 65}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -22212,7 +22212,7 @@
   },
   {
     "index": 58,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22227,7 +22227,7 @@
     "quantityComputed": null,
     "chance": 0.10101010101010101,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 70, "stop": 80}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 65, "stop": 75}
     ],
     "picks": [],
     "states": [
@@ -22252,22 +22252,22 @@
   },
   {
     "index": 59,
-    "item": null,
-    "family": "CardsY",
-    "familyLow": 0,
-    "familyHigh": 2,
+    "item": "Gfoodcoupon",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
     "familyExcept": [],
     "itemComputed": null,
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 1,
+    "quantity": 5,
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
     "chance": 0.10101010101010101,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 70, "stop": 80}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 65, "stop": 75}
     ],
     "picks": [],
     "states": [
@@ -22290,22 +22290,22 @@
   },
   {
     "index": 60,
-    "item": null,
-    "family": "CardsY",
-    "familyLow": 0,
-    "familyHigh": 2,
+    "item": "Gfoodcoupon",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
     "familyExcept": [],
     "itemComputed": null,
     "monster": null,
     "spawns": false,
     "spawnCount": null,
-    "quantity": 1,
+    "quantity": 5,
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
     "chance": 0.10101010101010101,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 70, "stop": 80}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 65, "stop": 75}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -22324,7 +22324,7 @@
   },
   {
     "index": 61,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22337,9 +22337,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.09090909090909091,
+    "chance": 0.050505050505050504,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 80, "stop": 89}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 75, "stop": 80}
     ],
     "picks": [],
     "states": [
@@ -22364,10 +22364,10 @@
   },
   {
     "index": 62,
-    "item": "CardsY21",
-    "family": null,
-    "familyLow": null,
-    "familyHigh": null,
+    "item": null,
+    "family": "CardsY",
+    "familyLow": 1,
+    "familyHigh": 2,
     "familyExcept": [],
     "itemComputed": null,
     "monster": null,
@@ -22377,9 +22377,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.09090909090909091,
+    "chance": 0.050505050505050504,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 80, "stop": 89}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 75, "stop": 80}
     ],
     "picks": [],
     "states": [
@@ -22402,10 +22402,10 @@
   },
   {
     "index": 63,
-    "item": "CardsY21",
-    "family": null,
-    "familyLow": null,
-    "familyHigh": null,
+    "item": null,
+    "family": "CardsY",
+    "familyLow": 1,
+    "familyHigh": 2,
     "familyExcept": [],
     "itemComputed": null,
     "monster": null,
@@ -22415,9 +22415,9 @@
     "quantityLow": null,
     "quantityHigh": null,
     "quantityComputed": null,
-    "chance": 0.09090909090909091,
+    "chance": 0.050505050505050504,
     "ranges": [
-      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 80, "stop": 89}
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 75, "stop": 80}
     ],
     "picks": [],
     "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
@@ -22436,7 +22436,231 @@
   },
   {
     "index": 64,
-    "item": "EquipmentNametag15",
+    "item": "EquipmentNametag31",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
+    "familyExcept": [],
+    "itemComputed": null,
+    "monster": null,
+    "spawns": false,
+    "spawnCount": null,
+    "quantity": 1,
+    "quantityLow": null,
+    "quantityHigh": null,
+    "quantityComputed": null,
+    "chance": 0.030303030303030304,
+    "ranges": [
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 80, "stop": 83}
+    ],
+    "picks": [],
+    "states": [
+      "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+      "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+    ],
+    "grants": [],
+    "accountTests": [
+      {"slot": 25, "comparison": ">=", "value": 500},
+      {"slot": 25, "comparison": "<", "value": 800}
+    ],
+    "cardTests": [],
+    "accountSettings": [
+      {"slot": 25, "value": 1001}
+    ],
+    "box": "Quest113",
+    "trigger": "OpenGiftmasPresent25",
+    "opensWith": "_customEvent_OpenEventBox3",
+    "counter": {"slot": 25, "beforeRoll": true},
+    "rare": null,
+    "spawned": {}
+  },
+  {
+    "index": 65,
+    "item": "CardsY21",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
+    "familyExcept": [],
+    "itemComputed": null,
+    "monster": null,
+    "spawns": false,
+    "spawnCount": null,
+    "quantity": 1,
+    "quantityLow": null,
+    "quantityHigh": null,
+    "quantityComputed": null,
+    "chance": 0.030303030303030304,
+    "ranges": [
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 80, "stop": 83}
+    ],
+    "picks": [],
+    "states": [
+      "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+      "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+    ],
+    "grants": [],
+    "accountTests": [
+      {"slot": 25, "comparison": ">=", "value": 500},
+      {"slot": 25, "comparison": ">=", "value": 800}
+    ],
+    "cardTests": [],
+    "accountSettings": [],
+    "box": "Quest113",
+    "trigger": "OpenGiftmasPresent25",
+    "opensWith": "_customEvent_OpenEventBox3",
+    "counter": {"slot": 25, "beforeRoll": true},
+    "rare": null,
+    "spawned": {}
+  },
+  {
+    "index": 66,
+    "item": "CardsY21",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
+    "familyExcept": [],
+    "itemComputed": null,
+    "monster": null,
+    "spawns": false,
+    "spawnCount": null,
+    "quantity": 1,
+    "quantityLow": null,
+    "quantityHigh": null,
+    "quantityComputed": null,
+    "chance": 0.030303030303030304,
+    "ranges": [
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 80, "stop": 83}
+    ],
+    "picks": [],
+    "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
+    "grants": [],
+    "accountTests": [
+      {"slot": 25, "comparison": "<", "value": 500}
+    ],
+    "cardTests": [],
+    "accountSettings": [],
+    "box": "Quest113",
+    "trigger": "OpenGiftmasPresent25",
+    "opensWith": "_customEvent_OpenEventBox3",
+    "counter": {"slot": 25, "beforeRoll": true},
+    "rare": null,
+    "spawned": {}
+  },
+  {
+    "index": 67,
+    "item": "EquipmentNametag31",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
+    "familyExcept": [],
+    "itemComputed": null,
+    "monster": null,
+    "spawns": false,
+    "spawnCount": null,
+    "quantity": 1,
+    "quantityLow": null,
+    "quantityHigh": null,
+    "quantityComputed": null,
+    "chance": 0.06060606060606061,
+    "ranges": [
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 83, "stop": 89}
+    ],
+    "picks": [],
+    "states": [
+      "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+      "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+    ],
+    "grants": [],
+    "accountTests": [
+      {"slot": 25, "comparison": ">=", "value": 500},
+      {"slot": 25, "comparison": "<", "value": 800}
+    ],
+    "cardTests": [],
+    "accountSettings": [
+      {"slot": 25, "value": 1001}
+    ],
+    "box": "Quest113",
+    "trigger": "OpenGiftmasPresent25",
+    "opensWith": "_customEvent_OpenEventBox3",
+    "counter": {"slot": 25, "beforeRoll": true},
+    "rare": null,
+    "spawned": {}
+  },
+  {
+    "index": 68,
+    "item": "CardsY26",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
+    "familyExcept": [],
+    "itemComputed": null,
+    "monster": null,
+    "spawns": false,
+    "spawnCount": null,
+    "quantity": 1,
+    "quantityLow": null,
+    "quantityHigh": null,
+    "quantityComputed": null,
+    "chance": 0.06060606060606061,
+    "ranges": [
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 83, "stop": 89}
+    ],
+    "picks": [],
+    "states": [
+      "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+      "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+    ],
+    "grants": [],
+    "accountTests": [
+      {"slot": 25, "comparison": ">=", "value": 500},
+      {"slot": 25, "comparison": ">=", "value": 800}
+    ],
+    "cardTests": [],
+    "accountSettings": [],
+    "box": "Quest113",
+    "trigger": "OpenGiftmasPresent25",
+    "opensWith": "_customEvent_OpenEventBox3",
+    "counter": {"slot": 25, "beforeRoll": true},
+    "rare": null,
+    "spawned": {}
+  },
+  {
+    "index": 69,
+    "item": "CardsY26",
+    "family": null,
+    "familyLow": null,
+    "familyHigh": null,
+    "familyExcept": [],
+    "itemComputed": null,
+    "monster": null,
+    "spawns": false,
+    "spawnCount": null,
+    "quantity": 1,
+    "quantityLow": null,
+    "quantityHigh": null,
+    "quantityComputed": null,
+    "chance": 0.06060606060606061,
+    "ranges": [
+      {"drawLow": 1, "drawHigh": 100, "whole": false, "start": 83, "stop": 89}
+    ],
+    "picks": [],
+    "states": ["!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"],
+    "grants": [],
+    "accountTests": [
+      {"slot": 25, "comparison": "<", "value": 500}
+    ],
+    "cardTests": [],
+    "accountSettings": [],
+    "box": "Quest113",
+    "trigger": "OpenGiftmasPresent25",
+    "opensWith": "_customEvent_OpenEventBox3",
+    "counter": {"slot": 25, "beforeRoll": true},
+    "rare": null,
+    "spawned": {}
+  },
+  {
+    "index": 70,
+    "item": "EquipmentNametag31",
     "family": null,
     "familyLow": null,
     "familyHigh": null,
@@ -22475,7 +22699,7 @@
     "spawned": {}
   },
   {
-    "index": 65,
+    "index": 71,
     "item": "Gfoodcoupon",
     "family": null,
     "familyLow": null,
@@ -22513,7 +22737,7 @@
     "spawned": {}
   },
   {
-    "index": 66,
+    "index": 72,
     "item": "Gfoodcoupon",
     "family": null,
     "familyLow": null,

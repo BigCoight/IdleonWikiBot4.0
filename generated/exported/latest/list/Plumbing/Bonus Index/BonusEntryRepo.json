@@ -1267,6 +1267,25 @@
     "vial": null
   },
   {
+    "name": "Prehistoric Battlehair",
+    "text": "25% All Afk Gain",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats123",
+    "slot": null,
+    "grantText": "25% All Afk Gain",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Prehistoric Parka",
     "text": "20% All Afk Gain",
     "curve": null,
@@ -25772,6 +25791,25 @@
     "vial": null
   },
   {
+    "name": "Wreath Nametag",
+    "text": "100% Total Damage",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentNametag46",
+    "slot": null,
+    "grantText": "100% Total Damage",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Tome Expert Nametag",
     "text": "10% Total Damage",
     "curve": null,
@@ -25806,6 +25844,25 @@
     "key": "EquipmentNametagReplica31",
     "slot": null,
     "grantText": "50% Total Damage",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Wreath Nametag",
+    "text": "100% Total Damage",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentNametagReplica46",
+    "slot": null,
+    "grantText": "100% Total Damage",
     "worn": false,
     "vial": null
   },
@@ -33721,7 +33778,7 @@
     "vial": null
   },
   {
-    "name": "Eclectic Ordeal I",
+    "name": "Knuckle Sabres I",
     "text": "",
     "curve": null,
     "secondCurve": null,
@@ -33740,7 +33797,7 @@
     "vial": null
   },
   {
-    "name": "Eclectic Ordeal II",
+    "name": "Knuckle Sabres II",
     "text": "",
     "curve": null,
     "secondCurve": null,
@@ -33759,7 +33816,7 @@
     "vial": null
   },
   {
-    "name": "Eclectic Ordeal III",
+    "name": "Knuckle Sabres III",
     "text": "",
     "curve": null,
     "secondCurve": null,
@@ -33778,7 +33835,7 @@
     "vial": null
   },
   {
-    "name": "Eclectic Ordeal IV",
+    "name": "Knuckle Sabres IV",
     "text": "",
     "curve": null,
     "secondCurve": null,
@@ -33797,7 +33854,7 @@
     "vial": null
   },
   {
-    "name": "Eclectic Ordeal V",
+    "name": "Knuckle Sabres V",
     "text": "",
     "curve": null,
     "secondCurve": null,
@@ -36978,6 +37035,38 @@
     "vial": null
   },
   {
+    "name": "Gud EXP Stamp",
+    "text": "+{% Class EXP Multi",
+    "curve": {
+      "curve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 4,
+        "x2": 200,
+        "round": "",
+        "formula": ""
+      },
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "StampA44",
+    "slot": null,
+    "grantText": "+{% Class EXP Multi",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": null,
     "text": "1.05x Class EXP multi",
     "curve": null,
@@ -37107,6 +37196,29 @@
     "amount": null,
     "repository": "CardRepo",
     "key": "Y16",
+    "slot": null,
+    "grantText": "+{% Class EXP (Passive)",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Giftmas Snowman Friend Card",
+    "text": "+{% Class EXP (Passive)",
+    "curve": {
+      "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "tier",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "CardRepo",
+    "key": "Y26",
     "slot": null,
     "grantText": "+{% Class EXP (Passive)",
     "worn": false,
@@ -37267,38 +37379,6 @@
     "vial": null
   },
   {
-    "name": "Gud EXP Stamp",
-    "text": "+{% Class EXP Multi",
-    "curve": {
-      "curve": {
-        "kind": "decay",
-        "per": 0,
-        "base": 0,
-        "every": 0,
-        "x1": 4,
-        "x2": 200,
-        "round": "",
-        "formula": ""
-      },
-      "counter": "level",
-      "offset": 0
-    },
-    "secondCurve": null,
-    "brace": "",
-    "tiers": [],
-    "fixed": null,
-    "fixedRaw": false,
-    "marks": {},
-    "dollarCurve": null,
-    "amount": null,
-    "repository": "ItemRepo",
-    "key": "StampA44",
-    "slot": null,
-    "grantText": "+{% Class EXP Multi",
-    "worn": false,
-    "vial": null
-  },
-  {
     "name": "Baby Boa",
     "text": "+10% Class EXP",
     "curve": null,
@@ -37338,7 +37418,7 @@
   },
   {
     "name": "Prehistoric Battlehair",
-    "text": "50% Class Exp Multi",
+    "text": "30% Class Exp Multi",
     "curve": null,
     "secondCurve": null,
     "brace": "",
@@ -37350,6 +37430,25 @@
     "amount": null,
     "repository": "ItemRepo",
     "key": "EquipmentHats123",
+    "slot": null,
+    "grantText": "30% Class Exp Multi",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Brimstone Fullhelm",
+    "text": "50% Class Exp Multi",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats151",
     "slot": null,
     "grantText": "50% Class Exp Multi",
     "worn": false,
@@ -38116,6 +38215,25 @@
     "vial": null
   },
   {
+    "name": "Comfy Fur Hat",
+    "text": "1% Class Exp Multi",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats153",
+    "slot": null,
+    "grantText": "1% Class Exp Multi",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Farmer Brimest",
     "text": "+{% Class Exp Multi",
     "curve": null,
@@ -38377,6 +38495,25 @@
     "repository": "HatRackHatRepo",
     "key": "EquipmentHats147",
     "slot": 1,
+    "grantText": "%_CLASS_EXP_MULTI",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Comfy Fur Hat",
+    "text": "+{% Class Exp Multi",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": 1,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "HatRackHatRepo",
+    "key": "EquipmentHats153",
+    "slot": 0,
     "grantText": "%_CLASS_EXP_MULTI",
     "worn": false,
     "vial": null
@@ -41365,6 +41502,29 @@
     "vial": null
   },
   {
+    "name": "RANK BOOST",
+    "text": "Plots earn +{% more Rank XP when a crop is collected",
+    "curve": {
+      "curve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "RANK BOOST",
+    "slot": null,
+    "grantText": "Plots earn +{% more Rank XP when a crop is collected",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "STABLEROOT I",
     "text": "+{% Land Rank EXP gain for all plots",
     "curve": {
@@ -42246,6 +42406,29 @@
     "vial": null
   },
   {
+    "name": "LAND PLOTS",
+    "text": "You get { extra plots of land to plant crops in",
+    "curve": {
+      "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "LAND PLOTS",
+    "slot": null,
+    "grantText": "You get { extra plots of land to plant crops in",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "PLOT OF LAND",
     "text": "Permanently gives you +1 Land Plot to grow crops in!",
     "curve": null,
@@ -42872,6 +43055,29 @@
     "key": "171",
     "slot": null,
     "grantText": "Increases the Max LV of all Day and Night Market upgrades by +{",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "BIOLOGY BOOST",
+    "text": "+{% chance of crop evolution, or 'next crop' chance",
+    "curve": {
+      "curve": {"kind": "add", "per": 15, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "BIOLOGY BOOST",
+    "slot": null,
+    "grantText": "+{% chance of crop evolution, or 'next crop' chance",
     "worn": false,
     "vial": null
   },
@@ -43872,6 +44078,29 @@
     "vial": null
   },
   {
+    "name": "PRODUCT DOUBLER",
+    "text": "+{% chance for crops to be worth 2x when collected",
+    "curve": {
+      "curve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "PRODUCT DOUBLER",
+    "slot": null,
+    "grantText": "+{% chance for crops to be worth 2x when collected",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "DOUBLE PETAL I",
     "text": "+{% chance for crops to be worth 2x when harvested",
     "curve": {
@@ -43932,6 +44161,29 @@
     "key": "DOUBLE PETAL II",
     "slot": null,
     "grantText": "+{% chance for crops to be worth 2x when harvested",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "STRONGER VINES",
+    "text": "+{% chance for +1 crop when fully grown",
+    "curve": {
+      "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "STRONGER VINES",
+    "slot": null,
+    "grantText": "+{% chance for +1 crop when fully grown",
     "worn": false,
     "vial": null
   },
@@ -44074,6 +44326,29 @@
     "vial": null
   },
   {
+    "name": "NUTRITIOUS SOIL",
+    "text": "+{% growth speed for all land",
+    "curve": {
+      "curve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "NUTRITIOUS SOIL",
+    "slot": null,
+    "grantText": "+{% growth speed for all land",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "RICECAKORADE",
     "text": "+{% Farming Speed, so the plants grow faster. Makes sense, plants do get energy from the dumbest things...",
     "curve": {
@@ -44167,6 +44442,29 @@
     "key": "EXP GMO",
     "slot": null,
     "grantText": "+{% farming EXP gain crop you have 2500 of",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "SMARTER SEEDS",
+    "text": "+{% farming EXP gain from all sources",
+    "curve": {
+      "curve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "SMARTER SEEDS",
+    "slot": null,
+    "grantText": "+{% farming EXP gain from all sources",
     "worn": false,
     "vial": null
   },
@@ -44654,6 +44952,29 @@
     "key": "mushP",
     "slot": null,
     "grantText": "+{% Farming EXP gain",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "MORE BEENZ",
+    "text": "+{% magic beans gained when trading in crops",
+    "curve": {
+      "curve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "FarmingMarketUpgradeRepo",
+    "key": "MORE BEENZ",
+    "slot": null,
+    "grantText": "+{% magic beans gained when trading in crops",
     "worn": false,
     "vial": null
   },
@@ -45963,6 +46284,25 @@
     "vial": null
   },
   {
+    "name": "Nametag Opus",
+    "text": "Having 5 of the same nametag now gives 3.00x bonus",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "EventShopUpgradeRepo",
+    "key": "Nametag Opus",
+    "slot": null,
+    "grantText": "Having 5 of the same nametag now gives 3.00x bonus",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Wild Boar",
     "text": "15% Hat Rack Bonus Multi",
     "curve": null,
@@ -46054,6 +46394,25 @@
     "key": "cathie",
     "slot": null,
     "grantText": "{10% Cape Vine Bonus Multi",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Golden Vine",
+    "text": "+1 Golden Vine slot for the Cape Vine in W4",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "EventShopUpgradeRepo",
+    "key": "Golden Vine",
+    "slot": null,
+    "grantText": "+1 Golden Vine slot for the Cape Vine in W4",
     "worn": false,
     "vial": null
   },
@@ -46801,6 +47160,38 @@
     "key": "Earn 1.50x more King Tokens to spend on King Rat's upgrades",
     "slot": null,
     "grantText": "Earn 1.50x more King Tokens to spend on King Rat's upgrades",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Magenta",
+    "text": "}x extra King Tokens per hour",
+    "curve": {
+      "curve": {
+        "kind": "decay",
+        "per": 0,
+        "base": 0,
+        "every": 0,
+        "x1": 40,
+        "x2": 25,
+        "round": "",
+        "formula": ""
+      },
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "GamingPalette",
+    "key": "Magenta",
+    "slot": null,
+    "grantText": "}x extra King Tokens per hour",
     "worn": false,
     "vial": null
   },
@@ -55945,7 +56336,7 @@
         "per": 0,
         "base": 0,
         "every": 0,
-        "x1": 5,
+        "x1": 25,
         "x2": 100,
         "round": "",
         "formula": ""
@@ -69396,6 +69787,29 @@
     "vial": null
   },
   {
+    "name": "State-Wide Propoganda",
+    "text": "Boost EXP/hr of your chosen Rank Type by }x, which can be freely changed with the arrows above.",
+    "curve": {
+      "curve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ArmoryUpgradeRepo",
+    "key": "State-Wide Propoganda",
+    "slot": null,
+    "grantText": "Boost EXP/hr of your chosen Rank Type by }x, which can be freely changed with the arrows above.",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Wonderful Workers",
     "text": "Each Worker Unit now gives +$% Collection Rate bonus to their outpost, instead of the standard +50% bonus.",
     "curve": {
@@ -70734,7 +71148,7 @@
     "secondCurve": null,
     "brace": "",
     "tiers": [],
-    "fixed": 2,
+    "fixed": 1,
     "fixedRaw": true,
     "marks": {},
     "dollarCurve": null,
@@ -75881,6 +76295,25 @@
     "key": "0:0",
     "slot": null,
     "grantText": "+{ Base Mining Efficiency",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Sharp Pickaxe",
+    "text": "Boosts Mining Efficiency by 2x",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "EventShopUpgradeRepo",
+    "key": "Sharp Pickaxe",
+    "slot": null,
+    "grantText": "Boosts Mining Efficiency by 2x",
     "worn": false,
     "vial": null
   },
@@ -92759,6 +93192,25 @@
     "vial": null
   },
   {
+    "name": "3",
+    "text": "+10 LV/day for Kattlekruk bubbles",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ClamworksPromotionRepo",
+    "key": "2",
+    "slot": null,
+    "grantText": "+10 LV/day for Kattlekruk bubbles",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Kruker Stamp",
     "text": "+{ daily Kattlekruk bubble LVs",
     "curve": {
@@ -95886,6 +96338,25 @@
     "amount": null,
     "repository": "ItemRepo",
     "key": "EquipmentHats123",
+    "slot": null,
+    "grantText": "",
+    "worn": true,
+    "vial": null
+  },
+  {
+    "name": "Brimstone Fullhelm",
+    "text": "",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats151",
     "slot": null,
     "grantText": "",
     "worn": true,
@@ -111667,6 +112138,63 @@
     "vial": null
   },
   {
+    "name": "Bronze Tournament Honker",
+    "text": "",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats154",
+    "slot": null,
+    "grantText": "",
+    "worn": true,
+    "vial": null
+  },
+  {
+    "name": "Silver Tournament Honker",
+    "text": "",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats155",
+    "slot": null,
+    "grantText": "",
+    "worn": true,
+    "vial": null
+  },
+  {
+    "name": "Gold Tournament Honker",
+    "text": "",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ItemRepo",
+    "key": "EquipmentHats156",
+    "slot": null,
+    "grantText": "",
+    "worn": true,
+    "vial": null
+  },
+  {
     "name": "Ice Cream Sundae",
     "text": "",
     "curve": null,
@@ -118271,7 +118799,7 @@
     "vial": null
   },
   {
-    "name": "Prehistoric Battlehair",
+    "name": "Brimstone Fullhelm",
     "text": "70% Drop Rate",
     "curve": null,
     "secondCurve": null,
@@ -118283,7 +118811,7 @@
     "dollarCurve": null,
     "amount": null,
     "repository": "ItemRepo",
-    "key": "EquipmentHats123",
+    "key": "EquipmentHats151",
     "slot": null,
     "grantText": "70% Drop Rate",
     "worn": false,
@@ -132939,6 +133467,25 @@
     "vial": null
   },
   {
+    "name": "Guppy",
+    "text": "Omega Balls now give 7x Arcade Bonus, and gives you 10 Omega Balls",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "CompanionRepo",
+    "key": "w7c3",
+    "slot": null,
+    "grantText": "Omega Balls now give 7x Arcade Bonus, and gives you {10 Omega Balls",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Spirit Reindeer",
     "text": "2.00x Gold Ball Shop Bonuses",
     "curve": null,
@@ -133488,6 +134035,29 @@
     "vial": null
   },
   {
+    "name": "Oresome Munchers",
+    "text": "All of Mining's Ore Munchers now earn }x more EXP for Rank up! More ranks, lower costs, bigger bonuses, better pizza papa jon",
+    "curve": {
+      "curve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+      "counter": "level",
+      "offset": 0
+    },
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "ResearchGridBonusRepo",
+    "key": "210",
+    "slot": null,
+    "grantText": "All of Mining's Ore Munchers now earn }x more EXP for Rank up! More ranks, lower costs, bigger bonuses, better pizza papa jon",
+    "worn": false,
+    "vial": null
+  },
+  {
     "name": "Sizzling Sparkie Skewers",
     "text": "All Ore Munchers gain $ EXP per AFK Hour claimed!",
     "curve": {
@@ -133645,6 +134215,25 @@
     "key": "5:1",
     "slot": null,
     "grantText": "Reduces the Feed Cost of all Ore Munchers by }x",
+    "worn": false,
+    "vial": null
+  },
+  {
+    "name": "Lil Sack",
+    "text": "All Ore Muncher costs are reduced by 3x",
+    "curve": null,
+    "secondCurve": null,
+    "brace": "",
+    "tiers": [],
+    "fixed": null,
+    "fixedRaw": false,
+    "marks": {},
+    "dollarCurve": null,
+    "amount": null,
+    "repository": "EventShopUpgradeRepo",
+    "key": "Lil Sack",
+    "slot": null,
+    "grantText": "All Ore Muncher costs are reduced by 3x",
     "worn": false,
     "vial": null
   },
@@ -134327,7 +134916,7 @@
     "secondCurve": null,
     "brace": "",
     "tiers": [],
-    "fixed": 20,
+    "fixed": 10,
     "fixedRaw": false,
     "marks": {},
     "dollarCurve": null,

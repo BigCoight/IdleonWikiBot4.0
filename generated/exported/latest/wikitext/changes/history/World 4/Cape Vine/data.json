@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 4",
  "system": "Cape Vine",
@@ -16,18 +16,6 @@
        "name": "{{ItemDisplay|Haven Pickaxe}}",
        "key": "EquipmentCape24",
        "fields": [
-        {
-         "label": "Weapon power",
-         "after": "{{Numdisplay|10}}"
-        },
-        {
-         "label": "Bonus1 value",
-         "after": "{{Numdisplay|300}}"
-        },
-        {
-         "label": "Bonus1 words",
-         "after": "% Mining XP Multi"
-        },
         {
          "label": "Bonuses 1",
          "inside": [
@@ -60,7 +48,7 @@
      "repository": "CapeVineCapeRepo"
     }
    ],
-   "size": 3035
+   "size": 2175
   },
   {
    "build": "1.25",

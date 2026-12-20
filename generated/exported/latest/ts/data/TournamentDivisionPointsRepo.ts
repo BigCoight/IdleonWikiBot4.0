@@ -9,17 +9,17 @@ export const initTournamentDivisionPointsRepo = () => {
         new TournamentDivisionPointsBase(0, <TournamentDivisionPointsModel>{
             "index": 0,
             "points": 0,
-            "taken": "2026-12-14T03:01:41Z"
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentDivisionPointsBase(1, <TournamentDivisionPointsModel>{
             "index": 1,
-            "points": 16,
-            "taken": "2026-12-14T03:01:41Z"
+            "points": 3,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentDivisionPointsBase(2, <TournamentDivisionPointsModel>{
             "index": 2,
-            "points": 112,
-            "taken": "2026-12-14T03:01:41Z"
+            "points": 13,
+            "taken": "2026-12-18T22:49:03Z"
         })    
 ]
 }

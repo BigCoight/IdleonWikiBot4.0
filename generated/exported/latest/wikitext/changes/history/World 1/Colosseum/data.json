@@ -1,0 +1,3732 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 1",
+ "system": "Colosseum",
+ "builds": [
+  {
+   "build": "0.2.27",
+   "old": "0.2.26f",
+   "tables": [
+    {
+     "name": "Colosseum",
+     "changed": [
+      {
+       "name": "Dewdrop",
+       "key": "Dewdrop",
+       "fields": [
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "Monster",
+           "before": "mushR",
+           "after": "slimeG"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Colosseum",
+     "place": [
+      "World 1",
+      "Colosseum"
+     ],
+     "repository": "ColosseumRepo"
+    }
+   ],
+   "size": 1335
+  },
+  {
+   "build": "0.2.08",
+   "old": "0.2.07",
+   "tables": [
+    {
+     "name": "Chest",
+     "new": [
+      {
+       "name": "Molten:ChestA:0",
+       "key": "Molten:ChestA:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestA:1",
+       "key": "Molten:ChestA:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestA:2",
+       "key": "Molten:ChestA:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|25600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestB:0",
+       "key": "Molten:ChestB:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|3000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestB:1",
+       "key": "Molten:ChestB:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|48000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestC:0",
+       "key": "Molten:ChestC:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|7000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestC:1",
+       "key": "Molten:ChestC:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|28000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Molten:ChestC:2",
+       "key": "Molten:ChestC:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Molten"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|63000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestA:0",
+       "key": "Whimsical:ChestA:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestA:1",
+       "key": "Whimsical:ChestA:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestA:2",
+       "key": "Whimsical:ChestA:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|160000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestB:0",
+       "key": "Whimsical:ChestB:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|20000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestB:1",
+       "key": "Whimsical:ChestB:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|320000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestC:0",
+       "key": "Whimsical:ChestC:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|40000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestC:1",
+       "key": "Whimsical:ChestC:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|160000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whimsical:ChestC:2",
+       "key": "Whimsical:ChestC:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Whimsical"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|360000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Colosseum Chest",
+     "place": [
+      "World 1",
+      "Colosseum"
+     ],
+     "repository": "ColosseumChestRepo"
+    },
+    {
+     "name": "Colosseum",
+     "changed": [
+      {
+       "name": "Sandstone",
+       "key": "Sandstone",
+       "fields": [
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "4 2",
+           "inside": [
+            {
+             "label": "Quantity",
+             "before": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Platform",
+             "before": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Base score",
+             "before": "{{Numdisplay|630}}"
+            }
+           ]
+          },
+          {
+           "label": "6 2",
+           "inside": [
+            {
+             "label": "Quantity",
+             "before": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Platform",
+             "before": "{{Numdisplay|4}}"
+            },
+            {
+             "label": "Base score",
+             "before": "{{Numdisplay|790}}"
+            }
+           ]
+          },
+          {
+           "label": "8 2",
+           "inside": [
+            {
+             "label": "Quantity",
+             "before": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Platform",
+             "before": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "before": "{{Numdisplay|95}}"
+            }
+           ]
+          },
+          {
+           "label": "11 2",
+           "inside": [
+            {
+             "label": "Quantity",
+             "before": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Platform",
+             "before": "{{Numdisplay|5}}"
+            },
+            {
+             "label": "Base score",
+             "before": "{{Numdisplay|630}}"
+            }
+           ]
+          },
+          {
+           "label": "14 2",
+           "inside": [
+            {
+             "label": "Quantity",
+             "before": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Platform",
+             "before": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "before": "{{Numdisplay|95}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Molten",
+       "key": "Molten",
+       "fields": [
+        {
+         "label": "Entry map",
+         "after": "{{Numdisplay|202}}"
+        },
+        {
+         "label": "Entry node",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Arena map",
+         "after": "{{Numdisplay|215}}"
+        },
+        {
+         "label": "Info x",
+         "after": "{{Numdisplay|103}}"
+        },
+        {
+         "label": "Info y",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bronze score",
+         "after": "{{Numdisplay|800000}}"
+        },
+        {
+         "label": "Silver score",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Gold score",
+         "after": "{{Numdisplay|7000000}}"
+        },
+        {
+         "label": "C1 node",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "C2 node",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "C3 node",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "C1 x",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "C2 x",
+         "after": "{{Numdisplay|1020}}"
+        },
+        {
+         "label": "C3 x",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "2 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|1245}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "4 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|592}}"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|1245}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "7 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|592}}"
+            }
+           ]
+          },
+          {
+           "label": "8 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|1245}}"
+            }
+           ]
+          },
+          {
+           "label": "9",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "10",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|1245}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "11",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "12 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|1245}}"
+            }
+           ]
+          },
+          {
+           "label": "13",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "14 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|592}}"
+            }
+           ]
+          },
+          {
+           "label": "15",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|1245}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "16",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "17 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|1245}}"
+            }
+           ]
+          },
+          {
+           "label": "18",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "19 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|592}}"
+            }
+           ]
+          },
+          {
+           "label": "20",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|1245}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "21 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|1245}}"
+            }
+           ]
+          },
+          {
+           "label": "22",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "23",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "24 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|592}}"
+            }
+           ]
+          },
+          {
+           "label": "25",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|1245}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|973}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            },
+            {
+             "label": "5",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            },
+            {
+             "label": "6",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|3}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|261}}"
+              }
+             ]
+            },
+            {
+             "label": "7",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|592}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Whimsical",
+       "key": "Whimsical",
+       "fields": [
+        {
+         "label": "Entry map",
+         "after": "{{Numdisplay|252}}"
+        },
+        {
+         "label": "Entry node",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Arena map",
+         "after": "{{Numdisplay|265}}"
+        },
+        {
+         "label": "Info x",
+         "after": "{{Numdisplay|139}}"
+        },
+        {
+         "label": "Info y",
+         "after": "{{Numdisplay|536}}"
+        },
+        {
+         "label": "Bronze score",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Silver score",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Gold score",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "C2 node",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "C3 node",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "C1 x",
+         "after": "{{Numdisplay|590}}"
+        },
+        {
+         "label": "C2 x",
+         "after": "{{Numdisplay|470}}"
+        },
+        {
+         "label": "C3 x",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "2 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "4 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "6",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "7 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "8",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "9 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "10",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "11 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "12 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "13",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "14 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "15 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "16 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "17 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "18",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "19 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "20 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "21 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "22 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "23",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "24 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "25 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "26 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "27 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "28",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "29 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "30 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "31",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "32 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "33",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "34 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "35",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "36",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "37 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "38",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "39 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "40",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|5}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "41 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|15}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "42 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "43",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "44 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "45 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "46",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "47 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|13}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|1}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "48",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "49 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Platform",
+             "after": "{{Numdisplay|2}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|600}}"
+            }
+           ]
+          },
+          {
+           "label": "50",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|1}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Platform",
+               "after": "{{Numdisplay|2}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|600}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Colosseum",
+     "place": [
+      "World 1",
+      "Colosseum"
+     ],
+     "repository": "ColosseumRepo"
+    }
+   ],
+   "size": 148895
+  },
+  {
+   "build": "0.1.75",
+   "old": "0.1.74",
+   "tables": [
+    {
+     "name": "Chest",
+     "new": [
+      {
+       "name": "Dewdrop:ChestA:0",
+       "key": "Dewdrop:ChestA:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestA:1",
+       "key": "Dewdrop:ChestA:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|10000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestA:2",
+       "key": "Dewdrop:ChestA:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|320000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestB:0",
+       "key": "Dewdrop:ChestB:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|10000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestB:1",
+       "key": "Dewdrop:ChestB:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|160000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestC:0",
+       "key": "Dewdrop:ChestC:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|50000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestC:1",
+       "key": "Dewdrop:ChestC:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dewdrop:ChestC:2",
+       "key": "Dewdrop:ChestC:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Dewdrop"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|450000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestA:0",
+       "key": "Sandstone:ChestA:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestA:1",
+       "key": "Sandstone:ChestA:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|25000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestA:2",
+       "key": "Sandstone:ChestA:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestB:0",
+       "key": "Sandstone:ChestB:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|60000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestB:1",
+       "key": "Sandstone:ChestB:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|960000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestC:0",
+       "key": "Sandstone:ChestC:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|125000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestC:1",
+       "key": "Sandstone:ChestC:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sandstone:ChestC:2",
+       "key": "Sandstone:ChestC:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Sandstone"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|1125000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestA:0",
+       "key": "Chillsnap:ChestA:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestA:1",
+       "key": "Chillsnap:ChestA:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|50000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestA:2",
+       "key": "Chillsnap:ChestA:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|1600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestB:0",
+       "key": "Chillsnap:ChestB:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|125000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestB:1",
+       "key": "Chillsnap:ChestB:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestC:0",
+       "key": "Chillsnap:ChestC:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestC:1",
+       "key": "Chillsnap:ChestC:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|1200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chillsnap:ChestC:2",
+       "key": "Chillsnap:ChestC:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Chillsnap"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|2700000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestA:0",
+       "key": "Astro:ChestA:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestA:1",
+       "key": "Astro:ChestA:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|125000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestA:2",
+       "key": "Astro:ChestA:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|4000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestB:0",
+       "key": "Astro:ChestB:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|325000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestB:1",
+       "key": "Astro:ChestB:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|5200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestC:0",
+       "key": "Astro:ChestC:0",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|650000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestC:1",
+       "key": "Astro:ChestC:1",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|2600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Astro:ChestC:2",
+       "key": "Astro:ChestC:2",
+       "fields": [
+        {
+         "label": "Colosseum",
+         "after": "Astro"
+        },
+        {
+         "label": "Score",
+         "after": "{{Numdisplay|5850000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Colosseum Chest",
+     "place": [
+      "World 1",
+      "Colosseum"
+     ],
+     "repository": "ColosseumChestRepo",
+     "arrived": true
+    }
+   ],
+   "size": 26615
+  },
+  {
+   "build": "0.1.52",
+   "old": "0.1.51a",
+   "tables": [
+    {
+     "name": "Colosseum",
+     "changed": [
+      {
+       "name": "Chillsnap",
+       "key": "Chillsnap",
+       "fields": [
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "Monster",
+           "before": "babaHour",
+           "after": "mini3a"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Astro",
+       "key": "Astro",
+       "fields": [
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "15 4",
+           "inside": [
+            {
+             "label": "Base score",
+             "before": "{{Numdisplay|665}}",
+             "after": "{{Numdisplay|700}}"
+            },
+            {
+             "label": "Monster",
+             "before": "w4c1",
+             "after": "mini4a"
+            },
+            {
+             "label": "Quantity",
+             "before": "{{Numdisplay|6}}",
+             "after": "{{Numdisplay|1}}"
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Colosseum",
+     "place": [
+      "World 1",
+      "Colosseum"
+     ],
+     "repository": "ColosseumRepo"
+    }
+   ],
+   "size": 3065
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Colosseum",
+     "new": [
+      {
+       "name": "Astro",
+       "key": "Astro",
+       "fields": [
+        {
+         "label": "Entry map",
+         "after": "{{Numdisplay|152}}"
+        },
+        {
+         "label": "Entry node",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Arena map",
+         "after": "{{Numdisplay|164}}"
+        },
+        {
+         "label": "Info x",
+         "after": "{{Numdisplay|662}}"
+        },
+        {
+         "label": "Info y",
+         "after": "{{Numdisplay|380}}"
+        },
+        {
+         "label": "Bronze score",
+         "after": "{{Numdisplay|125000}}"
+        },
+        {
+         "label": "Silver score",
+         "after": "{{Numdisplay|325000}}"
+        },
+        {
+         "label": "Gold score",
+         "after": "{{Numdisplay|650000}}"
+        },
+        {
+         "label": "C1 x",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "C2 x",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "C3 x",
+         "after": "{{Numdisplay|950}}"
+        },
+        {
+         "label": "Waves",
+         "inside": [
+          {
+           "label": "1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "2 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "3",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|4}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|465}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|965}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "4 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "5",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|10}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|15}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|865}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "6 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|12}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "7",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|14}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|765}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|465}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "8 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|16}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "9",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|12}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|8}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|6}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "10 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|20}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "11 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|10}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "12 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|17}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "13",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|13}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|755}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|6}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|465}}"
+              }
+             ]
+            }
+           ]
+          },
+          {
+           "label": "14 1",
+           "inside": [
+            {
+             "label": "Quantity",
+             "after": "{{Numdisplay|8}}"
+            },
+            {
+             "label": "Base score",
+             "after": "{{Numdisplay|665}}"
+            }
+           ]
+          },
+          {
+           "label": "15",
+           "inside": [
+            {
+             "label": "1",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|6}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            },
+            {
+             "label": "2",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|13}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|465}}"
+              }
+             ]
+            },
+            {
+             "label": "3",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|6}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|865}}"
+              }
+             ]
+            },
+            {
+             "label": "4",
+             "inside": [
+              {
+               "label": "Quantity",
+               "after": "{{Numdisplay|20}}"
+              },
+              {
+               "label": "Base score",
+               "after": "{{Numdisplay|665}}"
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Colosseum",
+     "place": [
+      "World 1",
+      "Colosseum"
+     ],
+     "repository": "ColosseumRepo"
+    }
+   ],
+   "size": 22015
+  }
+ ]
+}

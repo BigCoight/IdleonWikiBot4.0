@@ -3105,6 +3105,256 @@ export const initTournamentShopHistoryRepo = () => {
             "discounted": false,
             "taken": "2026-12-13T21:35:17Z",
             "updated": "2026-12-13T20:26:57Z"
+        }),
+        new TournamentShopHistoryBase(310, <TournamentShopHistoryModel>{
+            "shopDay": 300,
+            "companion": 12,
+            "companionId": "caveC",
+            "basePrice": 3800,
+            "price": 3800,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentShopHistoryBase(311, <TournamentShopHistoryModel>{
+            "shopDay": 300,
+            "companion": 9,
+            "companionId": "bloque",
+            "basePrice": 250,
+            "price": 250,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentShopHistoryBase(312, <TournamentShopHistoryModel>{
+            "shopDay": 300,
+            "companion": 22,
+            "companionId": "glass",
+            "basePrice": 125,
+            "price": 125,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentShopHistoryBase(313, <TournamentShopHistoryModel>{
+            "shopDay": 300,
+            "companion": 16,
+            "companionId": "Crystal4",
+            "basePrice": 1200,
+            "price": 1200,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentShopHistoryBase(314, <TournamentShopHistoryModel>{
+            "shopDay": 300,
+            "companion": 3,
+            "companionId": "Crystal3",
+            "basePrice": 1250,
+            "price": 1250,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentShopHistoryBase(315, <TournamentShopHistoryModel>{
+            "shopDay": 301,
+            "companion": 1,
+            "companionId": "rift2",
+            "basePrice": 3500,
+            "price": 3500,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentShopHistoryBase(316, <TournamentShopHistoryModel>{
+            "shopDay": 301,
+            "companion": 6,
+            "companionId": "beanG",
+            "basePrice": 325,
+            "price": 325,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentShopHistoryBase(317, <TournamentShopHistoryModel>{
+            "shopDay": 301,
+            "companion": 8,
+            "companionId": "jarSand",
+            "basePrice": 260,
+            "price": 260,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentShopHistoryBase(318, <TournamentShopHistoryModel>{
+            "shopDay": 301,
+            "companion": 41,
+            "companionId": "Crystal6",
+            "basePrice": 1200,
+            "price": 1200,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentShopHistoryBase(319, <TournamentShopHistoryModel>{
+            "shopDay": 301,
+            "companion": 46,
+            "companionId": "coconut",
+            "basePrice": 150,
+            "price": 150,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentShopHistoryBase(320, <TournamentShopHistoryModel>{
+            "shopDay": 302,
+            "companion": 39,
+            "companionId": "w7a8",
+            "basePrice": 2750,
+            "price": 2750,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentShopHistoryBase(321, <TournamentShopHistoryModel>{
+            "shopDay": 302,
+            "companion": 15,
+            "companionId": "w6b4",
+            "basePrice": 1250,
+            "price": 1250,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentShopHistoryBase(322, <TournamentShopHistoryModel>{
+            "shopDay": 302,
+            "companion": 21,
+            "companionId": "frogP",
+            "basePrice": 150,
+            "price": 150,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentShopHistoryBase(323, <TournamentShopHistoryModel>{
+            "shopDay": 302,
+            "companion": 47,
+            "companionId": "snakeG",
+            "basePrice": 125,
+            "price": 125,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentShopHistoryBase(324, <TournamentShopHistoryModel>{
+            "shopDay": 302,
+            "companion": 5,
+            "companionId": "w5b1",
+            "basePrice": 350,
+            "price": 350,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentShopHistoryBase(325, <TournamentShopHistoryModel>{
+            "shopDay": 303,
+            "companion": 1,
+            "companionId": "rift2",
+            "basePrice": 3500,
+            "price": 3500,
+            "discounted": false,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentShopHistoryBase(326, <TournamentShopHistoryModel>{
+            "shopDay": 303,
+            "companion": 22,
+            "companionId": "glass",
+            "basePrice": 125,
+            "price": 125,
+            "discounted": false,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentShopHistoryBase(327, <TournamentShopHistoryModel>{
+            "shopDay": 303,
+            "companion": 20,
+            "companionId": "w4b1",
+            "basePrice": 500,
+            "price": 450,
+            "discounted": true,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentShopHistoryBase(328, <TournamentShopHistoryModel>{
+            "shopDay": 303,
+            "companion": 16,
+            "companionId": "Crystal4",
+            "basePrice": 1200,
+            "price": 960,
+            "discounted": true,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentShopHistoryBase(329, <TournamentShopHistoryModel>{
+            "shopDay": 303,
+            "companion": 18,
+            "companionId": "frogBIG",
+            "basePrice": 600,
+            "price": 600,
+            "discounted": false,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentShopHistoryBase(330, <TournamentShopHistoryModel>{
+            "shopDay": 304,
+            "companion": 39,
+            "companionId": "w7a8",
+            "basePrice": 2750,
+            "price": 2750,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentShopHistoryBase(331, <TournamentShopHistoryModel>{
+            "shopDay": 304,
+            "companion": 5,
+            "companionId": "w5b1",
+            "basePrice": 350,
+            "price": 350,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentShopHistoryBase(332, <TournamentShopHistoryModel>{
+            "shopDay": 304,
+            "companion": 43,
+            "companionId": "w7a7",
+            "basePrice": 600,
+            "price": 480,
+            "discounted": true,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentShopHistoryBase(333, <TournamentShopHistoryModel>{
+            "shopDay": 304,
+            "companion": 46,
+            "companionId": "coconut",
+            "basePrice": 150,
+            "price": 150,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentShopHistoryBase(334, <TournamentShopHistoryModel>{
+            "shopDay": 304,
+            "companion": 44,
+            "companionId": "w7a10",
+            "basePrice": 550,
+            "price": 550,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
         })    
 ]
 }

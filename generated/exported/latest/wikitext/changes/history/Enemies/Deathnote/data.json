@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "Enemies",
  "system": "Deathnote",
@@ -316,6 +316,987 @@
     }
    ],
    "size": 7965
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Sprout Spirit}}",
+       "key": "w6a1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ricecake}}",
+       "key": "w6a2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|River Spirit}}",
+       "key": "w6a3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Baby Troll}}",
+       "key": "w6a4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Woodlin Spirit}}",
+       "key": "w6a5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bamboo Spirit}}",
+       "key": "w6b1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Lantern Spirit}}",
+       "key": "w6b2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mama Troll}}",
+       "key": "w6b3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Leek Spirit}}",
+       "key": "w6b4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Ceramic Spirit}}",
+       "key": "w6c1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Skydoggie Spirit}}",
+       "key": "w6c2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Royal Egg}}",
+       "key": "w6d1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Minichief Spirit}}",
+       "key": "w6d2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Samurai Guardian}}",
+       "key": "w6d3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 9235
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Suggma}}",
+       "key": "w5a1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Maccie}}",
+       "key": "w5a2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mister Brightside}}",
+       "key": "w5a3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Cheese Nub}}",
+       "key": "w5a4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Stiltmole}}",
+       "key": "w5a5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Molti}}",
+       "key": "w5b1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Purgatory Stalker}}",
+       "key": "w5b2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Citringe}}",
+       "key": "w5b3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Lampar}}",
+       "key": "w5b4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Fire Spirit}}",
+       "key": "w5b5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Biggole Mole}}",
+       "key": "w5b6",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Crawler}}",
+       "key": "w5c1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Tremor Wurm}}",
+       "key": "w5c2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 8435
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Purp Mushroom}}",
+       "key": "mushP",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|TV}}",
+       "key": "w4a2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Donut}}",
+       "key": "w4a3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Demon Genie}}",
+       "key": "demonP",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Soda Can}}",
+       "key": "w4b2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Flying Worm}}",
+       "key": "w4b1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Gelatinous Cuboid}}",
+       "key": "w4b3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Choccie}}",
+       "key": "w4b4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Biggole Wurm}}",
+       "key": "w4b5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Clammie}}",
+       "key": "w4c1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Octodar}}",
+       "key": "w4c2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Flombeige}}",
+       "key": "w4c3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Stilted Seeker}}",
+       "key": "w4c4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 8440
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Bloodbone}}",
+       "key": "skele2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "{{MonsterDisplay|Xylobone}}",
+       "key": "skele",
+       "fields": [
+        {
+         "label": "World",
+         "before": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 1985
+  },
+  {
+   "build": "0.1.22e",
+   "old": "0.1.22d",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "removed": [
+      {
+       "name": "{{MonsterDisplay|Dig Doug}}",
+       "key": "shovelR",
+       "fields": [
+        {
+         "label": "World",
+         "before": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 1350
+  },
+  {
+   "build": "0.1.21",
+   "old": "0.1.20b",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "changed": [
+      {
+       "name": "{{MonsterDisplay|Mamooth}}",
+       "key": "mamoth",
+       "fields": [
+        {
+         "label": "Display name",
+         "before": "mamooth",
+         "after": "Mamooth"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo"
+    }
+   ],
+   "size": 1430
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Death Note Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Green Mushroom}}",
+       "key": "mushG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Red Mushroom}}",
+       "key": "mushR",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Frog}}",
+       "key": "frogG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bored Bean}}",
+       "key": "beanG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Slime}}",
+       "key": "slimeG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Baby Boa}}",
+       "key": "snakeG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Carrotman}}",
+       "key": "carrotO",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Glublin}}",
+       "key": "goblinG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Wode Board}}",
+       "key": "plank",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Gigafrog}}",
+       "key": "frogBIG",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Poop}}",
+       "key": "poopSmall",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rat}}",
+       "key": "ratB",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Walking Stick}}",
+       "key": "branch",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Nutto}}",
+       "key": "acorn",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Wood Mushroom}}",
+       "key": "mushW",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sandy Pot}}",
+       "key": "jarSand",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mimic}}",
+       "key": "mimicA",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Crabcake}}",
+       "key": "crabcake",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Dig Doug}}",
+       "key": "shovelR",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mafioso}}",
+       "key": "coconut",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sand Castle}}",
+       "key": "sandcastle",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Pincermin}}",
+       "key": "pincermin",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mashed Potato}}",
+       "key": "potato",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Tyson}}",
+       "key": "steak",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Moonmoon}}",
+       "key": "moonman",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sand Giant}}",
+       "key": "sandgiant",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Snelbie}}",
+       "key": "snailZ",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sheepie}}",
+       "key": "sheep",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Frost Flake}}",
+       "key": "flake",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sir Stache}}",
+       "key": "stache",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bloque}}",
+       "key": "bloque",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|mamooth}}",
+       "key": "mamoth",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Snowman}}",
+       "key": "snowball",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Penguin}}",
+       "key": "penguin",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Thermister}}",
+       "key": "thermostat",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Quenchie}}",
+       "key": "glass",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Cryosnake}}",
+       "key": "snakeB",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bop Box}}",
+       "key": "speaker",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Neyeptune}}",
+       "key": "eye",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Dedotated Ram}}",
+       "key": "ram",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Xylobone}}",
+       "key": "skele",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      }
+     ],
+     "table": "Death Note Monster",
+     "place": [
+      "Enemies",
+      "Deathnote"
+     ],
+     "repository": "DeathNoteMonsterRepo",
+     "arrived": true
+    }
+   ],
+   "size": 25335,
+   "arrived": true
   }
  ]
 }

@@ -790,87 +790,90 @@ export const initCardEntryRepo = () => {
             "item": "CardsY25"
         }),
         new CardEntryBase(261, <CardEntryModel>{
-            "item": "CardsZ0"
+            "item": "CardsY26"
         }),
         new CardEntryBase(262, <CardEntryModel>{
-            "item": "CardsZ1"
+            "item": "CardsZ0"
         }),
         new CardEntryBase(263, <CardEntryModel>{
-            "item": "CardsZ2"
+            "item": "CardsZ1"
         }),
         new CardEntryBase(264, <CardEntryModel>{
-            "item": "CardsZ3"
+            "item": "CardsZ2"
         }),
         new CardEntryBase(265, <CardEntryModel>{
-            "item": "CardsZ4"
+            "item": "CardsZ3"
         }),
         new CardEntryBase(266, <CardEntryModel>{
-            "item": "CardsZ5"
+            "item": "CardsZ4"
         }),
         new CardEntryBase(267, <CardEntryModel>{
-            "item": "CardsZ6"
+            "item": "CardsZ5"
         }),
         new CardEntryBase(268, <CardEntryModel>{
-            "item": "CardsZ7"
+            "item": "CardsZ6"
         }),
         new CardEntryBase(269, <CardEntryModel>{
-            "item": "CardsZ8"
+            "item": "CardsZ7"
         }),
         new CardEntryBase(270, <CardEntryModel>{
-            "item": "CardsZ9"
+            "item": "CardsZ8"
         }),
         new CardEntryBase(271, <CardEntryModel>{
-            "item": "CardsZ10"
+            "item": "CardsZ9"
         }),
         new CardEntryBase(272, <CardEntryModel>{
-            "item": "CardsZ11"
+            "item": "CardsZ10"
         }),
         new CardEntryBase(273, <CardEntryModel>{
-            "item": "CardsZ12"
+            "item": "CardsZ11"
         }),
         new CardEntryBase(274, <CardEntryModel>{
-            "item": "CardsZ13"
+            "item": "CardsZ12"
         }),
         new CardEntryBase(275, <CardEntryModel>{
-            "item": "CardsZ14"
+            "item": "CardsZ13"
         }),
         new CardEntryBase(276, <CardEntryModel>{
-            "item": "CardsZ15"
+            "item": "CardsZ14"
         }),
         new CardEntryBase(277, <CardEntryModel>{
-            "item": "CardsZ16"
+            "item": "CardsZ15"
         }),
         new CardEntryBase(278, <CardEntryModel>{
-            "item": "CardsZ17"
+            "item": "CardsZ16"
         }),
         new CardEntryBase(279, <CardEntryModel>{
-            "item": "CardsZ18"
+            "item": "CardsZ17"
         }),
         new CardEntryBase(280, <CardEntryModel>{
-            "item": "CardsZ19"
+            "item": "CardsZ18"
         }),
         new CardEntryBase(281, <CardEntryModel>{
-            "item": "CardsZ20"
+            "item": "CardsZ19"
         }),
         new CardEntryBase(282, <CardEntryModel>{
-            "item": "CardsZ21"
+            "item": "CardsZ20"
         }),
         new CardEntryBase(283, <CardEntryModel>{
-            "item": "CardsZ22"
+            "item": "CardsZ21"
         }),
         new CardEntryBase(284, <CardEntryModel>{
-            "item": "CardsZ23"
+            "item": "CardsZ22"
         }),
         new CardEntryBase(285, <CardEntryModel>{
-            "item": "CardsZ24"
+            "item": "CardsZ23"
         }),
         new CardEntryBase(286, <CardEntryModel>{
-            "item": "CardsZ25"
+            "item": "CardsZ24"
         }),
         new CardEntryBase(287, <CardEntryModel>{
-            "item": "CardsZ26"
+            "item": "CardsZ25"
         }),
         new CardEntryBase(288, <CardEntryModel>{
+            "item": "CardsZ26"
+        }),
+        new CardEntryBase(289, <CardEntryModel>{
             "item": "CardsZ27"
         })    
 ]

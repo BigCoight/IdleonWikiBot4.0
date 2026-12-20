@@ -258,7 +258,7 @@ Holes2("Cglunko_upgBon", 2, 0)
 
 ```python
 save.OptionsListAccount[round(630 + t)]
-    * CustomLists.RandoListo2[13][floor(t)]
+    * CustomLists.RandoListo2[13 = Cglunko_upgBon][floor(t)]
 ```
 
 **Reads:** `CustomLists`, `OptionsListAccount`  
@@ -270,7 +270,7 @@ save.OptionsListAccount[round(630 + t)]
 ```python
 cache.DNSM.Cglunko_upgCost = (
     pow(
-        CustomLists.RandoListo2[14][floor(t)],
+        CustomLists.RandoListo2[14 = Cglunko_upgCost][floor(t)],
         save.OptionsListAccount[round(630 + t)]
     )
     + save.OptionsListAccount[round(630 + t)]
@@ -293,11 +293,12 @@ return if cache.DNSM.Cglunko_upgCost < 1000000
 **Inputs:** `t`, `i`
 
 ```python
-Holes_entry = save.Holes[31][floor(t)][floor(i)]
+FountainUpgradeLevels_entry = save.Holes[31 = Fountain upgrade levels][floor(t)][floor(i)]
 HoleFountUPG_entry = CustomLists.HoleFountUPG[floor(t)][floor(i)][4]
-return if HoleFountUPG_entry == 1 then (Holes_entry + HoleFountUPG_entry)
-    * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], Holes_entry) else HoleFountUPG_entry
-    * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], Holes_entry)
+return if HoleFountUPG_entry == 1 then (FountainUpgradeLevels_entry
+  + HoleFountUPG_entry)
+    * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], FountainUpgradeLevels_entry) else HoleFountUPG_entry
+    * pow(CustomLists.HoleFountUPG[floor(t)][floor(i)][5], FountainUpgradeLevels_entry)
 ```
 
 **Reads:** `CustomLists`, `Holes`  
@@ -565,11 +566,11 @@ if Holes2("Fountain_BonTOT", 2, 8) == 0 then 0 else 0.001
 **Inputs:** `t`, `i`
 
 ```python
-Holes_entry = save.Holes[32][floor(t)][floor(i)]
+FountainUpgradeMarbles_entry = save.Holes[32 = Fountain upgrade marbles][floor(t)][floor(i)]
 return if t >= 2 then 250000 * pow(2
-  * (5 + Holes_entry), Holes_entry) else if i == 13 then 1500
-  * pow(10 + 5 * Holes_entry, Holes_entry) else 500
-  * pow(5 + Holes_entry, Holes_entry)
+  * (5 + FountainUpgradeMarbles_entry), FountainUpgradeMarbles_entry) else if i == 13 then 1500
+  * pow(10 + 5 * FountainUpgradeMarbles_entry, FountainUpgradeMarbles_entry) else 500
+  * pow(5 + FountainUpgradeMarbles_entry, FountainUpgradeMarbles_entry)
 ```
 
 **Reads:** `Holes`  
@@ -644,7 +645,7 @@ if cache.DNSM.FountBonT is not set or t == -1:
         cache.DNSM.FountBonTdn = r
         for index in range(20):
             cache.DNSM.FountBonT[floor(cache.DNSM.FountBonTdn)].push(Holes2("Fountain_MarbleBon", cache.DNSM.FountBonTdn, index)
-              * save.Holes[31][floor(cache.DNSM.FountBonTdn)][index]
+              * save.Holes[31 = Fountain upgrade levels][floor(cache.DNSM.FountBonTdn)][index]
               * CustomLists.HoleFountUPG[floor(cache.DNSM.FountBonTdn)][index][6])
 return if t == -1 then 0 else round(cache.DNSM.FountBonT[floor(t)][floor(i)])
 ```
@@ -657,8 +658,9 @@ return if t == -1 then 0 else round(cache.DNSM.FountBonT[floor(t)][floor(i)])
 **Inputs:** `t`, `i`
 
 ```python
-if save.Holes[32][floor(t)][floor(i)] == 0 then 1 else 1.5 + 0.5
-    * save.Holes[32][floor(t)][floor(i)]
+if save.Holes[32 = Fountain upgrade marbles][floor(t)][floor(i)] == 0 then 1 else 1.5
+  + 0.5
+    * save.Holes[32 = Fountain upgrade marbles][floor(t)][floor(i)]
 ```
 
 **Reads:** `Holes`  
@@ -668,7 +670,7 @@ if save.Holes[32][floor(t)][floor(i)] == 0 then 1 else 1.5 + 0.5
 **Inputs:** `t`, `i`
 
 ```python
-1.5 + 0.5 * (save.Holes[32][floor(t)][floor(i)] + 1)
+1.5 + 0.5 * (save.Holes[32 = Fountain upgrade marbles][floor(t)][floor(i)] + 1)
 ```
 
 **Reads:** `Holes`  
@@ -689,8 +691,8 @@ if save.Holes[32][floor(t)][floor(i)] == 0 then 1 else 1.5 + 0.5
 
 ```python
 if CustomLists.HoleFountUPG[floor(t)][floor(i)][1] == -1
-    or save.Holes[31][floor(t)][floor(CustomLists.HoleFountUPG[floor(t)][floor(i)][1])] >= 10 or t == 0 and (i == 14 or i == 2)
-    and save.Holes[31][floor(t)][floor(CustomLists.HoleFountUPG[floor(t)][floor(i)][1])] >= 1 then 1 else 0
+    or save.Holes[31 = Fountain upgrade levels][floor(t)][floor(CustomLists.HoleFountUPG[floor(t)][floor(i)][1])] >= 10 or t == 0 and (i == 14 or i == 2)
+    and save.Holes[31 = Fountain upgrade levels][floor(t)][floor(CustomLists.HoleFountUPG[floor(t)][floor(i)][1])] >= 1 then 1 else 0
 ```
 
 **Reads:** `CustomLists`, `Holes`  
@@ -699,9 +701,9 @@ if CustomLists.HoleFountUPG[floor(t)][floor(i)][1] == -1
 
 ```python
 min(
-    2, min(1, save.Holes[31][0][0])
-    + min(1, save.Holes[31][1][0])
-    + min(1, save.Holes[31][2][0])
+    2, min(1, save.Holes[31 = Fountain upgrade levels][0][0])
+    + min(1, save.Holes[31 = Fountain upgrade levels][1][0])
+    + min(1, save.Holes[31 = Fountain upgrade levels][2][0])
 )
 ```
 

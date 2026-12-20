@@ -115,7 +115,7 @@ export const initPaletteEffectRepo = () => {
             "read": true
         }),
         new PaletteEffectBase(36, <PaletteEffectModel>{
-            "read": false
+            "read": true
         })    
 ]
 }

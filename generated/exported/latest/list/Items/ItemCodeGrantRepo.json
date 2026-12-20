@@ -2118,19 +2118,6 @@
     ]
   },
   {
-    "item": "EquipmentNametag10",
-    "displayName": "3rd Anniversary IdleOn Nametag",
-    "grants": [
-      {
-        "reference": "scripts.ActorEvents_670._event_Events",
-        "call": "_customBlock_GiveItem",
-        "bundle": "",
-        "quantity": 1,
-        "runtime": false
-      }
-    ]
-  },
-  {
     "item": "EquipmentNametag11",
     "displayName": "Nightshade Nametag",
     "grants": [
@@ -2216,19 +2203,6 @@
       },
       {
         "reference": "scripts.SceneEvents_46._event_Updating",
-        "call": "_customBlock_GiveItem",
-        "bundle": "",
-        "quantity": 1,
-        "runtime": false
-      }
-    ]
-  },
-  {
-    "item": "EquipmentNametag18",
-    "displayName": "4th Anniversary IdleOn Nametag",
-    "grants": [
-      {
-        "reference": "scripts.ActorEvents_670._event_Events",
         "call": "_customBlock_GiveItem",
         "bundle": "",
         "quantity": 1,
@@ -2349,32 +2323,6 @@
     ]
   },
   {
-    "item": "EquipmentNametag35",
-    "displayName": "5th Anniversary IdleOn Nametag",
-    "grants": [
-      {
-        "reference": "scripts.ActorEvents_670._event_Events",
-        "call": "_customBlock_GiveItem",
-        "bundle": "",
-        "quantity": 1,
-        "runtime": false
-      }
-    ]
-  },
-  {
-    "item": "EquipmentNametag36",
-    "displayName": "Wonderful 5th Year Nametag",
-    "grants": [
-      {
-        "reference": "scripts.ActorEvents_670._event_Events",
-        "call": "_customBlock_GiveItem",
-        "bundle": "",
-        "quantity": 1,
-        "runtime": false
-      }
-    ]
-  },
-  {
     "item": "EquipmentNametag37",
     "displayName": "Grand Egg Nametag",
     "grants": [
@@ -2437,6 +2385,33 @@
     "item": "EquipmentNametag45",
     "displayName": "Evermine Nametag",
     "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      }
+    ]
+  },
+  {
+    "item": "EquipmentNametag46",
+    "displayName": "Wreath Nametag",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 1,
+        "runtime": false
+      },
       {
         "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
         "call": "_customBlock_GiveItem",
@@ -3322,6 +3297,19 @@
     ]
   },
   {
+    "item": "Gfoodcoupon",
+    "displayName": "Gold Food Coupon",
+    "grants": [
+      {
+        "reference": "scripts.ActorEvents_670._event_Events",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 200,
+        "runtime": false
+      }
+    ]
+  },
+  {
     "item": "GfoodcouponS",
     "displayName": "Statue Coupon",
     "grants": [
@@ -3914,6 +3902,26 @@
     ]
   },
   {
+    "item": "Quest113",
+    "displayName": "Giftmas Gift",
+    "grants": [
+      {
+        "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 500,
+        "runtime": false
+      },
+      {
+        "reference": "scripts.SceneEvents_46._event_Updating",
+        "call": "_customBlock_GiveItem",
+        "bundle": "",
+        "quantity": 500,
+        "runtime": false
+      }
+    ]
+  },
+  {
     "item": "Quest114",
     "displayName": "Glimmerwick Candle",
     "grants": [
@@ -4484,13 +4492,6 @@
     "item": "Quest79",
     "displayName": "Halloween Treat",
     "grants": [
-      {
-        "reference": "scripts.ActorEvents_91._event_Updating2",
-        "call": "_customBlock_DropSomething",
-        "bundle": "",
-        "quantity": 2,
-        "runtime": false
-      },
       {
         "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
         "call": "_customBlock_GiveItem",

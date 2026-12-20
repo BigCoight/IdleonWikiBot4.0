@@ -1,0 +1,297 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 6",
+ "system": "Emperor",
+ "builds": [
+  {
+   "build": "0.2.37",
+   "old": "0.2.36c",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.3 per level}x Ninja Stealth"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 0 · 2) 2 · 3) 6 · 4) 11 · 5) 15 · 6) 19 · 7) 25 · 8) 32 · 9) 44"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|31}} · {{Numdisplay|301}} · {{Numdisplay|3001}} · {{Numdisplay|30001}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.05 per level}x Deathbringer Extra Bones"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 1 · 2) 4 · 3) 10 · 4) 16 · 5) 26 · 6) 37 · 7) 47"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{20 per level}"
+        },
+        {
+         "label": "Bonus",
+         "after": "$% cheaper Farming Upgrades"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 3 · 2) 7 · 3) 12 · 4) 17 · 5) 23 · 6) 36 · 7) 45"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level} Opals"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 9 · 2) 27"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.05 per level}x Windwalker Extra Dust"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 5 · 2) 8 · 3) 13 · 4) 18 · 5) 22 · 6) 29 · 7) 40"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{15 per level}% Equinox Bar Fill Rate"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 14 · 2) 21 · 3) 28 · 4) 41"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.05 per level}x Arcane Cultist Extra Tachyons"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 20 · 2) 34 · 3) 43"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.5 per level}x Gaming Bit gain"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 24 · 2) 33 · 3) 38 · 4) 42"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}} · {{Numdisplay|50001}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.01 per level}x Summoning Winner Bonuses"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 31"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% something World 7ish"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 35"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% something World 7ish"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 39"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{10 per level}% Drop Rate"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Awarded at",
+         "after": "1) 30 · 2) 46"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Emperor Bonus",
+     "place": [
+      "World 6",
+      "Emperor"
+     ],
+     "repository": "EmperorBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 24065,
+   "arrived": true
+  }
+ ]
+}

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -10,183 +10,183 @@
    "rows": [
     {
      "drop_rate": 1,
-     "rate": "1.00",
      "half": 0.5,
-     "whole": 1
+     "whole": 1,
+     "rate": "1.00"
     },
     {
      "drop_rate": 1.5,
-     "rate": "1.50",
      "half": 0.75,
-     "whole": 1
+     "whole": 1,
+     "rate": "1.50"
     },
     {
      "drop_rate": 2,
-     "rate": "2.00",
      "half": 1,
-     "whole": 1
+     "whole": 1,
+     "rate": "2.00"
     },
     {
      "drop_rate": 2.01,
-     "rate": "2.01",
      "half": 1,
-     "whole": 2
+     "whole": 2,
+     "rate": "2.01"
     },
     {
      "drop_rate": 2.5,
-     "rate": "2.50",
      "half": 1,
-     "whole": 3
+     "whole": 3,
+     "rate": "2.50"
     },
     {
      "drop_rate": 3,
-     "rate": "3.00",
      "half": 1,
-     "whole": 3
+     "whole": 3,
+     "rate": "3.00"
     },
     {
      "drop_rate": 4,
-     "rate": "4.00",
      "half": 1,
-     "whole": 4
+     "whole": 4,
+     "rate": "4.00"
     },
     {
      "drop_rate": 4.01,
-     "rate": "4.01",
      "half": 2,
-     "whole": 4
+     "whole": 4,
+     "rate": "4.01"
     },
     {
      "drop_rate": 5,
-     "rate": "5.00",
      "half": 3,
-     "whole": 5
+     "whole": 5,
+     "rate": "5.00"
     },
     {
      "drop_rate": 7,
-     "rate": "7.00",
      "half": 4,
-     "whole": 7
+     "whole": 7,
+     "rate": "7.00"
     },
     {
      "drop_rate": 9,
-     "rate": "9.00",
      "half": 5,
-     "whole": 9
+     "whole": 9,
+     "rate": "9.00"
     },
     {
      "drop_rate": 11,
-     "rate": "11.00",
      "half": 6,
-     "whole": 11
+     "whole": 11,
+     "rate": "11.00"
     },
     {
      "drop_rate": 13,
-     "rate": "13.00",
      "half": 7,
-     "whole": 13
+     "whole": 13,
+     "rate": "13.00"
     },
     {
      "drop_rate": 15,
-     "rate": "15.00",
      "half": 8,
-     "whole": 15
+     "whole": 15,
+     "rate": "15.00"
     },
     {
      "drop_rate": 20,
-     "rate": "20.00",
      "half": 10,
-     "whole": 20
+     "whole": 20,
+     "rate": "20.00"
     },
     {
      "drop_rate": 50,
-     "rate": "50.00",
      "half": 25,
-     "whole": 50
+     "whole": 50,
+     "rate": "50.00"
     },
     {
      "drop_rate": 100,
-     "rate": "100.00",
      "half": 50,
-     "whole": 100
+     "whole": 100,
+     "rate": "100.00"
     },
     {
      "drop_rate": 250,
-     "rate": "250.00",
      "half": 125,
-     "whole": 250
+     "whole": 250,
+     "rate": "250.00"
     },
     {
      "drop_rate": 500,
-     "rate": "500.00",
      "half": 250,
-     "whole": 500
+     "whole": 500,
+     "rate": "500.00"
     },
     {
      "drop_rate": 1000,
-     "rate": "1,000",
      "half": 500,
-     "whole": 1000
+     "whole": 1000,
+     "rate": "1,000"
     },
     {
      "drop_rate": 2000,
-     "rate": "2,000",
      "half": 1000,
-     "whole": 2000
+     "whole": 2000,
+     "rate": "2,000"
     },
     {
      "drop_rate": 5000,
-     "rate": "5,000",
      "half": 2500,
-     "whole": 5000
+     "whole": 5000,
+     "rate": "5,000"
     },
     {
      "drop_rate": 10000,
-     "rate": "10,000",
      "half": 5000,
-     "whole": 10000
+     "whole": 10000,
+     "rate": "10,000"
     },
     {
      "drop_rate": 25000,
-     "rate": "25,000",
      "half": 12500,
-     "whole": 25000
+     "whole": 25000,
+     "rate": "25,000"
     },
     {
      "drop_rate": 50000,
-     "rate": "50,000",
      "half": 25000,
-     "whole": 50000
+     "whole": 50000,
+     "rate": "50,000"
     },
     {
      "drop_rate": 100000,
-     "rate": "100,000",
      "half": 50000,
-     "whole": 100000
+     "whole": 100000,
+     "rate": "100,000"
     },
     {
      "drop_rate": 250000,
-     "rate": "250,000",
      "half": 125000,
-     "whole": 250000
+     "whole": 250000,
+     "rate": "250,000"
     },
     {
      "drop_rate": 500000,
-     "rate": "500,000",
      "half": 250000,
-     "whole": 500000
+     "whole": 500000,
+     "rate": "500,000"
     },
     {
      "drop_rate": 1000000,
-     "rate": "1,000,000",
      "half": 500000,
-     "whole": 1000000
+     "whole": 1000000,
+     "rate": "1,000,000"
     },
     {
      "drop_rate": 2000000,
-     "rate": "2,000,000",
      "half": 1000000,
-     "whole": 2000000
+     "whole": 2000000,
+     "rate": "2,000,000"
     }
    ],
    "fields": [
@@ -414,7 +414,6 @@
    "rows": [
     {
      "key": "total",
-     "what": "Total Family Level",
      "levels": [
       {
        "value": 0
@@ -530,11 +529,11 @@
       {
        "value": 1000000
       }
-     ]
+     ],
+     "what": "Total Family Level"
     },
     {
      "key": "average",
-     "what": "Average Character Level",
      "levels": [
       {
        "value": null
@@ -650,7 +649,8 @@
       {
        "value": 27028
       }
-     ]
+     ],
+     "what": "Average Character Level"
     }
    ],
    "fields": [

@@ -23,7 +23,7 @@
 ### AllShimmerBonuses
 
 ```python
-max(1, min(4, 1 + 100 * Sailing("ArtifactBonus", 31, 0) / 100))
+max(1, min(10, 1 + 100 * Sailing("ArtifactBonus", 31, 0) / 100))
 ```
 
 **Uses:** `Sailing`  

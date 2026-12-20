@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -10,28 +10,18 @@
    "rows": [
     {
      "boss": "wolf",
-     "page": "Amarok",
      "area": "End Of The Road",
      "world": "Blunder Hills",
      "keyItem": {
       "item": "Key1",
       "name": "Forest Villa Key"
      },
+     "page": "Amarok",
      "hit": null,
      "difficulties": [
       {
        "id": "wolfA",
-       "label": "Normal",
-       "name": "Amarok",
-       "image": "Amarok (boss).png",
-       "health": 60000,
        "healthTimes": null,
-       "defence": 5,
-       "accuracy": [
-        2.5,
-        7.5
-       ],
-       "exp": 15000,
        "keys": 1,
        "attacks": [
         {
@@ -64,26 +54,26 @@
         }
        ],
        "card": {
+        "chance": 0.04,
         "item": "CardsZ2",
         "name": "Amarok Card",
         "effect": "+{% Skill AFK gain rate",
-        "bonus": 2.5,
-        "chance": 0.04
-       }
+        "bonus": 2.5
+       },
+       "health": 60000,
+       "defence": 5,
+       "accuracy": [
+        2.5,
+        7.5
+       ],
+       "exp": 15000,
+       "label": "Normal",
+       "name": "Amarok",
+       "image": "Amarok (boss).png"
       },
       {
        "id": "wolfB",
-       "label": "Chaotic",
-       "name": "Chaotic Amarok",
-       "image": "Amarok (Chaotic boss).png",
-       "health": 8000000,
        "healthTimes": null,
-       "defence": 1350,
-       "accuracy": [
-        675,
-        2025
-       ],
-       "exp": 400000,
        "keys": 5,
        "attacks": [
         {
@@ -116,26 +106,26 @@
         }
        ],
        "card": {
+        "chance": 0.02,
         "item": "CardsZ4",
         "name": "Chaotic Amarok Card",
         "effect": "+{% Fighting AFK gain rate",
-        "bonus": 2.5,
-        "chance": 0.02
-       }
+        "bonus": 2.5
+       },
+       "health": 8000000,
+       "defence": 1350,
+       "accuracy": [
+        675,
+        2025
+       ],
+       "exp": 400000,
+       "label": "Chaotic",
+       "name": "Chaotic Amarok",
+       "image": "Amarok (Chaotic boss).png"
       },
       {
        "id": "wolfC",
-       "label": "Radiant",
-       "name": "Radiant Amarok",
-       "image": "Amarok (Nightmare boss).png",
-       "health": 100000000,
        "healthTimes": null,
-       "defence": 8000,
-       "accuracy": [
-        4000,
-        12000
-       ],
-       "exp": 50000000,
        "keys": 30,
        "attacks": [
         {
@@ -168,39 +158,39 @@
         }
        ],
        "card": {
+        "chance": 0.02,
         "item": "CardsZ14",
         "name": "Radiant Amarok Card",
         "effect": "+{ Weapon Power",
-        "bonus": 3,
-        "chance": 0.02
-       }
+        "bonus": 3
+       },
+       "health": 100000000,
+       "defence": 8000,
+       "accuracy": [
+        4000,
+        12000
+       ],
+       "exp": 50000000,
+       "label": "Radiant",
+       "name": "Radiant Amarok",
+       "image": "Amarok (Nightmare boss).png"
       }
      ]
     },
     {
      "boss": "Boss2",
-     "page": "Efaunt",
      "area": "Efaunt's Tomb",
      "world": "Yum-Yum Desert",
      "keyItem": {
       "item": "Key2",
       "name": "Efaunt's Tomb Key"
      },
+     "page": "Efaunt",
      "hit": null,
      "difficulties": [
       {
        "id": "Boss2A",
-       "label": "Normal",
-       "name": "Efaunt",
-       "image": "Efaunt (boss).png",
-       "health": 4000000,
        "healthTimes": null,
-       "defence": 150,
-       "accuracy": [
-        75,
-        225
-       ],
-       "exp": 100000,
        "keys": 1,
        "attacks": [
         {
@@ -233,26 +223,26 @@
         }
        ],
        "card": {
+        "chance": 0.025,
         "item": "CardsZ3",
         "name": "Efaunt Card",
         "effect": "+{% EXP from monsters",
-        "bonus": 5,
-        "chance": 0.025
-       }
+        "bonus": 5
+       },
+       "health": 4000000,
+       "defence": 150,
+       "accuracy": [
+        75,
+        225
+       ],
+       "exp": 100000,
+       "label": "Normal",
+       "name": "Efaunt",
+       "image": "Efaunt (boss).png"
       },
       {
        "id": "Boss2B",
-       "label": "Chaotic",
-       "name": "Chaotic Efaunt",
-       "image": "Efaunt (Chaotic boss).png",
-       "health": 30000000,
        "healthTimes": null,
-       "defence": 3000,
-       "accuracy": [
-        1500,
-        4500
-       ],
-       "exp": 2000000,
        "keys": 5,
        "attacks": [
         {
@@ -285,26 +275,26 @@
         }
        ],
        "card": {
+        "chance": 0.016,
         "item": "CardsZ7",
         "name": "Chaotic Efaunt Card",
         "effect": "+{% Skill EXP",
-        "bonus": 3.75,
-        "chance": 0.016
-       }
+        "bonus": 3.75
+       },
+       "health": 30000000,
+       "defence": 3000,
+       "accuracy": [
+        1500,
+        4500
+       ],
+       "exp": 2000000,
+       "label": "Chaotic",
+       "name": "Chaotic Efaunt",
+       "image": "Efaunt (Chaotic boss).png"
       },
       {
        "id": "Boss2C",
-       "label": "Gilded",
-       "name": "Gilded Efaunt",
-       "image": "Efaunt (Nightmare boss).png",
-       "health": 400000000,
        "healthTimes": null,
-       "defence": 15000,
-       "accuracy": [
-        7500,
-        22500
-       ],
-       "exp": 100000000,
        "keys": 40,
        "attacks": [
         {
@@ -337,39 +327,39 @@
         }
        ],
        "card": {
+        "chance": 0.02,
         "item": "CardsZ15",
         "name": "Gilded Efaunt Card",
         "effect": "+{ Star Talent Pts (Passive)",
-        "bonus": 15,
-        "chance": 0.02
-       }
+        "bonus": 15
+       },
+       "health": 400000000,
+       "defence": 15000,
+       "accuracy": [
+        7500,
+        22500
+       ],
+       "exp": 100000000,
+       "label": "Gilded",
+       "name": "Gilded Efaunt",
+       "image": "Efaunt (Nightmare boss).png"
       }
      ]
     },
     {
      "boss": "Boss3",
-     "page": "Chizoar",
      "area": "Chizoar's Cavern",
      "world": "Frostbite Tundra",
      "keyItem": {
       "item": "Key3",
       "name": "Chizoar's Cavern Key"
      },
+     "page": "Chizoar",
      "hit": null,
      "difficulties": [
       {
        "id": "Boss3A",
-       "label": "Normal",
-       "name": "Chizoar",
-       "image": "Chizoar (boss).png",
-       "health": 20000000,
        "healthTimes": null,
-       "defence": 1250,
-       "accuracy": [
-        625,
-        1875
-       ],
-       "exp": 750000,
        "keys": 1,
        "attacks": [
         {
@@ -394,26 +384,26 @@
         }
        ],
        "card": {
+        "chance": 0.007,
         "item": "CardsZ8",
         "name": "Chizoar Card",
         "effect": "+{% Cog Build Spd (Passive)",
-        "bonus": 8,
-        "chance": 0.007
-       }
+        "bonus": 8
+       },
+       "health": 20000000,
+       "defence": 1250,
+       "accuracy": [
+        625,
+        1875
+       ],
+       "exp": 750000,
+       "label": "Normal",
+       "name": "Chizoar",
+       "image": "Chizoar (boss).png"
       },
       {
        "id": "Boss3B",
-       "label": "Chaotic",
-       "name": "Chaotic Chizoar",
-       "image": "Chizoar (Chaotic boss).png",
-       "health": 250000000,
        "healthTimes": null,
-       "defence": 7500,
-       "accuracy": [
-        3750,
-        11250
-       ],
-       "exp": 10000000,
        "keys": 5,
        "attacks": [
         {
@@ -438,26 +428,26 @@
         }
        ],
        "card": {
+        "chance": 0.004,
         "item": "CardsZ9",
         "name": "Chaotic Chizoar Card",
         "effect": "+{% Shrine Effects (Passive)",
-        "bonus": 5,
-        "chance": 0.004
-       }
+        "bonus": 5
+       },
+       "health": 250000000,
+       "defence": 7500,
+       "accuracy": [
+        3750,
+        11250
+       ],
+       "exp": 10000000,
+       "label": "Chaotic",
+       "name": "Chaotic Chizoar",
+       "image": "Chizoar (Chaotic boss).png"
       },
       {
        "id": "Boss3C",
-       "label": "Blighted",
-       "name": "Blighted Chizoar",
-       "image": "Chizoar (Nightmare boss).png",
-       "health": 2000000000,
        "healthTimes": null,
-       "defence": 25000,
-       "accuracy": [
-        12500,
-        37500
-       ],
-       "exp": 500000000,
        "keys": 50,
        "attacks": [
         {
@@ -490,112 +480,121 @@
         }
        ],
        "card": {
+        "chance": 0.002,
         "item": "CardsZ16",
         "name": "Blighted Chizoar Card",
         "effect": "+{% All Stat",
-        "bonus": 1.5,
-        "chance": 0.002
-       }
+        "bonus": 1.5
+       },
+       "health": 2000000000,
+       "defence": 25000,
+       "accuracy": [
+        12500,
+        37500
+       ],
+       "exp": 500000000,
+       "label": "Blighted",
+       "name": "Blighted Chizoar",
+       "image": "Chizoar (Nightmare boss).png"
       }
      ]
     },
     {
      "boss": "Boss4",
-     "page": "Massive Troll",
      "area": "Enclave a la Troll",
      "world": "Hyperion Nebula",
      "keyItem": {
       "item": "Key4",
       "name": "Troll's Enclave Key"
      },
+     "page": "Massive Troll",
      "hit": {
       "kind": "round"
      },
      "difficulties": [
       {
        "id": "Boss4A",
-       "label": "Normal",
-       "name": "Massive Troll",
-       "image": "Massive Troll (boss).png",
-       "health": 80000000,
        "healthTimes": null,
+       "keys": 1,
+       "attacks": [],
+       "card": {
+        "chance": 0.004,
+        "item": "CardsZ10",
+        "name": "Massive Troll Card",
+        "effect": "+{% Kitchen Speed (Passive)",
+        "bonus": 6
+       },
+       "health": 80000000,
        "defence": 2500,
        "accuracy": [
         1250,
         3750
        ],
        "exp": 750000,
-       "keys": 1,
-       "attacks": [],
-       "card": {
-        "item": "CardsZ10",
-        "name": "Massive Troll Card",
-        "effect": "+{% Kitchen Speed (Passive)",
-        "bonus": 6,
-        "chance": 0.004
-       }
+       "label": "Normal",
+       "name": "Massive Troll",
+       "image": "Massive Troll (boss).png"
       },
       {
        "id": "Boss4B",
-       "label": "Chaotic",
-       "name": "Chaotic Troll",
-       "image": "Massive Troll (Chaotic boss).png",
-       "health": 350000000,
        "healthTimes": null,
+       "keys": 5,
+       "attacks": [],
+       "card": {
+        "chance": 0.002,
+        "item": "CardsZ11",
+        "name": "Chaotic Troll Card",
+        "effect": "+{% All Skill Efficiency",
+        "bonus": 10
+       },
+       "health": 350000000,
        "defence": 5,
        "accuracy": [
         2.5,
         7.5
        ],
        "exp": 30000000,
-       "keys": 5,
-       "attacks": [],
-       "card": {
-        "item": "CardsZ11",
-        "name": "Chaotic Troll Card",
-        "effect": "+{% All Skill Efficiency",
-        "bonus": 10,
-        "chance": 0.002
-       }
+       "label": "Chaotic",
+       "name": "Chaotic Troll",
+       "image": "Massive Troll (Chaotic boss).png"
       },
       {
        "id": "Boss4C",
-       "label": "Blitzkrieg",
-       "name": "Blitzkrieg Troll",
-       "image": "Massive Troll (Nightmare boss).png",
-       "health": 2000000000,
        "healthTimes": null,
+       "keys": 60,
+       "attacks": [],
+       "card": {
+        "chance": 0.003,
+        "item": "CardsZ17",
+        "name": "Blitzkrieg Troll Card",
+        "effect": "+{% Total Damage",
+        "bonus": 7
+       },
+       "health": 2000000000,
        "defence": 25,
        "accuracy": [
         12.5,
         37.5
        ],
        "exp": 1000000000,
-       "keys": 60,
-       "attacks": [],
-       "card": {
-        "item": "CardsZ17",
-        "name": "Blitzkrieg Troll Card",
-        "effect": "+{% Total Damage",
-        "bonus": 7,
-        "chance": 0.003
-       }
+       "label": "Blitzkrieg",
+       "name": "Blitzkrieg Troll",
+       "image": "Massive Troll (Nightmare boss).png"
       }
      ]
     },
     {
      "boss": "Boss5",
-     "page": "Kattlekruk",
      "area": "KattleKruk's Volcano",
      "world": "Smolderin' Plateau",
      "keyItem": {
       "item": "Key5",
       "name": "Kruk's Volcano Key"
      },
+     "page": "Kattlekruk",
      "hit": {
       "kind": "minions",
       "id": "w5b6",
-      "name": "Biggole Mole",
       "damage": 25000,
       "defence0": 23605.67,
       "seconds": 15,
@@ -603,112 +602,113 @@
        1.5,
        2,
        2
-      ]
+      ],
+      "name": "Biggole Mole"
      },
      "difficulties": [
       {
        "id": "Boss5A",
-       "label": "Normal",
-       "name": "Kattlekruk",
-       "image": "Kattlekruk (boss).png",
-       "health": 100000000000,
        "healthTimes": 100,
+       "keys": 1,
+       "attacks": [],
+       "card": {
+        "chance": 0.0008,
+        "item": "CardsZ18",
+        "name": "Kattlekruk Card",
+        "effect": "+{% Sailing Speed (Passive)",
+        "bonus": 6
+       },
+       "health": 100000000000,
        "defence": 2500,
        "accuracy": [
         1250,
         3750
        ],
        "exp": 20000000,
-       "keys": 1,
-       "attacks": [],
-       "card": {
-        "item": "CardsZ18",
-        "name": "Kattlekruk Card",
-        "effect": "+{% Sailing Speed (Passive)",
-        "bonus": 6,
-        "chance": 0.0008
-       }
+       "label": "Normal",
+       "name": "Kattlekruk",
+       "image": "Kattlekruk (boss).png"
       },
       {
        "id": "Boss5B",
-       "label": "Chaotic",
-       "name": "Chaotic Kattlekruk",
-       "image": "Kattlekruk (Chaotic boss).png",
-       "health": 2500000000000,
        "healthTimes": 2500,
+       "keys": 5,
+       "attacks": [],
+       "card": {
+        "chance": 0.0008,
+        "item": "CardsZ19",
+        "name": "Chaotic Kattlekruk Card",
+        "effect": "+{% EXP from monsters",
+        "bonus": 8
+       },
+       "health": 2500000000000,
        "defence": 5,
        "accuracy": [
         2.5,
         7.5
        ],
        "exp": 700000000,
-       "keys": 5,
-       "attacks": [],
-       "card": {
-        "item": "CardsZ19",
-        "name": "Chaotic Kattlekruk Card",
-        "effect": "+{% EXP from monsters",
-        "bonus": 8,
-        "chance": 0.0008
-       }
+       "label": "Chaotic",
+       "name": "Chaotic Kattlekruk",
+       "image": "Kattlekruk (Chaotic boss).png"
       },
       {
        "id": "Boss5C",
-       "label": "Sacrilegious",
-       "name": "Sacrilegious Kattlekruk",
-       "image": "Kattlekruk (Nightmare boss).png",
-       "health": 1000000000000000,
        "healthTimes": 1000000,
+       "keys": 70,
+       "attacks": [],
+       "card": {
+        "chance": 0.0008,
+        "item": "CardsZ20",
+        "name": "Sacrilegious Kattlekruk Card",
+        "effect": "+{% Money from Monsters",
+        "bonus": 18
+       },
+       "health": 1000000000000000,
        "defence": 25,
        "accuracy": [
         12.5,
         37.5
        ],
        "exp": 2000000000,
-       "keys": 70,
-       "attacks": [],
-       "card": {
-        "item": "CardsZ20",
-        "name": "Sacrilegious Kattlekruk Card",
-        "effect": "+{% Money from Monsters",
-        "bonus": 18,
-        "chance": 0.0008
-       }
+       "label": "Sacrilegious",
+       "name": "Sacrilegious Kattlekruk",
+       "image": "Kattlekruk (Nightmare boss).png"
       }
      ]
     },
     {
      "boss": "Boss6",
-     "page": "Emperor",
      "area": "Emperor's Castle",
      "world": "Spirited Valley",
      "keyItem": null,
+     "page": "Emperor",
      "hit": {
       "kind": "share",
+      "heal": 0.02,
       "share": 0.1,
-      "cap": 9999999,
-      "heal": 0.02
+      "cap": 9999999
      },
      "difficulties": [
       {
        "id": "Boss6A",
-       "label": "Normal",
-       "name": "Emperor",
-       "image": "Emperor (boss).png",
-       "health": 135000000000000,
        "healthTimes": null,
-       "defence": null,
-       "accuracy": null,
-       "exp": null,
        "keys": null,
        "attacks": [],
        "card": {
+        "chance": 0.001,
         "item": "CardsZ21",
         "name": "Emperor Card",
         "effect": "+{% Total Drop Rate",
-        "bonus": 12,
-        "chance": 0.001
-       }
+        "bonus": 12
+       },
+       "health": 135000000000000,
+       "defence": null,
+       "accuracy": null,
+       "exp": null,
+       "label": "Normal",
+       "name": "Emperor",
+       "image": "Emperor (boss).png"
       }
      ]
     }
@@ -893,58 +893,6 @@
      "base": 135000000000000,
      "ratio": 1.52,
      "cycle": 48,
-     "healthFormula": "135000000000000 * pow(1.52, L - 1)",
-     "rewardFormula": "(L - 1) % 48",
-     "rewards": [
-      "1.30x Ninja Stealth",
-      "1.05x Deathbringer Extra Bones",
-      "1.30x Ninja Stealth",
-      "20% cheaper Farming Upgrades",
-      "1.05x Deathbringer Extra Bones",
-      "1.05x Windwalker Extra Dust",
-      "1.30x Ninja Stealth",
-      "20% cheaper Farming Upgrades",
-      "1.05x Windwalker Extra Dust",
-      "+1 Opals",
-      "1.05x Deathbringer Extra Bones",
-      "1.30x Ninja Stealth",
-      "20% cheaper Farming Upgrades",
-      "1.05x Windwalker Extra Dust",
-      "+15% Equinox Bar Fill Rate",
-      "1.30x Ninja Stealth",
-      "1.05x Deathbringer Extra Bones",
-      "20% cheaper Farming Upgrades",
-      "1.05x Windwalker Extra Dust",
-      "1.30x Ninja Stealth",
-      "1.05x Arcane Cultist Extra Tachyons",
-      "+15% Equinox Bar Fill Rate",
-      "1.05x Windwalker Extra Dust",
-      "20% cheaper Farming Upgrades",
-      "1.50x Gaming Bit gain",
-      "1.30x Ninja Stealth",
-      "1.05x Deathbringer Extra Bones",
-      "+1 Opals",
-      "+15% Equinox Bar Fill Rate",
-      "1.05x Windwalker Extra Dust",
-      "+10% Drop Rate",
-      "1.01x Summoning Winner Bonuses",
-      "1.30x Ninja Stealth",
-      "1.50x Gaming Bit gain",
-      "1.05x Arcane Cultist Extra Tachyons",
-      "+5% something World 7ish",
-      "20% cheaper Farming Upgrades",
-      "1.05x Deathbringer Extra Bones",
-      "1.50x Gaming Bit gain",
-      "+5% something World 7ish",
-      "1.05x Windwalker Extra Dust",
-      "+15% Equinox Bar Fill Rate",
-      "1.50x Gaming Bit gain",
-      "1.05x Arcane Cultist Extra Tachyons",
-      "1.30x Ninja Stealth",
-      "20% cheaper Farming Upgrades",
-      "+10% Drop Rate",
-      "1.05x Deathbringer Extra Bones"
-     ],
      "bonuses": [
       {
        "text": "}x Ninja Stealth",
@@ -1054,6 +1002,58 @@
         "counter": "award"
        }
       }
+     ],
+     "healthFormula": "135000000000000 * pow(1.52, L - 1)",
+     "rewardFormula": "(L - 1) % 48",
+     "rewards": [
+      "1.30x Ninja Stealth",
+      "1.05x Deathbringer Extra Bones",
+      "1.30x Ninja Stealth",
+      "20% cheaper Farming Upgrades",
+      "1.05x Deathbringer Extra Bones",
+      "1.05x Windwalker Extra Dust",
+      "1.30x Ninja Stealth",
+      "20% cheaper Farming Upgrades",
+      "1.05x Windwalker Extra Dust",
+      "+1 Opals",
+      "1.05x Deathbringer Extra Bones",
+      "1.30x Ninja Stealth",
+      "20% cheaper Farming Upgrades",
+      "1.05x Windwalker Extra Dust",
+      "+15% Equinox Bar Fill Rate",
+      "1.30x Ninja Stealth",
+      "1.05x Deathbringer Extra Bones",
+      "20% cheaper Farming Upgrades",
+      "1.05x Windwalker Extra Dust",
+      "1.30x Ninja Stealth",
+      "1.05x Arcane Cultist Extra Tachyons",
+      "+15% Equinox Bar Fill Rate",
+      "1.05x Windwalker Extra Dust",
+      "20% cheaper Farming Upgrades",
+      "1.50x Gaming Bit gain",
+      "1.30x Ninja Stealth",
+      "1.05x Deathbringer Extra Bones",
+      "+1 Opals",
+      "+15% Equinox Bar Fill Rate",
+      "1.05x Windwalker Extra Dust",
+      "+10% Drop Rate",
+      "1.01x Summoning Winner Bonuses",
+      "1.30x Ninja Stealth",
+      "1.50x Gaming Bit gain",
+      "1.05x Arcane Cultist Extra Tachyons",
+      "+5% something World 7ish",
+      "20% cheaper Farming Upgrades",
+      "1.05x Deathbringer Extra Bones",
+      "1.50x Gaming Bit gain",
+      "+5% something World 7ish",
+      "1.05x Windwalker Extra Dust",
+      "+15% Equinox Bar Fill Rate",
+      "1.50x Gaming Bit gain",
+      "1.05x Arcane Cultist Extra Tachyons",
+      "1.30x Ninja Stealth",
+      "20% cheaper Farming Upgrades",
+      "+10% Drop Rate",
+      "1.05x Deathbringer Extra Bones"
      ],
      "rows": [
       {

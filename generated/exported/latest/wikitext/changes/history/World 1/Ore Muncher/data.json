@@ -1,0 +1,1456 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 1",
+ "system": "Ore Muncher",
+ "builds": [
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Munch Foods",
+     "new": [
+      {
+       "name": "Sparkie Bites",
+       "key": "0:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Multiplies your Mining EXP Gain by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 0 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Sizzling Sparkie Skewers",
+       "key": "0:1",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Effect",
+         "after": "All Ore Munchers gain $ EXP per AFK Hour claimed!"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 0 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Sparkie Roast with Gravy",
+       "key": "0:2",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your Artifact Find Chance in Sailing by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 0 · 2) 2"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Sparkie Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Smoked Flintil Rib Platter",
+       "key": "0:3",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Increases your Equinox Bar Fill Rate in World 3 by +{3 per level}%"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 0 · 2) 3"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Flintil Brisket with Gravy",
+       "key": "0:4",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Multiplies your Bit Gain in Gaming by {1 + 0.1 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 0 · 2) 4"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Flintil Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Lunarite Cheese Chunks",
+       "key": "1:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your total Mining Efficiency by {1 + 0.1 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 1 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Toasted Lunarite Dumplings",
+       "key": "1:1",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|41.2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Each Ore Muncher Rank reduces their Feed Cost by +$%"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 1 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Lunarite Pizza with Extra Zs",
+       "key": "1:2",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your total Spelunking POW by {1 + 0.1 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 1 · 2) 2"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Lunarite Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Buttery Celestium Croissants",
+       "key": "1:3",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your Research EXP Gain by +{5 per level}%"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 1 · 2) 3"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Celestium Breakfast Buffet",
+       "key": "1:4",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts currency gain for DB, WW, and AC Masterclasses by {1 + 0.2 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 1 · 2) 4"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Celestium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Faberge Eggwhites",
+       "key": "2:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Multiplies your Mining EXP Gain by {1 + 0.1 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 2 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Deviled Faberge Eggs",
+       "key": "2:1",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts the EXP Gain for all Ore Munchers by +{2 per level}%"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 2 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Faberge Omelet with Hash Greys",
+       "key": "2:2",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Ninja Stealth in Sneaking by {1 + 0.25 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 2 · 2) 2"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Faberge Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Extra-Rare Vampirium Steak Platter",
+       "key": "2:3",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Cooking Mastery EXP Gain in Cooking by {1 + 0.1 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 2 · 2) 3"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Vampirium Prime Rib with Blood Sauce on the Side",
+       "key": "2:4",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Minehead Currency Gain in Research by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 2 · 2) 4"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Vampirium Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Glausse Cookie Clusters",
+       "key": "3:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your total Mining Efficiency by {1 + 0.15 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 3 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Glazed Glausse Donuts",
+       "key": "3:1",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Reduces the Feed Cost of all Ore Munchers by {1 + 0.02 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 3 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Glausse Pancakes with Maple Syrup",
+       "key": "3:2",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.16}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Sushi Bucks Gain in Research by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 3 · 2) 2"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Glausse Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Garf-Style Evermere Lasagna",
+       "key": "3:3",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts all Essence Gain in Summoning by {1 + 0.1 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 3 · 2) 3"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Evermere Pasta Buffet with Garlic Bread",
+       "key": "3:4",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Hour Lumi Gains in the Menagerie by {1 + 0.01 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 3 · 2) 4"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Evermere Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Molt Nuggets",
+       "key": "4:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Multiplies your Mining EXP Gain by {1 + 0.2 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 4 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Extra Spicy Molt Wings",
+       "key": "4:1",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts the EXP Gain for all Ore Munchers by +{5 per level}%"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 4 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Molt Melt with Grilled Onions",
+       "key": "4:2",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Orion, Poppy, and Bubba currency gains by {1 + 0.15 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 4 · 2) 2"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Molt Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Triple Layer Bauble Cake",
+       "key": "4:3",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.14}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts Jelly Operator Bloodcell gain in Research by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 4 · 2) 3"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Rank",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Bauble Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Gemerald Gummies",
+       "key": "5:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your total Mining Efficiency by {1 + 0.25 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 5 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Crispy Gemerald Spring Rolls",
+       "key": "5:1",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Reduces the Feed Cost of all Ore Munchers by {1 + 0.05 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 5 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Gemerald Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Quartz Crackers",
+       "key": "6:0",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts your total Mining Efficiency by {1 + 0.3 per level}x"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 6 · 2) 0"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        }
+       ]
+      },
+      {
+       "name": "Sugar Coated Quartz Pretzels",
+       "key": "6:1",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost growth",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Effect",
+         "after": "Boosts the EXP Gain for all Ore Munchers by +{10 per level}%"
+        },
+        {
+         "label": "Cost",
+         "inside": [
+          {
+           "label": "Fact",
+           "after": "ore munch rules"
+          },
+          {
+           "label": "Rule",
+           "after": "CostQTY"
+          },
+          {
+           "label": "Arguments",
+           "after": "1) 6 · 2) 1"
+          },
+          {
+           "label": "Input",
+           "after": "L"
+          }
+         ]
+        },
+        {
+         "label": "Cost item",
+         "after": "{{ItemDisplay|Quartz Ore}}"
+        }
+       ]
+      }
+     ],
+     "table": "Ore Munch Foods",
+     "place": [
+      "World 1",
+      "Ore Muncher"
+     ],
+     "repository": "OreMunchFoods",
+     "arrived": true
+    },
+    {
+     "name": "Muncher",
+     "new": [
+      {
+       "name": "Sparkie",
+       "key": "0",
+       "fields": []
+      },
+      {
+       "name": "Lunarite",
+       "key": "1",
+       "fields": []
+      },
+      {
+       "name": "Vampirium",
+       "key": "2",
+       "fields": []
+      },
+      {
+       "name": "Evermere",
+       "key": "3",
+       "fields": []
+      },
+      {
+       "name": "Bauble",
+       "key": "4",
+       "fields": []
+      },
+      {
+       "name": "Topazium",
+       "key": "5",
+       "fields": []
+      },
+      {
+       "name": "Behemoure",
+       "key": "6",
+       "fields": []
+      }
+     ],
+     "table": "Ore Muncher",
+     "place": [
+      "World 1",
+      "Ore Muncher"
+     ],
+     "repository": "OreMuncherRepo",
+     "arrived": true
+    }
+   ],
+   "size": 90635,
+   "arrived": true
+  }
+ ]
+}

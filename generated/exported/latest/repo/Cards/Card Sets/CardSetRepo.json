@@ -1,61 +1,100 @@
 {
   "Blunder Hills": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Blunder Hills",
     "bonus": "{% EXP if below Lv 50",
     "scaling": 8,
     "image": "CardSet0.png"
   },
   "Yum-Yum Desert": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Yum-Yum Desert",
     "bonus": "{% All Food Effect",
     "scaling": 10,
     "image": "CardSet1.png"
   },
   "Easy Resources": {
+    "bonusCurve": {"kind": "add", "per": 8, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Easy Resources",
     "bonus": "{% Skill Efficiency",
     "scaling": 8,
     "image": "CardSet2.png"
   },
   "Medium Resources": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Medium Resources",
     "bonus": "{% Skill EXP Gain",
     "scaling": 5,
     "image": "CardSet3.png"
   },
-  "Frostbite Tundra": {"name": "Frostbite Tundra", "bonus": "{% DEF and ACC", "scaling": 5, "image": "CardSet4.png"},
+  "Frostbite Tundra": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "Frostbite Tundra",
+    "bonus": "{% DEF and ACC",
+    "scaling": 5,
+    "image": "CardSet4.png"
+  },
   "Hard Resources": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Hard Resources",
     "bonus": "{% Skill AFK Gain Rate",
     "scaling": 2,
     "image": "CardSet5.png"
   },
-  "Hyperion Nebula": {"name": "Hyperion Nebula", "bonus": "{% Crit Chance", "scaling": 6, "image": "CardSet6.png"},
+  "Hyperion Nebula": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "Hyperion Nebula",
+    "bonus": "{% Crit Chance",
+    "scaling": 6,
+    "image": "CardSet6.png"
+  },
   "Smolderin' Plateau": {
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Smolderin' Plateau",
     "bonus": "{% Fight AFK Gain Rate",
     "scaling": 2,
     "image": "CardSet8.png"
   },
   "Spirited Valley": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Spirited Valley",
     "bonus": "{% Multikill Per Tier",
     "scaling": 6,
     "image": "CardSet9.png"
   },
   "Shimmerfin Deep": {
+    "bonusCurve": {"kind": "add", "per": 10, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Shimmerfin Deep",
     "bonus": "{% Class Exp (Multi)",
     "scaling": 10,
     "image": "CardSet10.png"
   },
   "Extreme Resources": {
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "name": "Extreme Resources",
     "bonus": "{% Skill Exp (Multi)",
     "scaling": 25,
     "image": "CardSet11.png"
   },
-  "Dungeons": {"name": "Dungeons", "bonus": "{% more Dungeon Credits", "scaling": 5, "image": "CardSet7.png"},
-  "Bosses": {"name": "Bosses", "bonus": "{% Dmg, Drop, and EXP", "scaling": 6, "image": "CardSet26.png"},
-  "Event": {"name": "Event", "bonus": "{% Drop Rate", "scaling": 7, "image": "CardSet25.png"}
+  "Dungeons": {
+    "bonusCurve": {"kind": "add", "per": 5, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "Dungeons",
+    "bonus": "{% more Dungeon Credits",
+    "scaling": 5,
+    "image": "CardSet7.png"
+  },
+  "Bosses": {
+    "bonusCurve": {"kind": "add", "per": 6, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "Bosses",
+    "bonus": "{% Dmg, Drop, and EXP",
+    "scaling": 6,
+    "image": "CardSet26.png"
+  },
+  "Event": {
+    "bonusCurve": {"kind": "add", "per": 7, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "name": "Event",
+    "bonus": "{% Drop Rate",
+    "scaling": 7,
+    "image": "CardSet25.png"
+  }
 }

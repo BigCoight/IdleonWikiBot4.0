@@ -1742,6 +1742,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Fighting@1592",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentShirts41",
                     "name": "Prehistoric Parka",
                     "slot": undefined,
@@ -2787,6 +2810,29 @@ export const initStatBonusRepo = () => {
                     "via": "",
                     "viaArgument": "",
                     "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Fighting@1592",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "map 306",
                     "target": "",
                     "stacks": [
                         "multiplier group"
@@ -4853,6 +4899,29 @@ export const initStatBonusRepo = () => {
                     "term": "EtcBonuses('24')",
                     "text": "7% Skill Afk Gain",
                     "termWords": "% SKILL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Mining@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
                     "percent": false,
                     "via": "",
                     "viaArgument": "",
@@ -7773,6 +7842,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Choppin@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentShirts41",
                     "name": "Prehistoric Parka",
                     "slot": undefined,
@@ -10659,6 +10751,29 @@ export const initStatBonusRepo = () => {
                     "term": "EtcBonuses('24')",
                     "text": "7% Skill Afk Gain",
                     "termWords": "% SKILL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Fishing@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
                     "percent": false,
                     "via": "",
                     "viaArgument": "",
@@ -13602,6 +13717,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Catching@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentShirts41",
                     "name": "Prehistoric Parka",
                     "slot": undefined,
@@ -16505,6 +16643,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Cooking@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentShirts41",
                     "name": "Prehistoric Parka",
                     "slot": undefined,
@@ -19270,6 +19431,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Laboratory@2139",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentShirts41",
                     "name": "Prehistoric Parka",
                     "slot": undefined,
@@ -21972,6 +22156,29 @@ export const initStatBonusRepo = () => {
                     "term": "EtcBonuses('24')",
                     "text": "7% Skill Afk Gain",
                     "termWords": "% SKILL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.Spelunking@2399",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
                     "percent": false,
                     "via": "",
                     "viaArgument": "",
@@ -25130,6 +25337,29 @@ export const initStatBonusRepo = () => {
                     "term": "EtcBonuses('24')",
                     "text": "7% Skill Afk Gain",
                     "termWords": "% SKILL AFK GAIN",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "AFKgainrates.AllSkills@2009",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats123",
+                    "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('59')",
+                    "text": "25% All Afk Gain",
+                    "termWords": "% ALL AFK GAIN",
                     "percent": false,
                     "via": "",
                     "viaArgument": "",
@@ -37810,7 +38040,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@1702",
+                    "group": "ArbitraryCode.MonsterCash@1706",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -37925,7 +38155,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2026",
+                    "group": "ArbitraryCode.MonsterCash@2030",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -37948,7 +38178,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2026",
+                    "group": "ArbitraryCode.MonsterCash@2030",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -37971,7 +38201,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -37994,7 +38224,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38017,7 +38247,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38040,7 +38270,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38063,7 +38293,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38086,7 +38316,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38109,7 +38339,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38132,7 +38362,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38155,7 +38385,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38178,7 +38408,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38201,7 +38431,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38224,7 +38454,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38247,7 +38477,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38270,7 +38500,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38293,7 +38523,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38316,7 +38546,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38339,7 +38569,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38362,7 +38592,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38385,7 +38615,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38408,7 +38638,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38431,7 +38661,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38454,7 +38684,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38477,7 +38707,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38500,7 +38730,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38523,7 +38753,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38546,7 +38776,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38569,7 +38799,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38592,7 +38822,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38615,7 +38845,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38638,7 +38868,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38661,7 +38891,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38684,7 +38914,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38707,7 +38937,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38730,7 +38960,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38753,7 +38983,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38776,7 +39006,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38799,7 +39029,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38822,7 +39052,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38845,7 +39075,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38868,7 +39098,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38891,7 +39121,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38914,7 +39144,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38937,7 +39167,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38960,7 +39190,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -38983,7 +39213,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39006,7 +39236,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39029,7 +39259,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39052,7 +39282,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39075,7 +39305,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 7,
                     "equipment": "",
@@ -39098,7 +39328,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39121,7 +39351,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39144,7 +39374,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39167,7 +39397,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39190,7 +39420,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39236,7 +39466,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39259,7 +39489,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39282,7 +39512,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -39328,7 +39558,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 5,
                     "equipment": "",
@@ -39351,7 +39581,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 10,
                     "equipment": "",
@@ -39374,7 +39604,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 20,
                     "equipment": "",
@@ -39397,7 +39627,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ArbitraryCode.MonsterCash@2128",
+                    "group": "ArbitraryCode.MonsterCash@2132",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -63305,6 +63535,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentNametag46",
+                    "name": "Wreath Nametag",
+                    "slot": undefined,
+                    "term": "EtcBonuses('45')",
+                    "text": "100% Total Damage",
+                    "termWords": "% TOTAL DAMAGE",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "DamageDealed.Max@10127",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentNametagReplica24",
                     "name": "Tome Expert Nametag",
                     "slot": undefined,
@@ -63333,6 +63586,29 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "EtcBonuses('45')",
                     "text": "50% Total Damage",
+                    "termWords": "% TOTAL DAMAGE",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "DamageDealed.Max@10127",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametagReplica46",
+                    "name": "Wreath Nametag",
+                    "slot": undefined,
+                    "term": "EtcBonuses('45')",
+                    "text": "100% Total Damage",
                     "termWords": "% TOTAL DAMAGE",
                     "percent": true,
                     "via": "",
@@ -76141,6 +76417,29 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
+                    "key": "EquipmentNametag46",
+                    "name": "Wreath Nametag",
+                    "slot": undefined,
+                    "term": "EtcBonuses('32')",
+                    "text": "100% Total Damage",
+                    "termWords": "% TOTAL DAMAGE",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
                     "key": "EquipmentNametagReplica24",
                     "name": "Tome Expert Nametag",
                     "slot": undefined,
@@ -76169,6 +76468,29 @@ export const initStatBonusRepo = () => {
                     "slot": undefined,
                     "term": "EtcBonuses('32')",
                     "text": "50% Total Damage",
+                    "termWords": "% TOTAL DAMAGE",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentNametagReplica46",
+                    "name": "Wreath Nametag",
+                    "slot": undefined,
+                    "term": "EtcBonuses('32')",
+                    "text": "100% Total Damage",
                     "termWords": "% TOTAL DAMAGE",
                     "percent": true,
                     "via": "",
@@ -77407,7 +77729,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF1",
-                    "name": "Eclectic Ordeal I",
+                    "name": "Knuckle Sabres I",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -77430,7 +77752,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF2",
-                    "name": "Eclectic Ordeal II",
+                    "name": "Knuckle Sabres II",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -77453,7 +77775,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF3",
-                    "name": "Eclectic Ordeal III",
+                    "name": "Knuckle Sabres III",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -77476,7 +77798,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF4",
-                    "name": "Eclectic Ordeal IV",
+                    "name": "Knuckle Sabres IV",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -77499,7 +77821,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF5",
-                    "name": "Eclectic Ordeal V",
+                    "name": "Knuckle Sabres V",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -80955,7 +81277,7 @@ export const initStatBonusRepo = () => {
                         "gate",
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -80978,7 +81300,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81024,7 +81346,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81047,7 +81369,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81070,7 +81392,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81093,7 +81415,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81116,7 +81438,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81139,7 +81461,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81162,7 +81484,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81208,7 +81530,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81531,7 +81853,7 @@ export const initStatBonusRepo = () => {
                         "cap",
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -81739,7 +82061,7 @@ export const initStatBonusRepo = () => {
                         "multiplier",
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82069,6 +82391,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "StampA44",
+                    "name": "Gud EXP Stamp",
+                    "slot": undefined,
+                    "term": "StampBonusOfTypeX('classxp')",
+                    "text": "+{% Class EXP Multi",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "EquinoxChallengeRepo",
                     "key": "70",
                     "name": "70",
@@ -82199,7 +82544,30 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
+                    "divides": false,
+                    "scale": 2,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "CardRepo",
+                    "key": "Y26",
+                    "name": "Giftmas Snowman Friend Card",
+                    "slot": undefined,
+                    "term": "RunCodeOfTypeXforThingY('CardLv', 'xmasEvent5')",
+                    "text": "+{% Class EXP (Passive)",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 2,
                     "equipment": "",
@@ -82222,7 +82590,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82245,7 +82613,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82268,7 +82636,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82291,7 +82659,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82314,7 +82682,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82337,7 +82705,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82360,30 +82728,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
-                    "divides": false,
-                    "scale": 1,
-                    "equipment": "",
-                    "into": "",
-                    "intoName": ""
-                },
-                {
-                    "repository": "ItemRepo",
-                    "key": "StampA44",
-                    "name": "Gud EXP Stamp",
-                    "slot": undefined,
-                    "term": "StampBonusOfTypeX('classxp')",
-                    "text": "+{% Class EXP Multi",
-                    "termWords": "",
-                    "percent": false,
-                    "via": "",
-                    "viaArgument": "",
-                    "where": "",
-                    "target": "",
-                    "stacks": [
-                        "percent group"
-                    ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82406,7 +82751,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82429,7 +82774,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -82440,6 +82785,29 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "EtcBonuses('78')",
+                    "text": "30% Class Exp Multi",
+                    "termWords": "% CLASS EXP MULTI",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "EtcBonuses('78')",
                     "text": "50% Class Exp Multi",
@@ -83380,6 +83748,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats153",
+                    "name": "Comfy Fur Hat",
+                    "slot": undefined,
+                    "term": "EtcBonuses('78')",
+                    "text": "1% Class Exp Multi",
+                    "termWords": "% CLASS EXP MULTI",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "HatRackHatRepo",
                     "key": "EquipmentHats24",
                     "name": "Farmer Brimest",
@@ -83702,6 +84093,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "HatRackHatRepo",
+                    "key": "EquipmentHats153",
+                    "name": "Comfy Fur Hat",
+                    "slot": 0,
+                    "term": "EtcBonuses('78')",
+                    "text": "%_CLASS_EXP_MULTI",
+                    "termWords": "% CLASS EXP MULTI",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "CapeVineCapeRepo",
                     "key": "EquipmentCape17",
                     "name": "Gilded Emperor Wings",
@@ -83809,7 +84223,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83832,7 +84246,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83855,7 +84269,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83878,7 +84292,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83901,7 +84315,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83924,7 +84338,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83947,7 +84361,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83970,7 +84384,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -83993,7 +84407,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84016,7 +84430,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84039,7 +84453,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84062,7 +84476,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84085,7 +84499,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84108,7 +84522,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84131,7 +84545,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84154,7 +84568,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84177,7 +84591,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84200,7 +84614,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84223,7 +84637,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84246,7 +84660,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84269,7 +84683,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84292,7 +84706,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84315,7 +84729,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84338,7 +84752,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84361,7 +84775,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84384,7 +84798,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84407,7 +84821,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84430,7 +84844,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84453,7 +84867,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84476,7 +84890,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84499,7 +84913,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84522,7 +84936,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84545,7 +84959,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84568,7 +84982,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84591,7 +85005,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84614,7 +85028,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84637,7 +85051,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84660,7 +85074,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84683,7 +85097,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84706,7 +85120,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84729,7 +85143,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84752,7 +85166,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84775,7 +85189,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84798,7 +85212,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84821,7 +85235,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84844,7 +85258,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84867,7 +85281,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84890,7 +85304,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84913,7 +85327,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84936,7 +85350,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84959,7 +85373,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -84982,7 +85396,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85005,7 +85419,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85028,7 +85442,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85051,7 +85465,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85074,7 +85488,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85097,7 +85511,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85120,7 +85534,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85143,7 +85557,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85166,7 +85580,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85189,7 +85603,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85212,7 +85626,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85235,7 +85649,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85258,7 +85672,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85281,7 +85695,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85304,7 +85718,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85327,7 +85741,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85350,7 +85764,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85373,7 +85787,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85396,7 +85810,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85419,7 +85833,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85442,7 +85856,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85465,7 +85879,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85488,7 +85902,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85511,7 +85925,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85534,7 +85948,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85557,7 +85971,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85580,7 +85994,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85603,7 +86017,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85626,7 +86040,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85649,7 +86063,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85672,7 +86086,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85695,7 +86109,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85718,7 +86132,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85741,7 +86155,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85764,7 +86178,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85787,7 +86201,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85810,7 +86224,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85833,7 +86247,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85856,7 +86270,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85879,7 +86293,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85902,7 +86316,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85925,7 +86339,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85948,7 +86362,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85971,7 +86385,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -85994,7 +86408,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86017,7 +86431,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86040,7 +86454,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86063,7 +86477,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86086,7 +86500,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86109,7 +86523,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 20,
                     "equipment": "",
@@ -86132,7 +86546,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 3,
                     "equipment": "",
@@ -86155,7 +86569,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 2,
                     "equipment": "",
@@ -86178,7 +86592,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 5,
                     "equipment": "",
@@ -86201,7 +86615,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86224,7 +86638,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86247,7 +86661,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 25,
                     "equipment": "",
@@ -86270,7 +86684,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86293,7 +86707,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86316,7 +86730,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86339,7 +86753,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86362,7 +86776,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -86385,7 +86799,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "ExpMulti.0@7696",
+                    "group": "ExpMulti.0@7766",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -87581,6 +87995,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "RANK BOOST",
+                    "name": "RANK BOOST",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 7)",
+                    "text": "Plots earn +{% more Rank XP when a crop is collected",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "FarmingStuffs.PlotRankGain@121",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "ExoticMarketUpgradeRepo",
                     "key": "STABLEROOT I",
                     "name": "STABLEROOT I",
@@ -87697,16 +88134,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -88416,6 +88844,29 @@ export const initStatBonusRepo = () => {
             "name": undefined,
             "grants": [
                 {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "LAND PLOTS",
+                    "name": "LAND PLOTS",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 0)",
+                    "text": "You get { extra plots of land to plant crops in",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier group"
+                    ],
+                    "group": "FarmingStuffs.PlotOwned@43",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "GemShopItemRepo",
                     "key": "Bonuses/World 6/1",
                     "name": "Bonuses/World 6/1",
@@ -88463,16 +88914,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -89335,6 +89777,29 @@ export const initStatBonusRepo = () => {
             "name": "Crop Evolution",
             "grants": [
                 {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "BIOLOGY BOOST",
+                    "name": "BIOLOGY BOOST",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 4)",
+                    "text": "+{% chance of crop evolution, or 'next crop' chance",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "SummoningWinBonusRepo",
                     "key": "10",
                     "name": "10",
@@ -90195,14 +90660,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
-                },
-                {
                     "term": "save.OptionsListAccount[594]",
                     "reason": "save read",
                     "stacks": [
@@ -90364,6 +90821,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "PRODUCT DOUBLER",
+                    "name": "PRODUCT DOUBLER",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 5)",
+                    "text": "+{% chance for crops to be worth 2x when collected",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "floor"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "ExoticMarketUpgradeRepo",
                     "key": "DOUBLE PETAL I",
                     "name": "DOUBLE PETAL I",
@@ -90464,14 +90944,6 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "multiplier"
                     ]
-                },
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
                 }
             ],
             "places": [],
@@ -90481,6 +90953,29 @@ export const initStatBonusRepo = () => {
             "id": "FarmingStuffs.CropsOnVine",
             "name": undefined,
             "grants": [
+                {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "STRONGER VINES",
+                    "name": "STRONGER VINES",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 1)",
+                    "text": "+{% chance for +1 crop when fully grown",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
                 {
                     "repository": "GemShopItemRepo",
                     "key": "Bonuses/World 6/5",
@@ -90575,16 +91070,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -90609,6 +91095,29 @@ export const initStatBonusRepo = () => {
                         "floor"
                     ],
                     "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "NUTRITIOUS SOIL",
+                    "name": "NUTRITIOUS SOIL",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 2)",
+                    "text": "+{% growth speed for all land",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "FarmingStuffs.GrowthRate@85",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -90686,16 +91195,7 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -90720,6 +91220,29 @@ export const initStatBonusRepo = () => {
                         "floor"
                     ],
                     "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "SMARTER SEEDS",
+                    "name": "SMARTER SEEDS",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 3)",
+                    "text": "+{% farming EXP gain from all sources",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent group"
+                    ],
+                    "group": "FarmingStuffs.FarmingEXP@130",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -91374,16 +91897,7 @@ export const initStatBonusRepo = () => {
             "includes": [
                 "SkillStats.AllSkillxpMULTI"
             ],
-            "unresolved": [
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
-                        "multiplier"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
@@ -91391,6 +91905,29 @@ export const initStatBonusRepo = () => {
             "id": "FarmingStuffs.BeanTradeQTY",
             "name": "Magic Bean Trade",
             "grants": [
+                {
+                    "repository": "FarmingMarketUpgradeRepo",
+                    "key": "MORE BEENZ",
+                    "name": "MORE BEENZ",
+                    "slot": undefined,
+                    "term": "FarmingStuffs('BasketUpgQTY', 0, 6)",
+                    "text": "+{% magic beans gained when trading in crops",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
                 {
                     "repository": "JadeEmporiumUpgrade",
                     "key": "Deal Sweetening",
@@ -91582,14 +92119,6 @@ export const initStatBonusRepo = () => {
                     "term": "save.FarmCrop",
                     "reason": "save read",
                     "stacks": [
-                        "multiplier"
-                    ]
-                },
-                {
-                    "term": "save.FarmUpg",
-                    "reason": "save read",
-                    "stacks": [
-                        "gate",
                         "multiplier"
                     ]
                 }
@@ -93320,6 +93849,51 @@ export const initStatBonusRepo = () => {
             "targets": []
         }),
         new StatBonusBase(200, <StatBonusModel>{
+            "id": "Gallery.InitializeNametagBonuses",
+            "name": undefined,
+            "grants": [
+                {
+                    "repository": "EventShopUpgradeRepo",
+                    "key": "Nametag Opus",
+                    "name": "Nametag Opus",
+                    "slot": undefined,
+                    "term": "Summoning('EventShopOwned', 72, 0)",
+                    "text": "Having 5 of the same nametag now gives 3.00x bonus",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "gate"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                }
+            ],
+            "includes": [
+                "Gallery.GalleryBonusMulti"
+            ],
+            "unresolved": [
+                {
+                    "term": "save.Spelunk[17]",
+                    "reason": "save read",
+                    "stacks": [
+                        "cap",
+                        "gate",
+                        "unclassified"
+                    ]
+                }
+            ],
+            "places": [],
+            "targets": []
+        }),
+        new StatBonusBase(201, <StatBonusModel>{
             "id": "Gallery.HatrackBonusMulti",
             "name": undefined,
             "grants": [
@@ -93429,7 +94003,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(201, <StatBonusModel>{
+        new StatBonusBase(202, <StatBonusModel>{
             "id": "Gallery.CapevineBonusMulti",
             "name": undefined,
             "grants": [
@@ -93451,6 +94025,29 @@ export const initStatBonusRepo = () => {
                         "percent group"
                     ],
                     "group": "Gallery.CapevineBonusMulti@172",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "EventShopUpgradeRepo",
+                    "key": "Golden Vine",
+                    "name": "Golden Vine",
+                    "slot": undefined,
+                    "term": "Summoning('EventShopOwned', 69, 0)",
+                    "text": "+1 Golden Vine slot for the Cape Vine in W4",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "Stuff2.GoldCapeVinesOwned",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -93485,7 +94082,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(202, <StatBonusModel>{
+        new StatBonusBase(203, <StatBonusModel>{
             "id": "GamingStatType.FertilizerUpgCosts",
             "name": undefined,
             "grants": [
@@ -93568,7 +94165,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(203, <StatBonusModel>{
+        new StatBonusBase(204, <StatBonusModel>{
             "id": "GamingStatType.TotalSelectorSlots",
             "name": undefined,
             "grants": [
@@ -93624,7 +94221,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(204, <StatBonusModel>{
+        new StatBonusBase(205, <StatBonusModel>{
             "id": "GamingStatType.PaletteLuck",
             "name": undefined,
             "grants": [
@@ -94017,7 +94614,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(205, <StatBonusModel>{
+        new StatBonusBase(206, <StatBonusModel>{
             "id": "GamingStatType.PaletteBonus",
             "name": undefined,
             "grants": [
@@ -94252,7 +94849,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(206, <StatBonusModel>{
+        new StatBonusBase(207, <StatBonusModel>{
             "id": "GamingStatType.RatCrownOdds",
             "name": "King Rat Crown Chance",
             "grants": [
@@ -94385,7 +94982,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(207, <StatBonusModel>{
+        new StatBonusBase(208, <StatBonusModel>{
             "id": "GamingStatType.RatCurrencyGain",
             "name": "King Tokens",
             "grants": [
@@ -94414,11 +95011,11 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "GamingPalette",
-                    "key": "Maroon Four",
-                    "name": "Maroon Four",
+                    "key": "Magenta",
+                    "name": "Magenta",
                     "slot": undefined,
-                    "term": "GamingStatType('PaletteBonus', 34, 0)",
-                    "text": "}x total Damage for all players",
+                    "term": "GamingStatType('PaletteBonus', 36, 0)",
+                    "text": "}x extra King Tokens per hour",
                     "termWords": "",
                     "percent": true,
                     "via": "",
@@ -94518,7 +95115,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(208, <StatBonusModel>{
+        new StatBonusBase(209, <StatBonusModel>{
             "id": "GamingStatType.SnailStuff",
             "name": undefined,
             "grants": [
@@ -94639,7 +95236,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(209, <StatBonusModel>{
+        new StatBonusBase(210, <StatBonusModel>{
             "id": "GamingStatType.SproutCapacity",
             "name": undefined,
             "grants": [
@@ -94695,7 +95292,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(210, <StatBonusModel>{
+        new StatBonusBase(211, <StatBonusModel>{
             "id": "GamingStatType.MutateUpgCosts",
             "name": undefined,
             "grants": [
@@ -94729,7 +95326,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(211, <StatBonusModel>{
+        new StatBonusBase(212, <StatBonusModel>{
             "id": "GamingStatType.LogBookBitBonus",
             "name": undefined,
             "grants": [
@@ -94762,7 +95359,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(212, <StatBonusModel>{
+        new StatBonusBase(213, <StatBonusModel>{
             "id": "GamingStatType.GamingExpPCT",
             "name": "Gaming EXP",
             "grants": [
@@ -94979,7 +95576,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(213, <StatBonusModel>{
+        new StatBonusBase(214, <StatBonusModel>{
             "id": "GamingStatType.SproutValueBase",
             "name": undefined,
             "grants": [
@@ -95013,7 +95610,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(214, <StatBonusModel>{
+        new StatBonusBase(215, <StatBonusModel>{
             "id": "GamingStatType.SproutValueTOTAL",
             "name": "Gaming Bits",
             "grants": [
@@ -95852,7 +96449,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(215, <StatBonusModel>{
+        new StatBonusBase(216, <StatBonusModel>{
             "id": "GamingStatType.SproutValueNonPlantMulti",
             "name": undefined,
             "grants": [
@@ -96644,7 +97241,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(216, <StatBonusModel>{
+        new StatBonusBase(217, <StatBonusModel>{
             "id": "GamingStatType.MSA_Bonus",
             "name": undefined,
             "grants": [
@@ -96940,7 +97537,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(217, <StatBonusModel>{
+        new StatBonusBase(218, <StatBonusModel>{
             "id": "GamingStatType.NewMutantChanceDEC",
             "name": undefined,
             "grants": [
@@ -96998,7 +97595,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(218, <StatBonusModel>{
+        new StatBonusBase(219, <StatBonusModel>{
             "id": "GamingStatType.SproutGrowthTime",
             "name": "Gaming Speed",
             "grants": [
@@ -97161,7 +97758,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(219, <StatBonusModel>{
+        new StatBonusBase(220, <StatBonusModel>{
             "id": "GamingStatType.SproutGrowthCHANCEperMUT",
             "name": undefined,
             "grants": [
@@ -97195,7 +97792,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(220, <StatBonusModel>{
+        new StatBonusBase(221, <StatBonusModel>{
             "id": "GamingStatType.SproutGrowthCHANCE",
             "name": "Gaming Evolution Chance",
             "grants": [
@@ -97261,7 +97858,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(221, <StatBonusModel>{
+        new StatBonusBase(222, <StatBonusModel>{
             "id": "GamingStatType.SproutMaxEvo",
             "name": undefined,
             "grants": [
@@ -97409,7 +98006,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(222, <StatBonusModel>{
+        new StatBonusBase(223, <StatBonusModel>{
             "id": "GamingStatType.SaveSprinkler",
             "name": undefined,
             "grants": [
@@ -97442,7 +98039,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(223, <StatBonusModel>{
+        new StatBonusBase(224, <StatBonusModel>{
             "id": "GamingStatType.MaxSnailLV",
             "name": undefined,
             "grants": [
@@ -97521,7 +98118,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(224, <StatBonusModel>{
+        new StatBonusBase(225, <StatBonusModel>{
             "id": "GetBuffBonuses.GetBuffBonuses",
             "name": undefined,
             "grants": [
@@ -97569,7 +98166,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(225, <StatBonusModel>{
+        new StatBonusBase(226, <StatBonusModel>{
             "id": "GoldFoodBonuses.Filler",
             "name": undefined,
             "grants": [
@@ -98187,7 +98784,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(226, <StatBonusModel>{
+        new StatBonusBase(227, <StatBonusModel>{
             "id": "GoldFoodBonuses.GfoodBonusMULTI",
             "name": "Golden Food Bonus",
             "grants": [
@@ -98796,7 +99393,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(227, <StatBonusModel>{
+        new StatBonusBase(228, <StatBonusModel>{
             "id": "Holes.PocketDivOwned",
             "name": undefined,
             "grants": [
@@ -98844,7 +99441,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(228, <StatBonusModel>{
+        new StatBonusBase(229, <StatBonusModel>{
             "id": "Holes.VillagerExpPerHour",
             "name": "Villager EXP",
             "grants": [
@@ -99673,7 +100270,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(229, <StatBonusModel>{
+        new StatBonusBase(230, <StatBonusModel>{
             "id": "Holes.B_UPG",
             "name": undefined,
             "grants": [
@@ -99925,7 +100522,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(230, <StatBonusModel>{
+        new StatBonusBase(231, <StatBonusModel>{
             "id": "Holes.CosmoPtsLeft",
             "name": undefined,
             "grants": [
@@ -99973,7 +100570,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(231, <StatBonusModel>{
+        new StatBonusBase(232, <StatBonusModel>{
             "id": "Holes.MeasurementCost",
             "name": undefined,
             "grants": [
@@ -100015,7 +100612,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(232, <StatBonusModel>{
+        new StatBonusBase(233, <StatBonusModel>{
             "id": "Holes.MeasurementBaseBonus",
             "name": undefined,
             "grants": [
@@ -100057,7 +100654,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(233, <StatBonusModel>{
+        new StatBonusBase(234, <StatBonusModel>{
             "id": "Holes.BolaiaStudyRate",
             "name": undefined,
             "grants": [
@@ -100259,7 +100856,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(234, <StatBonusModel>{
+        new StatBonusBase(235, <StatBonusModel>{
             "id": "Holes.BucketsOwned",
             "name": undefined,
             "grants": [
@@ -100476,7 +101073,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(235, <StatBonusModel>{
+        new StatBonusBase(236, <StatBonusModel>{
             "id": "Holes.BucketFillRate",
             "name": "Bucket Fill Rate",
             "grants": [
@@ -100908,7 +101505,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(236, <StatBonusModel>{
+        new StatBonusBase(237, <StatBonusModel>{
             "id": "Holes.TotalOreREQ",
             "name": undefined,
             "grants": [
@@ -101069,7 +101666,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(237, <StatBonusModel>{
+        new StatBonusBase(238, <StatBonusModel>{
             "id": "Holes.AmpStonesOwned",
             "name": undefined,
             "grants": [
@@ -101240,7 +101837,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(238, <StatBonusModel>{
+        new StatBonusBase(239, <StatBonusModel>{
             "id": "Holes.AmpMulti",
             "name": undefined,
             "grants": [
@@ -101337,7 +101934,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(239, <StatBonusModel>{
+        new StatBonusBase(240, <StatBonusModel>{
             "id": "Holes.MonumentRewardMulti",
             "name": undefined,
             "grants": [
@@ -101517,7 +102114,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(240, <StatBonusModel>{
+        new StatBonusBase(241, <StatBonusModel>{
             "id": "Holes.MonumentRewardMulti_MaxLinearTime",
             "name": undefined,
             "grants": [
@@ -101642,7 +102239,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(241, <StatBonusModel>{
+        new StatBonusBase(242, <StatBonusModel>{
             "id": "Holes.MonumentROGbonuses",
             "name": undefined,
             "grants": [
@@ -101761,7 +102358,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(242, <StatBonusModel>{
+        new StatBonusBase(243, <StatBonusModel>{
             "id": "Holes.MonumentHRbonusPCT",
             "name": "Monument AFK Gain",
             "grants": [
@@ -102001,7 +102598,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(243, <StatBonusModel>{
+        new StatBonusBase(244, <StatBonusModel>{
             "id": "Holes.MonumentHRbonusMULTI",
             "name": undefined,
             "grants": [
@@ -102034,7 +102631,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(244, <StatBonusModel>{
+        new StatBonusBase(245, <StatBonusModel>{
             "id": "Holes.Bravery_MinDMG",
             "name": undefined,
             "grants": [
@@ -102182,7 +102779,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(245, <StatBonusModel>{
+        new StatBonusBase(246, <StatBonusModel>{
             "id": "Holes.Bravery_MaxDMG",
             "name": undefined,
             "grants": [
@@ -102277,7 +102874,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(246, <StatBonusModel>{
+        new StatBonusBase(247, <StatBonusModel>{
             "id": "Holes.Bravery_OpalRewardChanceDEC",
             "name": undefined,
             "grants": [
@@ -102318,7 +102915,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(247, <StatBonusModel>{
+        new StatBonusBase(248, <StatBonusModel>{
             "id": "Holes.Bravery_BlueChestChanceDEC",
             "name": undefined,
             "grants": [
@@ -102351,7 +102948,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(248, <StatBonusModel>{
+        new StatBonusBase(249, <StatBonusModel>{
             "id": "Holes.AllMonuments_BonusLVs",
             "name": undefined,
             "grants": [
@@ -102384,7 +102981,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(249, <StatBonusModel>{
+        new StatBonusBase(250, <StatBonusModel>{
             "id": "Holes.RingExtraLVdec",
             "name": undefined,
             "grants": [
@@ -102463,7 +103060,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(250, <StatBonusModel>{
+        new StatBonusBase(251, <StatBonusModel>{
             "id": "Holes.BellMethodsNewODDS",
             "name": undefined,
             "grants": [
@@ -102511,7 +103108,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(251, <StatBonusModel>{
+        new StatBonusBase(252, <StatBonusModel>{
             "id": "Holes.BellMethodsQTY",
             "name": undefined,
             "grants": [
@@ -102552,7 +103149,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(252, <StatBonusModel>{
+        new StatBonusBase(253, <StatBonusModel>{
             "id": "Holes.BellExpPerHR",
             "name": "Bell Ring & Ping Rate",
             "grants": [
@@ -102792,7 +103389,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(253, <StatBonusModel>{
+        new StatBonusBase(254, <StatBonusModel>{
             "id": "Holes.StringSlots",
             "name": undefined,
             "grants": [
@@ -102940,7 +103537,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(254, <StatBonusModel>{
+        new StatBonusBase(255, <StatBonusModel>{
             "id": "Holes.HarpStringAllBonus",
             "name": undefined,
             "grants": [
@@ -103027,7 +103624,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(255, <StatBonusModel>{
+        new StatBonusBase(256, <StatBonusModel>{
             "id": "Holes.HarpNoteProduced",
             "name": "Harp Note Gain",
             "grants": [
@@ -103473,7 +104070,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(256, <StatBonusModel>{
+        new StatBonusBase(257, <StatBonusModel>{
             "id": "Holes.HarpEXPgain",
             "name": undefined,
             "grants": [
@@ -103706,7 +104303,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(257, <StatBonusModel>{
+        new StatBonusBase(258, <StatBonusModel>{
             "id": "Holes.HarpPOWperHR",
             "name": undefined,
             "grants": [
@@ -103739,7 +104336,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(258, <StatBonusModel>{
+        new StatBonusBase(259, <StatBonusModel>{
             "id": "Holes.LampWishPerDay",
             "name": "Daily Lamp Wishes",
             "grants": [
@@ -103872,7 +104469,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(259, <StatBonusModel>{
+        new StatBonusBase(260, <StatBonusModel>{
             "id": "Holes.LampBonuses",
             "name": undefined,
             "grants": [
@@ -103920,7 +104517,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(260, <StatBonusModel>{
+        new StatBonusBase(261, <StatBonusModel>{
             "id": "Holes.J_StartCoins",
             "name": undefined,
             "grants": [
@@ -103968,7 +104565,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(261, <StatBonusModel>{
+        new StatBonusBase(262, <StatBonusModel>{
             "id": "Holes.Justice_OpalRewardChanceDEC",
             "name": undefined,
             "grants": [
@@ -104032,7 +104629,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(262, <StatBonusModel>{
+        new StatBonusBase(263, <StatBonusModel>{
             "id": "Holes.Justice_BlueChestChanceDEC",
             "name": undefined,
             "grants": [
@@ -104065,7 +104662,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(263, <StatBonusModel>{
+        new StatBonusBase(264, <StatBonusModel>{
             "id": "Holes.JarAesthetic",
             "name": undefined,
             "grants": [
@@ -104236,7 +104833,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(264, <StatBonusModel>{
+        new StatBonusBase(265, <StatBonusModel>{
             "id": "Holes.JarExtraUI",
             "name": undefined,
             "grants": [
@@ -104277,7 +104874,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(265, <StatBonusModel>{
+        new StatBonusBase(266, <StatBonusModel>{
             "id": "Holes.JarProductionSlots",
             "name": undefined,
             "grants": [
@@ -104333,7 +104930,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(266, <StatBonusModel>{
+        new StatBonusBase(267, <StatBonusModel>{
             "id": "Holes.JarProductionREQ",
             "name": undefined,
             "grants": [
@@ -104397,7 +104994,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(267, <StatBonusModel>{
+        new StatBonusBase(268, <StatBonusModel>{
             "id": "Holes.JarOpalChance",
             "name": undefined,
             "grants": [
@@ -104484,7 +105081,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(268, <StatBonusModel>{
+        new StatBonusBase(269, <StatBonusModel>{
             "id": "Holes.JarNewCollectibleChance",
             "name": undefined,
             "grants": [
@@ -104654,7 +105251,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(269, <StatBonusModel>{
+        new StatBonusBase(270, <StatBonusModel>{
             "id": "Holes.JarEnchantChance",
             "name": undefined,
             "grants": [
@@ -104841,7 +105438,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(270, <StatBonusModel>{
+        new StatBonusBase(271, <StatBonusModel>{
             "id": "Holes.JarProductionPerHR",
             "name": undefined,
             "grants": [
@@ -104974,7 +105571,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(271, <StatBonusModel>{
+        new StatBonusBase(272, <StatBonusModel>{
             "id": "Holes.JarRupieValue",
             "name": "Rupie Value",
             "grants": [
@@ -105420,7 +106017,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(272, <StatBonusModel>{
+        new StatBonusBase(273, <StatBonusModel>{
             "id": "Holes.JarRupieExtraChance",
             "name": undefined,
             "grants": [
@@ -105499,7 +106096,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(273, <StatBonusModel>{
+        new StatBonusBase(274, <StatBonusModel>{
             "id": "Holes2.CanWeBreakAll",
             "name": undefined,
             "grants": [
@@ -105532,7 +106129,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(274, <StatBonusModel>{
+        new StatBonusBase(275, <StatBonusModel>{
             "id": "Holes2.JarCollectibleBonus",
             "name": undefined,
             "grants": [
@@ -105573,7 +106170,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(275, <StatBonusModel>{
+        new StatBonusBase(276, <StatBonusModel>{
             "id": "Holes2.W_attempts",
             "name": undefined,
             "grants": [
@@ -105628,7 +106225,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(276, <StatBonusModel>{
+        new StatBonusBase(277, <StatBonusModel>{
             "id": "Holes2.Wisdom_OpalRewardChanceDEC",
             "name": undefined,
             "grants": [
@@ -105669,7 +106266,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(277, <StatBonusModel>{
+        new StatBonusBase(278, <StatBonusModel>{
             "id": "Holes2.GambitPTSmulti",
             "name": "Gambit Points",
             "grants": [
@@ -105840,7 +106437,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(278, <StatBonusModel>{
+        new StatBonusBase(279, <StatBonusModel>{
             "id": "Holes2.Gambit_SummoningDoublersLeft",
             "name": undefined,
             "grants": [
@@ -105905,7 +106502,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(279, <StatBonusModel>{
+        new StatBonusBase(280, <StatBonusModel>{
             "id": "Holes2.TempleExtraTorches",
             "name": undefined,
             "grants": [
@@ -105984,7 +106581,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(280, <StatBonusModel>{
+        new StatBonusBase(281, <StatBonusModel>{
             "id": "Holes2.XtraMushKillz",
             "name": undefined,
             "grants": [
@@ -106017,7 +106614,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(281, <StatBonusModel>{
+        new StatBonusBase(282, <StatBonusModel>{
             "id": "Holes2.FountainBar_Speed",
             "name": "Fountain Fill Rate",
             "grants": [
@@ -106073,7 +106670,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(282, <StatBonusModel>{
+        new StatBonusBase(283, <StatBonusModel>{
             "id": "Holes2.FountainBar_ActiveSpdMulti",
             "name": undefined,
             "grants": [
@@ -106107,7 +106704,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(283, <StatBonusModel>{
+        new StatBonusBase(284, <StatBonusModel>{
             "id": "Holes2.Fount_CurrencyKEEP",
             "name": undefined,
             "grants": [
@@ -106141,7 +106738,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(284, <StatBonusModel>{
+        new StatBonusBase(285, <StatBonusModel>{
             "id": "Holes2.HolezBucketGoldOwned",
             "name": undefined,
             "grants": [
@@ -106197,7 +106794,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(285, <StatBonusModel>{
+        new StatBonusBase(286, <StatBonusModel>{
             "id": "Holes2.HolezBucketGoldMult",
             "name": undefined,
             "grants": [
@@ -106230,7 +106827,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(286, <StatBonusModel>{
+        new StatBonusBase(287, <StatBonusModel>{
             "id": "Holes2.FountainBar_DoWeHave",
             "name": undefined,
             "grants": [
@@ -106294,7 +106891,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(287, <StatBonusModel>{
+        new StatBonusBase(288, <StatBonusModel>{
             "id": "Holes2.SpacesOwned",
             "name": undefined,
             "grants": [
@@ -106327,7 +106924,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(288, <StatBonusModel>{
+        new StatBonusBase(289, <StatBonusModel>{
             "id": "Holes2.MaxStackSize",
             "name": undefined,
             "grants": [
@@ -106406,7 +107003,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(289, <StatBonusModel>{
+        new StatBonusBase(290, <StatBonusModel>{
             "id": "Holes2.Fount_CurrencyALLmulti",
             "name": "Fountain Currency",
             "grants": [
@@ -106723,7 +107320,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(290, <StatBonusModel>{
+        new StatBonusBase(291, <StatBonusModel>{
             "id": "Holes2.Fount_CurrencyBaseValue",
             "name": undefined,
             "grants": [
@@ -107239,7 +107836,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(291, <StatBonusModel>{
+        new StatBonusBase(292, <StatBonusModel>{
             "id": "Holes2.Fount_DesireMulti",
             "name": undefined,
             "grants": [
@@ -107272,7 +107869,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(292, <StatBonusModel>{
+        new StatBonusBase(293, <StatBonusModel>{
             "id": "Holes2.Fount_LuckyCoinChance",
             "name": undefined,
             "grants": [
@@ -107337,7 +107934,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(293, <StatBonusModel>{
+        new StatBonusBase(294, <StatBonusModel>{
             "id": "Holes2.Fount_LuckyCoinValuePER",
             "name": undefined,
             "grants": [
@@ -107370,7 +107967,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(294, <StatBonusModel>{
+        new StatBonusBase(295, <StatBonusModel>{
             "id": "Holes2.Fount_DuckChance",
             "name": undefined,
             "grants": [
@@ -107434,7 +108031,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(295, <StatBonusModel>{
+        new StatBonusBase(296, <StatBonusModel>{
             "id": "Holes2.Fount_DuckMulti",
             "name": undefined,
             "grants": [
@@ -107475,7 +108072,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(296, <StatBonusModel>{
+        new StatBonusBase(297, <StatBonusModel>{
             "id": "Holes2.Fount_RoyalChance",
             "name": undefined,
             "grants": [
@@ -107508,7 +108105,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(297, <StatBonusModel>{
+        new StatBonusBase(298, <StatBonusModel>{
             "id": "Holes2.Fount_RoyalMulti",
             "name": undefined,
             "grants": [
@@ -107541,7 +108138,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(298, <StatBonusModel>{
+        new StatBonusBase(299, <StatBonusModel>{
             "id": "Holes2.Fount_MarblePerFill",
             "name": undefined,
             "grants": [
@@ -107620,7 +108217,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(299, <StatBonusModel>{
+        new StatBonusBase(300, <StatBonusModel>{
             "id": "Holes2.Cglunko_DR",
             "name": undefined,
             "grants": [
@@ -107936,7 +108533,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(300, <StatBonusModel>{
+        new StatBonusBase(301, <StatBonusModel>{
             "id": "Holes2.Cglunko_AFKgains",
             "name": undefined,
             "grants": [
@@ -107992,7 +108589,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(301, <StatBonusModel>{
+        new StatBonusBase(302, <StatBonusModel>{
             "id": "Holes2.Cglunko_MKtier",
             "name": undefined,
             "grants": [
@@ -108025,7 +108622,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(302, <StatBonusModel>{
+        new StatBonusBase(303, <StatBonusModel>{
             "id": "Holes2.Cglunko_Respawn",
             "name": undefined,
             "grants": [
@@ -108058,7 +108655,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(303, <StatBonusModel>{
+        new StatBonusBase(304, <StatBonusModel>{
             "id": "Holes2.Cglunko_MKbase",
             "name": undefined,
             "grants": [
@@ -108091,7 +108688,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(304, <StatBonusModel>{
+        new StatBonusBase(305, <StatBonusModel>{
             "id": "Holes2.Cglunko_DoublePickup",
             "name": undefined,
             "grants": [
@@ -108170,7 +108767,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(305, <StatBonusModel>{
+        new StatBonusBase(306, <StatBonusModel>{
             "id": "Holes2.Cglunko_upgCost",
             "name": undefined,
             "grants": [
@@ -108242,7 +108839,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(306, <StatBonusModel>{
+        new StatBonusBase(307, <StatBonusModel>{
             "id": "HourlyKillRate.SurvivabilityPCT",
             "name": undefined,
             "grants": [
@@ -108466,7 +109063,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(307, <StatBonusModel>{
+        new StatBonusBase(308, <StatBonusModel>{
             "id": "JellyOperation.SlotPurchasesLeft",
             "name": undefined,
             "grants": [
@@ -108590,7 +109187,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(308, <StatBonusModel>{
+        new StatBonusBase(309, <StatBonusModel>{
             "id": "JellyOperation.UpgCost",
             "name": undefined,
             "grants": [
@@ -108631,7 +109228,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(309, <StatBonusModel>{
+        new StatBonusBase(310, <StatBonusModel>{
             "id": "JellyOperation.UnitsOwned",
             "name": undefined,
             "grants": [
@@ -108825,7 +109422,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(310, <StatBonusModel>{
+        new StatBonusBase(311, <StatBonusModel>{
             "id": "JellyOperation.DailyTries",
             "name": undefined,
             "grants": [
@@ -108858,7 +109455,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(311, <StatBonusModel>{
+        new StatBonusBase(312, <StatBonusModel>{
             "id": "JellyOperation.CurrencyMulti",
             "name": undefined,
             "grants": [
@@ -109196,7 +109793,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(312, <StatBonusModel>{
+        new StatBonusBase(313, <StatBonusModel>{
             "id": "JellyOperation.BloodcellDaily",
             "name": undefined,
             "grants": [
@@ -109237,7 +109834,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(313, <StatBonusModel>{
+        new StatBonusBase(314, <StatBonusModel>{
             "id": "JellyOperation.MainAtkDMG",
             "name": undefined,
             "grants": [
@@ -109566,7 +110163,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(314, <StatBonusModel>{
+        new StatBonusBase(315, <StatBonusModel>{
             "id": "JellyOperation.CellDMG",
             "name": undefined,
             "grants": [
@@ -109849,7 +110446,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(315, <StatBonusModel>{
+        new StatBonusBase(316, <StatBonusModel>{
             "id": "JellyOperation.EXPMulti",
             "name": undefined,
             "grants": [
@@ -109982,7 +110579,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(316, <StatBonusModel>{
+        new StatBonusBase(317, <StatBonusModel>{
             "id": "JellyOperation.CanBuySlots",
             "name": undefined,
             "grants": [
@@ -110015,7 +110612,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(317, <StatBonusModel>{
+        new StatBonusBase(318, <StatBonusModel>{
             "id": "JellyOperation.CanLvUpUnits",
             "name": undefined,
             "grants": [
@@ -110048,7 +110645,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(318, <StatBonusModel>{
+        new StatBonusBase(319, <StatBonusModel>{
             "id": "JellyOperation.CritConditionUnlocked",
             "name": undefined,
             "grants": [
@@ -110081,7 +110678,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(319, <StatBonusModel>{
+        new StatBonusBase(320, <StatBonusModel>{
             "id": "JellyOperation.DPSunlocked",
             "name": undefined,
             "grants": [
@@ -110114,7 +110711,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(320, <StatBonusModel>{
+        new StatBonusBase(321, <StatBonusModel>{
             "id": "JellyOperation.FEVERunlocked",
             "name": undefined,
             "grants": [
@@ -110147,7 +110744,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(321, <StatBonusModel>{
+        new StatBonusBase(322, <StatBonusModel>{
             "id": "JellyOperation.OrganelleSPD",
             "name": undefined,
             "grants": [
@@ -110188,7 +110785,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(322, <StatBonusModel>{
+        new StatBonusBase(323, <StatBonusModel>{
             "id": "JellyOperation.ObstAdj",
             "name": undefined,
             "grants": [
@@ -110230,7 +110827,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(323, <StatBonusModel>{
+        new StatBonusBase(324, <StatBonusModel>{
             "id": "JellyOperation.ROIDunlocked",
             "name": undefined,
             "grants": [
@@ -110263,7 +110860,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(324, <StatBonusModel>{
+        new StatBonusBase(325, <StatBonusModel>{
             "id": "JellyOperation.RevivesTotal",
             "name": undefined,
             "grants": [
@@ -110296,7 +110893,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(325, <StatBonusModel>{
+        new StatBonusBase(326, <StatBonusModel>{
             "id": "JellyOperation.RoidMulti",
             "name": undefined,
             "grants": [
@@ -110329,7 +110926,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(326, <StatBonusModel>{
+        new StatBonusBase(327, <StatBonusModel>{
             "id": "JellyOperation.VirusesAllowed",
             "name": undefined,
             "grants": [
@@ -110362,7 +110959,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(327, <StatBonusModel>{
+        new StatBonusBase(328, <StatBonusModel>{
             "id": "Labb.Dist",
             "name": "Laboratory Connection Range",
             "grants": [
@@ -110755,7 +111352,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(328, <StatBonusModel>{
+        new StatBonusBase(329, <StatBonusModel>{
             "id": "Labb.BonusLineWidth",
             "name": undefined,
             "grants": [
@@ -110819,7 +111416,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(329, <StatBonusModel>{
+        new StatBonusBase(330, <StatBonusModel>{
             "id": "Labb.VIPmembership",
             "name": undefined,
             "grants": [
@@ -110990,7 +111587,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(330, <StatBonusModel>{
+        new StatBonusBase(331, <StatBonusModel>{
             "id": "Labb.GeneSpiralQTY",
             "name": "DNA Gain",
             "grants": [
@@ -111023,7 +111620,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(331, <StatBonusModel>{
+        new StatBonusBase(332, <StatBonusModel>{
             "id": "Labb.SigilBonusSpeed",
             "name": "Sigil Speed",
             "grants": [
@@ -111309,7 +111906,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(332, <StatBonusModel>{
+        new StatBonusBase(333, <StatBonusModel>{
             "id": "Labb.SigilBonus",
             "name": undefined,
             "grants": [
@@ -111373,7 +111970,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(333, <StatBonusModel>{
+        new StatBonusBase(334, <StatBonusModel>{
             "id": "MainframeBonus.MainframeBonus",
             "name": undefined,
             "grants": [
@@ -111806,7 +112403,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(334, <StatBonusModel>{
+        new StatBonusBase(335, <StatBonusModel>{
             "id": "MaxCapacity.AllCapBonuses",
             "name": "Carry Capacity",
             "grants": [
@@ -112000,7 +112597,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(335, <StatBonusModel>{
+        new StatBonusBase(336, <StatBonusModel>{
             "id": "MaxCapacity.AllCapBASE",
             "name": undefined,
             "grants": [
@@ -112055,7 +112652,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(336, <StatBonusModel>{
+        new StatBonusBase(337, <StatBonusModel>{
             "id": "MaxCapacity.dFish",
             "name": undefined,
             "grants": [
@@ -112257,7 +112854,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(337, <StatBonusModel>{
+        new StatBonusBase(338, <StatBonusModel>{
             "id": "MaxCapacity.dBugs",
             "name": undefined,
             "grants": [
@@ -112459,7 +113056,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(338, <StatBonusModel>{
+        new StatBonusBase(339, <StatBonusModel>{
             "id": "MaxCapacity.cFood",
             "name": undefined,
             "grants": [
@@ -112638,7 +113235,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(339, <StatBonusModel>{
+        new StatBonusBase(340, <StatBonusModel>{
             "id": "MaxCapacity.dCritters",
             "name": undefined,
             "grants": [
@@ -112817,7 +113414,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(340, <StatBonusModel>{
+        new StatBonusBase(341, <StatBonusModel>{
             "id": "MaxCapacity.dSouls",
             "name": undefined,
             "grants": [
@@ -112996,7 +113593,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(341, <StatBonusModel>{
+        new StatBonusBase(342, <StatBonusModel>{
             "id": "MaxCapacity.bCraft",
             "name": undefined,
             "grants": [
@@ -113221,7 +113818,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(342, <StatBonusModel>{
+        new StatBonusBase(343, <StatBonusModel>{
             "id": "MaxCapacity.bCraftOtherPlayer",
             "name": undefined,
             "grants": [
@@ -113402,7 +113999,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(343, <StatBonusModel>{
+        new StatBonusBase(344, <StatBonusModel>{
             "id": "MenagerieStuff.UpgUnlocked",
             "name": undefined,
             "grants": [
@@ -113504,7 +114101,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(344, <StatBonusModel>{
+        new StatBonusBase(345, <StatBonusModel>{
             "id": "MenagerieStuff.LumiGainRate",
             "name": "Lumi Gains",
             "grants": [
@@ -114043,7 +114640,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(345, <StatBonusModel>{
+        new StatBonusBase(346, <StatBonusModel>{
             "id": "MenagerieStuff.LilTownJellyUnlocked",
             "name": undefined,
             "grants": [
@@ -114076,7 +114673,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(346, <StatBonusModel>{
+        new StatBonusBase(347, <StatBonusModel>{
             "id": "MenagerieStuff.BlackStarsOwned",
             "name": "Black Stars",
             "grants": [
@@ -114155,7 +114752,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(347, <StatBonusModel>{
+        new StatBonusBase(348, <StatBonusModel>{
             "id": "MenagerieStuff.OrganicLabelOwned",
             "name": "Organic Labels",
             "grants": [
@@ -114211,7 +114808,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(348, <StatBonusModel>{
+        new StatBonusBase(349, <StatBonusModel>{
             "id": "MenagerieStuff.MineheadDoublersOwned",
             "name": undefined,
             "grants": [
@@ -114290,7 +114887,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(349, <StatBonusModel>{
+        new StatBonusBase(350, <StatBonusModel>{
             "id": "MenagerieStuff.SushiDoublersOwned",
             "name": undefined,
             "grants": [
@@ -114369,7 +114966,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(350, <StatBonusModel>{
+        new StatBonusBase(351, <StatBonusModel>{
             "id": "MenagerieStuff.JellyOpDoublersOwned",
             "name": undefined,
             "grants": [
@@ -114448,7 +115045,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(351, <StatBonusModel>{
+        new StatBonusBase(352, <StatBonusModel>{
             "id": "MenagerieStuff.OrionCheapener",
             "name": undefined,
             "grants": [
@@ -114481,7 +115078,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(352, <StatBonusModel>{
+        new StatBonusBase(353, <StatBonusModel>{
             "id": "MenagerieStuff.PoppyCheapener",
             "name": undefined,
             "grants": [
@@ -114514,7 +115111,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(353, <StatBonusModel>{
+        new StatBonusBase(354, <StatBonusModel>{
             "id": "MenagerieStuff.BubbaCheapener",
             "name": undefined,
             "grants": [
@@ -114547,7 +115144,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(354, <StatBonusModel>{
+        new StatBonusBase(355, <StatBonusModel>{
             "id": "MenagerieStuff.SumCostReduxMena",
             "name": undefined,
             "grants": [
@@ -114588,7 +115185,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(355, <StatBonusModel>{
+        new StatBonusBase(356, <StatBonusModel>{
             "id": "MenagerieStuff.CK_BaseValue",
             "name": undefined,
             "grants": [
@@ -114629,7 +115226,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(356, <StatBonusModel>{
+        new StatBonusBase(357, <StatBonusModel>{
             "id": "MenagerieStuff.CK_NonDivHourTime",
             "name": undefined,
             "grants": [
@@ -114662,7 +115259,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(357, <StatBonusModel>{
+        new StatBonusBase(358, <StatBonusModel>{
             "id": "MenagerieStuff.SilverJellyCosts",
             "name": undefined,
             "grants": [
@@ -114696,7 +115293,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(358, <StatBonusModel>{
+        new StatBonusBase(359, <StatBonusModel>{
             "id": "MenagerieStuff.ObolMISCmulti",
             "name": undefined,
             "grants": [
@@ -114729,7 +115326,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(359, <StatBonusModel>{
+        new StatBonusBase(360, <StatBonusModel>{
             "id": "MenagerieStuff.OmniJadeLeft",
             "name": undefined,
             "grants": [
@@ -114793,7 +115390,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(360, <StatBonusModel>{
+        new StatBonusBase(361, <StatBonusModel>{
             "id": "MenagerieStuff.OmniJadeDailyLVs",
             "name": undefined,
             "grants": [
@@ -114826,7 +115423,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(361, <StatBonusModel>{
+        new StatBonusBase(362, <StatBonusModel>{
             "id": "Minehead.UpgCost",
             "name": undefined,
             "grants": [
@@ -114913,7 +115510,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(362, <StatBonusModel>{
+        new StatBonusBase(363, <StatBonusModel>{
             "id": "Minehead.DailyTries",
             "name": undefined,
             "grants": [
@@ -114946,7 +115543,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(363, <StatBonusModel>{
+        new StatBonusBase(364, <StatBonusModel>{
             "id": "Minehead.MaxHP_You",
             "name": undefined,
             "grants": [
@@ -114979,7 +115576,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(364, <StatBonusModel>{
+        new StatBonusBase(365, <StatBonusModel>{
             "id": "Minehead.Mines_Opp",
             "name": undefined,
             "grants": [
@@ -115066,7 +115663,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(365, <StatBonusModel>{
+        new StatBonusBase(366, <StatBonusModel>{
             "id": "Minehead.GoldTilesTotal",
             "name": undefined,
             "grants": [
@@ -115122,7 +115719,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(366, <StatBonusModel>{
+        new StatBonusBase(367, <StatBonusModel>{
             "id": "Minehead.BlocksTotal",
             "name": undefined,
             "grants": [
@@ -115155,7 +115752,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(367, <StatBonusModel>{
+        new StatBonusBase(368, <StatBonusModel>{
             "id": "Minehead.BaseDMG",
             "name": undefined,
             "grants": [
@@ -115403,7 +116000,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(368, <StatBonusModel>{
+        new StatBonusBase(369, <StatBonusModel>{
             "id": "Minehead.BonusDMGperTilePCT",
             "name": undefined,
             "grants": [
@@ -115459,7 +116056,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(369, <StatBonusModel>{
+        new StatBonusBase(370, <StatBonusModel>{
             "id": "Minehead.CurrentOutgoingDMG",
             "name": undefined,
             "grants": [
@@ -115810,7 +116407,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(370, <StatBonusModel>{
+        new StatBonusBase(371, <StatBonusModel>{
             "id": "Minehead.WepPowDmgPCT",
             "name": undefined,
             "grants": [
@@ -115843,7 +116440,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(371, <StatBonusModel>{
+        new StatBonusBase(372, <StatBonusModel>{
             "id": "Minehead.CurrencyGain",
             "name": "Minehead Currency",
             "grants": [
@@ -116406,7 +117003,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(372, <StatBonusModel>{
+        new StatBonusBase(373, <StatBonusModel>{
             "id": "Minehead.BluecrownMulti",
             "name": undefined,
             "grants": [
@@ -116439,7 +117036,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(373, <StatBonusModel>{
+        new StatBonusBase(374, <StatBonusModel>{
             "id": "Minehead.BluecrownOdds",
             "name": undefined,
             "grants": [
@@ -116495,7 +117092,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(374, <StatBonusModel>{
+        new StatBonusBase(375, <StatBonusModel>{
             "id": "Minehead.FlagsTotal",
             "name": undefined,
             "grants": [
@@ -116528,7 +117125,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(375, <StatBonusModel>{
+        new StatBonusBase(376, <StatBonusModel>{
             "id": "Minehead.JackpotOdds",
             "name": undefined,
             "grants": [
@@ -116562,7 +117159,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(376, <StatBonusModel>{
+        new StatBonusBase(377, <StatBonusModel>{
             "id": "Minehead.JackpotTiles",
             "name": undefined,
             "grants": [
@@ -116595,7 +117192,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(377, <StatBonusModel>{
+        new StatBonusBase(378, <StatBonusModel>{
             "id": "Minehead.InstaRevealsTotal",
             "name": undefined,
             "grants": [
@@ -116628,7 +117225,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(378, <StatBonusModel>{
+        new StatBonusBase(379, <StatBonusModel>{
             "id": "Minehead.Glimbo_Cost",
             "name": "Glimbo Trade Cost",
             "grants": [
@@ -116693,7 +117290,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(379, <StatBonusModel>{
+        new StatBonusBase(380, <StatBonusModel>{
             "id": "Minehead.GlimboDRmulti",
             "name": "Glimbo Drop Rate",
             "grants": [
@@ -116749,7 +117346,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(380, <StatBonusModel>{
+        new StatBonusBase(381, <StatBonusModel>{
             "id": "Minehead.Button_BonusMULTI",
             "name": undefined,
             "grants": [
@@ -116805,7 +117402,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(381, <StatBonusModel>{
+        new StatBonusBase(382, <StatBonusModel>{
             "id": "MonsterDamage.MonsterDamage",
             "name": undefined,
             "grants": [
@@ -116886,7 +117483,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(382, <StatBonusModel>{
+        new StatBonusBase(383, <StatBonusModel>{
             "id": "Ninja.GemstoneBonus",
             "name": undefined,
             "grants": [
@@ -116952,7 +117549,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(383, <StatBonusModel>{
+        new StatBonusBase(384, <StatBonusModel>{
             "id": "Ninja.KOtime",
             "name": undefined,
             "grants": [
@@ -117106,7 +117703,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(384, <StatBonusModel>{
+        new StatBonusBase(385, <StatBonusModel>{
             "id": "Ninja.ActionSpd",
             "name": undefined,
             "grants": [
@@ -117374,7 +117971,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(385, <StatBonusModel>{
+        new StatBonusBase(386, <StatBonusModel>{
             "id": "Ninja.Stealth",
             "name": "Stealth",
             "grants": [
@@ -118511,7 +119108,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(386, <StatBonusModel>{
+        new StatBonusBase(387, <StatBonusModel>{
             "id": "Ninja.JadeUpgCost",
             "name": undefined,
             "grants": [
@@ -118856,7 +119453,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(387, <StatBonusModel>{
+        new StatBonusBase(388, <StatBonusModel>{
             "id": "Ninja.coin",
             "name": "Jade Coins",
             "grants": [
@@ -120374,7 +120971,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(388, <StatBonusModel>{
+        new StatBonusBase(389, <StatBonusModel>{
             "id": "Ninja.xp",
             "name": "Sneaking EXP",
             "grants": [
@@ -121518,7 +122115,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(389, <StatBonusModel>{
+        new StatBonusBase(390, <StatBonusModel>{
             "id": "Ninja.door",
             "name": undefined,
             "grants": [
@@ -121841,7 +122438,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(390, <StatBonusModel>{
+        new StatBonusBase(391, <StatBonusModel>{
             "id": "Ninja.untie",
             "name": undefined,
             "grants": [
@@ -121910,7 +122507,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(391, <StatBonusModel>{
+        new StatBonusBase(392, <StatBonusModel>{
             "id": "Ninja.ItemFindOdds",
             "name": undefined,
             "grants": [
@@ -122094,7 +122691,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(392, <StatBonusModel>{
+        new StatBonusBase(393, <StatBonusModel>{
             "id": "Ninja.NinjaBonus",
             "name": undefined,
             "grants": [
@@ -122225,7 +122822,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(393, <StatBonusModel>{
+        new StatBonusBase(394, <StatBonusModel>{
             "id": "Ninja.NLbonuses",
             "name": undefined,
             "grants": [
@@ -122478,7 +123075,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(394, <StatBonusModel>{
+        new StatBonusBase(395, <StatBonusModel>{
             "id": "Ninja.GenerateItem",
             "name": undefined,
             "grants": [
@@ -122751,7 +123348,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(395, <StatBonusModel>{
+        new StatBonusBase(396, <StatBonusModel>{
             "id": "PetStuff.PetBonusDMG",
             "name": "Pet Damage",
             "grants": [
@@ -123013,7 +123610,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(396, <StatBonusModel>{
+        new StatBonusBase(397, <StatBonusModel>{
             "id": "PetStuff.TotalTrekkingHR",
             "name": undefined,
             "grants": [
@@ -123064,7 +123661,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(397, <StatBonusModel>{
+        new StatBonusBase(398, <StatBonusModel>{
             "id": "PetStuff.TotalTrekkingFightPOW",
             "name": undefined,
             "grants": [
@@ -123146,7 +123743,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(398, <StatBonusModel>{
+        new StatBonusBase(399, <StatBonusModel>{
             "id": "PlayerAccTot.PlayerAccTot",
             "name": "Total Accuracy",
             "grants": [
@@ -124941,7 +125538,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(399, <StatBonusModel>{
+        new StatBonusBase(400, <StatBonusModel>{
             "id": "PlayerHPmax.PlayerHPmax",
             "name": "Max HP",
             "grants": [
@@ -126068,7 +126665,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(400, <StatBonusModel>{
+        new StatBonusBase(401, <StatBonusModel>{
             "id": "PlayerMPmax.PlayerMPmax",
             "name": "Max MP",
             "grants": [
@@ -126428,7 +127025,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(401, <StatBonusModel>{
+        new StatBonusBase(402, <StatBonusModel>{
             "id": "PlayerSpeedBonus.PlayerSpeedBonus",
             "name": "Movement Speed",
             "grants": [
@@ -127284,7 +127881,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(402, <StatBonusModel>{
+        new StatBonusBase(403, <StatBonusModel>{
             "id": "Refinery.CostsMulti",
             "name": undefined,
             "grants": [
@@ -127325,7 +127922,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(403, <StatBonusModel>{
+        new StatBonusBase(404, <StatBonusModel>{
             "id": "Refinery.PowerPerCycle",
             "name": undefined,
             "grants": [
@@ -127358,7 +127955,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(404, <StatBonusModel>{
+        new StatBonusBase(405, <StatBonusModel>{
             "id": "Refinery.CycleInitialTime",
             "name": "Refinery Cycle Time",
             "grants": [
@@ -127736,7 +128333,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(405, <StatBonusModel>{
+        new StatBonusBase(406, <StatBonusModel>{
             "id": "ResearchStuff.MaxRoll",
             "name": undefined,
             "grants": [
@@ -127838,7 +128435,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(406, <StatBonusModel>{
+        new StatBonusBase(407, <StatBonusModel>{
             "id": "ResearchStuff.MinRoll",
             "name": undefined,
             "grants": [
@@ -127925,7 +128522,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(407, <StatBonusModel>{
+        new StatBonusBase(408, <StatBonusModel>{
             "id": "ResearchStuff.RollsPerDay",
             "name": undefined,
             "grants": [
@@ -128004,7 +128601,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(408, <StatBonusModel>{
+        new StatBonusBase(409, <StatBonusModel>{
             "id": "ResearchStuff.CanWeLevelUpObservations",
             "name": undefined,
             "grants": [
@@ -128037,7 +128634,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(409, <StatBonusModel>{
+        new StatBonusBase(410, <StatBonusModel>{
             "id": "ResearchStuff.OpticalMonocleOwned",
             "name": "Optical Monocles",
             "grants": [
@@ -128070,7 +128667,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(410, <StatBonusModel>{
+        new StatBonusBase(411, <StatBonusModel>{
             "id": "ResearchStuff.KaleidoscopeOwned",
             "name": "Kaleidoscopes",
             "grants": [
@@ -128126,7 +128723,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(411, <StatBonusModel>{
+        new StatBonusBase(412, <StatBonusModel>{
             "id": "ResearchStuff.MagnifiersOwned",
             "name": "Magnifiers",
             "grants": [
@@ -128277,7 +128874,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(412, <StatBonusModel>{
+        new StatBonusBase(413, <StatBonusModel>{
             "id": "ResearchStuff.ResearchEXPrateObj",
             "name": undefined,
             "grants": [
@@ -128427,7 +129024,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(413, <StatBonusModel>{
+        new StatBonusBase(414, <StatBonusModel>{
             "id": "ResearchStuff.ObservationInsightExpRate",
             "name": undefined,
             "grants": [
@@ -128639,7 +129236,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(414, <StatBonusModel>{
+        new StatBonusBase(415, <StatBonusModel>{
             "id": "ResearchStuff.ResearchEXPmulti",
             "name": "Research EXP",
             "grants": [
@@ -129931,7 +130528,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(415, <StatBonusModel>{
+        new StatBonusBase(416, <StatBonusModel>{
             "id": "ResearchStuff.Kalei_MultiBase",
             "name": undefined,
             "grants": [
@@ -130033,7 +130630,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(416, <StatBonusModel>{
+        new StatBonusBase(417, <StatBonusModel>{
             "id": "ResearchStuff.ShapesOwned",
             "name": undefined,
             "grants": [
@@ -130135,7 +130732,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(417, <StatBonusModel>{
+        new StatBonusBase(418, <StatBonusModel>{
             "id": "ResearchStuff.Grid_PTSearned",
             "name": "Research Points",
             "grants": [
@@ -130429,7 +131026,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(418, <StatBonusModel>{
+        new StatBonusBase(419, <StatBonusModel>{
             "id": "ResearchStuff.Grid_Bonus_Allmulti",
             "name": undefined,
             "grants": [
@@ -130585,7 +131182,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(419, <StatBonusModel>{
+        new StatBonusBase(420, <StatBonusModel>{
             "id": "ResearchStuff.TranscendentArtifactsUnlocked",
             "name": undefined,
             "grants": [
@@ -130618,7 +131215,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(420, <StatBonusModel>{
+        new StatBonusBase(421, <StatBonusModel>{
             "id": "ResearchStuff.GreenSigilsUnlocked",
             "name": undefined,
             "grants": [
@@ -130674,7 +131271,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(421, <StatBonusModel>{
+        new StatBonusBase(422, <StatBonusModel>{
             "id": "ResearchStuff.GreenSigilTrueDMG",
             "name": undefined,
             "grants": [
@@ -130761,7 +131358,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(422, <StatBonusModel>{
+        new StatBonusBase(423, <StatBonusModel>{
             "id": "ResearchStuff.RefineryTab3Unlocked",
             "name": undefined,
             "grants": [
@@ -130794,7 +131391,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(423, <StatBonusModel>{
+        new StatBonusBase(424, <StatBonusModel>{
             "id": "ResearchStuff.TinyCogsUnlocked",
             "name": undefined,
             "grants": [
@@ -130827,7 +131424,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(424, <StatBonusModel>{
+        new StatBonusBase(425, <StatBonusModel>{
             "id": "ResearchStuff.TinyCogsPerDay",
             "name": undefined,
             "grants": [
@@ -130906,7 +131503,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(425, <StatBonusModel>{
+        new StatBonusBase(426, <StatBonusModel>{
             "id": "ResearchStuff.FarmingStickersUnlocked",
             "name": undefined,
             "grants": [
@@ -130939,7 +131536,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(426, <StatBonusModel>{
+        new StatBonusBase(427, <StatBonusModel>{
             "id": "ResearchStuff.FarmingStickerDMG_unlocked",
             "name": undefined,
             "grants": [
@@ -130972,7 +131569,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(427, <StatBonusModel>{
+        new StatBonusBase(428, <StatBonusModel>{
             "id": "ResearchStuff.KingRatUnlocked",
             "name": undefined,
             "grants": [
@@ -131005,7 +131602,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(428, <StatBonusModel>{
+        new StatBonusBase(429, <StatBonusModel>{
             "id": "ResearchStuff.ZuperBitsUnlocked",
             "name": undefined,
             "grants": [
@@ -131038,7 +131635,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(429, <StatBonusModel>{
+        new StatBonusBase(430, <StatBonusModel>{
             "id": "ResearchStuff.TheMawIslandUnlocked",
             "name": undefined,
             "grants": [
@@ -131071,7 +131668,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(430, <StatBonusModel>{
+        new StatBonusBase(431, <StatBonusModel>{
             "id": "ResearchStuff.MSA_BonusRewards",
             "name": undefined,
             "grants": [
@@ -131113,7 +131710,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(431, <StatBonusModel>{
+        new StatBonusBase(432, <StatBonusModel>{
             "id": "RoyalG.StatueBon",
             "name": undefined,
             "grants": [
@@ -131155,7 +131752,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(432, <StatBonusModel>{
+        new StatBonusBase(433, <StatBonusModel>{
             "id": "RoyalG.SF_unlocked",
             "name": undefined,
             "grants": [
@@ -131188,7 +131785,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(433, <StatBonusModel>{
+        new StatBonusBase(434, <StatBonusModel>{
             "id": "RoyalG.ArmoryUpgCost",
             "name": undefined,
             "grants": [
@@ -131326,7 +131923,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(434, <StatBonusModel>{
+        new StatBonusBase(435, <StatBonusModel>{
             "id": "RoyalG.RatResp",
             "name": undefined,
             "grants": [
@@ -131382,7 +131979,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(435, <StatBonusModel>{
+        new StatBonusBase(436, <StatBonusModel>{
             "id": "RoyalG.RatDMG",
             "name": undefined,
             "grants": [
@@ -131438,7 +132035,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(436, <StatBonusModel>{
+        new StatBonusBase(437, <StatBonusModel>{
             "id": "RoyalG.ParchmentDrop",
             "name": "Parchment Drop Rate",
             "grants": [
@@ -131563,7 +132160,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(437, <StatBonusModel>{
+        new StatBonusBase(438, <StatBonusModel>{
             "id": "RoyalG.ParchmentDouble",
             "name": undefined,
             "grants": [
@@ -131596,7 +132193,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(438, <StatBonusModel>{
+        new StatBonusBase(439, <StatBonusModel>{
             "id": "RoyalG.ParchmentRecycle",
             "name": undefined,
             "grants": [
@@ -131629,7 +132226,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(439, <StatBonusModel>{
+        new StatBonusBase(440, <StatBonusModel>{
             "id": "RoyalG.MarbleDrop",
             "name": "Marble Drop Rate",
             "grants": [
@@ -131823,7 +132420,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(440, <StatBonusModel>{
+        new StatBonusBase(441, <StatBonusModel>{
             "id": "RoyalG.RI_chance",
             "name": undefined,
             "grants": [
@@ -131902,7 +132499,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(441, <StatBonusModel>{
+        new StatBonusBase(442, <StatBonusModel>{
             "id": "RoyalG.RI_mobs",
             "name": undefined,
             "grants": [
@@ -131996,7 +132593,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(442, <StatBonusModel>{
+        new StatBonusBase(443, <StatBonusModel>{
             "id": "RoyalG.OrbletMultiDrop",
             "name": undefined,
             "grants": [
@@ -132052,7 +132649,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(443, <StatBonusModel>{
+        new StatBonusBase(444, <StatBonusModel>{
             "id": "RoyalG.OutpostTypesUnlocked",
             "name": undefined,
             "grants": [
@@ -132108,7 +132705,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(444, <StatBonusModel>{
+        new StatBonusBase(445, <StatBonusModel>{
             "id": "RoyalG.OutpostTypesAllowed",
             "name": undefined,
             "grants": [
@@ -132164,7 +132761,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(445, <StatBonusModel>{
+        new StatBonusBase(446, <StatBonusModel>{
             "id": "RoyalG.SavageCollection",
             "name": undefined,
             "grants": [
@@ -132197,7 +132794,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(446, <StatBonusModel>{
+        new StatBonusBase(447, <StatBonusModel>{
             "id": "RoyalG.XtraClearKillz",
             "name": undefined,
             "grants": [
@@ -132299,7 +132896,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(447, <StatBonusModel>{
+        new StatBonusBase(448, <StatBonusModel>{
             "id": "RoyalG.BarExpRate_Base",
             "name": undefined,
             "grants": [
@@ -132340,6 +132937,30 @@ export const initStatBonusRepo = () => {
                     "where": "",
                     "target": "",
                     "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ArmoryUpgradeRepo",
+                    "key": "State-Wide Propoganda",
+                    "name": "State-Wide Propoganda",
+                    "slot": undefined,
+                    "term": "RoyalG('ArmoryUpgBonus', 77, 0)",
+                    "text": "Boost EXP/hr of your chosen Rank Type by }x, which can be freely changed with the arrows above.",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "gate",
                         "percent"
                     ],
                     "group": "",
@@ -132629,14 +133250,6 @@ export const initStatBonusRepo = () => {
             "includes": [],
             "unresolved": [
                 {
-                    "term": "Spelunk('ShopUpgBonus', 77, 0)",
-                    "reason": "no row",
-                    "stacks": [
-                        "gate",
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.RoyalG[3, 7]",
                     "reason": "save read",
                     "stacks": [
@@ -132647,7 +133260,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(448, <StatBonusModel>{
+        new StatBonusBase(449, <StatBonusModel>{
             "id": "RoyalG.BarExpRate",
             "name": undefined,
             "grants": [
@@ -132734,6 +133347,30 @@ export const initStatBonusRepo = () => {
                     "where": "",
                     "target": "",
                     "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ArmoryUpgradeRepo",
+                    "key": "State-Wide Propoganda",
+                    "name": "State-Wide Propoganda",
+                    "slot": undefined,
+                    "term": "RoyalG('ArmoryUpgBonus', 77, 0)",
+                    "text": "Boost EXP/hr of your chosen Rank Type by }x, which can be freely changed with the arrows above.",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "RoyalG.BarExpRate_Base",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "gate",
                         "percent"
                     ],
                     "group": "",
@@ -133039,14 +133676,6 @@ export const initStatBonusRepo = () => {
                     ]
                 },
                 {
-                    "term": "Spelunk('ShopUpgBonus', 77, 0)",
-                    "reason": "no row",
-                    "stacks": [
-                        "gate",
-                        "percent"
-                    ]
-                },
-                {
                     "term": "save.RoyalG[3, 7]",
                     "reason": "save read",
                     "stacks": [
@@ -133079,7 +133708,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(449, <StatBonusModel>{
+        new StatBonusBase(450, <StatBonusModel>{
             "id": "RoyalG.OutpostPTSleft",
             "name": undefined,
             "grants": [
@@ -133144,7 +133773,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(450, <StatBonusModel>{
+        new StatBonusBase(451, <StatBonusModel>{
             "id": "RoyalG.UnitSpecEffect",
             "name": undefined,
             "grants": [
@@ -133430,7 +134059,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(451, <StatBonusModel>{
+        new StatBonusBase(452, <StatBonusModel>{
             "id": "RoyalG.OutpostResourceRate",
             "name": undefined,
             "grants": [
@@ -133967,7 +134596,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(452, <StatBonusModel>{
+        new StatBonusBase(453, <StatBonusModel>{
             "id": "RoyalG.OutpostRange",
             "name": undefined,
             "grants": [
@@ -134076,7 +134705,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(453, <StatBonusModel>{
+        new StatBonusBase(454, <StatBonusModel>{
             "id": "RoyalG.OutpostPurifyBonus",
             "name": undefined,
             "grants": [
@@ -134109,7 +134738,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(454, <StatBonusModel>{
+        new StatBonusBase(455, <StatBonusModel>{
             "id": "RoyalG.MapWorldsUnlocked",
             "name": undefined,
             "grants": [
@@ -134280,7 +134909,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(455, <StatBonusModel>{
+        new StatBonusBase(456, <StatBonusModel>{
             "id": "RoyalG.MapButtonsUnlock",
             "name": undefined,
             "grants": [
@@ -134359,7 +134988,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(456, <StatBonusModel>{
+        new StatBonusBase(457, <StatBonusModel>{
             "id": "RoyalG.UnitsUnlocked",
             "name": undefined,
             "grants": [
@@ -134438,7 +135067,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(457, <StatBonusModel>{
+        new StatBonusBase(458, <StatBonusModel>{
             "id": "RoyalG.GEDunlocked",
             "name": undefined,
             "grants": [
@@ -134471,7 +135100,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(458, <StatBonusModel>{
+        new StatBonusBase(459, <StatBonusModel>{
             "id": "RoyalG.ActiveKillClear",
             "name": undefined,
             "grants": [
@@ -134597,7 +135226,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(459, <StatBonusModel>{
+        new StatBonusBase(460, <StatBonusModel>{
             "id": "RoyalG.ResNodes_LVUP",
             "name": undefined,
             "grants": [
@@ -134630,7 +135259,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(460, <StatBonusModel>{
+        new StatBonusBase(461, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.BuyPrice",
             "name": undefined,
             "grants": [
@@ -134663,7 +135292,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(461, <StatBonusModel>{
+        new StatBonusBase(462, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.IsRGsuperAllowed",
             "name": undefined,
             "grants": [
@@ -134696,7 +135325,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(462, <StatBonusModel>{
+        new StatBonusBase(463, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.SellPrice",
             "name": undefined,
             "grants": [
@@ -134752,7 +135381,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(463, <StatBonusModel>{
+        new StatBonusBase(464, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.ShopQtyBonus",
             "name": undefined,
             "grants": [
@@ -134831,7 +135460,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(464, <StatBonusModel>{
+        new StatBonusBase(465, <StatBonusModel>{
             "id": "RunCodeOfTypeXforThingY.OverkillStuffs",
             "name": undefined,
             "grants": [
@@ -134867,7 +135496,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(465, <StatBonusModel>{
+        new StatBonusBase(466, <StatBonusModel>{
             "id": "Sailing.BoatFrame",
             "name": undefined,
             "grants": [
@@ -134915,7 +135544,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(466, <StatBonusModel>{
+        new StatBonusBase(467, <StatBonusModel>{
             "id": "Sailing.MaxChests",
             "name": undefined,
             "grants": [
@@ -135040,7 +135669,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(467, <StatBonusModel>{
+        new StatBonusBase(468, <StatBonusModel>{
             "id": "Sailing.Minimumtraveltime",
             "name": "Minimum Sailing Time",
             "grants": [
@@ -135142,7 +135771,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(468, <StatBonusModel>{
+        new StatBonusBase(469, <StatBonusModel>{
             "id": "Sailing.BoatUpgCostQty",
             "name": undefined,
             "grants": [
@@ -135185,7 +135814,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(469, <StatBonusModel>{
+        new StatBonusBase(470, <StatBonusModel>{
             "id": "Sailing.LootMulti",
             "name": "Loot Value",
             "grants": [
@@ -135448,7 +136077,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(470, <StatBonusModel>{
+        new StatBonusBase(471, <StatBonusModel>{
             "id": "Sailing.BoatValue",
             "name": undefined,
             "grants": [
@@ -135569,7 +136198,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(471, <StatBonusModel>{
+        new StatBonusBase(472, <StatBonusModel>{
             "id": "Sailing.BoatSpeed",
             "name": "Sailing Speed",
             "grants": [
@@ -136082,7 +136711,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(472, <StatBonusModel>{
+        new StatBonusBase(473, <StatBonusModel>{
             "id": "Sailing.BoatArtiMulti",
             "name": "Artifact Chance",
             "grants": [
@@ -137078,7 +137707,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(473, <StatBonusModel>{
+        new StatBonusBase(474, <StatBonusModel>{
             "id": "Sailing.CloudDiscoverBonus",
             "name": undefined,
             "grants": [
@@ -137119,7 +137748,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(474, <StatBonusModel>{
+        new StatBonusBase(475, <StatBonusModel>{
             "id": "Sailing.CaptainEXPmulti",
             "name": "Captain EXP",
             "grants": [
@@ -137404,7 +138033,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(475, <StatBonusModel>{
+        new StatBonusBase(476, <StatBonusModel>{
             "id": "Sailing.DaveyJonesBonus",
             "name": undefined,
             "grants": [
@@ -137491,7 +138120,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(476, <StatBonusModel>{
+        new StatBonusBase(477, <StatBonusModel>{
             "id": "Sailing.ArtifactChance",
             "name": undefined,
             "grants": [
@@ -137597,7 +138226,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(477, <StatBonusModel>{
+        new StatBonusBase(478, <StatBonusModel>{
             "id": "Sailing.CaptainPedastalTypeGen",
             "name": undefined,
             "grants": [
@@ -137630,7 +138259,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(478, <StatBonusModel>{
+        new StatBonusBase(479, <StatBonusModel>{
             "id": "Sailing.ArtifactBonus",
             "name": undefined,
             "grants": [
@@ -137815,7 +138444,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(479, <StatBonusModel>{
+        new StatBonusBase(480, <StatBonusModel>{
             "id": "Sailing.SailingExpMulti",
             "name": "Sailing EXP",
             "grants": [
@@ -137965,7 +138594,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(480, <StatBonusModel>{
+        new StatBonusBase(481, <StatBonusModel>{
             "id": "Sailing.SlabboBonus_AllMulti",
             "name": undefined,
             "grants": [
@@ -138044,7 +138673,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(481, <StatBonusModel>{
+        new StatBonusBase(482, <StatBonusModel>{
             "id": "Sailing.SlabboBonus",
             "name": undefined,
             "grants": [
@@ -138246,7 +138875,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(482, <StatBonusModel>{
+        new StatBonusBase(483, <StatBonusModel>{
             "id": "Shrine.Shrine",
             "name": undefined,
             "grants": [
@@ -138334,7 +138963,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(483, <StatBonusModel>{
+        new StatBonusBase(484, <StatBonusModel>{
             "id": "SkillStats.AllEfficiencies",
             "name": "All Skill Efficiency",
             "grants": [
@@ -139807,7 +140436,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(484, <StatBonusModel>{
+        new StatBonusBase(485, <StatBonusModel>{
             "id": "SkillStats.AllBaseSkillEff",
             "name": "Base Skill Efficiency",
             "grants": [
@@ -140047,7 +140676,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(485, <StatBonusModel>{
+        new StatBonusBase(486, <StatBonusModel>{
             "id": "SkillStats.AllSkillxpz",
             "name": "Skill EXP",
             "grants": [
@@ -142430,7 +143059,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(486, <StatBonusModel>{
+        new StatBonusBase(487, <StatBonusModel>{
             "id": "SkillStats.AllSkillxpMULTI",
             "name": "Skill EXP Multiplier",
             "grants": [
@@ -142532,7 +143161,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(487, <StatBonusModel>{
+        new StatBonusBase(488, <StatBonusModel>{
             "id": "SkillStats.TownProdSpeedPCT",
             "name": "Town Skill Production",
             "grants": [
@@ -142588,7 +143217,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(488, <StatBonusModel>{
+        new StatBonusBase(489, <StatBonusModel>{
             "id": "SkillStats.MiningEfficiency",
             "name": "Mining Efficiency",
             "grants": [
@@ -142731,6 +143360,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "EventShopUpgradeRepo",
+                    "key": "Sharp Pickaxe",
+                    "name": "Sharp Pickaxe",
+                    "slot": undefined,
+                    "term": "Summoning('EventShopOwned', 68, 0)",
+                    "text": "Boosts Mining Efficiency by 2x",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "PostOfficeBox",
                     "key": "Dwarven Supplies",
                     "name": "Dwarven Supplies",
@@ -142746,7 +143398,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2649",
+                    "group": "SkillStats.MiningEfficiency@2711",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142769,7 +143421,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2649",
+                    "group": "SkillStats.MiningEfficiency@2711",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142815,7 +143467,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142838,7 +143490,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142861,7 +143513,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142884,7 +143536,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142907,7 +143559,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142930,7 +143582,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142953,7 +143605,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142976,7 +143628,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -142999,7 +143651,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143022,7 +143674,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143045,7 +143697,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143068,7 +143720,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143091,7 +143743,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143114,7 +143766,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143137,7 +143789,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143160,7 +143812,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143183,7 +143835,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143206,7 +143858,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143229,7 +143881,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143252,7 +143904,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143275,7 +143927,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 10,
                     "equipment": "",
@@ -143298,7 +143950,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143321,7 +143973,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143344,7 +143996,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@2946",
+                    "group": "SkillStats.MiningEfficiency@3008",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143367,7 +144019,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@3225",
+                    "group": "SkillStats.MiningEfficiency@3287",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143390,7 +144042,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@3225",
+                    "group": "SkillStats.MiningEfficiency@3287",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143413,7 +144065,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@3225",
+                    "group": "SkillStats.MiningEfficiency@3287",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143436,7 +144088,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@3225",
+                    "group": "SkillStats.MiningEfficiency@3287",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143459,7 +144111,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@3225",
+                    "group": "SkillStats.MiningEfficiency@3287",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143919,7 +144571,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "multiplier group"
                     ],
-                    "group": "SkillStats.MiningEfficiency@4518",
+                    "group": "SkillStats.MiningEfficiency@4580",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -143952,7 +144604,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(489, <StatBonusModel>{
+        new StatBonusBase(490, <StatBonusModel>{
             "id": "SkillStats.MiningMultiOre",
             "name": "Multi-Ore Chance",
             "grants": [
@@ -144199,7 +144851,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(490, <StatBonusModel>{
+        new StatBonusBase(491, <StatBonusModel>{
             "id": "SkillStats.MiningSpeed",
             "name": "Mining Speed",
             "grants": [
@@ -144416,7 +145068,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(491, <StatBonusModel>{
+        new StatBonusBase(492, <StatBonusModel>{
             "id": "SkillStats.MiningEXPmulti",
             "name": "Mining EXP",
             "grants": [
@@ -145050,7 +145702,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(492, <StatBonusModel>{
+        new StatBonusBase(493, <StatBonusModel>{
             "id": "SkillStats.MiningMinigame",
             "name": "Mining Minigame",
             "grants": [
@@ -145106,7 +145758,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(493, <StatBonusModel>{
+        new StatBonusBase(494, <StatBonusModel>{
             "id": "SkillStats.SmithingSpecCraftPCT",
             "name": "Extra Crafted Stat Chance",
             "grants": [
@@ -145139,7 +145791,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(494, <StatBonusModel>{
+        new StatBonusBase(495, <StatBonusModel>{
             "id": "SkillStats.SmithingEXPmulti",
             "name": "Smithing EXP",
             "grants": [
@@ -145320,7 +145972,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(495, <StatBonusModel>{
+        new StatBonusBase(496, <StatBonusModel>{
             "id": "SkillStats.ChoppinEfficiency",
             "name": "Choppin Efficiency",
             "grants": [
@@ -146102,7 +146754,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(496, <StatBonusModel>{
+        new StatBonusBase(497, <StatBonusModel>{
             "id": "SkillStats.ChoppinMultiOre",
             "name": "Multi-Log Chance",
             "grants": [
@@ -146242,7 +146894,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(497, <StatBonusModel>{
+        new StatBonusBase(498, <StatBonusModel>{
             "id": "SkillStats.ChoppinSpeed",
             "name": "Choppin Speed",
             "grants": [
@@ -146459,7 +147111,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(498, <StatBonusModel>{
+        new StatBonusBase(499, <StatBonusModel>{
             "id": "SkillStats.ChoppinEXPmulti",
             "name": "Choppin EXP",
             "grants": [
@@ -146679,7 +147331,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(499, <StatBonusModel>{
+        new StatBonusBase(500, <StatBonusModel>{
             "id": "SkillStats.ChoppinOreValue",
             "name": undefined,
             "grants": [
@@ -146715,7 +147367,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(500, <StatBonusModel>{
+        new StatBonusBase(501, <StatBonusModel>{
             "id": "SkillStats.ChoppinMinigame",
             "name": undefined,
             "grants": [
@@ -146771,7 +147423,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(501, <StatBonusModel>{
+        new StatBonusBase(502, <StatBonusModel>{
             "id": "SkillStats.FishingEfficiency",
             "name": "Fishing Efficiency",
             "grants": [
@@ -147531,7 +148183,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(502, <StatBonusModel>{
+        new StatBonusBase(503, <StatBonusModel>{
             "id": "SkillStats.FishingMultiOre",
             "name": "Multi-Fish Chance",
             "grants": [
@@ -147693,7 +148345,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(503, <StatBonusModel>{
+        new StatBonusBase(504, <StatBonusModel>{
             "id": "SkillStats.FishingSpeed",
             "name": "Fishing Speed",
             "grants": [
@@ -147897,7 +148549,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(504, <StatBonusModel>{
+        new StatBonusBase(505, <StatBonusModel>{
             "id": "SkillStats.FishingEXPmulti",
             "name": "Fishing EXP",
             "grants": [
@@ -148370,7 +149022,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(505, <StatBonusModel>{
+        new StatBonusBase(506, <StatBonusModel>{
             "id": "SkillStats.FishingMinigame",
             "name": "Fishing Minigame",
             "grants": [
@@ -148449,7 +149101,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(506, <StatBonusModel>{
+        new StatBonusBase(507, <StatBonusModel>{
             "id": "SkillStats.CatchingEfficiency",
             "name": "Catching Efficiency",
             "grants": [
@@ -149277,7 +149929,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(507, <StatBonusModel>{
+        new StatBonusBase(508, <StatBonusModel>{
             "id": "SkillStats.CatchingMultiOre",
             "name": "Multi-Bug Chance",
             "grants": [
@@ -149405,7 +150057,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(508, <StatBonusModel>{
+        new StatBonusBase(509, <StatBonusModel>{
             "id": "SkillStats.CatchingSpeed",
             "name": "Catching Speed",
             "grants": [
@@ -149599,7 +150251,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(509, <StatBonusModel>{
+        new StatBonusBase(510, <StatBonusModel>{
             "id": "SkillStats.CatchingEXPmulti",
             "name": "Catching EXP",
             "grants": [
@@ -149888,7 +150540,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(510, <StatBonusModel>{
+        new StatBonusBase(511, <StatBonusModel>{
             "id": "SkillStats.CatchingMinigame",
             "name": undefined,
             "grants": [
@@ -149944,7 +150596,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(511, <StatBonusModel>{
+        new StatBonusBase(512, <StatBonusModel>{
             "id": "Spelunk.ElixirsUnlocked",
             "name": undefined,
             "grants": [
@@ -149977,7 +150629,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(512, <StatBonusModel>{
+        new StatBonusBase(513, <StatBonusModel>{
             "id": "Spelunk.CanWeOveruseStamina",
             "name": undefined,
             "grants": [
@@ -150010,7 +150662,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(513, <StatBonusModel>{
+        new StatBonusBase(514, <StatBonusModel>{
             "id": "Spelunk.CanWeUseAUTO",
             "name": undefined,
             "grants": [
@@ -150074,7 +150726,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(514, <StatBonusModel>{
+        new StatBonusBase(515, <StatBonusModel>{
             "id": "Spelunk.ToolkitUnlocked",
             "name": undefined,
             "grants": [
@@ -150107,7 +150759,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(515, <StatBonusModel>{
+        new StatBonusBase(516, <StatBonusModel>{
             "id": "Spelunk.ToolUnlocked",
             "name": undefined,
             "grants": [
@@ -150209,7 +150861,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(516, <StatBonusModel>{
+        new StatBonusBase(517, <StatBonusModel>{
             "id": "Spelunk.BiggestHaulUnlocked",
             "name": undefined,
             "grants": [
@@ -150242,7 +150894,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(517, <StatBonusModel>{
+        new StatBonusBase(518, <StatBonusModel>{
             "id": "Spelunk.POW_base",
             "name": undefined,
             "grants": [
@@ -150275,7 +150927,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(518, <StatBonusModel>{
+        new StatBonusBase(519, <StatBonusModel>{
             "id": "Spelunk.POW_multi",
             "name": "Spelunking POW",
             "grants": [
@@ -151235,7 +151887,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(519, <StatBonusModel>{
+        new StatBonusBase(520, <StatBonusModel>{
             "id": "Spelunk.POW",
             "name": undefined,
             "grants": [
@@ -151309,7 +151961,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(520, <StatBonusModel>{
+        new StatBonusBase(521, <StatBonusModel>{
             "id": "Spelunk.BonusDMG",
             "name": undefined,
             "grants": [
@@ -151342,7 +151994,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(521, <StatBonusModel>{
+        new StatBonusBase(522, <StatBonusModel>{
             "id": "Spelunk.StaminaMax",
             "name": undefined,
             "grants": [
@@ -151583,7 +152235,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(522, <StatBonusModel>{
+        new StatBonusBase(523, <StatBonusModel>{
             "id": "Spelunk.StaminaRegenRate",
             "name": undefined,
             "grants": [
@@ -151826,7 +152478,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(523, <StatBonusModel>{
+        new StatBonusBase(524, <StatBonusModel>{
             "id": "Spelunk.OverstimFillRate",
             "name": undefined,
             "grants": [
@@ -151859,7 +152511,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(524, <StatBonusModel>{
+        new StatBonusBase(525, <StatBonusModel>{
             "id": "Spelunk.ShopUpgCost",
             "name": undefined,
             "grants": [
@@ -152018,7 +152670,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(525, <StatBonusModel>{
+        new StatBonusBase(526, <StatBonusModel>{
             "id": "Spelunk.ExaltDropChance",
             "name": undefined,
             "grants": [
@@ -152066,7 +152718,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(526, <StatBonusModel>{
+        new StatBonusBase(527, <StatBonusModel>{
             "id": "Spelunk.PrismaDropChance",
             "name": undefined,
             "grants": [
@@ -152114,7 +152766,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(527, <StatBonusModel>{
+        new StatBonusBase(528, <StatBonusModel>{
             "id": "Spelunk.MiscDropChance",
             "name": undefined,
             "grants": [
@@ -152147,7 +152799,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(528, <StatBonusModel>{
+        new StatBonusBase(529, <StatBonusModel>{
             "id": "Spelunk.GoldPieceDropChance",
             "name": undefined,
             "grants": [
@@ -152180,7 +152832,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(529, <StatBonusModel>{
+        new StatBonusBase(530, <StatBonusModel>{
             "id": "Spelunk.blingbagDropChance",
             "name": undefined,
             "grants": [
@@ -152214,7 +152866,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(530, <StatBonusModel>{
+        new StatBonusBase(531, <StatBonusModel>{
             "id": "Spelunk.ElixirsOwned",
             "name": undefined,
             "grants": [
@@ -152247,7 +152899,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(531, <StatBonusModel>{
+        new StatBonusBase(532, <StatBonusModel>{
             "id": "Spelunk.ElixirMaxDupes",
             "name": undefined,
             "grants": [
@@ -152280,7 +152932,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(532, <StatBonusModel>{
+        new StatBonusBase(533, <StatBonusModel>{
             "id": "Spelunk.ElixirSlotsOwned",
             "name": undefined,
             "grants": [
@@ -152313,7 +152965,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(533, <StatBonusModel>{
+        new StatBonusBase(534, <StatBonusModel>{
             "id": "Spelunk.ElixirMemorizeSlots",
             "name": undefined,
             "grants": [
@@ -152346,7 +152998,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(534, <StatBonusModel>{
+        new StatBonusBase(535, <StatBonusModel>{
             "id": "Spelunk.ElixirNotUsed",
             "name": undefined,
             "grants": [
@@ -152402,7 +153054,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(535, <StatBonusModel>{
+        new StatBonusBase(536, <StatBonusModel>{
             "id": "Spelunk.AmberDenominator",
             "name": undefined,
             "grants": [
@@ -152504,7 +153156,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(536, <StatBonusModel>{
+        new StatBonusBase(537, <StatBonusModel>{
             "id": "Spelunk.AmberGain",
             "name": "Amber Gain",
             "grants": [
@@ -153244,7 +153896,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(537, <StatBonusModel>{
+        new StatBonusBase(538, <StatBonusModel>{
             "id": "Spelunk.AmberDropChance",
             "name": undefined,
             "grants": [
@@ -153323,7 +153975,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(538, <StatBonusModel>{
+        new StatBonusBase(539, <StatBonusModel>{
             "id": "Spelunk.AmberDropChance2nd",
             "name": undefined,
             "grants": [
@@ -153410,7 +154062,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(539, <StatBonusModel>{
+        new StatBonusBase(540, <StatBonusModel>{
             "id": "Spelunk.AmberDailyHaul",
             "name": undefined,
             "grants": [
@@ -153466,7 +154118,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(540, <StatBonusModel>{
+        new StatBonusBase(541, <StatBonusModel>{
             "id": "Spelunk.HolesToNextFloor",
             "name": undefined,
             "grants": [
@@ -153522,7 +154174,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(541, <StatBonusModel>{
+        new StatBonusBase(542, <StatBonusModel>{
             "id": "Spelunk.TollExitTax",
             "name": undefined,
             "grants": [
@@ -153555,7 +154207,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(542, <StatBonusModel>{
+        new StatBonusBase(543, <StatBonusModel>{
             "id": "Spelunk.OverstimUnlocked",
             "name": undefined,
             "grants": [
@@ -153588,7 +154240,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(543, <StatBonusModel>{
+        new StatBonusBase(544, <StatBonusModel>{
             "id": "Spelunk.TrackometerUnlocked",
             "name": undefined,
             "grants": [
@@ -153621,7 +154273,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(544, <StatBonusModel>{
+        new StatBonusBase(545, <StatBonusModel>{
             "id": "Spelunk.ManicUnlocked",
             "name": undefined,
             "grants": [
@@ -153654,7 +154306,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(545, <StatBonusModel>{
+        new StatBonusBase(546, <StatBonusModel>{
             "id": "Spelunk.OverstimBonus_PerLV",
             "name": undefined,
             "grants": [
@@ -153687,7 +154339,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(546, <StatBonusModel>{
+        new StatBonusBase(547, <StatBonusModel>{
             "id": "Spelunk.OverstimBonus2",
             "name": undefined,
             "grants": [
@@ -153774,7 +154426,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(547, <StatBonusModel>{
+        new StatBonusBase(548, <StatBonusModel>{
             "id": "Spelunk.GrandDiscoveries_FindChance",
             "name": undefined,
             "grants": [
@@ -154029,7 +154681,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(548, <StatBonusModel>{
+        new StatBonusBase(549, <StatBonusModel>{
             "id": "Spelunk.ShadowStrikeChance",
             "name": undefined,
             "grants": [
@@ -154070,7 +154722,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(549, <StatBonusModel>{
+        new StatBonusBase(550, <StatBonusModel>{
             "id": "Spelunk.ShadowStrikeQTY",
             "name": undefined,
             "grants": [
@@ -154134,7 +154786,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(550, <StatBonusModel>{
+        new StatBonusBase(551, <StatBonusModel>{
             "id": "Spelunk.NovaBlastHitChance",
             "name": undefined,
             "grants": [
@@ -154167,7 +154819,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(551, <StatBonusModel>{
+        new StatBonusBase(552, <StatBonusModel>{
             "id": "Spelunk.SpelunkingEfficiency",
             "name": "Spelunking Efficiency",
             "grants": [
@@ -154432,7 +155084,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(552, <StatBonusModel>{
+        new StatBonusBase(553, <StatBonusModel>{
             "id": "Spelunk.SpelunkingSpeed",
             "name": "Spelunking Speed",
             "grants": [
@@ -154580,7 +155232,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(553, <StatBonusModel>{
+        new StatBonusBase(554, <StatBonusModel>{
             "id": "Spelunk.SpelunkingMultiOre",
             "name": undefined,
             "grants": [
@@ -154636,7 +155288,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(554, <StatBonusModel>{
+        new StatBonusBase(555, <StatBonusModel>{
             "id": "Spelunk.SpelunkingExpMulti",
             "name": "Spelunking EXP",
             "grants": [
@@ -155132,7 +155784,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(555, <StatBonusModel>{
+        new StatBonusBase(556, <StatBonusModel>{
             "id": "Spelunk.ChapterBonus",
             "name": undefined,
             "grants": [
@@ -155173,7 +155825,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(556, <StatBonusModel>{
+        new StatBonusBase(557, <StatBonusModel>{
             "id": "Spelunk.MaxDailyPageReads",
             "name": undefined,
             "grants": [
@@ -155206,7 +155858,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(557, <StatBonusModel>{
+        new StatBonusBase(558, <StatBonusModel>{
             "id": "Spelunk.PageReadingLVgains",
             "name": undefined,
             "grants": [
@@ -155239,7 +155891,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(558, <StatBonusModel>{
+        new StatBonusBase(559, <StatBonusModel>{
             "id": "StampBonusOfTypeX.StampBonusOfTypeX",
             "name": "Stamp Bonus Multi",
             "grants": [
@@ -155388,7 +156040,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(559, <StatBonusModel>{
+        new StatBonusBase(560, <StatBonusModel>{
             "id": "StampCostss.StampCostss",
             "name": undefined,
             "grants": [
@@ -155562,7 +156214,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(560, <StatBonusModel>{
+        new StatBonusBase(561, <StatBonusModel>{
             "id": "Summoning.ArcadeGballsExtraPCT",
             "name": undefined,
             "grants": [
@@ -155718,7 +156370,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(561, <StatBonusModel>{
+        new StatBonusBase(562, <StatBonusModel>{
             "id": "Summoning.GrimoireWraith",
             "name": undefined,
             "grants": [
@@ -155766,7 +156418,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(562, <StatBonusModel>{
+        new StatBonusBase(563, <StatBonusModel>{
             "id": "Summoning.RibbonShelfUnlocked",
             "name": undefined,
             "grants": [
@@ -155830,7 +156482,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(563, <StatBonusModel>{
+        new StatBonusBase(564, <StatBonusModel>{
             "id": "Summoning.RibbonBonus",
             "name": undefined,
             "grants": [
@@ -155909,7 +156561,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(564, <StatBonusModel>{
+        new StatBonusBase(565, <StatBonusModel>{
             "id": "Summoning.AllMasterclassDropz",
             "name": undefined,
             "grants": [
@@ -156272,7 +156924,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(565, <StatBonusModel>{
+        new StatBonusBase(566, <StatBonusModel>{
             "id": "Summoning.GrimoireBonesDropDEC",
             "name": undefined,
             "grants": [
@@ -157017,7 +157669,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(566, <StatBonusModel>{
+        new StatBonusBase(567, <StatBonusModel>{
             "id": "Summoning.AllMasterclassCostReduxPrefix",
             "name": undefined,
             "grants": [
@@ -157065,7 +157717,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(567, <StatBonusModel>{
+        new StatBonusBase(568, <StatBonusModel>{
             "id": "Summoning.AllMasterclassCostRedux",
             "name": undefined,
             "grants": [
@@ -157136,7 +157788,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(568, <StatBonusModel>{
+        new StatBonusBase(569, <StatBonusModel>{
             "id": "Summoning.First3MC_CostRedux",
             "name": undefined,
             "grants": [
@@ -157184,7 +157836,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(569, <StatBonusModel>{
+        new StatBonusBase(570, <StatBonusModel>{
             "id": "Summoning.GrimoireUpgBonus",
             "name": undefined,
             "grants": [
@@ -157225,7 +157877,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(570, <StatBonusModel>{
+        new StatBonusBase(571, <StatBonusModel>{
             "id": "Summoning.Grimoire_HP",
             "name": undefined,
             "grants": [
@@ -157404,7 +158056,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(571, <StatBonusModel>{
+        new StatBonusBase(572, <StatBonusModel>{
             "id": "Summoning.Grimoire_DMG",
             "name": "Death Bringer Damage",
             "grants": [
@@ -157795,7 +158447,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(572, <StatBonusModel>{
+        new StatBonusBase(573, <StatBonusModel>{
             "id": "Summoning.Grimoire_ACC",
             "name": undefined,
             "grants": [
@@ -158027,7 +158679,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(573, <StatBonusModel>{
+        new StatBonusBase(574, <StatBonusModel>{
             "id": "Summoning.Grimoire_DEF",
             "name": undefined,
             "grants": [
@@ -158259,7 +158911,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(574, <StatBonusModel>{
+        new StatBonusBase(575, <StatBonusModel>{
             "id": "Summoning.Grimoire_CRITPCT",
             "name": undefined,
             "grants": [
@@ -158317,7 +158969,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(575, <StatBonusModel>{
+        new StatBonusBase(576, <StatBonusModel>{
             "id": "Summoning.Grimoire_CRITDMG",
             "name": undefined,
             "grants": [
@@ -158375,7 +159027,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(576, <StatBonusModel>{
+        new StatBonusBase(577, <StatBonusModel>{
             "id": "Summoning.VaultUpgCost",
             "name": undefined,
             "grants": [
@@ -158493,7 +159145,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(577, <StatBonusModel>{
+        new StatBonusBase(578, <StatBonusModel>{
             "id": "Summoning.VaultUpgMaxLV_most",
             "name": undefined,
             "grants": [
@@ -158526,7 +159178,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(578, <StatBonusModel>{
+        new StatBonusBase(579, <StatBonusModel>{
             "id": "Summoning.VaultUpgMaxLV",
             "name": undefined,
             "grants": [
@@ -158621,7 +159273,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(579, <StatBonusModel>{
+        new StatBonusBase(580, <StatBonusModel>{
             "id": "Summoning.VaultUpgBonus",
             "name": undefined,
             "grants": [
@@ -158717,7 +159369,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(580, <StatBonusModel>{
+        new StatBonusBase(581, <StatBonusModel>{
             "id": "Summoning.RooCost",
             "name": undefined,
             "grants": [
@@ -158838,7 +159490,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(581, <StatBonusModel>{
+        new StatBonusBase(582, <StatBonusModel>{
             "id": "Summoning.RooCatchFishQTY",
             "name": undefined,
             "grants": [
@@ -159119,7 +159771,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(582, <StatBonusModel>{
+        new StatBonusBase(583, <StatBonusModel>{
             "id": "Summoning.RooCatchREQ_T",
             "name": undefined,
             "grants": [
@@ -159189,7 +159841,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(583, <StatBonusModel>{
+        new StatBonusBase(584, <StatBonusModel>{
             "id": "Summoning.RooBonuses",
             "name": undefined,
             "grants": [
@@ -159261,7 +159913,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(584, <StatBonusModel>{
+        new StatBonusBase(585, <StatBonusModel>{
             "id": "Summoning.TomeBonus",
             "name": undefined,
             "grants": [
@@ -159456,7 +160108,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(585, <StatBonusModel>{
+        new StatBonusBase(586, <StatBonusModel>{
             "id": "Summoning.EndlessUnlocked",
             "name": undefined,
             "grants": [
@@ -159489,7 +160141,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(586, <StatBonusModel>{
+        new StatBonusBase(587, <StatBonusModel>{
             "id": "Summoning.ManaStart",
             "name": undefined,
             "grants": [
@@ -159522,7 +160174,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(587, <StatBonusModel>{
+        new StatBonusBase(588, <StatBonusModel>{
             "id": "Summoning.ManaRegen",
             "name": undefined,
             "grants": [
@@ -159609,7 +160261,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(588, <StatBonusModel>{
+        new StatBonusBase(589, <StatBonusModel>{
             "id": "Summoning.UnitHP",
             "name": undefined,
             "grants": [
@@ -159864,7 +160516,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(589, <StatBonusModel>{
+        new StatBonusBase(590, <StatBonusModel>{
             "id": "Summoning.UnitDMG",
             "name": undefined,
             "grants": [
@@ -160166,7 +160818,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(590, <StatBonusModel>{
+        new StatBonusBase(591, <StatBonusModel>{
             "id": "Summoning.UnitDODGE",
             "name": undefined,
             "grants": [
@@ -160245,7 +160897,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(591, <StatBonusModel>{
+        new StatBonusBase(592, <StatBonusModel>{
             "id": "Summoning.SummUpgBonus",
             "name": undefined,
             "grants": [
@@ -160323,7 +160975,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(592, <StatBonusModel>{
+        new StatBonusBase(593, <StatBonusModel>{
             "id": "Summoning.UpgCost",
             "name": undefined,
             "grants": [
@@ -160615,7 +161267,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(593, <StatBonusModel>{
+        new StatBonusBase(594, <StatBonusModel>{
             "id": "Summoning.RerollCost",
             "name": undefined,
             "grants": [
@@ -160656,7 +161308,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(594, <StatBonusModel>{
+        new StatBonusBase(595, <StatBonusModel>{
             "id": "Summoning.WinBonus",
             "name": "Winner Bonus Multi",
             "grants": [
@@ -160895,7 +161547,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(595, <StatBonusModel>{
+        new StatBonusBase(596, <StatBonusModel>{
             "id": "Summoning.SummEXPgain",
             "name": "Summoning EXP",
             "grants": [
@@ -161252,7 +161904,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(596, <StatBonusModel>{
+        new StatBonusBase(597, <StatBonusModel>{
             "id": "Summoning.SpikePlacementDMG",
             "name": undefined,
             "grants": [
@@ -161623,7 +162275,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(597, <StatBonusModel>{
+        new StatBonusBase(598, <StatBonusModel>{
             "id": "Summoning2.MeritocBonuszMulti",
             "name": "Meritocracy Multiplier",
             "grants": [
@@ -161832,7 +162484,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(598, <StatBonusModel>{
+        new StatBonusBase(599, <StatBonusModel>{
             "id": "Summoning2.isMasteryUnlocked",
             "name": undefined,
             "grants": [
@@ -161873,7 +162525,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(599, <StatBonusModel>{
+        new StatBonusBase(600, <StatBonusModel>{
             "id": "Summoning2.PtsLeftCook_P",
             "name": undefined,
             "grants": [
@@ -161968,7 +162620,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(600, <StatBonusModel>{
+        new StatBonusBase(601, <StatBonusModel>{
             "id": "Summoning2.PtsLeftCook_Y",
             "name": undefined,
             "grants": [
@@ -162086,7 +162738,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(601, <StatBonusModel>{
+        new StatBonusBase(602, <StatBonusModel>{
             "id": "Summoning2.ExpRateCook",
             "name": undefined,
             "grants": [
@@ -162418,7 +163070,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(602, <StatBonusModel>{
+        new StatBonusBase(603, <StatBonusModel>{
             "id": "Summoning2.SummRockUnlocked",
             "name": undefined,
             "grants": [
@@ -162494,7 +163146,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(603, <StatBonusModel>{
+        new StatBonusBase(604, <StatBonusModel>{
             "id": "Summoning2.SummRockEssGen",
             "name": "Summoning Essence",
             "grants": [
@@ -163903,7 +164555,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(604, <StatBonusModel>{
+        new StatBonusBase(605, <StatBonusModel>{
             "id": "Summoning2.UnitTypeDraw",
             "name": undefined,
             "grants": [
@@ -163986,7 +164638,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(605, <StatBonusModel>{
+        new StatBonusBase(606, <StatBonusModel>{
             "id": "Summoning2.OwlFeatherRate",
             "name": undefined,
             "grants": [
@@ -164199,7 +164851,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(606, <StatBonusModel>{
+        new StatBonusBase(607, <StatBonusModel>{
             "id": "Summoning2.OwlBonuses",
             "name": undefined,
             "grants": [
@@ -164271,7 +164923,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(607, <StatBonusModel>{
+        new StatBonusBase(608, <StatBonusModel>{
             "id": "Summoning2.VotingBonuszMulti",
             "name": "Bonus Ballot Multiplier",
             "grants": [
@@ -164557,7 +165209,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(608, <StatBonusModel>{
+        new StatBonusBase(609, <StatBonusModel>{
             "id": "Summoning2.VotingButtonColour",
             "name": undefined,
             "grants": [
@@ -164613,7 +165265,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(609, <StatBonusModel>{
+        new StatBonusBase(610, <StatBonusModel>{
             "id": "SushiStuff.UpgCost",
             "name": undefined,
             "grants": [
@@ -164737,7 +165389,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(610, <StatBonusModel>{
+        new StatBonusBase(611, <StatBonusModel>{
             "id": "SushiStuff.FuelGen",
             "name": undefined,
             "grants": [
@@ -164919,7 +165571,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(611, <StatBonusModel>{
+        new StatBonusBase(612, <StatBonusModel>{
             "id": "SushiStuff.FuelCap",
             "name": undefined,
             "grants": [
@@ -165117,7 +165769,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(612, <StatBonusModel>{
+        new StatBonusBase(613, <StatBonusModel>{
             "id": "SushiStuff.MaxCookTier",
             "name": undefined,
             "grants": [
@@ -165150,7 +165802,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(613, <StatBonusModel>{
+        new StatBonusBase(614, <StatBonusModel>{
             "id": "SushiStuff.BonusCookTierPCT",
             "name": undefined,
             "grants": [
@@ -165198,7 +165850,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(614, <StatBonusModel>{
+        new StatBonusBase(615, <StatBonusModel>{
             "id": "SushiStuff.CurrencyMulti",
             "name": undefined,
             "grants": [
@@ -165664,7 +166316,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(615, <StatBonusModel>{
+        new StatBonusBase(616, <StatBonusModel>{
             "id": "SushiStuff.KnowledgeXP_base",
             "name": undefined,
             "grants": [
@@ -165697,7 +166349,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(616, <StatBonusModel>{
+        new StatBonusBase(617, <StatBonusModel>{
             "id": "SushiStuff.KnowledgeXP_multi",
             "name": undefined,
             "grants": [
@@ -165752,7 +166404,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(617, <StatBonusModel>{
+        new StatBonusBase(618, <StatBonusModel>{
             "id": "SushiStuff.FreeShaker",
             "name": undefined,
             "grants": [
@@ -165823,7 +166475,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(618, <StatBonusModel>{
+        new StatBonusBase(619, <StatBonusModel>{
             "id": "SushiStuff.SaffronHRS",
             "name": undefined,
             "grants": [
@@ -165856,7 +166508,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(619, <StatBonusModel>{
+        new StatBonusBase(620, <StatBonusModel>{
             "id": "SushiStuff.NewSushiInstaMoney",
             "name": undefined,
             "grants": [
@@ -165889,7 +166541,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(620, <StatBonusModel>{
+        new StatBonusBase(621, <StatBonusModel>{
             "id": "SushiStuff.FireTypesUnlocked",
             "name": undefined,
             "grants": [
@@ -165991,7 +166643,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(621, <StatBonusModel>{
+        new StatBonusBase(622, <StatBonusModel>{
             "id": "SushiStuff.isButtonUnlocked",
             "name": undefined,
             "grants": [
@@ -166093,7 +166745,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(622, <StatBonusModel>{
+        new StatBonusBase(623, <StatBonusModel>{
             "id": "SushiStuff.MoneyHRdispUnlocked",
             "name": undefined,
             "grants": [
@@ -166126,7 +166778,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(623, <StatBonusModel>{
+        new StatBonusBase(624, <StatBonusModel>{
             "id": "SushiStuff.ComboSysUnlocked",
             "name": undefined,
             "grants": [
@@ -166159,7 +166811,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(624, <StatBonusModel>{
+        new StatBonusBase(625, <StatBonusModel>{
             "id": "SushiStuff.ViewTiersUnlocked",
             "name": undefined,
             "grants": [
@@ -166192,7 +166844,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(625, <StatBonusModel>{
+        new StatBonusBase(626, <StatBonusModel>{
             "id": "SushiStuff.KnowledgeLVunlocked",
             "name": undefined,
             "grants": [
@@ -166225,7 +166877,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(626, <StatBonusModel>{
+        new StatBonusBase(627, <StatBonusModel>{
             "id": "TalentCalc.TalentCalc",
             "name": undefined,
             "grants": [
@@ -167869,7 +168521,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(627, <StatBonusModel>{
+        new StatBonusBase(628, <StatBonusModel>{
             "id": "TalentEnh.TalentEnh",
             "name": undefined,
             "grants": [
@@ -167974,7 +168626,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(628, <StatBonusModel>{
+        new StatBonusBase(629, <StatBonusModel>{
             "id": "Thingies.ExtraStorage",
             "name": undefined,
             "grants": [
@@ -168068,7 +168720,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(629, <StatBonusModel>{
+        new StatBonusBase(630, <StatBonusModel>{
             "id": "Thingies.ExtraInventory",
             "name": undefined,
             "grants": [
@@ -168162,7 +168814,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(630, <StatBonusModel>{
+        new StatBonusBase(631, <StatBonusModel>{
             "id": "Thingies.Filterslots",
             "name": undefined,
             "grants": [
@@ -168241,7 +168893,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(631, <StatBonusModel>{
+        new StatBonusBase(632, <StatBonusModel>{
             "id": "Thingies.FriendBonusSlots",
             "name": undefined,
             "grants": [
@@ -168343,7 +168995,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(632, <StatBonusModel>{
+        new StatBonusBase(633, <StatBonusModel>{
             "id": "Thingies.DailyPOboxes",
             "name": undefined,
             "grants": [
@@ -168376,7 +169028,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(633, <StatBonusModel>{
+        new StatBonusBase(634, <StatBonusModel>{
             "id": "Thingies.GuaranteedCrystalMobs",
             "name": "Guaranteed Crystal Spawns",
             "grants": [
@@ -168501,7 +169153,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(634, <StatBonusModel>{
+        new StatBonusBase(635, <StatBonusModel>{
             "id": "Thingies.ZenithAutoEXPchance",
             "name": undefined,
             "grants": [
@@ -168534,7 +169186,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(635, <StatBonusModel>{
+        new StatBonusBase(636, <StatBonusModel>{
             "id": "Thingies.FriendBonusXtraMulti",
             "name": undefined,
             "grants": [
@@ -168590,7 +169242,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(636, <StatBonusModel>{
+        new StatBonusBase(637, <StatBonusModel>{
             "id": "Thingies.KrukBubblesDaily",
             "name": undefined,
             "grants": [
@@ -168618,6 +169270,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ClamworksPromotionRepo",
+                    "key": "2",
+                    "name": "2",
+                    "slot": undefined,
+                    "term": "Thingies('ClamWorkBonus', 2, 0)",
+                    "text": "+10 LV/day for Kattlekruk bubbles",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 10,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "ItemRepo",
                     "key": "StampC26",
                     "name": "Kruker Stamp",
@@ -168633,7 +169308,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "multiplier group"
                     ],
-                    "group": "Thingies.KrukBubblesDaily@72",
+                    "group": "Thingies.KrukBubblesDaily@120",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -168656,7 +169331,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "multiplier group"
                     ],
-                    "group": "Thingies.KrukBubblesDaily@72",
+                    "group": "Thingies.KrukBubblesDaily@120",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -168679,7 +169354,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "multiplier group"
                     ],
-                    "group": "Thingies.KrukBubblesDaily@72",
+                    "group": "Thingies.KrukBubblesDaily@120",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -168748,7 +169423,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "Thingies.KrukBubblesDaily@332",
+                    "group": "Thingies.KrukBubblesDaily@380",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -168771,7 +169446,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "Thingies.KrukBubblesDaily@332",
+                    "group": "Thingies.KrukBubblesDaily@380",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -168794,7 +169469,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "Thingies.KrukBubblesDaily@332",
+                    "group": "Thingies.KrukBubblesDaily@380",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -168807,7 +169482,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(637, <StatBonusModel>{
+        new StatBonusBase(638, <StatBonusModel>{
             "id": "Thingies.LegendPTS_owned",
             "name": undefined,
             "grants": [
@@ -168963,7 +169638,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(638, <StatBonusModel>{
+        new StatBonusBase(639, <StatBonusModel>{
             "id": "Thingies.LegendTalent_MaxLV",
             "name": undefined,
             "grants": [
@@ -169073,7 +169748,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(639, <StatBonusModel>{
+        new StatBonusBase(640, <StatBonusModel>{
             "id": "Thingies.SuperTalentPTS_LVgiven",
             "name": undefined,
             "grants": [
@@ -169129,7 +169804,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(640, <StatBonusModel>{
+        new StatBonusBase(641, <StatBonusModel>{
             "id": "Thingies.SuperTalentPTS_totaltospend",
             "name": undefined,
             "grants": [
@@ -169162,7 +169837,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(641, <StatBonusModel>{
+        new StatBonusBase(642, <StatBonusModel>{
             "id": "Thingies.SuperTalentPTS_unlockedstatus",
             "name": undefined,
             "grants": [
@@ -169195,7 +169870,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(642, <StatBonusModel>{
+        new StatBonusBase(643, <StatBonusModel>{
             "id": "Thingies.ReefDayGains",
             "name": "Daily Coral",
             "grants": [
@@ -169527,7 +170202,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(643, <StatBonusModel>{
+        new StatBonusBase(644, <StatBonusModel>{
             "id": "Thingies.GrindTimeDaily",
             "name": undefined,
             "grants": [
@@ -169629,7 +170304,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(644, <StatBonusModel>{
+        new StatBonusBase(645, <StatBonusModel>{
             "id": "Thingies.LoreEpiBon",
             "name": undefined,
             "grants": [
@@ -169730,7 +170405,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(645, <StatBonusModel>{
+        new StatBonusBase(646, <StatBonusModel>{
             "id": "Thingies.SneakSymbolChanceBase",
             "name": undefined,
             "grants": [
@@ -169863,7 +170538,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(646, <StatBonusModel>{
+        new StatBonusBase(647, <StatBonusModel>{
             "id": "Thingies.FuneralStealthz",
             "name": undefined,
             "grants": [
@@ -169904,7 +170579,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(647, <StatBonusModel>{
+        new StatBonusBase(648, <StatBonusModel>{
             "id": "Thingies.MaxEmperorAttemptStack",
             "name": undefined,
             "grants": [
@@ -169945,7 +170620,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(648, <StatBonusModel>{
+        new StatBonusBase(649, <StatBonusModel>{
             "id": "Thingies.EmperorBon",
             "name": undefined,
             "grants": [
@@ -170032,7 +170707,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(649, <StatBonusModel>{
+        new StatBonusBase(650, <StatBonusModel>{
             "id": "TotalStats.STR",
             "name": "STR",
             "grants": [
@@ -172504,6 +173179,30 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[STR]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.STR@4432",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "STR",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "TotalStatsDN[STR]",
                     "text": "",
@@ -184519,7 +185218,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(650, <StatBonusModel>{
+        new StatBonusBase(651, <StatBonusModel>{
             "id": "TotalStats.AGI",
             "name": "AGI",
             "grants": [
@@ -187086,6 +187785,30 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[AGI]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.AGI@4433",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "AGI",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "TotalStatsDN[AGI]",
                     "text": "",
@@ -198717,7 +199440,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(651, <StatBonusModel>{
+        new StatBonusBase(652, <StatBonusModel>{
             "id": "TotalStats.WIS",
             "name": "WIS",
             "grants": [
@@ -201143,6 +201866,30 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[WIS]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.WIS@4434",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "WIS",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "TotalStatsDN[WIS]",
                     "text": "",
@@ -211670,7 +212417,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(652, <StatBonusModel>{
+        new StatBonusBase(653, <StatBonusModel>{
             "id": "TotalStats.LUK",
             "name": "LUK",
             "grants": [
@@ -214116,6 +214863,30 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[LUK]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "TotalStatsDN[LUK]",
                     "text": "",
@@ -220833,6 +221604,78 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats154",
+                    "name": "Bronze Tournament Honker",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[LUK]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats155",
+                    "name": "Silver Tournament Honker",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[LUK]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats156",
+                    "name": "Gold Tournament Honker",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[LUK]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier group"
+                    ],
+                    "group": "TotalStats.LUK@4326",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "LUK",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "HatRackHatRepo",
                     "key": "EquipmentHatsBeg1",
                     "name": "Ice Cream Sundae",
@@ -222138,7 +222981,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(653, <StatBonusModel>{
+        new StatBonusBase(654, <StatBonusModel>{
             "id": "TotalStats.Defence",
             "name": "Defence",
             "grants": [
@@ -224240,6 +225083,30 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[Defence]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added",
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Defence",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "TotalStatsDN[Defence]",
                     "text": "",
@@ -232742,7 +233609,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(654, <StatBonusModel>{
+        new StatBonusBase(655, <StatBonusModel>{
             "id": "TotalStats.Accuracy",
             "name": "Accuracy",
             "grants": [
@@ -233038,7 +233905,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(655, <StatBonusModel>{
+        new StatBonusBase(656, <StatBonusModel>{
             "id": "TotalStats.Weapon_Power",
             "name": "Weapon Power",
             "grants": [
@@ -233989,6 +234856,29 @@ export const initStatBonusRepo = () => {
                     "repository": "ItemRepo",
                     "key": "EquipmentHats123",
                     "name": "Prehistoric Battlehair",
+                    "slot": undefined,
+                    "term": "TotalStatsDN[Weapon_Power]",
+                    "text": "",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "Weapon Power",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
+                    "repository": "ItemRepo",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "TotalStatsDN[Weapon_Power]",
                     "text": "",
@@ -241459,7 +242349,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(656, <StatBonusModel>{
+        new StatBonusBase(657, <StatBonusModel>{
             "id": "TotalStats.Dung_Power",
             "name": undefined,
             "grants": [
@@ -242133,7 +243023,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF1",
-                    "name": "Eclectic Ordeal I",
+                    "name": "Knuckle Sabres I",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -242156,7 +243046,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF2",
-                    "name": "Eclectic Ordeal II",
+                    "name": "Knuckle Sabres II",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -242179,7 +243069,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF3",
-                    "name": "Eclectic Ordeal III",
+                    "name": "Knuckle Sabres III",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -242202,7 +243092,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF4",
-                    "name": "Eclectic Ordeal IV",
+                    "name": "Knuckle Sabres IV",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -242225,7 +243115,7 @@ export const initStatBonusRepo = () => {
                 {
                     "repository": "ItemRepo",
                     "key": "DungWeaponPunchF5",
-                    "name": "Eclectic Ordeal V",
+                    "name": "Knuckle Sabres V",
                     "slot": undefined,
                     "term": "TotalStatsDN[Dung_Power]",
                     "text": "",
@@ -244423,7 +245313,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(657, <StatBonusModel>{
+        new StatBonusBase(658, <StatBonusModel>{
             "id": "TotalStats.Mining_Power",
             "name": "Mining Power",
             "grants": [
@@ -245018,7 +245908,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(658, <StatBonusModel>{
+        new StatBonusBase(659, <StatBonusModel>{
             "id": "TotalStats.Choppin_Power",
             "name": "Choppin Power",
             "grants": [
@@ -245636,7 +246526,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(659, <StatBonusModel>{
+        new StatBonusBase(660, <StatBonusModel>{
             "id": "TotalStats.Fishing_Power",
             "name": "Fishing Power",
             "grants": [
@@ -246254,7 +247144,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(660, <StatBonusModel>{
+        new StatBonusBase(661, <StatBonusModel>{
             "id": "TotalStats.Catching_Power",
             "name": "Catching Power",
             "grants": [
@@ -246803,7 +247693,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(661, <StatBonusModel>{
+        new StatBonusBase(662, <StatBonusModel>{
             "id": "TotalStats.Trapping_Power",
             "name": "Trapping Power",
             "grants": [
@@ -247283,7 +248173,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(662, <StatBonusModel>{
+        new StatBonusBase(663, <StatBonusModel>{
             "id": "TotalStats.Worship_Power",
             "name": "Worship Power",
             "grants": [
@@ -247786,7 +248676,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(663, <StatBonusModel>{
+        new StatBonusBase(664, <StatBonusModel>{
             "id": "TotalStats.Drop_Rarity",
             "name": "Drop Rate",
             "grants": [
@@ -248574,8 +249464,8 @@ export const initStatBonusRepo = () => {
                 },
                 {
                     "repository": "ItemRepo",
-                    "key": "EquipmentHats123",
-                    "name": "Prehistoric Battlehair",
+                    "key": "EquipmentHats151",
+                    "name": "Brimstone Fullhelm",
                     "slot": undefined,
                     "term": "EtcBonuses('2')",
                     "text": "70% Drop Rate",
@@ -253322,7 +254212,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(664, <StatBonusModel>{
+        new StatBonusBase(665, <StatBonusModel>{
             "id": "TotalTalentPoints.TotalTalentPoints",
             "name": "Talent Points",
             "grants": [
@@ -255184,7 +256074,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(665, <StatBonusModel>{
+        new StatBonusBase(666, <StatBonusModel>{
             "id": "TowerStats.damage",
             "name": "Worship Tower Damage",
             "grants": [
@@ -255256,7 +256146,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(666, <StatBonusModel>{
+        new StatBonusBase(667, <StatBonusModel>{
             "id": "TrappingStuffs.BaseQTY",
             "name": undefined,
             "grants": [
@@ -255503,7 +256393,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(667, <StatBonusModel>{
+        new StatBonusBase(668, <StatBonusModel>{
             "id": "TrappingStuffs.CollectAllPCT",
             "name": "Remote Trap Collection",
             "grants": [
@@ -255683,7 +256573,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(668, <StatBonusModel>{
+        new StatBonusBase(669, <StatBonusModel>{
             "id": "TrappingStuffs.CollectAllPCTexp",
             "name": undefined,
             "grants": [
@@ -255739,7 +256629,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(669, <StatBonusModel>{
+        new StatBonusBase(670, <StatBonusModel>{
             "id": "TrappingStuffs.TotalQTY",
             "name": "Critter Quantity",
             "grants": [
@@ -256096,7 +256986,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(670, <StatBonusModel>{
+        new StatBonusBase(671, <StatBonusModel>{
             "id": "TrappingStuffs.TotalRareChance",
             "name": "Shiny Critter Chance",
             "grants": [
@@ -256284,7 +257174,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(671, <StatBonusModel>{
+        new StatBonusBase(672, <StatBonusModel>{
             "id": "TrappingStuffs.RareBonusOnOpen",
             "name": "Shiny Critter Chance When Collected",
             "grants": [
@@ -256463,7 +257353,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(672, <StatBonusModel>{
+        new StatBonusBase(673, <StatBonusModel>{
             "id": "TrappingStuffs.RareBonusOnOpenMULTI",
             "name": undefined,
             "grants": [
@@ -256519,7 +257409,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(673, <StatBonusModel>{
+        new StatBonusBase(674, <StatBonusModel>{
             "id": "Windwalker.ExtraDust",
             "name": "Compass Dust",
             "grants": [
@@ -257494,7 +258384,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(674, <StatBonusModel>{
+        new StatBonusBase(675, <StatBonusModel>{
             "id": "Windwalker.CompassTempest",
             "name": undefined,
             "grants": [
@@ -257549,7 +258439,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(675, <StatBonusModel>{
+        new StatBonusBase(676, <StatBonusModel>{
             "id": "Windwalker.CompassUpgCost",
             "name": undefined,
             "grants": [
@@ -258148,7 +259038,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(676, <StatBonusModel>{
+        new StatBonusBase(677, <StatBonusModel>{
             "id": "Windwalker.Compass_HP",
             "name": undefined,
             "grants": [
@@ -258273,7 +259163,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(677, <StatBonusModel>{
+        new StatBonusBase(678, <StatBonusModel>{
             "id": "Windwalker.Compass_DMG",
             "name": "Wind Walker Damage",
             "grants": [
@@ -258995,7 +259885,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(678, <StatBonusModel>{
+        new StatBonusBase(679, <StatBonusModel>{
             "id": "Windwalker.Compass_ACC",
             "name": undefined,
             "grants": [
@@ -259579,7 +260469,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(679, <StatBonusModel>{
+        new StatBonusBase(680, <StatBonusModel>{
             "id": "Windwalker.Compass_DEF",
             "name": undefined,
             "grants": [
@@ -259903,7 +260793,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(680, <StatBonusModel>{
+        new StatBonusBase(681, <StatBonusModel>{
             "id": "Windwalker.Compass_MASTERY",
             "name": undefined,
             "grants": [
@@ -259936,7 +260826,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(681, <StatBonusModel>{
+        new StatBonusBase(682, <StatBonusModel>{
             "id": "Windwalker.Compass_CRITPCT",
             "name": undefined,
             "grants": [
@@ -260038,7 +260928,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(682, <StatBonusModel>{
+        new StatBonusBase(683, <StatBonusModel>{
             "id": "Windwalker.Compass_CRITDMG",
             "name": undefined,
             "grants": [
@@ -260140,7 +261030,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(683, <StatBonusModel>{
+        new StatBonusBase(684, <StatBonusModel>{
             "id": "Windwalker.Compass_AttackSpdPCT",
             "name": undefined,
             "grants": [
@@ -260219,7 +261109,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(684, <StatBonusModel>{
+        new StatBonusBase(685, <StatBonusModel>{
             "id": "Windwalker.Compass_InvulnSec",
             "name": undefined,
             "grants": [
@@ -260275,7 +261165,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(685, <StatBonusModel>{
+        new StatBonusBase(686, <StatBonusModel>{
             "id": "Windwalker.Compass_Range",
             "name": undefined,
             "grants": [
@@ -260331,7 +261221,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(686, <StatBonusModel>{
+        new StatBonusBase(687, <StatBonusModel>{
             "id": "Windwalker.Compass_MoveSpeed",
             "name": undefined,
             "grants": [
@@ -260410,7 +261300,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(687, <StatBonusModel>{
+        new StatBonusBase(688, <StatBonusModel>{
             "id": "Windwalker.TempestMultishotPCT",
             "name": undefined,
             "grants": [
@@ -260520,7 +261410,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(688, <StatBonusModel>{
+        new StatBonusBase(689, <StatBonusModel>{
             "id": "Windwalker.TempestWepDrop",
             "name": undefined,
             "grants": [
@@ -260553,7 +261443,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(689, <StatBonusModel>{
+        new StatBonusBase(690, <StatBonusModel>{
             "id": "Windwalker.TempestRingDrop",
             "name": undefined,
             "grants": [
@@ -260586,7 +261476,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(690, <StatBonusModel>{
+        new StatBonusBase(691, <StatBonusModel>{
             "id": "Windwalker.TempestWepDropChance",
             "name": undefined,
             "grants": [
@@ -260724,7 +261614,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(691, <StatBonusModel>{
+        new StatBonusBase(692, <StatBonusModel>{
             "id": "Windwalker.TempestRingDropChance",
             "name": undefined,
             "grants": [
@@ -260885,7 +261775,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(692, <StatBonusModel>{
+        new StatBonusBase(693, <StatBonusModel>{
             "id": "Windwalker.TempestStoneDropChance",
             "name": undefined,
             "grants": [
@@ -261069,7 +261959,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(693, <StatBonusModel>{
+        new StatBonusBase(694, <StatBonusModel>{
             "id": "Windwalker.TempestMedallionDropChance",
             "name": undefined,
             "grants": [
@@ -261253,7 +262143,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(694, <StatBonusModel>{
+        new StatBonusBase(695, <StatBonusModel>{
             "id": "Windwalker.TempestWeaponXtraPowerChance",
             "name": undefined,
             "grants": [
@@ -261355,7 +262245,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(695, <StatBonusModel>{
+        new StatBonusBase(696, <StatBonusModel>{
             "id": "Windwalker.TempestAllDropBonus",
             "name": undefined,
             "grants": [
@@ -261470,7 +262360,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(696, <StatBonusModel>{
+        new StatBonusBase(697, <StatBonusModel>{
             "id": "Windwalker.TempestNovadustChance",
             "name": undefined,
             "grants": [
@@ -261526,7 +262416,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(697, <StatBonusModel>{
+        new StatBonusBase(698, <StatBonusModel>{
             "id": "Windwalker.StoneChancePCT",
             "name": undefined,
             "grants": [
@@ -261582,7 +262472,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(698, <StatBonusModel>{
+        new StatBonusBase(699, <StatBonusModel>{
             "id": "Windwalker.CompassBonus",
             "name": undefined,
             "grants": [
@@ -261647,7 +262537,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(699, <StatBonusModel>{
+        new StatBonusBase(700, <StatBonusModel>{
             "id": "Windwalker.StampDoubler",
             "name": "Exalted Stamp Multi",
             "grants": [
@@ -261895,7 +262785,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(700, <StatBonusModel>{
+        new StatBonusBase(701, <StatBonusModel>{
             "id": "Windwalker.StampDoublersLeft",
             "name": undefined,
             "grants": [
@@ -261966,7 +262856,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(701, <StatBonusModel>{
+        new StatBonusBase(702, <StatBonusModel>{
             "id": "Windwalker.EffectAmount",
             "name": undefined,
             "grants": [
@@ -262060,7 +262950,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(702, <StatBonusModel>{
+        new StatBonusBase(703, <StatBonusModel>{
             "id": "WorkbenchStuff.TotalGildedSlots",
             "name": "Trimmed Slots",
             "grants": [
@@ -262208,7 +263098,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(703, <StatBonusModel>{
+        new StatBonusBase(704, <StatBonusModel>{
             "id": "WorkbenchStuff.TotalGildedBoostio",
             "name": "Trimmed Slot Speed",
             "grants": [
@@ -262264,7 +263154,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(704, <StatBonusModel>{
+        new StatBonusBase(705, <StatBonusModel>{
             "id": "WorkbenchStuff.CogSlots",
             "name": "Cog Inventory Slots",
             "grants": [
@@ -262343,7 +263233,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(705, <StatBonusModel>{
+        new StatBonusBase(706, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraMaxLvAtom",
             "name": undefined,
             "grants": [
@@ -262469,7 +263359,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(706, <StatBonusModel>{
+        new StatBonusBase(707, <StatBonusModel>{
             "id": "WorkbenchStuff.MultiKill_perTier",
             "name": "Multikill",
             "grants": [
@@ -263381,7 +264271,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(707, <StatBonusModel>{
+        new StatBonusBase(708, <StatBonusModel>{
             "id": "WorkbenchStuff.MultiKill_base",
             "name": undefined,
             "grants": [
@@ -263854,7 +264744,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(708, <StatBonusModel>{
+        new StatBonusBase(709, <StatBonusModel>{
             "id": "WorkbenchStuff.CogBuildSpdBonus",
             "name": "Cog Build Speed",
             "grants": [
@@ -263948,7 +264838,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(709, <StatBonusModel>{
+        new StatBonusBase(710, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraBuildSPDmulti",
             "name": undefined,
             "grants": [
@@ -264028,7 +264918,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(710, <StatBonusModel>{
+        new StatBonusBase(711, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraFlaggyRatemulti",
             "name": undefined,
             "grants": [
@@ -264106,7 +264996,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(711, <StatBonusModel>{
+        new StatBonusBase(712, <StatBonusModel>{
             "id": "WorkbenchStuff.PlayerBuildSpd",
             "name": "Build Speed",
             "grants": [
@@ -264627,7 +265517,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(712, <StatBonusModel>{
+        new StatBonusBase(713, <StatBonusModel>{
             "id": "WorkbenchStuff.PlayerConExp",
             "name": "Construction EXP",
             "grants": [
@@ -264928,7 +265818,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(713, <StatBonusModel>{
+        new StatBonusBase(714, <StatBonusModel>{
             "id": "WorkbenchStuff.TowerSaltCost",
             "name": undefined,
             "grants": [
@@ -264970,7 +265860,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(714, <StatBonusModel>{
+        new StatBonusBase(715, <StatBonusModel>{
             "id": "WorkbenchStuff.TowerMatCost",
             "name": undefined,
             "grants": [
@@ -265014,7 +265904,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(715, <StatBonusModel>{
+        new StatBonusBase(716, <StatBonusModel>{
             "id": "WorkbenchStuff.TowerBuildSlots",
             "name": undefined,
             "grants": [
@@ -265070,7 +265960,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(716, <StatBonusModel>{
+        new StatBonusBase(717, <StatBonusModel>{
             "id": "WorkbenchStuff.SampleSizeBONUS",
             "name": "Printer Sample Size",
             "grants": [
@@ -265387,7 +266277,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(717, <StatBonusModel>{
+        new StatBonusBase(718, <StatBonusModel>{
             "id": "WorkbenchStuff.PrinterSampleSlots",
             "name": undefined,
             "grants": [
@@ -265420,7 +266310,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(718, <StatBonusModel>{
+        new StatBonusBase(719, <StatBonusModel>{
             "id": "WorkbenchStuff.PrinterBigSlots",
             "name": undefined,
             "grants": [
@@ -265453,7 +266343,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(719, <StatBonusModel>{
+        new StatBonusBase(720, <StatBonusModel>{
             "id": "WorkbenchStuff.AdditionExtraPrinting",
             "name": "Printer Output",
             "grants": [
@@ -266127,7 +267017,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(720, <StatBonusModel>{
+        new StatBonusBase(721, <StatBonusModel>{
             "id": "WorkbenchStuff.AdditionExtraEXPnDR",
             "name": undefined,
             "grants": [
@@ -266168,7 +267058,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(721, <StatBonusModel>{
+        new StatBonusBase(722, <StatBonusModel>{
             "id": "WorkbenchStuff.AdditionExtraDMG",
             "name": undefined,
             "grants": [
@@ -266239,7 +267129,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(722, <StatBonusModel>{
+        new StatBonusBase(723, <StatBonusModel>{
             "id": "WorkbenchStuff.ExtraPrinting",
             "name": "Printer Output Multi",
             "grants": [
@@ -266320,7 +267210,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(723, <StatBonusModel>{
+        new StatBonusBase(724, <StatBonusModel>{
             "id": "WorkbenchStuff.ShrineExpBonus",
             "name": "Shrine EXP",
             "grants": [
@@ -266545,7 +267435,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(724, <StatBonusModel>{
+        new StatBonusBase(725, <StatBonusModel>{
             "id": "WorkbenchStuff.BookReqTime",
             "name": "Library Checkout Speed",
             "grants": [
@@ -266747,7 +267637,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(725, <StatBonusModel>{
+        new StatBonusBase(726, <StatBonusModel>{
             "id": "WorkbenchStuff.minBookLv",
             "name": "Minimum Book Level",
             "grants": [
@@ -266826,7 +267716,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(726, <StatBonusModel>{
+        new StatBonusBase(727, <StatBonusModel>{
             "id": "WorkbenchStuff.maxBookLv",
             "name": "Max Book Level",
             "grants": [
@@ -266974,7 +267864,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(727, <StatBonusModel>{
+        new StatBonusBase(728, <StatBonusModel>{
             "id": "WorshipStuff.TotemHPtotal",
             "name": "Worship Totem HP",
             "grants": [
@@ -267030,7 +267920,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(728, <StatBonusModel>{
+        new StatBonusBase(729, <StatBonusModel>{
             "id": "WorshipStuff.SoulRewards",
             "name": undefined,
             "grants": [
@@ -267212,7 +268102,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(729, <StatBonusModel>{
+        new StatBonusBase(730, <StatBonusModel>{
             "id": "WorshipStuff.SkullCurrency",
             "name": "Worship Tower Defence Points",
             "grants": [
@@ -267253,7 +268143,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(730, <StatBonusModel>{
+        new StatBonusBase(731, <StatBonusModel>{
             "id": "afkAttackBonses.afkAttackBonses",
             "name": undefined,
             "grants": [
@@ -267441,7 +268331,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(731, <StatBonusModel>{
+        new StatBonusBase(732, <StatBonusModel>{
             "id": "performETCaction.MonsterRespawnTimeReset",
             "name": undefined,
             "grants": [
@@ -268608,7 +269498,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(732, <StatBonusModel>{
+        new StatBonusBase(733, <StatBonusModel>{
             "id": "prayersReal.prayersReal",
             "name": undefined,
             "grants": [
@@ -268706,7 +269596,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(733, <StatBonusModel>{
+        new StatBonusBase(734, <StatBonusModel>{
             "id": "skillstats2.TrappingEfficiency",
             "name": "Trapping Efficiency",
             "grants": [
@@ -269058,7 +269948,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(734, <StatBonusModel>{
+        new StatBonusBase(735, <StatBonusModel>{
             "id": "skillstats2.TrappingEXPmulti",
             "name": "Trapping EXP",
             "grants": [
@@ -269332,7 +270222,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(735, <StatBonusModel>{
+        new StatBonusBase(736, <StatBonusModel>{
             "id": "skillstats2.TrappingMinigame",
             "name": undefined,
             "grants": [
@@ -269388,7 +270278,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(736, <StatBonusModel>{
+        new StatBonusBase(737, <StatBonusModel>{
             "id": "skillstats2.WorshipEfficiency",
             "name": "Worship Efficiency",
             "grants": [
@@ -269664,7 +270554,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(737, <StatBonusModel>{
+        new StatBonusBase(738, <StatBonusModel>{
             "id": "skillstats2.WorshipSpeed",
             "name": "Worship Charge Rate",
             "grants": [
@@ -269789,7 +270679,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(738, <StatBonusModel>{
+        new StatBonusBase(739, <StatBonusModel>{
             "id": "skillstats2.WorshipEXPmulti",
             "name": "Worship EXP",
             "grants": [
@@ -269963,7 +270853,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(739, <StatBonusModel>{
+        new StatBonusBase(740, <StatBonusModel>{
             "id": "skillstats2.WorshipChargeMax",
             "name": "Worship Charge Capacity",
             "grants": [
@@ -270134,7 +271024,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(740, <StatBonusModel>{
+        new StatBonusBase(741, <StatBonusModel>{
             "id": "skillstats2.WorshipMinigame",
             "name": undefined,
             "grants": [
@@ -270190,7 +271080,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(741, <StatBonusModel>{
+        new StatBonusBase(742, <StatBonusModel>{
             "id": "skillstats2.CookingEfficiency",
             "name": "Cooking Efficiency",
             "grants": [
@@ -270434,7 +271324,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(742, <StatBonusModel>{
+        new StatBonusBase(743, <StatBonusModel>{
             "id": "skillstats2.CookingEXPmulti",
             "name": "Cooking EXP",
             "grants": [
@@ -270686,7 +271576,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(743, <StatBonusModel>{
+        new StatBonusBase(744, <StatBonusModel>{
             "id": "skillstats2.BreedingEXPmulti",
             "name": "Breeding EXP",
             "grants": [
@@ -270951,7 +271841,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(744, <StatBonusModel>{
+        new StatBonusBase(745, <StatBonusModel>{
             "id": "skillstats2.LaboratoryEfficiency",
             "name": "Laboratory Efficiency",
             "grants": [
@@ -271195,7 +272085,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(745, <StatBonusModel>{
+        new StatBonusBase(746, <StatBonusModel>{
             "id": "skillstats2.LaboratoryEXPmulti",
             "name": "Laboratory EXP",
             "grants": [
@@ -271852,7 +272742,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(746, <StatBonusModel>{
+        new StatBonusBase(747, <StatBonusModel>{
             "id": "skillstats2.LaboratoryEXPmulti_DispA",
             "name": undefined,
             "grants": [
@@ -272483,10 +273373,34 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(747, <StatBonusModel>{
+        new StatBonusBase(748, <StatBonusModel>{
             "id": "ArcadeBonus.ArcadeBonus",
             "name": undefined,
             "grants": [
+                {
+                    "repository": "CompanionRepo",
+                    "key": "w7c3",
+                    "name": "Guppy",
+                    "slot": undefined,
+                    "term": "Companions(178)",
+                    "text": "Omega Balls now give 7x Arcade Bonus, and gives you {10 Omega Balls",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "cap",
+                        "gate"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
                 {
                     "repository": "CompanionRepo",
                     "key": "reindeer",
@@ -272516,7 +273430,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(748, <StatBonusModel>{
+        new StatBonusBase(749, <StatBonusModel>{
             "id": "Stuff2.TotalOpalsEarned",
             "name": undefined,
             "grants": [
@@ -272710,7 +273624,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(749, <StatBonusModel>{
+        new StatBonusBase(750, <StatBonusModel>{
             "id": "Stuff2.CoinDropMulti",
             "name": undefined,
             "grants": [
@@ -272743,7 +273657,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(750, <StatBonusModel>{
+        new StatBonusBase(751, <StatBonusModel>{
             "id": "Stuff2.PurpleChestSlugsOwned",
             "name": undefined,
             "grants": [
@@ -272776,7 +273690,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(751, <StatBonusModel>{
+        new StatBonusBase(752, <StatBonusModel>{
             "id": "Stuff2.ActiveKillPerKill",
             "name": "Active Kill Per Kill",
             "grants": [
@@ -272834,7 +273748,55 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(752, <StatBonusModel>{
+        new StatBonusBase(753, <StatBonusModel>{
+            "id": "Stuff2.GoldCapeVinesOwned",
+            "name": undefined,
+            "grants": [
+                {
+                    "repository": "EventShopUpgradeRepo",
+                    "key": "Golden Vine",
+                    "name": "Golden Vine",
+                    "slot": undefined,
+                    "term": "Summoning('EventShopOwned', 69, 0)",
+                    "text": "+1 Golden Vine slot for the Cape Vine in W4",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "added"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                }
+            ],
+            "includes": [],
+            "unresolved": [
+                {
+                    "term": "save.OptionsListAccount[669]",
+                    "reason": "save read",
+                    "stacks": [
+                        "added"
+                    ]
+                },
+                {
+                    "term": "save.BundlesReceived['ban_o']",
+                    "reason": "save read",
+                    "stacks": [
+                        "gate"
+                    ]
+                }
+            ],
+            "places": [],
+            "targets": []
+        }),
+        new StatBonusBase(754, <StatBonusModel>{
             "id": "FishingToolkit.D1",
             "name": undefined,
             "grants": [
@@ -272875,7 +273837,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(753, <StatBonusModel>{
+        new StatBonusBase(755, <StatBonusModel>{
             "id": "FishingToolkit.D2",
             "name": undefined,
             "grants": [
@@ -272916,7 +273878,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(754, <StatBonusModel>{
+        new StatBonusBase(756, <StatBonusModel>{
             "id": "FishingToolkit.D3",
             "name": undefined,
             "grants": [
@@ -273026,7 +273988,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(755, <StatBonusModel>{
+        new StatBonusBase(757, <StatBonusModel>{
             "id": "GenerateMonsterDrops.GenerateMonsterDrops",
             "name": "Drop Table Item Chance",
             "grants": [
@@ -273131,7 +274093,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(756, <StatBonusModel>{
+        new StatBonusBase(758, <StatBonusModel>{
             "id": "RiftStuff.enabledStarSigns",
             "name": undefined,
             "grants": [
@@ -273279,7 +274241,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(757, <StatBonusModel>{
+        new StatBonusBase(759, <StatBonusModel>{
             "id": "OreMunch.EXP_perHR",
             "name": undefined,
             "grants": [
@@ -273330,6 +274292,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "ResearchGridBonusRepo",
+                    "key": "210",
+                    "name": "Oresome Munchers",
+                    "slot": undefined,
+                    "term": "ResearchStuff('Grid_Bonus', 210, 0)",
+                    "text": "All of Mining's Ore Munchers now earn }x more EXP for Rank up! More ranks, lower costs, bigger bonuses, better pizza papa jon",
+                    "termWords": "",
+                    "percent": true,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "percent"
+                    ],
+                    "group": "",
+                    "divides": false,
+                    "scale": 1,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "OreMunchFoodRepo",
                     "key": "0:1",
                     "name": "Sizzling Sparkie Skewers",
@@ -273345,7 +274330,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "OreMunch.EXP_perHR@101",
+                    "group": "OreMunch.EXP_perHR@158",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -273368,7 +274353,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "OreMunch.EXP_perHR@101",
+                    "group": "OreMunch.EXP_perHR@158",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -273391,7 +274376,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "OreMunch.EXP_perHR@101",
+                    "group": "OreMunch.EXP_perHR@158",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -273414,7 +274399,7 @@ export const initStatBonusRepo = () => {
                     "stacks": [
                         "percent group"
                     ],
-                    "group": "OreMunch.EXP_perHR@101",
+                    "group": "OreMunch.EXP_perHR@158",
                     "divides": false,
                     "scale": 1,
                     "equipment": "",
@@ -273427,7 +274412,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(758, <StatBonusModel>{
+        new StatBonusBase(760, <StatBonusModel>{
             "id": "OreMunch.CostReduxPerRank",
             "name": undefined,
             "grants": [
@@ -273460,7 +274445,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(759, <StatBonusModel>{
+        new StatBonusBase(761, <StatBonusModel>{
             "id": "OreMunch.TotalCostRedux",
             "name": undefined,
             "grants": [
@@ -273511,6 +274496,29 @@ export const initStatBonusRepo = () => {
                     "intoName": ""
                 },
                 {
+                    "repository": "EventShopUpgradeRepo",
+                    "key": "Lil Sack",
+                    "name": "Lil Sack",
+                    "slot": undefined,
+                    "term": "Summoning('EventShopOwned', 70, 0)",
+                    "text": "All Ore Muncher costs are reduced by 3x",
+                    "termWords": "",
+                    "percent": false,
+                    "via": "",
+                    "viaArgument": "",
+                    "where": "",
+                    "target": "",
+                    "stacks": [
+                        "multiplier"
+                    ],
+                    "group": "",
+                    "divides": true,
+                    "scale": 2,
+                    "equipment": "",
+                    "into": "",
+                    "intoName": ""
+                },
+                {
                     "repository": "OreMunchFoodRepo",
                     "key": "1:1",
                     "name": "Toasted Lunarite Dumplings",
@@ -273539,7 +274547,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(760, <StatBonusModel>{
+        new StatBonusBase(762, <StatBonusModel>{
             "id": "RandomEvent.BottleIslandBonus",
             "name": undefined,
             "grants": [
@@ -273741,7 +274749,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(761, <StatBonusModel>{
+        new StatBonusBase(763, <StatBonusModel>{
             "id": "RandomEvent.PtySizeLootBonus",
             "name": undefined,
             "grants": [
@@ -273782,7 +274790,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(762, <StatBonusModel>{
+        new StatBonusBase(764, <StatBonusModel>{
             "id": "RandomEvent.BossKilledNice",
             "name": undefined,
             "grants": [
@@ -273869,7 +274877,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(763, <StatBonusModel>{
+        new StatBonusBase(765, <StatBonusModel>{
             "id": "ActionBlock.anyBasicAttack",
             "name": "Dungeon Attack Mana Regen",
             "grants": [
@@ -273915,7 +274923,7 @@ export const initStatBonusRepo = () => {
             ],
             "targets": []
         }),
-        new StatBonusBase(764, <StatBonusModel>{
+        new StatBonusBase(766, <StatBonusModel>{
             "id": "RunCodeOfType.CelestSkullBon",
             "name": undefined,
             "grants": [
@@ -273994,7 +275002,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(765, <StatBonusModel>{
+        new StatBonusBase(767, <StatBonusModel>{
             "id": "StampOverLevel.StampOverLevel",
             "name": undefined,
             "grants": [
@@ -274027,7 +275035,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(766, <StatBonusModel>{
+        new StatBonusBase(768, <StatBonusModel>{
             "id": "Screen.BubbleSlots",
             "name": "Alchemy Bubble Slots",
             "grants": [
@@ -274083,7 +275091,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(767, <StatBonusModel>{
+        new StatBonusBase(769, <StatBonusModel>{
             "id": "Screen.ShrineAwayExp",
             "name": "Shrine EXP Away From Its Map",
             "grants": [
@@ -274147,7 +275155,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(768, <StatBonusModel>{
+        new StatBonusBase(770, <StatBonusModel>{
             "id": "Screen.ShrineMoveExp",
             "name": "Shrine EXP When Moved",
             "grants": [
@@ -274180,7 +275188,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(769, <StatBonusModel>{
+        new StatBonusBase(771, <StatBonusModel>{
             "id": "Screen.CraftedStatRoll",
             "name": "Crafted Item Stats",
             "grants": [
@@ -274213,7 +275221,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(770, <StatBonusModel>{
+        new StatBonusBase(772, <StatBonusModel>{
             "id": "Screen.WorshipStartPoints",
             "name": "Worship Tower Defence Starting Points",
             "grants": [
@@ -274430,7 +275438,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(771, <StatBonusModel>{
+        new StatBonusBase(773, <StatBonusModel>{
             "id": "Screen.BubbleBrewing",
             "name": "Bubble Cauldron Speed",
             "grants": [
@@ -274565,7 +275573,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(772, <StatBonusModel>{
+        new StatBonusBase(774, <StatBonusModel>{
             "id": "Screen.DailyRibbons",
             "name": "Daily Ribbons",
             "grants": [
@@ -274736,7 +275744,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(773, <StatBonusModel>{
+        new StatBonusBase(775, <StatBonusModel>{
             "id": "Screen.RibbonRankChance",
             "name": "Ribbon Rank Up Chance",
             "grants": [
@@ -274792,7 +275800,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(774, <StatBonusModel>{
+        new StatBonusBase(776, <StatBonusModel>{
             "id": "Screen.RibbonRankBonus",
             "name": "Ribbon Bonus Ranks",
             "grants": [
@@ -274949,7 +275957,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(775, <StatBonusModel>{
+        new StatBonusBase(777, <StatBonusModel>{
             "id": "Screen.NuggetRegen",
             "name": "Nugget Regen",
             "grants": [
@@ -275051,7 +276059,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(776, <StatBonusModel>{
+        new StatBonusBase(778, <StatBonusModel>{
             "id": "Screen.GoldBallGain",
             "name": "Gold Ball Gain",
             "grants": [
@@ -275230,7 +276238,7 @@ export const initStatBonusRepo = () => {
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(777, <StatBonusModel>{
+        new StatBonusBase(779, <StatBonusModel>{
             "id": "Screen.SnailMailDaily",
             "name": "Snail Mail Gain",
             "grants": [
@@ -275328,26 +276336,11 @@ export const initStatBonusRepo = () => {
                 }
             ],
             "includes": [],
-            "unresolved": [
-                {
-                    "term": "save.Gaming[13]",
-                    "reason": "save read",
-                    "stacks": [
-                        "added"
-                    ]
-                },
-                {
-                    "term": "save.GamingSprout[32, 0]",
-                    "reason": "save read",
-                    "stacks": [
-                        "percent group"
-                    ]
-                }
-            ],
+            "unresolved": [],
             "places": [],
             "targets": []
         }),
-        new StatBonusBase(778, <StatBonusModel>{
+        new StatBonusBase(780, <StatBonusModel>{
             "id": "TotalTalentPoints.TotalTalentPoints#SkillLevelsMAX",
             "name": "Talent Max Level",
             "grants": [

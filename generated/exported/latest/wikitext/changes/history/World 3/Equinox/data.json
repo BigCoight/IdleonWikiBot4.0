@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 3",
  "system": "Equinox",
@@ -1044,6 +1044,1306 @@
     }
    ],
    "size": 4890
+  },
+  {
+   "build": "0.2.21",
+   "old": "0.2.20b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Matching Scims",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Slow Roast Wiz",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Metal Detector",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Faux Jewels",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Food Lust",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Equinox Symbols",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Voter Rights",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Max win bonus",
+         "after": "{{Numdisplay|24}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Upgrade",
+     "place": [
+      "World 3",
+      "Equinox"
+     ],
+     "repository": "EquinoxUpgradeRepo"
+    },
+    {
+     "name": "Challenge",
+     "changed": [
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Challenge",
+         "before": "Defeat the Vengeful Grandfrogger, 4th difficulty, in a party of just yourself.",
+         "after": "Defeat the Vengeful Grandfrogger, 4th difficulty, in a party with others or alone."
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Challenge",
+         "before": "Defeat the Inevitable Snakenhotep in a party by yourself. That's the 3rd and final W2 Dungeon boss",
+         "after": "Defeat the Inevitable Snakenhotep in a party with others or alone. That's the 3rd and final W2 Dungeon boss"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Challenge",
+         "before": "Defeat the Caustic Glaciaxus in a party of just yourself. That's the 3rd and final W3 Dungeon boss",
+         "after": "Defeat the Caustic Glaciaxus in a party with others or alone. That's the 3rd and final W3 Dungeon boss"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Challenge",
+     "place": [
+      "World 3",
+      "Equinox",
+      "Equinox Clouds"
+     ],
+     "repository": "EquinoxChallengeRepo"
+    }
+   ],
+   "size": 9965
+  },
+  {
+   "build": "0.2.12",
+   "old": "0.2.11",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Matching Scims",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Max clouds 3",
+         "after": "1) 35 · 2) 10",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "Slow Roast Wiz",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Max clouds 1",
+         "after": "1) 33 · 2) 6",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Voter Rights",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{1 per level}1% higher Ballot Bonus from the voter slime in World 2 town. This boosts the bonus that players vote for each week!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max clouds 1",
+         "after": "1) 36 · 2) 15"
+        },
+        {
+         "label": "At level 15",
+         "after": "{{Numdisplay|15}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Hmm...",
+       "key": "old 13",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "before": "Huh..."
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Upgrade",
+     "place": [
+      "World 3",
+      "Equinox"
+     ],
+     "repository": "EquinoxUpgradeRepo"
+    },
+    {
+     "name": "Challenge",
+     "new": [
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Acquire all 10 Megafeathers from Orion the Great Owl, and all 12 Megafish from Poppy the Kangaroo Mouse"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Unlock 75 or more Portals on a single Voidwalker Speedrun"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+6 Max LV for 'Slow Roast Wiz' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach a total Cooking Meal Upgrade Lv of 4242 across all meals"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|4242}}"
+        },
+        {
+         "label": "Reward",
+         "after": "'Food Lust' Equinox Upg now reduces cost by -42% per stack"
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Find every type of hat in Sneaking, including the Funky Hat, which is a SUPER rare drop from the lobby floor..."
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+10 Max LV for 'Matching Scims' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get at least 100 Killroy kills on all monsters in World 1, 2, 3, 4, 5 and 6, as shown in Killroy Prime in Rift"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+15 Max LV for 'Voter Rights' Equinox Upgrade"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Challenge",
+     "place": [
+      "World 3",
+      "Equinox",
+      "Equinox Clouds"
+     ],
+     "repository": "EquinoxChallengeRepo"
+    }
+   ],
+   "size": 12975
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Challenge",
+     "changed": [
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Challenge",
+         "before": "Reach wave 50 on all 6 Tower Defence Worship Summons",
+         "after": "Reach wave 50 on first 6 Tower Defence Worship Summons"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Challenge",
+         "before": "Reach wave 121 on all 6 Tower Defence Worship Summons",
+         "after": "Reach wave 121 on first 6 Tower Defence Worship Summons"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Challenge",
+     "place": [
+      "World 3",
+      "Equinox",
+      "Equinox Clouds"
+     ],
+     "repository": "EquinoxChallengeRepo"
+    }
+   ],
+   "size": 2755
+  },
+  {
+   "build": "0.1.91a",
+   "old": "0.1.91",
+   "tables": [
+    {
+     "name": "Challenge",
+     "changed": [
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Challenge",
+         "before": "Reach round 100 in the Pet Arena, but only using a team of 4 Pets or less",
+         "after": "Reach round 115 in the Pet Arena, but only using a team of 4 Pets or less"
+        },
+        {
+         "label": "Req",
+         "before": "{{Numdisplay|130}}",
+         "after": "{{Numdisplay|115}}"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Challenge",
+     "place": [
+      "World 3",
+      "Equinox",
+      "Equinox Clouds"
+     ],
+     "repository": "EquinoxChallengeRepo"
+    }
+   ],
+   "size": 2370
+  },
+  {
+   "build": "0.1.91",
+   "old": "0.1.90b",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Equinox Dreams",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Unlocks a Dream cloud through which you can complete challenges.<br>More clouds allows you to see more challenges at once"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Equinox Resources",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Unlocks a new resource to gather right here in the equinox.<br>Each one has it's own Vial in Alchemy, but no card"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Shades of K",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Adds another choice at the end of each Killroy Run to invest into"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Liquidvestment",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "If liquid is full, {9 per level}9% of excess liquid generated will be invested into CAP/RATE upgrades."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Max clouds",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 7 · 2) 3"
+          },
+          {
+           "label": "2",
+           "after": "1) 16 · 2) 4"
+          }
+         ]
+        },
+        {
+         "label": "At level 4",
+         "after": "{{Numdisplay|36}}"
+        }
+       ]
+      },
+      {
+       "name": "Matching Scims",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{10 per level}10% Damage. This is its own multiplier, so it's EXTRA powerful!"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Max clouds",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 13 · 2) 5"
+          },
+          {
+           "label": "2",
+           "after": "1) 19 · 2) 10"
+          }
+         ]
+        },
+        {
+         "label": "At level 8",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "Slow Roast Wiz",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{1 per level}1% tower dmg every second for all towers in worship, resets when a new wave starts. Only starts working after 10 seconds"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 5",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Laboratory Fuse",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{1 per level}1 px longer connection range for all Lab bonuses and jewels, unless they state otherwise"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Metal Detector",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{1 per level}1% nugget size for each nugget you dig up that isn't a new biggest nug. Once you do eventually dig up a new best, this bonus resets."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 6",
+         "after": "{{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "Faux Jewels",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{5 per level}5% Drop Rate. This is additive, so it's great but not THAT great. DR is DR though right?"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Max clouds",
+         "inside": [
+          {
+           "label": "1",
+           "after": "1) 22 · 2) 5"
+          },
+          {
+           "label": "2",
+           "after": "1) 27 · 2) 10"
+          }
+         ]
+        },
+        {
+         "label": "At level 6",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Food Lust",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Defeating a Random Event boss lowers Meal upgrade cost by -20%. Stacks up to {1 + 0.01 per level} times. Resets when meal is upgraded.<br>(For the number ppl out there, this is 0.80x cost per stack)"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max clouds 1",
+         "after": "1) 26 · 2) 4"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|1.1}}"
+        }
+       ]
+      },
+      {
+       "name": "Equinox Symbols",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "{1 per level}1 all talent LVs, as long as they have a single point invested"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max clouds 1",
+         "after": "1) 31 · 2) 4"
+        },
+        {
+         "label": "At level 5",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Hmm...",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Huh..."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Hmm...",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Huh..."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Hmm...",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Upgrade",
+         "after": "Huh..."
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Upgrade",
+     "place": [
+      "World 3",
+      "Equinox"
+     ],
+     "repository": "EquinoxUpgradeRepo",
+     "arrived": true
+    },
+    {
+     "name": "Challenge",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Greenstack 20 different items in your Storage Chest"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get 400 kills in a single Killroy run. Why do they keep respawning anyway, are they stupid?"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+1 Trophy per Weekly Battle boss kill forever"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach Lv 100 on all of your characters. Single character accounts, it's your time to shine!"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach a total Refinery Rank of 30 across all cycles"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+10% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get a single sample of 1 million or more of any item. 7 digit sample club, you in?"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "New Star Talent"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach wave 50 on all 6 Tower Defence Worship Summons"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Defeat all 5 difficulties of a Weekly BATTLE boss. RIP!"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+3 Max LV for Equinox Upgrade 'Liquidvestment'"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Max out 5 stat upgrades within the Flurbo Shop of the Dungeon"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Defeat the Vengeful Grandfrogger, 4th difficulty, in a party of just yourself."
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Tick Tock book from alchemy can now go up to Lv.200"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach Lv 300 Construction on any character"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+15% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach Lv 250 on all of your characters, every one of them. Yes, even the bad ones you neglect"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Greenstack 75 different items in your Storage Chest"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+1 Trophy per Weekly Battle boss kill forever"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get 100,000 sec of instant progress from a single use of Cranium Cooking talent"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+5 Max LV for 'Matching Scims' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach a total shrine lv of 140 across all shrines"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|140}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Defeat the Inevitable Snakenhotep in a party by yourself. That's the 3rd and final W2 Dungeon boss"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+20% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Fill half of your cog board, at least 48 slots, with Ulti Double Cogs."
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|48}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+4 Max LV for 'Liquidvestment' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get a Lucky Lad trophy drop on a beginner type character"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "New Recipe in Anvil III for the 'Luckier Lad' trophy"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach a total Refinery Rank of 60 across all cycles"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Use a stack of 100,000 cooking Ladles in a single usage"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+10 Max LV for 'Matching Scims' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Defeat the Caustic Glaciaxus in a party of just yourself. That's the 3rd and final W3 Dungeon boss"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+25% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach round 100 in the Pet Arena, but only using a team of 4 Pets or less"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|130}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Upgrade the Bobjoepickle vial to Lv 2. It will still do nothing, but one can dream!"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+5 Max LV for 'Faux Jewels' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach Lv 500 on all of your characters. That's over half way to the fabled 9999!"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+30% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Have 15 chemical plants just chillin' in your Gaming Garden all at once"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get 2000 kills in a single Killroy run. Seems like a lot, but compared to your deathnote, it really isn't huh..."
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+35% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get a total of 100 BILLION Green Mushroom deathnote kills."
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+4 Max LV for 'Food Lust' Equinox Upg"
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get a single sample of 1 billion or more of any item. 10 digit sample club, you in?"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+10 Max LV for 'Faux Jewels' Equinox Upgrade"
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Reach wave 121 on all 6 Tower Defence Worship Summons"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+200 Starting Points in Worship TD"
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Greenstack 200 different items in your Storage Chest"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Reward",
+         "after": "Unlock next Equinox upgrade"
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Successfully take a Red Frisbee sample at Wood Mushrooms. Yeah, it's possible"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+40% Equinox Bar fill rate"
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Challenge",
+         "after": "Get 100 5 star ruby cards. Or, get 1 500 star card. The latter does not exist. Sadly"
+        },
+        {
+         "label": "Req",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Reward",
+         "after": "+4 Max LV for 'Equinox Symbols' Equinox Upgrade"
+        }
+       ]
+      }
+     ],
+     "table": "Equinox Challenge",
+     "place": [
+      "World 3",
+      "Equinox",
+      "Equinox Clouds"
+     ],
+     "repository": "EquinoxChallengeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 65225,
+   "arrived": true
   }
  ]
 }

@@ -873,14 +873,14 @@ export const initArcadeShopStepRepo = () => {
         new ArcadeShopStepRepoRowBase(144, <ArcadeShopStepRepoRowModel>{
             "index": 72,
             "level": 101,
-            "value": 5.024875621890548,
-            "withCompanion": 10.049751243781095
+            "value": 25.124378109452735,
+            "withCompanion": 50.24875621890547
         }),
         new ArcadeShopStepRepoRowBase(145, <ArcadeShopStepRepoRowModel>{
             "index": 72,
             "level": 102,
-            "value": 15.14851485148515,
-            "withCompanion": 30.2970297029703
+            "value": 75.74257425742574,
+            "withCompanion": 151.4851485148515
         }),
         new ArcadeShopStepRepoRowBase(146, <ArcadeShopStepRepoRowModel>{
             "index": 73,

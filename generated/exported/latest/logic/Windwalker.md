@@ -55,20 +55,20 @@
 
 ### CanWeEnterPortal
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if Windwalker("CompassTempest", 0, 0) == 1 then if t % 50 == 0 then if i == 0
-    then if Windwalker("TotalTitansKilled", 0, 0) >= Windwalker("TitanKillReqTown", t, 0)
+if Windwalker("CompassTempest", 0, 0) == 1 then if i % 50 == 0 then if s == 0
+    then if Windwalker("TotalTitansKilled", 0, 0) >= Windwalker("TitanKillReqTown", i, 0)
     and (
         save.OptionsListAccount[387] != 1
-        or save.KillsLeft2Advance[floor(t)][floor(max(0, i))] < 1
+        or save.KillsLeft2Advance[floor(i)][floor(max(0, s))] < 1
     ) then 1 else 0 else 1
-    else if t + ("temp" + i) in save.Compass[2] or i < 0 then 1 else 0
+    else if i + ("temp" + s) in save.Compass[2] or s < 0 then 1 else 0
     else if ArcaneType("TesseractArcanist", 0, 0) == 1
-    then if t + ("temp" + i) in save.Tess[0] or i < 0 then 1 else if t % 50 == 0 then if i == 0
-    then if t + ("temp" + i) in save.Tess[0] then 1 else 0 else 1 else 0
-    else if save.KillsLeft2Advance[floor(t)][floor(max(0, i))] < 1
+    then if i + ("temp" + s) in save.Tess[0] or s < 0 then 1 else if i % 50 == 0 then if s == 0
+    then if i + ("temp" + s) in save.Tess[0] then 1 else 0 else 1 else 0
+    else if save.KillsLeft2Advance[floor(i)][floor(max(0, s))] < 1
     then if save.PixelHelperActor[0].ActorEvents_29._ItemsOwnedMap.Quest105 >= 1
     then if save.PixelHelperActor[26].ActorEvents_713._GenINFO[140] == 1 then 1 else 0 else 1 else 0
 ```
@@ -203,17 +203,17 @@ Windwalker("CompassBonus", 21, 0)
 ```python
 cache.DNSM.WWzWepAtk = 0
 if "Tempest" in str(save.EquipmentOrder[0][1]):
-    i = save.ItemDefinitionsGET[str(save.EquipmentOrder[0][1])].Weapon_Power
+    s = save.ItemDefinitionsGET[str(save.EquipmentOrder[0][1])].Weapon_Power
       + save.EquipmentMap[0][1].Weapon_Power
-    cache.DNSM.WWzWepAtk = i
+    cache.DNSM.WWzWepAtk = s
 for index in range(2):
     if "Tempest" in str(save.EquipmentOrder[0][round(5 + 2 * index)]):
-        i = cache.DNSM.WWzWepAtk
-        i += save.ItemDefinitionsGET[str(save.EquipmentOrder[0][round(5
+        s = cache.DNSM.WWzWepAtk
+        s += save.ItemDefinitionsGET[str(save.EquipmentOrder[0][round(5
           + 2 * index)])].Weapon_Power
           + save.EquipmentMap[0][round(5
           + 2 * index)].Weapon_Power
-        cache.DNSM.WWzWepAtk = i
+        cache.DNSM.WWzWepAtk = s
 return 5 + (
     Windwalker("CompassBonus", 14, 0)
     + Windwalker("CompassBonus", 15, 0)
@@ -322,10 +322,10 @@ Windwalker("CompassBonus", 32, 0) + Windwalker("CompassBonus", 65, 0)
 
 ### CompassBonus
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if CustomLists.CompassUpg[floor(t)][9] == 1
+if CustomLists.CompassUpg[floor(i)][9] == 1
     then (
         1
         + (
@@ -333,13 +333,13 @@ if CustomLists.CompassUpg[floor(t)][9] == 1
             + Windwalker("CompassBonus", 80, 0)
         ) / 100
     )
-    * save.Compass[0][round(t)]
-    * CustomLists.CompassUpg[floor(t)][5] else if t == 45
-    then save.Compass[0][round(t)]
-    * CustomLists.CompassUpg[floor(t)][5]
-    * pow(2, floor(save.Compass[0][round(t)] / 50))
-    else save.Compass[0][round(t)]
-    * CustomLists.CompassUpg[floor(t)][5]
+    * save.Compass[0][round(i)]
+    * CustomLists.CompassUpg[floor(i)][5] else if i == 45
+    then save.Compass[0][round(i)]
+    * CustomLists.CompassUpg[floor(i)][5]
+    * pow(2, floor(save.Compass[0][round(i)] / 50))
+    else save.Compass[0][round(i)]
+    * CustomLists.CompassUpg[floor(i)][5]
 ```
 
 **Uses:** `Windwalker`  
@@ -347,40 +347,40 @@ if CustomLists.CompassUpg[floor(t)][9] == 1
 
 ### CompassDustQTYbase
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if Windwalker("CompassDustType", t, 0) >= 3:
-    return pow(max(1, t - 4999) / 3, 0.9)
-elif Windwalker("CompassDustType", t, 0) >= 2:
-    return pow(max(1, t - 999) / 3, 0.9)
-elif Windwalker("CompassDustType", t, 0) >= 1:
-    return pow(max(1, t - 349) / 2, 0.9)
+if Windwalker("CompassDustType", i, 0) >= 3:
+    return pow(max(1, i - 4999) / 3, 0.9)
+elif Windwalker("CompassDustType", i, 0) >= 2:
+    return pow(max(1, i - 999) / 3, 0.9)
+elif Windwalker("CompassDustType", i, 0) >= 1:
+    return pow(max(1, i - 349) / 2, 0.9)
 else:
-    return pow(max(1, t) / 2, 0.9)
+    return pow(max(1, i) / 2, 0.9)
 ```
 
 **Uses:** `Windwalker`  
 
 ### CompassDustType
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if floor(t) in (145000, 72000, 2700, -1):
+if floor(i) in (145000, 72000, 2700, -1):
     return 0
-elif floor(t) in (310, 770, 1500, 29000):
+elif floor(i) in (310, 770, 1500, 29000):
     return 1
-elif floor(t) in (400000, 98500, 865, -1):
+elif floor(i) in (400000, 98500, 865, -1):
     return 2
-elif floor(t) in (89000, 12500, 50000, -1):
+elif floor(i) in (89000, 12500, 50000, -1):
     return 3
-elif t >= 5000:
-    return min(floor(t / 35) % 4, 3)
-elif t >= 1000:
-    return min(floor(t / 35) % 3, 2)
-elif t >= 350:
-    return min(floor(t / 35) % 2, 1)
+elif i >= 5000:
+    return min(floor(i / 35) % 4, 3)
+elif i >= 1000:
+    return min(floor(i / 35) % 3, 2)
+elif i >= 350:
+    return min(floor(i / 35) % 2, 1)
 else:
     return 0
 ```
@@ -400,36 +400,36 @@ if GetBuffBonuses(420, 1) >= 0.1
 
 ### CompassUpgCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 cache.DNSM.WWzCostRed = 1
 cache.DNSM.WWzCostSurplus = 0
-if t == 45:
+if i == 45:
     cache.DNSM.WWzCostRed = 1 + (
         Windwalker("CompassBonus", 151, 0)
         + Windwalker("CompassBonus", 152, 0)
         + Windwalker("CompassBonus", 153, 0)
     ) / 100
-elif t == 43:
+elif i == 43:
     cache.DNSM.WWzCostRed = 1 + (
         Windwalker("CompassBonus", 154, 0)
         + Windwalker("CompassBonus", 156, 0)
     ) / 100
-elif t == 48:
+elif i == 48:
     cache.DNSM.WWzCostRed = 1 + (
         Windwalker("CompassBonus", 155, 0)
         + Windwalker("CompassBonus", 157, 0)
         + Windwalker("CompassBonus", 158, 0)
     ) / 100
-elif t == 57:
+elif i == 57:
     cache.DNSM.WWzCostRed = 1 + (
         Windwalker("CompassBonus", 159, 0)
         + Windwalker("CompassBonus", 160, 0)
         + Windwalker("CompassBonus", 161, 0)
         + Windwalker("CompassBonus", 168, 0)
     ) / 100
-elif t == 51:
+elif i == 51:
     cache.DNSM.WWzCostRed = 1 + (
         Windwalker("CompassBonus", 162, 0)
         + Windwalker("CompassBonus", 163, 0)
@@ -437,17 +437,17 @@ elif t == 51:
         + Windwalker("CompassBonus", 166, 0)
         + Windwalker("CompassBonus", 167, 0)
     ) / 100
-elif t == 54:
+elif i == 54:
     cache.DNSM.WWzCostRed = 1 + (
         Windwalker("CompassBonus", 165, 0)
         + Windwalker("CompassBonus", 169, 0)
     ) / 100
-if "Path" in str(CustomLists.CompassUpg[floor(t)][10]):
+if "Path" in str(CustomLists.CompassUpg[floor(i)][10]):
     cache.DNSM.WWzCostSurplus = (
-        pow(3 * save.Compass[0][floor(t)], 2) + 12
-        * save.Compass[0][floor(t)]
+        pow(3 * save.Compass[0][floor(i)], 2) + 12
+        * save.Compass[0][floor(i)]
     )
-        * pow(1.1, save.Compass[0][floor(t)])
+        * pow(1.1, save.Compass[0][floor(i)])
 return Summoning("First3MC_CostRedux", 0, 0)
     * Summoning("AllMasterclassCostRedux", 0, 0)
     * (
@@ -464,21 +464,21 @@ return Summoning("First3MC_CostRedux", 0, 0)
             )
         )
         * (1 / max(1, cache.DNSM.WWzCostRed))
-        * (CustomLists.CompassUpg[floor(t)][1] / 2)
+        * (CustomLists.CompassUpg[floor(i)][1] / 2)
         * max(
             1,
             pow(
                 3.69
                 - len(CustomLists.RANDOlist[round(105
-                  + CustomLists.CompassUpg[floor(t)][10])])
+                  + CustomLists.CompassUpg[floor(i)][10])])
                   / 27,
                 CustomLists.RANDOlist[round(105
-                  + CustomLists.CompassUpg[floor(t)][10])].indexOf(str(t))
+                  + CustomLists.CompassUpg[floor(i)][10])].indexOf(str(i))
             )
         )
         * pow(
-            CustomLists.CompassUpg[floor(t)][2],
-            save.Compass[0][floor(t)]
+            CustomLists.CompassUpg[floor(i)][2],
+            save.Compass[0][floor(i)]
         )
     )
 ```
@@ -502,21 +502,21 @@ return cache.DNSM.CompassTotLV
 
 ### CompassUpgXY
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if i == 0
-    then if t in save.PixelHelperActor[26].ActorEvents_713._GenINFO[14]
+if s == 0
+    then if i in save.PixelHelperActor[26].ActorEvents_713._GenINFO[14]
     then round(
         save.PixelHelperActor[26].ActorEvents_713._GenINFO[5][0]
         + save.PixelHelperActor[26].ActorEvents_713._GenINFO[4][0]
-        + CustomLists.CompassUpg[floor(t)][7]
+        + CustomLists.CompassUpg[floor(i)][7]
           * save.PixelHelperActor[26].ActorEvents_713._GenINFO[1]
     ) else 9999
     else round(
         save.PixelHelperActor[26].ActorEvents_713._GenINFO[5][1]
         + save.PixelHelperActor[26].ActorEvents_713._GenINFO[4][1]
-        + CustomLists.CompassUpg[floor(t)][8]
+        + CustomLists.CompassUpg[floor(i)][8]
           * save.PixelHelperActor[26].ActorEvents_713._GenINFO[1]
     )
 ```
@@ -556,10 +556,10 @@ else:
 
 ### EffectAmount
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == -1 then 0 else EtcBonus(str(round(80 + t)))
+if i == -1 then 0 else EtcBonus(str(round(80 + i)))
     * (
         1
         + (
@@ -646,22 +646,22 @@ return 4
 
 ### MobWeakness
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-round(t / 17) % 4
+round(i / 17) % 4
 ```
 
 ### PortalCostQTY
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 cache.DNSM.WWzDN2 = 3
     * (
         25
         + 5 * save.CurrentMap
-        + CustomLists.MapDetails[floor(t)][0][floor(i)]
+        + CustomLists.MapDetails[floor(i)][0][floor(s)]
           * pow(1.3, (save.CurrentMap - 50 * floor(save.CurrentMap / 50))
           * min(1, floor(save.CurrentMap / 50) + 0.2))
           * pow(4, floor(save.CurrentMap / 50))
@@ -709,10 +709,10 @@ min(
 
 ### StampDoublersLeft
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 999
+if i == 999
     then Windwalker("CompassBonus", 44, 0)
       + (save.OptionsListAccount[366] + Summoning("EventShopOwned", 18, 0))
     else round(
@@ -726,10 +726,10 @@ if t == 999
 
 ### StoneChancePCT
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 1 then 0
+if i == 1 then 0
     else GuildBonuses(13 = Bestone) + Holes("GambitBonuses", 4, 0)
 ```
 
@@ -809,12 +809,12 @@ min(
 
 ### TempestRingDrop
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if floor(t / 2) % 42 < 9:
-    return if Windwalker("CompassBonus", 12, 0) >= 1 then floor(t / 2) % 42 else -1
-elif t in (460, 1260, 2300, 8500, 80000):
+if floor(i / 2) % 42 < 9:
+    return if Windwalker("CompassBonus", 12, 0) >= 1 then floor(i / 2) % 42 else -1
+elif i in (460, 1260, 2300, 8500, 80000):
     return 3
 else:
     return -1
@@ -857,16 +857,16 @@ else:
 
 ### TempestWeaponXtraPowerChance
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0:
+if i == 0:
     return 0
-elif t == 1:
+elif i == 1:
     return Windwalker("CompassBonus", 117, 0)
-elif t == 2:
+elif i == 2:
     return Windwalker("CompassBonus", 109, 0)
-elif t == 3:
+elif i == 3:
     return Windwalker("CompassBonus", 114, 0)
 else:
     return Windwalker("CompassBonus", 108, 0)
@@ -876,14 +876,14 @@ else:
 
 ### TempestWepDrop
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if floor(t / 3) % 16 < 5:
-    return if Windwalker("CompassBonus", 3, 0) >= 1 then floor(t / 3) % 16 else -1
-elif t == 670 or t == 2500 or t == 130000:
+if floor(i / 3) % 16 < 5:
+    return if Windwalker("CompassBonus", 3, 0) >= 1 then floor(i / 3) % 16 else -1
+elif i == 670 or i == 2500 or i == 130000:
     return 4
-elif t in (1850, 7000, 19000, 160000):
+elif i in (1850, 7000, 19000, 160000):
     return 3
 else:
     return -1
@@ -903,18 +903,18 @@ else:
 
 ### TitanKillReqTown
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0 then 3 else if t == 50 then 8 else if t == 100 then 17 else if t == 150 then 25 else if t == 200 then 30 else 999
+if i == 0 then 3 else if i == 50 then 8 else if i == 100 then 17 else if i == 150 then 25 else if i == 200 then 30 else 999
 ```
 
 ### TitanWeakness
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-Titans_entry = CustomLists.Titans[floor(t)][2]
+Titans_entry = CustomLists.Titans[floor(i)][2]
 if Titans_entry < 50:
     return 0
 elif Titans_entry < 100:
@@ -924,7 +924,7 @@ elif Titans_entry < 150:
 elif Titans_entry < 200:
     return 1
 else:
-    return CustomLists.Titans[floor(t)][11] % 4
+    return CustomLists.Titans[floor(i)][11] % 4
 ```
 
 **Reads:** `CustomLists`  

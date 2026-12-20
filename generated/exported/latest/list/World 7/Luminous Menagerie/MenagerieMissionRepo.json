@@ -235,6 +235,6 @@
     "text": "Claim { Celestial Skulls from the Rift",
     "base": 10,
     "step": 15,
-    "unit": ""
+    "unit": "total Celestial Skulls"
   }
 ]

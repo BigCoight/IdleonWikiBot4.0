@@ -2366,8 +2366,8 @@ export const initArmoryUpgradeRepo = () => {
             "shelf": 59,
             "shelfCostType": 32,
             "shelfRequires": 2000,
-            "read": false,
-            "shopRead": 68
+            "read": true,
+            "shopRead": undefined
         }),
         new ArmoryUpgradeBase(78, <ArmoryUpgradeModel>{
             "bonusCurve": {

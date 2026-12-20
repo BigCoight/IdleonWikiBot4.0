@@ -38,70 +38,70 @@
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.backIn)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.backIn)
 ```
 
 ### Back InOut
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.backInOut)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.backInOut)
 ```
 
 ### Back Out
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.backOut)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.backOut)
 ```
 
 ### Bounce InOut
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.elasticInOut)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.elasticInOut)
 ```
 
 ### Bounce Out
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.elasticOut)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.elasticOut)
 ```
 
 ### Normal In
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.quadIn)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.quadIn)
 ```
 
 ### Normal Out
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.quadOut)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.quadOut)
 ```
 
 ### OriginBotCenter
@@ -396,18 +396,18 @@ Engine.SCALE == 1
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.expoIn)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.expoIn)
 ```
 
 ### Strong Out
 
 **Presentation:** the game's animation easing curves, rather than a game rule.
 
-**Inputs:** `e`, `i`, `n`, `s`
+**Inputs:** `e`, `t`, `i`, `n`
 
 ```python
-growImageTo(e, Engine.SCALE * i / 100, Engine.SCALE * n / 100, s, Easing.expoOut)
+growImageTo(e, Engine.SCALE * t / 100, Engine.SCALE * i / 100, n, Easing.expoOut)
 ```

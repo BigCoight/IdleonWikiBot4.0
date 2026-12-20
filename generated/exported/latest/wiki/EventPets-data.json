@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -17,93 +17,93 @@
    "rows": [
     {
      "edition": "Giftmas 2025",
-     "page": "Events/Giftmas/2025",
      "kind": "wish",
+     "first_build": "1.04",
+     "last_build": "1.26",
+     "from": "2025-12-08",
      "pet": null,
+     "carries": false,
      "cost": 275,
      "least": null,
      "first_chance": 0.0125,
      "last_chance": 0.022371364653243846,
      "sure": 80,
-     "carries": false,
-     "from": "2025-12-08",
-     "first_build": "1.04",
-     "last_build": "1.26"
+     "page": "Events/Giftmas/2025"
     },
     {
      "edition": "Goldrush 2026",
-     "page": "Events/Goldrush/2026",
      "kind": "pet",
+     "first_build": "1.09",
+     "last_build": "1.12a",
+     "from": "2026-03-17",
      "pet": "Glunko The Massive",
+     "carries": true,
      "cost": 290,
      "least": 3000,
      "first_chance": 0.01,
      "last_chance": 0.014184397163120567,
      "sure": 60,
-     "carries": true,
-     "from": "2026-03-17",
-     "first_build": "1.09",
-     "last_build": "1.12a"
+     "page": "Events/Goldrush/2026"
     },
     {
      "edition": "Anniversary 2026",
-     "page": "Events/Anniversary/2026",
      "kind": "pet",
+     "first_build": "1.13",
+     "last_build": "1.18c",
+     "from": "2026-04-17",
      "pet": "Poppy",
+     "carries": true,
      "cost": 295,
      "least": 3000,
      "first_chance": 0.01,
      "last_chance": 0.014184397163120567,
      "sure": 60,
-     "carries": true,
-     "from": "2026-04-17",
-     "first_build": "1.13",
-     "last_build": "1.18c"
+     "page": "Events/Anniversary/2026"
     },
     {
      "edition": "Summer Break 2026",
-     "page": "Events/Summer Break/2026",
      "kind": "pet",
+     "first_build": "1.19",
+     "last_build": "1.20b",
+     "from": "2026-06-21",
      "pet": "Bin Goosey",
+     "carries": true,
      "cost": 295,
      "least": 3000,
      "first_chance": 0.01,
      "last_chance": 0.014184397163120567,
      "sure": 60,
-     "carries": true,
-     "from": "2026-06-21",
-     "first_build": "1.19",
-     "last_build": "1.20b"
+     "page": "Events/Summer Break/2026"
     },
     {
      "edition": "Cropfall 2026",
-     "page": "Events/Cropfall/2026",
      "kind": "pet",
+     "first_build": "1.20c",
+     "last_build": "1.23b",
+     "from": null,
      "pet": "Verminous",
+     "carries": true,
      "cost": 375,
      "least": 3000,
      "first_chance": 0.01,
      "last_chance": 0.014184397163120567,
      "sure": 60,
-     "carries": true,
-     "from": null,
-     "first_build": "1.20c",
-     "last_build": "1.23a"
+     "page": "Events/Cropfall/2026"
     },
     {
      "edition": "Halloween 2026",
-     "page": "Events/Halloween/2026",
      "kind": "pet",
+     "first_build": "1.24",
+     "last_build": "1.26",
+     "from": "2026-10-21",
      "pet": "Pipsqueak",
+     "carries": true,
      "cost": 390,
      "least": 3000,
      "first_chance": 0.01,
      "last_chance": 0.014184397163120567,
      "sure": 60,
-     "carries": true,
-     "from": "2026-10-21",
-     "first_build": "1.24",
-     "last_build": "1.26"
+     "page": "Events/Halloween/2026"
     }
    ],
    "fields": [

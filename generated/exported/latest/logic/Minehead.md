@@ -107,23 +107,23 @@ Minehead("UpgradeQTY", 9, 0) + ResearchStuff("Grid_Bonus", 146, 0)
 
 ### BonusQTY
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if save.Research[7][4] > t or i == 99
-    then CustomLists.Research[20 = BonusQTY][floor(t)] else 0
+if save.Research[7][4] > i or s == 99
+    then CustomLists.Research[20 = BonusQTY][floor(i)] else 0
 ```
 
 **Reads:** `CustomLists`, `Research`  
 
 ### Button_Bonuses
 
-**Inputs:** `t`, `i` (read, then reused as a counter)
+**Inputs:** `i`, `s` (read, then reused as a counter)
 
 ```python
-if cache.DNSM.Button_Bonsuz is not set or i == -1:
-    s = []
-    cache.DNSM.Button_Bonsuz = s
+if cache.DNSM.Button_Bonsuz is not set or s == -1:
+    r = []
+    cache.DNSM.Button_Bonsuz = r
     cache.DNSM.Button_Bonsuz.push(0)
     cache.DNSM.Button_Bonsuz.push(0)
     cache.DNSM.Button_Bonsuz.push(0)
@@ -133,14 +133,14 @@ if cache.DNSM.Button_Bonsuz is not set or i == -1:
     cache.DNSM.Button_Bonsuz.push(0)
     cache.DNSM.Button_Bonsuz.push(0)
     cache.DNSM.Button_Bonsuz.push(0)
-    for s in range(floor(save.OptionsListAccount[594])):
-        cache.DNSM.Button_Bonsuz[round(floor(s
-          / 5) - 9 * floor(floor(s / 5)
-          / 9))] += Minehead("Button_BonusPerTime", floor(s
-          / 5) - 9 * floor(floor(s / 5)
+    for r in range(floor(save.OptionsListAccount[594])):
+        cache.DNSM.Button_Bonsuz[round(floor(r
+          / 5) - 9 * floor(floor(r / 5)
+          / 9))] += Minehead("Button_BonusPerTime", floor(r
+          / 5) - 9 * floor(floor(r / 5)
           / 9), 0)
             * Minehead("Button_BonusMULTI", 0, 0)
-return cache.DNSM.Button_Bonsuz[floor(t)]
+return cache.DNSM.Button_Bonsuz[floor(i)]
 ```
 
 **Uses:** `Minehead`, `push`  
@@ -157,10 +157,10 @@ return cache.DNSM.Button_Bonsuz[floor(t)]
 
 ### Button_BonusPerTime
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-"2 3 2 2 4 5 4 25 5".split(" ")[floor(t)]
+"2 3 2 2 4 5 4 25 5".split(" ")[floor(i)]
 ```
 
 **Uses:** `split`  
@@ -200,128 +200,128 @@ round(
 
 ### Button_uHave
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if t == 0:
+if i == 0:
     return TotalStats("STR")
-elif t == 1:
+elif i == 1:
     return TotalStats("AGI")
-elif t == 2:
+elif i == 2:
     return TotalStats("WIS")
-elif t == 3:
+elif i == 3:
     return TotalStats("LUK")
-elif t == 4:
+elif i == 4:
     return save.OptionsListAccount[330 = Grimoire femur bones]
-elif t == 5:
+elif i == 5:
     return save.OptionsListAccount[358 = Compass moondust]
-elif t == 6:
+elif i == 6:
     return save.OptionsListAccount[390]
-elif t == 7:
+elif i == 7:
     return save.OptionsListAccount[391]
-elif t == 8:
+elif i == 8:
     return save.StatueLevels[29 = DRAGON][0]
-elif t == 9:
+elif i == 9:
     return save.StatueLevels[2 = MINING][0]
-elif t == 10:
+elif i == 10:
     return save.StatueLevels[6 = LUMBERBOB][0]
-elif t == 11:
+elif i == 11:
     return save.StatueLevels[8 = OCEANMAN][0]
-elif t == 12:
+elif i == 12:
     return save.StatueLevels[9 = OL RELIABLE][0]
-elif t == 13:
+elif i == 13:
     return save.StatueLevels[15 = BOX][0]
-elif t == 14:
+elif i == 14:
     return save.StatueLevels[16 = TWOSOUL][0]
-elif t == 15:
+elif i == 15:
     return ExpMulti(0)
-elif t == 16:
+elif i == 16:
     return TotalStats("Drop_Rarity")
-elif t == 17:
+elif i == 17:
     return save.StampLevel[2][2]
-elif t == 18:
+elif i == 18:
     return save.CauldronInfo[0][0]
-elif t == 19:
+elif i == 19:
     return save.CauldronInfo[1][0]
-elif t == 20:
+elif i == 20:
     return save.CauldronInfo[2][0]
-elif t == 21:
+elif i == 21:
     return save.PixelHelperActor[8].ActorEvents_481._GenINFO[12][0]
-elif t == 22:
+elif i == 22:
     return if "Copper" in save.Printer
         then save.Printer[round(save.Printer.indexOf("Copper") + 1)] else 0
-elif t == 23:
+elif i == 23:
     return save.OptionsListAccount[253]
-elif t == 24:
+elif i == 24:
     return save.TotemInfo[0][0] + (save.TotemInfo[0][1]
       + (save.TotemInfo[0][2] + (save.TotemInfo[0][3]
       + (save.TotemInfo[0][4] + (save.TotemInfo[0][5] + (save.TotemInfo[0][6] + save.TotemInfo[0][7]))))))
-elif t == 25:
+elif i == 25:
     return save.PetsStored[0][2]
-elif t == 26:
+elif i == 26:
     return PetStuff("TotalTrekkingHR", "0", 5, 0)
-elif t == 27:
+elif i == 27:
     return save.Ribbon[92]
-elif t == 28:
+elif i == 28:
     return save.Meals[0][56]
-elif t == 29:
+elif i == 29:
     return save.PixelHelperActor[4].ActorEvents_229._GenInfo[84]
-elif t == 30:
+elif i == 30:
     return save.Lv0[12]
-elif t == 31:
+elif i == 31:
     return save.Lv0[17]
-elif t == 32:
+elif i == 32:
     return save.Lv0[19]
-elif t == 33:
+elif i == 33:
     return save.Lv0[1]
-elif t == 34:
+elif i == 34:
     return save.Lv0[3]
-elif t == 35:
+elif i == 35:
     return save.Lv0[14]
-elif t == 36:
+elif i == 36:
     return save.Divinity[24]
-elif t == 37:
+elif i == 37:
     return save.Sailing[1][0]
-elif t == 38:
+elif i == 38:
     return Sailing("BoatArtiMulti", 0, 0)
-elif t == 39:
+elif i == 39:
     return save.Gaming[0]
-elif t == 40:
+elif i == 40:
     return save.GamingSprout[28][1]
-elif t == 41:
+elif i == 41:
     return GamingStatType("PaletteLuck", 0, 0)
-elif t == 42:
+elif i == 42:
     return len(save.Cards[1])
-elif t == 43:
+elif i == 43:
     return save.Summon[2][0]
-elif t == 44:
+elif i == 44:
     return save.PixelHelperActor[24].ActorEvents_623._GenINFO[143][9]
-elif t == 45:
+elif i == 45:
     return FarmingStuffs("BeanTradeQTY", 0, 0)
-elif t == 46:
+elif i == 46:
     return save.Ninja[102][1]
-elif t == 47:
+elif i == 47:
     return max(0, 100 * (cache.DNSM.GfoodBonusMULTI - 1))
-elif t == 48:
+elif i == 48:
     return round(len(save.FarmCrop))
-elif t == 49:
+elif i == 49:
     return DamageDealed("Max")
-elif t == 50:
+elif i == 50:
     return Spelunk("POW_base", 0, 0)
         * Spelunk("POW_multi", 0, 0)
-elif t == 51:
+elif i == 51:
     return save.Spelunk[1][4]
-elif t == 52:
+elif i == 52:
     return save.Money
-elif t == 53:
+elif i == 53:
     return save.OptionsListAccount[369 = Emperor kills] + 1
-elif t == 54:
+elif i == 54:
     return save.Sushi[4][3]
-elif t == 55:
+elif i == 55:
     return save.OptionsListAccount[267]
-elif t == 56:
+elif i == 56:
     return save.Bubba[0][0]
-elif t == 57 or t == 58 or t == 59:
+elif i == 57 or i == 58 or i == 59:
     return 1
 else:
     return 0
@@ -336,13 +336,13 @@ else:
 
 ### CanWeBuyUpg
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if save.Research[7][5] >= Minehead("UpgCost", t, 0)
+if save.Research[7][5] >= Minehead("UpgCost", i, 0)
     and (
-        save.Research[8][floor(t)] < CustomLists.MineheadUPG[floor(t)][1]
-        or CustomLists.MineheadUPG[floor(t)][1] > 998
+        save.Research[8][floor(i)] < CustomLists.MineheadUPG[floor(i)][1]
+        or CustomLists.MineheadUPG[floor(i)][1] > 998
     ) then 1 else 0
 ```
 
@@ -469,10 +469,10 @@ round(Minehead("UpgradeQTY", 20, 0))
 
 ### Glimbo_CanAfford
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomLists.Research[27 = Glimbo_CanAfford][floor(t)])] >= Minehead("Glimbo_Cost", t, 0) then 1 else 0
+if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomLists.Research[27 = Glimbo_CanAfford][floor(i)])] >= Minehead("Glimbo_Cost", i, 0) then 1 else 0
 ```
 
 **Uses:** `Minehead`  
@@ -482,19 +482,19 @@ if save.PixelHelperActor[5].ActorEvents_232._ItemsAndStorageOWNED[str(CustomList
 
 ### Glimbo_Cost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 Summoning_value = max(0.1, 1 - 25 * Summoning("EventShopOwned", 38, 0) / 100)
-Research_entry = save.Research[12][floor(t)]
+Research_entry = save.Research[12][floor(i)]
 return if (1 + Research_entry + 1.5 * Research_entry)
-    * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], Research_entry)
+    * pow(CustomLists.Research[28 = Glimbo_Cost][floor(i)], Research_entry)
     * Summoning_value < 1000000000
     then floor(max(1, (1 + Research_entry + 1.5 * Research_entry)
-      * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], Research_entry)
+      * pow(CustomLists.Research[28 = Glimbo_Cost][floor(i)], Research_entry)
       * Summoning_value * max(0.2, 1 - Companions(57 = Dreadnaught Captain) / 100))) else (1
       + Research_entry + 1.5 * Research_entry)
-    * pow(CustomLists.Research[28 = Glimbo_Cost][floor(t)], Research_entry)
+    * pow(CustomLists.Research[28 = Glimbo_Cost][floor(i)], Research_entry)
       * Summoning_value
     * max(0.01, 1 - Companions(57 = Dreadnaught Captain) / 100)
 ```
@@ -513,10 +513,10 @@ if ResearchStuff("Grid_Bonus", 168, 0) >= 1
 
 ### GlimboTotalTrades
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if cache.DNSM.GlimboTOT is not set or t == -1:
+if cache.DNSM.GlimboTOT is not set or i == -1:
     cache.DNSM.GlimboTOT = 0
     for index in range(len(save.Research[12])):
         cache.DNSM.GlimboTOT = round(
@@ -566,13 +566,13 @@ round(3 + Minehead("UpgradeQTY", 24, 0))
 
 ### MaxHP_Opp
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-(5 + (2 * t + pow(t, 2))) * pow(1.8, t)
-  * pow(1.85, floor(max(0, t - 4) / 3))
-  * pow(4, floor(max(0, t - 5) / 7))
-  * pow(max(1, FirebaseStorage.getServerVarLoad("A_MineHP")), max(0, t - 9))
+(5 + (2 * i + pow(i, 2))) * pow(1.8, i)
+  * pow(1.85, floor(max(0, i - 4) / 3))
+  * pow(4, floor(max(0, i - 5) / 7))
+  * pow(max(1, FirebaseStorage.getServerVarLoad("A_MineHP")), max(0, i - 9))
 ```
 
 ### MaxHP_You
@@ -585,21 +585,21 @@ round(3 + Minehead("UpgradeQTY", 6, 0))
 
 ### MineheadID
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-CustomLists.Research[10 = MineheadID][floor(t)]
+CustomLists.Research[10 = MineheadID][floor(i)]
 ```
 
 **Reads:** `CustomLists`  
 
 ### Mines_Opp
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
 round(min(40, max(1, 1 - (min(1, GamingStatType("SuperBitType", 66, 0)) + (min(1, Dreamstuff("CloudBonus", 41)) + (Ninja("EmporiumBonus", 45, 0) + min(3, ceil(save.Spelunk[18][40] / 2)))))
-  + (floor(t / 3) + (floor(t / 7) + (floor(t / 13) + min(1, floor(t / 15)) + floor(t / 17)))))))
+  + (floor(i / 3) + (floor(i / 7) + (floor(i / 13) + min(1, floor(i / 15)) + floor(i / 17)))))))
 ```
 
 **Uses:** `Dreamstuff`, `GamingStatType`, `Ninja`  
@@ -607,10 +607,10 @@ round(min(40, max(1, 1 - (min(1, GamingStatType("SuperBitType", 66, 0)) + (min(1
 
 ### Tiles_RowCol
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")[floor(t)]
+str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")[floor(i)]
 ```
 
 **Uses:** `split`  
@@ -618,23 +618,23 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 ### Tiles_XY
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-if i == 0
+if s == 0
     then round(
         483 - 29
-        * Minehead("Tiles_RowCol", i, 0) + 58
+        * Minehead("Tiles_RowCol", s, 0) + 58
         * (
-            t
-            - floor(t / Minehead("Tiles_RowCol", 0, 0))
+            i
+            - floor(i / Minehead("Tiles_RowCol", 0, 0))
             * Minehead("Tiles_RowCol", 0, 0)
         )
     )
     else round(
         271 - 30
-        * Minehead("Tiles_RowCol", i, 0) + 60
-        * floor(t / Minehead("Tiles_RowCol", 0, 0))
+        * Minehead("Tiles_RowCol", s, 0) + 60
+        * floor(i / Minehead("Tiles_RowCol", 0, 0))
     )
 ```
 
@@ -652,11 +652,11 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 ### UpgCost
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-(5 + t + pow(max(0, t - 2), 1.3)) * pow(2, max(0, t - 4))
-    * pow(max(1, FirebaseStorage.getServerVarLoad("A_MineCost")), max(0, t - 9))
+(5 + i + pow(max(0, i - 2), 1.3)) * pow(2, max(0, i - 4))
+    * pow(max(1, FirebaseStorage.getServerVarLoad("A_MineCost")), max(0, i - 9))
     * (1 / (1 + Minehead("UpgradeQTY", 26, 0) / 100))
     * max(
         0.1, 1
@@ -666,8 +666,8 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
         ) / 100
     )
     * pow(
-        CustomLists.MineheadUPG[floor(t)][2],
-        save.Research[8][floor(t)]
+        CustomLists.MineheadUPG[floor(i)][2],
+        save.Research[8][floor(i)]
     )
 ```
 
@@ -676,22 +676,22 @@ str(CustomLists.Research[9 = TotalTiles][floor(save.Research[8][2])]).split(",")
 
 ### UpgLvREQ
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-1 + (3 * t + (floor(t / 3) + floor(t / 11)))
+1 + (3 * i + (floor(i / 3) + floor(i / 11)))
 ```
 
 ### UpgradeQTY
 
-**Inputs:** `t`
+**Inputs:** `i`
 
 ```python
-if round(t) in save.Spelunk[51] then 2
-    * CustomLists.MineheadUPG[floor(t)][3]
-    * save.Research[8][floor(t)]
-    else CustomLists.MineheadUPG[floor(t)][3]
-    * save.Research[8][floor(t)]
+if round(i) in save.Spelunk[51] then 2
+    * CustomLists.MineheadUPG[floor(i)][3]
+    * save.Research[8][floor(i)]
+    else CustomLists.MineheadUPG[floor(i)][3]
+    * save.Research[8][floor(i)]
 ```
 
 **Reads:** `CustomLists`, `Research`, `Spelunk`  

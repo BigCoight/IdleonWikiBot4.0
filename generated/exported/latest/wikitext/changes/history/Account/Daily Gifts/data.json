@@ -1,0 +1,684 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "Account",
+ "system": "Daily Gifts",
+ "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Code",
+     "new": [
+      {
+       "name": "MERRYXMAS",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Reward",
+         "after": "10 Event Plays"
+        }
+       ]
+      }
+     ],
+     "table": "Daily Gift Code",
+     "place": [
+      "Account",
+      "Daily Gifts"
+     ],
+     "repository": "DailyGiftCodeRepo"
+    }
+   ],
+   "size": 1110
+  },
+  {
+   "build": "1.26",
+   "old": "1.25",
+   "tables": [
+    {
+     "name": "Code",
+     "new": [
+      {
+       "name": "DOGGIEFTW",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Reward",
+         "after": "10 Event PTS & 5 Arcade Cosmic Balls & 2 Arcade Omega Balls"
+        }
+       ]
+      },
+      {
+       "name": "DIGDUGWOW",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Reward",
+         "after": "5 Mining Gifts"
+        }
+       ]
+      },
+      {
+       "name": "IREADGOOD",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Reward",
+         "after": "5 Mining Gifts"
+        }
+       ]
+      },
+      {
+       "name": "GRIFFYBIT",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Reward",
+         "after": "5 Mining Gifts & 300 Gems & 10 Event PTS"
+        }
+       ]
+      },
+      {
+       "name": "QPZRYUIOG",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Reward",
+         "after": "Hey code digger lets keep these codes between us aight homie"
+        }
+       ]
+      }
+     ],
+     "table": "Daily Gift Code",
+     "place": [
+      "Account",
+      "Daily Gifts"
+     ],
+     "repository": "DailyGiftCodeRepo",
+     "arrived": true
+    },
+    {
+     "name": "Misc Reward",
+     "new": [
+      {
+       "name": "Gem or Arcade Ball",
+       "key": "Misc",
+       "fields": [
+        {
+         "label": "Chance",
+         "after": "0.5"
+        },
+        {
+         "label": "First least",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "First most",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Second least",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Second most",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "First",
+         "inside": [
+          {
+           "label": "Item",
+           "after": "PremiumGem"
+          }
+         ]
+        },
+        {
+         "label": "Second",
+         "inside": [
+          {
+           "label": "Name",
+           "after": "Arcade Ball"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Daily Gift Misc Reward",
+     "place": [
+      "Account",
+      "Daily Gifts"
+     ],
+     "repository": "DailyGiftMiscRewardRepo",
+     "arrived": true
+    },
+    {
+     "name": "Plushie",
+     "new": [
+      {
+       "name": "Mushie",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Rarity",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Level 0",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|200}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|500}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 2",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $ (Daily)"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Shroom",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Rarity",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level 0",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $ (Daily)"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|25}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 2",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|500}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Coco",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Rarity",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Level 0",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|1000}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 2",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|2}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|3000}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Mashed",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Rarity",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Level 0",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|25}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|100}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 2",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $ (Daily)"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|10}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Moonmoon",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Level 0",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Bonus",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|300}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 1",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "+{ $"
+          },
+          {
+           "label": "Amount",
+           "after": "{{Numdisplay|5000}}"
+          }
+         ]
+        },
+        {
+         "label": "Level 2",
+         "inside": [
+          {
+           "label": "Text",
+           "after": "All Mining Plushies give 2x Daily Bonus"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Daily Gift Plushie",
+     "place": [
+      "Account",
+      "Daily Gifts"
+     ],
+     "repository": "DailyGiftPlushieRepo",
+     "arrived": true
+    },
+    {
+     "name": "Set",
+     "new": [
+      {
+       "name": "Diggy Diggy Hat set",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Top plushie",
+         "after": "Plushie4"
+        },
+        {
+         "label": "Nametag",
+         "after": "{{ItemDisplay|Evermine Nametag}}"
+        },
+        {
+         "label": "Cape",
+         "after": "{{ItemDisplay|Haven Pickaxe}}"
+        },
+        {
+         "label": "Hat",
+         "after": "{{ItemDisplay|Diggy Diggy Hat}}"
+        },
+        {
+         "label": "Plushie 3",
+         "after": "Plushie3"
+        },
+        {
+         "label": "Plushie 2",
+         "after": "Plushie2"
+        },
+        {
+         "label": "Plushie 1",
+         "after": "Plushie1"
+        },
+        {
+         "label": "Plushie 0",
+         "after": "Plushie0"
+        },
+        {
+         "label": "Misc",
+         "after": "Misc"
+        },
+        {
+         "label": "Bonus 0",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Mining Efficiency"
+          },
+          {
+           "label": "Kind",
+           "after": "pct"
+          }
+         ]
+        },
+        {
+         "label": "Bonus 1",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Mining EXP Gain"
+          },
+          {
+           "label": "Kind",
+           "after": "multi"
+          }
+         ]
+        },
+        {
+         "label": "Bonus 2",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Ore Carry Cap"
+          },
+          {
+           "label": "Kind",
+           "after": "base"
+          }
+         ]
+        },
+        {
+         "label": "Bonus 3",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Mining AFK Rate"
+          },
+          {
+           "label": "Kind",
+           "after": "pct"
+          }
+         ]
+        },
+        {
+         "label": "Colour step 0",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Colour step 1",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Colour step 2",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Colour step 3",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Warlock Hat set",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Top plushie",
+         "after": "Plushie4"
+        },
+        {
+         "label": "Nametag",
+         "after": "{{ItemDisplay|Lovely Day Nametag}}"
+        },
+        {
+         "label": "Cape",
+         "after": "{{ItemDisplay|Phoenix Wings}}"
+        },
+        {
+         "label": "Hat",
+         "after": "{{ItemDisplay|Warlock Hat}}"
+        },
+        {
+         "label": "Plushie 3",
+         "after": "Plushie3"
+        },
+        {
+         "label": "Plushie 2",
+         "after": "Plushie2"
+        },
+        {
+         "label": "Plushie 1",
+         "after": "Plushie1"
+        },
+        {
+         "label": "Plushie 0",
+         "after": "Plushie0"
+        },
+        {
+         "label": "Misc",
+         "after": "Misc"
+        },
+        {
+         "label": "Bonus 0",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Choppin Efficiency"
+          },
+          {
+           "label": "Kind",
+           "after": "pct"
+          }
+         ]
+        },
+        {
+         "label": "Bonus 1",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Choppin EXP Gain"
+          },
+          {
+           "label": "Kind",
+           "after": "multi"
+          }
+         ]
+        },
+        {
+         "label": "Bonus 2",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "Log Carry Capacity"
+          },
+          {
+           "label": "Kind",
+           "after": "base"
+          }
+         ]
+        },
+        {
+         "label": "Bonus 3",
+         "inside": [
+          {
+           "label": "Stat",
+           "after": "AFK Gains Rate"
+          },
+          {
+           "label": "Kind",
+           "after": "pct"
+          }
+         ]
+        },
+        {
+         "label": "Colour step 0",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Colour step 1",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Colour step 2",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Colour step 3",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Daily Gift Set",
+     "place": [
+      "Account",
+      "Daily Gifts"
+     ],
+     "repository": "DailyGiftSetRepo",
+     "arrived": true
+    }
+   ],
+   "size": 34200,
+   "arrived": true
+  }
+ ]
+}

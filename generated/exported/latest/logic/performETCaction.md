@@ -16,13 +16,13 @@
 ```python
 UserInfo_entry = str(save.UserInfo[0])
 if save.PlayerAutoMoveTOGGLE == 1:
-    t = save.PlayerMoveMaps[0]
-    i = UserInfo_entry
-    if t[i] != 3:
-        t = save.PlayerMoveMaps[0]
-        if t[UserInfo_entry] != 4:
-            t = save.PlayerMoveMaps[0]
-            e = t[UserInfo_entry] != 6
+    i = save.PlayerMoveMaps[0]
+    s = UserInfo_entry
+    if i[s] != 3:
+        i = save.PlayerMoveMaps[0]
+        if i[UserInfo_entry] != 4:
+            i = save.PlayerMoveMaps[0]
+            e = i[UserInfo_entry] != 6
         else:
             e = false
     else:
@@ -34,23 +34,23 @@ if save.PlayerAutoMoveTOGGLE == 1:
             save.PixelHelperActor[0].ActorEvents_29._UIinventory[332],
             save.PixelHelperActor[0], 413, 480, 1
         )
-        t = save.OtherPlayers
-        e = t[UserInfo_entry]
-        t = save.OtherPlayers
-        e.ActorEvents_20._MouseClickX = t[UserInfo_entry].getXCenter()
-        t = save.OtherPlayers
-        e = t[UserInfo_entry].getXCenter() - 18
+        i = save.OtherPlayers
+        e = i[UserInfo_entry]
+        i = save.OtherPlayers
+        e.ActorEvents_20._MouseClickX = i[UserInfo_entry].getXCenter()
+        i = save.OtherPlayers
+        e = i[UserInfo_entry].getXCenter() - 18
         save.PixelHelperActor[11].ActorEvents_112._Xcoord = round(e)
-        t = save.PlayerMoveMaps[0]
-        t[UserInfo_entry] = 1
-        t = save.PlayerMoveMaps[2]
-        i = UserInfo_entry
-        temp = UserInfo_entry
-        t[i] = save.OtherPlayers[temp].ActorEvents_20._PlayerNode
+        i = save.PlayerMoveMaps[0]
+        i[UserInfo_entry] = 1
+        i = save.PlayerMoveMaps[2]
+        s = UserInfo_entry
+        o = UserInfo_entry
+        i[s] = save.OtherPlayers[o].ActorEvents_20._PlayerNode
         save.PlayerAutoMoveTOGGLE = 0
         if save.PixelHelperActor[1].ActorEvents_116._GeneralINFO[4] == 0:
-            t = save.OtherPlayers
-            t[UserInfo_entry].ActorEvents_20._TargetEnemy = null
+            i = save.OtherPlayers
+            i[UserInfo_entry].ActorEvents_20._TargetEnemy = null
 ```
 
 **Uses:** `addImgInst`, `getXCenter`  
@@ -65,31 +65,31 @@ if len(save.Tasks) != 0:
     save.MonsterDefinitionsGET = MonsterDefinitions.get()
     save.MonsterDefinitionsGET = FirebaseStorage.deepCopyMap(save.MonsterDefinitionsGET)
     if Language() >= 0:
-        t = CustomLists
-        if "MobNamesLANG" not in t:
-            t = CustomLists
-            t.MobNamesLANG = LanguageLists2.MobNamesLANG()
+        i = CustomLists
+        if "MobNamesLANG" not in i:
+            i = CustomLists
+            i.MobNamesLANG = LanguageLists2.MobNamesLANG()
         e = save.MonsterDefinitionsGET
         e = keys(e)
-        s = len(e)
-        o = 0
-        while o < s:
-            g = e[o++]
-            t = cache.DNSM
-            t.ItemLangNameDN = CustomLists.MobNamesLANG[0 = performETCaction].indexOf(save.MonsterDefinitionsGET[str(g)].Name)
+        r = len(e)
+        u = 0
+        while u < r:
+            g = e[u++]
+            i = cache.DNSM
+            i.ItemLangNameDN = CustomLists.MobNamesLANG[0 = performETCaction].indexOf(save.MonsterDefinitionsGET[str(g)].Name)
             if cache.DNSM.ItemLangNameDN >= 0:
-                r = save.MonsterDefinitionsGET[str(g)]
-                r.Name = CustomLists.MobNamesLANG[floor(Language()
+                temp = save.MonsterDefinitionsGET[str(g)]
+                temp.Name = CustomLists.MobNamesLANG[floor(Language()
                   + 1)][floor(cache.DNSM.ItemLangNameDN)]
     e = save.MonsterDefinitionsGET
     e = keys(e)
-    s = len(e)
-    o = 0
-    while o < s:
-        g = e[o++]
+    r = len(e)
+    u = 0
+    while u < r:
+        g = e[u++]
         if g in CustomLists.RANDOlist[0]:
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / (
                     1
                     + (
@@ -103,8 +103,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif g in CustomLists.RANDOlist[1]:
-            r = save.MonsterDefinitionsGET[str(g)]
-            r.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            temp = save.MonsterDefinitionsGET[str(g)]
+            temp.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / (
                     1
                     + (
@@ -118,8 +118,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif g in CustomLists.RANDOlist[15]:
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / (
                     1
                     + (
@@ -132,8 +132,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif g in CustomLists.DeathNoteMobs[3]:
-            r = save.MonsterDefinitionsGET[str(g)]
-            r.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            temp = save.MonsterDefinitionsGET[str(g)]
+            temp.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / (
                     1
                     + (
@@ -147,8 +147,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif g in CustomLists.DeathNoteMobs[4]:
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / (
                     1
                     + (
@@ -162,8 +162,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif g in CustomLists.DeathNoteMobs[5]:
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / (
                     1
                     + (
@@ -178,8 +178,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif "caveB" == g:
-            t = save.MonsterDefinitionsGET.caveB
-            t.RespawnTime = save.MonsterDefinitionsGET.caveB.RespawnTime
+            i = save.MonsterDefinitionsGET.caveB
+            i.RespawnTime = save.MonsterDefinitionsGET.caveB.RespawnTime
                 / (
                     1
                     + (
@@ -193,8 +193,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif "caveC" == g:
-            t = save.MonsterDefinitionsGET.caveC
-            t.RespawnTime = save.MonsterDefinitionsGET.caveC.RespawnTime
+            i = save.MonsterDefinitionsGET.caveC
+            i.RespawnTime = save.MonsterDefinitionsGET.caveC.RespawnTime
                 / (
                     1
                     + (
@@ -209,8 +209,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         elif "caveD" == g:
-            t = save.MonsterDefinitionsGET.caveC
-            t.RespawnTime = save.MonsterDefinitionsGET.caveD.RespawnTime
+            i = save.MonsterDefinitionsGET.caveD
+            i.RespawnTime = save.MonsterDefinitionsGET.caveD.RespawnTime
                 / (
                     1
                     + (
@@ -220,8 +220,8 @@ if len(save.Tasks) != 0:
                 )
         elif g in CustomLists.DeathNoteMobs[6]:
             if len(save.Spelunk) != 0:
-                t = save.MonsterDefinitionsGET[str(g)]
-                t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+                i = save.MonsterDefinitionsGET[str(g)]
+                i.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                     / (
                         1
                         + (
@@ -238,10 +238,10 @@ if len(save.Tasks) != 0:
                         ) / 100
                     )
         elif "fm_rat" == g and len(save.RoyalG) != 0:
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.RespawnTime = RoyalG("RatResp", 0, 0)
-        t = save.MonsterDefinitionsGET.riftAll
-        t.RespawnTime = RiftStuff("mobRespBase", 0)
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.RespawnTime = RoyalG("RatResp", 0, 0)
+        i = save.MonsterDefinitionsGET.riftAll
+        i.RespawnTime = RiftStuff("mobRespBase", 0)
             / (
                 1
                 + (
@@ -258,8 +258,8 @@ if len(save.Tasks) != 0:
         if not (prayersReal(0, 1) == 0
             and prayersReal(7, 1) == 0
             and prayersReal(8, 1) == 0):
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.MonsterHPTotal = save.MonsterDefinitionsGET[str(g)].MonsterHPTotal
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.MonsterHPTotal = save.MonsterDefinitionsGET[str(g)].MonsterHPTotal
                 * (
                     1
                     + (
@@ -269,8 +269,8 @@ if len(save.Tasks) != 0:
                     ) / 100
                 )
         if save.NONdummies[55] > 0:
-            t = save.MonsterDefinitionsGET[str(g)]
-            t.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
+            i = save.MonsterDefinitionsGET[str(g)]
+            i.RespawnTime = save.MonsterDefinitionsGET[str(g)].RespawnTime
                 / max(
                     1, 1
                     + Talent(2, 47 = BOSSING VAIN)
@@ -280,14 +280,14 @@ if len(save.Tasks) != 0:
             g = save.MonsterDefinitionsGET[str(g)]
             g.MonsterHPTotal = Thingies("Clamz_HP", 0, 0)
     if len(save.Holes) != 0:
-        t = save.MonsterDefinitionsGET.Motherlode
-        t.Defence = Holes("MotherlodeEffBase", 0, 0)
-        t = save.MonsterDefinitionsGET.Bug14
-        t.Defence = Holes("MotherlodeEffBase", 1, 0)
-        t = save.MonsterDefinitionsGET.MotherlodeTREE
-        t.Defence = Holes("MotherlodeEffBase", 2, 0)
-        t = save.MonsterDefinitionsGET.MotherlodeFISH
-        t.Defence = Holes("MotherlodeEffBase", 3, 0) / 4
+        i = save.MonsterDefinitionsGET.Motherlode
+        i.Defence = Holes("MotherlodeEffBase", 0, 0)
+        i = save.MonsterDefinitionsGET.Bug14
+        i.Defence = Holes("MotherlodeEffBase", 1, 0)
+        i = save.MonsterDefinitionsGET.MotherlodeTREE
+        i.Defence = Holes("MotherlodeEffBase", 2, 0)
+        i = save.MonsterDefinitionsGET.MotherlodeFISH
+        i.Defence = Holes("MotherlodeEffBase", 3, 0) / 4
         CustomMaps.FishPools.MotherlodeFISH[3][0] = Holes("MotherlodeEffBase", 3, 0) / 4
         CustomMaps.FishPools.MotherlodeFISH[3][1] = Holes("MotherlodeEffBase", 3, 0)
           / 4 + 100

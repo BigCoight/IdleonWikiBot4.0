@@ -9,63 +9,63 @@ export const initEventShopLineupRepo = () => {
     return [    
         new EventShopLineupSlotBase(0, <EventShopLineupSlotModel>{
             "position": 0,
-            "upgradeIndex": 56,
-            "upgrade": new GameText("Big_Clot")
+            "upgradeIndex": 3,
+            "upgrade": new GameText("Equinox_Enhancement")
         }),
         new EventShopLineupSlotBase(1, <EventShopLineupSlotModel>{
             "position": 1,
-            "upgradeIndex": 59,
-            "upgrade": new GameText("Smol_Pouch")
+            "upgradeIndex": 25,
+            "upgrade": new GameText("Coolral")
         }),
         new EventShopLineupSlotBase(2, <EventShopLineupSlotModel>{
             "position": 2,
-            "upgradeIndex": 62,
-            "upgrade": new GameText("Extra_Lumi")
+            "upgradeIndex": 41,
+            "upgrade": new GameText("Golden_Registrant")
         }),
         new EventShopLineupSlotBase(3, <EventShopLineupSlotModel>{
             "position": 3,
-            "upgradeIndex": 64,
-            "upgrade": new GameText("Graduate_Thesis")
+            "upgradeIndex": 68,
+            "upgrade": new GameText("Sharp_Pickaxe")
         }),
         new EventShopLineupSlotBase(4, <EventShopLineupSlotModel>{
             "position": 4,
-            "upgradeIndex": 57,
-            "upgrade": new GameText("Ivory_Locket")
+            "upgradeIndex": 38,
+            "upgrade": new GameText("Glimbo_Coupon")
         }),
         new EventShopLineupSlotBase(5, <EventShopLineupSlotModel>{
             "position": 5,
-            "upgradeIndex": 60,
-            "upgrade": new GameText("A_North_Star")
+            "upgradeIndex": 42,
+            "upgrade": new GameText("Glass_Dice")
         }),
         new EventShopLineupSlotBase(6, <EventShopLineupSlotModel>{
             "position": 6,
-            "upgradeIndex": 61,
-            "upgrade": new GameText("Organic_Label")
+            "upgradeIndex": 69,
+            "upgrade": new GameText("Golden_Vine")
         }),
         new EventShopLineupSlotBase(7, <EventShopLineupSlotModel>{
             "position": 7,
-            "upgradeIndex": 65,
-            "upgrade": new GameText("Gilded_Awnings")
+            "upgradeIndex": 70,
+            "upgrade": new GameText("Lil_Sack")
         }),
         new EventShopLineupSlotBase(8, <EventShopLineupSlotModel>{
             "position": 8,
-            "upgradeIndex": 40,
-            "upgrade": new GameText("Glimbo_VIP_Pass")
+            "upgradeIndex": 71,
+            "upgrade": new GameText("Omega_Balls")
         }),
         new EventShopLineupSlotBase(9, <EventShopLineupSlotModel>{
             "position": 9,
-            "upgradeIndex": 63,
-            "upgrade": new GameText("Menagerie_Shell")
+            "upgradeIndex": 46,
+            "upgrade": new GameText("Research_Registrant")
         }),
         new EventShopLineupSlotBase(10, <EventShopLineupSlotModel>{
             "position": 10,
-            "upgradeIndex": 66,
-            "upgrade": new GameText("Full_Kitchen_Simmer")
+            "upgradeIndex": 47,
+            "upgrade": new GameText("Monumental_Reverence")
         }),
         new EventShopLineupSlotBase(11, <EventShopLineupSlotModel>{
             "position": 11,
-            "upgradeIndex": 67,
-            "upgrade": new GameText("Slot_of_Friendship")
+            "upgradeIndex": 72,
+            "upgrade": new GameText("Nametag_Opus")
         })    
 ]
 }

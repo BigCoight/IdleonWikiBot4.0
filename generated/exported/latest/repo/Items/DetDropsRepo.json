@@ -6246,6 +6246,14 @@
         "table": "",
         "rolls": null
       },
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0.5,
+        "quantity": 69,
+        "table": "",
+        "rolls": null
+      },
       {"source": "Copper", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
       {"source": "Iron", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
       {"source": "Gold", "route": "Direct", "chance": 0, "quantity": 0, "table": "", "rolls": null},
@@ -50309,6 +50317,14 @@
         "quantity": 1,
         "table": "",
         "rolls": null
+      },
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
       }
     ],
     "displayName": "Big Ol Giftmas Box Card"
@@ -50320,6 +50336,14 @@
         "source": "xmasEvent4",
         "route": "Direct",
         "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0.0005,
         "quantity": 1,
         "table": "",
         "rolls": null
@@ -50337,6 +50361,14 @@
         "quantity": 1,
         "table": "",
         "rolls": null
+      },
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0.0005,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
       }
     ],
     "displayName": "Snowflake Nametag"
@@ -50351,6 +50383,14 @@
         "quantity": 1,
         "table": "",
         "rolls": null
+      },
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
       }
     ],
     "displayName": "Rudolph Antlers"
@@ -50360,6 +50400,14 @@
     "sources": [
       {
         "source": "xmasEvent4",
+        "route": "Direct",
+        "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "xmasEvent5",
         "route": "Direct",
         "chance": 0.001,
         "quantity": 1,
@@ -50448,6 +50496,14 @@
     "sources": [
       {
         "source": "xmasEvent4",
+        "route": "Direct",
+        "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      },
+      {
+        "source": "xmasEvent5",
         "route": "Direct",
         "chance": 0.001,
         "quantity": 1,
@@ -51602,6 +51658,34 @@
       }
     ],
     "displayName": "Halloween Pumpkin"
+  },
+  "EquipmentHats153": {
+    "item": "EquipmentHats153",
+    "sources": [
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Comfy Fur Hat"
+  },
+  "EquipmentHats124": {
+    "item": "EquipmentHats124",
+    "sources": [
+      {
+        "source": "xmasEvent5",
+        "route": "Direct",
+        "chance": 0.001,
+        "quantity": 1,
+        "table": "",
+        "rolls": null
+      }
+    ],
+    "displayName": "Alpine Beanie"
   },
   "CardsC1": {
     "item": "CardsC1",

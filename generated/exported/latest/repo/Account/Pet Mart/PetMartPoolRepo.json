@@ -388,6 +388,13 @@
     "first": "2026-10-22",
     "since": "2026-10-13"
   },
+  "Pet Mart+:Rift Hivemind": {
+    "mart": "Pet Mart+",
+    "name": "Rift Hivemind",
+    "base": 3500,
+    "first": "2026-12-16",
+    "since": "2026-10-13"
+  },
   "Pet Mart+:Boomy Mine": {
     "mart": "Pet Mart+",
     "name": "Boomy Mine",

@@ -954,6 +954,7 @@ cache.DNSM.TotStatSkMAP[e] = 12
   + SkillStats("AllBaseSkillEff")
   + Stuff2("ResFund_BonTOT", 0, 0))))
     * (1 + save.Lv0[1] / 200)
+    * max(1, 1 + Summoning("EventShopOwned", 68, 0))
     * (
         1
         + (

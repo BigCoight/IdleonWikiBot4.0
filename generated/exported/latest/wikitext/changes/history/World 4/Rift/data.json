@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 4",
  "system": "Rift",
@@ -9,6 +9,3162 @@
    "build": "1.26",
    "old": "1.25",
    "tables": [
+    {
+     "name": "Celestial Skull Task",
+     "new": [
+      {
+       "name": "Green Mushroom",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Monster",
+         "after": "mushG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1000000000000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "10000"
+        }
+       ]
+      },
+      {
+       "name": "Red Mushroom",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Monster",
+         "after": "mushR"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1200000000000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "17250"
+        }
+       ]
+      },
+      {
+       "name": "Frog",
+       "key": "3",
+       "picture": "Frog.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Monster",
+         "after": "frogG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1440000000000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "26449.999999999996"
+        }
+       ]
+      },
+      {
+       "name": "Bored Bean",
+       "key": "4",
+       "picture": "BoredBean.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Monster",
+         "after": "beanG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1727999999999.9998}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "38021.87499999999"
+        }
+       ]
+      },
+      {
+       "name": "Slime",
+       "key": "5",
+       "picture": "Slime.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Monster",
+         "after": "slimeG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2073600000000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "52470.187499999985"
+        }
+       ]
+      },
+      {
+       "name": "Baby Boa",
+       "key": "6",
+       "picture": "BabyBoa.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Monster",
+         "after": "snakeG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2488319999999.9995}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "70397.50156249998"
+        }
+       ]
+      },
+      {
+       "name": "Carrotman",
+       "key": "7",
+       "picture": "Carrotman.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Monster",
+         "after": "carrotO"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2985983999999.9995}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "92522.43062499996"
+        }
+       ]
+      },
+      {
+       "name": "Glublin",
+       "key": "8",
+       "picture": "Glublin.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Monster",
+         "after": "goblinG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|3583180799999.999}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "106400.79521874995"
+        }
+       ]
+      },
+      {
+       "name": "Wode Board",
+       "key": "9",
+       "picture": "Wode Board.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Monster",
+         "after": "plank"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|4299816959999.9985}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "122360.91450156242"
+        }
+       ]
+      },
+      {
+       "name": "Gigafrog",
+       "key": "10",
+       "picture": "GigaFrog.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Monster",
+         "after": "frogBIG"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|5159780351999.998}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "140715.05167679678"
+        }
+       ]
+      },
+      {
+       "name": "Poop",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Monster",
+         "after": "poopSmall"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|6191736422399.997}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "161822.30942831628"
+        }
+       ]
+      },
+      {
+       "name": "Rat",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Monster",
+         "after": "ratB"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|7430083706879.997}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "186095.6558425637"
+        }
+       ]
+      },
+      {
+       "name": "Walking Stick",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Monster",
+         "after": "branch"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|8916100448255.996}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "214010.00421894825"
+        }
+       ]
+      },
+      {
+       "name": "Nutto",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Monster",
+         "after": "acorn"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|10699320537907.195}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "246111.50485179047"
+        }
+       ]
+      },
+      {
+       "name": "Wood Mushroom",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Monster",
+         "after": "mushW"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|12839184645488.633}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "283028.230579559"
+        }
+       ]
+      },
+      {
+       "name": "Sandy Pot",
+       "key": "16",
+       "picture": "Sandy Pot.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Monster",
+         "after": "jarSand"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|15407021574586.36}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "325482.46516649285"
+        }
+       ]
+      },
+      {
+       "name": "Mimic",
+       "key": "17",
+       "picture": "Mimic.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Monster",
+         "after": "mimicA"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|18488425889503.633}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "374304.8349414667"
+        }
+       ]
+      },
+      {
+       "name": "Crabcake",
+       "key": "18",
+       "picture": "Crabcake.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|17}}"
+        },
+        {
+         "label": "Monster",
+         "after": "crabcake"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|22186111067404.355}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "430450.5601826867"
+        }
+       ]
+      },
+      {
+       "name": "Mafioso",
+       "key": "19",
+       "picture": "Mafioso.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Monster",
+         "after": "coconut"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|26623333280885.227}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "495018.14421008964"
+        }
+       ]
+      },
+      {
+       "name": "Sand Castle",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Monster",
+         "after": "sandcastle"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|31947999937062.27}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "569270.865841603"
+        }
+       ]
+      },
+      {
+       "name": "Pincermin",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Monster",
+         "after": "pincermin"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|38337599924474.73}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "654661.4957178435"
+        }
+       ]
+      },
+      {
+       "name": "Mashed Potato",
+       "key": "22",
+       "picture": "Mashed Potato.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Monster",
+         "after": "potato"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|46005119909369.67}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "752860.72007552"
+        }
+       ]
+      },
+      {
+       "name": "Tyson",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|22}}"
+        },
+        {
+         "label": "Monster",
+         "after": "steak"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|55206143891243.6}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "865789.8280868479"
+        }
+       ]
+      },
+      {
+       "name": "Moonmoon",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|23}}"
+        },
+        {
+         "label": "Monster",
+         "after": "moonman"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|66247372669492.305}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "995658.302299875"
+        }
+       ]
+      },
+      {
+       "name": "Sand Giant",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|24}}"
+        },
+        {
+         "label": "Monster",
+         "after": "sandgiant"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|79496847203390.77}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1145007.0476448562"
+        }
+       ]
+      },
+      {
+       "name": "Snelbie",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Monster",
+         "after": "snailZ"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|95396216644068.92}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1316758.1047915847"
+        }
+       ]
+      },
+      {
+       "name": "Sheepie",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Monster",
+         "after": "sheep"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|114475459972882.7}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1514271.8205103222"
+        }
+       ]
+      },
+      {
+       "name": "Frost Flake",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|27}}"
+        },
+        {
+         "label": "Monster",
+         "after": "flake"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|137370551967459.25}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1741412.5935868702"
+        }
+       ]
+      },
+      {
+       "name": "Sir Stache",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|28}}"
+        },
+        {
+         "label": "Monster",
+         "after": "stache"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|164844662360951.06}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "2002624.4826249008"
+        }
+       ]
+      },
+      {
+       "name": "Bloque",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Monster",
+         "after": "bloque"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|197813594833141.28}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "2303018.1550186356"
+        }
+       ]
+      },
+      {
+       "name": "Mamooth",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Monster",
+         "after": "mamoth"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|237376313799769.56}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "2648470.8782714307"
+        }
+       ]
+      },
+      {
+       "name": "Snowman",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Monster",
+         "after": "snowball"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|284851576559723.5}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "3045741.5100121447"
+        }
+       ]
+      },
+      {
+       "name": "Penguin",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|32}}"
+        },
+        {
+         "label": "Monster",
+         "after": "penguin"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|341821891871668.1}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "3502602.736513966"
+        }
+       ]
+      },
+      {
+       "name": "Thermister",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|33}}"
+        },
+        {
+         "label": "Monster",
+         "after": "thermostat"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|410186270246001.7}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "4027993.146991061"
+        }
+       ]
+      },
+      {
+       "name": "Quenchie",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|34}}"
+        },
+        {
+         "label": "Monster",
+         "after": "glass"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|492223524295202}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "4632192.11903972"
+        }
+       ]
+      },
+      {
+       "name": "Cryosnake",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Monster",
+         "after": "snakeB"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|590668229154242.5}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "5327020.936895677"
+        }
+       ]
+      },
+      {
+       "name": "Bop Box",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Monster",
+         "after": "speaker"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|708801874985090.9}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "6126074.077430029"
+        }
+       ]
+      },
+      {
+       "name": "Neyeptune",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|37}}"
+        },
+        {
+         "label": "Monster",
+         "after": "eye"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|850562249982109}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "7044985.189044532"
+        }
+       ]
+      },
+      {
+       "name": "Dedotated Ram",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|38}}"
+        },
+        {
+         "label": "Monster",
+         "after": "ram"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1020674699978530.9}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "8101732.967401211"
+        }
+       ]
+      },
+      {
+       "name": "Bloodbone",
+       "key": "40",
+       "picture": "Blood Bone.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|39}}"
+        },
+        {
+         "label": "Monster",
+         "after": "skele2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1224809639974237}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "9316992.912511392"
+        }
+       ]
+      },
+      {
+       "name": "Purp Mushroom",
+       "key": "41",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Monster",
+         "after": "mushP"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1469771567969084.2}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "10714541.849388102"
+        }
+       ]
+      },
+      {
+       "name": "TV",
+       "key": "42",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4a2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1763725881562901}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "12321723.126796314"
+        }
+       ]
+      },
+      {
+       "name": "Donut",
+       "key": "43",
+       "picture": "Donut.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4a3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2116471057875481.2}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|51}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "14169981.595815761"
+        }
+       ]
+      },
+      {
+       "name": "Demon Genie",
+       "key": "44",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Monster",
+         "after": "demonP"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2539765269450577.5}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "16295478.835188124"
+        }
+       ]
+      },
+      {
+       "name": "Soda Can",
+       "key": "45",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|44}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4b2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|3047718323340692.5}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|53}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "18739800.660466343"
+        }
+       ]
+      },
+      {
+       "name": "Flying Worm",
+       "key": "46",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|45}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4b1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|3657261988008831}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "21550770.75953629"
+        }
+       ]
+      },
+      {
+       "name": "Gelatinous Cuboid",
+       "key": "47",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|47}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4b3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|4388714385610597}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "24783386.373466734"
+        }
+       ]
+      },
+      {
+       "name": "Choccie",
+       "key": "48",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|48}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|47}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4b4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|5266457262732716}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "28500894.329486743"
+        }
+       ]
+      },
+      {
+       "name": "Biggole Wurm",
+       "key": "49",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|48}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4b5"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|6319748715279259}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "32776028.47890975"
+        }
+       ]
+      },
+      {
+       "name": "Clammie",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|49}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4c1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|7583698458335111}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "37692432.750746205"
+        }
+       ]
+      },
+      {
+       "name": "Octodar",
+       "key": "51",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|51}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4c2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|9100438150002134}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "43346297.66335814"
+        }
+       ]
+      },
+      {
+       "name": "Flombeige",
+       "key": "52",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|51}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4c3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|10920525780002560}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "49848242.312861845"
+        }
+       ]
+      },
+      {
+       "name": "Stilted Seeker",
+       "key": "53",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|53}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|52}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w4c4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|13104630936003070}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "57325478.65979113"
+        }
+       ]
+      },
+      {
+       "name": "Suggma",
+       "key": "54",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|53}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5a1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|15725557123203684}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "65924300.45875979"
+        }
+       ]
+      },
+      {
+       "name": "Maccie",
+       "key": "55",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5a2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|18870668547844420}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "75812945.52757375"
+        }
+       ]
+      },
+      {
+       "name": "Mister Brightside",
+       "key": "56",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5a3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|22644802257413304}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|66}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "87184887.35670981"
+        }
+       ]
+      },
+      {
+       "name": "Cheese Nub",
+       "key": "57",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5a4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|27173762708895964}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|67}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "100262620.46021627"
+        }
+       ]
+      },
+      {
+       "name": "Stiltmole",
+       "key": "58",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5a5"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|32608515250675156}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "115302013.5292487"
+        }
+       ]
+      },
+      {
+       "name": "Molti",
+       "key": "59",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|59}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5b1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|39130218300810184}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "132597315.558636"
+        }
+       ]
+      },
+      {
+       "name": "Purgatory Stalker",
+       "key": "60",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|59}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5b2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|46956261960972216}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "152486912.89243138"
+        }
+       ]
+      },
+      {
+       "name": "Citringe",
+       "key": "61",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5b3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|56347514353166664}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|73}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "175359949.82629606"
+        }
+       ]
+      },
+      {
+       "name": "Lampar",
+       "key": "62",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5b4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|67617017223799990}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|74}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "201663942.3002405"
+        }
+       ]
+      },
+      {
+       "name": "Fire Spirit",
+       "key": "63",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5b5"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|81140420668559980}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "231913533.64527655"
+        }
+       ]
+      },
+      {
+       "name": "Biggole Mole",
+       "key": "64",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5b6"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|97368504802271970}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|76}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "266700563.69206798"
+        }
+       ]
+      },
+      {
+       "name": "Crawler",
+       "key": "65",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5c1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|116842205762726370}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "306705648.24587816"
+        }
+       ]
+      },
+      {
+       "name": "Tremor Wurm",
+       "key": "66",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|66}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w5c2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|140210646915271650}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|78}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "352711495.48275983"
+        }
+       ]
+      },
+      {
+       "name": "Sprout Spirit",
+       "key": "67",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|67}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|66}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6a1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|168252776298325950}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|79}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "405618219.8051738"
+        }
+       ]
+      },
+      {
+       "name": "Ricecake",
+       "key": "68",
+       "picture": "Rice Cake.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|67}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6a2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|201903331557991170}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "466460952.77594984"
+        }
+       ]
+      },
+      {
+       "name": "River Spirit",
+       "key": "69",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6a3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|242283997869589380}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|81}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "536430095.6923423"
+        }
+       ]
+      },
+      {
+       "name": "Baby Troll",
+       "key": "70",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6a4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|290740797443507260}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|82}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "616894610.0461936"
+        }
+       ]
+      },
+      {
+       "name": "Woodlin Spirit",
+       "key": "71",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|71}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6a5"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|348888956932208700}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "709428801.5531226"
+        }
+       ]
+      },
+      {
+       "name": "Bamboo Spirit",
+       "key": "72",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|72}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|71}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6b1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|418666748318650400}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "815843121.786091"
+        }
+       ]
+      },
+      {
+       "name": "Lantern Spirit",
+       "key": "73",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|73}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|72}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6b2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|502400097982380400}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|87}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "938219590.0540045"
+        }
+       ]
+      },
+      {
+       "name": "Mama Troll",
+       "key": "74",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|74}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|73}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6b3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|602880117578856600}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1078952528.562105"
+        }
+       ]
+      },
+      {
+       "name": "Leek Spirit",
+       "key": "75",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|74}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6b4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|723456141094627800}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|89}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1240795407.8464208"
+        }
+       ]
+      },
+      {
+       "name": "Ceramic Spirit",
+       "key": "76",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|76}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6c1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|868147369313553300}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1426914719.0233839"
+        }
+       ]
+      },
+      {
+       "name": "Skydoggie Spirit",
+       "key": "77",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|76}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6c2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1041776843176263800}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|91}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1640951926.8768911"
+        }
+       ]
+      },
+      {
+       "name": "Royal Egg",
+       "key": "78",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|78}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6d1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1250132211811516700}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|92}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "1887094715.9084246"
+        }
+       ]
+      },
+      {
+       "name": "Minichief Spirit",
+       "key": "79",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|79}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|78}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6d2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1500158654173820000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|93}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "2170158923.294688"
+        }
+       ]
+      },
+      {
+       "name": "Samurai Guardian",
+       "key": "80",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|79}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w6d3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|1800190385008583700}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|94}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "2495682761.7888913"
+        }
+       ]
+      },
+      {
+       "name": "Equinox Broadbass",
+       "key": "81",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|81}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2160228462010300700}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|97}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "2870035176.0572248"
+        }
+       ]
+      },
+      {
+       "name": "Doodlefish",
+       "key": "82",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|82}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|81}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|2592274154412360000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|98}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "3300540452.465808"
+        }
+       ]
+      },
+      {
+       "name": "Eamsy Earl",
+       "key": "83",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|82}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|3110728985294832000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "3795621520.335679"
+        }
+       ]
+      },
+      {
+       "name": "Shellslug",
+       "key": "84",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|83}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|3732874782353798700}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "4364964748.38603"
+        }
+       ]
+      },
+      {
+       "name": "Balloonfish",
+       "key": "85",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a5"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|4479449738824558600}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|101}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "5019709460.643934"
+        }
+       ]
+      },
+      {
+       "name": "Noble Clam",
+       "key": "86",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a6"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|5375339686589470000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|102}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "5772665879.740524"
+        }
+       ]
+      },
+      {
+       "name": "Litterfish",
+       "key": "87",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|87}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a7"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|6450407623907364000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|103}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "6638565761.701603"
+        }
+       ]
+      },
+      {
+       "name": "Pufferblob",
+       "key": "88",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|87}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a8"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|7740489148688836000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|104}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "7634350625.956842"
+        }
+       ]
+      },
+      {
+       "name": "Demonblub",
+       "key": "89",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|89}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a9"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|9288586978426604000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|105}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "8779503219.850368"
+        }
+       ]
+      },
+      {
+       "name": "Spearfish",
+       "key": "90",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|89}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a10"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|11146304374111922000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|106}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "10096428702.827923"
+        }
+       ]
+      },
+      {
+       "name": "Coralcave Crab",
+       "key": "91",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|91}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a11"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|13375565248934308000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|109}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "11610893008.25211"
+        }
+       ]
+      },
+      {
+       "name": "Coralcave Guardian",
+       "key": "92",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|92}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|91}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7a12"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|16050678298721167000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|110}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "13352526959.489925"
+        }
+       ]
+      },
+      {
+       "name": "Trench Fish",
+       "key": "93",
+       "picture": "Trench Fish.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|93}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|92}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b1"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|19260813958465400000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|111}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "15355406003.413412"
+        }
+       ]
+      },
+      {
+       "name": "Boomy Mine",
+       "key": "94",
+       "picture": "Boomy Mine.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|94}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|93}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b2"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|23112976750158480000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|112}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "17658716903.925423"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Underling",
+       "key": "95",
+       "picture": "Pirate Underling.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|95}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|94}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b3"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|27735572100190180000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|113}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "20307524439.514236"
+        }
+       ]
+      },
+      {
+       "name": "Pirate Deckhand",
+       "key": "96",
+       "picture": "Pirate Deckhand.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|96}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|95}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b11"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|33282686520228213000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|114}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "23353653105.44137"
+        }
+       ]
+      },
+      {
+       "name": "Dreadnaught Captain",
+       "key": "97",
+       "picture": "Dreadnaught Captain.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|97}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|96}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b12"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|39939223824273850000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|115}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "26856701071.257572"
+        }
+       ]
+      },
+      {
+       "name": "Eggroll",
+       "key": "98",
+       "picture": "Eggroll.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|98}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|97}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b4"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|47927068589128620000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|116}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "30885206231.946205"
+        }
+       ]
+      },
+      {
+       "name": "Jellofish",
+       "key": "99",
+       "picture": "Jellofish.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|98}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b5"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|57512482306954340000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|117}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "35517987166.73814"
+        }
+       ]
+      },
+      {
+       "name": "Kelpfish",
+       "key": "100",
+       "picture": "Kelpfish.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b6"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|69014978768345210000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|118}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "40845685241.748856"
+        }
+       ]
+      },
+      {
+       "name": "Mantaray",
+       "key": "101",
+       "picture": "Mantaray.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|101}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b7"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|82817974522014250000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|121}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "46972538028.01117"
+        }
+       ]
+      },
+      {
+       "name": "Glowfish",
+       "key": "102",
+       "picture": "Glowfish.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|102}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|101}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b8"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|99381569426417090000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|122}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "54018418732.212845"
+        }
+       ]
+      },
+      {
+       "name": "Ancientfish",
+       "key": "103",
+       "picture": "Ancientfish.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|103}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|102}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b9"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|119257883311700510000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|123}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "62121181542.04477"
+        }
+       ]
+      },
+      {
+       "name": "Magni Pufferfin",
+       "key": "104",
+       "picture": "Magni Pufferfin.png",
+       "fields": [
+        {
+         "label": "Number",
+         "after": "{{Numdisplay|104}}"
+        },
+        {
+         "label": "Claimed",
+         "after": "{{Numdisplay|103}}"
+        },
+        {
+         "label": "Monster",
+         "after": "w7b10"
+        },
+        {
+         "label": "Kills",
+         "after": "{{Numdisplay|143109459974040600000}}"
+        },
+        {
+         "label": "Crystal skulls",
+         "after": "{{Numdisplay|124}}"
+        },
+        {
+         "label": "Drop odds",
+         "after": "71439358773.35149"
+        }
+       ]
+      }
+     ],
+     "table": "Celestial Skull Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "CelestialSkullTaskRepo",
+     "arrived": true
+    },
     {
      "name": "Bonus",
      "changed": [
@@ -109,7 +3265,7 @@
      "name": "Level",
      "new": [
       {
-       "name": "66",
+       "name": "Level 66",
        "key": "66",
        "fields": [
         {
@@ -122,12 +3278,12 @@
         },
         {
          "label": "Task",
-         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED { SO FAR..."
         }
        ]
       },
       {
-       "name": "67",
+       "name": "Level 67",
        "key": "67",
        "fields": [
         {
@@ -140,12 +3296,12 @@
         },
         {
          "label": "Task",
-         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR..."
         }
        ]
       },
       {
-       "name": "68",
+       "name": "Level 68",
        "key": "68",
        "fields": [
         {
@@ -158,12 +3314,12 @@
         },
         {
          "label": "Task",
-         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR..."
         }
        ]
       },
       {
-       "name": "69",
+       "name": "Level 69",
        "key": "69",
        "fields": [
         {
@@ -176,12 +3332,12 @@
         },
         {
          "label": "Task",
-         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR..."
         }
        ]
       },
       {
-       "name": "70",
+       "name": "Level 70",
        "key": "70",
        "fields": [
         {
@@ -194,12 +3350,12 @@
         },
         {
          "label": "Task",
-         "after": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE x SO FAR..."
+         "after": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR..."
         }
        ]
       },
       {
-       "name": "71",
+       "name": "Level 71",
        "key": "71",
        "fields": [
         {
@@ -219,7 +3375,7 @@
      ],
      "removed": [
       {
-       "name": "old 66",
+       "name": "Level 66",
        "key": "old 66",
        "fields": [
         {
@@ -248,51 +3404,47 @@
      "name": "Task",
      "changed": [
       {
-       "name": "0",
+       "name": "DEFEAT 500 MONSTERS WITHIN 5 MIN. YOU'VE DEFEATED { SO FAR...",
        "key": "0",
        "fields": [
         {
          "label": "Levels 7",
-         "after": "{{Numdisplay|65}}",
-         "first": true
+         "after": "{{Numdisplay|65}}"
         }
        ]
       },
       {
-       "name": "3",
+       "name": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE { SO FAR...",
        "key": "3",
        "fields": [
         {
          "label": "Levels 8",
-         "after": "{{Numdisplay|67}}",
-         "first": true
+         "after": "{{Numdisplay|67}}"
         }
        ]
       },
       {
-       "name": "4",
+       "name": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE { SO FAR...",
        "key": "4",
        "fields": [
         {
          "label": "Levels 6",
-         "after": "{{Numdisplay|66}}",
-         "first": true
+         "after": "{{Numdisplay|66}}"
         }
        ]
       },
       {
-       "name": "6",
+       "name": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS { SO FAR...",
        "key": "6",
        "fields": [
         {
          "label": "Levels 5",
-         "after": "{{Numdisplay|68}}",
-         "first": true
+         "after": "{{Numdisplay|68}}"
         }
        ]
       },
       {
-       "name": "9",
+       "name": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
        "key": "9",
        "fields": [
         {
@@ -323,13 +3475,12 @@
        ]
       },
       {
-       "name": "14",
+       "name": "DEFEAT ANY MONSTER HERE ON 11 CHARS. YOU'VE DONE { SO FAR...",
        "key": "14",
        "fields": [
         {
          "label": "Levels 3",
-         "after": "{{Numdisplay|69}}",
-         "first": true
+         "after": "{{Numdisplay|69}}"
         }
        ]
       }
@@ -342,7 +3493,7 @@
      "repository": "RiftTaskRepo"
     }
    ],
-   "size": 20190
+   "size": 219305
   },
   {
    "build": "1.23",
@@ -1555,6 +4706,2965 @@
     }
    ],
    "size": 69295
+  },
+  {
+   "build": "0.2.41",
+   "old": "0.2.40a",
+   "tables": [
+    {
+     "name": "Level",
+     "changed": [
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR...",
+         "after": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR...",
+         "after": "GET 1000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "42",
+       "key": "42",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR...",
+         "after": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo"
+    },
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|16}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|30}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|41}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "2",
+           "after": "{{Numdisplay|16}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|41}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Levels 2",
+         "after": "{{Numdisplay|30}}",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo"
+    }
+   ],
+   "size": 7290
+  },
+  {
+   "build": "0.2.07",
+   "old": "0.2.06",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Rift Guy",
+       "key": "Rift Guy",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|122}}",
+         "after": "{{Numdisplay|440}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|556}}",
+         "after": "{{Numdisplay|574}}"
+        },
+        {
+         "label": "Opens at",
+         "before": "{{Numdisplay|51}}",
+         "after": "{{Numdisplay|61}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Killroy Prime",
+       "key": "Killroy Prime",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|122}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|556}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|51}}"
+        },
+        {
+         "label": "Description",
+         "after": "The most kills you have on each monster type in Killroy's Slaughterhouse is added up, resulting in your TOTAL KILLS score. The higher this is, the higher your Damage Multiplier bonus below is, which applies to all characters all the time!"
+        }
+       ]
+      },
+      {
+       "name": "Sneak Mastery",
+       "key": "Sneak Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|244}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|564}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Description",
+         "after": "Once you reach the top floor of the Ninja Castle, you can restart from the bottom on a higher difficulty for increased Jade and Sneaking EXP gain, as well as a new Mastery Bonus tier!<br>You can change which Mastery Difficulty you're on whenever you want with no penalty, don't worry."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus"
+    },
+    {
+     "name": "Level",
+     "changed": [
+      {
+       "name": "50",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "51",
+       "key": "51",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|70747323937273.86}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "52",
+       "key": "52",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|98338780272810.66}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "53",
+       "key": "53",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ratB"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|136690904579206.83}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "54",
+       "key": "54",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|190000357365097.5}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "55",
+       "key": "55",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|264100496737485.56}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "56",
+       "key": "56",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4a3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|367099690465104.94}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "57",
+       "key": "57",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|510268569746496}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "58",
+       "key": "58",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w6a2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|709273311947629.5}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "59",
+       "key": "59",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|985889903607205}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "60",
+       "key": "60",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|1370386966014015}}"
+        },
+        {
+         "label": "Task",
+         "after": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo"
+    },
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "6",
+           "before": "{{Numdisplay|50}}"
+          },
+          {
+           "label": "7",
+           "before": "{{Numdisplay|51}}"
+          },
+          {
+           "label": "8",
+           "before": "{{Numdisplay|52}}"
+          },
+          {
+           "label": "9",
+           "before": "{{Numdisplay|53}}"
+          },
+          {
+           "label": "10",
+           "before": "{{Numdisplay|54}}"
+          },
+          {
+           "label": "11",
+           "before": "{{Numdisplay|55}}"
+          },
+          {
+           "label": "12",
+           "before": "{{Numdisplay|56}}"
+          },
+          {
+           "label": "13",
+           "before": "{{Numdisplay|57}}"
+          },
+          {
+           "label": "14",
+           "before": "{{Numdisplay|58}}"
+          },
+          {
+           "label": "15",
+           "before": "{{Numdisplay|59}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Levels 1",
+         "before": "{{Numdisplay|49}}",
+         "after": "{{Numdisplay|59}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "8",
+           "after": "{{Numdisplay|49}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|50}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|51}}"
+          },
+          {
+           "label": "11",
+           "after": "{{Numdisplay|52}}"
+          },
+          {
+           "label": "12",
+           "after": "{{Numdisplay|53}}"
+          },
+          {
+           "label": "13",
+           "after": "{{Numdisplay|54}}"
+          },
+          {
+           "label": "14",
+           "after": "{{Numdisplay|55}}"
+          },
+          {
+           "label": "15",
+           "after": "{{Numdisplay|56}}"
+          },
+          {
+           "label": "16",
+           "after": "{{Numdisplay|57}}"
+          },
+          {
+           "label": "17",
+           "after": "{{Numdisplay|58}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo"
+    }
+   ],
+   "size": 27215
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Trap Box Vacuum",
+       "key": "Trap Box Vacuum",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "The trapper drone in World 3 will automatically collect traps every 24 hours, and will deposit the critters into your Storage Chest if there is space.<br>The EXP from the Traps goes to the one who placed the traps.",
+         "after": "The trapper drone in World 3 will automatically collect traps every 24 hours, and will deposit the critters into your Storage Chest if there is space.<br>The EXP from the Traps goes to the owner of the traps."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus"
+    }
+   ],
+   "size": 3270
+  },
+  {
+   "build": "0.1.81",
+   "old": "0.1.80a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "changed": [
+      {
+       "name": "Rift Guy",
+       "key": "Rift Guy",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|68}}",
+         "after": "{{Numdisplay|122}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|259}}",
+         "after": "{{Numdisplay|556}}"
+        },
+        {
+         "label": "Opens at",
+         "before": "{{Numdisplay|41}}",
+         "after": "{{Numdisplay|51}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Construct Mastery",
+       "key": "Construct Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|41}}"
+        }
+       ]
+      },
+      {
+       "name": "Ruby Cards",
+       "key": "Ruby Cards",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|472}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|46}}"
+        },
+        {
+         "label": "Description",
+         "after": "You can now level up your cards to Lv 6. Yea, you'd think it would be Lv 5 but remember, 0 stars is actually Lv 1. So yea, Ruby Cards are 5 star cards, which means they are technically lv 6!"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Huh Wow",
+       "key": "Huh Wow",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|-200}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|-200}}"
+        },
+        {
+         "label": "Opens at",
+         "before": "{{Numdisplay|46}}"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus"
+    },
+    {
+     "name": "Level",
+     "changed": [
+      {
+       "name": "40",
+       "key": "40",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE...",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "41",
+       "key": "41",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ghost"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|1329326934272.277}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "42",
+       "key": "42",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "potatoB"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|2295794742748.022}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "43",
+       "key": "43",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "penguin"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|4005005012977.93}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "44",
+       "key": "44",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5c2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|7056777352219.238}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "45",
+       "key": "45",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift5"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|9808920519584.74}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "46",
+       "key": "46",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|13634399522222.791}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "47",
+       "key": "47",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a5"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|18951815335889.684}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "48",
+       "key": "48",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|26343023316886.656}}"
+        },
+        {
+         "label": "Task",
+         "after": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "49",
+       "key": "49",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|36616802410472.46}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "50",
+       "key": "50",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|50897355350556.73}}"
+        },
+        {
+         "label": "Task",
+         "after": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo"
+    },
+    {
+     "name": "Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Ghost}}",
+       "key": "ghost",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ghost"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Crescent Spud}}",
+       "key": "potatoB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "potatoB"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Penguin}}",
+       "key": "penguin",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "penguin"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Tremor Wurm}}",
+       "key": "w5c2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5c2"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Lampar}}",
+       "key": "w5b4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|170}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Stiltmole}}",
+       "key": "w5a5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a5"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|165}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Choccie}}",
+       "key": "w4b4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Stilted Seeker}}",
+       "key": "w4c4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|240}}"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Monster",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftMonsterRepo"
+    },
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "6",
+           "before": "{{Numdisplay|45}}"
+          },
+          {
+           "label": "7",
+           "before": "{{Numdisplay|46}}"
+          },
+          {
+           "label": "8",
+           "before": "{{Numdisplay|47}}"
+          },
+          {
+           "label": "9",
+           "before": "{{Numdisplay|48}}"
+          },
+          {
+           "label": "10",
+           "before": "{{Numdisplay|49}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Levels 5",
+         "after": "{{Numdisplay|47}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Levels 6",
+         "after": "{{Numdisplay|46}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Levels 5",
+         "after": "{{Numdisplay|40}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Levels 3",
+         "after": "{{Numdisplay|41}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Levels 4",
+         "after": "{{Numdisplay|42}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Levels 3",
+         "after": "{{Numdisplay|43}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "1",
+           "before": "{{Numdisplay|39}}",
+           "after": "{{Numdisplay|49}}"
+          },
+          {
+           "label": "2",
+           "before": "{{Numdisplay|40}}"
+          },
+          {
+           "label": "3",
+           "before": "{{Numdisplay|41}}"
+          },
+          {
+           "label": "4",
+           "before": "{{Numdisplay|42}}"
+          },
+          {
+           "label": "5",
+           "before": "{{Numdisplay|43}}"
+          },
+          {
+           "label": "6",
+           "before": "{{Numdisplay|44}}"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Levels 3",
+         "after": "{{Numdisplay|45}}",
+         "first": true
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Levels",
+         "inside": [
+          {
+           "label": "5",
+           "after": "{{Numdisplay|39}}"
+          },
+          {
+           "label": "6",
+           "after": "{{Numdisplay|44}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|48}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo"
+    }
+   ],
+   "size": 35240
+  },
+  {
+   "build": "0.1.80a",
+   "old": "0.1.80",
+   "tables": [
+    {
+     "name": "Level",
+     "changed": [
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR...",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR...",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR...",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR...",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "38",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Task",
+         "before": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR...",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo"
+    },
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR...",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 4 CHARS. YOU'VE DONE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "before": "{{Numdisplay|5}}",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo"
+    }
+   ],
+   "size": 8925
+  },
+  {
+   "build": "0.1.80",
+   "old": "0.1.79a",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "Trap Box Vacuum",
+       "key": "Trap Box Vacuum",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|336}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|421}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Description",
+         "after": "The trapper drone in World 3 will automatically collect traps every 24 hours, and will deposit the critters into your Storage Chest if there is space.<br>The EXP from the Traps goes to the one who placed the traps."
+        }
+       ]
+      },
+      {
+       "name": "Infinite Stars",
+       "key": "Infinite Stars",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|505}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|421}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Description",
+         "after": "Permanently transforms Star Signs into Infinite Star Signs, which always give their bonus AND don't give the negatives. Infinite Star Signs are indicated by a little infinity icon, and are transformed in a specific order, so you don't get to choose. Get more from Shiny Pets in Breeding..."
+        }
+       ]
+      },
+      {
+       "name": "Skill Mastery",
+       "key": "Skill Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|314}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|16}}"
+        }
+       ]
+      },
+      {
+       "name": "Eclipse Skulls",
+       "key": "Eclipse Skulls",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|476}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|21}}"
+        },
+        {
+         "label": "Description",
+         "after": "You can now get Eclipse Skulls in Deathnote, unlocked at 1,000,000,000 kills. Eclipse Skulls are worth 20 points, and you also get +5% Multiplicative Damage."
+        }
+       ]
+      },
+      {
+       "name": "Stamp Mastery",
+       "key": "Stamp Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|214}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|421}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Description",
+         "after": "Every 100 total levels of all your stamps, you get a 1% chance to get a 'Gilded Stamp' 95% Reduction in Stamp Upgrade costs. This chance happens every day you log in, and they stack for whenever you want to use them!"
+        }
+       ]
+      },
+      {
+       "name": "Eldritch Artifact",
+       "key": "Eldritch Artifact",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|192}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Description",
+         "after": "You can now get Eldritch Artifacts from sailing, but only if you've found the Ancient form first."
+        }
+       ]
+      },
+      {
+       "name": "Vial Mastery",
+       "key": "Vial Mastery",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|107}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|421}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Description",
+         "after": "Each Gold Crown Vial you have, which is the 13th and final vial you upgrade to for 1 Billion Resource, now gives you a 1.02x boost to ALL Vial Bonuses!"
+        }
+       ]
+      },
+      {
+       "name": "Rift Guy",
+       "key": "Rift Guy",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|259}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|41}}"
+        },
+        {
+         "label": "Description",
+         "after": "Hey, it's me, the Rift Guy. I know I know, I'm kind of a big deal... anyway, so like, there isn't anything else to unlock in the Rift at the moment. But it won't be this way forever, so don't forget about me. Not like you would, I mean who could forget this handsome face."
+        }
+       ]
+      },
+      {
+       "name": "Huh Wow",
+       "key": "Huh Wow",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|-200}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|-200}}"
+        },
+        {
+         "label": "Opens at",
+         "after": "{{Numdisplay|46}}"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Bonus",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftBonus",
+     "arrived": true
+    },
+    {
+     "name": "Level",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "slimeG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|5560000.000000001}}"
+        },
+        {
+         "label": "Task",
+         "after": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "crabcakeB"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|6204980.000000001}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "potato"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|6949644.480000002}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|7811550.028880003}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "bloque"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|8811708.416000003}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET 1000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "glass"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|9975327.10816876}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snakeG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|11332720.633476583}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|12920434.788825355}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|14782636.611686725}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 200000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "mamoth"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|16972836.94961113}}"
+        },
+        {
+         "label": "Task",
+         "after": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|19939469.727906752}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sandcastle"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|23587241.25100469}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogBIG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|28095020.619197227}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|33694161.346321}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "jarSand"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|40685308.14581172}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "flake"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|49461006.01255254}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|60536249.92978099}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "eye"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|74589948.84634334}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|92521456.80442667}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|115527995.81824854}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sheepB"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|166953304.26178175}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "moonman"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|245630027.90127695}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "carrotO"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|367820398.5938999}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "25",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|560467147.1911659}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "26",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|868799007.5383245}}"
+        },
+        {
+         "label": "Task",
+         "after": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "27",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "beanG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|1369748125.4859018}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "28",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snowball"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|2195908963.365249}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "29",
+       "key": "29",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sandgiant"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|3578842530.350407}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "30",
+       "key": "30",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|5928301434.779775}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "31",
+       "key": "31",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "mushG"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|9978941306.084757}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "32",
+       "key": "32",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snakeB"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|15510590955.429903}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "33",
+       "key": "33",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ram"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|24373963479.664547}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 200000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "34",
+       "key": "34",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|38720116161.09003}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "35",
+       "key": "35",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|62175491020.21317}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "36",
+       "key": "36",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "coconut"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|100909927505.55731}}"
+        },
+        {
+         "label": "Task",
+         "after": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "37",
+       "key": "37",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|165516502080.22507}}"
+        },
+        {
+         "label": "Task",
+         "after": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "38",
+       "key": "38",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b1"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|274348556098.81378}}"
+        },
+        {
+         "label": "Task",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "39",
+       "key": "39",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b5"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|459494015390.0627}}"
+        },
+        {
+         "label": "Task",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        }
+       ]
+      },
+      {
+       "name": "40",
+       "key": "40",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift3"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|777562388539.8655}}"
+        },
+        {
+         "label": "Task",
+         "after": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        }
+       ]
+      }
+     ],
+     "table": "Rift Level",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftLevelRepo",
+     "arrived": true
+    },
+    {
+     "name": "Monster",
+     "new": [
+      {
+       "name": "{{MonsterDisplay|Slime}}",
+       "key": "slimeG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "slimeG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Frog}}",
+       "key": "frogG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mr Blueberry}}",
+       "key": "crabcakeB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "crabcakeB"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mashed Potato}}",
+       "key": "potato",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "potato"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|170}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Spooker}}",
+       "key": "rift1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift1"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bloque}}",
+       "key": "bloque",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "bloque"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Quenchie}}",
+       "key": "glass",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "glass"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Baby Boa}}",
+       "key": "snakeG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snakeG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|270}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Soda Can}}",
+       "key": "w4b2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Slug}}",
+       "key": "rift2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift2"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mamooth}}",
+       "key": "mamoth",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "mamoth"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Suggma}}",
+       "key": "w5a1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|215}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sand Castle}}",
+       "key": "sandcastle",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sandcastle"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Gigafrog}}",
+       "key": "frogBIG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "frogBIG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|163}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sandy Pot}}",
+       "key": "jarSand",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "jarSand"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|80}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Frost Flake}}",
+       "key": "flake",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "flake"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|300}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Octodar}}",
+       "key": "w4c2",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c2"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|220}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Neyeptune}}",
+       "key": "eye",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "eye"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Jocund}}",
+       "key": "rift3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift3"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Molti}}",
+       "key": "w5b1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|280}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Floofie}}",
+       "key": "sheepB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sheepB"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Moonmoon}}",
+       "key": "moonman",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "moonman"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Carrotman}}",
+       "key": "carrotO",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "carrotO"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|270}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Clammie}}",
+       "key": "w4c1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4c1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|70}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Bored Bean}}",
+       "key": "beanG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "beanG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|255}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Snowman}}",
+       "key": "snowball",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snowball"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|155}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Sand Giant}}",
+       "key": "sandgiant",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "sandgiant"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|295}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Hivemind}}",
+       "key": "rift4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift4"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Green Mushroom}}",
+       "key": "mushG",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "mushG"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|285}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Cryosnake}}",
+       "key": "snakeB",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "snakeB"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|210}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Dedotated Ram}}",
+       "key": "ram",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "ram"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|215}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Gelatinous Cuboid}}",
+       "key": "w4b3",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b3"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|138}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Mafioso}}",
+       "key": "coconut",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "coconut"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|140}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Cheese Nub}}",
+       "key": "w5a4",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5a4"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|130}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Flying Worm}}",
+       "key": "w4b1",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w4b1"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Fire Spirit}}",
+       "key": "w5b5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "w5b5"
+        },
+        {
+         "label": "Hue",
+         "after": "{{Numdisplay|136}}"
+        }
+       ]
+      },
+      {
+       "name": "{{MonsterDisplay|Rift Stalker}}",
+       "key": "rift5",
+       "fields": [
+        {
+         "label": "Monster",
+         "after": "rift5"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Monster",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftMonsterRepo",
+     "arrived": true
+    },
+    {
+     "name": "Task",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "DEFEAT 500 MONSTERS WITHIN 5 MIN.<br>YOU'VE DEFEATED x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 0 · 2) 3 · 3) 12 · 4) 23 · 5) 31 · 6) 45 · 7) 46 · 8) 47 · 9) 48 · 10) 49 · 11) 50 · 12) 51 · 13) 52 · 14) 53 · 15) 54 · 16) 55 · 17) 56 · 18) 57 · 19) 58 · 20) 59 · 21) 60 · 22) 61 · 23) 62 · 24) 63 · 25) 64 · 26) 65 · 27) 66 · 28) 67 · 29) 68 · 30) 69 · 31) 70 · 32) 71 · 33) 72 · 34) 73 · 35) 74 · 36) 75 · 37) 76 · 38) 77 · 39) 78 · 40) 79 · 41) 80 · 42) 81 · 43) 82 · 44) 83 · 45) 84 · 46) 85 · 47) 86 · 48) 87 · 49) 88 · 50) 89 · 51) 90 · 52) 91 · 53) 92 · 54) 93 · 55) 94 · 56) 95 · 57) 96 · 58) 97 · 59) 98 · 60) 99"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "KILL 200000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 9 · 2) 32"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "COLLECT 3 RIFT TEAR DROPS FROM MOBS WITHIN 60 MINUTES. YOU HAVE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 1 · 2) 10 · 3) 25 · 4) 36"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "DEFEAT THE MEGA MONSTER, WHO CAN SELF HEAL, ON 5 CHARS. YOU'VE DONE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 4 · 2) 6 · 3) 18 · 4) 27 · 5) 37"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "DEFEAT ALL MOBS BEFORE THEY RESPAWN ON 3 CHARACTERS. YOU'VE DONE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 2 · 2) 13 · 3) 20 · 4) 33"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "KILL A LAVA SKULL MONSTER ON 2 CHARS. SKULLS SPREAD HALF THE TIME. YOU HAVE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 16 · 2) 30"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "GET AN ORB SCORE OF 180 ON YOUR DIVINE KNIGHT. YOUR BEST IS x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|180}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 7 · 2) 17 · 3) 28"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "GET A PIRATE FLAG SCORE OF 75 ON YOUR SIEGE BREAKER. YOUR BEST IS x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 15 · 2) 21 · 3) 35"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "GET A WORMHOLE SCORE OF 60 ON YOUR ELEMENTAL SORCERER. YOUR BEST IS x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 8 · 2) 26"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "YOU CANNOT PROGRESS FURTHER. BUT THERE WILL BE MORE..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 39 · 2) 40 · 3) 41 · 4) 42 · 5) 43 · 6) 44"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "KILL 1000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 14 · 2) 19"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "KILL 5000000 MONSTERS WHILE AFK. YOU'VE KILLED x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 24 · 2) 29 · 3) 34 · 4) 38"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "GET 5000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 11 · 2) 22"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "GET 1000 SKULL POINTS. BETTER SKULLS ARE WORTH MORE. YOU HAVE x SO FAR..."
+        },
+        {
+         "label": "Requirement",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Levels",
+         "after": "1) 5"
+        }
+       ]
+      }
+     ],
+     "table": "Rift Task",
+     "place": [
+      "World 4",
+      "Rift"
+     ],
+     "repository": "RiftTaskRepo",
+     "arrived": true
+    }
+   ],
+   "size": 119665,
+   "arrived": true
   }
  ]
 }

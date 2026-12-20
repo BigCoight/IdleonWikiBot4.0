@@ -1,7 +1,547 @@
 [
   {
+    "title": "Module:Quest/data.json",
+    "file": "Quest-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:NPC/data.json",
+    "file": "NPC-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:NPCDialogue/data.json",
+    "file": "NPCDialogue-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:ItemRecipe/data.json",
+    "file": "ItemRecipe-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Alchemy/data.json",
+    "file": "Alchemy-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Anvil/data.json",
+    "file": "Anvil-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Arcade/data.json",
+    "file": "Arcade-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Area/data.json",
+    "file": "Area-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:AtomCollider/data.json",
+    "file": "AtomCollider-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Beanstalk/data.json",
+    "file": "Beanstalk-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:BigFish/data.json",
+    "file": "BigFish-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:BirthdayCard/data.json",
+    "file": "BirthdayCard-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:BonusBallot/data.json",
+    "file": "BonusBallot-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Bonuses/data.json",
+    "file": "Bonuses-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Bosses/data.json",
+    "file": "Bosses-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Breeding/data.json",
+    "file": "Breeding-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Bubba/data.json",
+    "file": "Bubba-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Button/data.json",
+    "file": "Button-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:CapeVine/data.json",
+    "file": "CapeVine-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:CardPack/data.json",
+    "file": "CardPack-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Cards/data.json",
+    "file": "Cards-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Caverns/data.json",
+    "file": "Caverns-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Clamworks/data.json",
+    "file": "Clamworks-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Classes/data.json",
+    "file": "Classes-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Colosseum/data.json",
+    "file": "Colosseum-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Companion/data.json",
+    "file": "Companion-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Construction/data.json",
+    "file": "Construction-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Cooking/data.json",
+    "file": "Cooking-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:CoralReef/data.json",
+    "file": "CoralReef-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:DailyGifts/data.json",
+    "file": "DailyGifts-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Divinity/data.json",
+    "file": "Divinity-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Dungeon/data.json",
+    "file": "Dungeon-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:DungeonItems/data.json",
+    "file": "DungeonItems-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Dungeons/data.json",
+    "file": "Dungeons-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Enemy/data.json",
+    "file": "Enemy-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Equinox/data.json",
+    "file": "Equinox-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:EventPets/data.json",
+    "file": "EventPets-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:EventShop/data.json",
+    "file": "EventShop-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Farming/data.json",
+    "file": "Farming-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Forging/data.json",
+    "file": "Forging-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:FriendBonuses/data.json",
+    "file": "FriendBonuses-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Gallery/data.json",
+    "file": "Gallery-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Gaming/data.json",
+    "file": "Gaming-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Gemshop/data.json",
+    "file": "Gemshop-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Glyphs/data.json",
+    "file": "Glyphs-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Grimoire/data.json",
+    "file": "Grimoire-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Guilds/data.json",
+    "file": "Guilds-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:HatRack/data.json",
+    "file": "HatRack-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Islands/data.json",
+    "file": "Islands-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Item/data.json",
+    "file": "Item-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:ItemExtras/data.json",
+    "file": "ItemExtras-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:ItemSource/data.json",
+    "file": "ItemSource-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:ItemUses/data.json",
+    "file": "ItemUses-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:JellyOperator/data.json",
+    "file": "JellyOperator-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:JellySlots/data.json",
+    "file": "JellySlots-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Killroy/data.json",
+    "file": "Killroy-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Lab Rotation/data.json",
+    "file": "Lab Rotation-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Laboratory/data.json",
+    "file": "Laboratory-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Leaderboards/data.json",
+    "file": "Leaderboards-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:LegendTalents/data.json",
+    "file": "LegendTalents-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:LimitedSpecials/data.json",
+    "file": "LimitedSpecials-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:MasterclassDrops/data.json",
+    "file": "MasterclassDrops-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Mechanics/data.json",
+    "file": "Mechanics-data.json",
+    "contentModel": "json"
+  },
+  {
     "title": "Module:Menagerie/data.json",
     "file": "Menagerie-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Minehead/data.json",
+    "file": "Minehead-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Minigames/data.json",
+    "file": "Minigames-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:MultiMeritocracy/data.json",
+    "file": "MultiMeritocracy-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Obols/data.json",
+    "file": "Obols-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:OreMunch/data.json",
+    "file": "OreMunch-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Orion/data.json",
+    "file": "Orion-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:PackMule/data.json",
+    "file": "PackMule-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:PetMart/data.json",
+    "file": "PetMart-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Poppy/data.json",
+    "file": "Poppy-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:PortalRequirements/data.json",
+    "file": "PortalRequirements-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:PostOffice/data.json",
+    "file": "PostOffice-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:RandomEvents/data.json",
+    "file": "RandomEvents-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Research/data.json",
+    "file": "Research-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:ResourceFund/data.json",
+    "file": "ResourceFund-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:RoyalArmory/data.json",
+    "file": "RoyalArmory-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:RoyalGuardian/data.json",
+    "file": "RoyalGuardian-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SailingShips/data.json",
+    "file": "SailingShips-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SaltLick/data.json",
+    "file": "SaltLick-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SetBonuses/data.json",
+    "file": "SetBonuses-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SkeletonKey/data.json",
+    "file": "SkeletonKey-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SkillMastery/data.json",
+    "file": "SkillMastery-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Skilling/data.json",
+    "file": "Skilling-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Sneaking/data.json",
+    "file": "Sneaking-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Spelunking/data.json",
+    "file": "Spelunking-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Stamps/data.json",
+    "file": "Stamps-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:StarSigns/data.json",
+    "file": "StarSigns-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Summoning/data.json",
+    "file": "Summoning-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SuperTalents/data.json",
+    "file": "SuperTalents-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:SushiStation/data.json",
+    "file": "SushiStation-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Talent/data.json",
+    "file": "Talent-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:TalentBookLibrary/data.json",
+    "file": "TalentBookLibrary-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:TalentTab/data.json",
+    "file": "TalentTab-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Tasks/data.json",
+    "file": "Tasks-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Tesseract/data.json",
+    "file": "Tesseract-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:TheRift/data.json",
+    "file": "TheRift-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Tome/data.json",
+    "file": "Tome-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Tournament/data.json",
+    "file": "Tournament-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Trapping/data.json",
+    "file": "Trapping-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:UpgradeVault/data.json",
+    "file": "UpgradeVault-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Vendors/data.json",
+    "file": "Vendors-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:WeeklyBattles/data.json",
+    "file": "WeeklyBattles-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:WindWalker/data.json",
+    "file": "WindWalker-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Worlds/data.json",
+    "file": "Worlds-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:Worship/data.json",
+    "file": "Worship-data.json",
+    "contentModel": "json"
+  },
+  {
+    "title": "Module:ZenithMarket/data.json",
+    "file": "ZenithMarket-data.json",
     "contentModel": "json"
   }
 ]

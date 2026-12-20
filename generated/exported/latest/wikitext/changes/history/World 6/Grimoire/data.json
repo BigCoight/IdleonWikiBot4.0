@@ -1,0 +1,2144 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 6",
+ "system": "Grimoire",
+ "builds": [
+  {
+   "build": "0.2.41",
+   "old": "0.2.40a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Wraith Damage V",
+       "key": "Wraith Damage V",
+       "picture": "GrimoireUpg46.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}",
+         "after": "{{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|8000000}} · {{Numdisplay|79999920}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Accuracy V",
+       "key": "Wraith Accuracy V",
+       "picture": "GrimoireUpg47.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|7999992}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Defence V",
+       "key": "Wraith Defence V",
+       "picture": "GrimoireUpg49.png",
+       "fields": [
+        {
+         "label": "Value",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      }
+     ],
+     "table": "Grimoire Upgrade",
+     "place": [
+      "World 6",
+      "Grimoire"
+     ],
+     "repository": "GrimoireUpgradeRepo"
+    }
+   ],
+   "size": 8290
+  },
+  {
+   "build": "0.2.26",
+   "old": "0.2.25",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "Wraith Damage",
+       "key": "Wraith Damage",
+       "picture": "GrimoireUpg0.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Damage in Wraith Form"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Accuracy",
+       "key": "Wraith Accuracy",
+       "picture": "GrimoireUpg1.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.04}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Accuracy in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Defence",
+       "key": "Wraith Defence",
+       "picture": "GrimoireUpg2.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Defence in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Health",
+       "key": "Wraith Health",
+       "picture": "GrimoireUpg3.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base HP in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Ribbon Shelf",
+       "key": "Ribbon Shelf",
+       "picture": "GrimoireUpg4.png",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.3}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "Unlocks Ribbons for Meals, found at Le Menu in W4"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Ribbon Winning",
+       "key": "Ribbon Winning",
+       "picture": "GrimoireUpg5.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.6}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Description",
+         "after": "Get +1 Daily Ribbon, +{1 per level}% chance for rare quality"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Damage II",
+       "key": "Wraith Damage II",
+       "picture": "GrimoireUpg6.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level} Base Damage in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith of all Trades",
+       "key": "Wraith of all Trades",
+       "picture": "GrimoireUpg7.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|125}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Accuracy, Defence, and HP in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Destruction",
+       "key": "Wraith Destruction",
+       "picture": "GrimoireUpg8.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|155}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Total Damage in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Land Rank Database Maxim",
+       "key": "Land Rank Database Maxim",
+       "picture": "GrimoireUpg9.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Max LV for 5th column Land Rank upgrades"
+        },
+        {
+         "label": "At level 10",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Crits",
+       "key": "Wraith Crits",
+       "picture": "GrimoireUpg10.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|220}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Crit Chance in Wraith Form"
+        },
+        {
+         "label": "At level 40",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "Pure Opals",
+       "key": "Pure Opals",
+       "picture": "GrimoireUpg11.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.8}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|255}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Opals to give to your Villagers in World 5"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 25",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Accuracy II",
+       "key": "Wraith Accuracy II",
+       "picture": "GrimoireUpg12.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.06}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|290}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level} Base Accuracy in Wraith Form"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Knockout! (#)",
+       "key": "Knockout! (#)",
+       "picture": "GrimoireUpg13.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|450}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.45}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|330}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Wraith DMG per KO! Target:$"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Sacrifice of Harvest",
+       "key": "Sacrifice of Harvest",
+       "picture": "GrimoireUpg14.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.04}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|380}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.05 per level}x higher Crop Evo chance"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|6}} · {{Numdisplay|51}} · {{Numdisplay|501}} · {{Numdisplay|5001}} · {{Numdisplay|50000.95}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Defence II",
+       "key": "Wraith Defence II",
+       "picture": "GrimoireUpg15.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|425}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Defence in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Damage III",
+       "key": "Wraith Damage III",
+       "picture": "GrimoireUpg16.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|750}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|470}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{15 per level} Base Damage in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}} · {{Numdisplay|14999985}}"
+        }
+       ]
+      },
+      {
+       "name": "Grey Tome Book",
+       "key": "Grey Tome Book",
+       "picture": "GrimoireUpg17.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x higher bonuses from the Tome"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 150",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|2.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Femur Hoarding",
+       "key": "Femur Hoarding",
+       "picture": "GrimoireUpg18.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|3500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|550}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Wraith DMG per POW 10 Femurs owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Health II",
+       "key": "Wraith Health II",
+       "picture": "GrimoireUpg19.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|650}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level} Base HP in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Strikeforce",
+       "key": "Wraith Strikeforce",
+       "picture": "GrimoireUpg20.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|5800}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|770}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Crit DMG in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Elimination! (#)",
+       "key": "Elimination! (#)",
+       "picture": "GrimoireUpg21.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|6250}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.45}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Wraith DMG per elim! Target:$"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Superior Crop Research",
+       "key": "Superior Crop Research",
+       "picture": "GrimoireUpg22.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1050}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x higher bonuses from the Crop Scientist"
+        },
+        {
+         "label": "At level 100 · 200",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Bones o' Plenty",
+       "key": "Bones o' Plenty",
+       "picture": "GrimoireUpg23.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1250}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level}% Extra Bones"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Skull of Major Experience",
+       "key": "Skull of Major Experience",
+       "picture": "GrimoireUpg24.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|8500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.03}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1475}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{8 per level}% Class EXP bonus for all characters, always!"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|7999992}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Accuracy III",
+       "key": "Wraith Accuracy III",
+       "picture": "GrimoireUpg25.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|10500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1700}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{5 per level} Base Accuracy in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Supreme Head Chef Status",
+       "key": "Supreme Head Chef Status",
+       "picture": "GrimoireUpg26.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|11000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.4}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|1900}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Max LV for all Meals. Go max them!"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "Ribcage Hoarding",
+       "key": "Ribcage Hoarding",
+       "picture": "GrimoireUpg27.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|12000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2150}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Wraith DEF per POW 10 Ribcages owned"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Destruction II",
+       "key": "Wraith Destruction II",
+       "picture": "GrimoireUpg28.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|13900}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2300}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level}% Total Damage in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Villager Extraciricular",
+       "key": "Villager Extraciricular",
+       "picture": "GrimoireUpg29.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x Villager EXP gain in World 5"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|11}} · {{Numdisplay|101}} · {{Numdisplay|1001}} · {{Numdisplay|10000.99}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Defence III",
+       "key": "Wraith Defence III",
+       "picture": "GrimoireUpg30.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|14500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.11}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2800}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{2 per level} Base Defence in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|1999998}}"
+        }
+       ]
+      },
+      {
+       "name": "Annihilation! (#)",
+       "key": "Annihilation! (#)",
+       "picture": "GrimoireUpg31.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|16500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.55}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|2900}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Wraith DMG per stack! Target:$"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Talents for Me, not for Thee",
+       "key": "Talents for Me, not for Thee",
+       "picture": "GrimoireUpg32.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|18000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3150}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Talent PTS for the Death Bringer class only"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 200",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|200}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Damage IV",
+       "key": "Wraith Damage IV",
+       "picture": "GrimoireUpg33.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|19750}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3300}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{50 per level} Base Damage in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}} · {{Numdisplay|49999950}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Health III",
+       "key": "Wraith Health III",
+       "picture": "GrimoireUpg34.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|21500}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3500}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level} Base HP in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Skull of Major Damage",
+       "key": "Skull of Major Damage",
+       "picture": "GrimoireUpg35.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|23000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.04}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|3750}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level}% Total DMG bonus for all characters, always!"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Writhing Grimoire",
+       "key": "Writhing Grimoire",
+       "picture": "GrimoireUpg36.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|27000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4100}}"
+        },
+        {
+         "label": "Description",
+         "after": "{1 + 0.01 per level}x higher bonuses from most Grimoire upgrades"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|1.5}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Accuracy IV",
+       "key": "Wraith Accuracy IV",
+       "picture": "GrimoireUpg37.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|34000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4200}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{5 per level} Base Accuracy in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith of all Trades II",
+       "key": "Wraith of all Trades II",
+       "picture": "GrimoireUpg38.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|42000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.06}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4500}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Accuracy, Defence, and HP in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Skull of Major Talent",
+       "key": "Skull of Major Talent",
+       "picture": "GrimoireUpg39.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.65}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4600}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Talent LVs for all characters, always!"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 30",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Defence IV",
+       "key": "Wraith Defence IV",
+       "picture": "GrimoireUpg40.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|57000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|4800}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{3 per level} Base Defence in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|2999997}}"
+        }
+       ]
+      },
+      {
+       "name": "Cranium Hoarding",
+       "key": "Cranium Hoarding",
+       "picture": "GrimoireUpg41.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|63000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Wraith Accuracy per POW 10 Craniums owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Health IV",
+       "key": "Wraith Health IV",
+       "picture": "GrimoireUpg42.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|75000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.09}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5200}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{5 per level} Base HP in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Destruction III",
+       "key": "Wraith Destruction III",
+       "picture": "GrimoireUpg43.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|85000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.17}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5400}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{5 per level}% Total Damage in Wraith form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|4999995}}"
+        }
+       ]
+      },
+      {
+       "name": "Skull of Major Droprate",
+       "key": "Skull of Major Droprate",
+       "picture": "GrimoireUpg44.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5600}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Drop Rate bonus for all characters, always!"
+        },
+        {
+         "label": "Has tooltip",
+         "after": "True"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Ok fine, Talents for Thee too",
+       "key": "Ok fine, Talents for Thee too",
+       "picture": "GrimoireUpg45.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|120000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|5850}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Talent PTS for all other Master Classes"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Damage V",
+       "key": "Wraith Damage V",
+       "picture": "GrimoireUpg46.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|6200}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Damage in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Accuracy V",
+       "key": "Wraith Accuracy V",
+       "picture": "GrimoireUpg47.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|6500}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Accuracy in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Bovinae Hoarding",
+       "key": "Bovinae Hoarding",
+       "picture": "GrimoireUpg48.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.35}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|6800}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level}% Extra Bones per POW 10 Bovinae owned"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Defence V",
+       "key": "Wraith Defence V",
+       "picture": "GrimoireUpg49.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7100}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{1 per level} Base Defence in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Wraith Destruction IV",
+       "key": "Wraith Destruction IV",
+       "picture": "GrimoireUpg50.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|600000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.18}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7200}}"
+        },
+        {
+         "label": "Description",
+         "after": "+{8 per level}% Total Damage in Wraith Form"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}} · {{Numdisplay|7999992}}"
+        }
+       ]
+      },
+      {
+       "name": "Death of the Atom Price",
+       "key": "Death of the Atom Price",
+       "picture": "GrimoireUpg51.png",
+       "fields": [
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|999999}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7500}}"
+        },
+        {
+         "label": "Description",
+         "after": "All Atoms are +{1 per level}% cheaper to upgrade"
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000 · 999,999",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|999999}}"
+        }
+       ]
+      },
+      {
+       "name": "Ripped Page",
+       "key": "Ripped Page",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Base cost",
+         "after": "{{Numdisplay|1999999999}}"
+        },
+        {
+         "label": "Cost scaling",
+         "after": "{{Numdisplay|99999}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Value",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Unlock requirement",
+         "after": "{{Numdisplay|7600}}"
+        },
+        {
+         "label": "Description",
+         "after": "These pages are missing..."
+        },
+        {
+         "label": "Cost type",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "table": "Grimoire Upgrade",
+     "place": [
+      "World 6",
+      "Grimoire"
+     ],
+     "repository": "GrimoireUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 182915,
+   "arrived": true
+  }
+ ]
+}

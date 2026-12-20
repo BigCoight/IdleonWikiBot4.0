@@ -501,6 +501,22 @@ export const initWornItemRepo = () => {
             "name": "Prehistoric Battlehair",
             "total": WornTotalEnum.WORN,
             "amounts": {
+                "STR": 140,
+                "AGI": 140,
+                "WIS": 140,
+                "LUK": 140,
+                "Defence": 450,
+                "Weapon_Power": 32
+            },
+            "gate": undefined,
+            "inDungeon": false
+        }),
+        new WornItemBase(36, <WornItemModel>{
+            "repository": "ItemRepo",
+            "key": "EquipmentHats151",
+            "name": "Brimstone Fullhelm",
+            "total": WornTotalEnum.WORN,
+            "amounts": {
                 "STR": 210,
                 "AGI": 210,
                 "WIS": 210,
@@ -511,7 +527,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(36, <WornItemModel>{
+        new WornItemBase(37, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats84",
             "name": "The Crow Perch",
@@ -523,7 +539,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(37, <WornItemModel>{
+        new WornItemBase(38, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats21",
             "name": "Birthday Hat",
@@ -535,7 +551,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(38, <WornItemModel>{
+        new WornItemBase(39, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats23",
             "name": "Farmer Brimer",
@@ -548,7 +564,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(39, <WornItemModel>{
+        new WornItemBase(40, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats25",
             "name": "Bored Beanie",
@@ -561,7 +577,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(40, <WornItemModel>{
+        new WornItemBase(41, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats107",
             "name": "Shiny Bored Beanie",
@@ -573,7 +589,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(41, <WornItemModel>{
+        new WornItemBase(42, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats2",
             "name": "Royal Turban",
@@ -585,7 +601,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(42, <WornItemModel>{
+        new WornItemBase(43, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats27",
             "name": "Paper Boat",
@@ -598,7 +614,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(43, <WornItemModel>{
+        new WornItemBase(44, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats29",
             "name": "Alien Headband",
@@ -611,7 +627,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(44, <WornItemModel>{
+        new WornItemBase(45, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats30",
             "name": "Cowbo Galloneer",
@@ -623,7 +639,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(45, <WornItemModel>{
+        new WornItemBase(46, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats39",
             "name": "Grandma Disguise",
@@ -635,7 +651,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(46, <WornItemModel>{
+        new WornItemBase(47, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats42",
             "name": "Santa Hat",
@@ -648,7 +664,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(47, <WornItemModel>{
+        new WornItemBase(48, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats111",
             "name": "Epic Santa Hat",
@@ -664,7 +680,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(48, <WornItemModel>{
+        new WornItemBase(49, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats44",
             "name": "Jar",
@@ -675,7 +691,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(49, <WornItemModel>{
+        new WornItemBase(50, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats51",
             "name": "Big Pretty Bow",
@@ -688,7 +704,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(50, <WornItemModel>{
+        new WornItemBase(51, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats55",
             "name": "Steam Cap",
@@ -702,7 +718,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(51, <WornItemModel>{
+        new WornItemBase(52, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats108",
             "name": "3rd Anniversary Ice Cream Topper",
@@ -714,7 +730,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(52, <WornItemModel>{
+        new WornItemBase(53, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats56",
             "name": "Bunny Ears",
@@ -725,7 +741,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(53, <WornItemModel>{
+        new WornItemBase(54, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats63",
             "name": "Summer Shell",
@@ -736,7 +752,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(54, <WornItemModel>{
+        new WornItemBase(55, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats64",
             "name": "Nuget Cake Fedora",
@@ -748,7 +764,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(55, <WornItemModel>{
+        new WornItemBase(56, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats66",
             "name": "Honker Hat",
@@ -760,7 +776,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(56, <WornItemModel>{
+        new WornItemBase(57, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats67",
             "name": "Acorn Topper",
@@ -774,7 +790,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(57, <WornItemModel>{
+        new WornItemBase(58, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats72",
             "name": "Nondescript Game Show Host Hair",
@@ -788,7 +804,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(58, <WornItemModel>{
+        new WornItemBase(59, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats73",
             "name": "Engineer Helmet",
@@ -801,7 +817,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(59, <WornItemModel>{
+        new WornItemBase(60, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats75",
             "name": "Apple Launch Hat",
@@ -813,7 +829,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(60, <WornItemModel>{
+        new WornItemBase(61, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats76",
             "name": "Funny Hat",
@@ -829,7 +845,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(61, <WornItemModel>{
+        new WornItemBase(62, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats78",
             "name": "Meteorhead",
@@ -845,7 +861,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(62, <WornItemModel>{
+        new WornItemBase(63, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats79",
             "name": "Ice Guard Helmet",
@@ -861,7 +877,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(63, <WornItemModel>{
+        new WornItemBase(64, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats20",
             "name": "Militia Helm",
@@ -874,7 +890,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(64, <WornItemModel>{
+        new WornItemBase(65, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj13",
             "name": "Viking Cap",
@@ -887,7 +903,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(65, <WornItemModel>{
+        new WornItemBase(66, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats58",
             "name": "Murmillo Helm",
@@ -901,7 +917,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(66, <WornItemModel>{
+        new WornItemBase(67, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats3",
             "name": "Thief Hood",
@@ -914,7 +930,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(67, <WornItemModel>{
+        new WornItemBase(68, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats41",
             "name": "Sleek Coif",
@@ -927,7 +943,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(68, <WornItemModel>{
+        new WornItemBase(69, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats59",
             "name": "Conquistador Plume",
@@ -941,7 +957,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(69, <WornItemModel>{
+        new WornItemBase(70, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats16",
             "name": "Top Hat",
@@ -954,7 +970,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(70, <WornItemModel>{
+        new WornItemBase(71, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats26",
             "name": "Witch Hat",
@@ -967,7 +983,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(71, <WornItemModel>{
+        new WornItemBase(72, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats60",
             "name": "Adornment of the High Priest",
@@ -981,7 +997,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(72, <WornItemModel>{
+        new WornItemBase(73, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching1",
             "name": "Boxing Gloves",
@@ -994,7 +1010,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(73, <WornItemModel>{
+        new WornItemBase(74, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching2",
             "name": "The Stingers",
@@ -1007,7 +1023,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(74, <WornItemModel>{
+        new WornItemBase(75, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching3",
             "name": "Bandage Wraps",
@@ -1020,7 +1036,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(75, <WornItemModel>{
+        new WornItemBase(76, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching4",
             "name": "Uninflated Glove",
@@ -1032,7 +1048,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(76, <WornItemModel>{
+        new WornItemBase(77, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching5",
             "name": "Eclectic Ordeal",
@@ -1044,7 +1060,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(77, <WornItemModel>{
+        new WornItemBase(78, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching6",
             "name": "Knuckle Sabers",
@@ -1056,7 +1072,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(78, <WornItemModel>{
+        new WornItemBase(79, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching7",
             "name": "Diabolical Gauntlet",
@@ -1068,7 +1084,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(79, <WornItemModel>{
+        new WornItemBase(80, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching8",
             "name": "Molten Core Knucklers",
@@ -1080,7 +1096,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(80, <WornItemModel>{
+        new WornItemBase(81, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching9",
             "name": "Crackled Skull Destroyer",
@@ -1092,7 +1108,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(81, <WornItemModel>{
+        new WornItemBase(82, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching10",
             "name": "Pentastud Slapper",
@@ -1104,7 +1120,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(82, <WornItemModel>{
+        new WornItemBase(83, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching11",
             "name": "Mittens of the Gods",
@@ -1116,7 +1132,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(83, <WornItemModel>{
+        new WornItemBase(84, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching12",
             "name": "Talon of the Hawk",
@@ -1128,7 +1144,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(84, <WornItemModel>{
+        new WornItemBase(85, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPunching13",
             "name": "Brimstone Bruisers",
@@ -1140,7 +1156,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(85, <WornItemModel>{
+        new WornItemBase(86, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj1",
             "name": "Wooden Spear",
@@ -1153,7 +1169,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(86, <WornItemModel>{
+        new WornItemBase(87, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj7",
             "name": "Steel Axe",
@@ -1166,7 +1182,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(87, <WornItemModel>{
+        new WornItemBase(88, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj3",
             "name": "Royal Bayonet",
@@ -1179,7 +1195,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(88, <WornItemModel>{
+        new WornItemBase(89, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword1",
             "name": "Enforced Slasher",
@@ -1192,7 +1208,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(89, <WornItemModel>{
+        new WornItemBase(90, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword2",
             "name": "The Ice Breaker",
@@ -1205,7 +1221,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(90, <WornItemModel>{
+        new WornItemBase(91, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword3",
             "name": "Deuscythe",
@@ -1217,7 +1233,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(91, <WornItemModel>{
+        new WornItemBase(92, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword4",
             "name": "Slimsharp Fin",
@@ -1229,7 +1245,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(92, <WornItemModel>{
+        new WornItemBase(93, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword5",
             "name": "Diabolical Flesh Ripper",
@@ -1241,7 +1257,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(93, <WornItemModel>{
+        new WornItemBase(94, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword6",
             "name": "Magma Maul",
@@ -1253,7 +1269,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(94, <WornItemModel>{
+        new WornItemBase(95, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword7",
             "name": "Skull Lance",
@@ -1265,7 +1281,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(95, <WornItemModel>{
+        new WornItemBase(96, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword8",
             "name": "Elegant Spear",
@@ -1277,7 +1293,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(96, <WornItemModel>{
+        new WornItemBase(97, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword9",
             "name": "Massive Godbreaker",
@@ -1289,7 +1305,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(97, <WornItemModel>{
+        new WornItemBase(98, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword10",
             "name": "Sabertoothed Gorehacker",
@@ -1301,7 +1317,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(98, <WornItemModel>{
+        new WornItemBase(99, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentSword11",
             "name": "Brimstone Warraxe",
@@ -1313,7 +1329,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(99, <WornItemModel>{
+        new WornItemBase(100, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj4",
             "name": "Frozen Impaler",
@@ -1328,7 +1344,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(100, <WornItemModel>{
+        new WornItemBase(101, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj5",
             "name": "Blood Screamer",
@@ -1343,7 +1359,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(101, <WornItemModel>{
+        new WornItemBase(102, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj8",
             "name": "Flaming Katana",
@@ -1356,7 +1372,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(102, <WornItemModel>{
+        new WornItemBase(103, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj9",
             "name": "Emerald Eizon",
@@ -1369,7 +1385,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(103, <WornItemModel>{
+        new WornItemBase(104, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj10",
             "name": "Stalagmite",
@@ -1383,7 +1399,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(104, <WornItemModel>{
+        new WornItemBase(105, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWeapons1",
             "name": "Iron Sword",
@@ -1396,7 +1412,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(105, <WornItemModel>{
+        new WornItemBase(106, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TestObj2",
             "name": "Steel Spear",
@@ -1410,7 +1426,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(106, <WornItemModel>{
+        new WornItemBase(107, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows1",
             "name": "Wooden Bow",
@@ -1423,7 +1439,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(107, <WornItemModel>{
+        new WornItemBase(108, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows3",
             "name": "Birch Longbow",
@@ -1436,7 +1452,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(108, <WornItemModel>{
+        new WornItemBase(109, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows4",
             "name": "Carrot Launcher",
@@ -1448,7 +1464,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(109, <WornItemModel>{
+        new WornItemBase(110, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows5",
             "name": "Spiked Menace",
@@ -1462,7 +1478,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(110, <WornItemModel>{
+        new WornItemBase(111, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows6",
             "name": "Pharaoh Bow",
@@ -1475,7 +1491,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(111, <WornItemModel>{
+        new WornItemBase(112, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows7",
             "name": "Blizzard Bow",
@@ -1487,7 +1503,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(112, <WornItemModel>{
+        new WornItemBase(113, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows8",
             "name": "Blackhole Bow",
@@ -1500,7 +1516,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(113, <WornItemModel>{
+        new WornItemBase(114, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows9",
             "name": "Shardsure Leif",
@@ -1513,7 +1529,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(114, <WornItemModel>{
+        new WornItemBase(115, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows10",
             "name": "Diabolical Continuit",
@@ -1526,7 +1542,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(115, <WornItemModel>{
+        new WornItemBase(116, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows11",
             "name": "Sediment Core Grunkler",
@@ -1539,7 +1555,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(116, <WornItemModel>{
+        new WornItemBase(117, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows12",
             "name": "Spine Tingler Sniper",
@@ -1552,7 +1568,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(117, <WornItemModel>{
+        new WornItemBase(118, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows13",
             "name": "Pristine Longbow",
@@ -1565,7 +1581,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(118, <WornItemModel>{
+        new WornItemBase(119, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows14",
             "name": "Doublestring Godshooter",
@@ -1578,7 +1594,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(119, <WornItemModel>{
+        new WornItemBase(120, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows15",
             "name": "Raptor Shardslinger",
@@ -1591,7 +1607,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(120, <WornItemModel>{
+        new WornItemBase(121, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBows16",
             "name": "Brimstone Launcher",
@@ -1604,7 +1620,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(121, <WornItemModel>{
+        new WornItemBase(122, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands1",
             "name": "Gnarled Wand",
@@ -1616,7 +1632,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(122, <WornItemModel>{
+        new WornItemBase(123, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands2",
             "name": "Quarterstaff",
@@ -1628,7 +1644,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(123, <WornItemModel>{
+        new WornItemBase(124, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands5",
             "name": "Starlight",
@@ -1641,7 +1657,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(124, <WornItemModel>{
+        new WornItemBase(125, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands6",
             "name": "Crows Nest",
@@ -1654,7 +1670,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(125, <WornItemModel>{
+        new WornItemBase(126, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands3",
             "name": "Spriggly Storm",
@@ -1667,7 +1683,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(126, <WornItemModel>{
+        new WornItemBase(127, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands7",
             "name": "Grey Gatsby",
@@ -1681,7 +1697,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(127, <WornItemModel>{
+        new WornItemBase(128, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands8",
             "name": "Skullslip Hallow",
@@ -1694,7 +1710,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(128, <WornItemModel>{
+        new WornItemBase(129, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands9",
             "name": "Diabolical Opticule",
@@ -1707,7 +1723,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(129, <WornItemModel>{
+        new WornItemBase(130, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands10",
             "name": "Cattle Core Soothsayer Staff",
@@ -1720,7 +1736,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(130, <WornItemModel>{
+        new WornItemBase(131, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands11",
             "name": "Staff of the Undead Plague",
@@ -1733,7 +1749,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(131, <WornItemModel>{
+        new WornItemBase(132, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands12",
             "name": "Sparky Marble Staff",
@@ -1746,7 +1762,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(132, <WornItemModel>{
+        new WornItemBase(133, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands13",
             "name": "Magnifique Godcaster",
@@ -1759,7 +1775,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(133, <WornItemModel>{
+        new WornItemBase(134, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands14",
             "name": "Beastly Orblauncher",
@@ -1772,7 +1788,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(134, <WornItemModel>{
+        new WornItemBase(135, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands15",
             "name": "Brimstone Aegistaff",
@@ -1785,7 +1801,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(135, <WornItemModel>{
+        new WornItemBase(136, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWands4",
             "name": "Microphone",
@@ -1798,7 +1814,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(136, <WornItemModel>{
+        new WornItemBase(137, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts1",
             "name": "Orange Tee",
@@ -1812,7 +1828,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(137, <WornItemModel>{
+        new WornItemBase(138, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts17",
             "name": "MCR Tshirt",
@@ -1825,7 +1841,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(138, <WornItemModel>{
+        new WornItemBase(139, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts19",
             "name": "Planktop",
@@ -1837,7 +1853,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(139, <WornItemModel>{
+        new WornItemBase(140, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts20",
             "name": "Hide Shirt",
@@ -1849,7 +1865,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(140, <WornItemModel>{
+        new WornItemBase(141, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts24",
             "name": "Green Tee",
@@ -1861,7 +1877,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(141, <WornItemModel>{
+        new WornItemBase(142, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts25",
             "name": "Purple Tee",
@@ -1873,7 +1889,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(142, <WornItemModel>{
+        new WornItemBase(143, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts2",
             "name": "Blue Tee",
@@ -1886,7 +1902,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(143, <WornItemModel>{
+        new WornItemBase(144, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts16",
             "name": "Spore Tee",
@@ -1898,7 +1914,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(144, <WornItemModel>{
+        new WornItemBase(145, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts3",
             "name": "Black Tee",
@@ -1909,7 +1925,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(145, <WornItemModel>{
+        new WornItemBase(146, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts4",
             "name": "Tanned Hide",
@@ -1923,7 +1939,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(146, <WornItemModel>{
+        new WornItemBase(147, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts7",
             "name": "Molten Chest",
@@ -1937,7 +1953,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(147, <WornItemModel>{
+        new WornItemBase(148, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts8",
             "name": "REPLACE ME",
@@ -1951,7 +1967,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(148, <WornItemModel>{
+        new WornItemBase(149, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts9",
             "name": "REPLACE ME",
@@ -1965,7 +1981,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(149, <WornItemModel>{
+        new WornItemBase(150, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts21",
             "name": "Tattered Cloth",
@@ -1977,7 +1993,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(150, <WornItemModel>{
+        new WornItemBase(151, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts10",
             "name": "Fur Shirt",
@@ -1990,7 +2006,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(151, <WornItemModel>{
+        new WornItemBase(152, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts11",
             "name": "Copper Platebody",
@@ -2004,7 +2020,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(152, <WornItemModel>{
+        new WornItemBase(153, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts12",
             "name": "Iron Platebody",
@@ -2018,7 +2034,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(153, <WornItemModel>{
+        new WornItemBase(154, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts13",
             "name": "Gold Platebody",
@@ -2032,7 +2048,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(154, <WornItemModel>{
+        new WornItemBase(155, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts18",
             "name": "Amarok Bodyplate",
@@ -2047,7 +2063,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(155, <WornItemModel>{
+        new WornItemBase(156, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts14",
             "name": "Platinum Platbody",
@@ -2061,7 +2077,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(156, <WornItemModel>{
+        new WornItemBase(157, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts40",
             "name": "Mining Overalls",
@@ -2074,7 +2090,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(157, <WornItemModel>{
+        new WornItemBase(158, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts5",
             "name": "Studded Hide",
@@ -2087,7 +2103,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(158, <WornItemModel>{
+        new WornItemBase(159, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts23",
             "name": "Feral Leathering",
@@ -2100,7 +2116,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(159, <WornItemModel>{
+        new WornItemBase(160, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts22",
             "name": "Furled Robes",
@@ -2113,7 +2129,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(160, <WornItemModel>{
+        new WornItemBase(161, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts15",
             "name": "Dementia Body",
@@ -2127,7 +2143,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(161, <WornItemModel>{
+        new WornItemBase(162, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts26",
             "name": "Efaunt Ribcage",
@@ -2141,7 +2157,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(162, <WornItemModel>{
+        new WornItemBase(163, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts27",
             "name": "Void Imperium Platebody",
@@ -2155,7 +2171,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(163, <WornItemModel>{
+        new WornItemBase(164, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts31",
             "name": "Member Hoodie",
@@ -2167,7 +2183,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(164, <WornItemModel>{
+        new WornItemBase(165, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts28",
             "name": "Damascus Plates",
@@ -2180,7 +2196,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(165, <WornItemModel>{
+        new WornItemBase(166, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts29",
             "name": "Evergreen Wraps",
@@ -2193,7 +2209,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(166, <WornItemModel>{
+        new WornItemBase(167, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts30",
             "name": "Elegantine Robes",
@@ -2206,7 +2222,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(167, <WornItemModel>{
+        new WornItemBase(168, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts6",
             "name": "Chizoar Bodyplate",
@@ -2220,7 +2236,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(168, <WornItemModel>{
+        new WornItemBase(169, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts32",
             "name": "Lustre Chestplate",
@@ -2235,7 +2251,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(169, <WornItemModel>{
+        new WornItemBase(170, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts33",
             "name": "Diabolical Abdomen",
@@ -2250,7 +2266,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(170, <WornItemModel>{
+        new WornItemBase(171, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts34",
             "name": "Trollish Garb",
@@ -2266,7 +2282,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(171, <WornItemModel>{
+        new WornItemBase(172, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts35",
             "name": "Magma Core Wavemaille",
@@ -2282,7 +2298,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(172, <WornItemModel>{
+        new WornItemBase(173, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts36",
             "name": "Serrated Chest of the Divine",
@@ -2298,7 +2314,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(173, <WornItemModel>{
+        new WornItemBase(174, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts37",
             "name": "Marbiglass Tunic",
@@ -2314,7 +2330,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(174, <WornItemModel>{
+        new WornItemBase(175, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts38",
             "name": "Robe of the Gods",
@@ -2330,7 +2346,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(175, <WornItemModel>{
+        new WornItemBase(176, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts39",
             "name": "Emperor Sokutai Ho",
@@ -2346,7 +2362,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(176, <WornItemModel>{
+        new WornItemBase(177, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts41",
             "name": "Prehistoric Parka",
@@ -2362,7 +2378,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(177, <WornItemModel>{
+        new WornItemBase(178, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShirts42",
             "name": "Brimstone Armament",
@@ -2378,7 +2394,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(178, <WornItemModel>{
+        new WornItemBase(179, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants1",
             "name": "Torn Jeans",
@@ -2391,7 +2407,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(179, <WornItemModel>{
+        new WornItemBase(180, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants2",
             "name": "Copper Platelegs",
@@ -2405,7 +2421,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(180, <WornItemModel>{
+        new WornItemBase(181, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants3",
             "name": "Iron Platelegs",
@@ -2419,7 +2435,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(181, <WornItemModel>{
+        new WornItemBase(182, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants4",
             "name": "Gold Platelegs",
@@ -2433,7 +2449,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(182, <WornItemModel>{
+        new WornItemBase(183, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants17",
             "name": "Amarok Hinds",
@@ -2447,7 +2463,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(183, <WornItemModel>{
+        new WornItemBase(184, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants5",
             "name": "Platinum Shins",
@@ -2461,7 +2477,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(184, <WornItemModel>{
+        new WornItemBase(185, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants6",
             "name": "Dementia Shins",
@@ -2475,7 +2491,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(185, <WornItemModel>{
+        new WornItemBase(186, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants20",
             "name": "Efaunt Hipilium",
@@ -2489,7 +2505,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(186, <WornItemModel>{
+        new WornItemBase(187, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants21",
             "name": "Void Imperium Shardshins",
@@ -2503,7 +2519,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(187, <WornItemModel>{
+        new WornItemBase(188, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants7",
             "name": "Gilded Pilates",
@@ -2517,7 +2533,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(188, <WornItemModel>{
+        new WornItemBase(189, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants10",
             "name": "Give Up On Life Pants",
@@ -2529,7 +2545,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(189, <WornItemModel>{
+        new WornItemBase(190, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants11",
             "name": "Yellow Belt Ninja Pants",
@@ -2542,7 +2558,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(190, <WornItemModel>{
+        new WornItemBase(191, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants12",
             "name": "Merchantile Pants",
@@ -2555,7 +2571,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(191, <WornItemModel>{
+        new WornItemBase(192, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants13",
             "name": "Ancient Leggings",
@@ -2568,7 +2584,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(192, <WornItemModel>{
+        new WornItemBase(193, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants14",
             "name": "Forensic Leggings",
@@ -2581,7 +2597,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(193, <WornItemModel>{
+        new WornItemBase(194, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants15",
             "name": "Bleached Designer Wode Patch Pants",
@@ -2594,7 +2610,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(194, <WornItemModel>{
+        new WornItemBase(195, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants16",
             "name": "Adam's Leaf",
@@ -2607,7 +2623,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(195, <WornItemModel>{
+        new WornItemBase(196, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants18",
             "name": "Dirty Coal Miner Baggy Soot Pants",
@@ -2619,7 +2635,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(196, <WornItemModel>{
+        new WornItemBase(197, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants19",
             "name": "Trimmed Rune Platelegs",
@@ -2632,7 +2648,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(197, <WornItemModel>{
+        new WornItemBase(198, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants22",
             "name": "Fishing Overalls",
@@ -2644,7 +2660,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(198, <WornItemModel>{
+        new WornItemBase(199, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants23",
             "name": "Bandito Pantaloon",
@@ -2656,7 +2672,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(199, <WornItemModel>{
+        new WornItemBase(200, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants9",
             "name": "Chizoar Scaled Leggings",
@@ -2670,7 +2686,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(200, <WornItemModel>{
+        new WornItemBase(201, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants24",
             "name": "Lustre Scales",
@@ -2685,7 +2701,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(201, <WornItemModel>{
+        new WornItemBase(202, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants25",
             "name": "Diabolical Trimed Leg Guards",
@@ -2700,7 +2716,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(202, <WornItemModel>{
+        new WornItemBase(203, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants8",
             "name": "Twisted Scales",
@@ -2716,7 +2732,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(203, <WornItemModel>{
+        new WornItemBase(204, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants26",
             "name": "Magma Core Battleskirt",
@@ -2732,7 +2748,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(204, <WornItemModel>{
+        new WornItemBase(205, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants27",
             "name": "Spiked Leggings of the Divine",
@@ -2748,7 +2764,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(205, <WornItemModel>{
+        new WornItemBase(206, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants29",
             "name": "Marbiglass Legplates",
@@ -2764,7 +2780,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(206, <WornItemModel>{
+        new WornItemBase(207, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants30",
             "name": "Tatters of the Gods",
@@ -2780,7 +2796,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(207, <WornItemModel>{
+        new WornItemBase(208, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants31",
             "name": "Emperor Zubon",
@@ -2796,7 +2812,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(208, <WornItemModel>{
+        new WornItemBase(209, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants32",
             "name": "Prehistoric Pantaloons",
@@ -2812,7 +2828,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(209, <WornItemModel>{
+        new WornItemBase(210, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPants33",
             "name": "Brimstone Stronguards",
@@ -2828,7 +2844,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(210, <WornItemModel>{
+        new WornItemBase(211, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes1",
             "name": "Copper Boots",
@@ -2843,7 +2859,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(211, <WornItemModel>{
+        new WornItemBase(212, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes9",
             "name": "Flip Flops",
@@ -2854,7 +2870,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(212, <WornItemModel>{
+        new WornItemBase(213, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes10",
             "name": "Flap Flops",
@@ -2867,7 +2883,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(213, <WornItemModel>{
+        new WornItemBase(214, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes11",
             "name": "Floop Flops",
@@ -2880,7 +2896,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(214, <WornItemModel>{
+        new WornItemBase(215, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes12",
             "name": "Flux Flops",
@@ -2894,7 +2910,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(215, <WornItemModel>{
+        new WornItemBase(216, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes15",
             "name": "Iron Boots",
@@ -2908,7 +2924,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(216, <WornItemModel>{
+        new WornItemBase(217, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes3",
             "name": "Gold Boots",
@@ -2923,7 +2939,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(217, <WornItemModel>{
+        new WornItemBase(218, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes20",
             "name": "Amarok Paws",
@@ -2937,7 +2953,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(218, <WornItemModel>{
+        new WornItemBase(219, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes4",
             "name": "Platinum Boots",
@@ -2952,7 +2968,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(219, <WornItemModel>{
+        new WornItemBase(220, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes5",
             "name": "Dementia Boots",
@@ -2967,7 +2983,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(220, <WornItemModel>{
+        new WornItemBase(221, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes21",
             "name": "Efaunts Broken Ankles",
@@ -2981,7 +2997,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(221, <WornItemModel>{
+        new WornItemBase(222, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes22",
             "name": "Void Imperium Kicks",
@@ -2996,7 +3012,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(222, <WornItemModel>{
+        new WornItemBase(223, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes6",
             "name": "Hermes Boots",
@@ -3010,7 +3026,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(223, <WornItemModel>{
+        new WornItemBase(224, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes7",
             "name": "Goo Galoshes",
@@ -3024,7 +3040,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(224, <WornItemModel>{
+        new WornItemBase(225, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes8",
             "name": "Yeti Walkers",
@@ -3038,7 +3054,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(225, <WornItemModel>{
+        new WornItemBase(226, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes13",
             "name": "Gaia Shoes",
@@ -3050,7 +3066,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(226, <WornItemModel>{
+        new WornItemBase(227, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes14",
             "name": "Cauldrunners",
@@ -3062,7 +3078,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(227, <WornItemModel>{
+        new WornItemBase(228, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes16",
             "name": "Cavern Trekkers",
@@ -3075,7 +3091,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(228, <WornItemModel>{
+        new WornItemBase(229, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes17",
             "name": "Logger Heels",
@@ -3087,7 +3103,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(229, <WornItemModel>{
+        new WornItemBase(230, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes18",
             "name": "Angler Boots",
@@ -3099,7 +3115,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(230, <WornItemModel>{
+        new WornItemBase(231, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes19",
             "name": "Bandito Boots",
@@ -3111,7 +3127,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(231, <WornItemModel>{
+        new WornItemBase(232, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes2",
             "name": "Eyern Boots",
@@ -3122,7 +3138,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(232, <WornItemModel>{
+        new WornItemBase(233, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes23",
             "name": "Chizoar Walkers",
@@ -3137,7 +3153,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(233, <WornItemModel>{
+        new WornItemBase(234, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes26",
             "name": "Rough Rockers",
@@ -3150,7 +3166,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(234, <WornItemModel>{
+        new WornItemBase(235, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes27",
             "name": "Fiberous Footings",
@@ -3162,7 +3178,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(235, <WornItemModel>{
+        new WornItemBase(236, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes28",
             "name": "Deep Sea Galoshes",
@@ -3174,7 +3190,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(236, <WornItemModel>{
+        new WornItemBase(237, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes29",
             "name": "Spaggy Westerados",
@@ -3186,7 +3202,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(237, <WornItemModel>{
+        new WornItemBase(238, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes30",
             "name": "Cooking Clogs",
@@ -3197,7 +3213,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(238, <WornItemModel>{
+        new WornItemBase(239, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes31",
             "name": "Chef Hat Shoes",
@@ -3208,7 +3224,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(239, <WornItemModel>{
+        new WornItemBase(240, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes32",
             "name": "Laboratory Scrubs",
@@ -3219,7 +3235,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(240, <WornItemModel>{
+        new WornItemBase(241, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes33",
             "name": "Sheek Scrubs",
@@ -3230,7 +3246,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(241, <WornItemModel>{
+        new WornItemBase(242, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes39",
             "name": "Divvy Slippers",
@@ -3242,7 +3258,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(242, <WornItemModel>{
+        new WornItemBase(243, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes24",
             "name": "Lustre Shieldshoe",
@@ -3257,7 +3273,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(243, <WornItemModel>{
+        new WornItemBase(244, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes25",
             "name": "Diabolical Toe Tips",
@@ -3272,7 +3288,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(244, <WornItemModel>{
+        new WornItemBase(245, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes34",
             "name": "Soles of the Troll",
@@ -3288,7 +3304,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(245, <WornItemModel>{
+        new WornItemBase(246, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes35",
             "name": "Magma Core Lavarunners",
@@ -3304,7 +3320,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(246, <WornItemModel>{
+        new WornItemBase(247, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes36",
             "name": "Devious Slippers of the Divine",
@@ -3320,7 +3336,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(247, <WornItemModel>{
+        new WornItemBase(248, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes37",
             "name": "Marbiglass Soles",
@@ -3336,7 +3352,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(248, <WornItemModel>{
+        new WornItemBase(249, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes38",
             "name": "Drip of the Gods",
@@ -3352,7 +3368,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(249, <WornItemModel>{
+        new WornItemBase(250, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes40",
             "name": "Emperor Geta",
@@ -3368,7 +3384,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(250, <WornItemModel>{
+        new WornItemBase(251, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes41",
             "name": "Prehistoric Bracers",
@@ -3384,7 +3400,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(251, <WornItemModel>{
+        new WornItemBase(252, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentShoes42",
             "name": "Brimstone Battleboots",
@@ -3400,7 +3416,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(252, <WornItemModel>{
+        new WornItemBase(253, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant1",
             "name": "Mint Icey",
@@ -3415,7 +3431,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(253, <WornItemModel>{
+        new WornItemBase(254, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant2",
             "name": "Strawbu Icey",
@@ -3430,7 +3446,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(254, <WornItemModel>{
+        new WornItemBase(255, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant3",
             "name": "Rok Road Icey",
@@ -3445,7 +3461,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(255, <WornItemModel>{
+        new WornItemBase(256, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant4",
             "name": "Rainbo Icey",
@@ -3460,7 +3476,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(256, <WornItemModel>{
+        new WornItemBase(257, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant5",
             "name": "Chocotastic Icey",
@@ -3475,7 +3491,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(257, <WornItemModel>{
+        new WornItemBase(258, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant6",
             "name": "Blubbery Icecream",
@@ -3486,7 +3502,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(258, <WornItemModel>{
+        new WornItemBase(259, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant7",
             "name": "Lava Icey",
@@ -3501,7 +3517,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(259, <WornItemModel>{
+        new WornItemBase(260, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant8",
             "name": "Legends Icey",
@@ -3516,7 +3532,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(260, <WornItemModel>{
+        new WornItemBase(261, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant9",
             "name": "Little Wooden Katana",
@@ -3528,7 +3544,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(261, <WornItemModel>{
+        new WornItemBase(262, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant10",
             "name": "Sleek Shank",
@@ -3540,7 +3556,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(262, <WornItemModel>{
+        new WornItemBase(263, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant11",
             "name": "Carrot Horror",
@@ -3553,7 +3569,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(263, <WornItemModel>{
+        new WornItemBase(264, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant12",
             "name": "Tarantulight",
@@ -3567,7 +3583,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(264, <WornItemModel>{
+        new WornItemBase(265, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant13",
             "name": "Quartz Pendant",
@@ -3581,7 +3597,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(265, <WornItemModel>{
+        new WornItemBase(266, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant14",
             "name": "Fuscismatia",
@@ -3593,7 +3609,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(266, <WornItemModel>{
+        new WornItemBase(267, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant15",
             "name": "Lucky Fish Head",
@@ -3607,7 +3623,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(267, <WornItemModel>{
+        new WornItemBase(268, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant16",
             "name": "Strung Bludgeon",
@@ -3618,7 +3634,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(268, <WornItemModel>{
+        new WornItemBase(269, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant17",
             "name": "Chaotic Amarok Pendant",
@@ -3630,7 +3646,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(269, <WornItemModel>{
+        new WornItemBase(270, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant18",
             "name": "Strung Steamy",
@@ -3644,7 +3660,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(270, <WornItemModel>{
+        new WornItemBase(271, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant19",
             "name": "Cedar Pendant",
@@ -3658,7 +3674,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(271, <WornItemModel>{
+        new WornItemBase(272, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant20",
             "name": "Fishhead Pendant",
@@ -3669,7 +3685,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(272, <WornItemModel>{
+        new WornItemBase(273, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant21",
             "name": "Deathly Cluster Pendant",
@@ -3680,7 +3696,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(273, <WornItemModel>{
+        new WornItemBase(274, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant22",
             "name": "Hallowed Tail Pendant",
@@ -3694,7 +3710,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(274, <WornItemModel>{
+        new WornItemBase(275, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant23",
             "name": "Persephones Bouquet",
@@ -3708,7 +3724,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(275, <WornItemModel>{
+        new WornItemBase(276, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant24",
             "name": "Chizoars Blankie",
@@ -3719,7 +3735,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(276, <WornItemModel>{
+        new WornItemBase(277, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant25",
             "name": "Chizoars Caustic Scarf",
@@ -3730,7 +3746,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(277, <WornItemModel>{
+        new WornItemBase(278, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant26",
             "name": "Polished Bludgeon",
@@ -3742,7 +3758,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(278, <WornItemModel>{
+        new WornItemBase(279, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant27",
             "name": "Skullfish Pendant",
@@ -3753,7 +3769,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(279, <WornItemModel>{
+        new WornItemBase(280, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant28",
             "name": "Crescent Moon Pendant",
@@ -3769,7 +3785,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(280, <WornItemModel>{
+        new WornItemBase(281, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant29",
             "name": "Strung Tooth of the Divine",
@@ -3785,7 +3801,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(281, <WornItemModel>{
+        new WornItemBase(282, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant30",
             "name": "The Divine Scarf",
@@ -3801,7 +3817,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(282, <WornItemModel>{
+        new WornItemBase(283, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant31",
             "name": "Deathbloom Flower Pendant",
@@ -3812,7 +3828,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(283, <WornItemModel>{
+        new WornItemBase(284, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant32",
             "name": "Slimy Necklace",
@@ -3827,7 +3843,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(284, <WornItemModel>{
+        new WornItemBase(285, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant33",
             "name": "Emerald Bling Pendant",
@@ -3841,7 +3857,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(285, <WornItemModel>{
+        new WornItemBase(286, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant34",
             "name": "Charred Pendant",
@@ -3853,7 +3869,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(286, <WornItemModel>{
+        new WornItemBase(287, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant35",
             "name": "Bramble of the Emperor",
@@ -3868,7 +3884,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(287, <WornItemModel>{
+        new WornItemBase(288, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentPendant36",
             "name": "Butterfly Pendant",
@@ -3879,7 +3895,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(288, <WornItemModel>{
+        new WornItemBase(289, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings1",
             "name": "Gold Ring",
@@ -3893,7 +3909,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(289, <WornItemModel>{
+        new WornItemBase(290, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings2",
             "name": "Copper Band",
@@ -3907,7 +3923,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(290, <WornItemModel>{
+        new WornItemBase(291, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings3",
             "name": "Steel Band",
@@ -3922,7 +3938,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(291, <WornItemModel>{
+        new WornItemBase(292, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings4",
             "name": "Molden Crust",
@@ -3936,7 +3952,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(292, <WornItemModel>{
+        new WornItemBase(293, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings5",
             "name": "Toxic Bubbles Band",
@@ -3950,7 +3966,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(293, <WornItemModel>{
+        new WornItemBase(294, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings6",
             "name": "Death Wish",
@@ -3962,7 +3978,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(294, <WornItemModel>{
+        new WornItemBase(295, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings7",
             "name": "Pugilist Demise",
@@ -3973,7 +3989,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(295, <WornItemModel>{
+        new WornItemBase(296, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings8",
             "name": "The Used Bandaid",
@@ -3987,7 +4003,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(296, <WornItemModel>{
+        new WornItemBase(297, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings9",
             "name": "Chat Ring",
@@ -4000,7 +4016,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(297, <WornItemModel>{
+        new WornItemBase(298, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings10",
             "name": "Spikeweed Ring",
@@ -4013,7 +4029,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(298, <WornItemModel>{
+        new WornItemBase(299, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings11",
             "name": "Defenders Dignity",
@@ -4024,7 +4040,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(299, <WornItemModel>{
+        new WornItemBase(300, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsFishing1",
             "name": "Shallow Watering",
@@ -4037,7 +4053,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(300, <WornItemModel>{
+        new WornItemBase(301, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsFishing2",
             "name": "Oceanic Ring",
@@ -4050,7 +4066,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(301, <WornItemModel>{
+        new WornItemBase(302, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsFishing3",
             "name": "Deepwater Trench Ring",
@@ -4063,7 +4079,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(302, <WornItemModel>{
+        new WornItemBase(303, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings12",
             "name": "Frisbee Ring",
@@ -4074,7 +4090,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(303, <WornItemModel>{
+        new WornItemBase(304, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings13",
             "name": "Silver Stopwatch",
@@ -4088,7 +4104,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(304, <WornItemModel>{
+        new WornItemBase(305, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings14",
             "name": "Dooble Goopi",
@@ -4100,7 +4116,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(305, <WornItemModel>{
+        new WornItemBase(306, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings15",
             "name": "Sanic Ring",
@@ -4113,7 +4129,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(306, <WornItemModel>{
+        new WornItemBase(307, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings16",
             "name": "Efaunt Trunculus",
@@ -4126,7 +4142,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(307, <WornItemModel>{
+        new WornItemBase(308, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings21",
             "name": "Elf Twist Ring",
@@ -4137,7 +4153,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(308, <WornItemModel>{
+        new WornItemBase(309, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings20",
             "name": "Rex Ring",
@@ -4151,7 +4167,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(309, <WornItemModel>{
+        new WornItemBase(310, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings19",
             "name": "Bejeweled Ring",
@@ -4163,7 +4179,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(310, <WornItemModel>{
+        new WornItemBase(311, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings22",
             "name": "Tenacity Ring",
@@ -4174,7 +4190,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(311, <WornItemModel>{
+        new WornItemBase(312, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings18",
             "name": "The Emperor's Opal",
@@ -4190,7 +4206,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(312, <WornItemModel>{
+        new WornItemBase(313, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings23",
             "name": "Neutron Ice Ring",
@@ -4202,7 +4218,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(313, <WornItemModel>{
+        new WornItemBase(314, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings24",
             "name": "Lab Ring",
@@ -4213,7 +4229,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(314, <WornItemModel>{
+        new WornItemBase(315, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings25",
             "name": "Chef Ring",
@@ -4224,7 +4240,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(315, <WornItemModel>{
+        new WornItemBase(316, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings26",
             "name": "Serrated Rex Ring",
@@ -4238,7 +4254,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(316, <WornItemModel>{
+        new WornItemBase(317, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings27",
             "name": "Protectors Pride",
@@ -4250,7 +4266,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(317, <WornItemModel>{
+        new WornItemBase(318, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings28",
             "name": "Midnight Stopwatch",
@@ -4262,7 +4278,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(318, <WornItemModel>{
+        new WornItemBase(319, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings29",
             "name": "Dawn Stopwatch",
@@ -4276,7 +4292,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(319, <WornItemModel>{
+        new WornItemBase(320, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings30",
             "name": "Souped Lab Ring",
@@ -4287,7 +4303,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(320, <WornItemModel>{
+        new WornItemBase(321, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings31",
             "name": "Tundra Killer Ring",
@@ -4299,7 +4315,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(321, <WornItemModel>{
+        new WornItemBase(322, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings32",
             "name": "Nebula Killer Ring",
@@ -4311,7 +4327,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(322, <WornItemModel>{
+        new WornItemBase(323, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings33",
             "name": "Dune Killer Ring",
@@ -4323,7 +4339,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(323, <WornItemModel>{
+        new WornItemBase(324, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings34",
             "name": "Magma Killer Ring",
@@ -4335,7 +4351,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(324, <WornItemModel>{
+        new WornItemBase(325, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings35",
             "name": "Zero Point Stopwatch",
@@ -4351,7 +4367,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(325, <WornItemModel>{
+        new WornItemBase(326, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings36",
             "name": "Demented Emperor Opal",
@@ -4367,7 +4383,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(326, <WornItemModel>{
+        new WornItemBase(327, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings37",
             "name": "Spirit Killer Ring",
@@ -4379,7 +4395,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(327, <WornItemModel>{
+        new WornItemBase(328, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRings38",
             "name": "Starstrut Ring",
@@ -4391,7 +4407,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(328, <WornItemModel>{
+        new WornItemBase(329, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat1",
             "name": "Love Ring",
@@ -4406,7 +4422,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(329, <WornItemModel>{
+        new WornItemBase(330, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat2",
             "name": "Leafy Ring",
@@ -4421,7 +4437,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(330, <WornItemModel>{
+        new WornItemBase(331, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat3",
             "name": "Wealth Ring",
@@ -4436,7 +4452,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(331, <WornItemModel>{
+        new WornItemBase(332, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat4",
             "name": "Bob Ring",
@@ -4451,7 +4467,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(332, <WornItemModel>{
+        new WornItemBase(333, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat5",
             "name": "Bubble Ring",
@@ -4466,7 +4482,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(333, <WornItemModel>{
+        new WornItemBase(334, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat6",
             "name": "Cthulu's Ring",
@@ -4481,7 +4497,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(334, <WornItemModel>{
+        new WornItemBase(335, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat8",
             "name": "Lava Sez Buy More Gems",
@@ -4496,7 +4512,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(335, <WornItemModel>{
+        new WornItemBase(336, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat9",
             "name": "HONK Ring",
@@ -4511,7 +4527,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(336, <WornItemModel>{
+        new WornItemBase(337, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat10",
             "name": "Meteorite Ring",
@@ -4523,7 +4539,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(337, <WornItemModel>{
+        new WornItemBase(338, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsChat11",
             "name": "Equinox Ring",
@@ -4539,7 +4555,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(338, <WornItemModel>{
+        new WornItemBase(339, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape0",
             "name": "Angel Wings",
@@ -4552,7 +4568,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(339, <WornItemModel>{
+        new WornItemBase(340, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape1",
             "name": "Lava Wings",
@@ -4564,7 +4580,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(340, <WornItemModel>{
+        new WornItemBase(341, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape2",
             "name": "Easter Egg Backpack",
@@ -4578,7 +4594,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(341, <WornItemModel>{
+        new WornItemBase(342, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape3",
             "name": "Radiant Amarok Backstabber",
@@ -4589,7 +4605,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(342, <WornItemModel>{
+        new WornItemBase(343, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape4",
             "name": "Gilded Efaunt Dislodged Tusks",
@@ -4602,7 +4618,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(343, <WornItemModel>{
+        new WornItemBase(344, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape5",
             "name": "Blighted Chizoar Shard Cape",
@@ -4613,7 +4629,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(344, <WornItemModel>{
+        new WornItemBase(345, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape6",
             "name": "Cascading Scaled Cape of Krieg",
@@ -4628,7 +4644,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(345, <WornItemModel>{
+        new WornItemBase(346, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape7",
             "name": "Molten Cloak",
@@ -4640,7 +4656,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(346, <WornItemModel>{
+        new WornItemBase(347, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape8",
             "name": "Giant Rose",
@@ -4652,7 +4668,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(347, <WornItemModel>{
+        new WornItemBase(348, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape9",
             "name": "Giant Violet",
@@ -4664,7 +4680,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(348, <WornItemModel>{
+        new WornItemBase(349, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape10",
             "name": "Giant Starflower",
@@ -4676,7 +4692,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(349, <WornItemModel>{
+        new WornItemBase(350, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape11",
             "name": "Riftwalker Wings",
@@ -4692,7 +4708,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(350, <WornItemModel>{
+        new WornItemBase(351, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape12",
             "name": "Blooming Vine",
@@ -4708,7 +4724,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(351, <WornItemModel>{
+        new WornItemBase(352, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape13",
             "name": "Eternal Flames of The Divine",
@@ -4724,7 +4740,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(352, <WornItemModel>{
+        new WornItemBase(353, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape14",
             "name": "Phoenix Wings",
@@ -4739,7 +4755,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(353, <WornItemModel>{
+        new WornItemBase(354, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape15",
             "name": "Giant Nightshade",
@@ -4753,7 +4769,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(354, <WornItemModel>{
+        new WornItemBase(355, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape16",
             "name": "Timeless Watch",
@@ -4768,7 +4784,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(355, <WornItemModel>{
+        new WornItemBase(356, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape17",
             "name": "Gilded Emperor Wings",
@@ -4783,7 +4799,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(356, <WornItemModel>{
+        new WornItemBase(357, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape18",
             "name": "Chains of the Gilded Vaultguard",
@@ -4799,7 +4815,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(357, <WornItemModel>{
+        new WornItemBase(358, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape19",
             "name": "Dragonroll Mantlepiece",
@@ -4812,7 +4828,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(358, <WornItemModel>{
+        new WornItemBase(359, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape20",
             "name": "Beeg Egg",
@@ -4823,7 +4839,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(359, <WornItemModel>{
+        new WornItemBase(360, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape21",
             "name": "Crystal Crescent",
@@ -4834,7 +4850,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(360, <WornItemModel>{
+        new WornItemBase(361, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape22",
             "name": "Bladed Rucksack",
@@ -4845,7 +4861,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(361, <WornItemModel>{
+        new WornItemBase(362, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape23",
             "name": "Lovely Balloon",
@@ -4856,7 +4872,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(362, <WornItemModel>{
+        new WornItemBase(363, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentCape24",
             "name": "Haven Pickaxe",
@@ -4867,7 +4883,7 @@ export const initWornItemRepo = () => {
             "gate": "CapevineBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(363, <WornItemModel>{
+        new WornItemBase(364, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWeapons2",
             "name": "Flesh Reaper",
@@ -4882,7 +4898,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(364, <WornItemModel>{
+        new WornItemBase(365, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyper0",
             "name": "Hyper Obol of Lucky Rolls",
@@ -4893,7 +4909,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(365, <WornItemModel>{
+        new WornItemBase(366, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyper1",
             "name": "Hyper Obol of Stragiwisluk",
@@ -4904,7 +4920,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(366, <WornItemModel>{
+        new WornItemBase(367, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyper2",
             "name": "Hyper Obol of Supa Damagio",
@@ -4915,7 +4931,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(367, <WornItemModel>{
+        new WornItemBase(368, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyper3",
             "name": "Hyper Obol of Destruction",
@@ -4926,7 +4942,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(368, <WornItemModel>{
+        new WornItemBase(369, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyperB0",
             "name": "Hyper Obol of Rare Drops",
@@ -4937,7 +4953,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(369, <WornItemModel>{
+        new WornItemBase(370, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyperB1",
             "name": "Hyper Obol of All Statisticals",
@@ -4948,7 +4964,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(370, <WornItemModel>{
+        new WornItemBase(371, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyperB2",
             "name": "Hyper Obol of Mega Damagio",
@@ -4959,7 +4975,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(371, <WornItemModel>{
+        new WornItemBase(372, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolHyperB3",
             "name": "Hyper Obol of Decimation",
@@ -4970,7 +4986,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(372, <WornItemModel>{
+        new WornItemBase(373, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronze0",
             "name": "Bronze STR Obol",
@@ -4981,7 +4997,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(373, <WornItemModel>{
+        new WornItemBase(374, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilver0",
             "name": "Silver STR Obol",
@@ -4992,7 +5008,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(374, <WornItemModel>{
+        new WornItemBase(375, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGold0",
             "name": "Gold STR Obol",
@@ -5003,7 +5019,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(375, <WornItemModel>{
+        new WornItemBase(376, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinum0",
             "name": "Platinum STR Obol",
@@ -5014,7 +5030,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(376, <WornItemModel>{
+        new WornItemBase(377, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPink0",
             "name": "Dementia STR Obol",
@@ -5026,7 +5042,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(377, <WornItemModel>{
+        new WornItemBase(378, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronze1",
             "name": "Bronze AGI Obol",
@@ -5037,7 +5053,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(378, <WornItemModel>{
+        new WornItemBase(379, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilver1",
             "name": "Silver AGI Obol",
@@ -5048,7 +5064,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(379, <WornItemModel>{
+        new WornItemBase(380, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGold1",
             "name": "Gold AGI Obol",
@@ -5059,7 +5075,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(380, <WornItemModel>{
+        new WornItemBase(381, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinum1",
             "name": "Platinum AGI Obol",
@@ -5070,7 +5086,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(381, <WornItemModel>{
+        new WornItemBase(382, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPink1",
             "name": "Dementia AGI Obol",
@@ -5082,7 +5098,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(382, <WornItemModel>{
+        new WornItemBase(383, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronze2",
             "name": "Bronze WIS Obol",
@@ -5093,7 +5109,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(383, <WornItemModel>{
+        new WornItemBase(384, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilver2",
             "name": "Silver WIS Obol",
@@ -5104,7 +5120,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(384, <WornItemModel>{
+        new WornItemBase(385, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGold2",
             "name": "Gold WIS Obol",
@@ -5115,7 +5131,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(385, <WornItemModel>{
+        new WornItemBase(386, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinum2",
             "name": "Platinum WIS Obol",
@@ -5126,7 +5142,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(386, <WornItemModel>{
+        new WornItemBase(387, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPink2",
             "name": "Dementia WIS Obol",
@@ -5138,7 +5154,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(387, <WornItemModel>{
+        new WornItemBase(388, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronze3",
             "name": "Bronze LUK Obol",
@@ -5149,7 +5165,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(388, <WornItemModel>{
+        new WornItemBase(389, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilver3",
             "name": "Silver LUK Obol",
@@ -5160,7 +5176,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(389, <WornItemModel>{
+        new WornItemBase(390, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGold3",
             "name": "Gold LUK Obol",
@@ -5171,7 +5187,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(390, <WornItemModel>{
+        new WornItemBase(391, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinum3",
             "name": "Platinum LUK Obol",
@@ -5182,7 +5198,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(391, <WornItemModel>{
+        new WornItemBase(392, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPink3",
             "name": "Dementia LUK Obol",
@@ -5194,7 +5210,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(392, <WornItemModel>{
+        new WornItemBase(393, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverDamage",
             "name": "Silver Obol of Little Damage",
@@ -5207,7 +5223,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(393, <WornItemModel>{
+        new WornItemBase(394, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldDamage",
             "name": "Golden Obol of Big Boy Damage",
@@ -5221,7 +5237,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(394, <WornItemModel>{
+        new WornItemBase(395, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumDamage",
             "name": "Platinum Obol of Lethal Damage",
@@ -5236,7 +5252,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(395, <WornItemModel>{
+        new WornItemBase(396, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkDamage",
             "name": "Dementia Obol of Infinite Damage",
@@ -5251,7 +5267,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(396, <WornItemModel>{
+        new WornItemBase(397, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumSpeed",
             "name": "Platinum Obol of Blinding Speed",
@@ -5262,7 +5278,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(397, <WornItemModel>{
+        new WornItemBase(398, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeMining",
             "name": "Bronze Obol of Small Swings",
@@ -5273,7 +5289,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(398, <WornItemModel>{
+        new WornItemBase(399, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverMining",
             "name": "Silver Obol of Moderate Mining",
@@ -5285,7 +5301,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(399, <WornItemModel>{
+        new WornItemBase(400, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldMining",
             "name": "Golden Obol of Diligent Digging",
@@ -5297,7 +5313,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(400, <WornItemModel>{
+        new WornItemBase(401, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumMining",
             "name": "Platinum Obol of Dwarven Delving",
@@ -5309,7 +5325,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(401, <WornItemModel>{
+        new WornItemBase(402, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkMining",
             "name": "Dementia Obol of Magisterial Metals",
@@ -5321,7 +5337,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(402, <WornItemModel>{
+        new WornItemBase(403, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeChoppin",
             "name": "Bronze Obol of Chippin Chops",
@@ -5332,7 +5348,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(403, <WornItemModel>{
+        new WornItemBase(404, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverChoppin",
             "name": "Silver Obol of Big Bark",
@@ -5344,7 +5360,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(404, <WornItemModel>{
+        new WornItemBase(405, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldChoppin",
             "name": "Golden Obol of Huge Hackin",
@@ -5356,7 +5372,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(405, <WornItemModel>{
+        new WornItemBase(406, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumChoppin",
             "name": "Platinum Obol of Lumby Loggo",
@@ -5368,7 +5384,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(406, <WornItemModel>{
+        new WornItemBase(407, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkChoppin",
             "name": "Dementia Obol of WOWOWOWWO",
@@ -5380,7 +5396,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(407, <WornItemModel>{
+        new WornItemBase(408, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeFishing",
             "name": "Bronze Obol of Finite Fish",
@@ -5391,7 +5407,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(408, <WornItemModel>{
+        new WornItemBase(409, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverFishing",
             "name": "Silver Obol of Puny Pikes",
@@ -5403,7 +5419,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(409, <WornItemModel>{
+        new WornItemBase(410, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldFishing",
             "name": "Golden Obol of Crazy Carp",
@@ -5415,7 +5431,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(410, <WornItemModel>{
+        new WornItemBase(411, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumFishing",
             "name": "Platinum Obol of Tremendous Trout",
@@ -5427,7 +5443,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(411, <WornItemModel>{
+        new WornItemBase(412, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkFishing",
             "name": "Dementia Obol of Monument Marlins",
@@ -5439,7 +5455,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(412, <WornItemModel>{
+        new WornItemBase(413, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeCatching",
             "name": "Bronze Obol of Few Flies",
@@ -5450,7 +5466,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(413, <WornItemModel>{
+        new WornItemBase(414, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverCatching",
             "name": "Silver Obol of Big Bugs",
@@ -5462,7 +5478,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(414, <WornItemModel>{
+        new WornItemBase(415, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldCatching",
             "name": "Golden Obol of Insane Insects",
@@ -5474,7 +5490,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(415, <WornItemModel>{
+        new WornItemBase(416, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumCatching",
             "name": "Platinum Obol of Ample Anthropods",
@@ -5486,7 +5502,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(416, <WornItemModel>{
+        new WornItemBase(417, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkCatching",
             "name": "Dementia Obol of Colossal Crawlies",
@@ -5498,7 +5514,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(417, <WornItemModel>{
+        new WornItemBase(418, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverLuck",
             "name": "Silver Obol of Double Sixes",
@@ -5509,7 +5525,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(418, <WornItemModel>{
+        new WornItemBase(419, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldLuck",
             "name": "Golden Obol of Triple Sixes",
@@ -5520,7 +5536,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(419, <WornItemModel>{
+        new WornItemBase(420, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumLuck",
             "name": "Platinum Obol of Yahtzee Sixes",
@@ -5531,7 +5547,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(420, <WornItemModel>{
+        new WornItemBase(421, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkLuck",
             "name": "Dementia Obol of Infinisixes",
@@ -5542,7 +5558,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(421, <WornItemModel>{
+        new WornItemBase(422, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzePop",
             "name": "Bronze Obol of Pop",
@@ -5554,7 +5570,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(422, <WornItemModel>{
+        new WornItemBase(423, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverPop",
             "name": "Silver Obol of Pop Pop",
@@ -5566,7 +5582,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(423, <WornItemModel>{
+        new WornItemBase(424, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldPop",
             "name": "Golden Obol of Poppity Pop",
@@ -5578,7 +5594,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(424, <WornItemModel>{
+        new WornItemBase(425, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumPop",
             "name": "Platinum Obol of Poppity Poppy",
@@ -5590,7 +5606,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(425, <WornItemModel>{
+        new WornItemBase(426, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkPop",
             "name": "Dementia Obol of Pop Pop Pop Pop",
@@ -5602,7 +5618,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(426, <WornItemModel>{
+        new WornItemBase(427, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldKill",
             "name": "Golden Obol of Ultrakill",
@@ -5613,7 +5629,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(427, <WornItemModel>{
+        new WornItemBase(428, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumKill",
             "name": "Platinum Obol of Killimanjaro",
@@ -5624,7 +5640,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(428, <WornItemModel>{
+        new WornItemBase(429, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkKill",
             "name": "Dementia Obol of Killionaire",
@@ -5635,7 +5651,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(429, <WornItemModel>{
+        new WornItemBase(430, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverEXP",
             "name": "Silver Obol of Experience",
@@ -5648,7 +5664,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(430, <WornItemModel>{
+        new WornItemBase(431, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldEXP",
             "name": "Golden Obol of Experience",
@@ -5661,7 +5677,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(431, <WornItemModel>{
+        new WornItemBase(432, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumEXP",
             "name": "Platinum Obol of Experience",
@@ -5674,7 +5690,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(432, <WornItemModel>{
+        new WornItemBase(433, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkEXP",
             "name": "Dementia Obol of Experience",
@@ -5688,7 +5704,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(433, <WornItemModel>{
+        new WornItemBase(434, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverCard",
             "name": "Silver Obol of Cards",
@@ -5701,7 +5717,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(434, <WornItemModel>{
+        new WornItemBase(435, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldCard",
             "name": "Golden Obol of Cards",
@@ -5714,7 +5730,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(435, <WornItemModel>{
+        new WornItemBase(436, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumCard",
             "name": "Platinum Obol of Cards",
@@ -5727,7 +5743,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(436, <WornItemModel>{
+        new WornItemBase(437, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkCard",
             "name": "Dementia Obol of Cards",
@@ -5741,7 +5757,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(437, <WornItemModel>{
+        new WornItemBase(438, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeDef",
             "name": "Bronze Obol of Defence",
@@ -5752,7 +5768,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(438, <WornItemModel>{
+        new WornItemBase(439, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverDef",
             "name": "Silver Obol of Defence",
@@ -5763,7 +5779,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(439, <WornItemModel>{
+        new WornItemBase(440, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldDef",
             "name": "Golden Obol of Defence",
@@ -5774,7 +5790,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(440, <WornItemModel>{
+        new WornItemBase(441, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumDef",
             "name": "Platinum Obol of Defense with an S",
@@ -5785,7 +5801,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(441, <WornItemModel>{
+        new WornItemBase(442, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkDef",
             "name": "Dementia Obol of Defence",
@@ -5796,7 +5812,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(442, <WornItemModel>{
+        new WornItemBase(443, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeTrapping",
             "name": "Bronze Obol of Trapping",
@@ -5807,7 +5823,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(443, <WornItemModel>{
+        new WornItemBase(444, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverTrapping",
             "name": "Silver Obol of Trapping",
@@ -5819,7 +5835,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(444, <WornItemModel>{
+        new WornItemBase(445, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldTrapping",
             "name": "Golden Obol of Trapping",
@@ -5831,7 +5847,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(445, <WornItemModel>{
+        new WornItemBase(446, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumTrapping",
             "name": "Platinum Obol of Trapping",
@@ -5843,7 +5859,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(446, <WornItemModel>{
+        new WornItemBase(447, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkTrapping",
             "name": "Dementia Obol of Trapping",
@@ -5855,7 +5871,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(447, <WornItemModel>{
+        new WornItemBase(448, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverCons",
             "name": "Silver Obol of Construction",
@@ -5866,7 +5882,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(448, <WornItemModel>{
+        new WornItemBase(449, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldCons",
             "name": "Golden Obol of Construction",
@@ -5877,7 +5893,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(449, <WornItemModel>{
+        new WornItemBase(450, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumCons",
             "name": "Platinum Obol of Construction",
@@ -5888,7 +5904,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(450, <WornItemModel>{
+        new WornItemBase(451, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkCons",
             "name": "Dementia Obol of Construction",
@@ -5899,7 +5915,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(451, <WornItemModel>{
+        new WornItemBase(452, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolBronzeWorship",
             "name": "Bronze Obol of Worship",
@@ -5910,7 +5926,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(452, <WornItemModel>{
+        new WornItemBase(453, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSilverWorship",
             "name": "Silver Obol of Worship",
@@ -5922,7 +5938,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(453, <WornItemModel>{
+        new WornItemBase(454, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolGoldWorship",
             "name": "Golden Obol of Worship",
@@ -5934,7 +5950,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(454, <WornItemModel>{
+        new WornItemBase(455, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPlatinumWorship",
             "name": "Platinum Obol of Worship",
@@ -5946,7 +5962,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(455, <WornItemModel>{
+        new WornItemBase(456, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolPinkWorship",
             "name": "Dementia Obol of Worship",
@@ -5958,7 +5974,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(456, <WornItemModel>{
+        new WornItemBase(457, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolAmarokA",
             "name": "Granite Obol of Amarok's Stare",
@@ -5973,7 +5989,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(457, <WornItemModel>{
+        new WornItemBase(458, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolEfauntA",
             "name": "Skeletal Obol of Efaunt's Gaze",
@@ -5988,7 +6004,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(458, <WornItemModel>{
+        new WornItemBase(459, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolChizoarA",
             "name": "Frozen Obol of Chizoar's Rage",
@@ -6000,7 +6016,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(459, <WornItemModel>{
+        new WornItemBase(460, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolSlush",
             "name": "Slushy Obol of Much Dilapidation",
@@ -6014,7 +6030,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(460, <WornItemModel>{
+        new WornItemBase(461, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolLava",
             "name": "Magma Obol of Big Time Domeo",
@@ -6025,7 +6041,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(461, <WornItemModel>{
+        new WornItemBase(462, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolTroll",
             "name": "Jagged Obol of Massive Trolling",
@@ -6041,7 +6057,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(462, <WornItemModel>{
+        new WornItemBase(463, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolFrog",
             "name": "Grumpy Obol of the Grandfrogger",
@@ -6052,7 +6068,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(463, <WornItemModel>{
+        new WornItemBase(464, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolKnight",
             "name": "Vigilant Obol of Ice Guard",
@@ -6068,7 +6084,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(464, <WornItemModel>{
+        new WornItemBase(465, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolKruk",
             "name": "Molten Obol of Dead Divine",
@@ -6083,7 +6099,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(465, <WornItemModel>{
+        new WornItemBase(466, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "ObolEmp",
             "name": "Gilded Obol of the Emperor",
@@ -6099,7 +6115,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(466, <WornItemModel>{
+        new WornItemBase(467, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown0",
             "name": "Pyromancer Robes",
@@ -6115,7 +6131,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(467, <WornItemModel>{
+        new WornItemBase(468, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown1",
             "name": "Cobalt Robe",
@@ -6131,7 +6147,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(468, <WornItemModel>{
+        new WornItemBase(469, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown2",
             "name": "Abyssal Robe",
@@ -6147,7 +6163,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(469, <WornItemModel>{
+        new WornItemBase(470, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown3",
             "name": "Evergreen Robe",
@@ -6163,7 +6179,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(470, <WornItemModel>{
+        new WornItemBase(471, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown4",
             "name": "Silkshard Robe",
@@ -6179,7 +6195,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(471, <WornItemModel>{
+        new WornItemBase(472, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown5",
             "name": "Corsair Uniform",
@@ -6195,7 +6211,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(472, <WornItemModel>{
+        new WornItemBase(473, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown6",
             "name": "Bulwark Armor",
@@ -6211,7 +6227,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(473, <WornItemModel>{
+        new WornItemBase(474, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown7",
             "name": "Time Traveler Outfit",
@@ -6227,7 +6243,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(474, <WornItemModel>{
+        new WornItemBase(475, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown8",
             "name": "Arctic Furcoat",
@@ -6243,7 +6259,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(475, <WornItemModel>{
+        new WornItemBase(476, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentGown9",
             "name": "Celebration Gown",
@@ -6259,7 +6275,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(476, <WornItemModel>{
+        new WornItemBase(477, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain0",
             "name": "Simple Key Chain",
@@ -6270,7 +6286,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(477, <WornItemModel>{
+        new WornItemBase(478, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain1",
             "name": "Leafy Chain",
@@ -6281,7 +6297,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(478, <WornItemModel>{
+        new WornItemBase(479, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain2",
             "name": "Red Sneaker Chain",
@@ -6292,7 +6308,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(479, <WornItemModel>{
+        new WornItemBase(480, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain3",
             "name": "Wartooth Chain",
@@ -6303,7 +6319,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(480, <WornItemModel>{
+        new WornItemBase(481, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain4",
             "name": "8 Ball Chain",
@@ -6314,7 +6330,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(481, <WornItemModel>{
+        new WornItemBase(482, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain5",
             "name": "Piggy Chain",
@@ -6325,7 +6341,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(482, <WornItemModel>{
+        new WornItemBase(483, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain6",
             "name": "Dumbphone Chain",
@@ -6336,7 +6352,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(483, <WornItemModel>{
+        new WornItemBase(484, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain7",
             "name": "Horn Chain",
@@ -6347,7 +6363,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(484, <WornItemModel>{
+        new WornItemBase(485, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain8",
             "name": "Rustic Key Chain",
@@ -6358,7 +6374,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(485, <WornItemModel>{
+        new WornItemBase(486, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain9",
             "name": "Taco Chain",
@@ -6369,7 +6385,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(486, <WornItemModel>{
+        new WornItemBase(487, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain10",
             "name": "Cactus Chain",
@@ -6380,7 +6396,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(487, <WornItemModel>{
+        new WornItemBase(488, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain11",
             "name": "Relic Chain",
@@ -6391,7 +6407,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(488, <WornItemModel>{
+        new WornItemBase(489, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain12",
             "name": "Balloon Dog Chain",
@@ -6402,7 +6418,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(489, <WornItemModel>{
+        new WornItemBase(490, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain13",
             "name": "Frozen Tart Chain",
@@ -6413,7 +6429,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(490, <WornItemModel>{
+        new WornItemBase(491, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain14",
             "name": "Whatamelon Chain",
@@ -6424,7 +6440,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(491, <WornItemModel>{
+        new WornItemBase(492, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain15",
             "name": "9 Ball Chain",
@@ -6435,7 +6451,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(492, <WornItemModel>{
+        new WornItemBase(493, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain16",
             "name": "Pincer Hand Chain",
@@ -6446,7 +6462,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(493, <WornItemModel>{
+        new WornItemBase(494, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain17",
             "name": "Gilded Key Chain",
@@ -6458,7 +6474,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(494, <WornItemModel>{
+        new WornItemBase(495, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain18",
             "name": "Sushi Chain",
@@ -6470,7 +6486,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(495, <WornItemModel>{
+        new WornItemBase(496, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain19",
             "name": "Time Candy Chain",
@@ -6482,7 +6498,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(496, <WornItemModel>{
+        new WornItemBase(497, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain20",
             "name": "Star Blobulyte Galaxy Chain",
@@ -6494,7 +6510,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(497, <WornItemModel>{
+        new WornItemBase(498, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain21",
             "name": "Mmm Donut Chain",
@@ -6506,7 +6522,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(498, <WornItemModel>{
+        new WornItemBase(499, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain22",
             "name": "Negative 7 Chain",
@@ -6518,7 +6534,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(499, <WornItemModel>{
+        new WornItemBase(500, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain23",
             "name": "Diamond Honker Chain",
@@ -6530,7 +6546,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(500, <WornItemModel>{
+        new WornItemBase(501, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain24",
             "name": "BobGoldPickle Chain",
@@ -6542,7 +6558,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(501, <WornItemModel>{
+        new WornItemBase(502, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain25",
             "name": "Eye Owe Ess Chain",
@@ -6554,7 +6570,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(502, <WornItemModel>{
+        new WornItemBase(503, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain26",
             "name": "Key to Desert Chain",
@@ -6566,7 +6582,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(503, <WornItemModel>{
+        new WornItemBase(504, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain27",
             "name": "Key to Mountains Chain",
@@ -6578,7 +6594,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(504, <WornItemModel>{
+        new WornItemBase(505, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain28",
             "name": "Key to Purgatory Chain",
@@ -6590,7 +6606,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(505, <WornItemModel>{
+        new WornItemBase(506, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentKeychain29",
             "name": "Spiritlord Horn Chain",
@@ -6602,7 +6618,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(506, <WornItemModel>{
+        new WornItemBase(507, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools1",
             "name": "Junk Pickaxe",
@@ -6614,7 +6630,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(507, <WornItemModel>{
+        new WornItemBase(508, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools2",
             "name": "Copper Pickaxe",
@@ -6626,7 +6642,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(508, <WornItemModel>{
+        new WornItemBase(509, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools3",
             "name": "Iron Pickaxe",
@@ -6639,7 +6655,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(509, <WornItemModel>{
+        new WornItemBase(510, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools5",
             "name": "Gold Pickaxe",
@@ -6652,7 +6668,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(510, <WornItemModel>{
+        new WornItemBase(511, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools6",
             "name": "Platinum Pickaxe",
@@ -6665,7 +6681,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(511, <WornItemModel>{
+        new WornItemBase(512, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools7",
             "name": "Dementia Pickaxe",
@@ -6678,7 +6694,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(512, <WornItemModel>{
+        new WornItemBase(513, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools11",
             "name": "Void Imperium Pik",
@@ -6691,7 +6707,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(513, <WornItemModel>{
+        new WornItemBase(514, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools8",
             "name": "Lustre Pickaxe",
@@ -6705,7 +6721,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(514, <WornItemModel>{
+        new WornItemBase(515, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools12",
             "name": "Starfire Pickaxe",
@@ -6719,7 +6735,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(515, <WornItemModel>{
+        new WornItemBase(516, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools9",
             "name": "Dreadlo Pickolo",
@@ -6733,7 +6749,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(516, <WornItemModel>{
+        new WornItemBase(517, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools14",
             "name": "Marbiglass Pickaxe",
@@ -6747,7 +6763,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(517, <WornItemModel>{
+        new WornItemBase(518, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools15",
             "name": "Destroyer of the Mollo Gomme",
@@ -6761,7 +6777,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(518, <WornItemModel>{
+        new WornItemBase(519, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools16",
             "name": "Prehistoric Pickaxe",
@@ -6775,7 +6791,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(519, <WornItemModel>{
+        new WornItemBase(520, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools17",
             "name": "Brimstone Pickaxe",
@@ -6789,7 +6805,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(520, <WornItemModel>{
+        new WornItemBase(521, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools10",
             "name": "Poopy Pickaxe",
@@ -6801,7 +6817,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(521, <WornItemModel>{
+        new WornItemBase(522, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentTools13",
             "name": "Skewered Snek",
@@ -6813,7 +6829,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(522, <WornItemModel>{
+        new WornItemBase(523, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet0",
             "name": "Old Hatchet",
@@ -6825,7 +6841,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(523, <WornItemModel>{
+        new WornItemBase(524, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet3",
             "name": "Copper Chopper",
@@ -6838,7 +6854,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(524, <WornItemModel>{
+        new WornItemBase(525, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet1",
             "name": "Iron Hatchet",
@@ -6851,7 +6867,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(525, <WornItemModel>{
+        new WornItemBase(526, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet2b",
             "name": "Stinky Axe",
@@ -6864,7 +6880,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(526, <WornItemModel>{
+        new WornItemBase(527, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet2",
             "name": "Golden Axe",
@@ -6877,7 +6893,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(527, <WornItemModel>{
+        new WornItemBase(528, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet4",
             "name": "Plat Hatchet",
@@ -6890,7 +6906,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(528, <WornItemModel>{
+        new WornItemBase(529, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet5",
             "name": "Dementia Dicer",
@@ -6903,7 +6919,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(529, <WornItemModel>{
+        new WornItemBase(530, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet7",
             "name": "Void Imperium Axe",
@@ -6916,7 +6932,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(530, <WornItemModel>{
+        new WornItemBase(531, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet6",
             "name": "Lustre Logger",
@@ -6929,7 +6945,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(531, <WornItemModel>{
+        new WornItemBase(532, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet8",
             "name": "Starfire Hatchet",
@@ -6943,7 +6959,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(532, <WornItemModel>{
+        new WornItemBase(533, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet9",
             "name": "Dreadlo Hatchet",
@@ -6958,7 +6974,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(533, <WornItemModel>{
+        new WornItemBase(534, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet12",
             "name": "Marbiglass Hatchet",
@@ -6973,7 +6989,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(534, <WornItemModel>{
+        new WornItemBase(535, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet10",
             "name": "Annihilator of the Yggdrasil",
@@ -6988,7 +7004,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(535, <WornItemModel>{
+        new WornItemBase(536, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet11",
             "name": "Grumbie the Hatchet Hammer",
@@ -7000,7 +7016,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(536, <WornItemModel>{
+        new WornItemBase(537, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet13",
             "name": "Prehistoric Choppah",
@@ -7012,7 +7028,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(537, <WornItemModel>{
+        new WornItemBase(538, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentToolsHatchet14",
             "name": "Brimstone Choppah",
@@ -7024,7 +7040,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(538, <WornItemModel>{
+        new WornItemBase(539, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod1",
             "name": "Wood Fishing Rod",
@@ -7036,7 +7052,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(539, <WornItemModel>{
+        new WornItemBase(540, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod2",
             "name": "Copper Fish Rod",
@@ -7048,7 +7064,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(540, <WornItemModel>{
+        new WornItemBase(541, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod3",
             "name": "Iron Fishing Rod",
@@ -7061,7 +7077,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(541, <WornItemModel>{
+        new WornItemBase(542, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod4",
             "name": "Gold Fishing Rod",
@@ -7074,7 +7090,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(542, <WornItemModel>{
+        new WornItemBase(543, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod5",
             "name": "Plat Fishing Rod",
@@ -7086,7 +7102,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(543, <WornItemModel>{
+        new WornItemBase(544, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod6",
             "name": "Dementia Rod for Fishing",
@@ -7098,7 +7114,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(544, <WornItemModel>{
+        new WornItemBase(545, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod7",
             "name": "Void Imperium Rod",
@@ -7110,7 +7126,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(545, <WornItemModel>{
+        new WornItemBase(546, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod8",
             "name": "Lustre Rod",
@@ -7122,7 +7138,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(546, <WornItemModel>{
+        new WornItemBase(547, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod9",
             "name": "Starfire Rod",
@@ -7134,7 +7150,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(547, <WornItemModel>{
+        new WornItemBase(548, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod10",
             "name": "Dreadlo Rod",
@@ -7146,7 +7162,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(548, <WornItemModel>{
+        new WornItemBase(549, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod11",
             "name": "Marbiglass Rod",
@@ -7158,7 +7174,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(549, <WornItemModel>{
+        new WornItemBase(550, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod12",
             "name": "Angler of the Iliunne",
@@ -7170,7 +7186,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(550, <WornItemModel>{
+        new WornItemBase(551, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod13",
             "name": "Prehistoric Rod",
@@ -7182,7 +7198,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(551, <WornItemModel>{
+        new WornItemBase(552, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "FishingRod14",
             "name": "Brimstone Rod",
@@ -7194,7 +7210,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(552, <WornItemModel>{
+        new WornItemBase(553, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet1",
             "name": "Bug Net",
@@ -7206,7 +7222,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(553, <WornItemModel>{
+        new WornItemBase(554, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet2",
             "name": "Copper Netted Net",
@@ -7219,7 +7235,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(554, <WornItemModel>{
+        new WornItemBase(555, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet3",
             "name": "Reinforced Net",
@@ -7232,7 +7248,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(555, <WornItemModel>{
+        new WornItemBase(556, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet4",
             "name": "Golden Net",
@@ -7245,7 +7261,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(556, <WornItemModel>{
+        new WornItemBase(557, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet5",
             "name": "Platinet",
@@ -7258,7 +7274,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(557, <WornItemModel>{
+        new WornItemBase(558, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet6",
             "name": "Dementia Net",
@@ -7271,7 +7287,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(558, <WornItemModel>{
+        new WornItemBase(559, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet7",
             "name": "Void Imperium Net",
@@ -7284,7 +7300,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(559, <WornItemModel>{
+        new WornItemBase(560, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet8",
             "name": "Lustre Netting",
@@ -7297,7 +7313,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(560, <WornItemModel>{
+        new WornItemBase(561, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet9",
             "name": "Starfire Trim Netting",
@@ -7310,7 +7326,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(561, <WornItemModel>{
+        new WornItemBase(562, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet10",
             "name": "Dreadlo Matted Netting",
@@ -7323,7 +7339,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(562, <WornItemModel>{
+        new WornItemBase(563, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet11",
             "name": "Marbiglass Netting",
@@ -7336,7 +7352,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(563, <WornItemModel>{
+        new WornItemBase(564, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet12",
             "name": "Wrangler of the Qoxzul",
@@ -7349,7 +7365,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(564, <WornItemModel>{
+        new WornItemBase(565, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet13",
             "name": "Prehistoric Netting",
@@ -7362,7 +7378,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(565, <WornItemModel>{
+        new WornItemBase(566, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "CatchingNet14",
             "name": "Brimstone Netting",
@@ -7375,7 +7391,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(566, <WornItemModel>{
+        new WornItemBase(567, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet1",
             "name": "Cardboard Traps",
@@ -7387,7 +7403,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(567, <WornItemModel>{
+        new WornItemBase(568, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet2",
             "name": "Silkskin Traps",
@@ -7399,7 +7415,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(568, <WornItemModel>{
+        new WornItemBase(569, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet3",
             "name": "Wooden Traps",
@@ -7411,7 +7427,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(569, <WornItemModel>{
+        new WornItemBase(570, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet4",
             "name": "Natural Traps",
@@ -7423,7 +7439,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(570, <WornItemModel>{
+        new WornItemBase(571, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet5",
             "name": "Steel Traps",
@@ -7435,7 +7451,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(571, <WornItemModel>{
+        new WornItemBase(572, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet6",
             "name": "Meaty Traps",
@@ -7447,7 +7463,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(572, <WornItemModel>{
+        new WornItemBase(573, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet7",
             "name": "Royal Traps",
@@ -7459,7 +7475,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(573, <WornItemModel>{
+        new WornItemBase(574, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet8",
             "name": "Egalitarian Traps",
@@ -7471,7 +7487,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(574, <WornItemModel>{
+        new WornItemBase(575, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet9",
             "name": "Forbidden Traps",
@@ -7483,7 +7499,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(575, <WornItemModel>{
+        new WornItemBase(576, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet10",
             "name": "Containment of the Zrgyios",
@@ -7495,7 +7511,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(576, <WornItemModel>{
+        new WornItemBase(577, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet11",
             "name": "Prehistoric Traps",
@@ -7507,7 +7523,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(577, <WornItemModel>{
+        new WornItemBase(578, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "TrapBoxSet12",
             "name": "Brimstone Traps",
@@ -7519,7 +7535,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(578, <WornItemModel>{
+        new WornItemBase(579, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull1",
             "name": "Wax Skull",
@@ -7531,7 +7547,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(579, <WornItemModel>{
+        new WornItemBase(580, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull2",
             "name": "Ceramic Skull",
@@ -7543,7 +7559,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(580, <WornItemModel>{
+        new WornItemBase(581, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull3",
             "name": "Horned Skull",
@@ -7555,7 +7571,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(581, <WornItemModel>{
+        new WornItemBase(582, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull4",
             "name": "Prickle Skull",
@@ -7567,7 +7583,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(582, <WornItemModel>{
+        new WornItemBase(583, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull5",
             "name": "Manifested Skull",
@@ -7579,7 +7595,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(583, <WornItemModel>{
+        new WornItemBase(584, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull6",
             "name": "Glauss Skull",
@@ -7591,7 +7607,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(584, <WornItemModel>{
+        new WornItemBase(585, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull7",
             "name": "Luciferian Skull",
@@ -7603,7 +7619,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(585, <WornItemModel>{
+        new WornItemBase(586, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull8",
             "name": "Slush Skull",
@@ -7615,7 +7631,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(586, <WornItemModel>{
+        new WornItemBase(587, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull9",
             "name": "Dreadnaught Skull",
@@ -7626,7 +7642,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(587, <WornItemModel>{
+        new WornItemBase(588, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull10",
             "name": "Cultist Skull",
@@ -7637,7 +7653,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(588, <WornItemModel>{
+        new WornItemBase(589, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull11",
             "name": "Crystal Skull of Esquire Vnoze",
@@ -7648,7 +7664,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(589, <WornItemModel>{
+        new WornItemBase(590, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull12",
             "name": "Prehistoric Skull",
@@ -7659,7 +7675,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(590, <WornItemModel>{
+        new WornItemBase(591, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "WorshipSkull13",
             "name": "Brimstone Skull",
@@ -7670,7 +7686,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(591, <WornItemModel>{
+        new WornItemBase(592, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DNAgun0",
             "name": "Sappy DNA Splicer",
@@ -7686,7 +7702,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(592, <WornItemModel>{
+        new WornItemBase(593, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DNAgun1",
             "name": "Bolstered DNA Splicer",
@@ -7702,7 +7718,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(593, <WornItemModel>{
+        new WornItemBase(594, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DNAgun2",
             "name": "Double Barreled DNA Splicer",
@@ -7718,7 +7734,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(594, <WornItemModel>{
+        new WornItemBase(595, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DNAgun3",
             "name": "Ergonomic DNA Splicer",
@@ -7734,7 +7750,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(595, <WornItemModel>{
+        new WornItemBase(596, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentWandsArc0",
             "name": "Arcanist Staff",
@@ -7745,7 +7761,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(596, <WornItemModel>{
+        new WornItemBase(597, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBowsTempest0",
             "name": "Tempest Bow of Dust",
@@ -7756,7 +7772,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(597, <WornItemModel>{
+        new WornItemBase(598, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBowsTempest1",
             "name": "Tempest Bow of Ice",
@@ -7767,7 +7783,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(598, <WornItemModel>{
+        new WornItemBase(599, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBowsTempest2",
             "name": "Tempest Bow of Fire",
@@ -7778,7 +7794,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(599, <WornItemModel>{
+        new WornItemBase(600, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBowsTempest3",
             "name": "Tempest Bow of Wind",
@@ -7789,7 +7805,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(600, <WornItemModel>{
+        new WornItemBase(601, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentBowsTempest4",
             "name": "Tempest Bow of Grass",
@@ -7800,7 +7816,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(601, <WornItemModel>{
+        new WornItemBase(602, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsTempest4",
             "name": "Tempest Ring of Power",
@@ -7811,7 +7827,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(602, <WornItemModel>{
+        new WornItemBase(603, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentRingsTempest7",
             "name": "Tempest Ring of Death",
@@ -7822,7 +7838,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(603, <WornItemModel>{
+        new WornItemBase(604, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchA1",
             "name": "Boxing Gloves I",
@@ -7833,7 +7849,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(604, <WornItemModel>{
+        new WornItemBase(605, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchA2",
             "name": "Boxing Gloves II",
@@ -7844,7 +7860,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(605, <WornItemModel>{
+        new WornItemBase(606, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchA3",
             "name": "Boxing Gloves III",
@@ -7855,7 +7871,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(606, <WornItemModel>{
+        new WornItemBase(607, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchA4",
             "name": "Boxing Gloves IV",
@@ -7866,7 +7882,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(607, <WornItemModel>{
+        new WornItemBase(608, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchA5",
             "name": "Boxing Gloves V",
@@ -7877,7 +7893,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(608, <WornItemModel>{
+        new WornItemBase(609, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchB1",
             "name": "The Stingers I",
@@ -7888,7 +7904,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(609, <WornItemModel>{
+        new WornItemBase(610, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchB2",
             "name": "The Stingers II",
@@ -7899,7 +7915,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(610, <WornItemModel>{
+        new WornItemBase(611, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchB3",
             "name": "The Stingers III",
@@ -7910,7 +7926,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(611, <WornItemModel>{
+        new WornItemBase(612, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchB4",
             "name": "The Stingers IV",
@@ -7921,7 +7937,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(612, <WornItemModel>{
+        new WornItemBase(613, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchB5",
             "name": "The Stingers V",
@@ -7932,7 +7948,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(613, <WornItemModel>{
+        new WornItemBase(614, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchC1",
             "name": "Bandage Wraps I",
@@ -7943,7 +7959,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(614, <WornItemModel>{
+        new WornItemBase(615, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchC2",
             "name": "Bandage Wraps II",
@@ -7954,7 +7970,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(615, <WornItemModel>{
+        new WornItemBase(616, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchC3",
             "name": "Bandage Wraps III",
@@ -7965,7 +7981,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(616, <WornItemModel>{
+        new WornItemBase(617, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchC4",
             "name": "Bandage Wraps IV",
@@ -7976,7 +7992,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(617, <WornItemModel>{
+        new WornItemBase(618, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchC5",
             "name": "Bandage Wraps V",
@@ -7987,7 +8003,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(618, <WornItemModel>{
+        new WornItemBase(619, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchD1",
             "name": "Uninflated Glove I",
@@ -7998,7 +8014,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(619, <WornItemModel>{
+        new WornItemBase(620, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchD2",
             "name": "Uninflated Glove II",
@@ -8009,7 +8025,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(620, <WornItemModel>{
+        new WornItemBase(621, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchD3",
             "name": "Uninflated Glove III",
@@ -8020,7 +8036,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(621, <WornItemModel>{
+        new WornItemBase(622, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchD4",
             "name": "Uninflated Glove IV",
@@ -8031,7 +8047,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(622, <WornItemModel>{
+        new WornItemBase(623, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchD5",
             "name": "Uninflated Glove V",
@@ -8042,7 +8058,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(623, <WornItemModel>{
+        new WornItemBase(624, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchE1",
             "name": "Eclectic Ordeal I",
@@ -8053,7 +8069,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(624, <WornItemModel>{
+        new WornItemBase(625, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchE2",
             "name": "Eclectic Ordeal II",
@@ -8064,7 +8080,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(625, <WornItemModel>{
+        new WornItemBase(626, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchE3",
             "name": "Eclectic Ordeal III",
@@ -8075,7 +8091,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(626, <WornItemModel>{
+        new WornItemBase(627, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchE4",
             "name": "Eclectic Ordeal IV",
@@ -8086,7 +8102,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(627, <WornItemModel>{
+        new WornItemBase(628, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchE5",
             "name": "Eclectic Ordeal V",
@@ -8097,10 +8113,10 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(628, <WornItemModel>{
+        new WornItemBase(629, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchF1",
-            "name": "Eclectic Ordeal I",
+            "name": "Knuckle Sabres I",
             "total": WornTotalEnum.WORN,
             "amounts": {
                 "Dung_Power": 42
@@ -8108,10 +8124,10 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(629, <WornItemModel>{
+        new WornItemBase(630, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchF2",
-            "name": "Eclectic Ordeal II",
+            "name": "Knuckle Sabres II",
             "total": WornTotalEnum.WORN,
             "amounts": {
                 "Dung_Power": 44
@@ -8119,10 +8135,10 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(630, <WornItemModel>{
+        new WornItemBase(631, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchF3",
-            "name": "Eclectic Ordeal III",
+            "name": "Knuckle Sabres III",
             "total": WornTotalEnum.WORN,
             "amounts": {
                 "Dung_Power": 46
@@ -8130,10 +8146,10 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(631, <WornItemModel>{
+        new WornItemBase(632, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchF4",
-            "name": "Eclectic Ordeal IV",
+            "name": "Knuckle Sabres IV",
             "total": WornTotalEnum.WORN,
             "amounts": {
                 "Dung_Power": 48
@@ -8141,10 +8157,10 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(632, <WornItemModel>{
+        new WornItemBase(633, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponPunchF5",
-            "name": "Eclectic Ordeal V",
+            "name": "Knuckle Sabres V",
             "total": WornTotalEnum.WORN,
             "amounts": {
                 "Dung_Power": 50
@@ -8152,7 +8168,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(633, <WornItemModel>{
+        new WornItemBase(634, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordA1",
             "name": "Wooden Spear I",
@@ -8163,7 +8179,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(634, <WornItemModel>{
+        new WornItemBase(635, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordA2",
             "name": "Wooden Spear II",
@@ -8174,7 +8190,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(635, <WornItemModel>{
+        new WornItemBase(636, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordA3",
             "name": "Wooden Spear III",
@@ -8185,7 +8201,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(636, <WornItemModel>{
+        new WornItemBase(637, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordA4",
             "name": "Wooden Spear IV",
@@ -8196,7 +8212,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(637, <WornItemModel>{
+        new WornItemBase(638, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordA5",
             "name": "Wooden Spear V",
@@ -8207,7 +8223,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(638, <WornItemModel>{
+        new WornItemBase(639, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordB1",
             "name": "Steel Axe I",
@@ -8218,7 +8234,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(639, <WornItemModel>{
+        new WornItemBase(640, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordB2",
             "name": "Steel Axe II",
@@ -8229,7 +8245,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(640, <WornItemModel>{
+        new WornItemBase(641, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordB3",
             "name": "Steel Axe III",
@@ -8240,7 +8256,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(641, <WornItemModel>{
+        new WornItemBase(642, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordB4",
             "name": "Steel Axe IV",
@@ -8251,7 +8267,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(642, <WornItemModel>{
+        new WornItemBase(643, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordB5",
             "name": "Steel Axe V",
@@ -8262,7 +8278,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(643, <WornItemModel>{
+        new WornItemBase(644, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordC1",
             "name": "Royal Bayonet I",
@@ -8273,7 +8289,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(644, <WornItemModel>{
+        new WornItemBase(645, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordC2",
             "name": "Royal Bayonet II",
@@ -8284,7 +8300,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(645, <WornItemModel>{
+        new WornItemBase(646, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordC3",
             "name": "Royal Bayonet III",
@@ -8295,7 +8311,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(646, <WornItemModel>{
+        new WornItemBase(647, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordC4",
             "name": "Royal Bayonet IV",
@@ -8306,7 +8322,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(647, <WornItemModel>{
+        new WornItemBase(648, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordC5",
             "name": "Royal Bayonet V",
@@ -8317,7 +8333,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(648, <WornItemModel>{
+        new WornItemBase(649, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordD1",
             "name": "Enforced Slasher I",
@@ -8328,7 +8344,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(649, <WornItemModel>{
+        new WornItemBase(650, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordD2",
             "name": "Enforced Slasher II",
@@ -8339,7 +8355,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(650, <WornItemModel>{
+        new WornItemBase(651, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordD3",
             "name": "Enforced Slasher III",
@@ -8350,7 +8366,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(651, <WornItemModel>{
+        new WornItemBase(652, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordD4",
             "name": "Enforced Slasher IV",
@@ -8361,7 +8377,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(652, <WornItemModel>{
+        new WornItemBase(653, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordD5",
             "name": "Enforced Slasher V",
@@ -8372,7 +8388,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(653, <WornItemModel>{
+        new WornItemBase(654, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordE1",
             "name": "The Ice Breaker I",
@@ -8383,7 +8399,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(654, <WornItemModel>{
+        new WornItemBase(655, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordE2",
             "name": "The Ice Breaker II",
@@ -8394,7 +8410,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(655, <WornItemModel>{
+        new WornItemBase(656, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordE3",
             "name": "The Ice Breaker III",
@@ -8405,7 +8421,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(656, <WornItemModel>{
+        new WornItemBase(657, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordE4",
             "name": "The Ice Breaker IV",
@@ -8416,7 +8432,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(657, <WornItemModel>{
+        new WornItemBase(658, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordE5",
             "name": "The Ice Breaker V",
@@ -8427,7 +8443,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(658, <WornItemModel>{
+        new WornItemBase(659, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordF1",
             "name": "Deuscythe I",
@@ -8438,7 +8454,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(659, <WornItemModel>{
+        new WornItemBase(660, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordF2",
             "name": "Deuscythe II",
@@ -8449,7 +8465,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(660, <WornItemModel>{
+        new WornItemBase(661, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordF3",
             "name": "Deuscythe III",
@@ -8460,7 +8476,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(661, <WornItemModel>{
+        new WornItemBase(662, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordF4",
             "name": "Deuscythe IV",
@@ -8471,7 +8487,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(662, <WornItemModel>{
+        new WornItemBase(663, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSwordF5",
             "name": "Deuscythe V",
@@ -8482,7 +8498,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(663, <WornItemModel>{
+        new WornItemBase(664, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowA1",
             "name": "Wooden Bow I",
@@ -8493,7 +8509,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(664, <WornItemModel>{
+        new WornItemBase(665, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowA2",
             "name": "Wooden Bow II",
@@ -8504,7 +8520,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(665, <WornItemModel>{
+        new WornItemBase(666, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowA3",
             "name": "Wooden Bow III",
@@ -8515,7 +8531,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(666, <WornItemModel>{
+        new WornItemBase(667, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowA4",
             "name": "Wooden Bow IV",
@@ -8526,7 +8542,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(667, <WornItemModel>{
+        new WornItemBase(668, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowA5",
             "name": "Wooden Bow V",
@@ -8537,7 +8553,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(668, <WornItemModel>{
+        new WornItemBase(669, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowB1",
             "name": "Birch Longbow I",
@@ -8548,7 +8564,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(669, <WornItemModel>{
+        new WornItemBase(670, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowB2",
             "name": "Birch Longbow II",
@@ -8559,7 +8575,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(670, <WornItemModel>{
+        new WornItemBase(671, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowB3",
             "name": "Birch Longbow III",
@@ -8570,7 +8586,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(671, <WornItemModel>{
+        new WornItemBase(672, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowB4",
             "name": "Birch Longbow IV",
@@ -8581,7 +8597,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(672, <WornItemModel>{
+        new WornItemBase(673, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowB5",
             "name": "Birch Longbow V",
@@ -8592,7 +8608,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(673, <WornItemModel>{
+        new WornItemBase(674, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowC1",
             "name": "Spiked Menace I",
@@ -8603,7 +8619,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(674, <WornItemModel>{
+        new WornItemBase(675, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowC2",
             "name": "Spiked Menace II",
@@ -8614,7 +8630,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(675, <WornItemModel>{
+        new WornItemBase(676, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowC3",
             "name": "Spiked Menace III",
@@ -8625,7 +8641,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(676, <WornItemModel>{
+        new WornItemBase(677, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowC4",
             "name": "Spiked Menace IV",
@@ -8636,7 +8652,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(677, <WornItemModel>{
+        new WornItemBase(678, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowC5",
             "name": "Spiked Menace V",
@@ -8647,7 +8663,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(678, <WornItemModel>{
+        new WornItemBase(679, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowD1",
             "name": "Pharoah Bow I",
@@ -8658,7 +8674,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(679, <WornItemModel>{
+        new WornItemBase(680, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowD2",
             "name": "Pharoah Bow II",
@@ -8669,7 +8685,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(680, <WornItemModel>{
+        new WornItemBase(681, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowD3",
             "name": "Pharoah Bow III",
@@ -8680,7 +8696,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(681, <WornItemModel>{
+        new WornItemBase(682, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowD4",
             "name": "Pharoah Bow IV",
@@ -8691,7 +8707,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(682, <WornItemModel>{
+        new WornItemBase(683, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowD5",
             "name": "Pharoah Bow V",
@@ -8702,7 +8718,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(683, <WornItemModel>{
+        new WornItemBase(684, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowE1",
             "name": "Blizzard Bow I",
@@ -8713,7 +8729,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(684, <WornItemModel>{
+        new WornItemBase(685, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowE2",
             "name": "Blizzard Bow II",
@@ -8724,7 +8740,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(685, <WornItemModel>{
+        new WornItemBase(686, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowE3",
             "name": "Blizzard Bow III",
@@ -8735,7 +8751,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(686, <WornItemModel>{
+        new WornItemBase(687, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowE4",
             "name": "Blizzard Bow IV",
@@ -8746,7 +8762,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(687, <WornItemModel>{
+        new WornItemBase(688, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowE5",
             "name": "Blizzard Bow V",
@@ -8757,7 +8773,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(688, <WornItemModel>{
+        new WornItemBase(689, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowF1",
             "name": "Blackhole Bow I",
@@ -8768,7 +8784,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(689, <WornItemModel>{
+        new WornItemBase(690, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowF2",
             "name": "Blackhole Bow II",
@@ -8779,7 +8795,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(690, <WornItemModel>{
+        new WornItemBase(691, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowF3",
             "name": "Blackhole Bow III",
@@ -8790,7 +8806,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(691, <WornItemModel>{
+        new WornItemBase(692, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowF4",
             "name": "Blackhole Bow IV",
@@ -8801,7 +8817,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(692, <WornItemModel>{
+        new WornItemBase(693, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBowF5",
             "name": "Blackhole Bow V",
@@ -8812,7 +8828,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(693, <WornItemModel>{
+        new WornItemBase(694, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandA1",
             "name": "Gnarled Wand I",
@@ -8823,7 +8839,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(694, <WornItemModel>{
+        new WornItemBase(695, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandA2",
             "name": "Gnarled Wand II",
@@ -8834,7 +8850,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(695, <WornItemModel>{
+        new WornItemBase(696, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandA3",
             "name": "Gnarled Wand III",
@@ -8845,7 +8861,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(696, <WornItemModel>{
+        new WornItemBase(697, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandA4",
             "name": "Gnarled Wand IV",
@@ -8856,7 +8872,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(697, <WornItemModel>{
+        new WornItemBase(698, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandA5",
             "name": "Gnarled Wand V",
@@ -8867,7 +8883,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(698, <WornItemModel>{
+        new WornItemBase(699, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandB1",
             "name": "Quarterstaff I",
@@ -8878,7 +8894,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(699, <WornItemModel>{
+        new WornItemBase(700, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandB2",
             "name": "Quarterstaff II",
@@ -8889,7 +8905,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(700, <WornItemModel>{
+        new WornItemBase(701, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandB3",
             "name": "Quarterstaff III",
@@ -8900,7 +8916,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(701, <WornItemModel>{
+        new WornItemBase(702, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandB4",
             "name": "Quarterstaff IV",
@@ -8911,7 +8927,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(702, <WornItemModel>{
+        new WornItemBase(703, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandB5",
             "name": "Quarterstaff V",
@@ -8922,7 +8938,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(703, <WornItemModel>{
+        new WornItemBase(704, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandC1",
             "name": "Starlight I",
@@ -8933,7 +8949,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(704, <WornItemModel>{
+        new WornItemBase(705, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandC2",
             "name": "Starlight II",
@@ -8944,7 +8960,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(705, <WornItemModel>{
+        new WornItemBase(706, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandC3",
             "name": "Starlight III",
@@ -8955,7 +8971,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(706, <WornItemModel>{
+        new WornItemBase(707, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandC4",
             "name": "Starlight IV",
@@ -8966,7 +8982,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(707, <WornItemModel>{
+        new WornItemBase(708, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandC5",
             "name": "Starlight V",
@@ -8977,7 +8993,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(708, <WornItemModel>{
+        new WornItemBase(709, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandD1",
             "name": "Crows Nest I",
@@ -8988,7 +9004,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(709, <WornItemModel>{
+        new WornItemBase(710, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandD2",
             "name": "Crows Nest II",
@@ -8999,7 +9015,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(710, <WornItemModel>{
+        new WornItemBase(711, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandD3",
             "name": "Crows Nest III",
@@ -9010,7 +9026,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(711, <WornItemModel>{
+        new WornItemBase(712, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandD4",
             "name": "Crows Nest IV",
@@ -9021,7 +9037,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(712, <WornItemModel>{
+        new WornItemBase(713, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandD5",
             "name": "Crows Nest V",
@@ -9032,7 +9048,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(713, <WornItemModel>{
+        new WornItemBase(714, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandE1",
             "name": "Spriggly Storm I",
@@ -9043,7 +9059,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(714, <WornItemModel>{
+        new WornItemBase(715, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandE2",
             "name": "Spriggly Storm II",
@@ -9054,7 +9070,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(715, <WornItemModel>{
+        new WornItemBase(716, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandE3",
             "name": "Spriggly Storm III",
@@ -9065,7 +9081,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(716, <WornItemModel>{
+        new WornItemBase(717, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandE4",
             "name": "Spriggly Storm IV",
@@ -9076,7 +9092,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(717, <WornItemModel>{
+        new WornItemBase(718, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandE5",
             "name": "Spriggly Storm V",
@@ -9087,7 +9103,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(718, <WornItemModel>{
+        new WornItemBase(719, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandF1",
             "name": "Grey Gatsby I",
@@ -9098,7 +9114,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(719, <WornItemModel>{
+        new WornItemBase(720, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandF2",
             "name": "Grey Gatsby II",
@@ -9109,7 +9125,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(720, <WornItemModel>{
+        new WornItemBase(721, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandF3",
             "name": "Grey Gatsby III",
@@ -9120,7 +9136,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(721, <WornItemModel>{
+        new WornItemBase(722, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandF4",
             "name": "Grey Gatsby IV",
@@ -9131,7 +9147,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(722, <WornItemModel>{
+        new WornItemBase(723, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWandF5",
             "name": "Grey Gatsby V",
@@ -9142,7 +9158,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(723, <WornItemModel>{
+        new WornItemBase(724, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponSword1",
             "name": "Wooden Spear",
@@ -9153,7 +9169,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(724, <WornItemModel>{
+        new WornItemBase(725, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponWand1",
             "name": "Wooden Spear",
@@ -9164,7 +9180,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(725, <WornItemModel>{
+        new WornItemBase(726, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungWeaponBow1",
             "name": "Wooden Spear",
@@ -9175,7 +9191,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(726, <WornItemModel>{
+        new WornItemBase(727, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentHats0",
             "name": "Field Brim",
@@ -9187,7 +9203,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(727, <WornItemModel>{
+        new WornItemBase(728, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentHats1",
             "name": "Grassy Brim",
@@ -9199,7 +9215,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(728, <WornItemModel>{
+        new WornItemBase(729, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentHats2",
             "name": "Winter Brim",
@@ -9211,7 +9227,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(729, <WornItemModel>{
+        new WornItemBase(730, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentHats3",
             "name": "Maize Brim",
@@ -9223,7 +9239,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(730, <WornItemModel>{
+        new WornItemBase(731, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentHats4",
             "name": "The Crow Perch",
@@ -9235,7 +9251,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(731, <WornItemModel>{
+        new WornItemBase(732, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShirt0",
             "name": "White Tee",
@@ -9247,7 +9263,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(732, <WornItemModel>{
+        new WornItemBase(733, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShirt1",
             "name": "Green Shirt",
@@ -9259,7 +9275,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(733, <WornItemModel>{
+        new WornItemBase(734, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShirt2",
             "name": "Blue Stripe Tee",
@@ -9271,7 +9287,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(734, <WornItemModel>{
+        new WornItemBase(735, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShirt3",
             "name": "Purple Diagonal Striped Shirt",
@@ -9283,7 +9299,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(735, <WornItemModel>{
+        new WornItemBase(736, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShirt4",
             "name": "Solar Shirt",
@@ -9295,7 +9311,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(736, <WornItemModel>{
+        new WornItemBase(737, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPants0",
             "name": "Boring Jeans",
@@ -9307,7 +9323,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(737, <WornItemModel>{
+        new WornItemBase(738, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPants1",
             "name": "Camo Jeans",
@@ -9319,7 +9335,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(738, <WornItemModel>{
+        new WornItemBase(739, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPants2",
             "name": "Sandblasted Jeans",
@@ -9331,7 +9347,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(739, <WornItemModel>{
+        new WornItemBase(740, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPants3",
             "name": "Royale Jeans",
@@ -9343,7 +9359,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(740, <WornItemModel>{
+        new WornItemBase(741, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPants4",
             "name": "Pop Lock and Drop Jeans",
@@ -9355,7 +9371,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(741, <WornItemModel>{
+        new WornItemBase(742, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShoes0",
             "name": "Dull Flops",
@@ -9366,7 +9382,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(742, <WornItemModel>{
+        new WornItemBase(743, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShoes1",
             "name": "Flap Flops",
@@ -9377,7 +9393,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(743, <WornItemModel>{
+        new WornItemBase(744, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShoes2",
             "name": "Floop Floops",
@@ -9388,7 +9404,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(744, <WornItemModel>{
+        new WornItemBase(745, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShoes3",
             "name": "Fluppo Wuppos",
@@ -9399,7 +9415,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(745, <WornItemModel>{
+        new WornItemBase(746, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentShoes4",
             "name": "Flipper Snapper Slipper Floppers",
@@ -9410,7 +9426,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(746, <WornItemModel>{
+        new WornItemBase(747, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPendant0",
             "name": "Quartz Pendant",
@@ -9421,7 +9437,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(747, <WornItemModel>{
+        new WornItemBase(748, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPendant1",
             "name": "Shruck Stone Pendant",
@@ -9432,7 +9448,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(748, <WornItemModel>{
+        new WornItemBase(749, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPendant2",
             "name": "Skydive Pendant",
@@ -9443,7 +9459,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(749, <WornItemModel>{
+        new WornItemBase(750, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPendant3",
             "name": "Maegatia Pendant",
@@ -9454,7 +9470,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(750, <WornItemModel>{
+        new WornItemBase(751, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentPendant4",
             "name": "Lava Diamond Double Pendant",
@@ -9465,7 +9481,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(751, <WornItemModel>{
+        new WornItemBase(752, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentRings0",
             "name": "Silver Ring",
@@ -9479,7 +9495,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(752, <WornItemModel>{
+        new WornItemBase(753, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentRings1",
             "name": "Booger Ring",
@@ -9493,7 +9509,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(753, <WornItemModel>{
+        new WornItemBase(754, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentRings2",
             "name": "Cold Fusion Rock Ring",
@@ -9507,7 +9523,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(754, <WornItemModel>{
+        new WornItemBase(755, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentRings3",
             "name": "Creeper Peeper Ring",
@@ -9521,7 +9537,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(755, <WornItemModel>{
+        new WornItemBase(756, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "DungEquipmentRings4",
             "name": "Jewels of the Setting Sun",
@@ -9535,7 +9551,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": true
         }),
-        new WornItemBase(756, <WornItemModel>{
+        new WornItemBase(757, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy1",
             "name": "King of Food",
@@ -9551,7 +9567,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(757, <WornItemModel>{
+        new WornItemBase(758, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy2",
             "name": "Lucky Lad",
@@ -9562,7 +9578,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(758, <WornItemModel>{
+        new WornItemBase(759, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy3",
             "name": "Club Member",
@@ -9574,7 +9590,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(759, <WornItemModel>{
+        new WornItemBase(760, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy4",
             "name": "I Made This Game",
@@ -9585,7 +9601,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(760, <WornItemModel>{
+        new WornItemBase(761, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy5",
             "name": "Dice Dynamo",
@@ -9597,7 +9613,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(761, <WornItemModel>{
+        new WornItemBase(762, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy6",
             "name": "Blunder Hero",
@@ -9613,7 +9629,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(762, <WornItemModel>{
+        new WornItemBase(763, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy7",
             "name": "Original Gamer",
@@ -9627,7 +9643,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(763, <WornItemModel>{
+        new WornItemBase(764, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy8",
             "name": "Trailblazer",
@@ -9642,7 +9658,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(764, <WornItemModel>{
+        new WornItemBase(765, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy9",
             "name": "Ultra Unboxer",
@@ -9657,7 +9673,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(765, <WornItemModel>{
+        new WornItemBase(766, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy10",
             "name": "Critter Baron",
@@ -9668,7 +9684,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(766, <WornItemModel>{
+        new WornItemBase(767, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy11",
             "name": "YumYum Sheriff",
@@ -9684,7 +9700,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(767, <WornItemModel>{
+        new WornItemBase(768, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy12",
             "name": "Megalodon",
@@ -9697,7 +9713,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(768, <WornItemModel>{
+        new WornItemBase(769, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy13",
             "name": "Club Maestro",
@@ -9710,7 +9726,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(769, <WornItemModel>{
+        new WornItemBase(770, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy14",
             "name": "Beach Bro",
@@ -9725,7 +9741,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(770, <WornItemModel>{
+        new WornItemBase(771, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy15",
             "name": "Frost Prince",
@@ -9741,7 +9757,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(771, <WornItemModel>{
+        new WornItemBase(772, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy16",
             "name": "Idle Skiller",
@@ -9756,7 +9772,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(772, <WornItemModel>{
+        new WornItemBase(773, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy17",
             "name": "One of the Divine",
@@ -9771,7 +9787,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(773, <WornItemModel>{
+        new WornItemBase(774, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy18",
             "name": "Master of Nothing",
@@ -9786,7 +9802,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(774, <WornItemModel>{
+        new WornItemBase(775, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy19",
             "name": "Nebula Royal",
@@ -9800,7 +9816,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(775, <WornItemModel>{
+        new WornItemBase(776, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy20",
             "name": "Luckier Lad",
@@ -9811,7 +9827,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(776, <WornItemModel>{
+        new WornItemBase(777, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy21",
             "name": "Baller",
@@ -9827,7 +9843,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(777, <WornItemModel>{
+        new WornItemBase(778, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy22",
             "name": "Gladiator",
@@ -9838,7 +9854,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(778, <WornItemModel>{
+        new WornItemBase(779, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy23",
             "name": "Heroic Spirit",
@@ -9854,7 +9870,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(779, <WornItemModel>{
+        new WornItemBase(780, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy24",
             "name": "Nine Dart Finish",
@@ -9866,7 +9882,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(780, <WornItemModel>{
+        new WornItemBase(781, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "Trophy25",
             "name": "Luckiest Lad",
@@ -9877,7 +9893,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(781, <WornItemModel>{
+        new WornItemBase(782, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag1",
             "name": "Riftwalker Nametag",
@@ -9892,7 +9908,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(782, <WornItemModel>{
+        new WornItemBase(783, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag2",
             "name": "Lava's Awesome Nametag",
@@ -9908,7 +9924,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(783, <WornItemModel>{
+        new WornItemBase(784, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag3",
             "name": "Balling Nametag",
@@ -9923,7 +9939,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(784, <WornItemModel>{
+        new WornItemBase(785, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag4",
             "name": "Vman Nametag",
@@ -9935,7 +9951,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(785, <WornItemModel>{
+        new WornItemBase(786, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag5",
             "name": "Spring Flowers Nametag",
@@ -9949,7 +9965,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(786, <WornItemModel>{
+        new WornItemBase(787, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag6b",
             "name": "Trash Tuna Nametag",
@@ -9960,7 +9976,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(787, <WornItemModel>{
+        new WornItemBase(788, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag7",
             "name": "Island Adventurer Nametag",
@@ -9975,7 +9991,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(788, <WornItemModel>{
+        new WornItemBase(789, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag8",
             "name": "Summer Shovel Nametag",
@@ -9990,7 +10006,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(789, <WornItemModel>{
+        new WornItemBase(790, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag9",
             "name": "Falloween Nametag",
@@ -10001,7 +10017,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(790, <WornItemModel>{
+        new WornItemBase(791, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag10",
             "name": "3rd Anniversary IdleOn Nametag",
@@ -10017,7 +10033,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(791, <WornItemModel>{
+        new WornItemBase(792, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag11",
             "name": "Nightshade Nametag",
@@ -10029,7 +10045,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(792, <WornItemModel>{
+        new WornItemBase(793, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag12",
             "name": "Megafeather Nametag",
@@ -10044,7 +10060,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(793, <WornItemModel>{
+        new WornItemBase(794, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag13",
             "name": "Timeless Nametag",
@@ -10059,7 +10075,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(794, <WornItemModel>{
+        new WornItemBase(795, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag14",
             "name": "Snowflake Nametag",
@@ -10071,7 +10087,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(795, <WornItemModel>{
+        new WornItemBase(796, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag15",
             "name": "Frostyman Nametag",
@@ -10087,7 +10103,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(796, <WornItemModel>{
+        new WornItemBase(797, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag16",
             "name": "Lovely Day Nametag",
@@ -10102,7 +10118,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(797, <WornItemModel>{
+        new WornItemBase(798, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag17",
             "name": "Spectacular 4th Year Nametag",
@@ -10118,7 +10134,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(798, <WornItemModel>{
+        new WornItemBase(799, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag18",
             "name": "4th Anniversary IdleOn Nametag",
@@ -10133,7 +10149,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(799, <WornItemModel>{
+        new WornItemBase(800, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag19",
             "name": "Aethermoon Nametag",
@@ -10148,7 +10164,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(800, <WornItemModel>{
+        new WornItemBase(801, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag20",
             "name": "Deadbones Nametag",
@@ -10161,7 +10177,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(801, <WornItemModel>{
+        new WornItemBase(802, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag21",
             "name": "Treasure Nametag",
@@ -10174,7 +10190,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(802, <WornItemModel>{
+        new WornItemBase(803, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag22",
             "name": "Tome Apprentice Nametag",
@@ -10185,7 +10201,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(803, <WornItemModel>{
+        new WornItemBase(804, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag23",
             "name": "Tome Journeyman Nametag",
@@ -10196,7 +10212,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(804, <WornItemModel>{
+        new WornItemBase(805, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag24",
             "name": "Tome Expert Nametag",
@@ -10207,7 +10223,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(805, <WornItemModel>{
+        new WornItemBase(806, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag25",
             "name": "Tome Elite Nametag",
@@ -10218,7 +10234,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(806, <WornItemModel>{
+        new WornItemBase(807, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag26",
             "name": "Tome Pro Nametag",
@@ -10229,7 +10245,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(807, <WornItemModel>{
+        new WornItemBase(808, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag27",
             "name": "Tome Master Nametag",
@@ -10240,7 +10256,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(808, <WornItemModel>{
+        new WornItemBase(809, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag28",
             "name": "Tome Legend Nametag",
@@ -10251,7 +10267,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(809, <WornItemModel>{
+        new WornItemBase(810, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag29",
             "name": "Reliquarium Nametag",
@@ -10262,7 +10278,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(810, <WornItemModel>{
+        new WornItemBase(811, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag30",
             "name": "Cropfall Nametag",
@@ -10273,7 +10289,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(811, <WornItemModel>{
+        new WornItemBase(812, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag35",
             "name": "5th Anniversary IdleOn Nametag",
@@ -10288,7 +10304,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(812, <WornItemModel>{
+        new WornItemBase(813, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag36",
             "name": "Wonderful 5th Year Nametag",
@@ -10304,7 +10320,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(813, <WornItemModel>{
+        new WornItemBase(814, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag37",
             "name": "Grand Egg Nametag",
@@ -10320,7 +10336,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(814, <WornItemModel>{
+        new WornItemBase(815, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag41",
             "name": "All That Glitters Nametag",
@@ -10331,7 +10347,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(815, <WornItemModel>{
+        new WornItemBase(816, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag42",
             "name": "Singed Nametag",
@@ -10342,7 +10358,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(816, <WornItemModel>{
+        new WornItemBase(817, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentNametag44",
             "name": "Spooky Scary Nametag",
@@ -10353,7 +10369,7 @@ export const initWornItemRepo = () => {
             "gate": "GalleryBonusSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(817, <WornItemModel>{
+        new WornItemBase(818, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats31",
             "name": "Smitty's Bubble Blowing Hat",
@@ -10367,7 +10383,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(818, <WornItemModel>{
+        new WornItemBase(819, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats32",
             "name": "Bandit Bob Mask",
@@ -10381,7 +10397,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(819, <WornItemModel>{
+        new WornItemBase(820, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats33",
             "name": "Paper Bag",
@@ -10395,7 +10411,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(820, <WornItemModel>{
+        new WornItemBase(821, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats34",
             "name": "Parasite",
@@ -10409,7 +10425,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(821, <WornItemModel>{
+        new WornItemBase(822, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats35",
             "name": "Diamond Horns",
@@ -10423,7 +10439,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(822, <WornItemModel>{
+        new WornItemBase(823, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats36",
             "name": "Halloween Pumpkin",
@@ -10437,7 +10453,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(823, <WornItemModel>{
+        new WornItemBase(824, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats40",
             "name": "Pardoned Turkey",
@@ -10451,7 +10467,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(824, <WornItemModel>{
+        new WornItemBase(825, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats37",
             "name": "Hotdog Hero",
@@ -10465,7 +10481,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(825, <WornItemModel>{
+        new WornItemBase(826, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats38",
             "name": "Invisible Hat",
@@ -10479,7 +10495,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(826, <WornItemModel>{
+        new WornItemBase(827, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats46",
             "name": "Strawbiggy",
@@ -10493,7 +10509,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(827, <WornItemModel>{
+        new WornItemBase(828, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats47",
             "name": "Pop Cat",
@@ -10507,7 +10523,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(828, <WornItemModel>{
+        new WornItemBase(829, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats48",
             "name": "Dairy Dunk",
@@ -10521,7 +10537,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(829, <WornItemModel>{
+        new WornItemBase(830, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats49",
             "name": "The Classic",
@@ -10535,7 +10551,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(830, <WornItemModel>{
+        new WornItemBase(831, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats50",
             "name": "Green Beanie",
@@ -10549,7 +10565,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(831, <WornItemModel>{
+        new WornItemBase(832, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats43",
             "name": "Snowman",
@@ -10563,7 +10579,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(832, <WornItemModel>{
+        new WornItemBase(833, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats45",
             "name": "Giftmas Tree",
@@ -10577,7 +10593,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(833, <WornItemModel>{
+        new WornItemBase(834, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats57",
             "name": "Big Bunny",
@@ -10591,7 +10607,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(834, <WornItemModel>{
+        new WornItemBase(835, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats62",
             "name": "Fluffy Ramsy",
@@ -10605,7 +10621,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(835, <WornItemModel>{
+        new WornItemBase(836, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats65",
             "name": "The Red Boaty",
@@ -10620,7 +10636,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(836, <WornItemModel>{
+        new WornItemBase(837, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats69",
             "name": "Giftmas Snoozy Cap",
@@ -10633,7 +10649,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(837, <WornItemModel>{
+        new WornItemBase(838, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats80",
             "name": "Corgi Topper",
@@ -10646,7 +10662,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(838, <WornItemModel>{
+        new WornItemBase(839, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats109",
             "name": "Husky Hat",
@@ -10659,7 +10675,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(839, <WornItemModel>{
+        new WornItemBase(840, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats81",
             "name": "Siege Captain Cap",
@@ -10672,7 +10688,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(840, <WornItemModel>{
+        new WornItemBase(841, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats82",
             "name": "Ele Sorcerer Pointed Hat",
@@ -10685,7 +10701,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(841, <WornItemModel>{
+        new WornItemBase(842, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats85",
             "name": "Bedsheet with Holes",
@@ -10699,7 +10715,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(842, <WornItemModel>{
+        new WornItemBase(843, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats86",
             "name": "Carrotman Mask",
@@ -10713,7 +10729,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(843, <WornItemModel>{
+        new WornItemBase(844, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats87",
             "name": "Glublin Mask",
@@ -10727,7 +10743,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(844, <WornItemModel>{
+        new WornItemBase(845, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats88",
             "name": "Bloque Mask",
@@ -10741,7 +10757,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(845, <WornItemModel>{
+        new WornItemBase(846, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats89",
             "name": "Borzoi Topper",
@@ -10754,7 +10770,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(846, <WornItemModel>{
+        new WornItemBase(847, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats90",
             "name": "Straw Hat",
@@ -10767,7 +10783,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(847, <WornItemModel>{
+        new WornItemBase(848, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats91",
             "name": "Wig Bandana",
@@ -10780,7 +10796,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(848, <WornItemModel>{
+        new WornItemBase(849, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats92",
             "name": "Funky Hat",
@@ -10793,7 +10809,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(849, <WornItemModel>{
+        new WornItemBase(850, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats93",
             "name": "Reinforced Headband",
@@ -10806,7 +10822,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(850, <WornItemModel>{
+        new WornItemBase(851, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats94",
             "name": "Shogun Helmet",
@@ -10819,7 +10835,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(851, <WornItemModel>{
+        new WornItemBase(852, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats95",
             "name": "Gilded Headband",
@@ -10832,7 +10848,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(852, <WornItemModel>{
+        new WornItemBase(853, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats96",
             "name": "Bamboo Hat",
@@ -10845,7 +10861,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(853, <WornItemModel>{
+        new WornItemBase(854, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats97",
             "name": "Festive Beast Mask",
@@ -10858,7 +10874,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(854, <WornItemModel>{
+        new WornItemBase(855, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats98",
             "name": "Heiress Headdress",
@@ -10871,7 +10887,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(855, <WornItemModel>{
+        new WornItemBase(856, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats99",
             "name": "Spirited Mane",
@@ -10884,7 +10900,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(856, <WornItemModel>{
+        new WornItemBase(857, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats100",
             "name": "Fiery Mane",
@@ -10897,7 +10913,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(857, <WornItemModel>{
+        new WornItemBase(858, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats101",
             "name": "Guardian Mane",
@@ -10910,7 +10926,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(858, <WornItemModel>{
+        new WornItemBase(859, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats102",
             "name": "Fanned Blossomage",
@@ -10923,7 +10939,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(859, <WornItemModel>{
+        new WornItemBase(860, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats103",
             "name": "Dainty Brim",
@@ -10936,7 +10952,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(860, <WornItemModel>{
+        new WornItemBase(861, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats104",
             "name": "Charcoal Hat",
@@ -10949,7 +10965,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(861, <WornItemModel>{
+        new WornItemBase(862, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats110",
             "name": "Yellow Beanie",
@@ -10963,7 +10979,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(862, <WornItemModel>{
+        new WornItemBase(863, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats112",
             "name": "Deathbringer Hood of Death",
@@ -10976,7 +10992,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(863, <WornItemModel>{
+        new WornItemBase(864, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats113",
             "name": "Pink Beanie",
@@ -10989,7 +11005,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(864, <WornItemModel>{
+        new WornItemBase(865, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats114",
             "name": "True Crown",
@@ -11002,7 +11018,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(865, <WornItemModel>{
+        new WornItemBase(866, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats115",
             "name": "Celebration Mane",
@@ -11015,7 +11031,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(866, <WornItemModel>{
+        new WornItemBase(867, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats116",
             "name": "Goldberry",
@@ -11028,7 +11044,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(867, <WornItemModel>{
+        new WornItemBase(868, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats117",
             "name": "Orange Beanie",
@@ -11041,7 +11057,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(868, <WornItemModel>{
+        new WornItemBase(869, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats118",
             "name": "Windwalker Hood",
@@ -11054,7 +11070,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(869, <WornItemModel>{
+        new WornItemBase(870, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats120",
             "name": "Umbrella Brim",
@@ -11067,7 +11083,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(870, <WornItemModel>{
+        new WornItemBase(871, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats121",
             "name": "Bloo Creamer",
@@ -11080,7 +11096,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(871, <WornItemModel>{
+        new WornItemBase(872, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats122",
             "name": "Arcanist Crown",
@@ -11093,7 +11109,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(872, <WornItemModel>{
+        new WornItemBase(873, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats124",
             "name": "Alpine Beanie",
@@ -11106,7 +11122,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(873, <WornItemModel>{
+        new WornItemBase(874, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats125",
             "name": "Rudolph Antlers",
@@ -11119,7 +11135,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(874, <WornItemModel>{
+        new WornItemBase(875, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats126",
             "name": "Helper Elf Hat",
@@ -11132,7 +11148,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(875, <WornItemModel>{
+        new WornItemBase(876, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats127",
             "name": "Seal Team Skipper Hat",
@@ -11145,7 +11161,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(876, <WornItemModel>{
+        new WornItemBase(877, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats128",
             "name": "Lovely Top Hat",
@@ -11156,7 +11172,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(877, <WornItemModel>{
+        new WornItemBase(878, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats129",
             "name": "Polkadot Beanie",
@@ -11167,7 +11183,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(878, <WornItemModel>{
+        new WornItemBase(879, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats131",
             "name": "Lucky Ducky Brim",
@@ -11178,7 +11194,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(879, <WornItemModel>{
+        new WornItemBase(880, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats132",
             "name": "Time Traveler Top Hat",
@@ -11189,7 +11205,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(880, <WornItemModel>{
+        new WornItemBase(881, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats133",
             "name": "Native Headdress",
@@ -11200,7 +11216,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(881, <WornItemModel>{
+        new WornItemBase(882, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats134",
             "name": "Starry Hairpins",
@@ -11211,7 +11227,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(882, <WornItemModel>{
+        new WornItemBase(883, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats135",
             "name": "Blonde Hairpiece",
@@ -11222,7 +11238,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(883, <WornItemModel>{
+        new WornItemBase(884, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats140",
             "name": "Legion Commander Bicorne",
@@ -11235,7 +11251,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(884, <WornItemModel>{
+        new WornItemBase(885, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats141",
             "name": "Fudd Hat",
@@ -11246,7 +11262,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(885, <WornItemModel>{
+        new WornItemBase(886, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats145",
             "name": "Witch Hat",
@@ -11257,7 +11273,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(886, <WornItemModel>{
+        new WornItemBase(887, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats146",
             "name": "Stiltmole Mask",
@@ -11271,7 +11287,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(887, <WornItemModel>{
+        new WornItemBase(888, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats147",
             "name": "Warlock Hat",
@@ -11282,7 +11298,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(888, <WornItemModel>{
+        new WornItemBase(889, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats152",
             "name": "Diggy Diggy Hat",
@@ -11293,7 +11309,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(889, <WornItemModel>{
+        new WornItemBase(890, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats136",
             "name": "Bronze Tournament Spike Hat",
@@ -11304,7 +11320,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(890, <WornItemModel>{
+        new WornItemBase(891, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats137",
             "name": "Silver Tournament Spike Hat",
@@ -11315,7 +11331,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(891, <WornItemModel>{
+        new WornItemBase(892, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats138",
             "name": "Gold Tournament Spike Hat",
@@ -11326,7 +11342,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(892, <WornItemModel>{
+        new WornItemBase(893, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats142",
             "name": "Bronze Tournament Wrapped Hat",
@@ -11337,7 +11353,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(893, <WornItemModel>{
+        new WornItemBase(894, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats143",
             "name": "Silver Tournament Wrapped Hat",
@@ -11348,7 +11364,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(894, <WornItemModel>{
+        new WornItemBase(895, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats144",
             "name": "Gold Tournament Wrapped Hat",
@@ -11359,7 +11375,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(895, <WornItemModel>{
+        new WornItemBase(896, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats148",
             "name": "Bronze Tournament Conehead",
@@ -11370,7 +11386,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(896, <WornItemModel>{
+        new WornItemBase(897, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats149",
             "name": "Silver Tournament Conehead",
@@ -11381,7 +11397,7 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(897, <WornItemModel>{
+        new WornItemBase(898, <WornItemModel>{
             "repository": "ItemRepo",
             "key": "EquipmentHats150",
             "name": "Gold Tournament Conehead",
@@ -11392,7 +11408,40 @@ export const initWornItemRepo = () => {
             "gate": "PremHatBonusesSystemON",
             "inDungeon": false
         }),
-        new WornItemBase(898, <WornItemModel>{
+        new WornItemBase(899, <WornItemModel>{
+            "repository": "ItemRepo",
+            "key": "EquipmentHats154",
+            "name": "Bronze Tournament Honker",
+            "total": WornTotalEnum.WORN,
+            "amounts": {
+                "LUK": 1
+            },
+            "gate": "PremHatBonusesSystemON",
+            "inDungeon": false
+        }),
+        new WornItemBase(900, <WornItemModel>{
+            "repository": "ItemRepo",
+            "key": "EquipmentHats155",
+            "name": "Silver Tournament Honker",
+            "total": WornTotalEnum.WORN,
+            "amounts": {
+                "LUK": 1
+            },
+            "gate": "PremHatBonusesSystemON",
+            "inDungeon": false
+        }),
+        new WornItemBase(901, <WornItemModel>{
+            "repository": "ItemRepo",
+            "key": "EquipmentHats156",
+            "name": "Gold Tournament Honker",
+            "total": WornTotalEnum.WORN,
+            "amounts": {
+                "LUK": 1
+            },
+            "gate": "PremHatBonusesSystemON",
+            "inDungeon": false
+        }),
+        new WornItemBase(902, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHatsBeg1",
             "name": "Ice Cream Sundae",
@@ -11404,7 +11453,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(899, <WornItemModel>{
+        new WornItemBase(903, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats10",
             "name": "Pink Headband",
@@ -11418,7 +11467,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(900, <WornItemModel>{
+        new WornItemBase(904, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats84",
             "name": "The Crow Perch",
@@ -11430,7 +11479,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(901, <WornItemModel>{
+        new WornItemBase(905, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats21",
             "name": "Birthday Hat",
@@ -11442,7 +11491,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(902, <WornItemModel>{
+        new WornItemBase(906, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats107",
             "name": "Shiny Bored Beanie",
@@ -11454,7 +11503,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(903, <WornItemModel>{
+        new WornItemBase(907, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats42",
             "name": "Santa Hat",
@@ -11467,7 +11516,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(904, <WornItemModel>{
+        new WornItemBase(908, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats111",
             "name": "Epic Santa Hat",
@@ -11483,7 +11532,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(905, <WornItemModel>{
+        new WornItemBase(909, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats51",
             "name": "Big Pretty Bow",
@@ -11496,7 +11545,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(906, <WornItemModel>{
+        new WornItemBase(910, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats55",
             "name": "Steam Cap",
@@ -11510,7 +11559,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(907, <WornItemModel>{
+        new WornItemBase(911, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats108",
             "name": "3rd Anniversary Ice Cream Topper",
@@ -11522,7 +11571,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(908, <WornItemModel>{
+        new WornItemBase(912, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats56",
             "name": "Bunny Ears",
@@ -11533,7 +11582,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(909, <WornItemModel>{
+        new WornItemBase(913, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats63",
             "name": "Summer Shell",
@@ -11544,7 +11593,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(910, <WornItemModel>{
+        new WornItemBase(914, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats64",
             "name": "Nuget Cake Fedora",
@@ -11556,7 +11605,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(911, <WornItemModel>{
+        new WornItemBase(915, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats66",
             "name": "Honker Hat",
@@ -11568,7 +11617,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(912, <WornItemModel>{
+        new WornItemBase(916, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats67",
             "name": "Acorn Topper",
@@ -11582,7 +11631,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(913, <WornItemModel>{
+        new WornItemBase(917, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats75",
             "name": "Apple Launch Hat",
@@ -11594,7 +11643,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(914, <WornItemModel>{
+        new WornItemBase(918, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats76",
             "name": "Funny Hat",
@@ -11610,7 +11659,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(915, <WornItemModel>{
+        new WornItemBase(919, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats78",
             "name": "Meteorhead",
@@ -11626,7 +11675,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(916, <WornItemModel>{
+        new WornItemBase(920, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats79",
             "name": "Ice Guard Helmet",
@@ -11642,7 +11691,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(917, <WornItemModel>{
+        new WornItemBase(921, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats31",
             "name": "Smitty's Bubble Blowing Hat",
@@ -11656,7 +11705,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(918, <WornItemModel>{
+        new WornItemBase(922, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats32",
             "name": "Bandit Bob Mask",
@@ -11670,7 +11719,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(919, <WornItemModel>{
+        new WornItemBase(923, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats33",
             "name": "Paper Bag",
@@ -11684,7 +11733,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(920, <WornItemModel>{
+        new WornItemBase(924, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats34",
             "name": "Parasite",
@@ -11698,7 +11747,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(921, <WornItemModel>{
+        new WornItemBase(925, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats35",
             "name": "Diamond Horns",
@@ -11712,7 +11761,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(922, <WornItemModel>{
+        new WornItemBase(926, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats36",
             "name": "Halloween Pumpkin",
@@ -11726,7 +11775,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(923, <WornItemModel>{
+        new WornItemBase(927, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats40",
             "name": "Pardoned Turkey",
@@ -11740,7 +11789,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(924, <WornItemModel>{
+        new WornItemBase(928, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats37",
             "name": "Hotdog Hero",
@@ -11754,7 +11803,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(925, <WornItemModel>{
+        new WornItemBase(929, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats38",
             "name": "Invisible Hat",
@@ -11768,7 +11817,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(926, <WornItemModel>{
+        new WornItemBase(930, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats46",
             "name": "Strawbiggy",
@@ -11782,7 +11831,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(927, <WornItemModel>{
+        new WornItemBase(931, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats47",
             "name": "Pop Cat",
@@ -11796,7 +11845,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(928, <WornItemModel>{
+        new WornItemBase(932, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats48",
             "name": "Dairy Dunk",
@@ -11810,7 +11859,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(929, <WornItemModel>{
+        new WornItemBase(933, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats49",
             "name": "The Classic",
@@ -11824,7 +11873,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(930, <WornItemModel>{
+        new WornItemBase(934, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats50",
             "name": "Green Beanie",
@@ -11838,7 +11887,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(931, <WornItemModel>{
+        new WornItemBase(935, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats43",
             "name": "Snowman",
@@ -11852,7 +11901,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(932, <WornItemModel>{
+        new WornItemBase(936, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats45",
             "name": "Giftmas Tree",
@@ -11866,7 +11915,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(933, <WornItemModel>{
+        new WornItemBase(937, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats57",
             "name": "Big Bunny",
@@ -11880,7 +11929,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(934, <WornItemModel>{
+        new WornItemBase(938, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats62",
             "name": "Fluffy Ramsy",
@@ -11894,7 +11943,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(935, <WornItemModel>{
+        new WornItemBase(939, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats65",
             "name": "The Red Boaty",
@@ -11909,7 +11958,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(936, <WornItemModel>{
+        new WornItemBase(940, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats69",
             "name": "Giftmas Snoozy Cap",
@@ -11922,7 +11971,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(937, <WornItemModel>{
+        new WornItemBase(941, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats80",
             "name": "Corgi Topper",
@@ -11935,7 +11984,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(938, <WornItemModel>{
+        new WornItemBase(942, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats109",
             "name": "Husky Hat",
@@ -11948,7 +11997,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(939, <WornItemModel>{
+        new WornItemBase(943, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats81",
             "name": "Siege Captain Cap",
@@ -11961,7 +12010,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(940, <WornItemModel>{
+        new WornItemBase(944, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats82",
             "name": "Ele Sorcerer Pointed Hat",
@@ -11974,7 +12023,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(941, <WornItemModel>{
+        new WornItemBase(945, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats85",
             "name": "Bedsheet with Holes",
@@ -11988,7 +12037,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(942, <WornItemModel>{
+        new WornItemBase(946, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats86",
             "name": "Carrotman Mask",
@@ -12002,7 +12051,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(943, <WornItemModel>{
+        new WornItemBase(947, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats87",
             "name": "Glublin Mask",
@@ -12016,7 +12065,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(944, <WornItemModel>{
+        new WornItemBase(948, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats88",
             "name": "Bloque Mask",
@@ -12030,7 +12079,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(945, <WornItemModel>{
+        new WornItemBase(949, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats89",
             "name": "Borzoi Topper",
@@ -12043,7 +12092,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(946, <WornItemModel>{
+        new WornItemBase(950, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats90",
             "name": "Straw Hat",
@@ -12056,7 +12105,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(947, <WornItemModel>{
+        new WornItemBase(951, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats91",
             "name": "Wig Bandana",
@@ -12069,7 +12118,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(948, <WornItemModel>{
+        new WornItemBase(952, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats92",
             "name": "Funky Hat",
@@ -12082,7 +12131,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(949, <WornItemModel>{
+        new WornItemBase(953, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats93",
             "name": "Reinforced Headband",
@@ -12095,7 +12144,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(950, <WornItemModel>{
+        new WornItemBase(954, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats94",
             "name": "Shogun Helmet",
@@ -12108,7 +12157,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(951, <WornItemModel>{
+        new WornItemBase(955, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats95",
             "name": "Gilded Headband",
@@ -12121,7 +12170,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(952, <WornItemModel>{
+        new WornItemBase(956, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats96",
             "name": "Bamboo Hat",
@@ -12134,7 +12183,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(953, <WornItemModel>{
+        new WornItemBase(957, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats97",
             "name": "Festive Beast Mask",
@@ -12147,7 +12196,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(954, <WornItemModel>{
+        new WornItemBase(958, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats98",
             "name": "Heiress Headdress",
@@ -12160,7 +12209,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(955, <WornItemModel>{
+        new WornItemBase(959, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats99",
             "name": "Spirited Mane",
@@ -12173,7 +12222,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(956, <WornItemModel>{
+        new WornItemBase(960, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats100",
             "name": "Fiery Mane",
@@ -12186,7 +12235,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(957, <WornItemModel>{
+        new WornItemBase(961, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats101",
             "name": "Guardian Mane",
@@ -12199,7 +12248,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(958, <WornItemModel>{
+        new WornItemBase(962, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats102",
             "name": "Fanned Blossomage",
@@ -12212,7 +12261,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(959, <WornItemModel>{
+        new WornItemBase(963, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats103",
             "name": "Dainty Brim",
@@ -12225,7 +12274,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(960, <WornItemModel>{
+        new WornItemBase(964, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats104",
             "name": "Charcoal Hat",
@@ -12238,7 +12287,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(961, <WornItemModel>{
+        new WornItemBase(965, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats110",
             "name": "Yellow Beanie",
@@ -12252,7 +12301,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(962, <WornItemModel>{
+        new WornItemBase(966, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats112",
             "name": "Deathbringer Hood of Death",
@@ -12265,7 +12314,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(963, <WornItemModel>{
+        new WornItemBase(967, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats113",
             "name": "Pink Beanie",
@@ -12278,7 +12327,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(964, <WornItemModel>{
+        new WornItemBase(968, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats114",
             "name": "True Crown",
@@ -12291,7 +12340,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(965, <WornItemModel>{
+        new WornItemBase(969, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats115",
             "name": "Celebration Mane",
@@ -12304,7 +12353,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(966, <WornItemModel>{
+        new WornItemBase(970, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats116",
             "name": "Goldberry",
@@ -12317,7 +12366,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(967, <WornItemModel>{
+        new WornItemBase(971, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats117",
             "name": "Orange Beanie",
@@ -12330,7 +12379,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(968, <WornItemModel>{
+        new WornItemBase(972, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats118",
             "name": "Windwalker Hood",
@@ -12343,7 +12392,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(969, <WornItemModel>{
+        new WornItemBase(973, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats120",
             "name": "Umbrella Brim",
@@ -12356,7 +12405,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(970, <WornItemModel>{
+        new WornItemBase(974, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats121",
             "name": "Bloo Creamer",
@@ -12369,7 +12418,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(971, <WornItemModel>{
+        new WornItemBase(975, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats122",
             "name": "Arcanist Crown",
@@ -12382,7 +12431,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(972, <WornItemModel>{
+        new WornItemBase(976, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats124",
             "name": "Alpine Beanie",
@@ -12395,7 +12444,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(973, <WornItemModel>{
+        new WornItemBase(977, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats125",
             "name": "Rudolph Antlers",
@@ -12408,7 +12457,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(974, <WornItemModel>{
+        new WornItemBase(978, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats126",
             "name": "Helper Elf Hat",
@@ -12421,7 +12470,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(975, <WornItemModel>{
+        new WornItemBase(979, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats127",
             "name": "Seal Team Skipper Hat",
@@ -12434,7 +12483,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(976, <WornItemModel>{
+        new WornItemBase(980, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats128",
             "name": "Lovely Top Hat",
@@ -12445,7 +12494,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(977, <WornItemModel>{
+        new WornItemBase(981, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats129",
             "name": "Polkadot Beanie",
@@ -12456,7 +12505,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(978, <WornItemModel>{
+        new WornItemBase(982, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats131",
             "name": "Lucky Ducky Brim",
@@ -12467,7 +12516,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(979, <WornItemModel>{
+        new WornItemBase(983, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats132",
             "name": "Time Traveler Top Hat",
@@ -12478,7 +12527,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(980, <WornItemModel>{
+        new WornItemBase(984, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats133",
             "name": "Native Headdress",
@@ -12489,7 +12538,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(981, <WornItemModel>{
+        new WornItemBase(985, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats134",
             "name": "Starry Hairpins",
@@ -12500,7 +12549,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(982, <WornItemModel>{
+        new WornItemBase(986, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats135",
             "name": "Blonde Hairpiece",
@@ -12511,7 +12560,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(983, <WornItemModel>{
+        new WornItemBase(987, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats140",
             "name": "Legion Commander Bicorne",
@@ -12524,7 +12573,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(984, <WornItemModel>{
+        new WornItemBase(988, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats141",
             "name": "Fudd Hat",
@@ -12535,7 +12584,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(985, <WornItemModel>{
+        new WornItemBase(989, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats145",
             "name": "Witch Hat",
@@ -12546,7 +12595,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(986, <WornItemModel>{
+        new WornItemBase(990, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats146",
             "name": "Stiltmole Mask",
@@ -12560,7 +12609,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(987, <WornItemModel>{
+        new WornItemBase(991, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats147",
             "name": "Warlock Hat",
@@ -12571,7 +12620,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(988, <WornItemModel>{
+        new WornItemBase(992, <WornItemModel>{
             "repository": "HatRackHatRepo",
             "key": "EquipmentHats152",
             "name": "Diggy Diggy Hat",
@@ -12582,7 +12631,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(989, <WornItemModel>{
+        new WornItemBase(993, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape0",
             "name": "Angel Wings",
@@ -12595,7 +12644,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(990, <WornItemModel>{
+        new WornItemBase(994, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape1",
             "name": "Lava Wings",
@@ -12607,7 +12656,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(991, <WornItemModel>{
+        new WornItemBase(995, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape2",
             "name": "Easter Egg Backpack",
@@ -12621,7 +12670,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(992, <WornItemModel>{
+        new WornItemBase(996, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape3",
             "name": "Radiant Amarok Backstabber",
@@ -12632,7 +12681,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(993, <WornItemModel>{
+        new WornItemBase(997, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape4",
             "name": "Gilded Efaunt Dislodged Tusks",
@@ -12645,7 +12694,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(994, <WornItemModel>{
+        new WornItemBase(998, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape5",
             "name": "Blighted Chizoar Shard Cape",
@@ -12656,7 +12705,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(995, <WornItemModel>{
+        new WornItemBase(999, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape6",
             "name": "Cascading Scaled Cape of Krieg",
@@ -12671,7 +12720,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(996, <WornItemModel>{
+        new WornItemBase(1000, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape7",
             "name": "Molten Cloak",
@@ -12683,7 +12732,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(997, <WornItemModel>{
+        new WornItemBase(1001, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape8",
             "name": "Giant Rose",
@@ -12695,7 +12744,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(998, <WornItemModel>{
+        new WornItemBase(1002, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape9",
             "name": "Giant Violet",
@@ -12707,7 +12756,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(999, <WornItemModel>{
+        new WornItemBase(1003, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape10",
             "name": "Giant Starflower",
@@ -12719,7 +12768,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1000, <WornItemModel>{
+        new WornItemBase(1004, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape11",
             "name": "Riftwalker Wings",
@@ -12735,7 +12784,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1001, <WornItemModel>{
+        new WornItemBase(1005, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape12",
             "name": "Blooming Vine",
@@ -12751,7 +12800,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1002, <WornItemModel>{
+        new WornItemBase(1006, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape13",
             "name": "Eternal Flames of The Divine",
@@ -12767,7 +12816,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1003, <WornItemModel>{
+        new WornItemBase(1007, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape14",
             "name": "Phoenix Wings",
@@ -12782,7 +12831,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1004, <WornItemModel>{
+        new WornItemBase(1008, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape15",
             "name": "Giant Nightshade",
@@ -12796,7 +12845,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1005, <WornItemModel>{
+        new WornItemBase(1009, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape16",
             "name": "Timeless Watch",
@@ -12811,7 +12860,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1006, <WornItemModel>{
+        new WornItemBase(1010, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape17",
             "name": "Gilded Emperor Wings",
@@ -12826,7 +12875,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1007, <WornItemModel>{
+        new WornItemBase(1011, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape18",
             "name": "Chains of the Gilded Vaultguard",
@@ -12842,7 +12891,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1008, <WornItemModel>{
+        new WornItemBase(1012, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape19",
             "name": "Dragonroll Mantlepiece",
@@ -12855,7 +12904,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1009, <WornItemModel>{
+        new WornItemBase(1013, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape20",
             "name": "Beeg Egg",
@@ -12866,7 +12915,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1010, <WornItemModel>{
+        new WornItemBase(1014, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape21",
             "name": "Crystal Crescent",
@@ -12877,7 +12926,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1011, <WornItemModel>{
+        new WornItemBase(1015, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape22",
             "name": "Bladed Rucksack",
@@ -12888,7 +12937,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1012, <WornItemModel>{
+        new WornItemBase(1016, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape23",
             "name": "Lovely Balloon",
@@ -12899,7 +12948,7 @@ export const initWornItemRepo = () => {
             "gate": undefined,
             "inDungeon": false
         }),
-        new WornItemBase(1013, <WornItemModel>{
+        new WornItemBase(1017, <WornItemModel>{
             "repository": "CapeVineCapeRepo",
             "key": "EquipmentCape24",
             "name": "Haven Pickaxe",

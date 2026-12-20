@@ -148,6 +148,7 @@ if e == 0:
         * (1 + CardSetBonuses(0 = {% EXP if below Lv 50, "12") / 100)
         * (1 + Bubbastuff("BubbaRoG_Bonuses", 6, 0) / 100)
         * (1 + SushiStuff("RoG_BonusQTY", 15, 0) / 100)
+        * (1 + StampBonus("classxp") / 100)
         * (1 + 5 * Dreamstuff("CloudBonus", 70) / 100)
         * (1 + Holes2("Fountain_BonTOT", 0, 16) / 100)
         * (1 + RoyalG("StatueBon", 3, 0) / 100)
@@ -161,13 +162,14 @@ if e == 0:
         )
     t = cache.DNSM
     t.ExpGainLUK6 = 2
-        * RunCodeOfTypeXforThingY("CardLv", "springEvent1")
+        * RunCodeOfTypeXforThingY("CardLv", "springEvent1") + 2
+        * RunCodeOfTypeXforThingY("CardLv", "xmasEvent5")
           + (Companions(3 = Crystal Custard)
           + Companions(50 = Santa Snake)
           + (save.OptionsListAccount[179]
           * Dreamstuff("AllShimmerBonuses", 0)
           + (GoldFoodBonuses("ClassEXPz")
-          + (Summoning("OwlBonuses", 0, 0) + (Summoning("VotingBonusz", 15, 0) + (Holes("MonumentROGbonuses", 1, 6) + (cache.DNSM.ExpGainLUK4 + (GetSetBonus("IRON_SET", "Bonus", 0, 0) + (FarmingStuffs("ExoticBonusQTY", 50, 0) + (save.OptionsListAccount[421] + (StampBonus("classxp") + (Thingies("FriendBonusStatz", 1, 0) + (Companions(47 = Baby Boa) + (Companions(111 = Clammie) + (Minehead("Button_Bonuses", 8, 0) + Companions(128 = Baby Troll))))))))))))))))
+          + (Summoning("OwlBonuses", 0, 0) + (Summoning("VotingBonusz", 15, 0) + (Holes("MonumentROGbonuses", 1, 6) + (cache.DNSM.ExpGainLUK4 + (GetSetBonus("IRON_SET", "Bonus", 0, 0) + (FarmingStuffs("ExoticBonusQTY", 50, 0) + (save.OptionsListAccount[421] + (Thingies("FriendBonusStatz", 1, 0) + (Companions(47 = Baby Boa) + (Companions(111 = Clammie) + (Minehead("Button_Bonuses", 8, 0) + Companions(128 = Baby Troll)))))))))))))))
     return WorkbenchStuff("AdditionExtraEXPnDR", 0, 0)
         * (1 + cache.DNSM.ExpGainLUK3 / 100)
         * cache.DNSM.ExpGainLUK5

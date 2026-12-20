@@ -3310,7 +3310,7 @@ export const initEventBoxTableRepo = () => {
             "milestones": [
                 {
                     "items": [
-                        "EquipmentNametag15"
+                        "EquipmentNametag31"
                     ],
                     "amount": {
                         "quantity": 1,
@@ -3380,9 +3380,24 @@ export const initEventBoxTableRepo = () => {
                 },
                 {
                     "items": [
+                        "FoodEvent1",
+                        "FoodEvent2",
+                        "FoodEvent3",
+                        "FoodEvent4"
+                    ],
+                    "chance": 0.010101010101010102,
+                    "amount": {
+                        "quantity": undefined,
+                        "low": 5,
+                        "high": 20
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
                         "GfoodcouponS"
                     ],
-                    "chance": 0.35353535353535354,
+                    "chance": 0.3434343434343434,
                     "amount": {
                         "quantity": undefined,
                         "low": 5,
@@ -3466,7 +3481,7 @@ export const initEventBoxTableRepo = () => {
                     "items": [
                         "EquipmentNametag11"
                     ],
-                    "chance": 0.0010101010101010244,
+                    "chance": 0.0005050505050504763,
                     "amount": {
                         "quantity": 1,
                         "low": undefined,
@@ -3477,6 +3492,18 @@ export const initEventBoxTableRepo = () => {
                 {
                     "items": [
                         "EquipmentNametag14"
+                    ],
+                    "chance": 0.0005050505050505481,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "EquipmentHats124"
                     ],
                     "chance": 0.0010101010101010244,
                     "amount": {
@@ -3512,31 +3539,7 @@ export const initEventBoxTableRepo = () => {
                 },
                 {
                     "items": [
-                        "EquipmentHats42"
-                    ],
-                    "chance": 0.0010101010101010244,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "EquipmentHats88"
-                    ],
-                    "chance": 0.0010101010101010244,
-                    "amount": {
-                        "quantity": 1,
-                        "low": undefined,
-                        "high": undefined
-                    },
-                    "byCount": []
-                },
-                {
-                    "items": [
-                        "EquipmentHats85"
+                        "EquipmentHats129"
                     ],
                     "chance": 0.0010101010101010244,
                     "amount": {
@@ -3550,7 +3553,19 @@ export const initEventBoxTableRepo = () => {
                     "items": [
                         "EquipmentHats111"
                     ],
-                    "chance": 0.0010101010101009526,
+                    "chance": 0.0010101010101010244,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "EquipmentHats153"
+                    ],
+                    "chance": 0.0010101010101010244,
                     "amount": {
                         "quantity": 1,
                         "low": undefined,
@@ -3562,7 +3577,7 @@ export const initEventBoxTableRepo = () => {
                     "items": [
                         "Gfoodcoupon"
                     ],
-                    "chance": 0.042424242424242455,
+                    "chance": 0.04343434343434341,
                     "amount": {
                         "quantity": 2,
                         "low": undefined,
@@ -3574,7 +3589,7 @@ export const initEventBoxTableRepo = () => {
                     "items": [
                         "Gfoodcoupon"
                     ],
-                    "chance": 0.050505050505050504,
+                    "chance": 0.10101010101010101,
                     "amount": {
                         "quantity": 5,
                         "low": undefined,
@@ -3584,11 +3599,10 @@ export const initEventBoxTableRepo = () => {
                 },
                 {
                     "items": [
-                        "CardsY0",
                         "CardsY1",
                         "CardsY2"
                     ],
-                    "chance": 0.10101010101010101,
+                    "chance": 0.050505050505050504,
                     "amount": {
                         "quantity": 1,
                         "low": undefined,
@@ -3600,7 +3614,19 @@ export const initEventBoxTableRepo = () => {
                     "items": [
                         "CardsY21"
                     ],
-                    "chance": 0.09090909090909091,
+                    "chance": 0.030303030303030304,
+                    "amount": {
+                        "quantity": 1,
+                        "low": undefined,
+                        "high": undefined
+                    },
+                    "byCount": []
+                },
+                {
+                    "items": [
+                        "CardsY26"
+                    ],
+                    "chance": 0.06060606060606061,
                     "amount": {
                         "quantity": 1,
                         "low": undefined,

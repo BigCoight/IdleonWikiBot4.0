@@ -28667,7 +28667,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(548, <EventBoxOutcomeModel>{
             "index": 0,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29099,7 +29099,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(555, <EventBoxOutcomeModel>{
             "index": 7,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29112,14 +29112,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.35353535353535354,
+            "chance": 0.010101010101010102,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
                     "start": 20,
-                    "stop": 55
+                    "stop": 21
                 }
             ],
             "picks": [],
@@ -29159,10 +29159,10 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(556, <EventBoxOutcomeModel>{
             "index": 8,
-            "item": "GfoodcouponS",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
+            "item": undefined,
+            "family": "FoodEvent",
+            "familyLow": 1,
+            "familyHigh": 4,
             "familyExcept": [],
             "itemComputed": undefined,
             "monster": undefined,
@@ -29170,16 +29170,16 @@ export const initEventBoxFacts = () => {
             "spawnCount": undefined,
             "quantity": undefined,
             "quantityLow": 5,
-            "quantityHigh": 50,
+            "quantityHigh": 20,
             "quantityComputed": undefined,
-            "chance": 0.35353535353535354,
+            "chance": 0.010101010101010102,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
                     "start": 20,
-                    "stop": 55
+                    "stop": 21
                 }
             ],
             "picks": [],
@@ -29214,10 +29214,10 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(557, <EventBoxOutcomeModel>{
             "index": 9,
-            "item": "GfoodcouponS",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
+            "item": undefined,
+            "family": "FoodEvent",
+            "familyLow": 1,
+            "familyHigh": 4,
             "familyExcept": [],
             "itemComputed": undefined,
             "monster": undefined,
@@ -29225,16 +29225,16 @@ export const initEventBoxFacts = () => {
             "spawnCount": undefined,
             "quantity": undefined,
             "quantityLow": 5,
-            "quantityHigh": 50,
+            "quantityHigh": 20,
             "quantityComputed": undefined,
-            "chance": 0.35353535353535354,
+            "chance": 0.010101010101010102,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
                     "start": 20,
-                    "stop": 55
+                    "stop": 21
                 }
             ],
             "picks": [],
@@ -29263,7 +29263,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(558, <EventBoxOutcomeModel>{
             "index": 10,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29276,14 +29276,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
+            "chance": 0.3434343434343434,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 55,
-                    "stop": 56
+                    "start": 21,
+                    "stop": 55
                 }
             ],
             "picks": [],
@@ -29323,7 +29323,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(559, <EventBoxOutcomeModel>{
             "index": 11,
-            "item": "Timecandy1",
+            "item": "GfoodcouponS",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29332,18 +29332,18 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 5,
+            "quantityHigh": 50,
             "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
+            "chance": 0.3434343434343434,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 55,
-                    "stop": 56
+                    "start": 21,
+                    "stop": 55
                 }
             ],
             "picks": [],
@@ -29378,7 +29378,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(560, <EventBoxOutcomeModel>{
             "index": 12,
-            "item": "Timecandy1",
+            "item": "GfoodcouponS",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29387,18 +29387,18 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
-            "quantityLow": undefined,
-            "quantityHigh": undefined,
+            "quantity": undefined,
+            "quantityLow": 5,
+            "quantityHigh": 50,
             "quantityComputed": undefined,
-            "chance": 0.010101010101010102,
+            "chance": 0.3434343434343434,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 55,
-                    "stop": 56
+                    "start": 21,
+                    "stop": 55
                 }
             ],
             "picks": [],
@@ -29427,7 +29427,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(561, <EventBoxOutcomeModel>{
             "index": 13,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29440,14 +29440,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.006060606060606075,
+            "chance": 0.010101010101010102,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56,
-                    "stop": 56.6
+                    "start": 55,
+                    "stop": 56
                 }
             ],
             "picks": [],
@@ -29487,7 +29487,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(562, <EventBoxOutcomeModel>{
             "index": 14,
-            "item": "Timecandy2",
+            "item": "Timecandy1",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29500,14 +29500,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.006060606060606075,
+            "chance": 0.010101010101010102,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56,
-                    "stop": 56.6
+                    "start": 55,
+                    "stop": 56
                 }
             ],
             "picks": [],
@@ -29542,7 +29542,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(563, <EventBoxOutcomeModel>{
             "index": 15,
-            "item": "Timecandy2",
+            "item": "Timecandy1",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29555,14 +29555,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.006060606060606075,
+            "chance": 0.010101010101010102,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56,
-                    "stop": 56.6
+                    "start": 55,
+                    "stop": 56
                 }
             ],
             "picks": [],
@@ -29591,7 +29591,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(564, <EventBoxOutcomeModel>{
             "index": 16,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29604,14 +29604,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0020202020202019773,
+            "chance": 0.006060606060606075,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.6,
-                    "stop": 56.8
+                    "start": 56,
+                    "stop": 56.6
                 }
             ],
             "picks": [],
@@ -29651,7 +29651,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(565, <EventBoxOutcomeModel>{
             "index": 17,
-            "item": "Timecandy3",
+            "item": "Timecandy2",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29664,14 +29664,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0020202020202019773,
+            "chance": 0.006060606060606075,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.6,
-                    "stop": 56.8
+                    "start": 56,
+                    "stop": 56.6
                 }
             ],
             "picks": [],
@@ -29706,7 +29706,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(566, <EventBoxOutcomeModel>{
             "index": 18,
-            "item": "Timecandy3",
+            "item": "Timecandy2",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29719,14 +29719,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0020202020202019773,
+            "chance": 0.006060606060606075,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.6,
-                    "stop": 56.8
+                    "start": 56,
+                    "stop": 56.6
                 }
             ],
             "picks": [],
@@ -29755,7 +29755,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(567, <EventBoxOutcomeModel>{
             "index": 19,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29768,14 +29768,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0020202020202019773,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.8,
-                    "stop": 56.9
+                    "start": 56.6,
+                    "stop": 56.8
                 }
             ],
             "picks": [],
@@ -29815,7 +29815,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(568, <EventBoxOutcomeModel>{
             "index": 20,
-            "item": "Timecandy4",
+            "item": "Timecandy3",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29828,14 +29828,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0020202020202019773,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.8,
-                    "stop": 56.9
+                    "start": 56.6,
+                    "stop": 56.8
                 }
             ],
             "picks": [],
@@ -29870,7 +29870,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(569, <EventBoxOutcomeModel>{
             "index": 21,
-            "item": "Timecandy4",
+            "item": "Timecandy3",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29883,14 +29883,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0020202020202019773,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.8,
-                    "stop": 56.9
+                    "start": 56.6,
+                    "stop": 56.8
                 }
             ],
             "picks": [],
@@ -29919,7 +29919,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(570, <EventBoxOutcomeModel>{
             "index": 22,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29938,8 +29938,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.9,
-                    "stop": 57
+                    "start": 56.8,
+                    "stop": 56.9
                 }
             ],
             "picks": [],
@@ -29979,7 +29979,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(571, <EventBoxOutcomeModel>{
             "index": 23,
-            "item": "Timecandy5",
+            "item": "Timecandy4",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -29998,8 +29998,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.9,
-                    "stop": 57
+                    "start": 56.8,
+                    "stop": 56.9
                 }
             ],
             "picks": [],
@@ -30034,7 +30034,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(572, <EventBoxOutcomeModel>{
             "index": 24,
-            "item": "Timecandy5",
+            "item": "Timecandy4",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30053,8 +30053,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 56.9,
-                    "stop": 57
+                    "start": 56.8,
+                    "stop": 56.9
                 }
             ],
             "picks": [],
@@ -30083,7 +30083,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(573, <EventBoxOutcomeModel>{
             "index": 25,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30096,14 +30096,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.030303030303030304,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 57,
-                    "stop": 60
+                    "start": 56.9,
+                    "stop": 57
                 }
             ],
             "picks": [],
@@ -30143,7 +30143,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(574, <EventBoxOutcomeModel>{
             "index": 26,
-            "item": "ExpBalloon3",
+            "item": "Timecandy5",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30156,14 +30156,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.030303030303030304,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 57,
-                    "stop": 60
+                    "start": 56.9,
+                    "stop": 57
                 }
             ],
             "picks": [],
@@ -30198,7 +30198,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(575, <EventBoxOutcomeModel>{
             "index": 27,
-            "item": "ExpBalloon3",
+            "item": "Timecandy5",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30211,14 +30211,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.030303030303030304,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 57,
-                    "stop": 60
+                    "start": 56.9,
+                    "stop": 57
                 }
             ],
             "picks": [],
@@ -30247,7 +30247,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(576, <EventBoxOutcomeModel>{
             "index": 28,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30260,14 +30260,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.030303030303030304,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60,
-                    "stop": 60.1
+                    "start": 57,
+                    "stop": 60
                 }
             ],
             "picks": [],
@@ -30307,7 +30307,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(577, <EventBoxOutcomeModel>{
             "index": 29,
-            "item": "EquipmentNametag11",
+            "item": "ExpBalloon3",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30320,14 +30320,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.030303030303030304,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60,
-                    "stop": 60.1
+                    "start": 57,
+                    "stop": 60
                 }
             ],
             "picks": [],
@@ -30362,7 +30362,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(578, <EventBoxOutcomeModel>{
             "index": 30,
-            "item": "EquipmentNametag11",
+            "item": "ExpBalloon3",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30375,14 +30375,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.030303030303030304,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60,
-                    "stop": 60.1
+                    "start": 57,
+                    "stop": 60
                 }
             ],
             "picks": [],
@@ -30411,7 +30411,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(579, <EventBoxOutcomeModel>{
             "index": 31,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30424,14 +30424,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0005050505050504763,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.1,
-                    "stop": 60.2
+                    "start": 60,
+                    "stop": 60.05
                 }
             ],
             "picks": [],
@@ -30471,7 +30471,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(580, <EventBoxOutcomeModel>{
             "index": 32,
-            "item": "EquipmentNametag14",
+            "item": "EquipmentNametag11",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30484,14 +30484,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0005050505050504763,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.1,
-                    "stop": 60.2
+                    "start": 60,
+                    "stop": 60.05
                 }
             ],
             "picks": [],
@@ -30526,7 +30526,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(581, <EventBoxOutcomeModel>{
             "index": 33,
-            "item": "EquipmentNametag14",
+            "item": "EquipmentNametag11",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30539,14 +30539,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0005050505050504763,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.1,
-                    "stop": 60.2
+                    "start": 60,
+                    "stop": 60.05
                 }
             ],
             "picks": [],
@@ -30575,7 +30575,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(582, <EventBoxOutcomeModel>{
             "index": 34,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30588,14 +30588,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101009526,
+            "chance": 0.0005050505050505481,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.2,
-                    "stop": 60.3
+                    "start": 60.05,
+                    "stop": 60.1
                 }
             ],
             "picks": [],
@@ -30635,7 +30635,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(583, <EventBoxOutcomeModel>{
             "index": 35,
-            "item": "EquipmentHats125",
+            "item": "EquipmentNametag14",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30648,14 +30648,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101009526,
+            "chance": 0.0005050505050505481,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.2,
-                    "stop": 60.3
+                    "start": 60.05,
+                    "stop": 60.1
                 }
             ],
             "picks": [],
@@ -30690,7 +30690,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(584, <EventBoxOutcomeModel>{
             "index": 36,
-            "item": "EquipmentHats125",
+            "item": "EquipmentNametag14",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30703,14 +30703,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101009526,
+            "chance": 0.0005050505050505481,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.2,
-                    "stop": 60.3
+                    "start": 60.05,
+                    "stop": 60.1
                 }
             ],
             "picks": [],
@@ -30739,7 +30739,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(585, <EventBoxOutcomeModel>{
             "index": 37,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30758,8 +30758,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.3,
-                    "stop": 60.4
+                    "start": 60.1,
+                    "stop": 60.2
                 }
             ],
             "picks": [],
@@ -30799,7 +30799,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(586, <EventBoxOutcomeModel>{
             "index": 38,
-            "item": "EquipmentHats126",
+            "item": "EquipmentHats124",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30818,8 +30818,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.3,
-                    "stop": 60.4
+                    "start": 60.1,
+                    "stop": 60.2
                 }
             ],
             "picks": [],
@@ -30854,7 +30854,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(587, <EventBoxOutcomeModel>{
             "index": 39,
-            "item": "EquipmentHats126",
+            "item": "EquipmentHats124",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30873,8 +30873,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.3,
-                    "stop": 60.4
+                    "start": 60.1,
+                    "stop": 60.2
                 }
             ],
             "picks": [],
@@ -30903,7 +30903,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(588, <EventBoxOutcomeModel>{
             "index": 40,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30916,14 +30916,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0010101010101009526,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.4,
-                    "stop": 60.5
+                    "start": 60.2,
+                    "stop": 60.3
                 }
             ],
             "picks": [],
@@ -30963,7 +30963,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(589, <EventBoxOutcomeModel>{
             "index": 41,
-            "item": "EquipmentHats42",
+            "item": "EquipmentHats125",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -30976,14 +30976,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0010101010101009526,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.4,
-                    "stop": 60.5
+                    "start": 60.2,
+                    "stop": 60.3
                 }
             ],
             "picks": [],
@@ -31018,7 +31018,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(590, <EventBoxOutcomeModel>{
             "index": 42,
-            "item": "EquipmentHats42",
+            "item": "EquipmentHats125",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31031,14 +31031,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101010244,
+            "chance": 0.0010101010101009526,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.4,
-                    "stop": 60.5
+                    "start": 60.2,
+                    "stop": 60.3
                 }
             ],
             "picks": [],
@@ -31067,7 +31067,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(591, <EventBoxOutcomeModel>{
             "index": 43,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31086,8 +31086,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.5,
-                    "stop": 60.6
+                    "start": 60.3,
+                    "stop": 60.4
                 }
             ],
             "picks": [],
@@ -31127,7 +31127,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(592, <EventBoxOutcomeModel>{
             "index": 44,
-            "item": "EquipmentHats88",
+            "item": "EquipmentHats126",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31146,8 +31146,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.5,
-                    "stop": 60.6
+                    "start": 60.3,
+                    "stop": 60.4
                 }
             ],
             "picks": [],
@@ -31182,7 +31182,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(593, <EventBoxOutcomeModel>{
             "index": 45,
-            "item": "EquipmentHats88",
+            "item": "EquipmentHats126",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31201,8 +31201,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.5,
-                    "stop": 60.6
+                    "start": 60.3,
+                    "stop": 60.4
                 }
             ],
             "picks": [],
@@ -31231,7 +31231,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(594, <EventBoxOutcomeModel>{
             "index": 46,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31250,8 +31250,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.6,
-                    "stop": 60.7
+                    "start": 60.4,
+                    "stop": 60.5
                 }
             ],
             "picks": [],
@@ -31291,7 +31291,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(595, <EventBoxOutcomeModel>{
             "index": 47,
-            "item": "EquipmentHats85",
+            "item": "EquipmentHats129",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31310,8 +31310,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.6,
-                    "stop": 60.7
+                    "start": 60.4,
+                    "stop": 60.5
                 }
             ],
             "picks": [],
@@ -31346,7 +31346,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(596, <EventBoxOutcomeModel>{
             "index": 48,
-            "item": "EquipmentHats85",
+            "item": "EquipmentHats129",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31365,8 +31365,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.6,
-                    "stop": 60.7
+                    "start": 60.4,
+                    "stop": 60.5
                 }
             ],
             "picks": [],
@@ -31395,7 +31395,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(597, <EventBoxOutcomeModel>{
             "index": 49,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31408,14 +31408,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101009526,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.7,
-                    "stop": 60.8
+                    "start": 60.5,
+                    "stop": 60.6
                 }
             ],
             "picks": [],
@@ -31468,14 +31468,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101009526,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.7,
-                    "stop": 60.8
+                    "start": 60.5,
+                    "stop": 60.6
                 }
             ],
             "picks": [],
@@ -31523,14 +31523,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.0010101010101009526,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.7,
-                    "stop": 60.8
+                    "start": 60.5,
+                    "stop": 60.6
                 }
             ],
             "picks": [],
@@ -31559,7 +31559,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(600, <EventBoxOutcomeModel>{
             "index": 52,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31572,14 +31572,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.042424242424242455,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.8,
-                    "stop": 65
+                    "start": 60.6,
+                    "stop": 60.7
                 }
             ],
             "picks": [],
@@ -31619,7 +31619,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(601, <EventBoxOutcomeModel>{
             "index": 53,
-            "item": "Gfoodcoupon",
+            "item": "EquipmentHats153",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31628,18 +31628,18 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 2,
+            "quantity": 1,
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.042424242424242455,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.8,
-                    "stop": 65
+                    "start": 60.6,
+                    "stop": 60.7
                 }
             ],
             "picks": [],
@@ -31674,7 +31674,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(602, <EventBoxOutcomeModel>{
             "index": 54,
-            "item": "Gfoodcoupon",
+            "item": "EquipmentHats153",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31683,18 +31683,18 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 2,
+            "quantity": 1,
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.042424242424242455,
+            "chance": 0.0010101010101010244,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 60.8,
-                    "stop": 65
+                    "start": 60.6,
+                    "stop": 60.7
                 }
             ],
             "picks": [],
@@ -31723,7 +31723,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(603, <EventBoxOutcomeModel>{
             "index": 55,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31736,14 +31736,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.050505050505050504,
+            "chance": 0.04343434343434341,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 65,
-                    "stop": 70
+                    "start": 60.7,
+                    "stop": 65
                 }
             ],
             "picks": [],
@@ -31792,18 +31792,18 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 5,
+            "quantity": 2,
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.050505050505050504,
+            "chance": 0.04343434343434341,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 65,
-                    "stop": 70
+                    "start": 60.7,
+                    "stop": 65
                 }
             ],
             "picks": [],
@@ -31847,18 +31847,18 @@ export const initEventBoxFacts = () => {
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 5,
+            "quantity": 2,
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.050505050505050504,
+            "chance": 0.04343434343434341,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 65,
-                    "stop": 70
+                    "start": 60.7,
+                    "stop": 65
                 }
             ],
             "picks": [],
@@ -31887,7 +31887,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(606, <EventBoxOutcomeModel>{
             "index": 58,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -31906,8 +31906,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 70,
-                    "stop": 80
+                    "start": 65,
+                    "stop": 75
                 }
             ],
             "picks": [],
@@ -31947,16 +31947,16 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(607, <EventBoxOutcomeModel>{
             "index": 59,
-            "item": undefined,
-            "family": "CardsY",
-            "familyLow": 0,
-            "familyHigh": 2,
+            "item": "Gfoodcoupon",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
             "familyExcept": [],
             "itemComputed": undefined,
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
+            "quantity": 5,
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
@@ -31966,8 +31966,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 70,
-                    "stop": 80
+                    "start": 65,
+                    "stop": 75
                 }
             ],
             "picks": [],
@@ -32002,16 +32002,16 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(608, <EventBoxOutcomeModel>{
             "index": 60,
-            "item": undefined,
-            "family": "CardsY",
-            "familyLow": 0,
-            "familyHigh": 2,
+            "item": "Gfoodcoupon",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
             "familyExcept": [],
             "itemComputed": undefined,
             "monster": undefined,
             "spawns": false,
             "spawnCount": undefined,
-            "quantity": 1,
+            "quantity": 5,
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
@@ -32021,8 +32021,8 @@ export const initEventBoxFacts = () => {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 70,
-                    "stop": 80
+                    "start": 65,
+                    "stop": 75
                 }
             ],
             "picks": [],
@@ -32051,7 +32051,7 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(609, <EventBoxOutcomeModel>{
             "index": 61,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -32064,14 +32064,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.09090909090909091,
+            "chance": 0.050505050505050504,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 80,
-                    "stop": 89
+                    "start": 75,
+                    "stop": 80
                 }
             ],
             "picks": [],
@@ -32111,10 +32111,10 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(610, <EventBoxOutcomeModel>{
             "index": 62,
-            "item": "CardsY21",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
+            "item": undefined,
+            "family": "CardsY",
+            "familyLow": 1,
+            "familyHigh": 2,
             "familyExcept": [],
             "itemComputed": undefined,
             "monster": undefined,
@@ -32124,14 +32124,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.09090909090909091,
+            "chance": 0.050505050505050504,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 80,
-                    "stop": 89
+                    "start": 75,
+                    "stop": 80
                 }
             ],
             "picks": [],
@@ -32166,10 +32166,10 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(611, <EventBoxOutcomeModel>{
             "index": 63,
-            "item": "CardsY21",
-            "family": undefined,
-            "familyLow": undefined,
-            "familyHigh": undefined,
+            "item": undefined,
+            "family": "CardsY",
+            "familyLow": 1,
+            "familyHigh": 2,
             "familyExcept": [],
             "itemComputed": undefined,
             "monster": undefined,
@@ -32179,14 +32179,14 @@ export const initEventBoxFacts = () => {
             "quantityLow": undefined,
             "quantityHigh": undefined,
             "quantityComputed": undefined,
-            "chance": 0.09090909090909091,
+            "chance": 0.050505050505050504,
             "ranges": [
                 {
                     "drawLow": 1,
                     "drawHigh": 100,
                     "whole": false,
-                    "start": 80,
-                    "stop": 89
+                    "start": 75,
+                    "stop": 80
                 }
             ],
             "picks": [],
@@ -32215,7 +32215,335 @@ export const initEventBoxFacts = () => {
         }),
         new EventBoxOutcomeBase(612, <EventBoxOutcomeModel>{
             "index": 64,
-            "item": "EquipmentNametag15",
+            "item": "EquipmentNametag31",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.030303030303030304,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 80,
+                    "stop": 83
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "cardTests": [],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest113",
+            "trigger": "OpenGiftmasPresent25",
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(613, <EventBoxOutcomeModel>{
+            "index": 65,
+            "item": "CardsY21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.030303030303030304,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 80,
+                    "stop": 83
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "cardTests": [],
+            "accountSettings": [],
+            "box": "Quest113",
+            "trigger": "OpenGiftmasPresent25",
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(614, <EventBoxOutcomeModel>{
+            "index": 66,
+            "item": "CardsY21",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.030303030303030304,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 80,
+                    "stop": 83
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "cardTests": [],
+            "accountSettings": [],
+            "box": "Quest113",
+            "trigger": "OpenGiftmasPresent25",
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(615, <EventBoxOutcomeModel>{
+            "index": 67,
+            "item": "EquipmentNametag31",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.06060606060606061,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 83,
+                    "stop": 89
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 800
+                }
+            ],
+            "cardTests": [],
+            "accountSettings": [
+                {
+                    "slot": 25,
+                    "value": 1001
+                }
+            ],
+            "box": "Quest113",
+            "trigger": "OpenGiftmasPresent25",
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(616, <EventBoxOutcomeModel>{
+            "index": 68,
+            "item": "CardsY26",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.06060606060606061,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 83,
+                    "stop": 89
+                }
+            ],
+            "picks": [],
+            "states": [
+                "500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25])",
+                "!(800>c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 500
+                },
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.AtLeast,
+                    "value": 800
+                }
+            ],
+            "cardTests": [],
+            "accountSettings": [],
+            "box": "Quest113",
+            "trigger": "OpenGiftmasPresent25",
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(617, <EventBoxOutcomeModel>{
+            "index": 69,
+            "item": "CardsY26",
+            "family": undefined,
+            "familyLow": undefined,
+            "familyHigh": undefined,
+            "familyExcept": [],
+            "itemComputed": undefined,
+            "monster": undefined,
+            "spawns": false,
+            "spawnCount": undefined,
+            "quantity": 1,
+            "quantityLow": undefined,
+            "quantityHigh": undefined,
+            "quantityComputed": undefined,
+            "chance": 0.06060606060606061,
+            "ranges": [
+                {
+                    "drawLow": 1,
+                    "drawHigh": 100,
+                    "whole": false,
+                    "start": 83,
+                    "stop": 89
+                }
+            ],
+            "picks": [],
+            "states": [
+                "!(500<=c.asNumber(a.engine.getGameAttribute(\"OptionsListAccount\")[25]))"
+            ],
+            "grants": [],
+            "accountTests": [
+                {
+                    "slot": 25,
+                    "comparison": SlotComparisonEnum.Below,
+                    "value": 500
+                }
+            ],
+            "cardTests": [],
+            "accountSettings": [],
+            "box": "Quest113",
+            "trigger": "OpenGiftmasPresent25",
+            "opensWith": "_customEvent_OpenEventBox3",
+            "counter": {
+                "slot": 25,
+                "beforeRoll": true
+            },
+            "rare": undefined,
+            "spawned": {}
+        }),
+        new EventBoxOutcomeBase(618, <EventBoxOutcomeModel>{
+            "index": 70,
+            "item": "EquipmentNametag31",
             "family": undefined,
             "familyLow": undefined,
             "familyHigh": undefined,
@@ -32273,8 +32601,8 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(613, <EventBoxOutcomeModel>{
-            "index": 65,
+        new EventBoxOutcomeBase(619, <EventBoxOutcomeModel>{
+            "index": 71,
             "item": "Gfoodcoupon",
             "family": undefined,
             "familyLow": undefined,
@@ -32328,8 +32656,8 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(614, <EventBoxOutcomeModel>{
-            "index": 66,
+        new EventBoxOutcomeBase(620, <EventBoxOutcomeModel>{
+            "index": 72,
             "item": "Gfoodcoupon",
             "family": undefined,
             "familyLow": undefined,
@@ -32377,7 +32705,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(615, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(621, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32426,7 +32754,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(616, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(622, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "PremiumGem",
             "family": undefined,
@@ -32481,7 +32809,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(617, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(623, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "PremiumGem",
             "family": undefined,
@@ -32536,7 +32864,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(618, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(624, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32585,7 +32913,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(619, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(625, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "Quest112",
             "family": undefined,
@@ -32634,7 +32962,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(620, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(626, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32683,7 +33011,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(621, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(627, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "Quest76",
             "family": undefined,
@@ -32732,7 +33060,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(622, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(628, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32781,7 +33109,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(623, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(629, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "Timecandy1",
             "family": undefined,
@@ -32830,7 +33158,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(624, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(630, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32879,7 +33207,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(625, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(631, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "Timecandy2",
             "family": undefined,
@@ -32928,7 +33256,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(626, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(632, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -32977,7 +33305,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(627, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(633, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "Timecandy3",
             "family": undefined,
@@ -33026,7 +33354,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(628, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(634, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33075,7 +33403,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(629, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(635, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "Timecandy4",
             "family": undefined,
@@ -33124,7 +33452,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(630, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(636, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33173,7 +33501,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(631, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(637, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "Timecandy5",
             "family": undefined,
@@ -33222,7 +33550,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(632, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(638, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33271,7 +33599,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(633, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(639, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "EquipmentHats50",
             "family": undefined,
@@ -33320,7 +33648,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(634, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(640, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33369,7 +33697,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(635, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(641, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "EquipmentHats96",
             "family": undefined,
@@ -33418,7 +33746,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(636, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(642, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33467,7 +33795,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(637, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(643, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "EquipmentHats130",
             "family": undefined,
@@ -33516,7 +33844,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(638, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(644, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33565,7 +33893,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(639, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(645, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "EquipmentHats131",
             "family": undefined,
@@ -33614,7 +33942,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(640, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(646, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33663,7 +33991,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(641, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(647, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "EquipmentHats87",
             "family": undefined,
@@ -33712,7 +34040,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(642, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(648, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33761,7 +34089,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(643, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(649, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "Pearl4",
             "family": undefined,
@@ -33810,7 +34138,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(644, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(650, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33859,7 +34187,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(645, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(651, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "Pearl6",
             "family": undefined,
@@ -33908,7 +34236,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(646, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(652, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -33957,7 +34285,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(647, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(653, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "Pearl6",
             "family": undefined,
@@ -34006,7 +34334,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(648, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(654, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -34055,7 +34383,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(649, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(655, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "Quest71",
             "family": undefined,
@@ -34104,7 +34432,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(650, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(656, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -34153,7 +34481,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(651, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(657, <EventBoxOutcomeModel>{
             "index": 36,
             "item": undefined,
             "family": "FoodG",
@@ -34202,7 +34530,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(652, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(658, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -34251,7 +34579,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(653, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(659, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsY22",
             "family": undefined,
@@ -34300,7 +34628,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(654, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(660, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "EquipmentNametag34",
             "family": undefined,
@@ -34349,7 +34677,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(655, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(661, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsY23",
             "family": undefined,
@@ -34398,7 +34726,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(656, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(662, <EventBoxOutcomeModel>{
             "index": 0,
             "item": "Quest43",
             "family": undefined,
@@ -34436,7 +34764,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(657, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(663, <EventBoxOutcomeModel>{
             "index": 1,
             "item": "Quest44",
             "family": undefined,
@@ -34474,7 +34802,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(658, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(664, <EventBoxOutcomeModel>{
             "index": 2,
             "item": "Pearl4",
             "family": undefined,
@@ -34512,7 +34840,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(659, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(665, <EventBoxOutcomeModel>{
             "index": 3,
             "item": "PremiumGem",
             "family": undefined,
@@ -34550,7 +34878,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(660, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(666, <EventBoxOutcomeModel>{
             "index": 4,
             "item": "CardsY8",
             "family": undefined,
@@ -34588,7 +34916,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(661, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(667, <EventBoxOutcomeModel>{
             "index": 5,
             "item": "CardsY9",
             "family": undefined,
@@ -34626,7 +34954,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(662, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(668, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "Timecandy1",
             "family": undefined,
@@ -34664,7 +34992,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(663, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(669, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "Timecandy2",
             "family": undefined,
@@ -34702,7 +35030,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(664, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(670, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "StoneWe",
             "family": undefined,
@@ -34740,7 +35068,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(665, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(671, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "StoneTe",
             "family": undefined,
@@ -34778,7 +35106,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(666, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(672, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "StoneAe",
             "family": undefined,
@@ -34816,7 +35144,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(667, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(673, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": "CardsH",
@@ -34865,7 +35193,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(668, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(674, <EventBoxOutcomeModel>{
             "index": 1,
             "item": undefined,
             "family": "CardsH",
@@ -34914,7 +35242,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(669, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(675, <EventBoxOutcomeModel>{
             "index": 2,
             "item": undefined,
             "family": "CardsH",
@@ -34963,7 +35291,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(670, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(676, <EventBoxOutcomeModel>{
             "index": 3,
             "item": undefined,
             "family": "CardsF",
@@ -35012,7 +35340,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(671, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(677, <EventBoxOutcomeModel>{
             "index": 4,
             "item": undefined,
             "family": "CardsF",
@@ -35061,7 +35389,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(672, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(678, <EventBoxOutcomeModel>{
             "index": 5,
             "item": undefined,
             "family": "CardsF",
@@ -35110,7 +35438,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(673, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(679, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "CardsA15",
             "family": undefined,
@@ -35159,7 +35487,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(674, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(680, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "CardsA15",
             "family": undefined,
@@ -35208,7 +35536,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(675, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(681, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "CardsA15",
             "family": undefined,
@@ -35257,7 +35585,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(676, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(682, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "CardsZ15",
             "family": undefined,
@@ -35306,7 +35634,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(677, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(683, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "CardsZ15",
             "family": undefined,
@@ -35355,7 +35683,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(678, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(684, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "CardsZ15",
             "family": undefined,
@@ -35404,7 +35732,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(679, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(685, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "CardsZ9",
             "family": undefined,
@@ -35453,7 +35781,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(680, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(686, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "CardsZ9",
             "family": undefined,
@@ -35502,7 +35830,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(681, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(687, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "CardsZ9",
             "family": undefined,
@@ -35551,7 +35879,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(682, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(688, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "CardsZ16",
             "family": undefined,
@@ -35600,7 +35928,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(683, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(689, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "CardsZ16",
             "family": undefined,
@@ -35649,7 +35977,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(684, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(690, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "CardsZ16",
             "family": undefined,
@@ -35698,7 +36026,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(685, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(691, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "CardsZ10",
             "family": undefined,
@@ -35747,7 +36075,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(686, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(692, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "CardsZ10",
             "family": undefined,
@@ -35796,7 +36124,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(687, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(693, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "CardsZ10",
             "family": undefined,
@@ -35845,7 +36173,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(688, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(694, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "CardsZ13",
             "family": undefined,
@@ -35894,7 +36222,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(689, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(695, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "CardsZ13",
             "family": undefined,
@@ -35943,7 +36271,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(690, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(696, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "CardsZ13",
             "family": undefined,
@@ -35992,7 +36320,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(691, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(697, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "CardsZ17",
             "family": undefined,
@@ -36041,7 +36369,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(692, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(698, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "CardsZ17",
             "family": undefined,
@@ -36090,7 +36418,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(693, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(699, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "CardsZ17",
             "family": undefined,
@@ -36139,7 +36467,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(694, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(700, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "CardsZ11",
             "family": undefined,
@@ -36188,7 +36516,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(695, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(701, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "CardsZ11",
             "family": undefined,
@@ -36237,7 +36565,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(696, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(702, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "CardsZ11",
             "family": undefined,
@@ -36286,7 +36614,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(697, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(703, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "CardsZ18",
             "family": undefined,
@@ -36335,7 +36663,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(698, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(704, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "CardsZ18",
             "family": undefined,
@@ -36384,7 +36712,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(699, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(705, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "CardsZ18",
             "family": undefined,
@@ -36433,7 +36761,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(700, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(706, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "CardsZ19",
             "family": undefined,
@@ -36482,7 +36810,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(701, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(707, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "CardsZ19",
             "family": undefined,
@@ -36531,7 +36859,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(702, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(708, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "CardsZ19",
             "family": undefined,
@@ -36580,7 +36908,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(703, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(709, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "CardsZ20",
             "family": undefined,
@@ -36629,7 +36957,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(704, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(710, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "CardsZ20",
             "family": undefined,
@@ -36678,7 +37006,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(705, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(711, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsZ20",
             "family": undefined,
@@ -36727,7 +37055,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(706, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(712, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "CardsA15",
             "family": undefined,
@@ -36774,7 +37102,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(707, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(713, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsA15",
             "family": undefined,
@@ -36821,7 +37149,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(708, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(714, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "CardsA15",
             "family": undefined,
@@ -36868,7 +37196,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(709, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(715, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "CardsZ15",
             "family": undefined,
@@ -36915,7 +37243,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(710, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(716, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "CardsZ15",
             "family": undefined,
@@ -36962,7 +37290,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(711, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(717, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "CardsZ15",
             "family": undefined,
@@ -37009,7 +37337,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(712, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(718, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "CardsZ9",
             "family": undefined,
@@ -37056,7 +37384,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(713, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(719, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "CardsZ9",
             "family": undefined,
@@ -37103,7 +37431,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(714, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(720, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "CardsZ9",
             "family": undefined,
@@ -37150,7 +37478,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(715, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(721, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "CardsZ16",
             "family": undefined,
@@ -37197,7 +37525,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(716, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(722, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "CardsZ16",
             "family": undefined,
@@ -37244,7 +37572,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(717, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(723, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "CardsZ16",
             "family": undefined,
@@ -37291,7 +37619,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(718, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(724, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "CardsZ10",
             "family": undefined,
@@ -37338,7 +37666,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(719, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(725, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "CardsZ10",
             "family": undefined,
@@ -37385,7 +37713,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(720, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(726, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "CardsZ10",
             "family": undefined,
@@ -37432,7 +37760,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(721, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(727, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "CardsZ13",
             "family": undefined,
@@ -37479,7 +37807,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(722, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(728, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "CardsZ13",
             "family": undefined,
@@ -37526,7 +37854,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(723, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(729, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "CardsZ13",
             "family": undefined,
@@ -37573,7 +37901,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(724, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(730, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "CardsZ17",
             "family": undefined,
@@ -37620,7 +37948,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(725, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(731, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "CardsZ17",
             "family": undefined,
@@ -37667,7 +37995,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(726, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(732, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "CardsZ17",
             "family": undefined,
@@ -37714,7 +38042,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(727, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(733, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "CardsZ11",
             "family": undefined,
@@ -37761,7 +38089,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(728, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(734, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "CardsZ11",
             "family": undefined,
@@ -37808,7 +38136,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(729, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(735, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "CardsZ11",
             "family": undefined,
@@ -37855,7 +38183,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(730, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(736, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "CardsZ18",
             "family": undefined,
@@ -37902,7 +38230,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(731, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(737, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "CardsZ18",
             "family": undefined,
@@ -37949,7 +38277,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(732, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(738, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "CardsZ18",
             "family": undefined,
@@ -37996,7 +38324,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(733, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(739, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "CardsZ19",
             "family": undefined,
@@ -38043,7 +38371,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(734, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(740, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "CardsZ19",
             "family": undefined,
@@ -38090,7 +38418,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(735, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(741, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "CardsZ19",
             "family": undefined,
@@ -38137,7 +38465,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(736, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(742, <EventBoxOutcomeModel>{
             "index": 69,
             "item": "CardsZ20",
             "family": undefined,
@@ -38184,7 +38512,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(737, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(743, <EventBoxOutcomeModel>{
             "index": 70,
             "item": "CardsZ20",
             "family": undefined,
@@ -38231,7 +38559,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(738, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(744, <EventBoxOutcomeModel>{
             "index": 71,
             "item": "CardsZ20",
             "family": undefined,
@@ -38278,7 +38606,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(739, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(745, <EventBoxOutcomeModel>{
             "index": 0,
             "item": undefined,
             "family": "CardsI",
@@ -38327,7 +38655,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(740, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(746, <EventBoxOutcomeModel>{
             "index": 1,
             "item": undefined,
             "family": "CardsI",
@@ -38376,7 +38704,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(741, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(747, <EventBoxOutcomeModel>{
             "index": 2,
             "item": undefined,
             "family": "CardsI",
@@ -38425,7 +38753,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(742, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(748, <EventBoxOutcomeModel>{
             "index": 3,
             "item": undefined,
             "family": "CardsF",
@@ -38474,7 +38802,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(743, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(749, <EventBoxOutcomeModel>{
             "index": 4,
             "item": undefined,
             "family": "CardsF",
@@ -38523,7 +38851,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(744, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(750, <EventBoxOutcomeModel>{
             "index": 5,
             "item": undefined,
             "family": "CardsF",
@@ -38572,7 +38900,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(745, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(751, <EventBoxOutcomeModel>{
             "index": 6,
             "item": "CardsA15",
             "family": undefined,
@@ -38621,7 +38949,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(746, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(752, <EventBoxOutcomeModel>{
             "index": 7,
             "item": "CardsA15",
             "family": undefined,
@@ -38670,7 +38998,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(747, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(753, <EventBoxOutcomeModel>{
             "index": 8,
             "item": "CardsA15",
             "family": undefined,
@@ -38719,7 +39047,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(748, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(754, <EventBoxOutcomeModel>{
             "index": 9,
             "item": "CardsZ6",
             "family": undefined,
@@ -38768,7 +39096,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(749, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(755, <EventBoxOutcomeModel>{
             "index": 10,
             "item": "CardsZ6",
             "family": undefined,
@@ -38817,7 +39145,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(750, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(756, <EventBoxOutcomeModel>{
             "index": 11,
             "item": "CardsZ6",
             "family": undefined,
@@ -38866,7 +39194,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(751, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(757, <EventBoxOutcomeModel>{
             "index": 12,
             "item": "CardsZ12",
             "family": undefined,
@@ -38915,7 +39243,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(752, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(758, <EventBoxOutcomeModel>{
             "index": 13,
             "item": "CardsZ12",
             "family": undefined,
@@ -38964,7 +39292,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(753, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(759, <EventBoxOutcomeModel>{
             "index": 14,
             "item": "CardsZ12",
             "family": undefined,
@@ -39013,7 +39341,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(754, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(760, <EventBoxOutcomeModel>{
             "index": 15,
             "item": "CardsZ16",
             "family": undefined,
@@ -39062,7 +39390,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(755, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(761, <EventBoxOutcomeModel>{
             "index": 16,
             "item": "CardsZ16",
             "family": undefined,
@@ -39111,7 +39439,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(756, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(762, <EventBoxOutcomeModel>{
             "index": 17,
             "item": "CardsZ16",
             "family": undefined,
@@ -39160,7 +39488,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(757, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(763, <EventBoxOutcomeModel>{
             "index": 18,
             "item": "CardsZ13",
             "family": undefined,
@@ -39209,7 +39537,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(758, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(764, <EventBoxOutcomeModel>{
             "index": 19,
             "item": "CardsZ13",
             "family": undefined,
@@ -39258,7 +39586,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(759, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(765, <EventBoxOutcomeModel>{
             "index": 20,
             "item": "CardsZ13",
             "family": undefined,
@@ -39307,7 +39635,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(760, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(766, <EventBoxOutcomeModel>{
             "index": 21,
             "item": "CardsZ19",
             "family": undefined,
@@ -39356,7 +39684,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(761, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(767, <EventBoxOutcomeModel>{
             "index": 22,
             "item": "CardsZ19",
             "family": undefined,
@@ -39405,7 +39733,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(762, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(768, <EventBoxOutcomeModel>{
             "index": 23,
             "item": "CardsZ19",
             "family": undefined,
@@ -39454,7 +39782,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(763, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(769, <EventBoxOutcomeModel>{
             "index": 24,
             "item": "CardsZ18",
             "family": undefined,
@@ -39503,7 +39831,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(764, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(770, <EventBoxOutcomeModel>{
             "index": 25,
             "item": "CardsZ18",
             "family": undefined,
@@ -39552,7 +39880,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(765, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(771, <EventBoxOutcomeModel>{
             "index": 26,
             "item": "CardsZ18",
             "family": undefined,
@@ -39601,7 +39929,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(766, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(772, <EventBoxOutcomeModel>{
             "index": 27,
             "item": "CardsZ17",
             "family": undefined,
@@ -39650,7 +39978,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(767, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(773, <EventBoxOutcomeModel>{
             "index": 28,
             "item": "CardsZ17",
             "family": undefined,
@@ -39699,7 +40027,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(768, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(774, <EventBoxOutcomeModel>{
             "index": 29,
             "item": "CardsZ17",
             "family": undefined,
@@ -39748,7 +40076,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(769, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(775, <EventBoxOutcomeModel>{
             "index": 30,
             "item": "CardsZ21",
             "family": undefined,
@@ -39797,7 +40125,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(770, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(776, <EventBoxOutcomeModel>{
             "index": 31,
             "item": "CardsZ21",
             "family": undefined,
@@ -39846,7 +40174,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(771, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(777, <EventBoxOutcomeModel>{
             "index": 32,
             "item": "CardsZ21",
             "family": undefined,
@@ -39895,7 +40223,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(772, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(778, <EventBoxOutcomeModel>{
             "index": 33,
             "item": "CardsZ22",
             "family": undefined,
@@ -39944,7 +40272,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(773, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(779, <EventBoxOutcomeModel>{
             "index": 34,
             "item": "CardsZ22",
             "family": undefined,
@@ -39993,7 +40321,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(774, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(780, <EventBoxOutcomeModel>{
             "index": 35,
             "item": "CardsZ22",
             "family": undefined,
@@ -40042,7 +40370,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(775, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(781, <EventBoxOutcomeModel>{
             "index": 36,
             "item": "CardsZ23",
             "family": undefined,
@@ -40091,7 +40419,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(776, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(782, <EventBoxOutcomeModel>{
             "index": 37,
             "item": "CardsZ23",
             "family": undefined,
@@ -40140,7 +40468,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(777, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(783, <EventBoxOutcomeModel>{
             "index": 38,
             "item": "CardsZ23",
             "family": undefined,
@@ -40189,7 +40517,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(778, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(784, <EventBoxOutcomeModel>{
             "index": 39,
             "item": "CardsA15",
             "family": undefined,
@@ -40236,7 +40564,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(779, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(785, <EventBoxOutcomeModel>{
             "index": 40,
             "item": "CardsA15",
             "family": undefined,
@@ -40283,7 +40611,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(780, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(786, <EventBoxOutcomeModel>{
             "index": 41,
             "item": "CardsA15",
             "family": undefined,
@@ -40330,7 +40658,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(781, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(787, <EventBoxOutcomeModel>{
             "index": 42,
             "item": "CardsZ6",
             "family": undefined,
@@ -40377,7 +40705,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(782, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(788, <EventBoxOutcomeModel>{
             "index": 43,
             "item": "CardsZ6",
             "family": undefined,
@@ -40424,7 +40752,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(783, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(789, <EventBoxOutcomeModel>{
             "index": 44,
             "item": "CardsZ6",
             "family": undefined,
@@ -40471,7 +40799,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(784, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(790, <EventBoxOutcomeModel>{
             "index": 45,
             "item": "CardsZ12",
             "family": undefined,
@@ -40518,7 +40846,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(785, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(791, <EventBoxOutcomeModel>{
             "index": 46,
             "item": "CardsZ12",
             "family": undefined,
@@ -40565,7 +40893,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(786, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(792, <EventBoxOutcomeModel>{
             "index": 47,
             "item": "CardsZ12",
             "family": undefined,
@@ -40612,7 +40940,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(787, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(793, <EventBoxOutcomeModel>{
             "index": 48,
             "item": "CardsZ16",
             "family": undefined,
@@ -40659,7 +40987,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(788, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(794, <EventBoxOutcomeModel>{
             "index": 49,
             "item": "CardsZ16",
             "family": undefined,
@@ -40706,7 +41034,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(789, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(795, <EventBoxOutcomeModel>{
             "index": 50,
             "item": "CardsZ16",
             "family": undefined,
@@ -40753,7 +41081,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(790, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(796, <EventBoxOutcomeModel>{
             "index": 51,
             "item": "CardsZ13",
             "family": undefined,
@@ -40800,7 +41128,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(791, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(797, <EventBoxOutcomeModel>{
             "index": 52,
             "item": "CardsZ13",
             "family": undefined,
@@ -40847,7 +41175,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(792, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(798, <EventBoxOutcomeModel>{
             "index": 53,
             "item": "CardsZ13",
             "family": undefined,
@@ -40894,7 +41222,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(793, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(799, <EventBoxOutcomeModel>{
             "index": 54,
             "item": "CardsZ19",
             "family": undefined,
@@ -40941,7 +41269,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(794, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(800, <EventBoxOutcomeModel>{
             "index": 55,
             "item": "CardsZ19",
             "family": undefined,
@@ -40988,7 +41316,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(795, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(801, <EventBoxOutcomeModel>{
             "index": 56,
             "item": "CardsZ19",
             "family": undefined,
@@ -41035,7 +41363,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(796, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(802, <EventBoxOutcomeModel>{
             "index": 57,
             "item": "CardsZ18",
             "family": undefined,
@@ -41082,7 +41410,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(797, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(803, <EventBoxOutcomeModel>{
             "index": 58,
             "item": "CardsZ18",
             "family": undefined,
@@ -41129,7 +41457,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(798, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(804, <EventBoxOutcomeModel>{
             "index": 59,
             "item": "CardsZ18",
             "family": undefined,
@@ -41176,7 +41504,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(799, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(805, <EventBoxOutcomeModel>{
             "index": 60,
             "item": "CardsZ17",
             "family": undefined,
@@ -41223,7 +41551,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(800, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(806, <EventBoxOutcomeModel>{
             "index": 61,
             "item": "CardsZ17",
             "family": undefined,
@@ -41270,7 +41598,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(801, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(807, <EventBoxOutcomeModel>{
             "index": 62,
             "item": "CardsZ17",
             "family": undefined,
@@ -41317,7 +41645,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(802, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(808, <EventBoxOutcomeModel>{
             "index": 63,
             "item": "CardsZ21",
             "family": undefined,
@@ -41364,7 +41692,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(803, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(809, <EventBoxOutcomeModel>{
             "index": 64,
             "item": "CardsZ21",
             "family": undefined,
@@ -41411,7 +41739,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(804, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(810, <EventBoxOutcomeModel>{
             "index": 65,
             "item": "CardsZ21",
             "family": undefined,
@@ -41458,7 +41786,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(805, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(811, <EventBoxOutcomeModel>{
             "index": 66,
             "item": "CardsZ22",
             "family": undefined,
@@ -41505,7 +41833,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(806, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(812, <EventBoxOutcomeModel>{
             "index": 67,
             "item": "CardsZ22",
             "family": undefined,
@@ -41552,7 +41880,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(807, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(813, <EventBoxOutcomeModel>{
             "index": 68,
             "item": "CardsZ22",
             "family": undefined,
@@ -41599,7 +41927,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(808, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(814, <EventBoxOutcomeModel>{
             "index": 69,
             "item": "CardsZ23",
             "family": undefined,
@@ -41646,7 +41974,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(809, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(815, <EventBoxOutcomeModel>{
             "index": 70,
             "item": "CardsZ23",
             "family": undefined,
@@ -41693,7 +42021,7 @@ export const initEventBoxFacts = () => {
             "rare": undefined,
             "spawned": {}
         }),
-        new EventBoxOutcomeBase(810, <EventBoxOutcomeModel>{
+        new EventBoxOutcomeBase(816, <EventBoxOutcomeModel>{
             "index": 71,
             "item": "CardsZ23",
             "family": undefined,

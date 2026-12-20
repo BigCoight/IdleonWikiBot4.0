@@ -137,7 +137,7 @@ export const initSushiRepo = () => {
             "index": 14,
             "name": new GameText("Tobiko_Maki"),
             "unlockDescription": new GameText("Whenever_you_get_a_new_ribbon,_theres_a_{%_chance_it's_1_tier_higher"),
-            "unlockBonus": 20,
+            "unlockBonus": 10,
             "knowledgeCategory": 2,
             "knowledgeLabel": new GameText("+^%_chance_for_+1_Tier_for_cooked_sushi"),
             "knowledgeBase": 0.1

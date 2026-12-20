@@ -3560,13 +3560,13 @@
     "order": 26
   },
   {
-    "bonusCurve": {"kind": "add", "per": 3, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
-    "monster": "Blank",
-    "id": "A0",
-    "tierRequirement": 10,
-    "effect": "+{% Base HP",
-    "bonus": 3,
-    "displayName": "Green Mushroom Card",
+    "bonusCurve": {"kind": "add", "per": 2, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "monster": "xmasEvent5",
+    "id": "Y26",
+    "tierRequirement": 6,
+    "effect": "+{% Class EXP (Passive)",
+    "bonus": 2,
+    "displayName": "Giftmas Snowman Friend Card",
     "category": "Event",
     "order": 27
   },

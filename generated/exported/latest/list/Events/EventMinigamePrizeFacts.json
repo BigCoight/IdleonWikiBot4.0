@@ -2,7 +2,7 @@
   {
     "index": 0,
     "minigame": 0,
-    "live": true,
+    "live": false,
     "method": "_event_Events",
     "trigger": null,
     "tier": 0,
@@ -15,13 +15,13 @@
     ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": "1.510%",
-    "chance": 0.0151
+    "chanceShown": null,
+    "chance": null
   },
   {
     "index": 1,
     "minigame": 0,
-    "live": true,
+    "live": false,
     "method": "_event_Events",
     "trigger": null,
     "tier": 1,
@@ -34,13 +34,13 @@
     ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": "2.706%",
-    "chance": 0.02706
+    "chanceShown": null,
+    "chance": null
   },
   {
     "index": 2,
     "minigame": 0,
-    "live": true,
+    "live": false,
     "method": "_event_Events",
     "trigger": null,
     "tier": 2,
@@ -53,13 +53,13 @@
     ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": "8.002%",
-    "chance": 0.08002000000000001
+    "chanceShown": null,
+    "chance": null
   },
   {
     "index": 3,
     "minigame": 0,
-    "live": true,
+    "live": false,
     "method": "_event_Events",
     "trigger": null,
     "tier": 3,
@@ -72,13 +72,13 @@
     ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": "13.004%",
-    "chance": 0.13004
+    "chanceShown": null,
+    "chance": null
   },
   {
     "index": 4,
     "minigame": 0,
-    "live": true,
+    "live": false,
     "method": "_event_Events",
     "trigger": null,
     "tier": 4,
@@ -90,13 +90,13 @@
     ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": "24.000%",
-    "chance": 0.24
+    "chanceShown": null,
+    "chance": null
   },
   {
     "index": 5,
     "minigame": 0,
-    "live": true,
+    "live": false,
     "method": "_event_Events",
     "trigger": null,
     "tier": 5,
@@ -106,112 +106,108 @@
     "items": [],
     "ribbons": [],
     "computed": [],
-    "chanceShown": "50.778%",
-    "chance": 0.50778
+    "chanceShown": null,
+    "chance": null
   },
   {
     "index": 6,
     "minigame": 1,
-    "live": false,
+    "live": true,
     "method": "_event_Events",
     "trigger": null,
     "tier": 0,
-    "test": "5555<=Math.ceil(i._DN3*i._DN4)",
+    "test": "0==i._GenINFO[249]",
     "row": 0,
     "accountSlots": {"310": 10, "324": 5},
     "items": [
-      {"item": "EquipmentNametag36", "quantity": 1}
+      {"item": "EquipmentNametag46", "quantity": 1}
     ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": null,
-    "chance": null
+    "chanceShown": "2.100%",
+    "chance": 0.021
   },
   {
     "index": 7,
     "minigame": 1,
-    "live": false,
+    "live": true,
     "method": "_event_Events",
     "trigger": null,
     "tier": 1,
-    "test": "3500<=Math.ceil(i._DN3*i._DN4)",
+    "test": "1==i._GenINFO[249]",
     "row": 1,
     "accountSlots": {"310": 7, "324": 3},
-    "items": [
-      {"item": "EquipmentNametag35", "quantity": 1}
-    ],
+    "items": [],
     "ribbons": [],
     "computed": [],
-    "chanceShown": null,
-    "chance": null
+    "chanceShown": "3.050%",
+    "chance": 0.0305
   },
   {
     "index": 8,
     "minigame": 1,
-    "live": false,
+    "live": true,
     "method": "_event_Events",
     "trigger": null,
     "tier": 2,
-    "test": "2e3<=Math.ceil(i._DN3*i._DN4)",
+    "test": "2==i._GenINFO[249]",
     "row": 2,
     "accountSlots": {"310": 4, "324": 2},
-    "items": [
-      {"item": "EquipmentNametag18", "quantity": 1}
-    ],
+    "items": [],
     "ribbons": [],
     "computed": [],
-    "chanceShown": null,
-    "chance": null
+    "chanceShown": "5.850%",
+    "chance": 0.058499999999999996
   },
   {
     "index": 9,
     "minigame": 1,
-    "live": false,
+    "live": true,
     "method": "_event_Events",
     "trigger": null,
     "tier": 3,
-    "test": "1250<=Math.ceil(i._DN3*i._DN4)",
+    "test": "3==i._GenINFO[249]",
     "row": 3,
     "accountSlots": {"310": 3, "324": 1},
-    "items": [
-      {"item": "EquipmentNametag10", "quantity": 1}
-    ],
+    "items": [],
     "ribbons": [],
     "computed": [],
-    "chanceShown": null,
-    "chance": null
+    "chanceShown": "16.300%",
+    "chance": 0.163
   },
   {
     "index": 10,
     "minigame": 1,
-    "live": false,
+    "live": true,
     "method": "_event_Events",
     "trigger": null,
     "tier": 4,
-    "test": "750<=Math.ceil(i._DN3*i._DN4)",
+    "test": "4==i._GenINFO[249]",
     "row": 4,
-    "accountSlots": {"310": 2, "75": 4000},
-    "items": [],
+    "accountSlots": {"310": 2},
+    "items": [
+      {"item": "Gfoodcoupon", "quantity": 200}
+    ],
     "ribbons": [],
     "computed": [],
-    "chanceShown": null,
-    "chance": null
+    "chanceShown": "33.000%",
+    "chance": 0.33
   },
   {
     "index": 11,
     "minigame": 1,
-    "live": false,
+    "live": true,
     "method": "_event_Events",
     "trigger": null,
     "tier": 5,
     "test": null,
     "row": 5,
-    "accountSlots": {"310": 1, "75": 2000},
+    "accountSlots": {"310": 1},
     "items": [],
     "ribbons": [],
     "computed": [],
-    "chanceShown": null,
-    "chance": null
+    "chanceShown": "39.700%",
+    "chance": 0.397
   },
   {
     "index": 12,
@@ -220,7 +216,7 @@
     "method": "_event_7",
     "trigger": null,
     "tier": 0,
-    "test": "5==n",
+    "test": "5==i",
     "row": 0,
     "accountSlots": {"310": 10, "75": 25000},
     "items": [
@@ -238,7 +234,7 @@
     "method": "_event_7",
     "trigger": null,
     "tier": 1,
-    "test": "4==n",
+    "test": "4==i",
     "row": 1,
     "accountSlots": {"310": 7, "75": 12500},
     "items": [
@@ -256,7 +252,7 @@
     "method": "_event_7",
     "trigger": null,
     "tier": 2,
-    "test": "3==n",
+    "test": "3==i",
     "row": 2,
     "accountSlots": {"310": 4},
     "items": [
@@ -274,7 +270,7 @@
     "method": "_event_7",
     "trigger": null,
     "tier": 3,
-    "test": "0==n",
+    "test": "0==i",
     "row": 3,
     "accountSlots": {"310": 3, "75": 5000},
     "items": [],
@@ -290,7 +286,7 @@
     "method": "_event_7",
     "trigger": null,
     "tier": 4,
-    "test": "2==n",
+    "test": "2==i",
     "row": 4,
     "accountSlots": {"310": 2},
     "items": [

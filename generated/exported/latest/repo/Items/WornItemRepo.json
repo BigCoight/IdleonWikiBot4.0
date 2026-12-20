@@ -319,6 +319,15 @@
     "key": "EquipmentHats123",
     "name": "Prehistoric Battlehair",
     "total": "TotalStatsDN",
+    "amounts": {"STR": 140, "AGI": 140, "WIS": 140, "LUK": 140, "Defence": 450, "Weapon_Power": 32},
+    "gate": null,
+    "inDungeon": false
+  },
+  "ItemRepo|EquipmentHats151": {
+    "repository": "ItemRepo",
+    "key": "EquipmentHats151",
+    "name": "Brimstone Fullhelm",
+    "total": "TotalStatsDN",
     "amounts": {"STR": 210, "AGI": 210, "WIS": 210, "LUK": 210, "Defence": 600, "Weapon_Power": 50},
     "gate": null,
     "inDungeon": false
@@ -5654,7 +5663,7 @@
   "ItemRepo|DungWeaponPunchF1": {
     "repository": "ItemRepo",
     "key": "DungWeaponPunchF1",
-    "name": "Eclectic Ordeal I",
+    "name": "Knuckle Sabres I",
     "total": "TotalStatsDN",
     "amounts": {"Dung_Power": 42},
     "gate": null,
@@ -5663,7 +5672,7 @@
   "ItemRepo|DungWeaponPunchF2": {
     "repository": "ItemRepo",
     "key": "DungWeaponPunchF2",
-    "name": "Eclectic Ordeal II",
+    "name": "Knuckle Sabres II",
     "total": "TotalStatsDN",
     "amounts": {"Dung_Power": 44},
     "gate": null,
@@ -5672,7 +5681,7 @@
   "ItemRepo|DungWeaponPunchF3": {
     "repository": "ItemRepo",
     "key": "DungWeaponPunchF3",
-    "name": "Eclectic Ordeal III",
+    "name": "Knuckle Sabres III",
     "total": "TotalStatsDN",
     "amounts": {"Dung_Power": 46},
     "gate": null,
@@ -5681,7 +5690,7 @@
   "ItemRepo|DungWeaponPunchF4": {
     "repository": "ItemRepo",
     "key": "DungWeaponPunchF4",
-    "name": "Eclectic Ordeal IV",
+    "name": "Knuckle Sabres IV",
     "total": "TotalStatsDN",
     "amounts": {"Dung_Power": 48},
     "gate": null,
@@ -5690,7 +5699,7 @@
   "ItemRepo|DungWeaponPunchF5": {
     "repository": "ItemRepo",
     "key": "DungWeaponPunchF5",
-    "name": "Eclectic Ordeal V",
+    "name": "Knuckle Sabres V",
     "total": "TotalStatsDN",
     "amounts": {"Dung_Power": 50},
     "gate": null,
@@ -8076,6 +8085,33 @@
     "repository": "ItemRepo",
     "key": "EquipmentHats150",
     "name": "Gold Tournament Conehead",
+    "total": "TotalStatsDN",
+    "amounts": {"LUK": 1},
+    "gate": "PremHatBonusesSystemON",
+    "inDungeon": false
+  },
+  "ItemRepo|EquipmentHats154": {
+    "repository": "ItemRepo",
+    "key": "EquipmentHats154",
+    "name": "Bronze Tournament Honker",
+    "total": "TotalStatsDN",
+    "amounts": {"LUK": 1},
+    "gate": "PremHatBonusesSystemON",
+    "inDungeon": false
+  },
+  "ItemRepo|EquipmentHats155": {
+    "repository": "ItemRepo",
+    "key": "EquipmentHats155",
+    "name": "Silver Tournament Honker",
+    "total": "TotalStatsDN",
+    "amounts": {"LUK": 1},
+    "gate": "PremHatBonusesSystemON",
+    "inDungeon": false
+  },
+  "ItemRepo|EquipmentHats156": {
+    "repository": "ItemRepo",
+    "key": "EquipmentHats156",
+    "name": "Gold Tournament Honker",
     "total": "TotalStatsDN",
     "amounts": {"LUK": 1},
     "gate": "PremHatBonusesSystemON",

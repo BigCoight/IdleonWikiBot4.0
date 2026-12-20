@@ -3105,6 +3105,256 @@ export const initTournamentLevelUpHistoryRepo = () => {
             "discounted": false,
             "taken": "2026-12-13T21:35:17Z",
             "updated": "2026-12-13T20:26:57Z"
+        }),
+        new TournamentLevelUpHistoryBase(310, <TournamentLevelUpHistoryModel>{
+            "shopDay": 300,
+            "companion": 49,
+            "companionId": "bubba",
+            "basePrice": 4500,
+            "price": 4500,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentLevelUpHistoryBase(311, <TournamentLevelUpHistoryModel>{
+            "shopDay": 300,
+            "companion": 48,
+            "companionId": "mushP",
+            "basePrice": 600,
+            "price": 600,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentLevelUpHistoryBase(312, <TournamentLevelUpHistoryModel>{
+            "shopDay": 300,
+            "companion": 5,
+            "companionId": "w5b1",
+            "basePrice": 1400,
+            "price": 1190,
+            "discounted": true,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentLevelUpHistoryBase(313, <TournamentLevelUpHistoryModel>{
+            "shopDay": 300,
+            "companion": 24,
+            "companionId": "Pet10",
+            "basePrice": 2500,
+            "price": 2500,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentLevelUpHistoryBase(314, <TournamentLevelUpHistoryModel>{
+            "shopDay": 300,
+            "companion": 2,
+            "companionId": "ram",
+            "basePrice": 2100,
+            "price": 2100,
+            "discounted": false,
+            "taken": "2026-12-15T13:56:45Z",
+            "updated": "2026-12-14T23:58:50Z"
+        }),
+        new TournamentLevelUpHistoryBase(315, <TournamentLevelUpHistoryModel>{
+            "shopDay": 301,
+            "companion": 88,
+            "companionId": "rift4",
+            "basePrice": 3500,
+            "price": 3500,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentLevelUpHistoryBase(316, <TournamentLevelUpHistoryModel>{
+            "shopDay": 301,
+            "companion": 21,
+            "companionId": "frogP",
+            "basePrice": 1500,
+            "price": 1050,
+            "discounted": true,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentLevelUpHistoryBase(317, <TournamentLevelUpHistoryModel>{
+            "shopDay": 301,
+            "companion": 10,
+            "companionId": "frogG",
+            "basePrice": 600,
+            "price": 600,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentLevelUpHistoryBase(318, <TournamentLevelUpHistoryModel>{
+            "shopDay": 301,
+            "companion": 4,
+            "companionId": "sheep",
+            "basePrice": 1500,
+            "price": 1500,
+            "discounted": false,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentLevelUpHistoryBase(319, <TournamentLevelUpHistoryModel>{
+            "shopDay": 301,
+            "companion": 109,
+            "companionId": "w4b3",
+            "basePrice": 2500,
+            "price": 2125,
+            "discounted": true,
+            "taken": "2026-12-16T08:33:49Z",
+            "updated": "2026-12-16T04:16:55Z"
+        }),
+        new TournamentLevelUpHistoryBase(320, <TournamentLevelUpHistoryModel>{
+            "shopDay": 302,
+            "companion": 168,
+            "companionId": "caveD",
+            "basePrice": 4000,
+            "price": 3600,
+            "discounted": true,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentLevelUpHistoryBase(321, <TournamentLevelUpHistoryModel>{
+            "shopDay": 302,
+            "companion": 50,
+            "companionId": "snakeR",
+            "basePrice": 450,
+            "price": 450,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentLevelUpHistoryBase(322, <TournamentLevelUpHistoryModel>{
+            "shopDay": 302,
+            "companion": 2,
+            "companionId": "ram",
+            "basePrice": 2100,
+            "price": 2100,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentLevelUpHistoryBase(323, <TournamentLevelUpHistoryModel>{
+            "shopDay": 302,
+            "companion": 9,
+            "companionId": "bloque",
+            "basePrice": 700,
+            "price": 700,
+            "discounted": false,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentLevelUpHistoryBase(324, <TournamentLevelUpHistoryModel>{
+            "shopDay": 302,
+            "companion": 48,
+            "companionId": "mushP",
+            "basePrice": 600,
+            "price": 540,
+            "discounted": true,
+            "taken": "2026-12-16T21:04:14Z",
+            "updated": "2026-12-16T20:27:00Z"
+        }),
+        new TournamentLevelUpHistoryBase(325, <TournamentLevelUpHistoryModel>{
+            "shopDay": 303,
+            "companion": 143,
+            "companionId": "w7b2",
+            "basePrice": 3700,
+            "price": 2960,
+            "discounted": true,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentLevelUpHistoryBase(326, <TournamentLevelUpHistoryModel>{
+            "shopDay": 303,
+            "companion": 167,
+            "companionId": "fm_frog",
+            "basePrice": 1000,
+            "price": 800,
+            "discounted": true,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentLevelUpHistoryBase(327, <TournamentLevelUpHistoryModel>{
+            "shopDay": 303,
+            "companion": 109,
+            "companionId": "w4b3",
+            "basePrice": 2500,
+            "price": 2500,
+            "discounted": false,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentLevelUpHistoryBase(328, <TournamentLevelUpHistoryModel>{
+            "shopDay": 303,
+            "companion": 24,
+            "companionId": "Pet10",
+            "basePrice": 2500,
+            "price": 2000,
+            "discounted": true,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentLevelUpHistoryBase(329, <TournamentLevelUpHistoryModel>{
+            "shopDay": 303,
+            "companion": 111,
+            "companionId": "w4c1",
+            "basePrice": 1200,
+            "price": 1200,
+            "discounted": false,
+            "taken": "2026-12-17T22:04:59Z",
+            "updated": "2026-12-17T20:26:56Z"
+        }),
+        new TournamentLevelUpHistoryBase(330, <TournamentLevelUpHistoryModel>{
+            "shopDay": 304,
+            "companion": 12,
+            "companionId": "caveC",
+            "basePrice": 4700,
+            "price": 4700,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentLevelUpHistoryBase(331, <TournamentLevelUpHistoryModel>{
+            "shopDay": 304,
+            "companion": 8,
+            "companionId": "jarSand",
+            "basePrice": 800,
+            "price": 800,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentLevelUpHistoryBase(332, <TournamentLevelUpHistoryModel>{
+            "shopDay": 304,
+            "companion": 9,
+            "companionId": "bloque",
+            "basePrice": 700,
+            "price": 630,
+            "discounted": true,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentLevelUpHistoryBase(333, <TournamentLevelUpHistoryModel>{
+            "shopDay": 304,
+            "companion": 32,
+            "companionId": "Pet4",
+            "basePrice": 2800,
+            "price": 2520,
+            "discounted": true,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
+        }),
+        new TournamentLevelUpHistoryBase(334, <TournamentLevelUpHistoryModel>{
+            "shopDay": 304,
+            "companion": 156,
+            "companionId": "slimeR",
+            "basePrice": 500,
+            "price": 500,
+            "discounted": false,
+            "taken": "2026-12-18T21:58:50Z",
+            "updated": "2026-12-18T20:27:02Z"
         })    
 ]
 }

@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there.",
   "lines": 1883,
   "npcs": 152
@@ -11414,14 +11414,14 @@
    "npc": "Lava Flame2",
    "npcKey": "Lava Flame2",
    "position": 32,
-   "text": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Gingerbread Nametag from Starry Night Delight, it's a different nametag!",
+   "text": "Giftmas is here! If you open 500 of these gifts, I'll make sure the 500th gift has a special Nametag! No, not the Wreath Nametag from Starry Night Delight, it's a different one lol",
    "quest": ""
   },
   {
    "npc": "Lava Flame2",
    "npcKey": "Lava Flame2",
    "position": 33,
-   "text": "That's 500 boxes opened! Enjoy the Frostyman Nametag!",
+   "text": "That's 500 boxes opened! Enjoy the Gingerbread Nametag!",
    "quest": ""
   },
   {

@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 2",
  "system": "Weekly Battles",
@@ -64,6 +64,1856 @@
     }
    ],
    "size": 1625
+  },
+  {
+   "build": "0.2.23",
+   "old": "0.2.22b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "trophies",
+       "key": "trophies",
+       "fields": [
+        {
+         "label": "Log divisor",
+         "before": "{{Numdisplay|2.303}}",
+         "after": "{{Numdisplay|2.30259}}"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Battle Rules",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBattleRules"
+    }
+   ],
+   "size": 1435
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Task",
+     "changed": [
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Desc",
+         "before": "Perhaps a bone could be dislodged by engrossing it with the end of your net...",
+         "after": "Perhaps a bone could be dislodged by entangling it with the end of your net..."
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Task",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyTaskRepo"
+    }
+   ],
+   "size": 1840
+  },
+  {
+   "build": "0.1.91",
+   "old": "0.1.90b",
+   "tables": [
+    {
+     "name": "Rules",
+     "new": [
+      {
+       "name": "trophies",
+       "key": "trophies",
+       "fields": [
+        {
+         "label": "Base",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Offset",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Per",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Clouds",
+         "after": "1) 1 · 2) 11"
+        },
+        {
+         "label": "Difficulties",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Tasks",
+         "after": "1) 17 · 2) 19 · 3) 20 · 4) 21 · 5) 22 · 6) 23"
+        },
+        {
+         "label": "Log divisor",
+         "after": "{{Numdisplay|2.303}}"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Battle Rules",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBattleRules",
+     "arrived": true
+    }
+   ],
+   "size": 2975
+  },
+  {
+   "build": "0.1.90",
+   "old": "0.1.89",
+   "tables": [
+    {
+     "name": "Boss Action",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "You steady your nerves and strike the boss directly, dealing x damage"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "You drop your weapon, drawing attention and allowing the next ATTACK to deal x% more damage"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "You tell the others of a new technique, so every ATTACK in the future deals x% more damage"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|0.5}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|60}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "MISC"
+        },
+        {
+         "label": "Description",
+         "after": "Tired and slightly agitated, you take a tea drinking break, giving +x% Class EXP for all characters."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "You burn their skin, dealing x damage. This exact damage re-triggers each time an ATTACK is chosen."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|400}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "You conjure a friendly spirit, which boosts all damage dealt to boss by x%"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|40}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "You clamp a cursed ring to their toe, dealing x damage now and each time a BUFF is cast in the future."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|250}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "Dual wielding the next characters weapon, you deal x damage, but the next char can't choose ATTACK."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1500}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "MISC"
+        },
+        {
+         "label": "Description",
+         "after": "You add extra chilly cheese to everyone's hotdogs outside the fight, giving +x% DMG to all characters"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "You just start randomly grabbing weapons, dealing x damage, but the next 2 chars can't choose ATTACK."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|2500}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "You cast a gross but effective fog, increasing all damage by x%, but the next char can't choose BUFF."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "You trip and fall dealing x damage lmao, but the boss's HP gets set to 30% from laughing so hard."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "You align the energy in the air, so that the next BUFF is 2x more powerful, except for this one. No 4x for you."
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "You create a portal to the 'oof owie' dimension, so that whatever damage hits the boss next is doubled."
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "MISC"
+        },
+        {
+         "label": "Description",
+         "after": "You notice a trophy on the ground, and run to pick it up instead of attacking."
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "Deal x damage for each previous ATTACK cast. If 3 or more, rewind a character and reset number of casts"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|650}}"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "Boost all damage by x% for each previous BUFF cast. If 3 or more, rewind a character and reset number of casts"
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "MISC"
+        },
+        {
+         "label": "Description",
+         "after": "You reminisce on all the times MISC was cast. If 2 or more, rewind back to 1st character. This only works once."
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "MISC"
+        },
+        {
+         "label": "Description",
+         "after": "You tell a really freakin' funny joke to your final character, who gets to select an extra turn!"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "You sense weakness and deal a crushing blow of x damage. If boss is under half HP, damage is dealt twice."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|700}}"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "ATTACK"
+        },
+        {
+         "label": "Description",
+         "after": "Punch them into yesteryear, dealing x damage. If 9+ ATTACK casted, rewind to 1st character. Only works once."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Action type",
+         "after": "BUFF"
+        },
+        {
+         "label": "Description",
+         "after": "Summon a blackhole, boosting all damage by x%. If 9+ BUFF casted, rewind to 1st character. Only works once."
+        },
+        {
+         "label": "Scaling",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|30}}"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Boss Action",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBossActionRepo",
+     "arrived": true
+    },
+    {
+     "name": "Boss",
+     "new": [
+      {
+       "name": "Eclectic Lazlo",
+       "key": "Eclectic Lazlo",
+       "picture": "Eclectic Lazlo.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 2 · 2) 3 · 3) 18"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|2.6}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|440}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|90}}"
+        }
+       ]
+      },
+      {
+       "name": "Decibop Box",
+       "key": "Decibop Box",
+       "picture": "Decibop Box.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 1 · 2) 21 · 3) 2"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|2.8}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|442}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|95}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-5}}"
+        }
+       ]
+      },
+      {
+       "name": "Mutalius Cuboid",
+       "key": "Mutalius Cuboid",
+       "picture": "Mutalius Cuboid.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 5 · 2) 19 · 3) 4"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|2.7}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|434}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|105}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-15}}"
+        }
+       ]
+      },
+      {
+       "name": "Jupiteye Major",
+       "key": "Jupiteye Major",
+       "picture": "Jupiteye Major.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 6 · 2) 24 · 3) 18"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|2.5}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|443}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-10}}"
+        }
+       ]
+      },
+      {
+       "name": "The Nugenator",
+       "key": "The Nugenator",
+       "picture": "The Nugenator.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 17 · 2) 7 · 3) 0"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|3.7}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|440}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|95}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-5}}"
+        }
+       ]
+      },
+      {
+       "name": "Fat Eggplonk",
+       "key": "Fat Eggplonk",
+       "picture": "Fat Eggplonk.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 4 · 2) 18 · 3) 19"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|2.3}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|441}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|91}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-1}}"
+        }
+       ]
+      },
+      {
+       "name": "Mollo Gomm",
+       "key": "Mollo Gomm",
+       "picture": "Mollo Gomm.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 0 · 2) 15 · 3) 18"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|1.9}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|440}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|101}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-11}}"
+        }
+       ]
+      },
+      {
+       "name": "Unit T-31",
+       "key": "Unit T-31",
+       "picture": "Unit T-31.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 8 · 2) 9 · 3) 20"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|438}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|93}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-3}}"
+        }
+       ]
+      },
+      {
+       "name": "SWR Containment",
+       "key": "SWR Containment",
+       "picture": "SWR Containment.gif",
+       "fields": [
+        {
+         "label": "Task indices",
+         "after": "1) 7 · 2) 23 · 3) 24"
+        },
+        {
+         "label": "Health",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Health multiplier",
+         "after": "{{Numdisplay|2.6}}"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|439}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|105}}"
+        },
+        {
+         "label": "X offset",
+         "after": "{{Numdisplay|-15}}"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Boss",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBossRepo",
+     "arrived": true
+    },
+    {
+     "name": "Boss Shop",
+     "new": [
+      {
+       "name": "Galaxy UI",
+       "key": "Galaxy UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Hardwood UI",
+       "key": "Hardwood UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Deadwood UI",
+       "key": "Deadwood UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Corkboard UI",
+       "key": "Corkboard UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Catacomb UI",
+       "key": "Catacomb UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Rift UI",
+       "key": "Rift UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Magma UI",
+       "key": "Magma UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Grassy UI",
+       "key": "Grassy UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Sandburn UI",
+       "key": "Sandburn UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Graveyard UI",
+       "key": "Graveyard UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Goldwood UI",
+       "key": "Goldwood UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Peachwood UI",
+       "key": "Peachwood UI",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Description",
+         "after": "filler"
+        },
+        {
+         "label": "Section",
+         "after": "UI"
+        }
+       ]
+      },
+      {
+       "name": "Pink Headband",
+       "key": "Pink Headband",
+       "picture": "Pink Headband.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        },
+        {
+         "label": "Description",
+         "after": "The legendary Pink Headband"
+        },
+        {
+         "label": "Grants named item",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Killroy Skulls",
+       "key": "Killroy Skulls",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Description",
+         "after": "25 Skulls for Killroy's Shop, deposited instantly for use"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Trophy Starbook",
+       "key": "Trophy Starbook",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "Trophy Star Talent book with random Max LV up to Lv 100"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Death Starbook",
+       "key": "Death Starbook",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Description",
+         "after": "Death Star Talent book with random Max LV up to Lv 100"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "The Crow Perch",
+       "key": "The Crow Perch",
+       "picture": "The Crow Perch.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|125}}"
+        },
+        {
+         "label": "Description",
+         "after": "A little crow on a hat, perfect for premiumify-ing"
+        },
+        {
+         "label": "Grants named item",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Gold Food",
+       "key": "Gold Food",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Description",
+         "after": "100 Gold Food of the type shown to the left"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Statues",
+       "key": "Statues",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Description",
+         "after": "1000 Statues of the type shown to the left"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Silver Pocketwatch",
+       "key": "Silver Pocketwatch",
+       "picture": "Silver Pocketwatch.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Alter your daily reset time forward or backward by 15 mins"
+        },
+        {
+         "label": "Grants named item",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      },
+      {
+       "name": "Gold Pocketwatch",
+       "key": "Gold Pocketwatch",
+       "picture": "Gold Pocketwatch.png",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Description",
+         "after": "Shift time forward by 24 hours, triggering daily bonuses and resets"
+        },
+        {
+         "label": "Grants named item",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Section",
+         "after": "Items"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Boss Shop",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyBossShopRepo",
+     "arrived": true
+    },
+    {
+     "name": "Task",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You notice a weakspot that could be further exposed with a swing of your pickaxe..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Mining LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "a"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "A small hole on the speaker glistens in the light, just large enough to fit a fishing hook in..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Fishing LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "b"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "It looks like the boss is literally made of wood... fortunately your hatchet is on hand."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Choppin LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "c"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "The air feels electric, as though there are spirits abound. Maybe they could be of assistance..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Worship LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "d"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Knowing which toxins will be most effective will aid in your next move..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Alchemy LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "e"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Perhaps a bone could be dislodged by engrossing it with the end of your net..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Catching LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "f"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Trapping critters has given you a keen sense of where best to strike..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Trapping LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "g"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You don't quite know why, but your ability to cook various meals fills you with confidence!"
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Cooking LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "h"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "All that time spent in the tube has got to be useful for something, right? Maybe this situation?"
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Laboratory LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "i"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You notice the divine signaling to you from their volcanos with what is likely helpful advice..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Divinity LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "j"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "A good bill of health can help turn any fight around, regardless of the opponent."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Max HP of x"
+        },
+        {
+         "label": "Icon",
+         "after": "k"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "The wisdom that comes with large mana reserves will make your moves that more effective..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Max MP of x"
+        },
+        {
+         "label": "Icon",
+         "after": "l"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You take a moment to pinpoint the small areas of weakness to aim for..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Accuracy of x"
+        },
+        {
+         "label": "Icon",
+         "after": "m"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You've heard that great defence is the best offence, and are hoping it holds true here..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defence of x"
+        },
+        {
+         "label": "Icon",
+         "after": "n"
+        }
+       ]
+      },
+      {
+       "name": "14",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "With a spring in your step, you consider how best to use your agile frame to your advantage..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|220}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Movement Speed of x"
+        },
+        {
+         "label": "Icon",
+         "after": "o"
+        }
+       ]
+      },
+      {
+       "name": "15",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "There's got to be something useful in that massive inventory of yours..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Material Carry Cap of x"
+        },
+        {
+         "label": "Icon",
+         "after": "p"
+        }
+       ]
+      },
+      {
+       "name": "16",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You've learned a thing or two from all your past endeavors, making your next move all the better..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Completed Quests"
+        },
+        {
+         "label": "Icon",
+         "after": "q"
+        }
+       ]
+      },
+      {
+       "name": "17",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Cake by cake has fallen before you, and how different could a massive boss really be from a cake?"
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Digits of Crabcake Kills"
+        },
+        {
+         "label": "Icon",
+         "after": "r"
+        }
+       ]
+      },
+      {
+       "name": "18",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "You lean on the vast amount of experience you've accumulated to drive your decision..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|175}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Class LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "s"
+        }
+       ]
+      },
+      {
+       "name": "19",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Even something as trivial as defeating the weakest opponent can be helpful if done endlessly..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Digits of Green Mushroom Kills"
+        },
+        {
+         "label": "Icon",
+         "after": "t"
+        }
+       ]
+      },
+      {
+       "name": "20",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Standing firm against charging mobs has given you determination in situations like this..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Digits of Ram Kills"
+        },
+        {
+         "label": "Icon",
+         "after": "u"
+        }
+       ]
+      },
+      {
+       "name": "21",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "The hours you've spent learning to fight with a height disadvantage are sure to pay off here..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Digits of Stiltmole Kills"
+        },
+        {
+         "label": "Icon",
+         "after": "v"
+        }
+       ]
+      },
+      {
+       "name": "22",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Knowledge and skills can only get you so far, but THIS is something you can always rely on..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Digits of Max Damage"
+        },
+        {
+         "label": "Icon",
+         "after": "w"
+        }
+       ]
+      },
+      {
+       "name": "23",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Dissecting the choccie monsters gives a deep understanding of... wait how does this help?"
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "x Digits of Choccie Kills"
+        },
+        {
+         "label": "Icon",
+         "after": "y"
+        }
+       ]
+      },
+      {
+       "name": "24",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Desc",
+         "after": "Construction is a lot more than just building, it's also about breaking stuff..."
+        },
+        {
+         "label": "Req for50",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Construction LV of x"
+        },
+        {
+         "label": "Icon",
+         "after": "z"
+        }
+       ]
+      }
+     ],
+     "table": "Weekly Task",
+     "place": [
+      "World 2",
+      "Weekly Battles"
+     ],
+     "repository": "WeeklyTaskRepo",
+     "arrived": true
+    }
+   ],
+   "size": 117370,
+   "arrived": true
   }
  ]
 }

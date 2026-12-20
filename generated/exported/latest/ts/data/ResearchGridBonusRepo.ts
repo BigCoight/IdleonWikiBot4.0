@@ -4001,7 +4001,7 @@ export const initResearchGridBonusRepo = () => {
         new ResearchGridBonusBase(210, <ResearchGridBonusModel>{
             "bonusCurve": {
                 "kind": "add",
-                "per": 1,
+                "per": 25,
                 "base": 0,
                 "every": 0,
                 "x1": 0,
@@ -4010,12 +4010,12 @@ export const initResearchGridBonusRepo = () => {
                 "formula": ""
             },
             "square": 210,
-            "name": new GameText("Name"),
-            "maxLevel": 1,
-            "bonusPerLevel": 1,
+            "name": new GameText("Oresome_Munchers"),
+            "maxLevel": 4,
+            "bonusPerLevel": 25,
             "unreadColumn3": 0,
             "unreadColumn4": 0,
-            "bonus": new GameText("desc")
+            "bonus": new GameText("All_of_Mining's_Ore_Munchers_now_earn_}x_more_EXP_for_Rank_up!_More_ranks,_lower_costs,_bigger_bonuses,_better_pizza_papa_jon")
         }),
         new ResearchGridBonusBase(211, <ResearchGridBonusModel>{
             "bonusCurve": {

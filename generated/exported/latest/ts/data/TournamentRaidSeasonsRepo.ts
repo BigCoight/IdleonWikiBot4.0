@@ -10,21 +10,24 @@ export const initTournamentRaidSeasonsRepo = () => {
             "difficulty": "Beginner Raid",
             "raid": "Bubble Beach",
             "seasons": [
-                6
+                6,
+                7
             ]
         }),
         new TournamentRaidSeasonsBase(1, <TournamentRaidSeasonsModel>{
             "difficulty": "Veteran Raid",
             "raid": "Colder Depths",
             "seasons": [
-                6
+                6,
+                7
             ]
         }),
         new TournamentRaidSeasonsBase(2, <TournamentRaidSeasonsModel>{
             "difficulty": "Nightmare Raid",
             "raid": "The Watery Grave",
             "seasons": [
-                6
+                6,
+                7
             ]
         })    
 ]

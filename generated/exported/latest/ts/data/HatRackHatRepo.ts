@@ -1131,6 +1131,18 @@ export const initHatRackHatRepo = () => {
                 }
             ],
             "autoDeposit": true
+        }),
+        new StandItemBase(94, <StandItemModel>{
+            "item": "EquipmentHats153",
+            "displayName": "Comfy Fur Hat",
+            "bonuses": [
+                {
+                    "bonus": "%_CLASS_EXP_MULTI",
+                    "value": 1,
+                    "words": "% Class Exp Multi"
+                }
+            ],
+            "autoDeposit": true
         })    
 ]
 }

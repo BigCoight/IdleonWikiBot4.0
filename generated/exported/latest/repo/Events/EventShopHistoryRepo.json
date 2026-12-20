@@ -137,6 +137,15 @@
         "name": "Equinox Enhancement",
         "price": 15,
         "position": 0
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Equinox Enhancement",
+        "price": 15,
+        "position": 0
       }
     ]
   },
@@ -746,6 +755,15 @@
         "name": "Coolral",
         "price": 30,
         "position": 6
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Coolral",
+        "price": 30,
+        "position": 1
       }
     ]
   },
@@ -1031,6 +1049,15 @@
         "name": "Glimbo Coupon",
         "price": 60,
         "position": 7
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Glimbo Coupon",
+        "price": 60,
+        "position": 4
       }
     ]
   },
@@ -1094,6 +1121,15 @@
         "name": "Golden Registrant",
         "price": 15,
         "position": 3
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Golden Registrant",
+        "price": 15,
+        "position": 2
       }
     ]
   },
@@ -1109,6 +1145,15 @@
         "name": "Glass Dice",
         "price": 35,
         "position": 7
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Glass Dice",
+        "price": 35,
+        "position": 5
       }
     ]
   },
@@ -1178,6 +1223,15 @@
         "name": "Research Registrant",
         "price": 150,
         "position": 10
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Research Registrant",
+        "price": 180,
+        "position": 9
       }
     ]
   },
@@ -1193,6 +1247,15 @@
         "name": "Monumental Reverence",
         "price": 100,
         "position": 11
+      },
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Monumental Reverence",
+        "price": 175,
+        "position": 10
       }
     ]
   },
@@ -1477,6 +1540,81 @@
         "edition": "Halloween 2026",
         "name": "Slot of Friendship",
         "price": 200,
+        "position": 11
+      }
+    ]
+  },
+  "68": {
+    "index": 68,
+    "name": "Sharp Pickaxe",
+    "editions": [
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Sharp Pickaxe",
+        "price": 25,
+        "position": 3
+      }
+    ]
+  },
+  "69": {
+    "index": 69,
+    "name": "Golden Vine",
+    "editions": [
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Golden Vine",
+        "price": 60,
+        "position": 6
+      }
+    ]
+  },
+  "70": {
+    "index": 70,
+    "name": "Lil Sack",
+    "editions": [
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Lil Sack",
+        "price": 70,
+        "position": 7
+      }
+    ]
+  },
+  "71": {
+    "index": 71,
+    "name": "Omega Balls",
+    "editions": [
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Omega Balls",
+        "price": 200,
+        "position": 8
+      }
+    ]
+  },
+  "72": {
+    "index": 72,
+    "name": "Nametag Opus",
+    "editions": [
+      {
+        "build": "1.27",
+        "event": "Snowgoog",
+        "eventName": "The Ticket",
+        "edition": "Giftmas 2026",
+        "name": "Nametag Opus",
+        "price": 300,
         "position": 11
       }
     ]

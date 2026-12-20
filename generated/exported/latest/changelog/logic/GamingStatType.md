@@ -1,24 +1,28 @@
 # GamingStatType
 
-1.25 → 1.26. *1 changed.*
+1.26 → 1.27. *1 changed.*
 
-### `SproutValueNonPlantMulti`
+### `RatCurrencyGain`
 
-- **Added** OreMunch("UpgBonus", 0, 4), as a percentage bonus
-  <br>`* (1 + OreMunch("UpgBonus", 0, 4) / 100)`
+- **Removed** GamingStatType("PaletteBonus", 34, 0) and ResearchStuff("Grid_Bonus", 108, 0), as a percentage bonus
+  <br>`* (1 + (GamingStatType("PaletteBonus", 34, 0) + ResearchStuff("Grid_Bonus", 108, 0)) / 100)`
+- **Added** GamingStatType("PaletteBonus", 36, 0) and ResearchStuff("Grid_Bonus", 108, 0), as a percentage bonus
+  <br>`* (1 + (GamingStatType("PaletteBonus", 36, 0) + ResearchStuff("Grid_Bonus", 108, 0)) / 100)`
 
 <details><summary>the whole rule</summary>
 
 <pre>
-… 7 unchanged lines
-    * (1 + Holes(&quot;MonumentROGbonuses&quot;, 0, 4) / 100)
-    * (1 + 15 * RiftStuff(&quot;RiftSkillBonus,14&quot;, 1) / 100)
-    * (1 + GamingStatType(&quot;MSA_Bonus&quot;, 3, 0) / 100)
-    <b>* (1 + OreMunch(&quot;UpgBonus&quot;, 0, 4) / 100)</b>
-    * max(1, GamingStatType(&quot;SnailStuff&quot;, 2, 0))
-    * (1 + 20 * RunCodeOfTypeXforThingY(&quot;CardLv&quot;, &quot;w7b2&quot;) / 100)
-    * max(1, GamingStatType(&quot;AcornShopBonus&quot;, 0, 0))
-… 40 unchanged lines
+return if ResearchStuff(&quot;KingRatUnlocked&quot;, 0, 0) == 0 then 0
+    else (1 + 0.5 * GamingStatType(&quot;SuperBitType&quot;, 50, 0))
+    * (
+        1
+        + (
+            GamingStatType(&quot;PaletteBonus&quot;, <i>36</i>, 0)
+            + ResearchStuff(&quot;Grid_Bonus&quot;, 108, 0)
+        ) / 100
+    )
+    * (1 + len(save.Research[11]) / 100)
+    * (1 + GamingStatType(&quot;RatShopBonuses&quot;, 0, 0) / 100)
 </pre>
 
 </details>

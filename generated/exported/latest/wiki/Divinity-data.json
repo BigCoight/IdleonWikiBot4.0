@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -1416,9 +1416,6 @@
    "values": {
     "minorLink": [
      {
-      "applied": "max(1, bigP) * ((1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)) * godMinor",
-      "shown": "1 + (1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
-      "upgrade": "Divinity Skill Lv boosts Minor Link Bonuses a bit more!",
       "inputs": [
        {
         "name": "divinityLevel",
@@ -1433,8 +1430,8 @@
        {
         "id": "minorShown",
         "label": "Shown on the screen",
-        "formula": "1 + (1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
-        "words": "1 + (1 + Coral Kid upgrade level / 100) * Divinity level / (60 + Divinity level)"
+        "formula": "(1 + coralKidUpgrade / 100) * divinityLevel / (60 + divinityLevel)",
+        "words": "(1 + Coral Kid upgrade level / 100) * Divinity level / (60 + Divinity level)"
        },
        {
         "id": "minorApplied",
@@ -1444,19 +1441,11 @@
        }
       ],
       "rule": "max(1, Big P bubble) * ((1 + Coral Kid upgrade level / 100) * Divinity level / (60 + Divinity level)) * the divine's minor bonus",
-      "note": "The game's screen shows 1 more than the factor its code applies, which is the one used."
+      "upgrade": "Divinity Skill Lv boosts Minor Link Bonuses a bit more!"
      }
     ],
     "polytheism": [
      {
-      "talent": "Polytheism",
-      "name": "Polytheism",
-      "bonus": {
-       "kind": "decay",
-       "x1": 70,
-       "x2": 200
-      },
-      "factor": "1 + bonus / 100",
       "inputs": [
        {
         "name": "polytheismLevel",
@@ -1476,7 +1465,8 @@
         "formula": "1 + polytheismBonus / 100",
         "words": "1 + Polytheism bonus % / 100"
        }
-      ]
+      ],
+      "talent": "Polytheism"
      }
     ]
    },

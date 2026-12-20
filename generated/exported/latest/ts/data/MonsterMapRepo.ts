@@ -442,7 +442,7 @@ export const initMonsterMapRepo = () => {
                 "name": new GameText("Motherlode_Pit")
             },
             "portalRequirements": [
-                0
+                80
             ],
             "displayName": "Godshard"
         }),

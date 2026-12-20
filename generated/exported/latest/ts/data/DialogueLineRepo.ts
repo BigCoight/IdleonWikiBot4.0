@@ -569,13 +569,13 @@ export const initDialogueLineRepo = () => {
             "speaker": "Lava_Flame2",
             "group": "ActorEvents_38._customEvent_OpenEventBox3",
             "index": 0,
-            "text": new GameText("Giftmas_is_here!_If_you_open_500_of_these_gifts,_I'll_make_sure_the_500th_gift_has_a_special_Nametag!_No,_not_the_Gingerbread_Nametag_from_Starry_Night_Delight,_it's_a_different_nametag!")
+            "text": new GameText("Giftmas_is_here!_If_you_open_500_of_these_gifts,_I'll_make_sure_the_500th_gift_has_a_special_Nametag!_No,_not_the_Wreath_Nametag_from_Starry_Night_Delight,_it's_a_different_one_lol")
         }),
         new DialogueLineBase(94, <DialogueLineModel>{
             "speaker": "Lava_Flame2",
             "group": "ActorEvents_38._customEvent_OpenEventBox3",
             "index": 1,
-            "text": new GameText("That's_500_boxes_opened!_Enjoy_the_Frostyman_Nametag!")
+            "text": new GameText("That's_500_boxes_opened!_Enjoy_the_Gingerbread_Nametag!")
         }),
         new DialogueLineBase(95, <DialogueLineModel>{
             "speaker": "Lava_Flame2",

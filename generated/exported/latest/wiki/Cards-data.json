@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -10,48 +10,6 @@
    "values": {
     "cardDrop": [
      {
-      "multi": "1.2 + (bribe + (starSign + cardBonus + vial + (cardStamp + (talent + (guildBonus + (etcBonus + bubble)))))) / 100 * (1 + talentMulti / 100)",
-      "unfound": "5 * baseChance",
-      "table": "baseChance * cardChanceMulti",
-      "kill": "tableChance * dropRate",
-      "hours": [
-       {
-        "skill": "Fighting",
-        "rule": {
-         "fact": "card_drop_sites",
-         "rule": "CardHours_Fighting",
-         "arguments": [],
-         "bound": {}
-        }
-       },
-       {
-        "skill": "Mining",
-        "rule": {
-         "fact": "card_drop_sites",
-         "rule": "CardHours_Mining",
-         "arguments": [],
-         "bound": {}
-        }
-       },
-       {
-        "skill": "Fishing",
-        "rule": {
-         "fact": "card_drop_sites",
-         "rule": "CardHours_Fishing",
-         "arguments": [],
-         "bound": {}
-        }
-       },
-       {
-        "skill": "Cooking",
-        "rule": {
-         "fact": "card_drop_sites",
-         "rule": "CardHours_Cooking",
-         "arguments": [],
-         "bound": {}
-        }
-       }
-      ],
       "inputs": [
        {
         "name": "bribe",

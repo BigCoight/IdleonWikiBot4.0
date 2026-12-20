@@ -1,24 +1,21 @@
 # Cost Rule — Plumbing/Rules
 
-1.25 → 1.26. *9 changed.*
+1.26 → 1.27. *5 changed.*
 
 | | What | Was | Is now |
 | --- | --- | --- | --- |
-|  | **armory_cost_rule:ArmoryUpgCost** | | |
-| | Expression | …(""+t))/5))*q._customBlock_JellyOperation("RoG_BonusQTY",11,0)+Math.… | …(""+t))/5))*p._customBlock_JellyOperation("RoG_BonusQTY",11,0)+Math.… |
-|  | **bubba_cost_rule:UpgCost** | | |
-| | Expression | …ed",58,0)))*q._customBlock_MenagerieStuff("BubbaCheapener",t,0)*(1/(… | …ed",58,0)))*p._customBlock_MenagerieStuff("BubbaCheapener",t,0)*(1/(… |
-|  | **cauldron_cost_rule:CauldronCosts** | | |
-| | Expression | …vents_232"),Ea)._GenINFO[17]?Math.round(c.asNumber(a.engine.getGameA… | …vents_232"),Aa)._GenINFO[17]?Math.round(c.asNumber(a.engine.getGameA… |
-|  | **jelly_cost_rule:UpgCost** | | |
-| | Expression | …-20))*(1/(1+q._customBlock_JellyOperation("UpgradeQTY",34,0)/100))*M… | …-20))*(1/(1+p._customBlock_JellyOperation("UpgradeQTY",34,0)/100))*M… |
-|  | **spelunking_cost_rule:ShopUpgCost** | | |
-| | Expression | …QTY",27,0))+q._customBlock_JellyOperation("RoG_BonusQTY",22,0))/100)… | …QTY",27,0))+p._customBlock_JellyOperation("RoG_BonusQTY",22,0))/100)… |
-|  | **summoning_cost_rules:UpgCost** | | |
-| | Expression | 1/(1+p._customBlock_getbonus2(1,595,-1)*Math.max(0,Math.floor(c.asNum… | 1/(1+q._customBlock_getbonus2(1,595,-1)*Math.max(0,Math.floor(c.asNum… |
-|  | **summoning_cost_rules:OwlCost** | | |
-| | Expression | …254])/100))*q._customBlock_MenagerieStuff("OrionCheapener",t,0)*c.as… | …254])/100))*p._customBlock_MenagerieStuff("OrionCheapener",t,0)*c.as… |
-|  | **summoning_cost_rules:RooCost** | | |
-| | Expression | …bon",2,0)))*q._customBlock_MenagerieStuff("PoppyCheapener",t,0)*c.as… | …bon",2,0)))*p._customBlock_MenagerieStuff("PoppyCheapener",t,0)*c.as… |
-|  | **sushi_cost_rule:UpgCost** | | |
-| | Expression | …100))*(1/(1+q._customBlock_JellyOperation("RoG_BonusQTY",18,0)/100))… | …100))*(1/(1+p._customBlock_JellyOperation("RoG_BonusQTY",18,0)/100))… |
+|  | **arcade_cost_rule:ArcadeCost** | | |
+| | Inputs 1 | t | i |
+| | Expression | …cadeUpg")[0\|t]?2:100==a.engine.getGameAttribute("ArcadeUpg")[0\|t]?5:… | …cadeUpg")[0\|i]?2:100==a.engine.getGameAttribute("ArcadeUpg")[0\|i]?5:… |
+|  | **compass_cost_rule:CompassUpgCost** | | |
+| | Inputs | -- | -- |
+| | Expression | …rplus=0,45==t?(e=a.engine.getGameAttribute("DNSM"),i=1+(m._customBlo… | …rplus=0,45==i?(e=a.engine.getGameAttribute("DNSM"),s=1+(m._customBlo… |
+|  | **dungeon_item_cost_rule:RngUpgCost** | | |
+| | Inputs 1 | t | i |
+| | Expression | …gUpg")[0][0\|t]),1.5+.05*c.asNumber(a.engine.getGameAttribute("DungUp… | …gUpg")[0][0\|i]),1.5+.05*c.asNumber(a.engine.getGameAttribute("DungUp… |
+|  | **glimbo_cost_rule:Glimbo_Cost** | | |
+| | Inputs | -- | -- |
+| | Expression | …rch")[12][0\|t])+1.5*c.asNumber(a.engine.getGameAttribute("Research")… | …rch")[12][0\|i])+1.5*c.asNumber(a.engine.getGameAttribute("Research")… |
+|  | **minehead_cost_rule:UpgCost** | | |
+| | Inputs | -- | -- |
+| | Expression | (5+t+Math.pow(Math.max(0,t-2),1.3))*Math.pow(2,Math.max(0,t-4))*Math.… | (5+i+Math.pow(Math.max(0,i-2),1.3))*Math.pow(2,Math.max(0,i-4))*Math.… |

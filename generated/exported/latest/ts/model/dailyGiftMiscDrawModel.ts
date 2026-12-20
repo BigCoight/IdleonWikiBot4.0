@@ -1,6 +1,7 @@
 import { CurrencyModel } from './currencyModel';
 
 export interface DailyGiftMiscDrawModel {
+    name: string,
     chance: number,
     first: CurrencyModel,
     firstLeast: number,

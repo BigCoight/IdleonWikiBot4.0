@@ -242,8 +242,8 @@
   "Measurement: MeasurementStatRepo row '11' is named by no HoleMeasurementRepo row",
   "Measurement: MeasurementStatRepo row '12' is named by no HoleMeasurementRepo row"
  ],
- "MenagerieMissionRepo": [
-  "Research entries (52, 53, 54, 55) hold [34, 34, 34, 33] values; the first 34 are read, a mission past the units' end with no unit"
+ "MineheadOpponent": [
+  "MineheadOpponent: MineheadOpponentFightRepo has no rows on this build; its fields are empty"
  ],
  "MineheadUpgradeFillRepo": [
   "MineheadUpgradeFillRepo: read Spelunk[51] as a new account's value"
@@ -262,7 +262,6 @@
   "5 of the 15 tunnels have no rocks in SpelunkRocks, which groups them into 10"
  ],
  "StatBonusRepo": [
-  "bonus_terms source 118 (FarmingStuffs.BasketUpgQTY,0): no key in the file, and the code shows none",
   "stat_formulas: AFKfoodsTimeRedux.Fighting was not read: inside a loop, which may not reach it",
   "stat_formulas: AddBuffType.AddBuffType was not read: the function does not end in a return of a value",
   "stat_formulas: AddPetEffect.AddPetEffect was not read: the function does not end in a return of a value",
@@ -325,7 +324,7 @@
   "readouts.toml says NinjaUpg[6] carries '}' on 14 row(s) and it is now on 16; the reading may not reach the new ones",
   "readouts.toml says LegendTalents[4] carries '}' on 19 row(s) and it is now on 22; the reading may not reach the new ones",
   "readouts.toml says LegendTalents[5] carries '}' on 19 row(s) and it is now on 22; the reading may not reach the new ones",
-  "readouts.toml says ResGridSquares[5] carries '}' on 21 row(s) and it is now on 22; the reading may not reach the new ones",
+  "readouts.toml says ResGridSquares[5] carries '}' on 21 row(s) and it is now on 23; the reading may not reach the new ones",
   "readouts.toml says DreamUpg[1] carries '}' on 9 row(s) and it is now on 10; the reading may not reach the new ones",
   "readouts.toml says Spelunky[25] carries '}' 1 time(s) and it is now 7; the reading may not reach the new ones",
   "readouts.toml says Spelunky[25] carries '$' 3 time(s) and it is now 5; the reading may not reach the new ones",

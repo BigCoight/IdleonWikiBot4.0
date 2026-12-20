@@ -3299,6 +3299,276 @@ export const initTournamentRaidLootHistoryRepo = () => {
             "raidDay": 175,
             "shopDay": 299,
             "taken": "2026-12-13T21:35:17Z"
+        }),
+        new TournamentRaidLootHistoryBase(366, <TournamentRaidLootHistoryModel>{
+            "difficulty": 0,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 10,
+            "raidDay": 176,
+            "shopDay": 300,
+            "taken": "2026-12-15T13:56:45Z"
+        }),
+        new TournamentRaidLootHistoryBase(367, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 8,
+            "raidDay": 176,
+            "shopDay": 300,
+            "taken": "2026-12-15T13:56:45Z"
+        }),
+        new TournamentRaidLootHistoryBase(368, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 20,
+            "raidDay": 176,
+            "shopDay": 300,
+            "taken": "2026-12-15T13:56:45Z"
+        }),
+        new TournamentRaidLootHistoryBase(369, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 4,
+            "raidDay": 176,
+            "shopDay": 300,
+            "taken": "2026-12-15T13:56:45Z"
+        }),
+        new TournamentRaidLootHistoryBase(370, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 10,
+            "raidDay": 176,
+            "shopDay": 300,
+            "taken": "2026-12-15T13:56:45Z"
+        }),
+        new TournamentRaidLootHistoryBase(371, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 178,
+            "companionId": "w7c3",
+            "oneIn": 80,
+            "raidDay": 176,
+            "shopDay": 300,
+            "taken": "2026-12-15T13:56:45Z"
+        }),
+        new TournamentRaidLootHistoryBase(372, <TournamentRaidLootHistoryModel>{
+            "difficulty": 0,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 10,
+            "raidDay": 177,
+            "shopDay": 301,
+            "taken": "2026-12-16T08:33:49Z"
+        }),
+        new TournamentRaidLootHistoryBase(373, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 8,
+            "raidDay": 177,
+            "shopDay": 301,
+            "taken": "2026-12-16T08:33:49Z"
+        }),
+        new TournamentRaidLootHistoryBase(374, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 20,
+            "raidDay": 177,
+            "shopDay": 301,
+            "taken": "2026-12-16T08:33:49Z"
+        }),
+        new TournamentRaidLootHistoryBase(375, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 4,
+            "raidDay": 177,
+            "shopDay": 301,
+            "taken": "2026-12-16T08:33:49Z"
+        }),
+        new TournamentRaidLootHistoryBase(376, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 10,
+            "raidDay": 177,
+            "shopDay": 301,
+            "taken": "2026-12-16T08:33:49Z"
+        }),
+        new TournamentRaidLootHistoryBase(377, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 178,
+            "companionId": "w7c3",
+            "oneIn": 80,
+            "raidDay": 177,
+            "shopDay": 301,
+            "taken": "2026-12-16T08:33:49Z"
+        }),
+        new TournamentRaidLootHistoryBase(378, <TournamentRaidLootHistoryModel>{
+            "difficulty": 0,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 10,
+            "raidDay": 178,
+            "shopDay": 302,
+            "taken": "2026-12-16T21:04:14Z"
+        }),
+        new TournamentRaidLootHistoryBase(379, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 8,
+            "raidDay": 178,
+            "shopDay": 302,
+            "taken": "2026-12-16T21:04:14Z"
+        }),
+        new TournamentRaidLootHistoryBase(380, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 20,
+            "raidDay": 178,
+            "shopDay": 302,
+            "taken": "2026-12-16T21:04:14Z"
+        }),
+        new TournamentRaidLootHistoryBase(381, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 4,
+            "raidDay": 178,
+            "shopDay": 302,
+            "taken": "2026-12-16T21:04:14Z"
+        }),
+        new TournamentRaidLootHistoryBase(382, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 10,
+            "raidDay": 178,
+            "shopDay": 302,
+            "taken": "2026-12-16T21:04:14Z"
+        }),
+        new TournamentRaidLootHistoryBase(383, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 178,
+            "companionId": "w7c3",
+            "oneIn": 80,
+            "raidDay": 178,
+            "shopDay": 302,
+            "taken": "2026-12-16T21:04:14Z"
+        }),
+        new TournamentRaidLootHistoryBase(384, <TournamentRaidLootHistoryModel>{
+            "difficulty": 0,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 10,
+            "raidDay": 179,
+            "shopDay": 303,
+            "taken": "2026-12-17T22:04:59Z"
+        }),
+        new TournamentRaidLootHistoryBase(385, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 8,
+            "raidDay": 179,
+            "shopDay": 303,
+            "taken": "2026-12-17T22:04:59Z"
+        }),
+        new TournamentRaidLootHistoryBase(386, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 20,
+            "raidDay": 179,
+            "shopDay": 303,
+            "taken": "2026-12-17T22:04:59Z"
+        }),
+        new TournamentRaidLootHistoryBase(387, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 4,
+            "raidDay": 179,
+            "shopDay": 303,
+            "taken": "2026-12-17T22:04:59Z"
+        }),
+        new TournamentRaidLootHistoryBase(388, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 10,
+            "raidDay": 179,
+            "shopDay": 303,
+            "taken": "2026-12-17T22:04:59Z"
+        }),
+        new TournamentRaidLootHistoryBase(389, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 178,
+            "companionId": "w7c3",
+            "oneIn": 80,
+            "raidDay": 179,
+            "shopDay": 303,
+            "taken": "2026-12-17T22:04:59Z"
+        }),
+        new TournamentRaidLootHistoryBase(390, <TournamentRaidLootHistoryModel>{
+            "difficulty": 0,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 10,
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T21:58:50Z"
+        }),
+        new TournamentRaidLootHistoryBase(391, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 8,
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T21:58:50Z"
+        }),
+        new TournamentRaidLootHistoryBase(392, <TournamentRaidLootHistoryModel>{
+            "difficulty": 1,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 20,
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T21:58:50Z"
+        }),
+        new TournamentRaidLootHistoryBase(393, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 45,
+            "companionId": "w7a1",
+            "oneIn": 4,
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T21:58:50Z"
+        }),
+        new TournamentRaidLootHistoryBase(394, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 37,
+            "companionId": "w7e1",
+            "oneIn": 10,
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T21:58:50Z"
+        }),
+        new TournamentRaidLootHistoryBase(395, <TournamentRaidLootHistoryModel>{
+            "difficulty": 2,
+            "companion": 178,
+            "companionId": "w7c3",
+            "oneIn": 80,
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T21:58:50Z"
         })    
 ]
 }

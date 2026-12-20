@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 6",
  "system": "Farming",
@@ -10580,6 +10580,1198 @@
     }
    ],
    "size": 600260
+  },
+  {
+   "build": "0.2.26",
+   "old": "0.2.25",
+   "tables": [
+    {
+     "name": "Scientist",
+     "new": [
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% DR"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "old 8",
+       "key": "old 8",
+       "fields": []
+      }
+     ],
+     "table": "Farming Crop Scientist",
+     "place": [
+      "World 6",
+      "Farming",
+      "Crop Scientist"
+     ],
+     "repository": "FarmingCropScientistRepo"
+    }
+   ],
+   "size": 1530
+  },
+  {
+   "build": "0.2.22",
+   "old": "0.2.21",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "VALUE GMO",
+       "key": "VALUE GMO",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0.02}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|500}}",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Market Upgrade",
+     "place": [
+      "World 6",
+      "Farming",
+      "Farming Market"
+     ],
+     "repository": "FarmingMarketUpgradeRepo"
+    }
+   ],
+   "size": 2235
+  },
+  {
+   "build": "0.2.11",
+   "old": "0.2.1a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "MORE BEENZ",
+       "key": "MORE BEENZ",
+       "fields": [
+        {
+         "label": "Crop req",
+         "before": "{{Numdisplay|59}}",
+         "after": "{{Numdisplay|53}}"
+        }
+       ]
+      },
+      {
+       "name": "OG FERTILIZER",
+       "key": "OG FERTILIZER",
+       "fields": [
+        {
+         "label": "Crop req",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|48}}"
+        }
+       ]
+      },
+      {
+       "name": "EXP GMO",
+       "key": "EXP GMO",
+       "fields": [
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|70}}",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Crop req",
+         "before": "{{Numdisplay|65}}",
+         "after": "{{Numdisplay|57}}"
+        }
+       ]
+      },
+      {
+       "name": "LAND RANK",
+       "key": "LAND RANK",
+       "fields": [
+        {
+         "label": "Bonus",
+         "before": "Nothing yet. These nuts, so true.",
+         "after": "Each plot now gets Rank XP when a crop is collected."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|100}}",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Crop req",
+         "before": "{{Numdisplay|71}}",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|500}}",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "RANK BOOST",
+       "key": "RANK BOOST",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "Plots earn +{3 per level}% more Rank XP when a crop is collected"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|1500}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "ENHANCED DEEDS",
+       "key": "ENHANCED DEEDS",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "before": "{1 per level}"
+        },
+        {
+         "label": "Bonus",
+         "before": "Nothing yet. A weekly update will change this, some day..."
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Crop req",
+         "before": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Max level",
+         "before": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|500}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Market Upgrade",
+     "place": [
+      "World 6",
+      "Farming",
+      "Farming Market"
+     ],
+     "repository": "FarmingMarketUpgradeRepo"
+    }
+   ],
+   "size": 11095
+  },
+  {
+   "build": "0.2.03",
+   "old": "0.2.02",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "EVOLUTION GMO",
+       "key": "EVOLUTION GMO",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|0.5}}",
+         "after": "{{Numdisplay|0.8}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "before": "{{Numdisplay|1.5}} · {{Numdisplay|3.5}}",
+         "after": "{{Numdisplay|1.8}} · {{Numdisplay|5}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Market Upgrade",
+     "place": [
+      "World 6",
+      "Farming",
+      "Farming Market"
+     ],
+     "repository": "FarmingMarketUpgradeRepo"
+    }
+   ],
+   "size": 2285
+  },
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Scientist",
+     "new": [
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x Critters"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "old 8",
+       "key": "old 8",
+       "fields": []
+      }
+     ],
+     "table": "Farming Crop Scientist",
+     "place": [
+      "World 6",
+      "Farming",
+      "Crop Scientist"
+     ],
+     "repository": "FarmingCropScientistRepo"
+    },
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "EVOLUTION GMO",
+       "key": "EVOLUTION GMO",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.05}}",
+         "after": "{{Numdisplay|1.08}}"
+        },
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0.5}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "before": "{{Numdisplay|2}} · {{Numdisplay|6}}",
+         "after": "{{Numdisplay|1.5}} · {{Numdisplay|3.5}}"
+        }
+       ]
+      },
+      {
+       "name": "OG FERTILIZER",
+       "key": "OG FERTILIZER",
+       "fields": [
+        {
+         "label": "Cost exponent",
+         "before": "{{Numdisplay|1.04}}",
+         "after": "{{Numdisplay|1.06}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Market Upgrade",
+     "place": [
+      "World 6",
+      "Farming",
+      "Farming Market"
+     ],
+     "repository": "FarmingMarketUpgradeRepo"
+    }
+   ],
+   "size": 5065
+  },
+  {
+   "build": "0.2.01",
+   "old": "0.2.00",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "SPEED GMO",
+       "key": "SPEED GMO",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0.3}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "before": "{{Numdisplay|100}} · {{Numdisplay|500}}",
+         "after": "{{Numdisplay|30}} · {{Numdisplay|150}}"
+        }
+       ]
+      },
+      {
+       "name": "SUPER GMO",
+       "key": "SUPER GMO",
+       "fields": [
+        {
+         "label": "Bonus per level",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|0.5}}"
+        },
+        {
+         "label": "At level 50",
+         "before": "{{Numdisplay|50}}",
+         "after": "{{Numdisplay|25}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Market Upgrade",
+     "place": [
+      "World 6",
+      "Farming",
+      "Farming Market"
+     ],
+     "repository": "FarmingMarketUpgradeRepo"
+    }
+   ],
+   "size": 3405
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Seed",
+     "new": [
+      {
+       "name": "BASIC",
+       "key": "BASIC",
+       "fields": [
+        {
+         "label": "Level req",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Next crop chance",
+         "after": "0.3"
+        },
+        {
+         "label": "Next crop decay",
+         "after": "{{Numdisplay|0.75}}"
+        }
+       ]
+      },
+      {
+       "name": "EARTHY",
+       "key": "EARTHY",
+       "fields": [
+        {
+         "label": "Level req",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Next crop chance",
+         "after": "0.12"
+        },
+        {
+         "label": "Next crop decay",
+         "after": "{{Numdisplay|0.63}}"
+        }
+       ]
+      },
+      {
+       "name": "BULBO",
+       "key": "BULBO",
+       "fields": [
+        {
+         "label": "Level req",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Next crop chance",
+         "after": "0.04"
+        },
+        {
+         "label": "Next crop decay",
+         "after": "{{Numdisplay|0.3}}"
+        }
+       ]
+      },
+      {
+       "name": "SUSHI",
+       "key": "SUSHI",
+       "fields": [
+        {
+         "label": "Level req",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Next crop chance",
+         "after": "0.01"
+        },
+        {
+         "label": "Next crop decay",
+         "after": "{{Numdisplay|0.4}}"
+        }
+       ]
+      },
+      {
+       "name": "MUSHIE",
+       "key": "MUSHIE",
+       "fields": [
+        {
+         "label": "Level req",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Next crop chance",
+         "after": "0.003"
+        },
+        {
+         "label": "Next crop decay",
+         "after": "{{Numdisplay|0.2}}"
+        }
+       ]
+      },
+      {
+       "name": "GLASSY",
+       "key": "GLASSY",
+       "fields": [
+        {
+         "label": "Level req",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Next crop chance",
+         "after": "0.0005"
+        },
+        {
+         "label": "Next crop decay",
+         "after": "{{Numdisplay|0.05}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Seed",
+     "place": [
+      "World 6",
+      "Farming"
+     ],
+     "repository": "FarmingSeedRepo",
+     "arrived": true
+    },
+    {
+     "name": "Scientist",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% DMG"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx Gaming Evo"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Jade"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "xx Meal Spd"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Cash"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "+x% Pet Rate"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "none"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "none"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Description",
+         "after": "none"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Crop Scientist",
+     "place": [
+      "World 6",
+      "Farming",
+      "Crop Scientist"
+     ],
+     "repository": "FarmingCropScientistRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "LAND PLOTS",
+       "key": "LAND PLOTS",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "You get {1 per level} extra plots of land to plant crops in"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 20",
+         "after": "{{Numdisplay|20}}"
+        }
+       ]
+      },
+      {
+       "name": "STRONGER VINES",
+       "key": "STRONGER VINES",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% chance for +1 crop when fully grown"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "NUTRITIOUS SOIL",
+       "key": "NUTRITIOUS SOIL",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% growth speed for all land"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "SMARTER SEEDS",
+       "key": "SMARTER SEEDS",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% farming EXP gain from all sources"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|1500}}"
+        }
+       ]
+      },
+      {
+       "name": "BIOLOGY BOOST",
+       "key": "BIOLOGY BOOST",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{15 per level}% chance of crop evolution, or 'next crop' chance"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|31}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|7500}}"
+        }
+       ]
+      },
+      {
+       "name": "PRODUCT DOUBLER",
+       "key": "PRODUCT DOUBLER",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% chance for crops to be worth 2x when collected"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|1500}}"
+        }
+       ]
+      },
+      {
+       "name": "MORE BEENZ",
+       "key": "MORE BEENZ",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% magic beans gained when trading in crops"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|59}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|1000}}"
+        }
+       ]
+      },
+      {
+       "name": "ENHANCED DEEDS",
+       "key": "ENHANCED DEEDS",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet. A weekly update will change this, some day..."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.5}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "OVERGROWTH",
+       "key": "OVERGROWTH",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Unlocks Overgrowth (OG). Each OG doubles crop value ~ EXP"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|19}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 1",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "EVOLUTION GMO",
+       "key": "EVOLUTION GMO",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.01 per level}x crop evolution chance per crop you have 200 of"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.05}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "SPEED GMO",
+       "key": "SPEED GMO",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% growth speed per crop you have 1000 of"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.155}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|36}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "OG FERTILIZER",
+       "key": "OG FERTILIZER",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "{1 + 0.01 per level}x higher chance for Overgrowth to occur"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.04}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|2}} · {{Numdisplay|6}}"
+        }
+       ]
+      },
+      {
+       "name": "EXP GMO",
+       "key": "EXP GMO",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% farming EXP gain crop you have 2500 of"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.095}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100",
+         "after": "{{Numdisplay|100}}"
+        }
+       ]
+      },
+      {
+       "name": "LAND RANK",
+       "key": "LAND RANK",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Bonus",
+         "after": "Nothing yet. These nuts, so true."
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.05}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|71}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "VALUE GMO",
+       "key": "VALUE GMO",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% crop value per per crop you have 10000 of"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.125}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|95}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 500",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|500}}"
+        }
+       ]
+      },
+      {
+       "name": "SUPER GMO",
+       "key": "SUPER GMO",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{1 per level}% all 'GMO' bonuses per crop you have 100K"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Crop req",
+         "after": "{{Numdisplay|109}}"
+        },
+        {
+         "label": "Max level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 50",
+         "after": "{{Numdisplay|50}}"
+        }
+       ]
+      }
+     ],
+     "table": "Farming Market Upgrade",
+     "place": [
+      "World 6",
+      "Farming",
+      "Farming Market"
+     ],
+     "repository": "FarmingMarketUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 53345,
+   "arrived": true
   }
  ]
 }

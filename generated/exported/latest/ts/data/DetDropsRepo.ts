@@ -6340,6 +6340,14 @@ export const initDetDropsRepo = () => {
                     "rolls": undefined
                 },
                 {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.5,
+                    "quantity": 69,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
                     "source": "Copper",
                     "route": DropRouteEnum.Direct,
                     "chance": 0,
@@ -51872,6 +51880,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Big Ol Giftmas Box Card"
@@ -51883,6 +51899,14 @@ export const initDetDropsRepo = () => {
                     "source": "xmasEvent4",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.0005,
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
@@ -51900,6 +51924,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.0005,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Snowflake Nametag"
@@ -51914,6 +51946,14 @@ export const initDetDropsRepo = () => {
                     "quantity": 1,
                     "table": "",
                     "rolls": undefined
+                },
+                {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
                 }
             ],
             "displayName": "Rudolph Antlers"
@@ -51923,6 +51963,14 @@ export const initDetDropsRepo = () => {
             "sources": [
                 {
                     "source": "xmasEvent4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "xmasEvent5",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.001,
                     "quantity": 1,
@@ -52011,6 +52059,14 @@ export const initDetDropsRepo = () => {
             "sources": [
                 {
                     "source": "xmasEvent4",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                },
+                {
+                    "source": "xmasEvent5",
                     "route": DropRouteEnum.Direct,
                     "chance": 0.001,
                     "quantity": 1,
@@ -53165,6 +53221,34 @@ export const initDetDropsRepo = () => {
                 }
             ],
             "displayName": "Halloween Pumpkin"
+        }),
+        new DetDropsBase("EquipmentHats153", <DetDropsModel>{
+            "item": "EquipmentHats153",
+            "sources": [
+                {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Comfy Fur Hat"
+        }),
+        new DetDropsBase("EquipmentHats124", <DetDropsModel>{
+            "item": "EquipmentHats124",
+            "sources": [
+                {
+                    "source": "xmasEvent5",
+                    "route": DropRouteEnum.Direct,
+                    "chance": 0.001,
+                    "quantity": 1,
+                    "table": "",
+                    "rolls": undefined
+                }
+            ],
+            "displayName": "Alpine Beanie"
         }),
         new DetDropsBase("CardsC1", <DetDropsModel>{
             "item": "CardsC1",

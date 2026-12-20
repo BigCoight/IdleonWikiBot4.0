@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -7799,7 +7799,6 @@
    "rows": [
     {
      "set": "Blunder Hills",
-     "set_name": "Blunder Hills Cards",
      "shares": [
       {
        "chance": 0.5605000000000001
@@ -7823,11 +7822,11 @@
        "chance": null
       }
      ],
+     "set_name": "Blunder Hills Cards",
      "image_file": "Blunder Hills Cardset.png"
     },
     {
      "set": "Yum-Yum Desert",
-     "set_name": "Yum-Yum Desert Cards",
      "shares": [
       {
        "chance": null
@@ -7851,11 +7850,11 @@
        "chance": null
       }
      ],
+     "set_name": "Yum-Yum Desert Cards",
      "image_file": "Yum-Yum Desert Cardset.png"
     },
     {
      "set": "Easy Resources",
-     "set_name": "Easy Resources Cards",
      "shares": [
       {
        "chance": 0.38949999999999996
@@ -7879,11 +7878,11 @@
        "chance": null
       }
      ],
+     "set_name": "Easy Resources Cards",
      "image_file": "Easy Resources Cardset.png"
     },
     {
      "set": "Medium Resources",
-     "set_name": "Medium Resources Cards",
      "shares": [
       {
        "chance": null
@@ -7907,11 +7906,11 @@
        "chance": null
       }
      ],
+     "set_name": "Medium Resources Cards",
      "image_file": "Medium Resources Cardset.png"
     },
     {
      "set": "Frostbite Tundra",
-     "set_name": "Frostbite Tundra Cards",
      "shares": [
       {
        "chance": null
@@ -7935,11 +7934,11 @@
        "chance": null
       }
      ],
+     "set_name": "Frostbite Tundra Cards",
      "image_file": "Frostbite Tundra Cardset.png"
     },
     {
      "set": "Hard Resources",
-     "set_name": "Hard Resources Cards",
      "shares": [
       {
        "chance": null
@@ -7963,11 +7962,11 @@
        "chance": 0.2821000000000001
       }
      ],
+     "set_name": "Hard Resources Cards",
      "image_file": "Hard Resources Cardset.png"
     },
     {
      "set": "Hyperion Nebula",
-     "set_name": "Hyperion Nebula Cards",
      "shares": [
       {
        "chance": null
@@ -7991,11 +7990,11 @@
        "chance": null
       }
      ],
+     "set_name": "Hyperion Nebula Cards",
      "image_file": "Hyperion Nebula Cardset.png"
     },
     {
      "set": "Smolderin' Plateau",
-     "set_name": "Smolderin' Plateau Cards",
      "shares": [
       {
        "chance": null
@@ -8019,11 +8018,11 @@
        "chance": null
       }
      ],
+     "set_name": "Smolderin' Plateau Cards",
      "image_file": "Smolderin' Plateau Cardset.png"
     },
     {
      "set": "Spirited Valley",
-     "set_name": "Spirited Valley Cards",
      "shares": [
       {
        "chance": null
@@ -8047,11 +8046,11 @@
        "chance": 0.6279
       }
      ],
+     "set_name": "Spirited Valley Cards",
      "image_file": "Spirited Valley Cardset.png"
     },
     {
      "set": "Dungeons",
-     "set_name": "Dungeons Cards",
      "shares": [
       {
        "chance": null
@@ -8075,11 +8074,11 @@
        "chance": null
       }
      ],
+     "set_name": "Dungeons Cards",
      "image_file": "Dungeons Cardset.png"
     },
     {
      "set": "Bosses",
-     "set_name": "Bosses Cards",
      "shares": [
       {
        "chance": 0.050000000000000044
@@ -8103,6 +8102,7 @@
        "chance": 0.08999999999999997
       }
      ],
+     "set_name": "Bosses Cards",
      "image_file": "Bosses Cardset.png"
     }
    ],

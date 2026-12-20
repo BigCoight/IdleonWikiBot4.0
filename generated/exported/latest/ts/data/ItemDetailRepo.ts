@@ -2098,6 +2098,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 5,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentHats151", <ItemDetailModel>{
+            "internalName": "EquipmentHats151",
+            "displayName": new GameText("Brimstone|Fullhelm"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmet,
+            "ID": 130,
+            "Type": "Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentHats84", <ItemDetailModel>{
             "internalName": "EquipmentHats84",
             "displayName": new GameText("The_Crow_Perch"),
@@ -20206,7 +20217,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF1", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF1",
-            "displayName": new GameText("Eclectic_Ordeal_I"),
+            "displayName": new GameText("Knuckle_Sabres_I"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20217,7 +20228,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF2", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF2",
-            "displayName": new GameText("Eclectic_Ordeal_II"),
+            "displayName": new GameText("Knuckle_Sabres_II"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20228,7 +20239,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF3", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF3",
-            "displayName": new GameText("Eclectic_Ordeal_III"),
+            "displayName": new GameText("Knuckle_Sabres_III"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20239,7 +20250,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF4", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF4",
-            "displayName": new GameText("Eclectic_Ordeal_IV"),
+            "displayName": new GameText("Knuckle_Sabres_IV"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -20250,7 +20261,7 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("DungWeaponPunchF5", <ItemDetailModel>{
             "internalName": "DungWeaponPunchF5",
-            "displayName": new GameText("Eclectic_Ordeal_V"),
+            "displayName": new GameText("Knuckle_Sabres_V"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aWeapon,
             "ID": 6,
@@ -23163,6 +23174,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 55,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentNametag46", <ItemDetailModel>{
+            "internalName": "EquipmentNametag46",
+            "displayName": new GameText("Wreath|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 46,
+            "Type": "Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentNametagReplica0", <ItemDetailModel>{
             "internalName": "EquipmentNametagReplica0",
             "displayName": new GameText("Replica_Nametag"),
@@ -23664,6 +23686,17 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aNametag,
             "ID": 45,
+            "Type": "Replica Nametag",
+            "kind": "Equip",
+            "levelReqToCraft": 55,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentNametagReplica46", <ItemDetailModel>{
+            "internalName": "EquipmentNametagReplica46",
+            "displayName": new GameText("Wreath|Nametag"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aNametag,
+            "ID": 46,
             "Type": "Replica Nametag",
             "kind": "Equip",
             "levelReqToCraft": 55,
@@ -24483,6 +24516,17 @@ export const initItemDetailRepo = () => {
             "levelReqToCraft": 5,
             "craftCategory": undefined
         }),
+        new ItemDetailBase("EquipmentHats153", <ItemDetailModel>{
+            "internalName": "EquipmentHats153",
+            "displayName": new GameText("Comfy_Fur|Hat"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 160,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 5,
+            "craftCategory": undefined
+        }),
         new ItemDetailBase("EquipmentHats136", <ItemDetailModel>{
             "internalName": "EquipmentHats136",
             "displayName": new GameText("Bronze_Tournament|Spike_Hat"),
@@ -24577,6 +24621,39 @@ export const initItemDetailRepo = () => {
             "sellPrice": 1,
             "typeGen": TypeGenEnum.aHelmetMTX,
             "ID": 157,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 69420,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats154", <ItemDetailModel>{
+            "internalName": "EquipmentHats154",
+            "displayName": new GameText("Bronze_Tournament|Honker"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 161,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 69420,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats155", <ItemDetailModel>{
+            "internalName": "EquipmentHats155",
+            "displayName": new GameText("Silver_Tournament|Honker"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 162,
+            "Type": "Premium Helmet",
+            "kind": "Equip",
+            "levelReqToCraft": 69420,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("EquipmentHats156", <ItemDetailModel>{
+            "internalName": "EquipmentHats156",
+            "displayName": new GameText("Gold_Tournament|Honker"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.aHelmetMTX,
+            "ID": 163,
             "Type": "Premium Helmet",
             "kind": "Equip",
             "levelReqToCraft": 69420,
@@ -27620,6 +27697,17 @@ export const initItemDetailRepo = () => {
         }),
         new ItemDetailBase("CardsY25", <ItemDetailModel>{
             "internalName": "CardsY25",
+            "displayName": new GameText("DONTFILL"),
+            "sellPrice": 1,
+            "typeGen": TypeGenEnum.dCard,
+            "ID": 0,
+            "Type": "Card",
+            "kind": "Quest",
+            "levelReqToCraft": 2,
+            "craftCategory": undefined
+        }),
+        new ItemDetailBase("CardsY26", <ItemDetailModel>{
+            "internalName": "CardsY26",
             "displayName": new GameText("DONTFILL"),
             "sellPrice": 1,
             "typeGen": TypeGenEnum.dCard,

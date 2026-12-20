@@ -390,6 +390,13 @@
   },
   {
     "mart": "Pet Mart+",
+    "name": "Rift Hivemind",
+    "base": 3500,
+    "first": "2026-12-16",
+    "since": "2026-10-13"
+  },
+  {
+    "mart": "Pet Mart+",
     "name": "Boomy Mine",
     "base": 3700,
     "first": "2026-10-23",

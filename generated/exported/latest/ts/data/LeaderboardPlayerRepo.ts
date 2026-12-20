@@ -39,22 +39,22 @@ export const initLeaderboardPlayerRepo = () => {
         new LeaderboardPlayerBase(3, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
+            "slot": "R0:F1N4L_8",
+            "name": "F1N4L_8",
+            "placed": 3,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 88
+        }),
+        new LeaderboardPlayerBase(4, <LeaderboardPlayerModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
             "slot": "R0:Hotair",
             "name": "Hotair",
             "placed": 3,
             "best": 1,
             "firsts": 1,
             "topScore": 90
-        }),
-        new LeaderboardPlayerBase(4, <LeaderboardPlayerModel>{
-            "board": "R0",
-            "boardName": "Beginner Raid",
-            "slot": "R0:F1N4L_8",
-            "name": "F1N4L_8",
-            "placed": 2,
-            "best": 1,
-            "firsts": 1,
-            "topScore": 88
         }),
         new LeaderboardPlayerBase(5, <LeaderboardPlayerModel>{
             "board": "R0",
@@ -69,6 +69,26 @@ export const initLeaderboardPlayerRepo = () => {
         new LeaderboardPlayerBase(6, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
+            "slot": "R0:TheReturnedxD",
+            "name": "TheReturnedxD",
+            "placed": 2,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 89
+        }),
+        new LeaderboardPlayerBase(7, <LeaderboardPlayerModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
+            "slot": "R0:Cassarcy1",
+            "name": "Cassarcy1",
+            "placed": 2,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 89
+        }),
+        new LeaderboardPlayerBase(8, <LeaderboardPlayerModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
             "slot": "R0:Halidis",
             "name": "Halidis",
             "placed": 2,
@@ -76,7 +96,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 86
         }),
-        new LeaderboardPlayerBase(7, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(9, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:Xenavia",
@@ -86,7 +106,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 86
         }),
-        new LeaderboardPlayerBase(8, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(10, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:Amemir",
@@ -96,7 +116,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 88
         }),
-        new LeaderboardPlayerBase(9, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(11, <LeaderboardPlayerModel>{
+            "board": "R0",
+            "boardName": "Beginner Raid",
+            "slot": "R0:ryujinsan",
+            "name": "ryujinsan",
+            "placed": 1,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 91
+        }),
+        new LeaderboardPlayerBase(12, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:DandyDinkleber",
@@ -106,7 +136,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 87
         }),
-        new LeaderboardPlayerBase(10, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(13, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:SupaKamiGuru",
@@ -116,7 +146,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 87
         }),
-        new LeaderboardPlayerBase(11, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(14, <LeaderboardPlayerModel>{
             "board": "R0",
             "boardName": "Beginner Raid",
             "slot": "R0:naughtgawd",
@@ -126,7 +156,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 86
         }),
-        new LeaderboardPlayerBase(12, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(15, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:ZunoEins",
@@ -136,7 +166,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 5,
             "topScore": 70
         }),
-        new LeaderboardPlayerBase(13, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(16, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:MinervaSeer",
@@ -146,7 +176,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 4,
             "topScore": 74
         }),
-        new LeaderboardPlayerBase(14, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(17, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:natru",
@@ -156,7 +186,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 70
         }),
-        new LeaderboardPlayerBase(15, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(18, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:Adorinuk",
@@ -166,7 +196,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 69
         }),
-        new LeaderboardPlayerBase(16, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(19, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:Scamall",
@@ -176,7 +206,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 70
         }),
-        new LeaderboardPlayerBase(17, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(20, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:LordOEternia",
@@ -186,7 +216,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 71
         }),
-        new LeaderboardPlayerBase(18, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(21, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:MrSnuggles13",
@@ -196,7 +226,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 70
         }),
-        new LeaderboardPlayerBase(19, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(22, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:lmadnessl",
@@ -206,7 +236,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 72
         }),
-        new LeaderboardPlayerBase(20, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(23, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:Sinnol_Damson",
@@ -216,7 +246,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 72
         }),
-        new LeaderboardPlayerBase(21, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(24, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:Rendusk",
@@ -226,7 +256,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 72
         }),
-        new LeaderboardPlayerBase(22, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(25, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:lordfontes",
@@ -236,7 +266,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 71
         }),
-        new LeaderboardPlayerBase(23, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(26, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:CarryForMoney",
@@ -246,7 +276,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 69
         }),
-        new LeaderboardPlayerBase(24, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(27, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:Gofofo",
@@ -256,7 +286,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 69
         }),
-        new LeaderboardPlayerBase(25, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(28, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:Pokemonbobby",
@@ -266,7 +296,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 69
         }),
-        new LeaderboardPlayerBase(26, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(29, <LeaderboardPlayerModel>{
             "board": "R1",
             "boardName": "Veteran Raid",
             "slot": "R1:xdead1yx",
@@ -276,7 +306,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 68
         }),
-        new LeaderboardPlayerBase(27, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(30, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:ARISEHUNT",
@@ -286,7 +316,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 24
         }),
-        new LeaderboardPlayerBase(28, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(31, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:Jakesimpleton",
@@ -296,7 +326,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 22
         }),
-        new LeaderboardPlayerBase(29, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(32, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:iiii456456",
@@ -306,7 +336,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 26
         }),
-        new LeaderboardPlayerBase(30, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(33, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:Takasugo",
@@ -316,7 +346,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 27
         }),
-        new LeaderboardPlayerBase(31, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(34, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:Tyjan",
@@ -326,7 +356,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 35
         }),
-        new LeaderboardPlayerBase(32, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(35, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:nitoiuregele",
@@ -336,7 +366,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 20
         }),
-        new LeaderboardPlayerBase(33, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(36, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:lil_losty",
@@ -346,7 +376,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 19
         }),
-        new LeaderboardPlayerBase(34, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(37, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:pdtin",
@@ -356,7 +386,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 31
         }),
-        new LeaderboardPlayerBase(35, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(38, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:Ximzedo",
@@ -366,7 +396,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 35
         }),
-        new LeaderboardPlayerBase(36, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(39, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:Feetsimp",
@@ -376,7 +406,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 21
         }),
-        new LeaderboardPlayerBase(37, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(40, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:Insaneoo",
@@ -386,7 +416,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 25
         }),
-        new LeaderboardPlayerBase(38, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(41, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:PitBorn",
@@ -396,7 +426,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 31
         }),
-        new LeaderboardPlayerBase(39, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(42, <LeaderboardPlayerModel>{
             "board": "R2",
             "boardName": "Nightmare Raid",
             "slot": "R2:PowerOnline",
@@ -406,7 +436,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 18
         }),
-        new LeaderboardPlayerBase(40, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(43, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Chauntea666",
@@ -416,7 +446,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(41, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(44, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Rehummir",
@@ -426,7 +456,27 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(42, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(45, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:heyoooooooooo",
+            "name": "heyoooooooooo",
+            "placed": 7,
+            "best": 1,
+            "firsts": 6,
+            "topScore": 13
+        }),
+        new LeaderboardPlayerBase(46, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:YinYang1357",
+            "name": "YinYang1357",
+            "placed": 6,
+            "best": 1,
+            "firsts": 3,
+            "topScore": 8
+        }),
+        new LeaderboardPlayerBase(47, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:ps1x",
@@ -436,7 +486,27 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(43, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(48, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:Faeturim",
+            "name": "Faeturim",
+            "placed": 5,
+            "best": 1,
+            "firsts": 2,
+            "topScore": 6
+        }),
+        new LeaderboardPlayerBase(49, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:Objekt_01",
+            "name": "Objekt_01",
+            "placed": 5,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 9
+        }),
+        new LeaderboardPlayerBase(50, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:gotica_cansada",
@@ -446,37 +516,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(44, <LeaderboardPlayerModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:heyoooooooooo",
-            "name": "heyoooooooooo",
-            "placed": 5,
-            "best": 1,
-            "firsts": 4,
-            "topScore": 13
-        }),
-        new LeaderboardPlayerBase(45, <LeaderboardPlayerModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:Faeturim",
-            "name": "Faeturim",
-            "placed": 4,
-            "best": 1,
-            "firsts": 2,
-            "topScore": 6
-        }),
-        new LeaderboardPlayerBase(46, <LeaderboardPlayerModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:YinYang1357",
-            "name": "YinYang1357",
-            "placed": 4,
-            "best": 1,
-            "firsts": 2,
-            "topScore": 8
-        }),
-        new LeaderboardPlayerBase(47, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(51, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:bigdamageee",
@@ -486,7 +526,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 4,
             "topScore": 12
         }),
-        new LeaderboardPlayerBase(48, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(52, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:t4v1nho",
@@ -496,7 +536,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 15
         }),
-        new LeaderboardPlayerBase(49, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(53, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:bigweebie",
@@ -506,7 +546,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(50, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(54, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:jbekilla007",
@@ -516,7 +556,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(51, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(55, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Livingstone69",
@@ -526,17 +566,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(52, <LeaderboardPlayerModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:Objekt_01",
-            "name": "Objekt_01",
-            "placed": 3,
-            "best": 2,
-            "firsts": 0,
-            "topScore": 9
-        }),
-        new LeaderboardPlayerBase(53, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(56, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:loeZnat",
@@ -546,7 +576,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(54, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(57, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Hulk0001",
@@ -556,7 +586,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(55, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(58, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:NoobmasterNr1",
@@ -566,7 +596,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 9
         }),
-        new LeaderboardPlayerBase(56, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(59, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:bBobstilltry",
@@ -576,7 +606,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(57, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(60, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:serbalt",
@@ -586,7 +616,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 4
         }),
-        new LeaderboardPlayerBase(58, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(61, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:star_scorcher",
@@ -596,7 +626,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 8
         }),
-        new LeaderboardPlayerBase(59, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(62, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:AxCAries",
@@ -606,7 +636,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 11
         }),
-        new LeaderboardPlayerBase(60, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(63, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Chick3n_ch1cken",
@@ -616,7 +646,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 15
         }),
-        new LeaderboardPlayerBase(61, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(64, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Olivercloson",
@@ -626,7 +656,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 6
         }),
-        new LeaderboardPlayerBase(62, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(65, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Rick248",
@@ -636,7 +666,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 11
         }),
-        new LeaderboardPlayerBase(63, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(66, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:Zenos0",
+            "name": "Zenos0",
+            "placed": 2,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 13
+        }),
+        new LeaderboardPlayerBase(67, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Nerubios",
@@ -646,7 +686,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(64, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(68, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:WoolsyPC1",
@@ -656,7 +696,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(65, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(69, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:cryoshell",
@@ -666,7 +706,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(66, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(70, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:szillaz",
+            "name": "szillaz",
+            "placed": 2,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 2
+        }),
+        new LeaderboardPlayerBase(71, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:OrangeSnipe",
@@ -676,7 +726,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 15
         }),
-        new LeaderboardPlayerBase(67, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(72, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:thataintme",
@@ -686,7 +736,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(68, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(73, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:GrumpiestHippo",
+            "name": "GrumpiestHippo",
+            "placed": 1,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 1
+        }),
+        new LeaderboardPlayerBase(74, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:N0TH1N9",
@@ -696,7 +756,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 8
         }),
-        new LeaderboardPlayerBase(69, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(75, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:awee_wastaken",
@@ -706,7 +766,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 1
         }),
-        new LeaderboardPlayerBase(70, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(76, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:vratth",
@@ -716,7 +776,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 12
         }),
-        new LeaderboardPlayerBase(71, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(77, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Aelyni",
@@ -726,7 +786,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 11
         }),
-        new LeaderboardPlayerBase(72, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(78, <LeaderboardPlayerModel>{
+            "board": "T0",
+            "boardName": "Bronze",
+            "slot": "T0:AlThane",
+            "name": "AlThane",
+            "placed": 1,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 1
+        }),
+        new LeaderboardPlayerBase(79, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:BraveDude8",
@@ -736,7 +806,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(73, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(80, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Bubonaut",
@@ -746,7 +816,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 1
         }),
-        new LeaderboardPlayerBase(74, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(81, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Buttsaggington3",
@@ -756,7 +826,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 0
         }),
-        new LeaderboardPlayerBase(75, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(82, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:DameH9",
@@ -766,7 +836,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 14
         }),
-        new LeaderboardPlayerBase(76, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(83, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Epic69xd",
@@ -776,7 +846,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 5
         }),
-        new LeaderboardPlayerBase(77, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(84, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Fredmzd",
@@ -786,7 +856,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 15
         }),
-        new LeaderboardPlayerBase(78, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(85, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Hjelmansson1",
@@ -796,7 +866,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 3
         }),
-        new LeaderboardPlayerBase(79, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(86, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Holyoke",
@@ -806,7 +876,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(80, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(87, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Jackthehat77",
@@ -816,7 +886,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 4
         }),
-        new LeaderboardPlayerBase(81, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(88, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Katalunia",
@@ -826,7 +896,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 0
         }),
-        new LeaderboardPlayerBase(82, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(89, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Shriyk",
@@ -836,7 +906,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 10
         }),
-        new LeaderboardPlayerBase(83, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(90, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:Stardust007",
@@ -846,17 +916,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 13
         }),
-        new LeaderboardPlayerBase(84, <LeaderboardPlayerModel>{
-            "board": "T0",
-            "boardName": "Bronze",
-            "slot": "T0:Zenos0",
-            "name": "Zenos0",
-            "placed": 1,
-            "best": 3,
-            "firsts": 0,
-            "topScore": 13
-        }),
-        new LeaderboardPlayerBase(85, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(91, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:eobuns",
@@ -866,7 +926,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 6
         }),
-        new LeaderboardPlayerBase(86, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(92, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:ferE1111",
@@ -876,7 +936,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 8
         }),
-        new LeaderboardPlayerBase(87, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(93, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:kirishimas",
@@ -886,7 +946,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 10
         }),
-        new LeaderboardPlayerBase(88, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(94, <LeaderboardPlayerModel>{
             "board": "T0",
             "boardName": "Bronze",
             "slot": "T0:shadow_thelord",
@@ -896,7 +956,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 7
         }),
-        new LeaderboardPlayerBase(89, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(95, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:nicebutt",
@@ -906,7 +966,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 5,
             "topScore": 101
         }),
-        new LeaderboardPlayerBase(90, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(96, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:yuguito",
+            "name": "yuguito",
+            "placed": 7,
+            "best": 1,
+            "firsts": 3,
+            "topScore": 108
+        }),
+        new LeaderboardPlayerBase(97, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Yanzini",
@@ -916,7 +986,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 107
         }),
-        new LeaderboardPlayerBase(91, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(98, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:gn0S",
@@ -926,7 +996,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 109
         }),
-        new LeaderboardPlayerBase(92, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(99, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Cidna",
@@ -936,7 +1006,27 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 5,
             "topScore": 102
         }),
-        new LeaderboardPlayerBase(93, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(100, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:elizoas",
+            "name": "elizoas",
+            "placed": 6,
+            "best": 1,
+            "firsts": 4,
+            "topScore": 111
+        }),
+        new LeaderboardPlayerBase(101, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:roke91",
+            "name": "roke91",
+            "placed": 6,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 100
+        }),
+        new LeaderboardPlayerBase(102, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:AldSiGnS",
@@ -946,7 +1036,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 98
         }),
-        new LeaderboardPlayerBase(94, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(103, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Eksus",
@@ -956,17 +1046,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 95
         }),
-        new LeaderboardPlayerBase(95, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:elizoas",
-            "name": "elizoas",
-            "placed": 5,
-            "best": 1,
-            "firsts": 3,
-            "topScore": 111
-        }),
-        new LeaderboardPlayerBase(96, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(104, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:herbbb",
@@ -976,7 +1056,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 94
         }),
-        new LeaderboardPlayerBase(97, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(105, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:jurti",
@@ -986,27 +1066,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 111
         }),
-        new LeaderboardPlayerBase(98, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:roke91",
-            "name": "roke91",
-            "placed": 5,
-            "best": 1,
-            "firsts": 1,
-            "topScore": 100
-        }),
-        new LeaderboardPlayerBase(99, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:yuguito",
-            "name": "yuguito",
-            "placed": 5,
-            "best": 1,
-            "firsts": 2,
-            "topScore": 108
-        }),
-        new LeaderboardPlayerBase(100, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(106, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:XxamberxX",
@@ -1016,7 +1076,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 89
         }),
-        new LeaderboardPlayerBase(101, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(107, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:BlooMune",
@@ -1026,7 +1086,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 82
         }),
-        new LeaderboardPlayerBase(102, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(108, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Buttsaggington3",
@@ -1036,7 +1096,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 4,
             "topScore": 86
         }),
-        new LeaderboardPlayerBase(103, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(109, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Chel0vek",
@@ -1046,7 +1106,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 4,
             "topScore": 48
         }),
-        new LeaderboardPlayerBase(104, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(110, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:CrowofJudgememt",
@@ -1056,7 +1116,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 108
         }),
-        new LeaderboardPlayerBase(105, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(111, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:CutieBee01",
@@ -1066,7 +1126,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 97
         }),
-        new LeaderboardPlayerBase(106, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(112, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Molliz",
@@ -1076,7 +1136,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 86
         }),
-        new LeaderboardPlayerBase(107, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(113, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Pum1",
@@ -1086,7 +1146,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 107
         }),
-        new LeaderboardPlayerBase(108, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(114, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:kian_cline",
@@ -1096,7 +1156,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 77
         }),
-        new LeaderboardPlayerBase(109, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(115, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:narOooOo",
@@ -1106,7 +1166,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 77
         }),
-        new LeaderboardPlayerBase(110, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(116, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:skenderb3u",
@@ -1116,7 +1176,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 90
         }),
-        new LeaderboardPlayerBase(111, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(117, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Arak_Kayne",
@@ -1126,7 +1186,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 84
         }),
-        new LeaderboardPlayerBase(112, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(118, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Barnot",
@@ -1136,7 +1196,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 75
         }),
-        new LeaderboardPlayerBase(113, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(119, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:Bjhop",
+            "name": "Bjhop",
+            "placed": 3,
+            "best": 1,
+            "firsts": 2,
+            "topScore": 111
+        }),
+        new LeaderboardPlayerBase(120, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:LJsmurf",
@@ -1146,7 +1216,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 77
         }),
-        new LeaderboardPlayerBase(114, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(121, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:elswyen",
@@ -1156,7 +1226,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 84
         }),
-        new LeaderboardPlayerBase(115, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(122, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Dustreaper",
@@ -1166,7 +1236,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 79
         }),
-        new LeaderboardPlayerBase(116, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(123, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Solasia",
@@ -1176,7 +1246,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 105
         }),
-        new LeaderboardPlayerBase(117, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(124, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:grimmdus",
+            "name": "grimmdus",
+            "placed": 3,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 53
+        }),
+        new LeaderboardPlayerBase(125, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Big_Carl",
@@ -1186,17 +1266,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 109
         }),
-        new LeaderboardPlayerBase(118, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:Bjhop",
-            "name": "Bjhop",
-            "placed": 2,
-            "best": 1,
-            "firsts": 1,
-            "topScore": 111
-        }),
-        new LeaderboardPlayerBase(119, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(126, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:BuffJonas",
@@ -1206,7 +1276,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 101
         }),
-        new LeaderboardPlayerBase(120, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(127, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Kazu218",
@@ -1216,7 +1286,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 98
         }),
-        new LeaderboardPlayerBase(121, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(128, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:Schmerzy",
+            "name": "Schmerzy",
+            "placed": 2,
+            "best": 1,
+            "firsts": 2,
+            "topScore": 53
+        }),
+        new LeaderboardPlayerBase(129, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:caveiras",
@@ -1226,7 +1306,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 75
         }),
-        new LeaderboardPlayerBase(122, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(130, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:jesusapproves",
@@ -1236,7 +1316,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 109
         }),
-        new LeaderboardPlayerBase(123, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(131, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:4doors",
@@ -1246,7 +1326,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 72
         }),
-        new LeaderboardPlayerBase(124, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(132, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:FlashMan17",
@@ -1256,7 +1336,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 104
         }),
-        new LeaderboardPlayerBase(125, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(133, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:Smilehul",
+            "name": "Smilehul",
+            "placed": 2,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 90
+        }),
+        new LeaderboardPlayerBase(134, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Tululaboo",
@@ -1266,17 +1356,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 75
         }),
-        new LeaderboardPlayerBase(126, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(135, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
-            "slot": "T1:grimmdus",
-            "name": "grimmdus",
+            "slot": "T1:Witt187",
+            "name": "Witt187",
             "placed": 2,
             "best": 2,
             "firsts": 0,
-            "topScore": 53
+            "topScore": 22
         }),
-        new LeaderboardPlayerBase(127, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(136, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:jojamsjim",
@@ -1286,7 +1376,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 46
         }),
-        new LeaderboardPlayerBase(128, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(137, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:squib_dangus",
@@ -1296,7 +1386,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 101
         }),
-        new LeaderboardPlayerBase(129, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(138, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:MuffinSamurai",
+            "name": "MuffinSamurai",
+            "placed": 2,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 28
+        }),
+        new LeaderboardPlayerBase(139, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Outdated",
@@ -1306,7 +1406,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 71
         }),
-        new LeaderboardPlayerBase(130, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(140, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:heatlegend",
@@ -1316,7 +1416,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 98
         }),
-        new LeaderboardPlayerBase(131, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(141, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:nonapple7",
@@ -1326,7 +1426,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 61
         }),
-        new LeaderboardPlayerBase(132, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(142, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:paulette1",
@@ -1336,7 +1436,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 70
         }),
-        new LeaderboardPlayerBase(133, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(143, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Goert",
@@ -1346,7 +1446,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 51
         }),
-        new LeaderboardPlayerBase(134, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(144, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Katalunia",
@@ -1356,17 +1456,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 57
         }),
-        new LeaderboardPlayerBase(135, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:Schmerzy",
-            "name": "Schmerzy",
-            "placed": 1,
-            "best": 1,
-            "firsts": 1,
-            "topScore": 53
-        }),
-        new LeaderboardPlayerBase(136, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(145, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:WoolsyPC1",
@@ -1376,7 +1466,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 4
         }),
-        new LeaderboardPlayerBase(137, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(146, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:bananafoot",
@@ -1386,7 +1476,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 68
         }),
-        new LeaderboardPlayerBase(138, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(147, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:FrozenMaze",
@@ -1396,7 +1486,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 25
         }),
-        new LeaderboardPlayerBase(139, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(148, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:KarlosEggos",
@@ -1406,27 +1496,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 102
         }),
-        new LeaderboardPlayerBase(140, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:Smilehul",
-            "name": "Smilehul",
-            "placed": 1,
-            "best": 2,
-            "firsts": 0,
-            "topScore": 90
-        }),
-        new LeaderboardPlayerBase(141, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:Witt187",
-            "name": "Witt187",
-            "placed": 1,
-            "best": 2,
-            "firsts": 0,
-            "topScore": 22
-        }),
-        new LeaderboardPlayerBase(142, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(149, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:nyanbinarys",
@@ -1436,7 +1506,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 68
         }),
-        new LeaderboardPlayerBase(143, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(150, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:rivenv1",
@@ -1446,7 +1516,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 71
         }),
-        new LeaderboardPlayerBase(144, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(151, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:sans_foi_ni_loi",
@@ -1456,7 +1526,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 41
         }),
-        new LeaderboardPlayerBase(145, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(152, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:DragonxReborn_x",
@@ -1466,7 +1536,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 38
         }),
-        new LeaderboardPlayerBase(146, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(153, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Elatusapu",
@@ -1476,7 +1546,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 7
         }),
-        new LeaderboardPlayerBase(147, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(154, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Freymoon",
@@ -1486,7 +1556,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 105
         }),
-        new LeaderboardPlayerBase(148, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(155, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Gonjathegray",
@@ -1496,7 +1566,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 68
         }),
-        new LeaderboardPlayerBase(149, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(156, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Hakkree",
@@ -1506,7 +1576,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 87
         }),
-        new LeaderboardPlayerBase(150, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(157, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:IIIGUMMYIII",
@@ -1516,7 +1586,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 44
         }),
-        new LeaderboardPlayerBase(151, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(158, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Kilorbine",
@@ -1526,17 +1596,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 102
         }),
-        new LeaderboardPlayerBase(152, <LeaderboardPlayerModel>{
-            "board": "T1",
-            "boardName": "Silver",
-            "slot": "T1:MuffinSamurai",
-            "name": "MuffinSamurai",
-            "placed": 1,
-            "best": 3,
-            "firsts": 0,
-            "topScore": 28
-        }),
-        new LeaderboardPlayerBase(153, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(159, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Nhope",
@@ -1546,7 +1606,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 82
         }),
-        new LeaderboardPlayerBase(154, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(160, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Rexious3",
@@ -1556,7 +1616,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 108
         }),
-        new LeaderboardPlayerBase(155, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(161, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Shokp3",
@@ -1566,7 +1626,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 97
         }),
-        new LeaderboardPlayerBase(156, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(162, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:Vlandalf",
@@ -1576,7 +1636,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 92
         }),
-        new LeaderboardPlayerBase(157, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(163, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:everybod",
@@ -1586,7 +1646,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 86
         }),
-        new LeaderboardPlayerBase(158, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(164, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:iTrustx",
@@ -1596,7 +1656,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 51
         }),
-        new LeaderboardPlayerBase(159, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(165, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:megaman1",
@@ -1606,7 +1666,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 30
         }),
-        new LeaderboardPlayerBase(160, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(166, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:nop_kcoc",
@@ -1616,7 +1676,27 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 19
         }),
-        new LeaderboardPlayerBase(161, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(167, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:or3301",
+            "name": "or3301",
+            "placed": 1,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 10
+        }),
+        new LeaderboardPlayerBase(168, <LeaderboardPlayerModel>{
+            "board": "T1",
+            "boardName": "Silver",
+            "slot": "T1:stan23",
+            "name": "stan23",
+            "placed": 1,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 7
+        }),
+        new LeaderboardPlayerBase(169, <LeaderboardPlayerModel>{
             "board": "T1",
             "boardName": "Silver",
             "slot": "T1:steamed_orange",
@@ -1626,7 +1706,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 63
         }),
-        new LeaderboardPlayerBase(162, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(170, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Pokemonbobby",
@@ -1636,7 +1716,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 17,
             "topScore": 416
         }),
-        new LeaderboardPlayerBase(163, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(171, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:SaltyTussle",
@@ -1646,7 +1726,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 6,
             "topScore": 364
         }),
-        new LeaderboardPlayerBase(164, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(172, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:TamasanZZ",
@@ -1656,7 +1736,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 16,
             "topScore": 596
         }),
-        new LeaderboardPlayerBase(165, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(173, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:silkk117",
@@ -1666,7 +1746,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 4,
             "topScore": 452
         }),
-        new LeaderboardPlayerBase(166, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(174, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Synthmind",
@@ -1676,7 +1756,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 600
         }),
-        new LeaderboardPlayerBase(167, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(175, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:blue_gud",
@@ -1686,7 +1766,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 4,
             "topScore": 391
         }),
-        new LeaderboardPlayerBase(168, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(176, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:sewercookie",
@@ -1696,7 +1776,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 5,
             "topScore": 402
         }),
-        new LeaderboardPlayerBase(169, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(177, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Lazzii",
@@ -1706,7 +1786,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 558
         }),
-        new LeaderboardPlayerBase(170, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(178, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:lil_losty",
@@ -1716,7 +1796,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 2,
             "topScore": 373
         }),
-        new LeaderboardPlayerBase(171, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(179, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:ralBlaster",
@@ -1726,7 +1806,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 239
         }),
-        new LeaderboardPlayerBase(172, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(180, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:sya321",
@@ -1736,7 +1816,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 3,
             "topScore": 283
         }),
-        new LeaderboardPlayerBase(173, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(181, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:VikingMatu",
@@ -1746,7 +1826,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 157
         }),
-        new LeaderboardPlayerBase(174, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(182, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:unknown111111",
@@ -1756,7 +1836,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 111
         }),
-        new LeaderboardPlayerBase(175, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(183, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:zerog2",
@@ -1766,7 +1846,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 590
         }),
-        new LeaderboardPlayerBase(176, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(184, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:NeverWipes",
@@ -1776,7 +1856,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 326
         }),
-        new LeaderboardPlayerBase(177, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(185, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:42069094949094",
@@ -1786,7 +1866,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 277
         }),
-        new LeaderboardPlayerBase(178, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(186, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:Polarthief",
+            "name": "Polarthief",
+            "placed": 3,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 61
+        }),
+        new LeaderboardPlayerBase(187, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Scotchz",
@@ -1796,7 +1886,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 418
         }),
-        new LeaderboardPlayerBase(179, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(188, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:babybell",
@@ -1806,7 +1896,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 246
         }),
-        new LeaderboardPlayerBase(180, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(189, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:aff",
@@ -1816,7 +1906,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 438
         }),
-        new LeaderboardPlayerBase(181, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(190, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Applausey",
@@ -1826,7 +1916,37 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 46
         }),
-        new LeaderboardPlayerBase(182, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(191, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:Lucyler",
+            "name": "Lucyler",
+            "placed": 2,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 47
+        }),
+        new LeaderboardPlayerBase(192, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:Recursively",
+            "name": "Recursively",
+            "placed": 2,
+            "best": 1,
+            "firsts": 1,
+            "topScore": 53
+        }),
+        new LeaderboardPlayerBase(193, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:kynta",
+            "name": "kynta",
+            "placed": 2,
+            "best": 1,
+            "firsts": 2,
+            "topScore": 67
+        }),
+        new LeaderboardPlayerBase(194, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:snartdonyx",
@@ -1836,7 +1956,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 1,
             "topScore": 52
         }),
-        new LeaderboardPlayerBase(183, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(195, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:PLAYERXIV",
@@ -1846,7 +1966,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 294
         }),
-        new LeaderboardPlayerBase(184, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(196, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Xenavia",
@@ -1856,7 +1976,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 188
         }),
-        new LeaderboardPlayerBase(185, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(197, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Yuikiri",
@@ -1866,7 +1986,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 43
         }),
-        new LeaderboardPlayerBase(186, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(198, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:Kharzark",
+            "name": "Kharzark",
+            "placed": 1,
+            "best": 2,
+            "firsts": 0,
+            "topScore": 62
+        }),
+        new LeaderboardPlayerBase(199, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:MagiSchle",
@@ -1876,7 +2006,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 75
         }),
-        new LeaderboardPlayerBase(187, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(200, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:dmagnuz777",
@@ -1886,7 +2016,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 35
         }),
-        new LeaderboardPlayerBase(188, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(201, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Deathfish",
@@ -1896,7 +2026,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 109
         }),
-        new LeaderboardPlayerBase(189, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(202, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:DoggoYT",
+            "name": "DoggoYT",
+            "placed": 1,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 31
+        }),
+        new LeaderboardPlayerBase(203, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:Kisox",
@@ -1906,7 +2046,17 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 200
         }),
-        new LeaderboardPlayerBase(190, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(204, <LeaderboardPlayerModel>{
+            "board": "T2",
+            "boardName": "Gold",
+            "slot": "T2:Mijolnir",
+            "name": "Mijolnir",
+            "placed": 1,
+            "best": 3,
+            "firsts": 0,
+            "topScore": 51
+        }),
+        new LeaderboardPlayerBase(205, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:YungEBT",
@@ -1916,7 +2066,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 96
         }),
-        new LeaderboardPlayerBase(191, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(206, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:aspectodovazi0",
@@ -1926,7 +2076,7 @@ export const initLeaderboardPlayerRepo = () => {
             "firsts": 0,
             "topScore": 269
         }),
-        new LeaderboardPlayerBase(192, <LeaderboardPlayerModel>{
+        new LeaderboardPlayerBase(207, <LeaderboardPlayerModel>{
             "board": "T2",
             "boardName": "Gold",
             "slot": "T2:havia",

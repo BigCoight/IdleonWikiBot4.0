@@ -4194,7 +4194,7 @@ export const initMonsterRepo = () => {
             "movingFrame": 8,
             "deathFrame": 17,
             "respawnTime": 45,
-            "monsterHpTotal": 5999999999999999529969516544,
+            "monsterHpTotal": 1000000000000000013287555072,
             "type": "Monster",
             "specialType": "_",
             "expGiven": 1500000000000,
@@ -4219,7 +4219,7 @@ export const initMonsterRepo = () => {
             "movingFrame": 14,
             "deathFrame": 22,
             "respawnTime": 45,
-            "monsterHpTotal": 99999999999999991433150857216,
+            "monsterHpTotal": 19999999999999999166239473664,
             "type": "Monster",
             "specialType": "_",
             "expGiven": 2500000000000,
@@ -4244,7 +4244,7 @@ export const initMonsterRepo = () => {
             "movingFrame": 12,
             "deathFrame": 28,
             "respawnTime": 45,
-            "monsterHpTotal": 9999999999999999635896294965248,
+            "monsterHpTotal": 500000000000000009942312419328,
             "type": "Monster",
             "specialType": "_",
             "expGiven": 6000000000000,
@@ -4269,7 +4269,7 @@ export const initMonsterRepo = () => {
             "movingFrame": 11,
             "deathFrame": 24,
             "respawnTime": 45,
-            "monsterHpTotal": 4999999999999999727876154935214080,
+            "monsterHpTotal": 9999999999999999635896294965248,
             "type": "Monster",
             "specialType": "_",
             "expGiven": 22000000000000,
@@ -4294,7 +4294,7 @@ export const initMonsterRepo = () => {
             "movingFrame": 6,
             "deathFrame": 14,
             "respawnTime": 45,
-            "monsterHpTotal": 299999999999999990590098323753926656,
+            "monsterHpTotal": 499999999999999972787615493521408,
             "type": "Monster",
             "specialType": "_",
             "expGiven": 28000000000000,
@@ -4319,7 +4319,7 @@ export const initMonsterRepo = () => {
             "movingFrame": 10,
             "deathFrame": 23,
             "respawnTime": 45,
-            "monsterHpTotal": 2000000000000000084841274748035923968,
+            "monsterHpTotal": 1999999999999999891150461974085632,
             "type": "Monster",
             "specialType": "_",
             "expGiven": 35000000000000,
@@ -5758,6 +5758,31 @@ export const initMonsterRepo = () => {
             "bossHpBar": false
         }),
         new MonsterBase(230, <MonsterModel>{
+            "internalName": "xmasEvent5",
+            "name": new GameText("Giftmas_Snowman_Friend"),
+            "afkType": "FIGHTING",
+            "monsterFace": 4,
+            "monsterOffsetX": 42,
+            "monsterOffsetY": 28,
+            "heightOfMonster": 85,
+            "monsterMoving": 1,
+            "movingFrame": 4,
+            "deathFrame": 13,
+            "respawnTime": 86400,
+            "monsterHpTotal": 750000,
+            "type": "Monster",
+            "specialType": "a",
+            "expGiven": 12000,
+            "expType": 0,
+            "defence": 600,
+            "moveSpeed": 3,
+            "damages": [
+                1000,
+                1
+            ],
+            "bossHpBar": false
+        }),
+        new MonsterBase(231, <MonsterModel>{
             "internalName": "Blank0ramaFiller",
             "name": new GameText("Nightmare_Amarok"),
             "afkType": "FIGHTING",
@@ -5782,7 +5807,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(231, <MonsterModel>{
+        new MonsterBase(232, <MonsterModel>{
             "internalName": "ghost",
             "name": new GameText("Ghost"),
             "afkType": "FIGHTING",
@@ -5807,7 +5832,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(232, <MonsterModel>{
+        new MonsterBase(233, <MonsterModel>{
             "internalName": "slimeR",
             "name": new GameText("Valenslime"),
             "afkType": "FIGHTING",
@@ -5832,7 +5857,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(233, <MonsterModel>{
+        new MonsterBase(234, <MonsterModel>{
             "internalName": "sheepB",
             "name": new GameText("Floofie"),
             "afkType": "FIGHTING",
@@ -5857,7 +5882,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(234, <MonsterModel>{
+        new MonsterBase(235, <MonsterModel>{
             "internalName": "snakeY",
             "name": new GameText("Shell_Snake"),
             "afkType": "FIGHTING",
@@ -5882,7 +5907,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(235, <MonsterModel>{
+        new MonsterBase(236, <MonsterModel>{
             "internalName": "snakeR",
             "name": new GameText("Santa_Snake"),
             "afkType": "FIGHTING",
@@ -5907,7 +5932,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(236, <MonsterModel>{
+        new MonsterBase(237, <MonsterModel>{
             "internalName": "w6c2b",
             "name": new GameText("Santas_Little_Helper"),
             "afkType": "FIGHTING",
@@ -5932,7 +5957,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(237, <MonsterModel>{
+        new MonsterBase(238, <MonsterModel>{
             "internalName": "w4b4b",
             "name": new GameText("Vanillie"),
             "afkType": "FIGHTING",
@@ -5957,7 +5982,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(238, <MonsterModel>{
+        new MonsterBase(239, <MonsterModel>{
             "internalName": "w6b2b",
             "name": new GameText("Wickerlight_Spirit"),
             "afkType": "FIGHTING",
@@ -5982,7 +6007,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(239, <MonsterModel>{
+        new MonsterBase(240, <MonsterModel>{
             "internalName": "w5b5b",
             "name": new GameText("Smoke_Devil"),
             "afkType": "FIGHTING",
@@ -6007,7 +6032,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(240, <MonsterModel>{
+        new MonsterBase(241, <MonsterModel>{
             "internalName": "w7b1b",
             "name": new GameText("Koi_Fish"),
             "afkType": "FIGHTING",
@@ -6032,7 +6057,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(241, <MonsterModel>{
+        new MonsterBase(242, <MonsterModel>{
             "internalName": "w7b6b",
             "name": new GameText("Neonscale"),
             "afkType": "FIGHTING",
@@ -6057,7 +6082,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(242, <MonsterModel>{
+        new MonsterBase(243, <MonsterModel>{
             "internalName": "w7b3b",
             "name": new GameText("Glimbo"),
             "afkType": "FIGHTING",
@@ -6082,7 +6107,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(243, <MonsterModel>{
+        new MonsterBase(244, <MonsterModel>{
             "internalName": "slugG",
             "name": new GameText("Lucky_Slug"),
             "afkType": "FIGHTING",
@@ -6107,7 +6132,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(244, <MonsterModel>{
+        new MonsterBase(245, <MonsterModel>{
             "internalName": "PotG",
             "name": new GameText("Potluck"),
             "afkType": "FIGHTING",
@@ -6132,7 +6157,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(245, <MonsterModel>{
+        new MonsterBase(246, <MonsterModel>{
             "internalName": "crabcakeB",
             "name": new GameText("Mr_Blueberry"),
             "afkType": "FIGHTING",
@@ -6157,7 +6182,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(246, <MonsterModel>{
+        new MonsterBase(247, <MonsterModel>{
             "internalName": "shovelY",
             "name": new GameText("Plasti_Doug"),
             "afkType": "FIGHTING",
@@ -6182,7 +6207,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(247, <MonsterModel>{
+        new MonsterBase(248, <MonsterModel>{
             "internalName": "pghost",
             "name": new GameText("Ghost"),
             "afkType": "FIGHTING",
@@ -6207,7 +6232,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(248, <MonsterModel>{
+        new MonsterBase(249, <MonsterModel>{
             "internalName": "Pet0",
             "name": new GameText("Squirrel"),
             "afkType": "FIGHTING",
@@ -6232,7 +6257,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(249, <MonsterModel>{
+        new MonsterBase(250, <MonsterModel>{
             "internalName": "Pet1",
             "name": new GameText("Mr_Pig"),
             "afkType": "FIGHTING",
@@ -6257,7 +6282,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(250, <MonsterModel>{
+        new MonsterBase(251, <MonsterModel>{
             "internalName": "Pet2",
             "name": new GameText("Wild_Boar"),
             "afkType": "FIGHTING",
@@ -6282,7 +6307,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(251, <MonsterModel>{
+        new MonsterBase(252, <MonsterModel>{
             "internalName": "Pet3",
             "name": new GameText("Mallay"),
             "afkType": "FIGHTING",
@@ -6307,7 +6332,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(252, <MonsterModel>{
+        new MonsterBase(253, <MonsterModel>{
             "internalName": "Pet4",
             "name": new GameText("Whale"),
             "afkType": "FIGHTING",
@@ -6332,7 +6357,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(253, <MonsterModel>{
+        new MonsterBase(254, <MonsterModel>{
             "internalName": "Pet5",
             "name": new GameText("Chippy"),
             "afkType": "FIGHTING",
@@ -6357,7 +6382,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(254, <MonsterModel>{
+        new MonsterBase(255, <MonsterModel>{
             "internalName": "Pet6",
             "name": new GameText("Bunny"),
             "afkType": "FIGHTING",
@@ -6382,7 +6407,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(255, <MonsterModel>{
+        new MonsterBase(256, <MonsterModel>{
             "internalName": "Pet7",
             "name": new GameText("Mechanical_Mouse"),
             "afkType": "FIGHTING",
@@ -6407,7 +6432,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(256, <MonsterModel>{
+        new MonsterBase(257, <MonsterModel>{
             "internalName": "Pet8",
             "name": new GameText("Panda"),
             "afkType": "FIGHTING",
@@ -6432,7 +6457,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(257, <MonsterModel>{
+        new MonsterBase(258, <MonsterModel>{
             "internalName": "Pet9",
             "name": new GameText("Dog"),
             "afkType": "FIGHTING",
@@ -6457,7 +6482,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(258, <MonsterModel>{
+        new MonsterBase(259, <MonsterModel>{
             "internalName": "Pet10",
             "name": new GameText("Cool_Bird"),
             "afkType": "FIGHTING",
@@ -6482,7 +6507,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(259, <MonsterModel>{
+        new MonsterBase(260, <MonsterModel>{
             "internalName": "Pet11",
             "name": new GameText("Hedgehog"),
             "afkType": "FIGHTING",
@@ -6507,7 +6532,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(260, <MonsterModel>{
+        new MonsterBase(261, <MonsterModel>{
             "internalName": "Pet12",
             "name": new GameText("Axolotl"),
             "afkType": "FIGHTING",
@@ -6532,7 +6557,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(261, <MonsterModel>{
+        new MonsterBase(262, <MonsterModel>{
             "internalName": "bubba",
             "name": new GameText("Bubba_the_Seal"),
             "afkType": "FIGHTING",
@@ -6557,7 +6582,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(262, <MonsterModel>{
+        new MonsterBase(263, <MonsterModel>{
             "internalName": "bubbab",
             "name": new GameText("Bubba_Supreme"),
             "afkType": "FIGHTING",
@@ -6582,7 +6607,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(263, <MonsterModel>{
+        new MonsterBase(264, <MonsterModel>{
             "internalName": "poppy",
             "name": new GameText("Poppy"),
             "afkType": "FIGHTING",
@@ -6607,7 +6632,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(264, <MonsterModel>{
+        new MonsterBase(265, <MonsterModel>{
             "internalName": "cathie",
             "name": new GameText("Catherine"),
             "afkType": "FIGHTING",
@@ -6632,7 +6657,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(265, <MonsterModel>{
+        new MonsterBase(266, <MonsterModel>{
             "internalName": "OM1",
             "name": new GameText("Ore_Muncher"),
             "afkType": "FIGHTING",
@@ -6657,7 +6682,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(266, <MonsterModel>{
+        new MonsterBase(267, <MonsterModel>{
             "internalName": "fm_frog",
             "name": new GameText("Abacus_Frog"),
             "afkType": "FIGHTING",
@@ -6682,7 +6707,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(267, <MonsterModel>{
+        new MonsterBase(268, <MonsterModel>{
             "internalName": "fm_goose",
             "name": new GameText("Bin_Goosey"),
             "afkType": "FIGHTING",
@@ -6707,7 +6732,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(268, <MonsterModel>{
+        new MonsterBase(269, <MonsterModel>{
             "internalName": "fm_rat",
             "name": new GameText("Verminous"),
             "afkType": "FIGHTING",
@@ -6732,7 +6757,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(269, <MonsterModel>{
+        new MonsterBase(270, <MonsterModel>{
             "internalName": "T1a",
             "name": new GameText("Bronze_Champion_Ram"),
             "afkType": "FIGHTING",
@@ -6757,7 +6782,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(270, <MonsterModel>{
+        new MonsterBase(271, <MonsterModel>{
             "internalName": "T1b",
             "name": new GameText("Silver_Champion_Ram"),
             "afkType": "FIGHTING",
@@ -6782,7 +6807,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(271, <MonsterModel>{
+        new MonsterBase(272, <MonsterModel>{
             "internalName": "T1c",
             "name": new GameText("Gold_Champion_Ram"),
             "afkType": "FIGHTING",
@@ -6807,7 +6832,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(272, <MonsterModel>{
+        new MonsterBase(273, <MonsterModel>{
             "internalName": "T2a",
             "name": new GameText("Bronze_Champion_Troll"),
             "afkType": "FIGHTING",
@@ -6832,7 +6857,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(273, <MonsterModel>{
+        new MonsterBase(274, <MonsterModel>{
             "internalName": "T2b",
             "name": new GameText("Silver_Champion_Troll"),
             "afkType": "FIGHTING",
@@ -6857,7 +6882,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(274, <MonsterModel>{
+        new MonsterBase(275, <MonsterModel>{
             "internalName": "T2c",
             "name": new GameText("Gold_Champion_Troll"),
             "afkType": "FIGHTING",
@@ -6882,7 +6907,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(275, <MonsterModel>{
+        new MonsterBase(276, <MonsterModel>{
             "internalName": "T3a",
             "name": new GameText("Bronze_Champion_Earl"),
             "afkType": "FIGHTING",
@@ -6907,7 +6932,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(276, <MonsterModel>{
+        new MonsterBase(277, <MonsterModel>{
             "internalName": "T3b",
             "name": new GameText("Silver_Champion_Earl"),
             "afkType": "FIGHTING",
@@ -6932,7 +6957,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(277, <MonsterModel>{
+        new MonsterBase(278, <MonsterModel>{
             "internalName": "T3c",
             "name": new GameText("Gold_Champion_Earl"),
             "afkType": "FIGHTING",
@@ -6957,7 +6982,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(278, <MonsterModel>{
+        new MonsterBase(279, <MonsterModel>{
             "internalName": "r0a",
             "name": new GameText("Magician_Grub"),
             "afkType": "FIGHTING",
@@ -6982,7 +7007,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(279, <MonsterModel>{
+        new MonsterBase(280, <MonsterModel>{
             "internalName": "r0b",
             "name": new GameText("Armadillo"),
             "afkType": "FIGHTING",
@@ -7007,7 +7032,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(280, <MonsterModel>{
+        new MonsterBase(281, <MonsterModel>{
             "internalName": "r0c",
             "name": new GameText("Imperial_Ogre"),
             "afkType": "FIGHTING",
@@ -7032,7 +7057,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(281, <MonsterModel>{
+        new MonsterBase(282, <MonsterModel>{
             "internalName": "r0d",
             "name": new GameText("Pipsqueak"),
             "afkType": "FIGHTING",
@@ -7057,7 +7082,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(282, <MonsterModel>{
+        new MonsterBase(283, <MonsterModel>{
             "internalName": "Copper",
             "name": new GameText("Copper"),
             "afkType": "MINING",
@@ -7082,7 +7107,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(283, <MonsterModel>{
+        new MonsterBase(284, <MonsterModel>{
             "internalName": "Iron",
             "name": new GameText("Iron"),
             "afkType": "MINING",
@@ -7107,7 +7132,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(284, <MonsterModel>{
+        new MonsterBase(285, <MonsterModel>{
             "internalName": "Gold",
             "name": new GameText("Gold"),
             "afkType": "MINING",
@@ -7132,7 +7157,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(285, <MonsterModel>{
+        new MonsterBase(286, <MonsterModel>{
             "internalName": "Plat",
             "name": new GameText("Plat"),
             "afkType": "MINING",
@@ -7157,7 +7182,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(286, <MonsterModel>{
+        new MonsterBase(287, <MonsterModel>{
             "internalName": "Dementia",
             "name": new GameText("Dementia"),
             "afkType": "MINING",
@@ -7182,7 +7207,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(287, <MonsterModel>{
+        new MonsterBase(288, <MonsterModel>{
             "internalName": "Void",
             "name": new GameText("Void"),
             "afkType": "MINING",
@@ -7207,7 +7232,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(288, <MonsterModel>{
+        new MonsterBase(289, <MonsterModel>{
             "internalName": "Lustre",
             "name": new GameText("Lustre"),
             "afkType": "MINING",
@@ -7232,7 +7257,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(289, <MonsterModel>{
+        new MonsterBase(290, <MonsterModel>{
             "internalName": "Starfire",
             "name": new GameText("Starfire"),
             "afkType": "MINING",
@@ -7257,7 +7282,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(290, <MonsterModel>{
+        new MonsterBase(291, <MonsterModel>{
             "internalName": "Dreadlo",
             "name": new GameText("Dreadlo"),
             "afkType": "MINING",
@@ -7282,7 +7307,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(291, <MonsterModel>{
+        new MonsterBase(292, <MonsterModel>{
             "internalName": "Godshard",
             "name": new GameText("Godshard"),
             "afkType": "MINING",
@@ -7307,7 +7332,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(292, <MonsterModel>{
+        new MonsterBase(293, <MonsterModel>{
             "internalName": "Prehistrium",
             "name": new GameText("Prehistrium"),
             "afkType": "MINING",
@@ -7332,7 +7357,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(293, <MonsterModel>{
+        new MonsterBase(294, <MonsterModel>{
             "internalName": "Ore1",
             "name": new GameText("Sparkie"),
             "afkType": "MINING",
@@ -7357,7 +7382,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(294, <MonsterModel>{
+        new MonsterBase(295, <MonsterModel>{
             "internalName": "Ore2",
             "name": new GameText("Flintil"),
             "afkType": "MINING",
@@ -7382,7 +7407,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(295, <MonsterModel>{
+        new MonsterBase(296, <MonsterModel>{
             "internalName": "Ore3",
             "name": new GameText("Lunarite"),
             "afkType": "MINING",
@@ -7407,7 +7432,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(296, <MonsterModel>{
+        new MonsterBase(297, <MonsterModel>{
             "internalName": "Ore4",
             "name": new GameText("Celestium"),
             "afkType": "MINING",
@@ -7432,7 +7457,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(297, <MonsterModel>{
+        new MonsterBase(298, <MonsterModel>{
             "internalName": "Ore5",
             "name": new GameText("Faberge"),
             "afkType": "MINING",
@@ -7457,7 +7482,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(298, <MonsterModel>{
+        new MonsterBase(299, <MonsterModel>{
             "internalName": "Ore6",
             "name": new GameText("Vampirium"),
             "afkType": "MINING",
@@ -7482,7 +7507,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(299, <MonsterModel>{
+        new MonsterBase(300, <MonsterModel>{
             "internalName": "Ore7",
             "name": new GameText("Glausse"),
             "afkType": "MINING",
@@ -7507,7 +7532,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(300, <MonsterModel>{
+        new MonsterBase(301, <MonsterModel>{
             "internalName": "Ore8",
             "name": new GameText("Evermere"),
             "afkType": "MINING",
@@ -7532,7 +7557,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(301, <MonsterModel>{
+        new MonsterBase(302, <MonsterModel>{
             "internalName": "Ore9",
             "name": new GameText("Molt"),
             "afkType": "MINING",
@@ -7557,7 +7582,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(302, <MonsterModel>{
+        new MonsterBase(303, <MonsterModel>{
             "internalName": "Ore10",
             "name": new GameText("Bauble"),
             "afkType": "MINING",
@@ -7582,7 +7607,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(303, <MonsterModel>{
+        new MonsterBase(304, <MonsterModel>{
             "internalName": "Ore11",
             "name": new GameText("Gemerald"),
             "afkType": "MINING",
@@ -7607,7 +7632,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(304, <MonsterModel>{
+        new MonsterBase(305, <MonsterModel>{
             "internalName": "Ore12",
             "name": new GameText("Topazium"),
             "afkType": "MINING",
@@ -7632,7 +7657,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(305, <MonsterModel>{
+        new MonsterBase(306, <MonsterModel>{
             "internalName": "Ore13",
             "name": new GameText("Quartz"),
             "afkType": "MINING",
@@ -7657,7 +7682,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(306, <MonsterModel>{
+        new MonsterBase(307, <MonsterModel>{
             "internalName": "Ore14",
             "name": new GameText("Behemoure"),
             "afkType": "MINING",
@@ -7682,7 +7707,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(307, <MonsterModel>{
+        new MonsterBase(308, <MonsterModel>{
             "internalName": "Marble",
             "name": new GameText("Marble"),
             "afkType": "MINING",
@@ -7707,7 +7732,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(308, <MonsterModel>{
+        new MonsterBase(309, <MonsterModel>{
             "internalName": "Motherlode",
             "name": new GameText("Motherlode"),
             "afkType": "MINING",
@@ -7732,7 +7757,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(309, <MonsterModel>{
+        new MonsterBase(310, <MonsterModel>{
             "internalName": "OakTree",
             "name": new GameText("Oak_Tree"),
             "afkType": "CHOPPIN",
@@ -7757,7 +7782,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(310, <MonsterModel>{
+        new MonsterBase(311, <MonsterModel>{
             "internalName": "BirchTree",
             "name": new GameText("Birch_Tree"),
             "afkType": "CHOPPIN",
@@ -7782,7 +7807,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(311, <MonsterModel>{
+        new MonsterBase(312, <MonsterModel>{
             "internalName": "JungleTree",
             "name": new GameText("Jungle_Tree"),
             "afkType": "CHOPPIN",
@@ -7807,7 +7832,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(312, <MonsterModel>{
+        new MonsterBase(313, <MonsterModel>{
             "internalName": "ForestTree",
             "name": new GameText("Forest_Tree"),
             "afkType": "CHOPPIN",
@@ -7832,7 +7857,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(313, <MonsterModel>{
+        new MonsterBase(314, <MonsterModel>{
             "internalName": "PalmTree",
             "name": new GameText("Palm_Tree"),
             "afkType": "CHOPPIN",
@@ -7857,7 +7882,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(314, <MonsterModel>{
+        new MonsterBase(315, <MonsterModel>{
             "internalName": "ToiletTree",
             "name": new GameText("Toilet_Tree"),
             "afkType": "CHOPPIN",
@@ -7882,7 +7907,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(315, <MonsterModel>{
+        new MonsterBase(316, <MonsterModel>{
             "internalName": "StumpTree",
             "name": new GameText("Stump_Tree"),
             "afkType": "CHOPPIN",
@@ -7907,7 +7932,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(316, <MonsterModel>{
+        new MonsterBase(317, <MonsterModel>{
             "internalName": "SaharanFoal",
             "name": new GameText("Saharan_Foal"),
             "afkType": "CHOPPIN",
@@ -7932,7 +7957,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(317, <MonsterModel>{
+        new MonsterBase(318, <MonsterModel>{
             "internalName": "Tree7",
             "name": new GameText("Wispy_Tree"),
             "afkType": "CHOPPIN",
@@ -7957,7 +7982,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(318, <MonsterModel>{
+        new MonsterBase(319, <MonsterModel>{
             "internalName": "AlienTree",
             "name": new GameText("Alien_Tree"),
             "afkType": "CHOPPIN",
@@ -7982,7 +8007,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(319, <MonsterModel>{
+        new MonsterBase(320, <MonsterModel>{
             "internalName": "Tree8",
             "name": new GameText("Cubed_Tree"),
             "afkType": "CHOPPIN",
@@ -8007,7 +8032,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(320, <MonsterModel>{
+        new MonsterBase(321, <MonsterModel>{
             "internalName": "Tree9",
             "name": new GameText("Maple_Tree"),
             "afkType": "CHOPPIN",
@@ -8032,7 +8057,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(321, <MonsterModel>{
+        new MonsterBase(322, <MonsterModel>{
             "internalName": "Tree10",
             "name": new GameText("Dandelioli_Tree"),
             "afkType": "CHOPPIN",
@@ -8057,7 +8082,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(322, <MonsterModel>{
+        new MonsterBase(323, <MonsterModel>{
             "internalName": "Tree11",
             "name": new GameText("Equinox_Willow"),
             "afkType": "CHOPPIN",
@@ -8082,7 +8107,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(323, <MonsterModel>{
+        new MonsterBase(324, <MonsterModel>{
             "internalName": "Tree12",
             "name": new GameText("Bamboo"),
             "afkType": "CHOPPIN",
@@ -8107,7 +8132,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(324, <MonsterModel>{
+        new MonsterBase(325, <MonsterModel>{
             "internalName": "Tree13",
             "name": new GameText("Effervescent_Eucalyptus"),
             "afkType": "CHOPPIN",
@@ -8132,7 +8157,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(325, <MonsterModel>{
+        new MonsterBase(326, <MonsterModel>{
             "internalName": "Tree14",
             "name": new GameText("Ancient_Seaweed"),
             "afkType": "CHOPPIN",
@@ -8157,7 +8182,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(326, <MonsterModel>{
+        new MonsterBase(327, <MonsterModel>{
             "internalName": "MotherlodeTREE",
             "name": new GameText("Evertree"),
             "afkType": "CHOPPIN",
@@ -8182,7 +8207,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(327, <MonsterModel>{
+        new MonsterBase(328, <MonsterModel>{
             "internalName": "FishSmall",
             "name": new GameText("Small_Fish"),
             "afkType": "FISHING",
@@ -8207,7 +8232,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(328, <MonsterModel>{
+        new MonsterBase(329, <MonsterModel>{
             "internalName": "FishMed",
             "name": new GameText("Medium_Fish"),
             "afkType": "FISHING",
@@ -8232,7 +8257,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(329, <MonsterModel>{
+        new MonsterBase(330, <MonsterModel>{
             "internalName": "FishBig",
             "name": new GameText("Large_Fish"),
             "afkType": "FISHING",
@@ -8257,7 +8282,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(330, <MonsterModel>{
+        new MonsterBase(331, <MonsterModel>{
             "internalName": "FishEquinox",
             "name": new GameText("Equinox_Fish"),
             "afkType": "FISHING",
@@ -8282,7 +8307,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(331, <MonsterModel>{
+        new MonsterBase(332, <MonsterModel>{
             "internalName": "MotherlodeFISH",
             "name": new GameText("Trench_Fish"),
             "afkType": "FISHING",
@@ -8307,7 +8332,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(332, <MonsterModel>{
+        new MonsterBase(333, <MonsterModel>{
             "internalName": "Fish1",
             "name": new GameText("Goldfish"),
             "afkType": "FIGHTING",
@@ -8332,7 +8357,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(333, <MonsterModel>{
+        new MonsterBase(334, <MonsterModel>{
             "internalName": "Fish2",
             "name": new GameText("Hermit_Can"),
             "afkType": "FIGHTING",
@@ -8357,7 +8382,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(334, <MonsterModel>{
+        new MonsterBase(335, <MonsterModel>{
             "internalName": "Fish3",
             "name": new GameText("Jellyfish"),
             "afkType": "FIGHTING",
@@ -8382,7 +8407,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(335, <MonsterModel>{
+        new MonsterBase(336, <MonsterModel>{
             "internalName": "Fish4",
             "name": new GameText("Bloach"),
             "afkType": "FIGHTING",
@@ -8407,7 +8432,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(336, <MonsterModel>{
+        new MonsterBase(337, <MonsterModel>{
             "internalName": "Fish5",
             "name": new GameText("Skelefish"),
             "afkType": "FIGHTING",
@@ -8432,7 +8457,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(337, <MonsterModel>{
+        new MonsterBase(338, <MonsterModel>{
             "internalName": "Fish6",
             "name": new GameText("Shark"),
             "afkType": "FIGHTING",
@@ -8457,7 +8482,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(338, <MonsterModel>{
+        new MonsterBase(339, <MonsterModel>{
             "internalName": "Fish7",
             "name": new GameText("Manta_Ray"),
             "afkType": "FIGHTING",
@@ -8482,7 +8507,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(339, <MonsterModel>{
+        new MonsterBase(340, <MonsterModel>{
             "internalName": "Fish8",
             "name": new GameText("Kraken"),
             "afkType": "FIGHTING",
@@ -8507,7 +8532,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(340, <MonsterModel>{
+        new MonsterBase(341, <MonsterModel>{
             "internalName": "Fish9",
             "name": new GameText("Icefish"),
             "afkType": "FIGHTING",
@@ -8532,7 +8557,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(341, <MonsterModel>{
+        new MonsterBase(342, <MonsterModel>{
             "internalName": "Fish10",
             "name": new GameText("Shellfish"),
             "afkType": "FIGHTING",
@@ -8557,7 +8582,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(342, <MonsterModel>{
+        new MonsterBase(343, <MonsterModel>{
             "internalName": "Fish11",
             "name": new GameText("Jumbo_Shrimp"),
             "afkType": "FIGHTING",
@@ -8582,7 +8607,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(343, <MonsterModel>{
+        new MonsterBase(344, <MonsterModel>{
             "internalName": "Fish12",
             "name": new GameText("Caulifish"),
             "afkType": "FIGHTING",
@@ -8607,7 +8632,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(344, <MonsterModel>{
+        new MonsterBase(345, <MonsterModel>{
             "internalName": "Fish13",
             "name": new GameText("Equinox_Fish"),
             "afkType": "FIGHTING",
@@ -8632,7 +8657,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(345, <MonsterModel>{
+        new MonsterBase(346, <MonsterModel>{
             "internalName": "Fish14",
             "name": new GameText("Trench_Fish"),
             "afkType": "FIGHTING",
@@ -8657,7 +8682,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(346, <MonsterModel>{
+        new MonsterBase(347, <MonsterModel>{
             "internalName": "BugNest1",
             "name": new GameText("Fly_Nest"),
             "afkType": "FIGHTING",
@@ -8682,7 +8707,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(347, <MonsterModel>{
+        new MonsterBase(348, <MonsterModel>{
             "internalName": "BugNest2",
             "name": new GameText("Butterfly_Bar"),
             "afkType": "FIGHTING",
@@ -8707,7 +8732,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(348, <MonsterModel>{
+        new MonsterBase(349, <MonsterModel>{
             "internalName": "BugNest3",
             "name": new GameText("Sentient_Bowl"),
             "afkType": "FIGHTING",
@@ -8732,7 +8757,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(349, <MonsterModel>{
+        new MonsterBase(350, <MonsterModel>{
             "internalName": "BugNest4",
             "name": new GameText("Grocery_Bag"),
             "afkType": "FIGHTING",
@@ -8757,7 +8782,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(350, <MonsterModel>{
+        new MonsterBase(351, <MonsterModel>{
             "internalName": "BugNest5",
             "name": new GameText("Snowden"),
             "afkType": "FIGHTING",
@@ -8782,7 +8807,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(351, <MonsterModel>{
+        new MonsterBase(352, <MonsterModel>{
             "internalName": "BugNest6",
             "name": new GameText("Icicle_Nest"),
             "afkType": "FIGHTING",
@@ -8807,7 +8832,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(352, <MonsterModel>{
+        new MonsterBase(353, <MonsterModel>{
             "internalName": "BugNest7",
             "name": new GameText("Bee_Hive"),
             "afkType": "FIGHTING",
@@ -8832,7 +8857,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(353, <MonsterModel>{
+        new MonsterBase(354, <MonsterModel>{
             "internalName": "BugNest8",
             "name": new GameText("Fairy_Hovel"),
             "afkType": "FIGHTING",
@@ -8857,7 +8882,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(354, <MonsterModel>{
+        new MonsterBase(355, <MonsterModel>{
             "internalName": "BugNest9",
             "name": new GameText("Scarab_Nest"),
             "afkType": "FIGHTING",
@@ -8882,7 +8907,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(355, <MonsterModel>{
+        new MonsterBase(356, <MonsterModel>{
             "internalName": "BugNest10",
             "name": new GameText("Mote_Hovel"),
             "afkType": "FIGHTING",
@@ -8907,7 +8932,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(356, <MonsterModel>{
+        new MonsterBase(357, <MonsterModel>{
             "internalName": "BugNest11",
             "name": new GameText("Equinox_Nest"),
             "afkType": "FIGHTING",
@@ -8932,7 +8957,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(357, <MonsterModel>{
+        new MonsterBase(358, <MonsterModel>{
             "internalName": "BugNest12",
             "name": new GameText("Ladybug_Nest"),
             "afkType": "FIGHTING",
@@ -8957,7 +8982,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(358, <MonsterModel>{
+        new MonsterBase(359, <MonsterModel>{
             "internalName": "BugNest13",
             "name": new GameText("Firefly_Nest"),
             "afkType": "FIGHTING",
@@ -8982,7 +9007,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(359, <MonsterModel>{
+        new MonsterBase(360, <MonsterModel>{
             "internalName": "BugNest14",
             "name": new GameText("Fractal_Nest"),
             "afkType": "FIGHTING",
@@ -9007,7 +9032,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(360, <MonsterModel>{
+        new MonsterBase(361, <MonsterModel>{
             "internalName": "BugNest15",
             "name": new GameText("Litter_Nest"),
             "afkType": "FIGHTING",
@@ -9032,7 +9057,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(361, <MonsterModel>{
+        new MonsterBase(362, <MonsterModel>{
             "internalName": "Bug1",
             "name": new GameText("Flies"),
             "afkType": "CATCHING",
@@ -9057,7 +9082,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(362, <MonsterModel>{
+        new MonsterBase(363, <MonsterModel>{
             "internalName": "Bug2",
             "name": new GameText("Butterflies"),
             "afkType": "CATCHING",
@@ -9082,7 +9107,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(363, <MonsterModel>{
+        new MonsterBase(364, <MonsterModel>{
             "internalName": "Bug3",
             "name": new GameText("Sentient_Cereal"),
             "afkType": "CATCHING",
@@ -9107,7 +9132,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(364, <MonsterModel>{
+        new MonsterBase(365, <MonsterModel>{
             "internalName": "Bug4",
             "name": new GameText("Fruitflies"),
             "afkType": "CATCHING",
@@ -9132,7 +9157,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(365, <MonsterModel>{
+        new MonsterBase(366, <MonsterModel>{
             "internalName": "Bug5",
             "name": new GameText("Mosquisnow"),
             "afkType": "CATCHING",
@@ -9157,7 +9182,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(366, <MonsterModel>{
+        new MonsterBase(367, <MonsterModel>{
             "internalName": "Bug6",
             "name": new GameText("Flycicle"),
             "afkType": "CATCHING",
@@ -9182,7 +9207,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(367, <MonsterModel>{
+        new MonsterBase(368, <MonsterModel>{
             "internalName": "Bug7",
             "name": new GameText("Bumble_Bee"),
             "afkType": "CATCHING",
@@ -9207,7 +9232,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(368, <MonsterModel>{
+        new MonsterBase(369, <MonsterModel>{
             "internalName": "Bug8",
             "name": new GameText("Fairy"),
             "afkType": "CATCHING",
@@ -9232,7 +9257,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(369, <MonsterModel>{
+        new MonsterBase(370, <MonsterModel>{
             "internalName": "Bug9",
             "name": new GameText("Scarab"),
             "afkType": "CATCHING",
@@ -9257,7 +9282,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(370, <MonsterModel>{
+        new MonsterBase(371, <MonsterModel>{
             "internalName": "Bug10",
             "name": new GameText("Dust_Mote"),
             "afkType": "CATCHING",
@@ -9282,7 +9307,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(371, <MonsterModel>{
+        new MonsterBase(372, <MonsterModel>{
             "internalName": "Bug11",
             "name": new GameText("Dream_Particulate"),
             "afkType": "CATCHING",
@@ -9307,7 +9332,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(372, <MonsterModel>{
+        new MonsterBase(373, <MonsterModel>{
             "internalName": "Bug12",
             "name": new GameText("Ladybug"),
             "afkType": "CATCHING",
@@ -9332,7 +9357,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(373, <MonsterModel>{
+        new MonsterBase(374, <MonsterModel>{
             "internalName": "Bug13",
             "name": new GameText("Firefly"),
             "afkType": "CATCHING",
@@ -9357,7 +9382,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(374, <MonsterModel>{
+        new MonsterBase(375, <MonsterModel>{
             "internalName": "Bug15",
             "name": new GameText("Litterbug"),
             "afkType": "CATCHING",
@@ -9382,7 +9407,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(375, <MonsterModel>{
+        new MonsterBase(376, <MonsterModel>{
             "internalName": "Bug14",
             "name": new GameText("Fractalfly"),
             "afkType": "CATCHING",
@@ -9407,7 +9432,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(376, <MonsterModel>{
+        new MonsterBase(377, <MonsterModel>{
             "internalName": "BossPart",
             "name": new GameText("Error"),
             "afkType": "FIGHTING",
@@ -9432,7 +9457,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(377, <MonsterModel>{
+        new MonsterBase(378, <MonsterModel>{
             "internalName": "EfauntArm",
             "name": new GameText("Error"),
             "afkType": "FIGHTING",
@@ -9457,7 +9482,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(378, <MonsterModel>{
+        new MonsterBase(379, <MonsterModel>{
             "internalName": "Spelunking0",
             "name": new GameText("Fearful_Tunnel"),
             "afkType": "SPELUNKING",
@@ -9482,7 +9507,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(379, <MonsterModel>{
+        new MonsterBase(380, <MonsterModel>{
             "internalName": "Spelunking1",
             "name": new GameText("Decaying_Crevasse"),
             "afkType": "SPELUNKING",
@@ -9507,7 +9532,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(380, <MonsterModel>{
+        new MonsterBase(381, <MonsterModel>{
             "internalName": "Spelunking2",
             "name": new GameText("Buried_Church"),
             "afkType": "SPELUNKING",
@@ -9532,7 +9557,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(381, <MonsterModel>{
+        new MonsterBase(382, <MonsterModel>{
             "internalName": "Spelunking3",
             "name": new GameText("One_Way_Opening"),
             "afkType": "SPELUNKING",
@@ -9557,7 +9582,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(382, <MonsterModel>{
+        new MonsterBase(383, <MonsterModel>{
             "internalName": "Spelunking4",
             "name": new GameText("Plunder_Cranny"),
             "afkType": "SPELUNKING",
@@ -9582,7 +9607,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(383, <MonsterModel>{
+        new MonsterBase(384, <MonsterModel>{
             "internalName": "Spelunking5",
             "name": new GameText("Kelp_Forest"),
             "afkType": "SPELUNKING",
@@ -9607,7 +9632,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(384, <MonsterModel>{
+        new MonsterBase(385, <MonsterModel>{
             "internalName": "Spelunking6",
             "name": new GameText("Burned_Tunnel"),
             "afkType": "SPELUNKING",
@@ -9632,7 +9657,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(385, <MonsterModel>{
+        new MonsterBase(386, <MonsterModel>{
             "internalName": "SpelunkingCard0",
             "name": new GameText("Fearful_Tunnel"),
             "afkType": "FIGHTING",
@@ -9657,7 +9682,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(386, <MonsterModel>{
+        new MonsterBase(387, <MonsterModel>{
             "internalName": "SpelunkingCard1",
             "name": new GameText("Decaying_Crevasse"),
             "afkType": "FIGHTING",
@@ -9682,7 +9707,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(387, <MonsterModel>{
+        new MonsterBase(388, <MonsterModel>{
             "internalName": "SpelunkingCard2",
             "name": new GameText("Buried_Church"),
             "afkType": "FIGHTING",
@@ -9707,7 +9732,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(388, <MonsterModel>{
+        new MonsterBase(389, <MonsterModel>{
             "internalName": "SpelunkingCard3",
             "name": new GameText("One_Way_Opening"),
             "afkType": "FIGHTING",
@@ -9732,7 +9757,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(389, <MonsterModel>{
+        new MonsterBase(390, <MonsterModel>{
             "internalName": "SpelunkingCard4",
             "name": new GameText("Plunder_Cranny"),
             "afkType": "FIGHTING",
@@ -9757,7 +9782,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(390, <MonsterModel>{
+        new MonsterBase(391, <MonsterModel>{
             "internalName": "SpelunkingCard5",
             "name": new GameText("Kelp_Forest"),
             "afkType": "FIGHTING",
@@ -9782,7 +9807,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(391, <MonsterModel>{
+        new MonsterBase(392, <MonsterModel>{
             "internalName": "SpelunkingCard6",
             "name": new GameText("Burned_Tunnel"),
             "afkType": "FIGHTING",
@@ -9807,7 +9832,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(392, <MonsterModel>{
+        new MonsterBase(393, <MonsterModel>{
             "internalName": "ChestA1",
             "name": new GameText("Bronze_Chest(W1)"),
             "afkType": "error",
@@ -9832,7 +9857,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(393, <MonsterModel>{
+        new MonsterBase(394, <MonsterModel>{
             "internalName": "ChestB1",
             "name": new GameText("Silver_Chest(W1)"),
             "afkType": "error",
@@ -9857,7 +9882,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(394, <MonsterModel>{
+        new MonsterBase(395, <MonsterModel>{
             "internalName": "ChestC1",
             "name": new GameText("Golden_Chest(W1)"),
             "afkType": "error",
@@ -9882,7 +9907,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(395, <MonsterModel>{
+        new MonsterBase(396, <MonsterModel>{
             "internalName": "ChestD1",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -9907,7 +9932,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(396, <MonsterModel>{
+        new MonsterBase(397, <MonsterModel>{
             "internalName": "ChestA2",
             "name": new GameText("Bronze_Chest(W2)"),
             "afkType": "error",
@@ -9932,7 +9957,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(397, <MonsterModel>{
+        new MonsterBase(398, <MonsterModel>{
             "internalName": "ChestB2",
             "name": new GameText("Silver_Chest(W2)"),
             "afkType": "error",
@@ -9957,7 +9982,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(398, <MonsterModel>{
+        new MonsterBase(399, <MonsterModel>{
             "internalName": "ChestC2",
             "name": new GameText("Golden_Chest(W2)"),
             "afkType": "error",
@@ -9982,7 +10007,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(399, <MonsterModel>{
+        new MonsterBase(400, <MonsterModel>{
             "internalName": "ChestD2",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10007,7 +10032,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(400, <MonsterModel>{
+        new MonsterBase(401, <MonsterModel>{
             "internalName": "ChestA3",
             "name": new GameText("Bronze_Chest(W3)"),
             "afkType": "error",
@@ -10032,7 +10057,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(401, <MonsterModel>{
+        new MonsterBase(402, <MonsterModel>{
             "internalName": "ChestB3",
             "name": new GameText("Silver_Chest(W3)"),
             "afkType": "error",
@@ -10057,7 +10082,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(402, <MonsterModel>{
+        new MonsterBase(403, <MonsterModel>{
             "internalName": "ChestC3",
             "name": new GameText("Golden_Chest(W3)"),
             "afkType": "error",
@@ -10082,7 +10107,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(403, <MonsterModel>{
+        new MonsterBase(404, <MonsterModel>{
             "internalName": "ChestD3",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10107,7 +10132,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(404, <MonsterModel>{
+        new MonsterBase(405, <MonsterModel>{
             "internalName": "ChestA4",
             "name": new GameText("Bronze_Chest(W4)"),
             "afkType": "error",
@@ -10132,7 +10157,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(405, <MonsterModel>{
+        new MonsterBase(406, <MonsterModel>{
             "internalName": "ChestB4",
             "name": new GameText("Silver_Chest(W4)"),
             "afkType": "error",
@@ -10157,7 +10182,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(406, <MonsterModel>{
+        new MonsterBase(407, <MonsterModel>{
             "internalName": "ChestC4",
             "name": new GameText("Golden_Chest(W4)"),
             "afkType": "error",
@@ -10182,7 +10207,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(407, <MonsterModel>{
+        new MonsterBase(408, <MonsterModel>{
             "internalName": "ChestD4",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10207,7 +10232,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(408, <MonsterModel>{
+        new MonsterBase(409, <MonsterModel>{
             "internalName": "ChestA5",
             "name": new GameText("Bronze_Chest(W5)"),
             "afkType": "error",
@@ -10232,7 +10257,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(409, <MonsterModel>{
+        new MonsterBase(410, <MonsterModel>{
             "internalName": "ChestB5",
             "name": new GameText("Silver_Chest(W5)"),
             "afkType": "error",
@@ -10257,7 +10282,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(410, <MonsterModel>{
+        new MonsterBase(411, <MonsterModel>{
             "internalName": "ChestC5",
             "name": new GameText("Golden_Chest(W5)"),
             "afkType": "error",
@@ -10282,7 +10307,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(411, <MonsterModel>{
+        new MonsterBase(412, <MonsterModel>{
             "internalName": "ChestD5",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10307,7 +10332,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(412, <MonsterModel>{
+        new MonsterBase(413, <MonsterModel>{
             "internalName": "ChestA6",
             "name": new GameText("Bronze_Chest(W6)"),
             "afkType": "error",
@@ -10332,7 +10357,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(413, <MonsterModel>{
+        new MonsterBase(414, <MonsterModel>{
             "internalName": "ChestB6",
             "name": new GameText("Silver_Chest(W6)"),
             "afkType": "error",
@@ -10357,7 +10382,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(414, <MonsterModel>{
+        new MonsterBase(415, <MonsterModel>{
             "internalName": "ChestC6",
             "name": new GameText("Golden_Chest(W6)"),
             "afkType": "error",
@@ -10382,7 +10407,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(415, <MonsterModel>{
+        new MonsterBase(416, <MonsterModel>{
             "internalName": "ChestD6",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10407,7 +10432,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(416, <MonsterModel>{
+        new MonsterBase(417, <MonsterModel>{
             "internalName": "ChestA7",
             "name": new GameText("Bronze_Chest(W7)"),
             "afkType": "error",
@@ -10432,7 +10457,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(417, <MonsterModel>{
+        new MonsterBase(418, <MonsterModel>{
             "internalName": "ChestB7",
             "name": new GameText("Silver_Chest(W7)"),
             "afkType": "error",
@@ -10457,7 +10482,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(418, <MonsterModel>{
+        new MonsterBase(419, <MonsterModel>{
             "internalName": "ChestC7",
             "name": new GameText("Golden_Chest(W7)"),
             "afkType": "error",
@@ -10482,7 +10507,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(419, <MonsterModel>{
+        new MonsterBase(420, <MonsterModel>{
             "internalName": "ChestD7",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10507,7 +10532,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(420, <MonsterModel>{
+        new MonsterBase(421, <MonsterModel>{
             "internalName": "ChestA8",
             "name": new GameText("Bronze_Chest(W8)"),
             "afkType": "error",
@@ -10532,7 +10557,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(421, <MonsterModel>{
+        new MonsterBase(422, <MonsterModel>{
             "internalName": "ChestB8",
             "name": new GameText("Silver_Chest(W8)"),
             "afkType": "error",
@@ -10557,7 +10582,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(422, <MonsterModel>{
+        new MonsterBase(423, <MonsterModel>{
             "internalName": "ChestC8",
             "name": new GameText("Golden_Chest(W8)"),
             "afkType": "error",
@@ -10582,7 +10607,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(423, <MonsterModel>{
+        new MonsterBase(424, <MonsterModel>{
             "internalName": "ChestD8",
             "name": new GameText("Legendary_Chest"),
             "afkType": "error",
@@ -10607,7 +10632,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(424, <MonsterModel>{
+        new MonsterBase(425, <MonsterModel>{
             "internalName": "mushPtutorial",
             "name": new GameText("Error"),
             "afkType": "error",
@@ -10632,7 +10657,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(425, <MonsterModel>{
+        new MonsterBase(426, <MonsterModel>{
             "internalName": "demonPtutorial",
             "name": new GameText("Error"),
             "afkType": "error",
@@ -10657,7 +10682,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": true
         }),
-        new MonsterBase(426, <MonsterModel>{
+        new MonsterBase(427, <MonsterModel>{
             "internalName": "AlienTreetutorial",
             "name": new GameText("Error"),
             "afkType": "error",
@@ -10682,7 +10707,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(427, <MonsterModel>{
+        new MonsterBase(428, <MonsterModel>{
             "internalName": "Starlight",
             "name": new GameText("Error"),
             "afkType": "error",
@@ -10707,7 +10732,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(428, <MonsterModel>{
+        new MonsterBase(429, <MonsterModel>{
             "internalName": "behemoth",
             "name": new GameText("Error"),
             "afkType": "error",
@@ -10732,7 +10757,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(429, <MonsterModel>{
+        new MonsterBase(430, <MonsterModel>{
             "internalName": "Nothing",
             "name": new GameText("_"),
             "afkType": "Nothing",
@@ -10757,7 +10782,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(430, <MonsterModel>{
+        new MonsterBase(431, <MonsterModel>{
             "internalName": "Bravery_Monument",
             "name": new GameText("Bravery"),
             "afkType": "Paying_Respect",
@@ -10782,7 +10807,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(431, <MonsterModel>{
+        new MonsterBase(432, <MonsterModel>{
             "internalName": "Justice_Monument",
             "name": new GameText("Justice"),
             "afkType": "Paying_Respect",
@@ -10807,7 +10832,7 @@ export const initMonsterRepo = () => {
             ],
             "bossHpBar": false
         }),
-        new MonsterBase(432, <MonsterModel>{
+        new MonsterBase(433, <MonsterModel>{
             "internalName": "Wisdom_Monument",
             "name": new GameText("Wisdom"),
             "afkType": "Paying_Respect",

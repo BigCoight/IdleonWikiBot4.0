@@ -283,9 +283,10 @@
   "CardsY18": {"chance": 0.08080808080808081, "kind": "EventBox", "source": "Quest79"},
   "CardsY19": {"chance": 0.030303030303030304, "kind": "EventBox", "source": "Quest85"},
   "CardsY20": {"chance": 0.0707070707070707, "kind": "EventBox", "source": "Quest109"},
-  "CardsY21": {"chance": 0.09090909090909091, "kind": "EventBox", "source": "Quest113"},
+  "CardsY21": {"chance": 0.030303030303030304, "kind": "EventBox", "source": "Quest113"},
   "CardsY22": {"chance": 0.0297029702970297, "kind": "EventBox", "source": "Quest117"},
   "CardsY23": {"chance": 0.0594059405940594, "kind": "EventBox", "source": "Quest117"},
   "CardsY24": {"chance": 0.0707070707070707, "kind": "EventBox", "source": "Quest85"},
-  "CardsY25": {"chance": 0.10151515151515149, "kind": "EventBox", "source": "Quest79"}
+  "CardsY25": {"chance": 0.10151515151515149, "kind": "EventBox", "source": "Quest79"},
+  "CardsY26": {"chance": 0.06060606060606061, "kind": "EventBox", "source": "Quest113"}
 }

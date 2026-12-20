@@ -2125,19 +2125,6 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
-        new ItemCodeGrantsBase("EquipmentNametag10", <ItemCodeGrantsModel>{
-            "item": "EquipmentNametag10",
-            "displayName": "3rd Anniversary IdleOn Nametag",
-            "grants": [
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 1,
-                    "runtime": false
-                }
-            ]
-        }),
         new ItemCodeGrantsBase("EquipmentNametag11", <ItemCodeGrantsModel>{
             "item": "EquipmentNametag11",
             "displayName": "Nightshade Nametag",
@@ -2224,19 +2211,6 @@ export const initItemCodeGrantRepo = () => {
                 },
                 {
                     "reference": "scripts.SceneEvents_46._event_Updating",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 1,
-                    "runtime": false
-                }
-            ]
-        }),
-        new ItemCodeGrantsBase("EquipmentNametag18", <ItemCodeGrantsModel>{
-            "item": "EquipmentNametag18",
-            "displayName": "4th Anniversary IdleOn Nametag",
-            "grants": [
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
                     "call": "_customBlock_GiveItem",
                     "bundle": "",
                     "quantity": 1,
@@ -2356,32 +2330,6 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
-        new ItemCodeGrantsBase("EquipmentNametag35", <ItemCodeGrantsModel>{
-            "item": "EquipmentNametag35",
-            "displayName": "5th Anniversary IdleOn Nametag",
-            "grants": [
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 1,
-                    "runtime": false
-                }
-            ]
-        }),
-        new ItemCodeGrantsBase("EquipmentNametag36", <ItemCodeGrantsModel>{
-            "item": "EquipmentNametag36",
-            "displayName": "Wonderful 5th Year Nametag",
-            "grants": [
-                {
-                    "reference": "scripts.ActorEvents_670._event_Events",
-                    "call": "_customBlock_GiveItem",
-                    "bundle": "",
-                    "quantity": 1,
-                    "runtime": false
-                }
-            ]
-        }),
         new ItemCodeGrantsBase("EquipmentNametag37", <ItemCodeGrantsModel>{
             "item": "EquipmentNametag37",
             "displayName": "Grand Egg Nametag",
@@ -2445,6 +2393,33 @@ export const initItemCodeGrantRepo = () => {
             "item": "EquipmentNametag45",
             "displayName": "Evermine Nametag",
             "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                }
+            ]
+        }),
+        new ItemCodeGrantsBase("EquipmentNametag46", <ItemCodeGrantsModel>{
+            "item": "EquipmentNametag46",
+            "displayName": "Wreath Nametag",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 1,
+                    "runtime": false
+                },
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
                     "call": "_customBlock_GiveItem",
@@ -3329,6 +3304,19 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("Gfoodcoupon", <ItemCodeGrantsModel>{
+            "item": "Gfoodcoupon",
+            "displayName": "Gold Food Coupon",
+            "grants": [
+                {
+                    "reference": "scripts.ActorEvents_670._event_Events",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 200,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("GfoodcouponS", <ItemCodeGrantsModel>{
             "item": "GfoodcouponS",
             "displayName": "Statue Coupon",
@@ -3921,6 +3909,26 @@ export const initItemCodeGrantRepo = () => {
                 }
             ]
         }),
+        new ItemCodeGrantsBase("Quest113", <ItemCodeGrantsModel>{
+            "item": "Quest113",
+            "displayName": "Giftmas Gift",
+            "grants": [
+                {
+                    "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 500,
+                    "runtime": false
+                },
+                {
+                    "reference": "scripts.SceneEvents_46._event_Updating",
+                    "call": "_customBlock_GiveItem",
+                    "bundle": "",
+                    "quantity": 500,
+                    "runtime": false
+                }
+            ]
+        }),
         new ItemCodeGrantsBase("Quest114", <ItemCodeGrantsModel>{
             "item": "Quest114",
             "displayName": "Glimmerwick Candle",
@@ -4492,13 +4500,6 @@ export const initItemCodeGrantRepo = () => {
             "item": "Quest79",
             "displayName": "Halloween Treat",
             "grants": [
-                {
-                    "reference": "scripts.ActorEvents_91._event_Updating2",
-                    "call": "_customBlock_DropSomething",
-                    "bundle": "",
-                    "quantity": 2,
-                    "runtime": false
-                },
                 {
                     "reference": "scripts.Design_23_23_EveryScene._event_MultiplayerCheck",
                     "call": "_customBlock_GiveItem",

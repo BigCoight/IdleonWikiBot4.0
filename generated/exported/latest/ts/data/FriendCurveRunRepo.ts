@@ -17,7 +17,7 @@ export const initFriendCurveRunRepo = () => {
                 "half": 12000
             },
             "first": "1.19",
-            "last": "1.26",
+            "last": "1.27",
             "published": "2026-06-21",
             "formulas": [
                 {

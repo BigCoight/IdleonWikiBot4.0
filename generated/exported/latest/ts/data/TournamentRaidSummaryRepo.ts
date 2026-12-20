@@ -22,7 +22,7 @@ export const initTournamentRaidSummaryRepo = () => {
                     "raid": "The Watery Grave"
                 }
             ],
-            "date": "2026-12-13"
+            "date": "2026-12-18"
         })    
 ]
 }

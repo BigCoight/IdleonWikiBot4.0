@@ -1601,8 +1601,8 @@
     "shelf": 59,
     "shelfCostType": 32,
     "shelfRequires": 2000,
-    "read": false,
-    "shopRead": 68
+    "read": true,
+    "shopRead": null
   },
   {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},

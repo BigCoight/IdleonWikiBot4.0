@@ -584,11 +584,11 @@ export const initArcadeShopStepWithCompanion = () => {
         }),
         new RuleTestedBase(144, <RuleTestedModel>{
             "level": 101,
-            "value": 10.049751243781095
+            "value": 50.24875621890547
         }),
         new RuleTestedBase(145, <RuleTestedModel>{
             "level": 102,
-            "value": 30.2970297029703
+            "value": 151.4851485148515
         }),
         new RuleTestedBase(146, <RuleTestedModel>{
             "level": 101,

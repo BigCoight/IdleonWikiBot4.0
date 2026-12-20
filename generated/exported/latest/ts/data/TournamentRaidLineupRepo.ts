@@ -13,9 +13,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a1",
             "plus": false,
             "count": 29,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(1, <TournamentRaidLineupModel>{
             "difficulty": 1,
@@ -24,9 +24,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a1",
             "plus": false,
             "count": 19,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(2, <TournamentRaidLineupModel>{
             "difficulty": 1,
@@ -35,9 +35,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a1",
             "plus": true,
             "count": 6,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(3, <TournamentRaidLineupModel>{
             "difficulty": 1,
@@ -46,9 +46,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a8",
             "plus": false,
             "count": 26,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(4, <TournamentRaidLineupModel>{
             "difficulty": 1,
@@ -57,9 +57,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a8",
             "plus": true,
             "count": 5,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(5, <TournamentRaidLineupModel>{
             "difficulty": 1,
@@ -68,9 +68,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7e1",
             "plus": true,
             "count": 3,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(6, <TournamentRaidLineupModel>{
             "difficulty": 2,
@@ -79,9 +79,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a1",
             "plus": true,
             "count": 43,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(7, <TournamentRaidLineupModel>{
             "difficulty": 2,
@@ -90,9 +90,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7a8",
             "plus": true,
             "count": 59,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(8, <TournamentRaidLineupModel>{
             "difficulty": 2,
@@ -101,9 +101,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7e1",
             "plus": true,
             "count": 14,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         }),
         new TournamentRaidLineupBase(9, <TournamentRaidLineupModel>{
             "difficulty": 2,
@@ -112,9 +112,9 @@ export const initTournamentRaidLineupRepo = () => {
             "companionId": "w7c3",
             "plus": true,
             "count": 1,
-            "raidDay": 175,
-            "shopDay": 299,
-            "taken": "2026-12-14T03:01:41Z"
+            "raidDay": 180,
+            "shopDay": 304,
+            "taken": "2026-12-18T22:49:03Z"
         })    
 ]
 }

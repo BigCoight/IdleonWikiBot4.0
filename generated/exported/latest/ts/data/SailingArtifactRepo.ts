@@ -391,10 +391,10 @@ export const initSailingArtifactRepo = () => {
             "name": new GameText("Dreamcatcher"),
             "baseBonus": 10,
             "baseFindChance": 200,
-            "qtyBonus": 2,
+            "qtyBonus": 1,
             "bonus": new GameText("Your_loot_pile_can_hold_+{_more_sailing_chests_at_once!_What_a_dream_situation!"),
             "ancientBonus": new GameText("The_artifact's_main_bonus_is_doubled!"),
-            "ancientBonusQty": 25,
+            "ancientBonusQty": 1,
             "eldritchBonus": new GameText("The_artifact's_main_bonus_is_tripled!"),
             "eldritchBonusQty": 1,
             "sovereignBonus": new GameText("The_artifact's_main_bonus_is_quadrupled!"),
@@ -405,7 +405,7 @@ export const initSailingArtifactRepo = () => {
             "transcendentBonusQty": 1,
             "verisimilitudeBonus": new GameText("The_artifact's_main_bonus_is_seventupled!"),
             "verisimilitudeBonusQty": 1,
-            "mainCap": 4
+            "mainCap": 12
         }),
         new SailingArtifactBase(20, <SailingArtifactModel>{
             "name": new GameText("Gummy_Orb"),

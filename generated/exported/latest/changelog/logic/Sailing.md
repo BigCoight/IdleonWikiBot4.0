@@ -1,24 +1,28 @@
 # Sailing
 
-1.25 → 1.26. *1 changed.*
+1.26 → 1.27. *1 changed.*
 
-### `BoatArtiMulti`
+### `MaxChests`
 
-- **Added** OreMunch("UpgBonus", 0, 2), as a percentage bonus; `OreMunch.UpgBonus` is new in this patch: `return CustomLists.OreMunch[floor(t)][floor(i)][3] * save.Research[20][round(5 * t + i)]`
-  <br>`* (1 + OreMunch("UpgBonus", 0, 2) / 100)`
+- **Retuned** a constant, 34 becomes 99
+  <br>`34  ->  99`
+- **Retuned** a constant, 4 becomes 12
+  <br>`4  ->  12`
 
 <details><summary>the whole rule</summary>
 
 <pre>
-… 44 unchanged lines
-    * max(1, Companions(56 = Magni Pufferfin) / 5)
-    * (1 + Holes(&quot;MonumentROGbonuses&quot;, 1, 2) / 100)
-    * (1 + FarmingStuffs(&quot;ExoticBonusQTY&quot;, 45, 0) / 100)
-    <b>* (1 + OreMunch(&quot;UpgBonus&quot;, 0, 2) / 100)</b>
-    * (1 + GamingStatType(&quot;PaletteBonus&quot;, 5, 0) / 100)
-    * max(
-        1,
-… 4 unchanged lines
+return min(
+    <i>99</i>,
+    round(
+        5
+        + save.GemItemsPurchased[129]
+        + min(<i>12</i>, Sailing(&quot;ArtifactBonus&quot;, 19, 0))
+        + save.Tasks[2][4][2]
+        + AchieveStatus(287 = Artifact Finder)
+        + AchieveStatus(290 = Gilded Vessel)
+    )
+)
 </pre>
 
 </details>

@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 1",
  "system": "Stamps",
@@ -112,6 +112,629 @@
     }
    ],
    "size": 4105
+  },
+  {
+   "build": "0.2.31",
+   "old": "0.2.30",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "24",
+           "after": "+x% more Resources from all Caverns"
+          },
+          {
+           "label": "25",
+           "after": "+x% Study rate for Bolaia"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 1770
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "40",
+           "after": "+x Base Damage"
+          },
+          {
+           "label": "41",
+           "after": "+x% Total Damage"
+          },
+          {
+           "label": "42",
+           "after": "+x% All Stats"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "48",
+           "after": "+x% Crop Evolution Chance"
+          },
+          {
+           "label": "49",
+           "after": "+x% Sneaking EXP Gain"
+          },
+          {
+           "label": "50",
+           "after": "+x% Jade Coin Gain"
+          },
+          {
+           "label": "51",
+           "after": "+x% Summoning EXP Gain"
+          },
+          {
+           "label": "52",
+           "after": "+x% White Essence Gain"
+          },
+          {
+           "label": "53",
+           "after": "+x% G, Y, B Essence Gain"
+          },
+          {
+           "label": "54",
+           "after": "+x% P, R, C Essence Gain"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "10",
+           "before": "+x",
+           "after": "+x% Forge Max Capacity"
+          },
+          {
+           "label": "11",
+           "before": "+x",
+           "after": "+x% Shop Stock Quantity"
+          },
+          {
+           "label": "12",
+           "before": "+x",
+           "after": "+x% Sigil Charge rate"
+          },
+          {
+           "label": "23",
+           "after": "+x% Lower Atom Upgrade Costs"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 5975
+  },
+  {
+   "build": "0.1.88",
+   "old": "0.1.87a",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "38",
+           "after": "+x% Drop Rate"
+          },
+          {
+           "label": "39",
+           "after": "+x All Stats."
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions 47",
+         "after": "+x% Fishing Efficiency per Fishing Lv",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 2400
+  },
+  {
+   "build": "0.1.71",
+   "old": "0.1.70b",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions 24",
+         "before": "+x% Mutli-Bug Chance",
+         "after": "+x% Multi-Bug Chance"
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 1480
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "33",
+           "after": "+x STR"
+          },
+          {
+           "label": "34",
+           "after": "+x AGI"
+          },
+          {
+           "label": "35",
+           "after": "+x WIS"
+          },
+          {
+           "label": "36",
+           "after": "+x LUK"
+          },
+          {
+           "label": "37",
+           "after": "+x% Total Damage"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "43",
+           "after": "+x% Sailing Speed"
+          },
+          {
+           "label": "44",
+           "after": "+x% Gaming EXP Gain"
+          },
+          {
+           "label": "45",
+           "after": "+x% Divinity EXP Gain"
+          },
+          {
+           "label": "46",
+           "after": "+x All Skill Efficiency"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions 22",
+         "after": "+x% Faster refinery cycles",
+         "first": true
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 4345
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "29",
+           "before": "+x",
+           "after": "+x Base Damage"
+          },
+          {
+           "label": "30",
+           "before": "+x",
+           "after": "+x% Total Damage"
+          },
+          {
+           "label": "31",
+           "before": "+x",
+           "after": "+x Base Accuracy"
+          },
+          {
+           "label": "32",
+           "before": "+x",
+           "after": "+x Base HP"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "37",
+           "after": "+x% Meal Cooking Speed"
+          },
+          {
+           "label": "38",
+           "after": "+x% New Recipe Cooking Speed"
+          },
+          {
+           "label": "39",
+           "after": "+x Cooking Efficiency"
+          },
+          {
+           "label": "40",
+           "after": "+x% Breeding EXP Gain"
+          },
+          {
+           "label": "41",
+           "after": "+x% New Pet Chance"
+          },
+          {
+           "label": "42",
+           "after": "+x% Lab Exp Gain"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "19",
+           "before": "+x% Base Overkill Rate, for all worlds.",
+           "after": "+x% Base Multikill Rate, for all worlds."
+          },
+          {
+           "label": "21",
+           "after": "+x% DNA gained from Splicing"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 5805
+  },
+  {
+   "build": "0.1.40",
+   "old": "0.1.30d",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "22",
+           "before": "+x% AGI from all Equipment",
+           "after": "+x AGI"
+          },
+          {
+           "label": "25",
+           "before": "+x% LUK from all Equipment",
+           "after": "+x Base Damage"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 1990
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "4",
+           "before": "+x",
+           "after": "+x% Arcade Ball recharge rate"
+          },
+          {
+           "label": "5",
+           "before": "+x% Effect from Health Food",
+           "after": "+x% reduced golden ball cost for upgrades"
+          },
+          {
+           "label": "8",
+           "before": "+x",
+           "after": "+xhr Arcade Ball claim max time"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 2475
+  },
+  {
+   "build": "0.1.21",
+   "old": "0.1.20b",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Combat Stamp",
+       "key": "Combat Stamp",
+       "fields": [
+        {
+         "label": "Descriptions 27",
+         "before": "+x",
+         "after": "+x LUK"
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 1320
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Description",
+     "changed": [
+      {
+       "name": "Skills Stamp",
+       "key": "Skills Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "25",
+           "after": "+x Base Trapping Efficiency"
+          },
+          {
+           "label": "26",
+           "after": "+x% Shiny Catch rate, multiplier"
+          },
+          {
+           "label": "27",
+           "after": "+x% Trapping Exp Gain"
+          },
+          {
+           "label": "28",
+           "after": "+x% Shiny Catch rate, multiplier"
+          },
+          {
+           "label": "29",
+           "after": "+x% Building Speed"
+          },
+          {
+           "label": "30",
+           "after": "+x% 3D Printer Sampling Size"
+          },
+          {
+           "label": "31",
+           "after": "+x% Construction Exp Gain"
+          },
+          {
+           "label": "32",
+           "after": "+x% 3D Printer Sampling Size"
+          },
+          {
+           "label": "33",
+           "after": "+x Base Worship Efficiency"
+          },
+          {
+           "label": "34",
+           "after": "+x% Charge Rate per Hour, multiplier"
+          },
+          {
+           "label": "35",
+           "after": "+x% Max Charge"
+          },
+          {
+           "label": "36",
+           "after": "+x Starting Points in Worship Tower Defense"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "name": "Misc Stamp",
+       "key": "Misc Stamp",
+       "fields": [
+        {
+         "label": "Descriptions",
+         "inside": [
+          {
+           "label": "19",
+           "after": "+x% Base Overkill Rate, for all worlds."
+          },
+          {
+           "label": "20",
+           "after": "+x% Talent Book Library Refresh Speed"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Stamp Description",
+     "place": [
+      "World 1",
+      "Stamps"
+     ],
+     "repository": "StampDescriptionRepo"
+    }
+   ],
+   "size": 5800
   }
  ]
 }

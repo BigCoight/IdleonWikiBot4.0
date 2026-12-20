@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 1",
  "system": "Star Signs",
@@ -103,6 +103,2451 @@
     }
    ],
    "size": 1530
+  },
+  {
+   "build": "0.2.03",
+   "old": "0.2.02",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "changed": [
+      {
+       "name": "A7",
+       "key": "A7",
+       "picture": "A-7.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|12}}",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK here for 12+ hours on 2 players<br>Progress:x/x",
+         "after": "AFK here for 2+ hours on 2 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "B3",
+       "key": "B3",
+       "picture": "B-3.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK here for 20+ hours on 3 players<br>Progress:x/x",
+         "after": "AFK here for 4+ hours on 3 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "B7",
+       "key": "B7",
+       "picture": "B-7.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|30}}",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK here for 30+ hours on 3 players<br>Progress:x/x",
+         "after": "AFK here for 8+ hours on 3 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "C4",
+       "key": "C4",
+       "picture": "C-4.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|40}}",
+         "after": "{{Numdisplay|16}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK for 40+ hrs on 3 players<br>Progress:x/x",
+         "after": "AFK for 16+ hrs on 3 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "C6",
+       "key": "C6",
+       "picture": "C-6.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|11}}",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK for 11+ hrs on 9 players<br>Progress:x/x",
+         "after": "AFK for 10+ hrs on 9 players<br>Progress:x/x"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 8370
+  },
+  {
+   "build": "0.2.01",
+   "old": "0.2.00",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "changed": [
+      {
+       "name": "E7",
+       "key": "E7",
+       "picture": "E-7.png",
+       "fields": [
+        {
+         "label": "Requirement",
+         "before": "Defeat 100 Wurms in under 100 sec from entering on 5 players<br>Progress:x/x",
+         "after": "Defeat 100 Wurms in under 100 sec from entering the map, on 5 players<br>Progress:x/x"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "F1",
+       "key": "F1",
+       "picture": "F-1.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|260}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|420}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach Lv 420 on 4 players, and keep this Constellation a secret... just a lil' secret between you and me...<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "F2",
+       "key": "F2",
+       "picture": "F-2.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1104}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|530}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Take no damage on 3 players, you need 28521 DEF to be damageless<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "F3",
+       "key": "F3",
+       "picture": "F-3.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|486}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|573}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach this star on 10 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "F4",
+       "key": "F4",
+       "picture": "F-4.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1398}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|598}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat all Woodlins without a helmet or weapon equipped on 3 players. You must enter the map without helmet or weapon.<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "F5",
+       "key": "F5",
+       "picture": "F-5.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|43}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|632}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Run from left portal to right portal without touching a lantern spirit, on 4 players. All mobs must be alive when you start.<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "F6",
+       "key": "F6",
+       "picture": "F-6.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|798}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|1051}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat a Giant Leek Spirit on 5 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "F7",
+       "key": "F7",
+       "picture": "F-7.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|395}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|656}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Successfully gather Effervescent Logs on 5 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "F8",
+       "key": "F8",
+       "picture": "F-8.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|371}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|276}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat all Royal Eggs before any respawn on 7 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "F9",
+       "key": "F9",
+       "picture": "F-9.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|498}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|1197}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat 100 Samurai Guardians within 100 seconds of entering the map, on 8 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    },
+    {
+     "name": "Sign",
+     "new": [
+      {
+       "name": "Breedabilli",
+       "key": "Breedabilli",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +35% Breedable Spd · 2) +15% Shiny Pet LV spd"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|623}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|135}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|56}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Gordonius Major",
+       "key": "Gordonius Major",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +15% Cooking SPD · 2) (Multiplicative!)"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|721}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|214}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Power Bowower",
+       "key": "Power Bowower",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +30% Pet DMG for · 2) Breeding Skill"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|748}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|271}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Scienscion",
+       "key": "Scienscion",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +20% Lab EXP Gain"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|685}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|297}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Artifosho",
+       "key": "Artifosho",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +15% Artifact Find · 2) Chance · 3) (Multiplicative)"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|523}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|285}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Divividov",
+       "key": "Divividov",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +30% Divinity EXP"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|349}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|208}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|61}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "C. Shanti Minor",
+       "key": "C. Shanti Minor",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +20% Sailing SPD"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|443}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|173}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Muscle Magnus",
+       "key": "Muscle Magnus",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +50 STR"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|459}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|392}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "Cropiovo Minor",
+       "key": "Cropiovo Minor",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +3% Crop Evo · 2) chance per Farming LV"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|347}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|338}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Fabarmi",
+       "key": "Fabarmi",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +20% Farming EXP"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|308}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|364}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "O.G. Signalais",
+       "key": "O.G. Signalais",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +15% OG Chance"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|183}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|353}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|66}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "Lightspeed Frog",
+       "key": "Lightspeed Frog",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +50 AGI"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|127}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|292}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|67}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Beanbie Major",
+       "key": "Beanbie Major",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +20% Golden Food · 2) bonuses"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|145}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|233}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|68}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Damarian Major",
+       "key": "Damarian Major",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +25% Total Damage"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|180}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Lotto Larrinald",
+       "key": "Lotto Larrinald",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +50 LUK"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|109}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|107}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|70}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Intellostooge",
+       "key": "Intellostooge",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +50 WIS"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|190}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|194}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|69}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "S. Tealio",
+       "key": "S. Tealio",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +12% Ninja Twin · 2) Stealth"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|322}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|65}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Sneekee E. X.",
+       "key": "Sneekee E. X.",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +15% Sneaking EXP"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|293}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|269}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|73}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Jadaciussi",
+       "key": "Jadaciussi",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +10% Jade Gain · 2) (Multiplicative!)"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|385}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|233}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|74}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "Druipi Major",
+       "key": "Druipi Major",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +12% Drop Rarity"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|283}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|207}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Sumo Magno",
+       "key": "Sumo Magno",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +20% Summoning EXP"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|227}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|137}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|76}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "Killian Maximus",
+       "key": "Killian Maximus",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) +3% Multikill Per Tier"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|305}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|87}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "Seraph Cosmos",
+       "key": "Seraph Cosmos",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) All characters now get · 2) 1.10x Star Sign bonuses · 3) per 20 Summoning LV"
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|474}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|188}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|75}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|11}}"
+        }
+       ]
+      },
+      {
+       "name": "Glimmer of Beyond",
+       "key": "Glimmer of Beyond",
+       "fields": [
+        {
+         "label": "Bonuses",
+         "after": "1) This star sign is · 2) unreachable for now..."
+        },
+        {
+         "label": "X",
+         "after": "{{Numdisplay|679}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|344}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|64}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz48",
+       "key": "Fillerz48",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|859}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|386}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz49",
+       "key": "Fillerz49",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|891}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|290}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|81}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz50",
+       "key": "Fillerz50",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|813}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|321}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz51",
+       "key": "Fillerz51",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|749}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|276}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz52",
+       "key": "Fillerz52",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|855}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|234}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|84}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz53",
+       "key": "Fillerz53",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|898}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|133}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz54",
+       "key": "Fillerz54",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|879}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|77}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|86}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz55",
+       "key": "Fillerz55",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|813}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|108}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz56",
+       "key": "Fillerz56",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|751}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|79}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz57",
+       "key": "Fillerz57",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|709}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|160}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|88}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz58",
+       "key": "Fillerz58",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|657}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|104}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz59",
+       "key": "Fillerz59",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|701}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|235}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz32",
+       "key": "Fillerz32",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|618}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|247}}"
+        },
+        {
+         "label": "Previous required",
+         "after": "{{Numdisplay|92}}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|999}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Fillerz24",
+       "key": "Fillerz24",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|721}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|214}}"
+        },
+        {
+         "label": "Previous required",
+         "before": "{{Numdisplay|57}}"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz25",
+       "key": "Fillerz25",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|748}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|271}}"
+        },
+        {
+         "label": "Previous required",
+         "before": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz26",
+       "key": "Fillerz26",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|685}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|297}}"
+        },
+        {
+         "label": "Previous required",
+         "before": "{{Numdisplay|58}}"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz27",
+       "key": "Fillerz27",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|523}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|285}}"
+        },
+        {
+         "label": "Previous required",
+         "before": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz28",
+       "key": "Fillerz28",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|349}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|208}}"
+        },
+        {
+         "label": "Previous required",
+         "before": "{{Numdisplay|62}}"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|999}}"
+        }
+       ]
+      },
+      {
+       "name": "Fillerz29",
+       "key": "Fillerz29",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|443}}"
+        },
+        {
+         "label": "Y",
+         "before": "{{Numdisplay|173}}"
+        },
+        {
+         "label": "Previous required",
+         "before": "{{Numdisplay|63}}"
+        },
+        {
+         "label": "Cost",
+         "before": "{{Numdisplay|999}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Sign",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarSignRepo"
+    }
+   ],
+   "size": 90390
+  },
+  {
+   "build": "0.1.80",
+   "old": "0.1.79a",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "changed": [
+      {
+       "name": "A7",
+       "key": "A7",
+       "picture": "A-7.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|24}}",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK here for 24+ hours on 2 players<br>Progress:x/x",
+         "after": "AFK here for 12+ hours on 2 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "B3",
+       "key": "B3",
+       "picture": "B-3.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|36}}",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK here for 36+ hours on 3 players<br>Progress:x/x",
+         "after": "AFK here for 20+ hours on 3 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "B7",
+       "key": "B7",
+       "picture": "B-7.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|48}}",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK here for 48+ hours on 3 players<br>Progress:x/x",
+         "after": "AFK here for 30+ hours on 3 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "C4",
+       "key": "C4",
+       "picture": "C-4.png",
+       "fields": [
+        {
+         "label": "Requirement min",
+         "before": "{{Numdisplay|60}}",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Requirement",
+         "before": "AFK for 60+ hrs on 3 players<br>Progress:x/x",
+         "after": "AFK for 40+ hrs on 3 players<br>Progress:x/x"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 6925
+  },
+  {
+   "build": "0.1.76",
+   "old": "0.1.75b",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "new": [
+      {
+       "name": "E1",
+       "key": "E1",
+       "picture": "E-1.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1577}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|634}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach Lv 200 on 10 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "E2",
+       "key": "E2",
+       "picture": "E-2.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|487}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|744}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat all maccies before any respawn on 6 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "E3",
+       "key": "E3",
+       "picture": "E-3.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|347}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|172}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach this star on 10 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "E4",
+       "key": "E4",
+       "picture": "E-4.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Successfully gather dandielogs on 3 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "E5",
+       "key": "E5",
+       "picture": "E-5.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat all citringes before any respawn on 7 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "E6",
+       "key": "E6",
+       "picture": "E-6.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|165}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|806}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach this star on 10 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "E7",
+       "key": "E7",
+       "picture": "E-7.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|512}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|887}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat 100 Wurms in under 100 sec from entering on 5 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 17525
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "new": [
+      {
+       "name": "D1",
+       "key": "D1",
+       "picture": "D-1.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|42}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|107}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|120}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach Lv 120 on 8 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "D2",
+       "key": "D2",
+       "picture": "D-2.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|29}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|426}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat all mushrooms before any respawn on 3 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "D3",
+       "key": "D3",
+       "picture": "D-3.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|470}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|633}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach Lv 15 Cooking on 4 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "D4",
+       "key": "D4",
+       "picture": "D-4.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|335}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|606}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach this star on 3 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "D5",
+       "key": "D5",
+       "picture": "D-5.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|940}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|322}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat all choccies before any respawn on 4 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "D6",
+       "key": "D6",
+       "picture": "D-6.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1427}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|178}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach this star on 4 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "D7",
+       "key": "D7",
+       "picture": "D-7.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|322}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|434}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Hit a megacrit on a Clammy on 4 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 17325
+  },
+  {
+   "build": "0.1.40",
+   "old": "0.1.30d",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "new": [
+      {
+       "name": "C1",
+       "key": "C1",
+       "picture": "C-1.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|244}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach Lv 90 on 6 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "C2",
+       "key": "C2",
+       "picture": "C-2.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|898}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|698}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Defeat a sheepie barehanded on four players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "C3",
+       "key": "C3",
+       "picture": "C-3.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|183}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|368}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach Lv 15 trapping on five players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "C4",
+       "key": "C4",
+       "picture": "C-4.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|78}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|450}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "AFK for 60+ hrs on 3 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "C5",
+       "key": "C5",
+       "picture": "C-5.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1643}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|439}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach wave 11 on 4 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      },
+      {
+       "name": "C6",
+       "key": "C6",
+       "picture": "C-6.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|843}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|1010}}"
+        },
+        {
+         "label": "Requirement min",
+         "after": "{{Numdisplay|11}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "AFK for 11+ hrs on 9 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "C7",
+       "key": "C7",
+       "picture": "C-7.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|1488}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|283}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Reach this star on 6 players<br>Progress:x/x"
+        }
+       ]
+      },
+      {
+       "name": "C8",
+       "key": "C8",
+       "picture": "C-8.png",
+       "fields": [
+        {
+         "label": "X",
+         "after": "{{Numdisplay|923}}"
+        },
+        {
+         "label": "Y",
+         "after": "{{Numdisplay|303}}"
+        },
+        {
+         "label": "Requirement max",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Players required",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Star chart points",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Requirement",
+         "after": "Kill a bloodbone on 4 players<br>Progress:x/x"
+        },
+        {
+         "label": "Kind",
+         "after": "{{Numdisplay|4}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 20610
+  },
+  {
+   "build": "0.1.14",
+   "old": "0.1.13",
+   "tables": [
+    {
+     "name": "Chart Constellation",
+     "changed": [
+      {
+       "name": "A3",
+       "key": "A3",
+       "picture": "A-3.png",
+       "fields": [
+        {
+         "label": "X",
+         "before": "{{Numdisplay|535}}",
+         "after": "{{Numdisplay|575}}"
+        }
+       ]
+      }
+     ],
+     "table": "Star Chart Constellation",
+     "place": [
+      "World 1",
+      "Star Signs"
+     ],
+     "repository": "StarChartConstellationRepo"
+    }
+   ],
+   "size": 1525
   }
  ]
 }

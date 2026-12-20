@@ -1,10 +1,40 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 7",
  "system": "Sushi Station",
  "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Sushi",
+     "changed": [
+      {
+       "name": "Tobiko Maki",
+       "key": "Tobiko Maki",
+       "picture": "Sushi Station Sushi 15.png",
+       "fields": [
+        {
+         "label": "Unlock bonus",
+         "before": "{{Numdisplay|20}}",
+         "after": "{{Numdisplay|10}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sushi",
+     "place": [
+      "World 7",
+      "Sushi Station"
+     ],
+     "repository": "Sushi"
+    }
+   ],
+   "size": 1500
+  },
   {
    "build": "1.24",
    "old": "1.23b",

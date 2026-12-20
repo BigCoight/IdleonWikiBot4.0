@@ -2100,14 +2100,14 @@
     "bonus": "desc"
   },
   "210": {
-    "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
+    "bonusCurve": {"kind": "add", "per": 25, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},
     "square": 210,
-    "name": "Name",
-    "maxLevel": 1,
-    "bonusPerLevel": 1,
+    "name": "Oresome Munchers",
+    "maxLevel": 4,
+    "bonusPerLevel": 25,
     "unreadColumn3": 0,
     "unreadColumn4": 0,
-    "bonus": "desc"
+    "bonus": "All of Mining's Ore Munchers now earn }x more EXP for Rank up! More ranks, lower costs, bigger bonuses, better pizza papa jon"
   },
   "211": {
     "bonusCurve": {"kind": "add", "per": 1, "base": 0, "every": 0, "x1": 0, "x2": 0, "round": "", "formula": ""},

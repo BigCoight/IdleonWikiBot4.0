@@ -1,7 +1,7 @@
 {
   "1": {"position": 1, "map": "Spore Meadows", "world": "Blunder Hills", "kills": 156.39405897989235},
   "2": {"position": 2, "map": "Froggy Fields", "world": "Blunder Hills", "kills": 188.29877301257415},
-  "3": {"position": 3, "map": "Firespark Gulch", "world": "Blunder Hills", "kills": 471.1456284666359},
+  "3": {"position": 3, "map": "Firespark Gulch", "world": "Blunder Hills", "kills": 5000000},
   "4": {"position": 4, "map": "Tunnels Entrance", "world": "Blunder Hills", "kills": 8000},
   "5": {"position": 5, "map": "Freefall Caverns", "world": "Blunder Hills", "kills": 15000},
   "6": {"position": 6, "map": "The Ol' Straightaway", "world": "Blunder Hills", "kills": 25000},
@@ -15,48 +15,23 @@
   "14": {"position": 14, "map": "Hollowed Trunk", "world": "Blunder Hills", "kills": 200000},
   "15": {"position": 15, "map": "Winding Willows", "world": "Blunder Hills", "kills": 2000},
   "16": {"position": 16, "map": "Vegetable Patch", "world": "Blunder Hills", "kills": 7500},
-  "17": {
-    "position": 17,
-    "map": "Astronomer Passageway",
-    "world": "Blunder Hills",
-    "kills": 2677.7580000000003
-  },
+  "17": {"position": 17, "map": "Astronomer Passageway", "world": "Blunder Hills", "kills": 75000000},
   "18": {"position": 18, "map": "Forest Outskirts", "world": "Blunder Hills", "kills": 20000},
   "19": {"position": 19, "map": "Encroaching Forest Villas", "world": "Blunder Hills", "kills": 60000},
   "20": {"position": 20, "map": "Tucked Away", "world": "Blunder Hills", "kills": 100000},
   "21": {"position": 21, "map": "The Roots", "world": "Blunder Hills", "kills": 125000},
   "22": {"position": 22, "map": "Where the Branches End", "world": "Blunder Hills", "kills": 500000},
   "23": {"position": 23, "map": "Motherlode Pit", "world": "Blunder Hills", "kills": 750000},
-  "24": {
-    "position": 24,
-    "map": "Dwarven Upper Village",
-    "world": "Blunder Hills",
-    "kills": 6502.195079276952
-  },
-  "25": {
-    "position": 25,
-    "map": "Dwarven Lower Village",
-    "world": "Blunder Hills",
-    "kills": 9516.122675141522
-  },
-  "26": {
-    "position": 26,
-    "map": "Crimsondrop Cave",
-    "world": "Blunder Hills",
-    "kills": 14718.416325000004
-  },
+  "24": {"position": 24, "map": "Dwarven Upper Village", "world": "Blunder Hills", "kills": 350000000},
+  "25": {"position": 25, "map": "Dwarven Lower Village", "world": "Blunder Hills", "kills": 1500000000},
+  "26": {"position": 26, "map": "Crimsondrop Cave", "world": "Blunder Hills", "kills": 8000000000},
   "27": {"position": 27, "map": "Grand Owl Perch", "world": "Blunder Hills", "kills": 60000},
-  "28": {
-    "position": 28,
-    "map": "Glistening Gallows",
-    "world": "Blunder Hills",
-    "kills": 30922.19464197835
-  },
+  "28": {"position": 28, "map": "Glistening Gallows", "world": "Blunder Hills", "kills": 25000000000},
   "29": {
     "position": 29,
     "map": "Blunder Mountain Core",
     "world": "Blunder Hills",
-    "kills": 48470.247178500016
+    "kills": 100000000000
   },
   "30": {"position": 30, "map": "Jar Bridge", "world": "Yum-Yum Desert", "kills": 38720.91344224774},
   "31": {"position": 31, "map": "The Mimic Hole", "world": "Yum-Yum Desert", "kills": 48687.12010730218},

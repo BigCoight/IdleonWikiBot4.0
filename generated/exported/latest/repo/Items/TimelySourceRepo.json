@@ -3362,10 +3362,10 @@
     "kind": "EventMinigame",
     "reference": "",
     "name": "",
-    "when": ["Summer Break 2025"],
-    "chance": 0.36634,
+    "when": ["Summer Break 2025", "Giftmas 2026"],
+    "chance": 0.33,
     "quantity": 200,
-    "available": false,
+    "available": true,
     "runtime": false
   },
   "EventBox:Quest109:PremiumGem": {
@@ -3637,7 +3637,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.1919191919191919,
     "quantity": null,
     "available": true,
@@ -3648,8 +3648,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.35353535353535354,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.3434343434343434,
     "quantity": null,
     "available": true,
     "runtime": false
@@ -3659,7 +3659,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.010101010101010102,
     "quantity": 1,
     "available": true,
@@ -3670,7 +3670,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.006060606060606075,
     "quantity": 1,
     "available": true,
@@ -3681,7 +3681,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.0020202020202019773,
     "quantity": 1,
     "available": true,
@@ -3692,7 +3692,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.0010101010101010244,
     "quantity": 1,
     "available": true,
@@ -3703,7 +3703,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.0010101010101010244,
     "quantity": 1,
     "available": true,
@@ -3714,7 +3714,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.030303030303030304,
     "quantity": 1,
     "available": true,
@@ -3725,8 +3725,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.0010101010101010244,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.0005050505050504763,
     "quantity": 1,
     "available": true,
     "runtime": false
@@ -3736,8 +3736,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.0010101010101010244,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.0005050505050505481,
     "quantity": 1,
     "available": true,
     "runtime": false
@@ -3747,7 +3747,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.0010101010101009526,
     "quantity": 1,
     "available": true,
@@ -3758,7 +3758,7 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
+    "when": ["Giftmas 2025", "Giftmas 2026"],
     "chance": 0.0010101010101010244,
     "quantity": 1,
     "available": true,
@@ -3772,7 +3772,7 @@
     "when": ["Giftmas 2025"],
     "chance": 0.0010101010101010244,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventBox:Quest113:EquipmentHats88": {
@@ -3783,7 +3783,7 @@
     "when": ["Giftmas 2025"],
     "chance": 0.0010101010101010244,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventBox:Quest113:EquipmentHats85": {
@@ -3794,7 +3794,7 @@
     "when": ["Giftmas 2025"],
     "chance": 0.0010101010101010244,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventBox:Quest113:EquipmentHats111": {
@@ -3802,8 +3802,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.0010101010101009526,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.0010101010101010244,
     "quantity": 1,
     "available": true,
     "runtime": false
@@ -3813,8 +3813,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.042424242424242455,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.04343434343434341,
     "quantity": 2,
     "available": true,
     "runtime": false
@@ -3827,7 +3827,7 @@
     "when": ["Giftmas 2025"],
     "chance": 0.03367003367003367,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventBox:Quest113:CardsY1": {
@@ -3835,8 +3835,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.03367003367003367,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.025252525252525252,
     "quantity": 1,
     "available": true,
     "runtime": false
@@ -3846,8 +3846,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.03367003367003367,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.025252525252525252,
     "quantity": 1,
     "available": true,
     "runtime": false
@@ -3857,8 +3857,8 @@
     "kind": "EventBox",
     "reference": "Quest113",
     "name": "",
-    "when": ["Giftmas 2025"],
-    "chance": 0.09090909090909091,
+    "when": ["Giftmas 2025", "Giftmas 2026"],
+    "chance": 0.030303030303030304,
     "quantity": 1,
     "available": true,
     "runtime": false
@@ -3871,7 +3871,7 @@
     "when": ["Giftmas 2025"],
     "chance": null,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventMinigame::EquipmentNametag31": {
@@ -4454,7 +4454,7 @@
     "when": ["Summer Break 2026", "Cropfall 2026", "Halloween 2026"],
     "chance": 0.08002000000000001,
     "quantity": 2,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventBox:Quest109:EquipmentHats141": {
@@ -4553,7 +4553,7 @@
     "when": ["Halloween 2026"],
     "chance": 0.0151,
     "quantity": 1,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventMinigame::Quest115": {
@@ -4564,7 +4564,7 @@
     "when": ["Halloween 2026"],
     "chance": 0.0151,
     "quantity": 10,
-    "available": true,
+    "available": false,
     "runtime": false
   },
   "EventMinigame::EquipmentNametag9": {
@@ -4574,6 +4574,116 @@
     "name": "",
     "when": ["Halloween 2026"],
     "chance": 0.02706,
+    "quantity": 1,
+    "available": false,
+    "runtime": false
+  },
+  "EventBox:Quest113:FoodEvent1": {
+    "item": "FoodEvent1",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0025252525252525255,
+    "quantity": null,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:FoodEvent2": {
+    "item": "FoodEvent2",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0025252525252525255,
+    "quantity": null,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:FoodEvent3": {
+    "item": "FoodEvent3",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0025252525252525255,
+    "quantity": null,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:FoodEvent4": {
+    "item": "FoodEvent4",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0025252525252525255,
+    "quantity": null,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:EquipmentHats124": {
+    "item": "EquipmentHats124",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0010101010101010244,
+    "quantity": 1,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:EquipmentHats129": {
+    "item": "EquipmentHats129",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0010101010101010244,
+    "quantity": 1,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:EquipmentHats153": {
+    "item": "EquipmentHats153",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.0010101010101010244,
+    "quantity": 1,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:CardsY26": {
+    "item": "CardsY26",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.06060606060606061,
+    "quantity": 1,
+    "available": true,
+    "runtime": false
+  },
+  "EventBox:Quest113:EquipmentNametag31": {
+    "item": "EquipmentNametag31",
+    "kind": "EventBox",
+    "reference": "Quest113",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": null,
+    "quantity": 1,
+    "available": true,
+    "runtime": false
+  },
+  "EventMinigame::EquipmentNametag46": {
+    "item": "EquipmentNametag46",
+    "kind": "EventMinigame",
+    "reference": "",
+    "name": "",
+    "when": ["Giftmas 2026"],
+    "chance": 0.021,
     "quantity": 1,
     "available": true,
     "runtime": false

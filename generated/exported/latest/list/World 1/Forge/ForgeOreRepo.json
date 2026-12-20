@@ -1,28 +1,172 @@
 [
-  {"item": "Copper", "bar": "CopperBar", "oresPerBar": 2, "secondsPerBar": 15},
-  {"item": "Iron", "bar": "IronBar", "oresPerBar": 4, "secondsPerBar": 30},
-  {"item": "Gold", "bar": "GoldBar", "oresPerBar": 7, "secondsPerBar": 60},
-  {"item": "Plat", "bar": "PlatBar", "oresPerBar": 16, "secondsPerBar": 200},
-  {"item": "Dementia", "bar": "DementiaBar", "oresPerBar": 40, "secondsPerBar": 400},
-  {"item": "Void", "bar": "VoidBar", "oresPerBar": 100, "secondsPerBar": 750},
-  {"item": "Lustre", "bar": "LustreBar", "oresPerBar": 250, "secondsPerBar": 1300},
-  {"item": "Starfire", "bar": "StarfireBar", "oresPerBar": 500, "secondsPerBar": 2000},
-  {"item": "Dreadlo", "bar": "DreadloBar", "oresPerBar": 1000, "secondsPerBar": 3000},
-  {"item": "Marble", "bar": "MarbleBar", "oresPerBar": 3000, "secondsPerBar": 5000},
-  {"item": "Godshard", "bar": "GodshardBar", "oresPerBar": 6000, "secondsPerBar": 10000},
-  {"item": "Prehistrium", "bar": "PrehistriumBar", "oresPerBar": 20000, "secondsPerBar": 15000},
-  {"item": "Ore1", "bar": "Ore1Bar", "oresPerBar": 2, "secondsPerBar": 25000},
-  {"item": "Ore2", "bar": "Ore2Bar", "oresPerBar": 2, "secondsPerBar": 50000},
-  {"item": "Ore3", "bar": "Ore3Bar", "oresPerBar": 2, "secondsPerBar": 100000},
-  {"item": "Ore4", "bar": "Ore4Bar", "oresPerBar": 2, "secondsPerBar": 250000},
-  {"item": "Ore5", "bar": "Ore5Bar", "oresPerBar": 2, "secondsPerBar": 1000000},
-  {"item": "Ore6", "bar": "Ore6Bar", "oresPerBar": 2, "secondsPerBar": 2000000},
-  {"item": "Ore7", "bar": "Ore7Bar", "oresPerBar": 2, "secondsPerBar": 5000000},
-  {"item": "Ore8", "bar": "Ore8Bar", "oresPerBar": 2, "secondsPerBar": 10000000},
-  {"item": "Ore9", "bar": "Ore9Bar", "oresPerBar": 2, "secondsPerBar": 30000000},
-  {"item": "Ore10", "bar": "Ore10Bar", "oresPerBar": 2, "secondsPerBar": 125000000},
-  {"item": "Ore11", "bar": "Ore11Bar", "oresPerBar": 2, "secondsPerBar": 250000000},
-  {"item": "Ore12", "bar": "Ore12Bar", "oresPerBar": 2, "secondsPerBar": 800000000},
-  {"item": "Ore13", "bar": "Ore13Bar", "oresPerBar": 2, "secondsPerBar": 1200000000},
-  {"item": "Ore14", "bar": "Ore14Bar", "oresPerBar": 2, "secondsPerBar": 2000000000}
+  {
+    "item": "Copper",
+    "bar": "CopperBar",
+    "barName": "Copper Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 15
+  },
+  {"item": "Iron", "bar": "IronBar", "barName": "Iron Bar", "oresPerBar": 4, "secondsPerBar": 30},
+  {"item": "Gold", "bar": "GoldBar", "barName": "Gold Bar", "oresPerBar": 7, "secondsPerBar": 60},
+  {
+    "item": "Plat",
+    "bar": "PlatBar",
+    "barName": "Platinum Bar",
+    "oresPerBar": 16,
+    "secondsPerBar": 200
+  },
+  {
+    "item": "Dementia",
+    "bar": "DementiaBar",
+    "barName": "Dementia Bar",
+    "oresPerBar": 40,
+    "secondsPerBar": 400
+  },
+  {
+    "item": "Void",
+    "bar": "VoidBar",
+    "barName": "Void Bar",
+    "oresPerBar": 100,
+    "secondsPerBar": 750
+  },
+  {
+    "item": "Lustre",
+    "bar": "LustreBar",
+    "barName": "Lustre Bar",
+    "oresPerBar": 250,
+    "secondsPerBar": 1300
+  },
+  {
+    "item": "Starfire",
+    "bar": "StarfireBar",
+    "barName": "Starfire Bar",
+    "oresPerBar": 500,
+    "secondsPerBar": 2000
+  },
+  {
+    "item": "Dreadlo",
+    "bar": "DreadloBar",
+    "barName": "Dreadlo Bar",
+    "oresPerBar": 1000,
+    "secondsPerBar": 3000
+  },
+  {
+    "item": "Marble",
+    "bar": "MarbleBar",
+    "barName": "Marble Bar",
+    "oresPerBar": 3000,
+    "secondsPerBar": 5000
+  },
+  {
+    "item": "Godshard",
+    "bar": "GodshardBar",
+    "barName": "Godshard Bar",
+    "oresPerBar": 6000,
+    "secondsPerBar": 10000
+  },
+  {
+    "item": "Prehistrium",
+    "bar": "PrehistriumBar",
+    "barName": "Prehistrium Bar",
+    "oresPerBar": 20000,
+    "secondsPerBar": 15000
+  },
+  {
+    "item": "Ore1",
+    "bar": "Ore1Bar",
+    "barName": "Sparkie Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 25000
+  },
+  {
+    "item": "Ore2",
+    "bar": "Ore2Bar",
+    "barName": "Flintil Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 50000
+  },
+  {
+    "item": "Ore3",
+    "bar": "Ore3Bar",
+    "barName": "Lunarite Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 100000
+  },
+  {
+    "item": "Ore4",
+    "bar": "Ore4Bar",
+    "barName": "Celestium Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 250000
+  },
+  {
+    "item": "Ore5",
+    "bar": "Ore5Bar",
+    "barName": "Faberge Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 1000000
+  },
+  {
+    "item": "Ore6",
+    "bar": "Ore6Bar",
+    "barName": "Vampirium Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 2000000
+  },
+  {
+    "item": "Ore7",
+    "bar": "Ore7Bar",
+    "barName": "Glausse Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 5000000
+  },
+  {
+    "item": "Ore8",
+    "bar": "Ore8Bar",
+    "barName": "Evermere Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 10000000
+  },
+  {
+    "item": "Ore9",
+    "bar": "Ore9Bar",
+    "barName": "Molt Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 30000000
+  },
+  {
+    "item": "Ore10",
+    "bar": "Ore10Bar",
+    "barName": "Bauble Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 125000000
+  },
+  {
+    "item": "Ore11",
+    "bar": "Ore11Bar",
+    "barName": "Gemerald Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 250000000
+  },
+  {
+    "item": "Ore12",
+    "bar": "Ore12Bar",
+    "barName": "Topazium Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 800000000
+  },
+  {
+    "item": "Ore13",
+    "bar": "Ore13Bar",
+    "barName": "Quartz Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 1200000000
+  },
+  {
+    "item": "Ore14",
+    "bar": "Ore14Bar",
+    "barName": "Behemoure Bar",
+    "oresPerBar": 2,
+    "secondsPerBar": 2000000000
+  }
 ]

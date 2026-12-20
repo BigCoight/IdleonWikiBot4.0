@@ -3676,7 +3676,7 @@ export const initPetMartOfferRepo = () => {
             "was": 3500,
             "discount": 10,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
         new PetMartOfferBase(306, <PetMartOfferModel>{
             "mart": "Pet Mart",
@@ -3688,7 +3688,7 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
         new PetMartOfferBase(307, <PetMartOfferModel>{
             "mart": "Pet Mart",
@@ -3700,7 +3700,7 @@ export const initPetMartOfferRepo = () => {
             "was": 1250,
             "discount": 30,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
         new PetMartOfferBase(308, <PetMartOfferModel>{
             "mart": "Pet Mart",
@@ -3712,7 +3712,7 @@ export const initPetMartOfferRepo = () => {
             "was": 550,
             "discount": 20,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
         new PetMartOfferBase(309, <PetMartOfferModel>{
             "mart": "Pet Mart",
@@ -3724,9 +3724,309 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
         new PetMartOfferBase(310, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 300,
+            "slot": 1,
+            "name": "Ancient Golem",
+            "price": 3800,
+            "base": 3800,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(311, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 300,
+            "slot": 2,
+            "name": "Bloque",
+            "price": 250,
+            "base": 250,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(312, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 300,
+            "slot": 3,
+            "name": "Quenchie",
+            "price": 125,
+            "base": 125,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(313, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 300,
+            "slot": 4,
+            "name": "Crystal Capybara",
+            "price": 1200,
+            "base": 1200,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(314, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 300,
+            "slot": 5,
+            "name": "Crystal Custard",
+            "price": 1250,
+            "base": 1250,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(315, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 301,
+            "slot": 1,
+            "name": "Rift Slug",
+            "price": 3500,
+            "base": 3500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(316, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 301,
+            "slot": 2,
+            "name": "Bored Bean",
+            "price": 325,
+            "base": 325,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(317, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 301,
+            "slot": 3,
+            "name": "Sandy Pot",
+            "price": 260,
+            "base": 260,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(318, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 301,
+            "slot": 4,
+            "name": "Crystal Cuttlefish",
+            "price": 1200,
+            "base": 1200,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(319, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 301,
+            "slot": 5,
+            "name": "Mafioso",
+            "price": 150,
+            "base": 150,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(320, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 302,
+            "slot": 1,
+            "name": "Pufferblob",
+            "price": 2750,
+            "base": 2750,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(321, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 302,
+            "slot": 2,
+            "name": "Leek Spirit",
+            "price": 1250,
+            "base": 1250,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(322, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 302,
+            "slot": 3,
+            "name": "Poisonic Frog",
+            "price": 150,
+            "base": 150,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(323, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 302,
+            "slot": 4,
+            "name": "Baby Boa",
+            "price": 125,
+            "base": 125,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(324, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 302,
+            "slot": 5,
+            "name": "Molti",
+            "price": 350,
+            "base": 350,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(325, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 303,
+            "slot": 1,
+            "name": "Rift Slug",
+            "price": 3500,
+            "base": 3500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(326, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 303,
+            "slot": 2,
+            "name": "Quenchie",
+            "price": 125,
+            "base": 125,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(327, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 303,
+            "slot": 3,
+            "name": "Flying Worm",
+            "price": 450,
+            "base": 500,
+            "was": 500,
+            "discount": 10,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(328, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 303,
+            "slot": 4,
+            "name": "Crystal Capybara",
+            "price": 960,
+            "base": 1200,
+            "was": 1200,
+            "discount": 20,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(329, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 303,
+            "slot": 5,
+            "name": "Gigafrog",
+            "price": 600,
+            "base": 600,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(330, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 304,
+            "slot": 1,
+            "name": "Pufferblob",
+            "price": 2750,
+            "base": 2750,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(331, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 304,
+            "slot": 2,
+            "name": "Molti",
+            "price": 350,
+            "base": 350,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(332, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 304,
+            "slot": 3,
+            "name": "Litterfish",
+            "price": 480,
+            "base": 600,
+            "was": 600,
+            "discount": 20,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(333, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 304,
+            "slot": 4,
+            "name": "Mafioso",
+            "price": 150,
+            "base": 150,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(334, <PetMartOfferModel>{
+            "mart": "Pet Mart",
+            "day": 304,
+            "slot": 5,
+            "name": "Spearfish",
+            "price": 550,
+            "base": 550,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(335, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 238,
             "slot": 1,
@@ -3738,7 +4038,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-13",
             "latest": false
         }),
-        new PetMartOfferBase(311, <PetMartOfferModel>{
+        new PetMartOfferBase(336, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 238,
             "slot": 2,
@@ -3750,7 +4050,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-13",
             "latest": false
         }),
-        new PetMartOfferBase(312, <PetMartOfferModel>{
+        new PetMartOfferBase(337, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 238,
             "slot": 3,
@@ -3762,7 +4062,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-13",
             "latest": false
         }),
-        new PetMartOfferBase(313, <PetMartOfferModel>{
+        new PetMartOfferBase(338, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 238,
             "slot": 4,
@@ -3774,7 +4074,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-13",
             "latest": false
         }),
-        new PetMartOfferBase(314, <PetMartOfferModel>{
+        new PetMartOfferBase(339, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 238,
             "slot": 5,
@@ -3786,7 +4086,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-13",
             "latest": false
         }),
-        new PetMartOfferBase(315, <PetMartOfferModel>{
+        new PetMartOfferBase(340, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 239,
             "slot": 1,
@@ -3798,7 +4098,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-14",
             "latest": false
         }),
-        new PetMartOfferBase(316, <PetMartOfferModel>{
+        new PetMartOfferBase(341, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 239,
             "slot": 2,
@@ -3810,7 +4110,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-14",
             "latest": false
         }),
-        new PetMartOfferBase(317, <PetMartOfferModel>{
+        new PetMartOfferBase(342, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 239,
             "slot": 3,
@@ -3822,7 +4122,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-14",
             "latest": false
         }),
-        new PetMartOfferBase(318, <PetMartOfferModel>{
+        new PetMartOfferBase(343, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 239,
             "slot": 4,
@@ -3834,7 +4134,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-14",
             "latest": false
         }),
-        new PetMartOfferBase(319, <PetMartOfferModel>{
+        new PetMartOfferBase(344, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 239,
             "slot": 5,
@@ -3846,7 +4146,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-14",
             "latest": false
         }),
-        new PetMartOfferBase(320, <PetMartOfferModel>{
+        new PetMartOfferBase(345, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 240,
             "slot": 1,
@@ -3858,7 +4158,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-15",
             "latest": false
         }),
-        new PetMartOfferBase(321, <PetMartOfferModel>{
+        new PetMartOfferBase(346, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 240,
             "slot": 2,
@@ -3870,7 +4170,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-15",
             "latest": false
         }),
-        new PetMartOfferBase(322, <PetMartOfferModel>{
+        new PetMartOfferBase(347, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 240,
             "slot": 3,
@@ -3882,7 +4182,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-15",
             "latest": false
         }),
-        new PetMartOfferBase(323, <PetMartOfferModel>{
+        new PetMartOfferBase(348, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 240,
             "slot": 4,
@@ -3894,7 +4194,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-15",
             "latest": false
         }),
-        new PetMartOfferBase(324, <PetMartOfferModel>{
+        new PetMartOfferBase(349, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 240,
             "slot": 5,
@@ -3906,7 +4206,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-15",
             "latest": false
         }),
-        new PetMartOfferBase(325, <PetMartOfferModel>{
+        new PetMartOfferBase(350, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 241,
             "slot": 1,
@@ -3918,7 +4218,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-16",
             "latest": false
         }),
-        new PetMartOfferBase(326, <PetMartOfferModel>{
+        new PetMartOfferBase(351, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 241,
             "slot": 2,
@@ -3930,7 +4230,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-16",
             "latest": false
         }),
-        new PetMartOfferBase(327, <PetMartOfferModel>{
+        new PetMartOfferBase(352, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 241,
             "slot": 3,
@@ -3942,7 +4242,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-16",
             "latest": false
         }),
-        new PetMartOfferBase(328, <PetMartOfferModel>{
+        new PetMartOfferBase(353, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 241,
             "slot": 4,
@@ -3954,7 +4254,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-16",
             "latest": false
         }),
-        new PetMartOfferBase(329, <PetMartOfferModel>{
+        new PetMartOfferBase(354, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 241,
             "slot": 5,
@@ -3966,7 +4266,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-16",
             "latest": false
         }),
-        new PetMartOfferBase(330, <PetMartOfferModel>{
+        new PetMartOfferBase(355, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 242,
             "slot": 1,
@@ -3978,7 +4278,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-17",
             "latest": false
         }),
-        new PetMartOfferBase(331, <PetMartOfferModel>{
+        new PetMartOfferBase(356, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 242,
             "slot": 2,
@@ -3990,7 +4290,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-17",
             "latest": false
         }),
-        new PetMartOfferBase(332, <PetMartOfferModel>{
+        new PetMartOfferBase(357, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 242,
             "slot": 3,
@@ -4002,7 +4302,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-17",
             "latest": false
         }),
-        new PetMartOfferBase(333, <PetMartOfferModel>{
+        new PetMartOfferBase(358, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 242,
             "slot": 4,
@@ -4014,7 +4314,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-17",
             "latest": false
         }),
-        new PetMartOfferBase(334, <PetMartOfferModel>{
+        new PetMartOfferBase(359, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 242,
             "slot": 5,
@@ -4026,7 +4326,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-17",
             "latest": false
         }),
-        new PetMartOfferBase(335, <PetMartOfferModel>{
+        new PetMartOfferBase(360, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 243,
             "slot": 1,
@@ -4038,7 +4338,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-18",
             "latest": false
         }),
-        new PetMartOfferBase(336, <PetMartOfferModel>{
+        new PetMartOfferBase(361, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 243,
             "slot": 2,
@@ -4050,7 +4350,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-18",
             "latest": false
         }),
-        new PetMartOfferBase(337, <PetMartOfferModel>{
+        new PetMartOfferBase(362, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 243,
             "slot": 3,
@@ -4062,7 +4362,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-18",
             "latest": false
         }),
-        new PetMartOfferBase(338, <PetMartOfferModel>{
+        new PetMartOfferBase(363, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 243,
             "slot": 4,
@@ -4074,7 +4374,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-18",
             "latest": false
         }),
-        new PetMartOfferBase(339, <PetMartOfferModel>{
+        new PetMartOfferBase(364, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 243,
             "slot": 5,
@@ -4086,7 +4386,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-18",
             "latest": false
         }),
-        new PetMartOfferBase(340, <PetMartOfferModel>{
+        new PetMartOfferBase(365, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 244,
             "slot": 1,
@@ -4098,7 +4398,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-19",
             "latest": false
         }),
-        new PetMartOfferBase(341, <PetMartOfferModel>{
+        new PetMartOfferBase(366, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 244,
             "slot": 2,
@@ -4110,7 +4410,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-19",
             "latest": false
         }),
-        new PetMartOfferBase(342, <PetMartOfferModel>{
+        new PetMartOfferBase(367, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 244,
             "slot": 3,
@@ -4122,7 +4422,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-19",
             "latest": false
         }),
-        new PetMartOfferBase(343, <PetMartOfferModel>{
+        new PetMartOfferBase(368, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 244,
             "slot": 4,
@@ -4134,7 +4434,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-19",
             "latest": false
         }),
-        new PetMartOfferBase(344, <PetMartOfferModel>{
+        new PetMartOfferBase(369, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 244,
             "slot": 5,
@@ -4146,7 +4446,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-19",
             "latest": false
         }),
-        new PetMartOfferBase(345, <PetMartOfferModel>{
+        new PetMartOfferBase(370, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 245,
             "slot": 1,
@@ -4158,7 +4458,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-20",
             "latest": false
         }),
-        new PetMartOfferBase(346, <PetMartOfferModel>{
+        new PetMartOfferBase(371, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 245,
             "slot": 2,
@@ -4170,7 +4470,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-20",
             "latest": false
         }),
-        new PetMartOfferBase(347, <PetMartOfferModel>{
+        new PetMartOfferBase(372, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 245,
             "slot": 3,
@@ -4182,7 +4482,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-20",
             "latest": false
         }),
-        new PetMartOfferBase(348, <PetMartOfferModel>{
+        new PetMartOfferBase(373, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 245,
             "slot": 4,
@@ -4194,7 +4494,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-20",
             "latest": false
         }),
-        new PetMartOfferBase(349, <PetMartOfferModel>{
+        new PetMartOfferBase(374, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 245,
             "slot": 5,
@@ -4206,7 +4506,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-20",
             "latest": false
         }),
-        new PetMartOfferBase(350, <PetMartOfferModel>{
+        new PetMartOfferBase(375, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 246,
             "slot": 1,
@@ -4218,7 +4518,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-21",
             "latest": false
         }),
-        new PetMartOfferBase(351, <PetMartOfferModel>{
+        new PetMartOfferBase(376, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 246,
             "slot": 2,
@@ -4230,7 +4530,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-21",
             "latest": false
         }),
-        new PetMartOfferBase(352, <PetMartOfferModel>{
+        new PetMartOfferBase(377, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 246,
             "slot": 3,
@@ -4242,7 +4542,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-21",
             "latest": false
         }),
-        new PetMartOfferBase(353, <PetMartOfferModel>{
+        new PetMartOfferBase(378, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 246,
             "slot": 4,
@@ -4254,7 +4554,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-21",
             "latest": false
         }),
-        new PetMartOfferBase(354, <PetMartOfferModel>{
+        new PetMartOfferBase(379, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 246,
             "slot": 5,
@@ -4266,7 +4566,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-21",
             "latest": false
         }),
-        new PetMartOfferBase(355, <PetMartOfferModel>{
+        new PetMartOfferBase(380, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 247,
             "slot": 1,
@@ -4278,7 +4578,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-22",
             "latest": false
         }),
-        new PetMartOfferBase(356, <PetMartOfferModel>{
+        new PetMartOfferBase(381, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 247,
             "slot": 2,
@@ -4290,7 +4590,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-22",
             "latest": false
         }),
-        new PetMartOfferBase(357, <PetMartOfferModel>{
+        new PetMartOfferBase(382, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 247,
             "slot": 3,
@@ -4302,7 +4602,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-22",
             "latest": false
         }),
-        new PetMartOfferBase(358, <PetMartOfferModel>{
+        new PetMartOfferBase(383, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 247,
             "slot": 4,
@@ -4314,7 +4614,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-22",
             "latest": false
         }),
-        new PetMartOfferBase(359, <PetMartOfferModel>{
+        new PetMartOfferBase(384, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 247,
             "slot": 5,
@@ -4326,7 +4626,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-22",
             "latest": false
         }),
-        new PetMartOfferBase(360, <PetMartOfferModel>{
+        new PetMartOfferBase(385, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 248,
             "slot": 1,
@@ -4338,7 +4638,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-23",
             "latest": false
         }),
-        new PetMartOfferBase(361, <PetMartOfferModel>{
+        new PetMartOfferBase(386, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 248,
             "slot": 2,
@@ -4350,7 +4650,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-23",
             "latest": false
         }),
-        new PetMartOfferBase(362, <PetMartOfferModel>{
+        new PetMartOfferBase(387, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 248,
             "slot": 3,
@@ -4362,7 +4662,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-23",
             "latest": false
         }),
-        new PetMartOfferBase(363, <PetMartOfferModel>{
+        new PetMartOfferBase(388, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 248,
             "slot": 4,
@@ -4374,7 +4674,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-23",
             "latest": false
         }),
-        new PetMartOfferBase(364, <PetMartOfferModel>{
+        new PetMartOfferBase(389, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 248,
             "slot": 5,
@@ -4386,7 +4686,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-23",
             "latest": false
         }),
-        new PetMartOfferBase(365, <PetMartOfferModel>{
+        new PetMartOfferBase(390, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 249,
             "slot": 1,
@@ -4398,7 +4698,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-24",
             "latest": false
         }),
-        new PetMartOfferBase(366, <PetMartOfferModel>{
+        new PetMartOfferBase(391, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 249,
             "slot": 2,
@@ -4410,7 +4710,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-24",
             "latest": false
         }),
-        new PetMartOfferBase(367, <PetMartOfferModel>{
+        new PetMartOfferBase(392, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 249,
             "slot": 3,
@@ -4422,7 +4722,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-24",
             "latest": false
         }),
-        new PetMartOfferBase(368, <PetMartOfferModel>{
+        new PetMartOfferBase(393, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 249,
             "slot": 4,
@@ -4434,7 +4734,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-24",
             "latest": false
         }),
-        new PetMartOfferBase(369, <PetMartOfferModel>{
+        new PetMartOfferBase(394, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 249,
             "slot": 5,
@@ -4446,7 +4746,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-24",
             "latest": false
         }),
-        new PetMartOfferBase(370, <PetMartOfferModel>{
+        new PetMartOfferBase(395, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 250,
             "slot": 1,
@@ -4458,7 +4758,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-25",
             "latest": false
         }),
-        new PetMartOfferBase(371, <PetMartOfferModel>{
+        new PetMartOfferBase(396, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 250,
             "slot": 2,
@@ -4470,7 +4770,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-25",
             "latest": false
         }),
-        new PetMartOfferBase(372, <PetMartOfferModel>{
+        new PetMartOfferBase(397, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 250,
             "slot": 3,
@@ -4482,7 +4782,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-25",
             "latest": false
         }),
-        new PetMartOfferBase(373, <PetMartOfferModel>{
+        new PetMartOfferBase(398, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 250,
             "slot": 4,
@@ -4494,7 +4794,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-25",
             "latest": false
         }),
-        new PetMartOfferBase(374, <PetMartOfferModel>{
+        new PetMartOfferBase(399, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 250,
             "slot": 5,
@@ -4506,7 +4806,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-25",
             "latest": false
         }),
-        new PetMartOfferBase(375, <PetMartOfferModel>{
+        new PetMartOfferBase(400, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 251,
             "slot": 1,
@@ -4518,7 +4818,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-26",
             "latest": false
         }),
-        new PetMartOfferBase(376, <PetMartOfferModel>{
+        new PetMartOfferBase(401, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 251,
             "slot": 2,
@@ -4530,7 +4830,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-26",
             "latest": false
         }),
-        new PetMartOfferBase(377, <PetMartOfferModel>{
+        new PetMartOfferBase(402, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 251,
             "slot": 3,
@@ -4542,7 +4842,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-26",
             "latest": false
         }),
-        new PetMartOfferBase(378, <PetMartOfferModel>{
+        new PetMartOfferBase(403, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 251,
             "slot": 4,
@@ -4554,7 +4854,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-26",
             "latest": false
         }),
-        new PetMartOfferBase(379, <PetMartOfferModel>{
+        new PetMartOfferBase(404, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 251,
             "slot": 5,
@@ -4566,7 +4866,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-26",
             "latest": false
         }),
-        new PetMartOfferBase(380, <PetMartOfferModel>{
+        new PetMartOfferBase(405, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 252,
             "slot": 1,
@@ -4578,7 +4878,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-27",
             "latest": false
         }),
-        new PetMartOfferBase(381, <PetMartOfferModel>{
+        new PetMartOfferBase(406, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 252,
             "slot": 2,
@@ -4590,7 +4890,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-27",
             "latest": false
         }),
-        new PetMartOfferBase(382, <PetMartOfferModel>{
+        new PetMartOfferBase(407, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 252,
             "slot": 3,
@@ -4602,7 +4902,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-27",
             "latest": false
         }),
-        new PetMartOfferBase(383, <PetMartOfferModel>{
+        new PetMartOfferBase(408, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 252,
             "slot": 4,
@@ -4614,7 +4914,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-27",
             "latest": false
         }),
-        new PetMartOfferBase(384, <PetMartOfferModel>{
+        new PetMartOfferBase(409, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 252,
             "slot": 5,
@@ -4626,7 +4926,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-27",
             "latest": false
         }),
-        new PetMartOfferBase(385, <PetMartOfferModel>{
+        new PetMartOfferBase(410, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 253,
             "slot": 1,
@@ -4638,7 +4938,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-28",
             "latest": false
         }),
-        new PetMartOfferBase(386, <PetMartOfferModel>{
+        new PetMartOfferBase(411, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 253,
             "slot": 2,
@@ -4650,7 +4950,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-28",
             "latest": false
         }),
-        new PetMartOfferBase(387, <PetMartOfferModel>{
+        new PetMartOfferBase(412, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 253,
             "slot": 3,
@@ -4662,7 +4962,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-28",
             "latest": false
         }),
-        new PetMartOfferBase(388, <PetMartOfferModel>{
+        new PetMartOfferBase(413, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 253,
             "slot": 4,
@@ -4674,7 +4974,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-28",
             "latest": false
         }),
-        new PetMartOfferBase(389, <PetMartOfferModel>{
+        new PetMartOfferBase(414, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 253,
             "slot": 5,
@@ -4686,7 +4986,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-28",
             "latest": false
         }),
-        new PetMartOfferBase(390, <PetMartOfferModel>{
+        new PetMartOfferBase(415, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 254,
             "slot": 1,
@@ -4698,7 +4998,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-29",
             "latest": false
         }),
-        new PetMartOfferBase(391, <PetMartOfferModel>{
+        new PetMartOfferBase(416, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 254,
             "slot": 2,
@@ -4710,7 +5010,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-29",
             "latest": false
         }),
-        new PetMartOfferBase(392, <PetMartOfferModel>{
+        new PetMartOfferBase(417, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 254,
             "slot": 3,
@@ -4722,7 +5022,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-29",
             "latest": false
         }),
-        new PetMartOfferBase(393, <PetMartOfferModel>{
+        new PetMartOfferBase(418, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 254,
             "slot": 4,
@@ -4734,7 +5034,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-29",
             "latest": false
         }),
-        new PetMartOfferBase(394, <PetMartOfferModel>{
+        new PetMartOfferBase(419, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 254,
             "slot": 5,
@@ -4746,7 +5046,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-29",
             "latest": false
         }),
-        new PetMartOfferBase(395, <PetMartOfferModel>{
+        new PetMartOfferBase(420, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 255,
             "slot": 1,
@@ -4758,7 +5058,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-30",
             "latest": false
         }),
-        new PetMartOfferBase(396, <PetMartOfferModel>{
+        new PetMartOfferBase(421, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 255,
             "slot": 2,
@@ -4770,7 +5070,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-30",
             "latest": false
         }),
-        new PetMartOfferBase(397, <PetMartOfferModel>{
+        new PetMartOfferBase(422, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 255,
             "slot": 3,
@@ -4782,7 +5082,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-30",
             "latest": false
         }),
-        new PetMartOfferBase(398, <PetMartOfferModel>{
+        new PetMartOfferBase(423, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 255,
             "slot": 4,
@@ -4794,7 +5094,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-30",
             "latest": false
         }),
-        new PetMartOfferBase(399, <PetMartOfferModel>{
+        new PetMartOfferBase(424, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 255,
             "slot": 5,
@@ -4806,7 +5106,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-30",
             "latest": false
         }),
-        new PetMartOfferBase(400, <PetMartOfferModel>{
+        new PetMartOfferBase(425, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 256,
             "slot": 1,
@@ -4818,7 +5118,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-31",
             "latest": false
         }),
-        new PetMartOfferBase(401, <PetMartOfferModel>{
+        new PetMartOfferBase(426, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 256,
             "slot": 2,
@@ -4830,7 +5130,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-31",
             "latest": false
         }),
-        new PetMartOfferBase(402, <PetMartOfferModel>{
+        new PetMartOfferBase(427, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 256,
             "slot": 3,
@@ -4842,7 +5142,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-31",
             "latest": false
         }),
-        new PetMartOfferBase(403, <PetMartOfferModel>{
+        new PetMartOfferBase(428, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 256,
             "slot": 4,
@@ -4854,7 +5154,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-31",
             "latest": false
         }),
-        new PetMartOfferBase(404, <PetMartOfferModel>{
+        new PetMartOfferBase(429, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 256,
             "slot": 5,
@@ -4866,7 +5166,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-10-31",
             "latest": false
         }),
-        new PetMartOfferBase(405, <PetMartOfferModel>{
+        new PetMartOfferBase(430, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 257,
             "slot": 1,
@@ -4878,7 +5178,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-01",
             "latest": false
         }),
-        new PetMartOfferBase(406, <PetMartOfferModel>{
+        new PetMartOfferBase(431, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 257,
             "slot": 2,
@@ -4890,7 +5190,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-01",
             "latest": false
         }),
-        new PetMartOfferBase(407, <PetMartOfferModel>{
+        new PetMartOfferBase(432, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 257,
             "slot": 3,
@@ -4902,7 +5202,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-01",
             "latest": false
         }),
-        new PetMartOfferBase(408, <PetMartOfferModel>{
+        new PetMartOfferBase(433, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 257,
             "slot": 4,
@@ -4914,7 +5214,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-01",
             "latest": false
         }),
-        new PetMartOfferBase(409, <PetMartOfferModel>{
+        new PetMartOfferBase(434, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 257,
             "slot": 5,
@@ -4926,7 +5226,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-01",
             "latest": false
         }),
-        new PetMartOfferBase(410, <PetMartOfferModel>{
+        new PetMartOfferBase(435, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 258,
             "slot": 1,
@@ -4938,7 +5238,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-02",
             "latest": false
         }),
-        new PetMartOfferBase(411, <PetMartOfferModel>{
+        new PetMartOfferBase(436, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 258,
             "slot": 2,
@@ -4950,7 +5250,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-02",
             "latest": false
         }),
-        new PetMartOfferBase(412, <PetMartOfferModel>{
+        new PetMartOfferBase(437, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 258,
             "slot": 3,
@@ -4962,7 +5262,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-02",
             "latest": false
         }),
-        new PetMartOfferBase(413, <PetMartOfferModel>{
+        new PetMartOfferBase(438, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 258,
             "slot": 4,
@@ -4974,7 +5274,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-02",
             "latest": false
         }),
-        new PetMartOfferBase(414, <PetMartOfferModel>{
+        new PetMartOfferBase(439, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 258,
             "slot": 5,
@@ -4986,7 +5286,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-02",
             "latest": false
         }),
-        new PetMartOfferBase(415, <PetMartOfferModel>{
+        new PetMartOfferBase(440, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 259,
             "slot": 1,
@@ -4998,7 +5298,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-03",
             "latest": false
         }),
-        new PetMartOfferBase(416, <PetMartOfferModel>{
+        new PetMartOfferBase(441, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 259,
             "slot": 2,
@@ -5010,7 +5310,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-03",
             "latest": false
         }),
-        new PetMartOfferBase(417, <PetMartOfferModel>{
+        new PetMartOfferBase(442, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 259,
             "slot": 3,
@@ -5022,7 +5322,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-03",
             "latest": false
         }),
-        new PetMartOfferBase(418, <PetMartOfferModel>{
+        new PetMartOfferBase(443, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 259,
             "slot": 4,
@@ -5034,7 +5334,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-03",
             "latest": false
         }),
-        new PetMartOfferBase(419, <PetMartOfferModel>{
+        new PetMartOfferBase(444, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 259,
             "slot": 5,
@@ -5046,7 +5346,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-03",
             "latest": false
         }),
-        new PetMartOfferBase(420, <PetMartOfferModel>{
+        new PetMartOfferBase(445, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 260,
             "slot": 1,
@@ -5058,7 +5358,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-04",
             "latest": false
         }),
-        new PetMartOfferBase(421, <PetMartOfferModel>{
+        new PetMartOfferBase(446, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 260,
             "slot": 2,
@@ -5070,7 +5370,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-04",
             "latest": false
         }),
-        new PetMartOfferBase(422, <PetMartOfferModel>{
+        new PetMartOfferBase(447, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 260,
             "slot": 3,
@@ -5082,7 +5382,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-04",
             "latest": false
         }),
-        new PetMartOfferBase(423, <PetMartOfferModel>{
+        new PetMartOfferBase(448, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 260,
             "slot": 4,
@@ -5094,7 +5394,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-04",
             "latest": false
         }),
-        new PetMartOfferBase(424, <PetMartOfferModel>{
+        new PetMartOfferBase(449, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 260,
             "slot": 5,
@@ -5106,7 +5406,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-04",
             "latest": false
         }),
-        new PetMartOfferBase(425, <PetMartOfferModel>{
+        new PetMartOfferBase(450, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 261,
             "slot": 1,
@@ -5118,7 +5418,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-05",
             "latest": false
         }),
-        new PetMartOfferBase(426, <PetMartOfferModel>{
+        new PetMartOfferBase(451, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 261,
             "slot": 2,
@@ -5130,7 +5430,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-05",
             "latest": false
         }),
-        new PetMartOfferBase(427, <PetMartOfferModel>{
+        new PetMartOfferBase(452, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 261,
             "slot": 3,
@@ -5142,7 +5442,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-05",
             "latest": false
         }),
-        new PetMartOfferBase(428, <PetMartOfferModel>{
+        new PetMartOfferBase(453, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 261,
             "slot": 4,
@@ -5154,7 +5454,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-05",
             "latest": false
         }),
-        new PetMartOfferBase(429, <PetMartOfferModel>{
+        new PetMartOfferBase(454, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 261,
             "slot": 5,
@@ -5166,7 +5466,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-05",
             "latest": false
         }),
-        new PetMartOfferBase(430, <PetMartOfferModel>{
+        new PetMartOfferBase(455, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 262,
             "slot": 1,
@@ -5178,7 +5478,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-06",
             "latest": false
         }),
-        new PetMartOfferBase(431, <PetMartOfferModel>{
+        new PetMartOfferBase(456, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 262,
             "slot": 2,
@@ -5190,7 +5490,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-06",
             "latest": false
         }),
-        new PetMartOfferBase(432, <PetMartOfferModel>{
+        new PetMartOfferBase(457, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 262,
             "slot": 3,
@@ -5202,7 +5502,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-06",
             "latest": false
         }),
-        new PetMartOfferBase(433, <PetMartOfferModel>{
+        new PetMartOfferBase(458, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 262,
             "slot": 4,
@@ -5214,7 +5514,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-06",
             "latest": false
         }),
-        new PetMartOfferBase(434, <PetMartOfferModel>{
+        new PetMartOfferBase(459, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 262,
             "slot": 5,
@@ -5226,7 +5526,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-06",
             "latest": false
         }),
-        new PetMartOfferBase(435, <PetMartOfferModel>{
+        new PetMartOfferBase(460, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 263,
             "slot": 1,
@@ -5238,7 +5538,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-07",
             "latest": false
         }),
-        new PetMartOfferBase(436, <PetMartOfferModel>{
+        new PetMartOfferBase(461, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 263,
             "slot": 2,
@@ -5250,7 +5550,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-07",
             "latest": false
         }),
-        new PetMartOfferBase(437, <PetMartOfferModel>{
+        new PetMartOfferBase(462, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 263,
             "slot": 3,
@@ -5262,7 +5562,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-07",
             "latest": false
         }),
-        new PetMartOfferBase(438, <PetMartOfferModel>{
+        new PetMartOfferBase(463, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 263,
             "slot": 4,
@@ -5274,7 +5574,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-07",
             "latest": false
         }),
-        new PetMartOfferBase(439, <PetMartOfferModel>{
+        new PetMartOfferBase(464, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 263,
             "slot": 5,
@@ -5286,7 +5586,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-07",
             "latest": false
         }),
-        new PetMartOfferBase(440, <PetMartOfferModel>{
+        new PetMartOfferBase(465, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 264,
             "slot": 1,
@@ -5298,7 +5598,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-08",
             "latest": false
         }),
-        new PetMartOfferBase(441, <PetMartOfferModel>{
+        new PetMartOfferBase(466, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 264,
             "slot": 2,
@@ -5310,7 +5610,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-08",
             "latest": false
         }),
-        new PetMartOfferBase(442, <PetMartOfferModel>{
+        new PetMartOfferBase(467, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 264,
             "slot": 3,
@@ -5322,7 +5622,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-08",
             "latest": false
         }),
-        new PetMartOfferBase(443, <PetMartOfferModel>{
+        new PetMartOfferBase(468, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 264,
             "slot": 4,
@@ -5334,7 +5634,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-08",
             "latest": false
         }),
-        new PetMartOfferBase(444, <PetMartOfferModel>{
+        new PetMartOfferBase(469, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 264,
             "slot": 5,
@@ -5346,7 +5646,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-08",
             "latest": false
         }),
-        new PetMartOfferBase(445, <PetMartOfferModel>{
+        new PetMartOfferBase(470, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 265,
             "slot": 1,
@@ -5358,7 +5658,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-09",
             "latest": false
         }),
-        new PetMartOfferBase(446, <PetMartOfferModel>{
+        new PetMartOfferBase(471, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 265,
             "slot": 2,
@@ -5370,7 +5670,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-09",
             "latest": false
         }),
-        new PetMartOfferBase(447, <PetMartOfferModel>{
+        new PetMartOfferBase(472, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 265,
             "slot": 3,
@@ -5382,7 +5682,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-09",
             "latest": false
         }),
-        new PetMartOfferBase(448, <PetMartOfferModel>{
+        new PetMartOfferBase(473, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 265,
             "slot": 4,
@@ -5394,7 +5694,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-09",
             "latest": false
         }),
-        new PetMartOfferBase(449, <PetMartOfferModel>{
+        new PetMartOfferBase(474, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 265,
             "slot": 5,
@@ -5406,7 +5706,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-09",
             "latest": false
         }),
-        new PetMartOfferBase(450, <PetMartOfferModel>{
+        new PetMartOfferBase(475, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 266,
             "slot": 1,
@@ -5418,7 +5718,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-10",
             "latest": false
         }),
-        new PetMartOfferBase(451, <PetMartOfferModel>{
+        new PetMartOfferBase(476, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 266,
             "slot": 2,
@@ -5430,7 +5730,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-10",
             "latest": false
         }),
-        new PetMartOfferBase(452, <PetMartOfferModel>{
+        new PetMartOfferBase(477, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 266,
             "slot": 3,
@@ -5442,7 +5742,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-10",
             "latest": false
         }),
-        new PetMartOfferBase(453, <PetMartOfferModel>{
+        new PetMartOfferBase(478, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 266,
             "slot": 4,
@@ -5454,7 +5754,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-10",
             "latest": false
         }),
-        new PetMartOfferBase(454, <PetMartOfferModel>{
+        new PetMartOfferBase(479, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 266,
             "slot": 5,
@@ -5466,7 +5766,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-10",
             "latest": false
         }),
-        new PetMartOfferBase(455, <PetMartOfferModel>{
+        new PetMartOfferBase(480, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 267,
             "slot": 1,
@@ -5478,7 +5778,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-11",
             "latest": false
         }),
-        new PetMartOfferBase(456, <PetMartOfferModel>{
+        new PetMartOfferBase(481, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 267,
             "slot": 2,
@@ -5490,7 +5790,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-11",
             "latest": false
         }),
-        new PetMartOfferBase(457, <PetMartOfferModel>{
+        new PetMartOfferBase(482, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 267,
             "slot": 3,
@@ -5502,7 +5802,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-11",
             "latest": false
         }),
-        new PetMartOfferBase(458, <PetMartOfferModel>{
+        new PetMartOfferBase(483, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 267,
             "slot": 4,
@@ -5514,7 +5814,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-11",
             "latest": false
         }),
-        new PetMartOfferBase(459, <PetMartOfferModel>{
+        new PetMartOfferBase(484, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 267,
             "slot": 5,
@@ -5526,7 +5826,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-11",
             "latest": false
         }),
-        new PetMartOfferBase(460, <PetMartOfferModel>{
+        new PetMartOfferBase(485, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 268,
             "slot": 1,
@@ -5538,7 +5838,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-12",
             "latest": false
         }),
-        new PetMartOfferBase(461, <PetMartOfferModel>{
+        new PetMartOfferBase(486, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 268,
             "slot": 2,
@@ -5550,7 +5850,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-12",
             "latest": false
         }),
-        new PetMartOfferBase(462, <PetMartOfferModel>{
+        new PetMartOfferBase(487, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 268,
             "slot": 3,
@@ -5562,7 +5862,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-12",
             "latest": false
         }),
-        new PetMartOfferBase(463, <PetMartOfferModel>{
+        new PetMartOfferBase(488, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 268,
             "slot": 4,
@@ -5574,7 +5874,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-12",
             "latest": false
         }),
-        new PetMartOfferBase(464, <PetMartOfferModel>{
+        new PetMartOfferBase(489, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 268,
             "slot": 5,
@@ -5586,7 +5886,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-12",
             "latest": false
         }),
-        new PetMartOfferBase(465, <PetMartOfferModel>{
+        new PetMartOfferBase(490, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 269,
             "slot": 1,
@@ -5598,7 +5898,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-13",
             "latest": false
         }),
-        new PetMartOfferBase(466, <PetMartOfferModel>{
+        new PetMartOfferBase(491, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 269,
             "slot": 2,
@@ -5610,7 +5910,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-13",
             "latest": false
         }),
-        new PetMartOfferBase(467, <PetMartOfferModel>{
+        new PetMartOfferBase(492, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 269,
             "slot": 3,
@@ -5622,7 +5922,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-13",
             "latest": false
         }),
-        new PetMartOfferBase(468, <PetMartOfferModel>{
+        new PetMartOfferBase(493, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 269,
             "slot": 4,
@@ -5634,7 +5934,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-13",
             "latest": false
         }),
-        new PetMartOfferBase(469, <PetMartOfferModel>{
+        new PetMartOfferBase(494, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 269,
             "slot": 5,
@@ -5646,7 +5946,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-13",
             "latest": false
         }),
-        new PetMartOfferBase(470, <PetMartOfferModel>{
+        new PetMartOfferBase(495, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 270,
             "slot": 1,
@@ -5658,7 +5958,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-14",
             "latest": false
         }),
-        new PetMartOfferBase(471, <PetMartOfferModel>{
+        new PetMartOfferBase(496, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 270,
             "slot": 2,
@@ -5670,7 +5970,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-14",
             "latest": false
         }),
-        new PetMartOfferBase(472, <PetMartOfferModel>{
+        new PetMartOfferBase(497, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 270,
             "slot": 3,
@@ -5682,7 +5982,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-14",
             "latest": false
         }),
-        new PetMartOfferBase(473, <PetMartOfferModel>{
+        new PetMartOfferBase(498, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 270,
             "slot": 4,
@@ -5694,7 +5994,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-14",
             "latest": false
         }),
-        new PetMartOfferBase(474, <PetMartOfferModel>{
+        new PetMartOfferBase(499, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 270,
             "slot": 5,
@@ -5706,7 +6006,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-14",
             "latest": false
         }),
-        new PetMartOfferBase(475, <PetMartOfferModel>{
+        new PetMartOfferBase(500, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 271,
             "slot": 1,
@@ -5718,7 +6018,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-15",
             "latest": false
         }),
-        new PetMartOfferBase(476, <PetMartOfferModel>{
+        new PetMartOfferBase(501, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 271,
             "slot": 2,
@@ -5730,7 +6030,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-15",
             "latest": false
         }),
-        new PetMartOfferBase(477, <PetMartOfferModel>{
+        new PetMartOfferBase(502, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 271,
             "slot": 3,
@@ -5742,7 +6042,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-15",
             "latest": false
         }),
-        new PetMartOfferBase(478, <PetMartOfferModel>{
+        new PetMartOfferBase(503, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 271,
             "slot": 4,
@@ -5754,7 +6054,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-15",
             "latest": false
         }),
-        new PetMartOfferBase(479, <PetMartOfferModel>{
+        new PetMartOfferBase(504, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 271,
             "slot": 5,
@@ -5766,7 +6066,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-15",
             "latest": false
         }),
-        new PetMartOfferBase(480, <PetMartOfferModel>{
+        new PetMartOfferBase(505, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 272,
             "slot": 1,
@@ -5778,7 +6078,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-16",
             "latest": false
         }),
-        new PetMartOfferBase(481, <PetMartOfferModel>{
+        new PetMartOfferBase(506, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 272,
             "slot": 2,
@@ -5790,7 +6090,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-16",
             "latest": false
         }),
-        new PetMartOfferBase(482, <PetMartOfferModel>{
+        new PetMartOfferBase(507, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 272,
             "slot": 3,
@@ -5802,7 +6102,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-16",
             "latest": false
         }),
-        new PetMartOfferBase(483, <PetMartOfferModel>{
+        new PetMartOfferBase(508, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 272,
             "slot": 4,
@@ -5814,7 +6114,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-16",
             "latest": false
         }),
-        new PetMartOfferBase(484, <PetMartOfferModel>{
+        new PetMartOfferBase(509, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 272,
             "slot": 5,
@@ -5826,7 +6126,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-16",
             "latest": false
         }),
-        new PetMartOfferBase(485, <PetMartOfferModel>{
+        new PetMartOfferBase(510, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 273,
             "slot": 1,
@@ -5838,7 +6138,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-17",
             "latest": false
         }),
-        new PetMartOfferBase(486, <PetMartOfferModel>{
+        new PetMartOfferBase(511, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 273,
             "slot": 2,
@@ -5850,7 +6150,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-17",
             "latest": false
         }),
-        new PetMartOfferBase(487, <PetMartOfferModel>{
+        new PetMartOfferBase(512, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 273,
             "slot": 3,
@@ -5862,7 +6162,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-17",
             "latest": false
         }),
-        new PetMartOfferBase(488, <PetMartOfferModel>{
+        new PetMartOfferBase(513, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 273,
             "slot": 4,
@@ -5874,7 +6174,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-17",
             "latest": false
         }),
-        new PetMartOfferBase(489, <PetMartOfferModel>{
+        new PetMartOfferBase(514, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 273,
             "slot": 5,
@@ -5886,7 +6186,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-17",
             "latest": false
         }),
-        new PetMartOfferBase(490, <PetMartOfferModel>{
+        new PetMartOfferBase(515, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 274,
             "slot": 1,
@@ -5898,7 +6198,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-18",
             "latest": false
         }),
-        new PetMartOfferBase(491, <PetMartOfferModel>{
+        new PetMartOfferBase(516, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 274,
             "slot": 2,
@@ -5910,7 +6210,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-18",
             "latest": false
         }),
-        new PetMartOfferBase(492, <PetMartOfferModel>{
+        new PetMartOfferBase(517, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 274,
             "slot": 3,
@@ -5922,7 +6222,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-18",
             "latest": false
         }),
-        new PetMartOfferBase(493, <PetMartOfferModel>{
+        new PetMartOfferBase(518, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 274,
             "slot": 4,
@@ -5934,7 +6234,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-18",
             "latest": false
         }),
-        new PetMartOfferBase(494, <PetMartOfferModel>{
+        new PetMartOfferBase(519, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 274,
             "slot": 5,
@@ -5946,7 +6246,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-18",
             "latest": false
         }),
-        new PetMartOfferBase(495, <PetMartOfferModel>{
+        new PetMartOfferBase(520, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 275,
             "slot": 1,
@@ -5958,7 +6258,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-19",
             "latest": false
         }),
-        new PetMartOfferBase(496, <PetMartOfferModel>{
+        new PetMartOfferBase(521, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 275,
             "slot": 2,
@@ -5970,7 +6270,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-19",
             "latest": false
         }),
-        new PetMartOfferBase(497, <PetMartOfferModel>{
+        new PetMartOfferBase(522, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 275,
             "slot": 3,
@@ -5982,7 +6282,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-19",
             "latest": false
         }),
-        new PetMartOfferBase(498, <PetMartOfferModel>{
+        new PetMartOfferBase(523, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 275,
             "slot": 4,
@@ -5994,7 +6294,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-19",
             "latest": false
         }),
-        new PetMartOfferBase(499, <PetMartOfferModel>{
+        new PetMartOfferBase(524, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 275,
             "slot": 5,
@@ -6006,7 +6306,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-19",
             "latest": false
         }),
-        new PetMartOfferBase(500, <PetMartOfferModel>{
+        new PetMartOfferBase(525, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 276,
             "slot": 1,
@@ -6018,7 +6318,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-20",
             "latest": false
         }),
-        new PetMartOfferBase(501, <PetMartOfferModel>{
+        new PetMartOfferBase(526, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 276,
             "slot": 2,
@@ -6030,7 +6330,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-20",
             "latest": false
         }),
-        new PetMartOfferBase(502, <PetMartOfferModel>{
+        new PetMartOfferBase(527, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 276,
             "slot": 3,
@@ -6042,7 +6342,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-20",
             "latest": false
         }),
-        new PetMartOfferBase(503, <PetMartOfferModel>{
+        new PetMartOfferBase(528, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 276,
             "slot": 4,
@@ -6054,7 +6354,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-20",
             "latest": false
         }),
-        new PetMartOfferBase(504, <PetMartOfferModel>{
+        new PetMartOfferBase(529, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 276,
             "slot": 5,
@@ -6066,7 +6366,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-20",
             "latest": false
         }),
-        new PetMartOfferBase(505, <PetMartOfferModel>{
+        new PetMartOfferBase(530, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 277,
             "slot": 1,
@@ -6078,7 +6378,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-21",
             "latest": false
         }),
-        new PetMartOfferBase(506, <PetMartOfferModel>{
+        new PetMartOfferBase(531, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 277,
             "slot": 2,
@@ -6090,7 +6390,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-21",
             "latest": false
         }),
-        new PetMartOfferBase(507, <PetMartOfferModel>{
+        new PetMartOfferBase(532, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 277,
             "slot": 3,
@@ -6102,7 +6402,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-21",
             "latest": false
         }),
-        new PetMartOfferBase(508, <PetMartOfferModel>{
+        new PetMartOfferBase(533, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 277,
             "slot": 4,
@@ -6114,7 +6414,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-21",
             "latest": false
         }),
-        new PetMartOfferBase(509, <PetMartOfferModel>{
+        new PetMartOfferBase(534, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 277,
             "slot": 5,
@@ -6126,7 +6426,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-21",
             "latest": false
         }),
-        new PetMartOfferBase(510, <PetMartOfferModel>{
+        new PetMartOfferBase(535, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 278,
             "slot": 1,
@@ -6138,7 +6438,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-22",
             "latest": false
         }),
-        new PetMartOfferBase(511, <PetMartOfferModel>{
+        new PetMartOfferBase(536, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 278,
             "slot": 2,
@@ -6150,7 +6450,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-22",
             "latest": false
         }),
-        new PetMartOfferBase(512, <PetMartOfferModel>{
+        new PetMartOfferBase(537, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 278,
             "slot": 3,
@@ -6162,7 +6462,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-22",
             "latest": false
         }),
-        new PetMartOfferBase(513, <PetMartOfferModel>{
+        new PetMartOfferBase(538, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 278,
             "slot": 4,
@@ -6174,7 +6474,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-22",
             "latest": false
         }),
-        new PetMartOfferBase(514, <PetMartOfferModel>{
+        new PetMartOfferBase(539, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 278,
             "slot": 5,
@@ -6186,7 +6486,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-22",
             "latest": false
         }),
-        new PetMartOfferBase(515, <PetMartOfferModel>{
+        new PetMartOfferBase(540, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 279,
             "slot": 1,
@@ -6198,7 +6498,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-23",
             "latest": false
         }),
-        new PetMartOfferBase(516, <PetMartOfferModel>{
+        new PetMartOfferBase(541, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 279,
             "slot": 2,
@@ -6210,7 +6510,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-23",
             "latest": false
         }),
-        new PetMartOfferBase(517, <PetMartOfferModel>{
+        new PetMartOfferBase(542, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 279,
             "slot": 3,
@@ -6222,7 +6522,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-23",
             "latest": false
         }),
-        new PetMartOfferBase(518, <PetMartOfferModel>{
+        new PetMartOfferBase(543, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 279,
             "slot": 4,
@@ -6234,7 +6534,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-23",
             "latest": false
         }),
-        new PetMartOfferBase(519, <PetMartOfferModel>{
+        new PetMartOfferBase(544, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 279,
             "slot": 5,
@@ -6246,7 +6546,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-23",
             "latest": false
         }),
-        new PetMartOfferBase(520, <PetMartOfferModel>{
+        new PetMartOfferBase(545, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 280,
             "slot": 1,
@@ -6258,7 +6558,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-24",
             "latest": false
         }),
-        new PetMartOfferBase(521, <PetMartOfferModel>{
+        new PetMartOfferBase(546, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 280,
             "slot": 2,
@@ -6270,7 +6570,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-24",
             "latest": false
         }),
-        new PetMartOfferBase(522, <PetMartOfferModel>{
+        new PetMartOfferBase(547, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 280,
             "slot": 3,
@@ -6282,7 +6582,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-24",
             "latest": false
         }),
-        new PetMartOfferBase(523, <PetMartOfferModel>{
+        new PetMartOfferBase(548, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 280,
             "slot": 4,
@@ -6294,7 +6594,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-24",
             "latest": false
         }),
-        new PetMartOfferBase(524, <PetMartOfferModel>{
+        new PetMartOfferBase(549, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 280,
             "slot": 5,
@@ -6306,7 +6606,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-24",
             "latest": false
         }),
-        new PetMartOfferBase(525, <PetMartOfferModel>{
+        new PetMartOfferBase(550, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 281,
             "slot": 1,
@@ -6318,7 +6618,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-25",
             "latest": false
         }),
-        new PetMartOfferBase(526, <PetMartOfferModel>{
+        new PetMartOfferBase(551, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 281,
             "slot": 2,
@@ -6330,7 +6630,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-25",
             "latest": false
         }),
-        new PetMartOfferBase(527, <PetMartOfferModel>{
+        new PetMartOfferBase(552, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 281,
             "slot": 3,
@@ -6342,7 +6642,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-25",
             "latest": false
         }),
-        new PetMartOfferBase(528, <PetMartOfferModel>{
+        new PetMartOfferBase(553, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 281,
             "slot": 4,
@@ -6354,7 +6654,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-25",
             "latest": false
         }),
-        new PetMartOfferBase(529, <PetMartOfferModel>{
+        new PetMartOfferBase(554, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 281,
             "slot": 5,
@@ -6366,7 +6666,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-25",
             "latest": false
         }),
-        new PetMartOfferBase(530, <PetMartOfferModel>{
+        new PetMartOfferBase(555, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 282,
             "slot": 1,
@@ -6378,7 +6678,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-26",
             "latest": false
         }),
-        new PetMartOfferBase(531, <PetMartOfferModel>{
+        new PetMartOfferBase(556, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 282,
             "slot": 2,
@@ -6390,7 +6690,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-26",
             "latest": false
         }),
-        new PetMartOfferBase(532, <PetMartOfferModel>{
+        new PetMartOfferBase(557, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 282,
             "slot": 3,
@@ -6402,7 +6702,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-26",
             "latest": false
         }),
-        new PetMartOfferBase(533, <PetMartOfferModel>{
+        new PetMartOfferBase(558, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 282,
             "slot": 4,
@@ -6414,7 +6714,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-26",
             "latest": false
         }),
-        new PetMartOfferBase(534, <PetMartOfferModel>{
+        new PetMartOfferBase(559, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 282,
             "slot": 5,
@@ -6426,7 +6726,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-26",
             "latest": false
         }),
-        new PetMartOfferBase(535, <PetMartOfferModel>{
+        new PetMartOfferBase(560, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 283,
             "slot": 1,
@@ -6438,7 +6738,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-27",
             "latest": false
         }),
-        new PetMartOfferBase(536, <PetMartOfferModel>{
+        new PetMartOfferBase(561, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 283,
             "slot": 2,
@@ -6450,7 +6750,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-27",
             "latest": false
         }),
-        new PetMartOfferBase(537, <PetMartOfferModel>{
+        new PetMartOfferBase(562, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 283,
             "slot": 3,
@@ -6462,7 +6762,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-27",
             "latest": false
         }),
-        new PetMartOfferBase(538, <PetMartOfferModel>{
+        new PetMartOfferBase(563, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 283,
             "slot": 4,
@@ -6474,7 +6774,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-27",
             "latest": false
         }),
-        new PetMartOfferBase(539, <PetMartOfferModel>{
+        new PetMartOfferBase(564, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 283,
             "slot": 5,
@@ -6486,7 +6786,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-27",
             "latest": false
         }),
-        new PetMartOfferBase(540, <PetMartOfferModel>{
+        new PetMartOfferBase(565, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 284,
             "slot": 1,
@@ -6498,7 +6798,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-28",
             "latest": false
         }),
-        new PetMartOfferBase(541, <PetMartOfferModel>{
+        new PetMartOfferBase(566, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 284,
             "slot": 2,
@@ -6510,7 +6810,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-28",
             "latest": false
         }),
-        new PetMartOfferBase(542, <PetMartOfferModel>{
+        new PetMartOfferBase(567, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 284,
             "slot": 3,
@@ -6522,7 +6822,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-28",
             "latest": false
         }),
-        new PetMartOfferBase(543, <PetMartOfferModel>{
+        new PetMartOfferBase(568, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 284,
             "slot": 4,
@@ -6534,7 +6834,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-28",
             "latest": false
         }),
-        new PetMartOfferBase(544, <PetMartOfferModel>{
+        new PetMartOfferBase(569, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 284,
             "slot": 5,
@@ -6546,7 +6846,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-28",
             "latest": false
         }),
-        new PetMartOfferBase(545, <PetMartOfferModel>{
+        new PetMartOfferBase(570, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 285,
             "slot": 1,
@@ -6558,7 +6858,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-29",
             "latest": false
         }),
-        new PetMartOfferBase(546, <PetMartOfferModel>{
+        new PetMartOfferBase(571, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 285,
             "slot": 2,
@@ -6570,7 +6870,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-29",
             "latest": false
         }),
-        new PetMartOfferBase(547, <PetMartOfferModel>{
+        new PetMartOfferBase(572, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 285,
             "slot": 3,
@@ -6582,7 +6882,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-29",
             "latest": false
         }),
-        new PetMartOfferBase(548, <PetMartOfferModel>{
+        new PetMartOfferBase(573, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 285,
             "slot": 4,
@@ -6594,7 +6894,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-29",
             "latest": false
         }),
-        new PetMartOfferBase(549, <PetMartOfferModel>{
+        new PetMartOfferBase(574, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 285,
             "slot": 5,
@@ -6606,7 +6906,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-29",
             "latest": false
         }),
-        new PetMartOfferBase(550, <PetMartOfferModel>{
+        new PetMartOfferBase(575, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 286,
             "slot": 1,
@@ -6618,7 +6918,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-30",
             "latest": false
         }),
-        new PetMartOfferBase(551, <PetMartOfferModel>{
+        new PetMartOfferBase(576, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 286,
             "slot": 2,
@@ -6630,7 +6930,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-30",
             "latest": false
         }),
-        new PetMartOfferBase(552, <PetMartOfferModel>{
+        new PetMartOfferBase(577, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 286,
             "slot": 3,
@@ -6642,7 +6942,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-30",
             "latest": false
         }),
-        new PetMartOfferBase(553, <PetMartOfferModel>{
+        new PetMartOfferBase(578, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 286,
             "slot": 4,
@@ -6654,7 +6954,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-30",
             "latest": false
         }),
-        new PetMartOfferBase(554, <PetMartOfferModel>{
+        new PetMartOfferBase(579, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 286,
             "slot": 5,
@@ -6666,7 +6966,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-11-30",
             "latest": false
         }),
-        new PetMartOfferBase(555, <PetMartOfferModel>{
+        new PetMartOfferBase(580, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 287,
             "slot": 1,
@@ -6678,7 +6978,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-01",
             "latest": false
         }),
-        new PetMartOfferBase(556, <PetMartOfferModel>{
+        new PetMartOfferBase(581, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 287,
             "slot": 2,
@@ -6690,7 +6990,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-01",
             "latest": false
         }),
-        new PetMartOfferBase(557, <PetMartOfferModel>{
+        new PetMartOfferBase(582, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 287,
             "slot": 3,
@@ -6702,7 +7002,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-01",
             "latest": false
         }),
-        new PetMartOfferBase(558, <PetMartOfferModel>{
+        new PetMartOfferBase(583, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 287,
             "slot": 4,
@@ -6714,7 +7014,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-01",
             "latest": false
         }),
-        new PetMartOfferBase(559, <PetMartOfferModel>{
+        new PetMartOfferBase(584, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 287,
             "slot": 5,
@@ -6726,7 +7026,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-01",
             "latest": false
         }),
-        new PetMartOfferBase(560, <PetMartOfferModel>{
+        new PetMartOfferBase(585, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 288,
             "slot": 1,
@@ -6738,7 +7038,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-02",
             "latest": false
         }),
-        new PetMartOfferBase(561, <PetMartOfferModel>{
+        new PetMartOfferBase(586, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 288,
             "slot": 2,
@@ -6750,7 +7050,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-02",
             "latest": false
         }),
-        new PetMartOfferBase(562, <PetMartOfferModel>{
+        new PetMartOfferBase(587, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 288,
             "slot": 3,
@@ -6762,7 +7062,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-02",
             "latest": false
         }),
-        new PetMartOfferBase(563, <PetMartOfferModel>{
+        new PetMartOfferBase(588, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 288,
             "slot": 4,
@@ -6774,7 +7074,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-02",
             "latest": false
         }),
-        new PetMartOfferBase(564, <PetMartOfferModel>{
+        new PetMartOfferBase(589, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 288,
             "slot": 5,
@@ -6786,7 +7086,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-02",
             "latest": false
         }),
-        new PetMartOfferBase(565, <PetMartOfferModel>{
+        new PetMartOfferBase(590, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 289,
             "slot": 1,
@@ -6798,7 +7098,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-03",
             "latest": false
         }),
-        new PetMartOfferBase(566, <PetMartOfferModel>{
+        new PetMartOfferBase(591, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 289,
             "slot": 2,
@@ -6810,7 +7110,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-03",
             "latest": false
         }),
-        new PetMartOfferBase(567, <PetMartOfferModel>{
+        new PetMartOfferBase(592, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 289,
             "slot": 3,
@@ -6822,7 +7122,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-03",
             "latest": false
         }),
-        new PetMartOfferBase(568, <PetMartOfferModel>{
+        new PetMartOfferBase(593, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 289,
             "slot": 4,
@@ -6834,7 +7134,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-03",
             "latest": false
         }),
-        new PetMartOfferBase(569, <PetMartOfferModel>{
+        new PetMartOfferBase(594, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 289,
             "slot": 5,
@@ -6846,7 +7146,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-03",
             "latest": false
         }),
-        new PetMartOfferBase(570, <PetMartOfferModel>{
+        new PetMartOfferBase(595, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 290,
             "slot": 1,
@@ -6858,7 +7158,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-04",
             "latest": false
         }),
-        new PetMartOfferBase(571, <PetMartOfferModel>{
+        new PetMartOfferBase(596, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 290,
             "slot": 2,
@@ -6870,7 +7170,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-04",
             "latest": false
         }),
-        new PetMartOfferBase(572, <PetMartOfferModel>{
+        new PetMartOfferBase(597, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 290,
             "slot": 3,
@@ -6882,7 +7182,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-04",
             "latest": false
         }),
-        new PetMartOfferBase(573, <PetMartOfferModel>{
+        new PetMartOfferBase(598, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 290,
             "slot": 4,
@@ -6894,7 +7194,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-04",
             "latest": false
         }),
-        new PetMartOfferBase(574, <PetMartOfferModel>{
+        new PetMartOfferBase(599, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 290,
             "slot": 5,
@@ -6906,7 +7206,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-04",
             "latest": false
         }),
-        new PetMartOfferBase(575, <PetMartOfferModel>{
+        new PetMartOfferBase(600, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 291,
             "slot": 1,
@@ -6918,7 +7218,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-05",
             "latest": false
         }),
-        new PetMartOfferBase(576, <PetMartOfferModel>{
+        new PetMartOfferBase(601, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 291,
             "slot": 2,
@@ -6930,7 +7230,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-05",
             "latest": false
         }),
-        new PetMartOfferBase(577, <PetMartOfferModel>{
+        new PetMartOfferBase(602, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 291,
             "slot": 3,
@@ -6942,7 +7242,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-05",
             "latest": false
         }),
-        new PetMartOfferBase(578, <PetMartOfferModel>{
+        new PetMartOfferBase(603, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 291,
             "slot": 4,
@@ -6954,7 +7254,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-05",
             "latest": false
         }),
-        new PetMartOfferBase(579, <PetMartOfferModel>{
+        new PetMartOfferBase(604, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 291,
             "slot": 5,
@@ -6966,7 +7266,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-05",
             "latest": false
         }),
-        new PetMartOfferBase(580, <PetMartOfferModel>{
+        new PetMartOfferBase(605, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 292,
             "slot": 1,
@@ -6978,7 +7278,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-06",
             "latest": false
         }),
-        new PetMartOfferBase(581, <PetMartOfferModel>{
+        new PetMartOfferBase(606, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 292,
             "slot": 2,
@@ -6990,7 +7290,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-06",
             "latest": false
         }),
-        new PetMartOfferBase(582, <PetMartOfferModel>{
+        new PetMartOfferBase(607, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 292,
             "slot": 3,
@@ -7002,7 +7302,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-06",
             "latest": false
         }),
-        new PetMartOfferBase(583, <PetMartOfferModel>{
+        new PetMartOfferBase(608, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 292,
             "slot": 4,
@@ -7014,7 +7314,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-06",
             "latest": false
         }),
-        new PetMartOfferBase(584, <PetMartOfferModel>{
+        new PetMartOfferBase(609, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 292,
             "slot": 5,
@@ -7026,7 +7326,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-06",
             "latest": false
         }),
-        new PetMartOfferBase(585, <PetMartOfferModel>{
+        new PetMartOfferBase(610, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 293,
             "slot": 1,
@@ -7038,7 +7338,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-07",
             "latest": false
         }),
-        new PetMartOfferBase(586, <PetMartOfferModel>{
+        new PetMartOfferBase(611, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 293,
             "slot": 2,
@@ -7050,7 +7350,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-07",
             "latest": false
         }),
-        new PetMartOfferBase(587, <PetMartOfferModel>{
+        new PetMartOfferBase(612, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 293,
             "slot": 3,
@@ -7062,7 +7362,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-07",
             "latest": false
         }),
-        new PetMartOfferBase(588, <PetMartOfferModel>{
+        new PetMartOfferBase(613, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 293,
             "slot": 4,
@@ -7074,7 +7374,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-07",
             "latest": false
         }),
-        new PetMartOfferBase(589, <PetMartOfferModel>{
+        new PetMartOfferBase(614, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 293,
             "slot": 5,
@@ -7086,7 +7386,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-07",
             "latest": false
         }),
-        new PetMartOfferBase(590, <PetMartOfferModel>{
+        new PetMartOfferBase(615, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 294,
             "slot": 1,
@@ -7098,7 +7398,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(591, <PetMartOfferModel>{
+        new PetMartOfferBase(616, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 294,
             "slot": 2,
@@ -7110,7 +7410,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(592, <PetMartOfferModel>{
+        new PetMartOfferBase(617, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 294,
             "slot": 3,
@@ -7122,7 +7422,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(593, <PetMartOfferModel>{
+        new PetMartOfferBase(618, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 294,
             "slot": 4,
@@ -7134,7 +7434,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(594, <PetMartOfferModel>{
+        new PetMartOfferBase(619, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 294,
             "slot": 5,
@@ -7146,7 +7446,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(595, <PetMartOfferModel>{
+        new PetMartOfferBase(620, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 295,
             "slot": 1,
@@ -7158,7 +7458,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(596, <PetMartOfferModel>{
+        new PetMartOfferBase(621, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 295,
             "slot": 2,
@@ -7170,7 +7470,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(597, <PetMartOfferModel>{
+        new PetMartOfferBase(622, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 295,
             "slot": 3,
@@ -7182,7 +7482,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(598, <PetMartOfferModel>{
+        new PetMartOfferBase(623, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 295,
             "slot": 4,
@@ -7194,7 +7494,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(599, <PetMartOfferModel>{
+        new PetMartOfferBase(624, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 295,
             "slot": 5,
@@ -7206,7 +7506,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-09",
             "latest": false
         }),
-        new PetMartOfferBase(600, <PetMartOfferModel>{
+        new PetMartOfferBase(625, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 296,
             "slot": 1,
@@ -7218,7 +7518,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-10",
             "latest": false
         }),
-        new PetMartOfferBase(601, <PetMartOfferModel>{
+        new PetMartOfferBase(626, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 296,
             "slot": 2,
@@ -7230,7 +7530,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-10",
             "latest": false
         }),
-        new PetMartOfferBase(602, <PetMartOfferModel>{
+        new PetMartOfferBase(627, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 296,
             "slot": 3,
@@ -7242,7 +7542,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-10",
             "latest": false
         }),
-        new PetMartOfferBase(603, <PetMartOfferModel>{
+        new PetMartOfferBase(628, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 296,
             "slot": 4,
@@ -7254,7 +7554,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-10",
             "latest": false
         }),
-        new PetMartOfferBase(604, <PetMartOfferModel>{
+        new PetMartOfferBase(629, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 296,
             "slot": 5,
@@ -7266,7 +7566,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-10",
             "latest": false
         }),
-        new PetMartOfferBase(605, <PetMartOfferModel>{
+        new PetMartOfferBase(630, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 297,
             "slot": 1,
@@ -7278,7 +7578,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(606, <PetMartOfferModel>{
+        new PetMartOfferBase(631, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 297,
             "slot": 2,
@@ -7290,7 +7590,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(607, <PetMartOfferModel>{
+        new PetMartOfferBase(632, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 297,
             "slot": 3,
@@ -7302,7 +7602,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(608, <PetMartOfferModel>{
+        new PetMartOfferBase(633, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 297,
             "slot": 4,
@@ -7314,7 +7614,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(609, <PetMartOfferModel>{
+        new PetMartOfferBase(634, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 297,
             "slot": 5,
@@ -7326,7 +7626,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(610, <PetMartOfferModel>{
+        new PetMartOfferBase(635, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 298,
             "slot": 1,
@@ -7338,7 +7638,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(611, <PetMartOfferModel>{
+        new PetMartOfferBase(636, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 298,
             "slot": 2,
@@ -7350,7 +7650,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(612, <PetMartOfferModel>{
+        new PetMartOfferBase(637, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 298,
             "slot": 3,
@@ -7362,7 +7662,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(613, <PetMartOfferModel>{
+        new PetMartOfferBase(638, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 298,
             "slot": 4,
@@ -7374,7 +7674,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(614, <PetMartOfferModel>{
+        new PetMartOfferBase(639, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 298,
             "slot": 5,
@@ -7386,7 +7686,7 @@ export const initPetMartOfferRepo = () => {
             "date": "2026-12-12",
             "latest": false
         }),
-        new PetMartOfferBase(615, <PetMartOfferModel>{
+        new PetMartOfferBase(640, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 299,
             "slot": 1,
@@ -7396,9 +7696,9 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
-        new PetMartOfferBase(616, <PetMartOfferModel>{
+        new PetMartOfferBase(641, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 299,
             "slot": 2,
@@ -7408,9 +7708,9 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
-        new PetMartOfferBase(617, <PetMartOfferModel>{
+        new PetMartOfferBase(642, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 299,
             "slot": 3,
@@ -7420,9 +7720,9 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
-        new PetMartOfferBase(618, <PetMartOfferModel>{
+        new PetMartOfferBase(643, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 299,
             "slot": 4,
@@ -7432,9 +7732,9 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
-            "latest": true
+            "latest": false
         }),
-        new PetMartOfferBase(619, <PetMartOfferModel>{
+        new PetMartOfferBase(644, <PetMartOfferModel>{
             "mart": "Pet Mart+",
             "day": 299,
             "slot": 5,
@@ -7444,6 +7744,306 @@ export const initPetMartOfferRepo = () => {
             "was": undefined,
             "discount": undefined,
             "date": "2026-12-13",
+            "latest": false
+        }),
+        new PetMartOfferBase(645, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 300,
+            "slot": 1,
+            "name": "Bubba the Seal",
+            "price": 4500,
+            "base": 4500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(646, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 300,
+            "slot": 2,
+            "name": "Purp Mushroom",
+            "price": 600,
+            "base": 600,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(647, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 300,
+            "slot": 3,
+            "name": "Molti",
+            "price": 1190,
+            "base": 1400,
+            "was": 1400,
+            "discount": 15,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(648, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 300,
+            "slot": 4,
+            "name": "Cool Bird",
+            "price": 2500,
+            "base": 2500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(649, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 300,
+            "slot": 5,
+            "name": "Dedotated Ram",
+            "price": 2100,
+            "base": 2100,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-15",
+            "latest": false
+        }),
+        new PetMartOfferBase(650, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 301,
+            "slot": 1,
+            "name": "Rift Hivemind",
+            "price": 3500,
+            "base": 3500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(651, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 301,
+            "slot": 2,
+            "name": "Poisonic Frog",
+            "price": 1050,
+            "base": 1500,
+            "was": 1500,
+            "discount": 30,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(652, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 301,
+            "slot": 3,
+            "name": "Frog",
+            "price": 600,
+            "base": 600,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(653, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 301,
+            "slot": 4,
+            "name": "Sheepie",
+            "price": 1500,
+            "base": 1500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(654, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 301,
+            "slot": 5,
+            "name": "Gelatinous Cuboid",
+            "price": 2125,
+            "base": 2500,
+            "was": 2500,
+            "discount": 15,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(655, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 302,
+            "slot": 1,
+            "name": "Crystal Glunko",
+            "price": 3600,
+            "base": 4000,
+            "was": 4000,
+            "discount": 10,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(656, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 302,
+            "slot": 2,
+            "name": "Santa Snake",
+            "price": 450,
+            "base": 450,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(657, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 302,
+            "slot": 3,
+            "name": "Dedotated Ram",
+            "price": 2100,
+            "base": 2100,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(658, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 302,
+            "slot": 4,
+            "name": "Bloque",
+            "price": 700,
+            "base": 700,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(659, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 302,
+            "slot": 5,
+            "name": "Purp Mushroom",
+            "price": 540,
+            "base": 600,
+            "was": 600,
+            "discount": 10,
+            "date": "2026-12-16",
+            "latest": false
+        }),
+        new PetMartOfferBase(660, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 303,
+            "slot": 1,
+            "name": "Boomy Mine",
+            "price": 2960,
+            "base": 3700,
+            "was": 3700,
+            "discount": 20,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(661, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 303,
+            "slot": 2,
+            "name": "Abacus Frog",
+            "price": 800,
+            "base": 1000,
+            "was": 1000,
+            "discount": 20,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(662, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 303,
+            "slot": 3,
+            "name": "Gelatinous Cuboid",
+            "price": 2500,
+            "base": 2500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(663, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 303,
+            "slot": 4,
+            "name": "Cool Bird",
+            "price": 2000,
+            "base": 2500,
+            "was": 2500,
+            "discount": 20,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(664, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 303,
+            "slot": 5,
+            "name": "Clammie",
+            "price": 1200,
+            "base": 1200,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-17",
+            "latest": false
+        }),
+        new PetMartOfferBase(665, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 304,
+            "slot": 1,
+            "name": "Ancient Golem",
+            "price": 4700,
+            "base": 4700,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(666, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 304,
+            "slot": 2,
+            "name": "Sandy Pot",
+            "price": 800,
+            "base": 800,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(667, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 304,
+            "slot": 3,
+            "name": "Bloque",
+            "price": 630,
+            "base": 700,
+            "was": 700,
+            "discount": 10,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(668, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 304,
+            "slot": 4,
+            "name": "Whale",
+            "price": 2520,
+            "base": 2800,
+            "was": 2800,
+            "discount": 10,
+            "date": "2026-12-18",
+            "latest": true
+        }),
+        new PetMartOfferBase(669, <PetMartOfferModel>{
+            "mart": "Pet Mart+",
+            "day": 304,
+            "slot": 5,
+            "name": "Valenslime",
+            "price": 500,
+            "base": 500,
+            "was": undefined,
+            "discount": undefined,
+            "date": "2026-12-18",
             "latest": true
         })    
 ]

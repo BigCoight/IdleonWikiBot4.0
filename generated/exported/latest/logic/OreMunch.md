@@ -73,6 +73,7 @@ round(2 * t + 1 + floor(i / 3))
 ```python
 (1 + Companions(179 = Ore Muncher) / 100)
     * (1 + ArcadeBonus(76 = }x Ore Muncher EXP) / 100)
+    * (1 + ResearchStuff("Grid_Bonus", 210, 0) / 100)
     * (
         1
         + (
@@ -84,7 +85,7 @@ round(2 * t + 1 + floor(i / 3))
     )
 ```
 
-**Uses:** `ArcadeBonus`, `Companions`, `OreMunch`  
+**Uses:** `ArcadeBonus`, `Companions`, `OreMunch`, `ResearchStuff`  
 
 ### ExpReq
 
@@ -120,10 +121,11 @@ max(
     )
     * (1 / (1 + OreMunch("UpgBonus", 3, 1) / 100))
     * (1 / (1 + OreMunch("UpgBonus", 5, 1) / 100))
+    * (1 / (1 + 2 * Summoning("EventShopOwned", 70, 0)))
 )
 ```
 
-**Uses:** `OreMunch`  
+**Uses:** `OreMunch`, `Summoning`  
 **Reads:** `Research`  
 
 ### UpgBonus

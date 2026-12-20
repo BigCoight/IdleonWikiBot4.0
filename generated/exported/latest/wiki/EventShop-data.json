@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -214,6 +214,13 @@
        "year": 2025,
        "name": "Equinox Enhancement",
        "price": 15
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Equinox Enhancement",
+       "price": 15
       }
      ],
      "past": [],
@@ -226,6 +233,11 @@
       {
        "edition": "Giftmas 2025",
        "page": "Events/Giftmas/2025",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -1176,6 +1188,13 @@
        "year": 2025,
        "name": "Coolral",
        "price": 30
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Coolral",
+       "price": 30
       }
      ],
      "past": [],
@@ -1183,6 +1202,11 @@
       {
        "edition": "Cropfall 2025",
        "page": "Events/Cropfall/2025",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -1618,6 +1642,13 @@
        "year": 2026,
        "name": "Glimbo Coupon",
        "price": 60
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Glimbo Coupon",
+       "price": 60
       }
      ],
      "past": [],
@@ -1625,6 +1656,11 @@
       {
        "edition": "Valenslimes Day 2026",
        "page": "Events/Valenslimes Day/2026",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -1710,12 +1746,19 @@
     {
      "name": "Golden Registrant",
      "index": 41,
-     "description": "Registering for Grand Tournament gives 1000 Gold Balls",
+     "description": "Registering for Tournament gives 1000 Gold Balls",
      "price": 15,
      "editions": [
       {
        "edition": "Goldrush 2026",
        "event": "Goldrush",
+       "year": 2026,
+       "name": "Golden Registrant",
+       "price": 15
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
        "year": 2026,
        "name": "Golden Registrant",
        "price": 15
@@ -1726,6 +1769,11 @@
       {
        "edition": "Goldrush 2026",
        "page": "Events/Goldrush/2026",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -1743,6 +1791,13 @@
        "year": 2026,
        "name": "Glass Dice",
        "price": 35
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Glass Dice",
+       "price": 35
       }
      ],
      "past": [],
@@ -1750,6 +1805,11 @@
       {
        "edition": "Goldrush 2026",
        "page": "Events/Goldrush/2026",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -1843,7 +1903,7 @@
      "name": "Research Registrant",
      "index": 46,
      "description": "Registering for Tournament gives 12hrs Research gains",
-     "price": 150,
+     "price": 180,
      "editions": [
       {
        "edition": "Anniversary 2026",
@@ -1851,13 +1911,30 @@
        "year": 2026,
        "name": "Research Registrant",
        "price": 150
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Research Registrant",
+       "price": 180
       }
      ],
-     "past": [],
+     "past": [
+      {
+       "price": 150,
+       "editions": "Anniversary 2026"
+      }
+     ],
      "sources": [
       {
        "edition": "Anniversary 2026",
        "page": "Events/Anniversary/2026",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -1875,6 +1952,13 @@
        "year": 2026,
        "name": "Monumental Reverence",
        "price": 100
+      },
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Monumental Reverence",
+       "price": 175
       }
      ],
      "past": [
@@ -1887,6 +1971,11 @@
       {
        "edition": "Anniversary 2026",
        "page": "Events/Anniversary/2026",
+       "as_name": null
+      },
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
        "as_name": null
       }
      ],
@@ -2357,6 +2446,126 @@
       }
      ],
      "upgrade_file": "Slot of Friendship.png"
+    },
+    {
+     "name": "Sharp Pickaxe",
+     "index": 68,
+     "description": "Boosts Mining Efficiency by 2x",
+     "price": 25,
+     "editions": [
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Sharp Pickaxe",
+       "price": 25
+      }
+     ],
+     "past": [],
+     "sources": [
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
+       "as_name": null
+      }
+     ],
+     "upgrade_file": "Sharp Pickaxe.png"
+    },
+    {
+     "name": "Golden Vine",
+     "index": 69,
+     "description": "+1 Golden Vine slot for the Cape Vine in W4",
+     "price": 60,
+     "editions": [
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Golden Vine",
+       "price": 60
+      }
+     ],
+     "past": [],
+     "sources": [
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
+       "as_name": null
+      }
+     ],
+     "upgrade_file": "Golden Vine.png"
+    },
+    {
+     "name": "Lil Sack",
+     "index": 70,
+     "description": "All Ore Muncher costs are reduced by 3x",
+     "price": 70,
+     "editions": [
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Lil Sack",
+       "price": 70
+      }
+     ],
+     "past": [],
+     "sources": [
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
+       "as_name": null
+      }
+     ],
+     "upgrade_file": "Lil Sack.png"
+    },
+    {
+     "name": "Omega Balls",
+     "index": 71,
+     "description": "Instantly get +10 Omega Balls for the Arcade",
+     "price": 200,
+     "editions": [
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Omega Balls",
+       "price": 200
+      }
+     ],
+     "past": [],
+     "sources": [
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
+       "as_name": null
+      }
+     ],
+     "upgrade_file": "Omega Balls.png"
+    },
+    {
+     "name": "Nametag Opus",
+     "index": 72,
+     "description": "Having 5 of the same nametag now gives 3.00x bonus",
+     "price": 300,
+     "editions": [
+      {
+       "edition": "Giftmas 2026",
+       "event": "Giftmas",
+       "year": 2026,
+       "name": "Nametag Opus",
+       "price": 300
+      }
+     ],
+     "past": [],
+     "sources": [
+      {
+       "edition": "Giftmas 2026",
+       "page": "Events/Giftmas/2026",
+       "as_name": null
+      }
+     ],
+     "upgrade_file": "Nametag Opus.png"
     }
    ],
    "fields": [

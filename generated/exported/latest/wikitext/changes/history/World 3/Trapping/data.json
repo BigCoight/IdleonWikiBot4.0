@@ -1,0 +1,471 @@
+{
+ "_generated": {
+  "from": "1.27"
+ },
+ "area": "World 3",
+ "system": "Trapping",
+ "builds": [
+  {
+   "build": "0.2.02",
+   "old": "0.2.01a",
+   "tables": [
+    {
+     "name": "Critter",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Tuttle}}",
+       "key": "Critter11",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|10000000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.00001}}"
+        }
+       ]
+      }
+     ],
+     "table": "Trapping Critter",
+     "place": [
+      "World 3",
+      "Trapping"
+     ],
+     "repository": "TrappingCritterRepo"
+    }
+   ],
+   "size": 2215
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Critter",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Honker}}",
+       "key": "Critter9",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|250}}",
+         "after": "{{Numdisplay|260}}"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "{{ItemDisplay|Blobfish}}",
+       "key": "Critter10",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.00003}}"
+        }
+       ]
+      }
+     ],
+     "table": "Trapping Critter",
+     "place": [
+      "World 3",
+      "Trapping"
+     ],
+     "repository": "TrappingCritterRepo"
+    }
+   ],
+   "size": 3045
+  },
+  {
+   "build": "0.1.21",
+   "old": "0.1.20b",
+   "tables": [
+    {
+     "name": "Critter",
+     "changed": [
+      {
+       "name": "{{ItemDisplay|Froge}}",
+       "key": "Critter1",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|1}}",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crabbo}}",
+       "key": "Critter2",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Scorpie}}",
+       "key": "Critter3",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|26}}",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.005}}",
+         "after": "{{Chancedisplay|0.02}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mousey}}",
+       "key": "Critter4",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|40}}",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.0033}}",
+         "after": "{{Chancedisplay|0.01}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Owlio}}",
+       "key": "Critter5",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|12}}",
+         "after": "{{Numdisplay|80}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.015}}",
+         "after": "{{Chancedisplay|0.006}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pingy}}",
+       "key": "Critter6",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|18}}",
+         "after": "{{Numdisplay|125}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.009000000000000001}}",
+         "after": "{{Chancedisplay|0.003}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bunny}}",
+       "key": "Critter7",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|60}}",
+         "after": "{{Numdisplay|160}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.002}}",
+         "after": "{{Chancedisplay|0.0015}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dung Beat}}",
+       "key": "Critter8",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|85}}",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.001}}",
+         "after": "{{Chancedisplay|0.0006}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Honker}}",
+       "key": "Critter9",
+       "fields": [
+        {
+         "label": "Base exp",
+         "before": "{{Numdisplay|110}}",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "before": "{{Chancedisplay|0.0005}}",
+         "after": "{{Chancedisplay|0.0002}}"
+        }
+       ]
+      }
+     ],
+     "table": "Trapping Critter",
+     "place": [
+      "World 3",
+      "Trapping"
+     ],
+     "repository": "TrappingCritterRepo"
+    }
+   ],
+   "size": 11165
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Critter",
+     "new": [
+      {
+       "name": "{{ItemDisplay|Froge}}",
+       "key": "Critter1",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|35}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.05}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Crabbo}}",
+       "key": "Critter2",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.03}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Scorpie}}",
+       "key": "Critter3",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|26}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.005}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Mousey}}",
+       "key": "Critter4",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|3500}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.0033}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Owlio}}",
+       "key": "Critter5",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.015}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Pingy}}",
+       "key": "Critter6",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|15000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|18}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.009000000000000001}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Bunny}}",
+       "key": "Critter7",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|45000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.002}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Dung Beat}}",
+       "key": "Critter8",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.001}}"
+        }
+       ]
+      },
+      {
+       "name": "{{ItemDisplay|Honker}}",
+       "key": "Critter9",
+       "fields": [
+        {
+         "label": "Map node",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Efficiency for bonus",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Base exp",
+         "after": "{{Numdisplay|110}}"
+        },
+        {
+         "label": "Base shiny rate",
+         "after": "{{Chancedisplay|0.0005}}"
+        }
+       ]
+      }
+     ],
+     "table": "Trapping Critter",
+     "place": [
+      "World 3",
+      "Trapping"
+     ],
+     "repository": "TrappingCritterRepo",
+     "arrived": true
+    }
+   ],
+   "size": 14545
+  }
+ ]
+}

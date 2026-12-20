@@ -236,13 +236,13 @@ cache.DNSM.DG_OddsDL.push(0.09)
 cache.DNSM.DG_OddsDL.push(0.09)
 cache.DNSM.DG_OddsDL.push(0.13)
 cache.DNSM.DG_OddsDL.push(0.55)
-if CustomLists.GiftsSets[floor(t)][3] in save.Spelunk[46]:
+if CustomLists.GiftsSets[floor(t)][3] in save.Spelunk[46 = Hats on the Hat Rack]:
     cache.DNSM.DG_OddsDL[0] += cache.DNSM.DG_OddsDL[3]
     cache.DNSM.DG_OddsDL[3] = 0
-if CustomLists.GiftsSets[floor(t)][2] in save.Spelunk[54]:
+if CustomLists.GiftsSets[floor(t)][2] in save.Spelunk[54 = Capes on the Cape Vine]:
     cache.DNSM.DG_OddsDL[0] += cache.DNSM.DG_OddsDL[2]
     cache.DNSM.DG_OddsDL[2] = 0
-if save.Spelunk[17][floor(StringTools.replace(str(CustomLists.GiftsSets[floor(t)][1]), "EquipmentNametag", ""))] >= 5:
+if save.Spelunk[17 = Nametag copies owned][floor(StringTools.replace(str(CustomLists.GiftsSets[floor(t)][1]), "EquipmentNametag", ""))] >= 5:
     cache.DNSM.DG_OddsDL[0] += cache.DNSM.DG_OddsDL[1]
     cache.DNSM.DG_OddsDL[1] = 0
 return cache.DNSM.DG_OddsDL[floor(i)]

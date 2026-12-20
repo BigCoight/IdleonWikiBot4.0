@@ -22,36 +22,36 @@ if e == 315 or e == 3150:
     save.DummyNumber4 = 1
     if e == 315 and Talent(1, 422 = SPIRIT BALLISTA) > 0.1:
         save.DummyNumber4 = 3
-    for r in range(floor(save.DummyNumber4)):
-        save.DummyNumber2 = r
-        if r == 0:
+    for s in range(floor(save.DummyNumber4)):
+        save.DummyNumber2 = s
+        if s == 0:
             save.DummyNumber3 = 1
         else:
-            if r == 2:
-                temp = save.OtherPlayers
-                u = temp[UserInfo_entry].ActorEvents_20._PlayerDirection == 0
+            if s == 2:
+                r = save.OtherPlayers
+                o = r[UserInfo_entry].ActorEvents_20._PlayerDirection == 0
             else:
-                u = false
-            if u:
+                o = false
+            if o:
                 g = true
-            elif r == 1:
-                o = save.OtherPlayers
-                g = o[UserInfo_entry].ActorEvents_20._PlayerDirection == 1
+            elif s == 1:
+                temp = save.OtherPlayers
+                g = temp[UserInfo_entry].ActorEvents_20._PlayerDirection == 1
             else:
                 g = false
             save.DummyNumber3 = if g then 0 else 2
         b = 20 * save.DummyNumber3 + 65
         g = randomInt(85, 95)
-        o = save.OtherPlayers
-        b += g + 180 * (1 - o[UserInfo_entry].ActorEvents_20._PlayerDirection)
+        temp = save.OtherPlayers
+        b += g + 180 * (1 - temp[UserInfo_entry].ActorEvents_20._PlayerDirection)
         save.DummyNumber = b
         if save.DummyNumber4 == 1:
             d = Engine.engine
             b = 20 * save.DummyNumber3 + 65
             g = randomInt(65, 115)
-            temp = save.OtherPlayers
-            r = b + (g + 180 * (1 - temp[UserInfo_entry].ActorEvents_20._PlayerDirection))
-            save.DummyNumber = r
+            r = save.OtherPlayers
+            s = b + (g + 180 * (1 - r[UserInfo_entry].ActorEvents_20._PlayerDirection))
+            save.DummyNumber = s
         d = save.OtherPlayers
         b = UserInfo_entry
         if d[b].ActorEvents_20._PlayerDirection == 0:
@@ -59,122 +59,122 @@ if e == 315 or e == 3150:
             b = getActorType(114)
             g = save.OtherPlayers
             N = g[UserInfo_entry].getX() + 37
-            r = save.OtherPlayers
-            u = N + 75 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-            r = save.OtherPlayers
+            s = save.OtherPlayers
+            o = N + 75 * (2 * s[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+            s = save.OtherPlayers
             createRecycledActor(
-                b, u,
-                r[UserInfo_entry].getY() - 15 + -20
+                b, o,
+                s[UserInfo_entry].getY() - 15 + -20
                 * (save.DummyNumber3 - 2), 0
             )
             save.DummyText = "Arrow2"
-            r = getActorType(114)
+            s = getActorType(114)
             d = save.OtherPlayers
             d = d[UserInfo_entry].getX() + 37
             b = save.OtherPlayers
             d += 75 * (2 * b[UserInfo_entry].ActorEvents_20._PlayerDirection - 1) + 30
             b = save.OtherPlayers
             createRecycledActor(
-                r, d,
+                s, d,
                 b[UserInfo_entry].getY() - 15 - 15 + -20
                 * (save.DummyNumber3 - 2), 0
             )
         else:
             save.DummyText = "Bow2"
-            r = getActorType(114)
+            s = getActorType(114)
             d = save.OtherPlayers
             d = d[UserInfo_entry].getX() + 37
             b = save.OtherPlayers
             d += 75 * (2 * b[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
             b = save.OtherPlayers
             createRecycledActor(
-                r, d,
+                s, d,
                 b[UserInfo_entry].getY() - 15 + 20
                 * save.DummyNumber3, 0
             )
             save.DummyText = "Arrow2"
-            r = getActorType(114)
+            s = getActorType(114)
             d = save.OtherPlayers
             d = d[UserInfo_entry].getX() + 37
             b = save.OtherPlayers
             d += 75 * (2 * b[UserInfo_entry].ActorEvents_20._PlayerDirection - 1) + 30
             b = save.OtherPlayers
             createRecycledActor(
-                r, d,
+                s, d,
                 b[UserInfo_entry].getY() - 15 - 15 + 20
                 * save.DummyNumber3, 0
             )
 if e == 1500000 and getMouseY() < 473:
     save.DummyText = "TracerParabolaPlayer"
     g = getActorType(114)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getXCenter()
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getXCenter()
+    r = save.OtherPlayers
     createRecycledActor(
-        g, u,
-        temp[UserInfo_entry].getYCenter(), 0
+        g, o,
+        r[UserInfo_entry].getYCenter(), 0
     )
     save.DummyText = "Basketball"
     g = getActorType(114)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getXCenter()
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getXCenter()
+    r = save.OtherPlayers
     createRecycledActor(
-        g, u,
-        temp[UserInfo_entry].getYCenter(), 0
+        g, o,
+        r[UserInfo_entry].getYCenter(), 0
     )
 if e == 15:
     save.WeaponType = 23
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 37
-    temp = save.OtherPlayers
-    b = u + 75 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 37
+    r = save.OtherPlayers
+    b = o + 75 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -15, 1
+        r[UserInfo_entry].getY() - -15, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 2, 0, Easing.linear)
 if e == 16:
     save.DummyText = "Pig"
     createRecycledActor(
         getActorType(209), 0, 0, 0
     )
-    i = 0
-    s = getActorsOfType(getActorType(44))
-    while i < len(s):
-        r = s[i]
-        i += 1
-        if not (null == r
-            or r.dead
-            or r.recycled
-            or "COIN" != r.ActorEvents_44._DropType):
-            g = r.ActorEvents_44._DropAmount
-            r.ActorEvents_44._DropAmount = g * Talent(1, 16 = BREAKIN' THE BANK)
-            if r.ActorEvents_44._DropAmount < 100:
-                r.setAnimation("1")
-            elif r.ActorEvents_44._DropAmount < 10000:
-                r.setAnimation("2")
-            elif r.ActorEvents_44._DropAmount < 1000000:
-                r.setAnimation("3")
-            elif r.ActorEvents_44._DropAmount < 100000000:
-                r.setAnimation("4")
-            elif r.ActorEvents_44._DropAmount < 100000000000:
-                r.setAnimation("5")
-            elif r.ActorEvents_44._DropAmount < 100000000000000:
-                r.setAnimation("6")
-            elif r.ActorEvents_44._DropAmount < 100000000000000000:
-                r.setAnimation("7")
-            elif r.ActorEvents_44._DropAmount < 100000000000000000000:
-                r.setAnimation("8")
-            elif r.ActorEvents_44._DropAmount < 100000000000000000000000:
-                r.setAnimation("9")
+    t = 0
+    i = getActorsOfType(getActorType(44))
+    while t < len(i):
+        s = i[t]
+        t += 1
+        if not (null == s
+            or s.dead
+            or s.recycled
+            or "COIN" != s.ActorEvents_44._DropType):
+            g = s.ActorEvents_44._DropAmount
+            s.ActorEvents_44._DropAmount = g * Talent(1, 16 = BREAKIN' THE BANK)
+            if s.ActorEvents_44._DropAmount < 100:
+                s.setAnimation("1")
+            elif s.ActorEvents_44._DropAmount < 10000:
+                s.setAnimation("2")
+            elif s.ActorEvents_44._DropAmount < 1000000:
+                s.setAnimation("3")
+            elif s.ActorEvents_44._DropAmount < 100000000:
+                s.setAnimation("4")
+            elif s.ActorEvents_44._DropAmount < 100000000000:
+                s.setAnimation("5")
+            elif s.ActorEvents_44._DropAmount < 100000000000000:
+                s.setAnimation("6")
+            elif s.ActorEvents_44._DropAmount < 100000000000000000:
+                s.setAnimation("7")
+            elif s.ActorEvents_44._DropAmount < 100000000000000000000:
+                s.setAnimation("8")
+            elif s.ActorEvents_44._DropAmount < 100000000000000000000000:
+                s.setAnimation("9")
             else:
-                r.setAnimation("10")
+                s.setAnimation("10")
 if e == 19:
     AddBuffType(
         19, 60
@@ -193,21 +193,21 @@ elif e == 30:
     if getMouseY() < 473:
         save.DummyText = "TracerParabolaPlayer"
         g = getActorType(114)
-        temp = save.OtherPlayers
-        u = temp[UserInfo_entry].getXCenter()
-        temp = save.OtherPlayers
+        r = save.OtherPlayers
+        o = r[UserInfo_entry].getXCenter()
+        r = save.OtherPlayers
         createRecycledActor(
-            g, u,
-            temp[UserInfo_entry].getYCenter(), 0
+            g, o,
+            r[UserInfo_entry].getYCenter(), 0
         )
         save.DummyText = "CoinToss"
         g = getActorType(114)
-        temp = save.OtherPlayers
-        u = temp[UserInfo_entry].getXCenter()
-        temp = save.OtherPlayers
+        r = save.OtherPlayers
+        o = r[UserInfo_entry].getXCenter()
+        r = save.OtherPlayers
         createRecycledActor(
-            g, u,
-            temp[UserInfo_entry].getYCenter(), 0
+            g, o,
+            r[UserInfo_entry].getYCenter(), 0
         )
 elif e == 32:
     save.DummyText = "Print"
@@ -222,8 +222,8 @@ elif e == 45:
         round(1 + Talent(1, 45 = VOID TRIAL RERUN))
     )
     save.KillsLeft2Advance = []
-    temp = CustomLists
-    temp.MapDetails = CustomLists.MapDetails()
+    r = CustomLists
+    r.MapDetails = CustomLists.MapDetails()
     for index in range(len(CustomLists.MapDetails)):
         save.DummyNumber3 = index
         save.DummyList = []
@@ -245,10 +245,10 @@ elif e == 46:
     )
     save.DummyNumber3 = 0
     for index3 in range(len(save.MapMonstersList)):
+        r = save.OtherPlayers
+        g = r[UserInfo_entry].getXCenter()
         temp = save.OtherPlayers
-        g = temp[UserInfo_entry].getXCenter()
-        o = save.OtherPlayers
-        if Hitscanning(index3, g, o[UserInfo_entry].getYCenter(), Talent(1, 46 = VOID RADIUS)) == 1
+        if Hitscanning(index3, g, temp[UserInfo_entry].getYCenter(), Talent(1, 46 = VOID RADIUS)) == 1
             and save.DummyNumber3 < 100:
             save.DummyNumber3 += 1
             save.DummyNumber5 = 1
@@ -266,28 +266,28 @@ elif e == 46:
 if e == 90:
     save.WeaponType = 10
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 37
-    temp = save.OtherPlayers
-    b = u + 30 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 37
+    r = save.OtherPlayers
+    b = o + 30 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - 20, 1
+        r[UserInfo_entry].getY() - 20, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(-200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(-200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 2, 0.01, Easing.linear)
 elif e == 91:
     save.WeaponType = 13
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 32
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 32
+    r = save.OtherPlayers
     createRecycledActor(
-        g, u,
-        temp[UserInfo_entry].getY() - -15, 1
+        g, o,
+        r[UserInfo_entry].getY() - -15, 1
     )
 elif e == 94:
     AddBuffType(
@@ -299,59 +299,59 @@ elif e == 94:
         getActorType(209), 0, 0, 0
     )
 elif e == 100:
-    temp = save.OtherPlayers
-    if "5" == temp[UserInfo_entry].getAnimation():
-        temp = save.OtherPlayers
-        if null != temp[UserInfo_entry].ActorEvents_20._TargetEnemy:
+    r = save.OtherPlayers
+    if "5" == r[UserInfo_entry].getAnimation():
+        r = save.OtherPlayers
+        if null != r[UserInfo_entry].ActorEvents_20._TargetEnemy:
             save.PixelHelperActor[8].ActorEvents_481._GenINFO[51] = 2
             save.WeaponType = 17
             g = getActorType(7)
-            temp = save.OtherPlayers
-            u = temp[UserInfo_entry].ActorEvents_20._TargetEnemy.getX() + -3
-            temp = save.OtherPlayers
+            r = save.OtherPlayers
+            o = r[UserInfo_entry].ActorEvents_20._TargetEnemy.getX() + -3
+            r = save.OtherPlayers
             createRecycledActor(
-                g, u,
-                temp[UserInfo_entry].ActorEvents_20._TargetEnemy.getY() - 20, 1
+                g, o,
+                r[UserInfo_entry].ActorEvents_20._TargetEnemy.getY() - 20, 1
             )
 elif e == 105:
     save.WeaponType = 7
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 37
-    temp = save.OtherPlayers
-    b = u + 30 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 37
+    r = save.OtherPlayers
+    b = o + 30 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - 50, 1
+        r[UserInfo_entry].getY() - 50, 1
     )
     if save.CharacterClass == 14:
         g = getLastCreatedActor()
-        temp = save.OtherPlayers
-        g.growTo(400 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+        r = save.OtherPlayers
+        g.growTo(400 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
           / 100, 4, 0.01, Easing.linear)
     else:
         g = getLastCreatedActor()
-        temp = save.OtherPlayers
-        g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+        r = save.OtherPlayers
+        g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
           / 100, 2, 0.01, Easing.linear)
 elif e == 106:
-    i = 0
-    while i < floor(min(3, round(1 + 3 * Talent(1, 197 = SENTINEL AXES)))):
-        i += 1
+    t = 0
+    while t < floor(min(3, round(1 + 3 * Talent(1, 197 = SENTINEL AXES)))):
+        t += 1
         save.WeaponType = 100
-        temp = save.OtherPlayers
-        b = 2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
+        r = save.OtherPlayers
+        b = 2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
         save.DummyNumber3 = b
         g = getActorType(7)
-        o = save.OtherPlayers
-        u = o[UserInfo_entry].getX() + 30
-        o = save.OtherPlayers
-        b = u + 37 * (2 * o[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
         temp = save.OtherPlayers
+        o = temp[UserInfo_entry].getX() + 30
+        temp = save.OtherPlayers
+        b = o + 37 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+        r = save.OtherPlayers
         createRecycledActor(
             g, b,
-            temp[UserInfo_entry].getY() - 30, 1
+            r[UserInfo_entry].getY() - 30, 1
         )
 elif e == 107:
     AddBuffType(
@@ -369,8 +369,8 @@ elif e == 108:
         getActorType(209), 0, 0, 0
     )
 elif e == 115:
-    temp = save.OtherPlayers
-    if "7" == temp[UserInfo_entry].getAnimation()
+    r = save.OtherPlayers
+    if "7" == r[UserInfo_entry].getAnimation()
         and randomFloat() < Talent(1, 115 = WORMING UNDERCOVER) / 100:
         save.ActionTimer = -1 * SkillStats("FishingSpeed") + 0.5
     save.DummyText = "Worm"
@@ -391,12 +391,12 @@ elif e == 136:
     if GetBuffBonuses(135, 1) > 0:
         save.WeaponType = 3
         g = getActorType(575)
-        temp = save.OtherPlayers
-        u = temp[UserInfo_entry].getX() + 15
-        temp = save.OtherPlayers
+        r = save.OtherPlayers
+        o = r[UserInfo_entry].getX() + 15
+        r = save.OtherPlayers
         createRecycledActor(
-            g, u,
-            temp[UserInfo_entry].getY() - -5, 1
+            g, o,
+            r[UserInfo_entry].getY() - -5, 1
         )
         save.DummyNumber = 0
         for index4 in range(len(save.MapMonstersList)): # walks save.MonsterAlive[1..len(save.MapMonstersList)]
@@ -424,12 +424,12 @@ elif e == 136:
 elif e == 137:
     save.WeaponType = 2
     g = getActorType(575)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 8
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 8
+    r = save.OtherPlayers
     createRecycledActor(
-        g, u,
-        temp[UserInfo_entry].getY() - -15, 1
+        g, o,
+        r[UserInfo_entry].getY() - -15, 1
     )
 elif e == 145:
     for index5 in range(10): # walks save.Cooking[0..9]
@@ -451,34 +451,34 @@ elif e == 145:
 elif e == 120:
     save.WeaponType = 24
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 37
-    temp = save.OtherPlayers
-    b = u + 40 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 37
+    r = save.OtherPlayers
+    b = o + 40 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -10, 1
+        r[UserInfo_entry].getY() - -10, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 2, 0.01, Easing.linear)
 elif e == 121:
     save.WeaponType = 102
     save.DummyNumber5 = 0
-    temp = save.OtherPlayers
-    b = 2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
+    r = save.OtherPlayers
+    b = 2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
     save.DummyNumber3 = b
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 10
-    temp = save.OtherPlayers
-    b = u + 10 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 10
+    r = save.OtherPlayers
+    b = o + 10 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -20, 1
+        r[UserInfo_entry].getY() - -20, 1
     )
 elif e == 122:
     AddBuffType(122, 10)
@@ -499,11 +499,11 @@ elif e == 130:
 elif e == 165:
     save.WeaponType = 7
     g = getActorType(575)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 8
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 8
     b = save.NodeY
-    temp = save.OtherPlayers
-    createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+    r = save.OtherPlayers
+    createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
       - 46, 1)
 elif e == 167:
     AddBuffType(167, 60)
@@ -512,26 +512,26 @@ elif e == 168:
         save.PixelHelperActor[8].ActorEvents_481._GenINFO[77] = 0
         save.DummyNumber2 = Talent(1, 168 = ORB OF REMEMBRANCE)
           + Talent(1, 228 = ORB OF VERISIMILITUDE)
-        temp = save.OtherPlayers
-        b = temp[UserInfo_entry].ActorEvents_20._PlayerNode
+        r = save.OtherPlayers
+        b = r[UserInfo_entry].ActorEvents_20._PlayerNode
         save.DummyNumber3 = b
         if Talent(1, 228 = ORB OF VERISIMILITUDE) > 0:
             save.WeaponType = 21
             g = getActorType(575)
-            temp = save.OtherPlayers
-            u = temp[UserInfo_entry].getX() + 8
+            r = save.OtherPlayers
+            o = r[UserInfo_entry].getX() + 8
             b = save.NodeY
-            temp = save.OtherPlayers
-            createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+            r = save.OtherPlayers
+            createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
               - 53, 1)
         else:
             save.WeaponType = 8
             g = getActorType(575)
-            temp = save.OtherPlayers
-            u = temp[UserInfo_entry].getX() + 8
+            r = save.OtherPlayers
+            o = r[UserInfo_entry].getX() + 8
             b = save.NodeY
-            temp = save.OtherPlayers
-            createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+            r = save.OtherPlayers
+            createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
               - 38, 1)
         AddBuffType(
             168,
@@ -550,7 +550,7 @@ elif e == 195:
         createRecycledActor(
             getActorType(209), 0, 0, 0
         )
-    temp = cache.DNSM.TotStatMAP
+    r = cache.DNSM.TotStatMAP
     if cache.DNSM.TotStatMAP.Defence is set:
         d = cache.DNSM.TotStatMAP
         if cache.DNSM.TotStatMAP.Defence is set:
@@ -570,37 +570,37 @@ elif e == 198:
         and "ySnowD3" not in getCurrentSceneName()
         and save.NONdummies[46] == 0
         and save.PixelHelperActor[7].ActorEvents_340._GenINFO[8] == -1:
-        temp = save.MonsterDefinitionsGET
-        if "Monster" == temp[str(CustomLists.MapAFKtarget[floor(save.CurrentMap)])].Type:
+        r = save.MonsterDefinitionsGET
+        if "Monster" == r[str(CustomLists.MapAFKtarget[floor(save.CurrentMap)])].Type:
             save.PixelHelperActor[8].ActorEvents_481._GenINFO[125] = 0
             save.PixelHelperActor[8].ActorEvents_481._GenINFO[126] = -1
             save.WeaponType = 16
             save.DummyNumber2 = 285
-            temp = save.OtherPlayers
-            b = temp[UserInfo_entry].ActorEvents_20._PlayerNode
+            r = save.OtherPlayers
+            b = r[UserInfo_entry].ActorEvents_20._PlayerNode
             save.DummyNumber3 = b
             g = getActorType(575)
-            u = save.NodeX
-            temp = save.OtherPlayers
-            b = u[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] + 10
-            temp = save.OtherPlayers
-            u = max(b, temp[UserInfo_entry].getX() + 8)
+            o = save.NodeX
+            r = save.OtherPlayers
+            b = o[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)] + 10
+            r = save.OtherPlayers
+            o = max(b, r[UserInfo_entry].getX() + 8)
             b = save.NodeY
-            temp = save.OtherPlayers
-            createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+            r = save.OtherPlayers
+            createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
               - 41, 1)
             AddBuffType(198, 300)
-            i = 0
-            while i < randomInt(16, 25):
-                i += 1
+            t = 0
+            while t < randomInt(16, 25):
+                t += 1
                 save.WeaponType = 17
                 save.DummyNumber2 = 285
                 d = Engine.engine
                 b = getValueForScene(
                     save.SceneEvents_n, "_NumberOfNodes"
                 ) - 1
-                temp = save.OtherPlayers
-                g = min(b, max(0, temp[UserInfo_entry].ActorEvents_20._PlayerNode
+                r = save.OtherPlayers
+                g = min(b, max(0, r[UserInfo_entry].ActorEvents_20._PlayerNode
                   + randomInt(-2, 2)))
                 save.DummyNumber3 = g
                 createRecycledActor(
@@ -621,75 +621,74 @@ elif e == 226:
     save.MenuType2 = 106
 elif e == 227:
     save.WeaponType = 20
-    temp = save.OtherPlayers
-    b = temp[UserInfo_entry].ActorEvents_20._PlayerNode
+    r = save.OtherPlayers
+    b = r[UserInfo_entry].ActorEvents_20._PlayerNode
     save.DummyNumber3 = b
     g = getActorType(575)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 8
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 8
     b = save.NodeY
-    temp = save.OtherPlayers
-    createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+    r = save.OtherPlayers
+    createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
       - 70, 1)
 elif e == 234:
     save.MenuType2 = 107
 elif e == 270:
     save.WeaponType = 14
-    temp = save.OtherPlayers
-    b = 2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
+    r = save.OtherPlayers
+    b = 2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
     save.DummyNumber = b
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX()
-    temp = save.OtherPlayers
-    b = u + (24 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1) + 35)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX()
+    r = save.OtherPlayers
+    b = o + (24 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1) + 35)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -6, 1
+        r[UserInfo_entry].getY() - -6, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(150 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(150 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 1.5, 0.01, Easing.linear)
     if Summoning("VaultUpgBonus", 8, 0) == 1:
         save.WeaponType = 14
-        temp = save.OtherPlayers
-        b = 2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
+        r = save.OtherPlayers
+        b = 2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
         save.DummyNumber = b
         g = getActorType(7)
-        temp = save.OtherPlayers
-        u = temp[UserInfo_entry].getX()
-        temp = save.OtherPlayers
-        b = u + (11 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-          + 35)
-        temp = save.OtherPlayers
+        r = save.OtherPlayers
+        o = r[UserInfo_entry].getX()
+        r = save.OtherPlayers
+        b = o + (11 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1) + 35)
+        r = save.OtherPlayers
         createRecycledActor(
             g, b,
-            temp[UserInfo_entry].getY() - -21, 1
+            r[UserInfo_entry].getY() - -21, 1
         )
         g = getLastCreatedActor()
-        temp = save.OtherPlayers
-        g.growTo(150 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+        r = save.OtherPlayers
+        g.growTo(150 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
           / 100, 1.5, 0.01, Easing.linear)
 elif e == 271:
     save.WeaponType = 18
-    temp = save.OtherPlayers
-    b = 2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
+    r = save.OtherPlayers
+    b = 2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1
     save.DummyNumber = b
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 35
-    temp = save.OtherPlayers
-    b = u + 42 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 35
+    r = save.OtherPlayers
+    b = o + 42 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -23, 1
+        r[UserInfo_entry].getY() - -23, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 2, 0.01, Easing.linear)
 elif e == 273:
     AddBuffType(
@@ -701,27 +700,27 @@ elif e == 273:
         getActorType(209), 0, 0, 0
     )
 elif e == 285:
-    temp = cache.DNSM
-    temp.Cast285 = Talent(1, 285 = HOMING ARROWS)
+    r = cache.DNSM
+    r.Cast285 = Talent(1, 285 = HOMING ARROWS)
     for index7 in range(floor(cache.DNSM.Cast285)):
         save.WeaponType = 101
         save.dummyDamageDealt = index7
         g = getActorType(7)
+        r = save.OtherPlayers
+        o = r[UserInfo_entry].getXCenter() + -36
         temp = save.OtherPlayers
-        u = temp[UserInfo_entry].getXCenter() + -36
-        o = save.OtherPlayers
         createRecycledActor(
-            g, u,
-            o[UserInfo_entry].getY() - 60, 1
+            g, o,
+            temp[UserInfo_entry].getY() - 60, 1
         )
 elif e == 286:
-    temp = save.OtherPlayers
-    if null != temp[UserInfo_entry].ActorEvents_20._TargetEnemy:
+    r = save.OtherPlayers
+    if null != r[UserInfo_entry].ActorEvents_20._TargetEnemy:
         g = save.dummyActor
-        temp = save.OtherPlayers
-        g[0] = temp[UserInfo_entry].ActorEvents_20._TargetEnemy
-        temp = save.OtherPlayers
-        if temp[UserInfo_entry].ActorEvents_20._PlayerNode == save.dummyActor[0].ActorEvents_1._MonsterNODE:
+        r = save.OtherPlayers
+        g[0] = r[UserInfo_entry].ActorEvents_20._TargetEnemy
+        r = save.OtherPlayers
+        if r[UserInfo_entry].ActorEvents_20._PlayerNode == save.dummyActor[0].ActorEvents_1._MonsterNODE:
             save.dummyActor[1] = save.dummyActor[0]
             save.WeaponType = 8
             createRecycledActor(
@@ -742,8 +741,8 @@ elif e == 286:
                         + save.dummyActor[0].ActorEvents_1._Monster0ffsetX, save.dummyActor[0].getY()
                         + save.dummyActor[0].ActorEvents_1._Monster0ffsetY, 1
                     )
-                    temp = cache.DNSM
-                    temp.Cast286 = cache.DNSM.Cast286 + 1
+                    r = cache.DNSM
+                    r.Cast286 = cache.DNSM.Cast286 + 1
 elif e == 288:
     AddBuffType(
         288, 120 + 60
@@ -755,34 +754,34 @@ elif e == 288:
     )
 elif e == 300:
     save.WeaponType = 26
-    temp = save.OtherPlayers
-    b = temp[UserInfo_entry].ActorEvents_20._PlayerNode
+    r = save.OtherPlayers
+    b = r[UserInfo_entry].ActorEvents_20._PlayerNode
     save.DummyNumber3 = b
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 37
-    temp = save.OtherPlayers
-    b = u + 40 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 37
+    r = save.OtherPlayers
+    b = o + 40 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -10, 1
+        r[UserInfo_entry].getY() - -10, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 2, 0.01, Easing.linear)
 elif e == 301:
     save.WeaponType = 27
     save.DummyNumber3 = 0
     g = getActorType(7)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getXCenter() + -9
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getXCenter() + -9
     b = save.NodeY
-    temp = save.OtherPlayers
-    o = UserInfo_entry
-    createRecycledActor(g, u, b[floor(temp[o].ActorEvents_20._PlayerNode)] - 26, 1)
-    for r in range(round(Talent(1, 301 = BEAR TRAP) - 1)):
+    r = save.OtherPlayers
+    temp = UserInfo_entry
+    createRecycledActor(g, o, b[floor(r[temp].ActorEvents_20._PlayerNode)] - 26, 1)
+    for s in range(round(Talent(1, 301 = BEAR TRAP) - 1)):
         b = randomInt(
             0,
             round(
@@ -792,23 +791,23 @@ elif e == 301:
             )
         )
         save.DummyNumber = b
-        temp = save.OtherPlayers
-        o = UserInfo_entry
-        g = temp[o].ActorEvents_20._PlayerNode
+        r = save.OtherPlayers
+        temp = UserInfo_entry
+        g = r[temp].ActorEvents_20._PlayerNode
         save.DummyNumber2 = g
-        for temp in range(20):
-            u = save.NodeLength[floor(save.DummyNumber)]
+        for r in range(20):
+            o = save.NodeLength[floor(save.DummyNumber)]
             b = save.NodeY[floor(save.DummyNumber)]
-            o = save.OtherPlayers
-            if DistanceEqn(u, b, o[UserInfo_entry].getXCenter(), save.NodeY[floor(save.DummyNumber2)]) < 275:
+            temp = save.OtherPlayers
+            if DistanceEqn(o, b, temp[UserInfo_entry].getXCenter(), save.NodeY[floor(save.DummyNumber2)]) < 275:
                 g = true
             else:
                 N = save.NodeX[floor(save.DummyNumber)]
-                u = save.NodeY[floor(save.DummyNumber)]
-                o = save.OtherPlayers
+                o = save.NodeY[floor(save.DummyNumber)]
+                temp = save.OtherPlayers
                 g = DistanceEqn(
-                    N, u,
-                    o[UserInfo_entry].getXCenter(),
+                    N, o,
+                    temp[UserInfo_entry].getXCenter(),
                     save.NodeY[floor(save.DummyNumber2)]
                 ) < 275
             if g or save.DummyNumber == save.DummyNumber2:
@@ -839,13 +838,13 @@ elif e == 301:
                     )
                 )
                 save.DummyNumber = b
-                if temp == 19:
+                if r == 19:
                     e = Engine.engine
-                    temp = save.OtherPlayers
-                    b = temp[UserInfo_entry].ActorEvents_20._PlayerNode
+                    r = save.OtherPlayers
+                    b = r[UserInfo_entry].ActorEvents_20._PlayerNode
                     save.DummyNumber = b
         save.WeaponType = 27
-        save.DummyNumber3 = 2 * r + 2
+        save.DummyNumber3 = 2 * s + 2
         e = Engine.engine
         save.DummyNumber2 = randomInt(
             floor(save.NodeX[floor(save.DummyNumber)]),
@@ -853,12 +852,12 @@ elif e == 301:
                 save.NodeLength[floor(save.DummyNumber)] - 38
             )
         )
-        r = getActorType(7)
+        s = getActorType(7)
         d = save.OtherPlayers
         d = d[UserInfo_entry].getXCenter() - 300
         g = save.OtherPlayers
         createRecycledActor(
-            r,
+            s,
             max(
                 d,
                 min(
@@ -896,102 +895,102 @@ elif e == 303:
             )
             save.dummyActor[0].setXVelocity(0)
             g = getLastCreatedActor()
-            temp = save.OtherPlayers
-            g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection
-              - 1) / 100, 2, 0.01, Easing.linear)
+            r = save.OtherPlayers
+            g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+              / 100, 2, 0.01, Easing.linear)
 elif e == 310:
     save.MenuType2 = 32
 elif e == 360:
     save.WeaponType = 10
-    temp = save.OtherPlayers
-    b = temp[UserInfo_entry].ActorEvents_20._PlayerDirection
+    r = save.OtherPlayers
+    b = r[UserInfo_entry].ActorEvents_20._PlayerDirection
     save.DummyNumber5 = b
     g = getActorType(575)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 13
-    temp = save.OtherPlayers
-    b = u + -73 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 13
+    r = save.OtherPlayers
+    b = o + -73 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -5, 1
+        r[UserInfo_entry].getY() - -5, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(300 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(300 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 3, 0.01, Easing.linear)
 elif e == 316:
     save.WeaponType = 11
-    temp = save.OtherPlayers
-    b = temp[UserInfo_entry].ActorEvents_20._PlayerDirection
+    r = save.OtherPlayers
+    b = r[UserInfo_entry].ActorEvents_20._PlayerDirection
     save.DummyNumber5 = b
     g = getActorType(575)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getX() + 13
-    temp = save.OtherPlayers
-    b = u + -61 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getX() + 13
+    r = save.OtherPlayers
+    b = o + -61 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
     createRecycledActor(
         g, b,
-        temp[UserInfo_entry].getY() - -5, 1
+        r[UserInfo_entry].getY() - -5, 1
     )
     g = getLastCreatedActor()
-    temp = save.OtherPlayers
-    g.growTo(200 * (2 * temp[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
+    r = save.OtherPlayers
+    g.growTo(200 * (2 * r[UserInfo_entry].ActorEvents_20._PlayerDirection - 1)
       / 100, 2, 0.01, Easing.linear)
 elif e == 317:
     AddBuffType(317, 18)
     save.DummyText = "FireBomb"
     g = getActorType(114)
-    temp = save.OtherPlayers
-    u = temp[UserInfo_entry].getXCenter()
-    temp = save.OtherPlayers
+    r = save.OtherPlayers
+    o = r[UserInfo_entry].getXCenter()
+    r = save.OtherPlayers
     createRecycledActor(
-        g, u,
-        temp[UserInfo_entry].getYCenter(), 0
+        g, o,
+        r[UserInfo_entry].getYCenter(), 0
     )
 elif e == 318:
     save.PixelHelperActor[8].ActorEvents_481._GenINFO[79] = 0
     save.WeaponType = 9
     save.DummyNumber2 = 358
     g = getActorType(575)
-    u = save.NodeX
-    temp = save.OtherPlayers
-    b = u[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] + 10
-    temp = save.OtherPlayers
-    u = max(b, temp[UserInfo_entry].getX() + 8)
+    o = save.NodeX
+    r = save.OtherPlayers
+    b = o[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)] + 10
+    r = save.OtherPlayers
+    o = max(b, r[UserInfo_entry].getX() + 8)
     b = save.NodeY
-    temp = save.OtherPlayers
-    createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+    r = save.OtherPlayers
+    createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
       - 45, 1)
     AddBuffType(318, 360)
 elif e == 361:
     save.DummyText3 = "PetSummonSpawn"
     b = Talent(1, 361 = BOAR RUSH)
     save.DummyNumber2 = b
-    temp = save.OtherPlayers
-    g = temp[UserInfo_entry].ActorEvents_20._PlayerNode
-    temp = save.OtherPlayers
-    o = UserInfo_entry
+    r = save.OtherPlayers
+    g = r[UserInfo_entry].ActorEvents_20._PlayerNode
+    r = save.OtherPlayers
+    temp = UserInfo_entry
     CreateMonster(
         "Pet2", g,
-        temp[o].getXCenter()
+        r[temp].getXCenter()
     )
-    for r in range(2):
-        if randomFloat() < Talent(2, 424 = SOME COMMANDMENTS) / 100 - r:
+    for s in range(2):
+        if randomFloat() < Talent(2, 424 = SOME COMMANDMENTS) / 100 - s:
+            r = save.OtherPlayers
+            g = r[UserInfo_entry].ActorEvents_20._PlayerNode
+            o = save.NodeX
             temp = save.OtherPlayers
-            g = temp[UserInfo_entry].ActorEvents_20._PlayerNode
-            u = save.NodeX
-            o = save.OtherPlayers
-            b = u[floor(o[UserInfo_entry].ActorEvents_20._PlayerNode)] + 50
+            b = o[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] + 50
             N = save.NodeLength
-            o = save.OtherPlayers
-            u = max(b, N[floor(o[UserInfo_entry].ActorEvents_20._PlayerNode)] - 50)
-            r = randomInt(-150, 150)
             temp = save.OtherPlayers
+            o = max(b, N[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] - 50)
+            s = randomInt(-150, 150)
+            r = save.OtherPlayers
             CreateMonster(
                 "Pet2", g,
-                min(u, r + temp[UserInfo_entry].getXCenter())
+                min(o, s + r[UserInfo_entry].getXCenter())
             )
 elif e == 362:
     save.DummyNumber = 0
@@ -1015,29 +1014,29 @@ elif e == 362:
 elif e == 363:
     save.DummyText3 = "PetSummonSpawn"
     save.DummyNumber2 = 2
-    temp = save.OtherPlayers
-    g = temp[UserInfo_entry].ActorEvents_20._PlayerNode
-    temp = save.OtherPlayers
-    o = UserInfo_entry
+    r = save.OtherPlayers
+    g = r[UserInfo_entry].ActorEvents_20._PlayerNode
+    r = save.OtherPlayers
+    temp = UserInfo_entry
     CreateMonster(
         "Pet5", g,
-        temp[o].getXCenter()
+        r[temp].getXCenter()
     )
-    for r in range(2):
-        if randomFloat() < Talent(2, 424 = SOME COMMANDMENTS) / 100 - r:
+    for s in range(2):
+        if randomFloat() < Talent(2, 424 = SOME COMMANDMENTS) / 100 - s:
+            r = save.OtherPlayers
+            g = r[UserInfo_entry].ActorEvents_20._PlayerNode
+            o = save.NodeX
             temp = save.OtherPlayers
-            g = temp[UserInfo_entry].ActorEvents_20._PlayerNode
-            u = save.NodeX
-            o = save.OtherPlayers
-            b = u[floor(o[UserInfo_entry].ActorEvents_20._PlayerNode)] + 75
+            b = o[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] + 75
             N = save.NodeLength
-            o = save.OtherPlayers
-            u = max(b, N[floor(o[UserInfo_entry].ActorEvents_20._PlayerNode)] - 75)
-            r = randomInt(-250, 250)
             temp = save.OtherPlayers
+            o = max(b, N[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] - 75)
+            s = randomInt(-250, 250)
+            r = save.OtherPlayers
             CreateMonster(
                 "Pet5", g,
-                min(u, r + temp[UserInfo_entry].getXCenter())
+                min(o, s + r[UserInfo_entry].getXCenter())
             )
 elif e == 370:
     AddBuffType(
@@ -1060,7 +1059,7 @@ elif e == 420:
         createRecycledActor(
             getActorType(209), 0, 0, 0
         )
-        temp = cache.DNSM.TotStatMAP
+        r = cache.DNSM.TotStatMAP
         if cache.DNSM.TotStatMAP.Defence is set:
             d = cache.DNSM.TotStatMAP
             if cache.DNSM.TotStatMAP.Defence is set:
@@ -1082,23 +1081,23 @@ elif e == 423:
         and "ySnowD3" not in getCurrentSceneName()
         and save.NONdummies[46] == 0
         and save.PixelHelperActor[7].ActorEvents_340._GenINFO[8] == -1:
-        temp = save.MonsterDefinitionsGET
-        if "Monster" == temp[str(CustomLists.MapAFKtarget[floor(save.CurrentMap)])].Type:
+        r = save.MonsterDefinitionsGET
+        if "Monster" == r[str(CustomLists.MapAFKtarget[floor(save.CurrentMap)])].Type:
             save.PixelHelperActor[8].ActorEvents_481._GenINFO[132] = 0
             save.WeaponType = 18
             save.DummyNumber2 = 285
-            temp = save.OtherPlayers
-            b = temp[UserInfo_entry].ActorEvents_20._PlayerNode
+            r = save.OtherPlayers
+            b = r[UserInfo_entry].ActorEvents_20._PlayerNode
             save.DummyNumber3 = b
             g = getActorType(575)
-            u = save.NodeX
-            temp = save.OtherPlayers
-            b = u[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)] + 10
-            temp = save.OtherPlayers
-            u = max(b, temp[UserInfo_entry].getX() + 8)
+            o = save.NodeX
+            r = save.OtherPlayers
+            b = o[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)] + 10
+            r = save.OtherPlayers
+            o = max(b, r[UserInfo_entry].getX() + 8)
             b = save.NodeY
-            temp = save.OtherPlayers
-            createRecycledActor(g, u, b[floor(temp[UserInfo_entry].ActorEvents_20._PlayerNode)]
+            r = save.OtherPlayers
+            createRecycledActor(g, o, b[floor(r[UserInfo_entry].ActorEvents_20._PlayerNode)]
               - 47, 1)
             AddBuffType(423, 300)
 elif e == 429:

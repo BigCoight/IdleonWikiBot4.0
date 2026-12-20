@@ -22,7 +22,7 @@ export const initOutpostListingRepo = () => {
             "position": 3,
             "map": "Firespark Gulch",
             "world": "Blunder Hills",
-            "kills": 471.1456284666359
+            "kills": 5000000
         }),
         new OutpostListingBase(3, <OutpostListingModel>{
             "position": 4,
@@ -106,7 +106,7 @@ export const initOutpostListingRepo = () => {
             "position": 17,
             "map": "Astronomer Passageway",
             "world": "Blunder Hills",
-            "kills": 2677.7580000000003
+            "kills": 75000000
         }),
         new OutpostListingBase(17, <OutpostListingModel>{
             "position": 18,
@@ -148,19 +148,19 @@ export const initOutpostListingRepo = () => {
             "position": 24,
             "map": "Dwarven Upper Village",
             "world": "Blunder Hills",
-            "kills": 6502.195079276952
+            "kills": 350000000
         }),
         new OutpostListingBase(24, <OutpostListingModel>{
             "position": 25,
             "map": "Dwarven Lower Village",
             "world": "Blunder Hills",
-            "kills": 9516.122675141522
+            "kills": 1500000000
         }),
         new OutpostListingBase(25, <OutpostListingModel>{
             "position": 26,
             "map": "Crimsondrop Cave",
             "world": "Blunder Hills",
-            "kills": 14718.416325000004
+            "kills": 8000000000
         }),
         new OutpostListingBase(26, <OutpostListingModel>{
             "position": 27,
@@ -172,13 +172,13 @@ export const initOutpostListingRepo = () => {
             "position": 28,
             "map": "Glistening Gallows",
             "world": "Blunder Hills",
-            "kills": 30922.19464197835
+            "kills": 25000000000
         }),
         new OutpostListingBase(28, <OutpostListingModel>{
             "position": 29,
             "map": "Blunder Mountain Core",
             "world": "Blunder Hills",
-            "kills": 48470.247178500016
+            "kills": 100000000000
         }),
         new OutpostListingBase(29, <OutpostListingModel>{
             "position": 30,

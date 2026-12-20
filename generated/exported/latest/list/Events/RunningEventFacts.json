@@ -1,28 +1,29 @@
 [
   {
     "key": "running",
-    "serverKeys": ["SpoopyYes"],
+    "serverKeys": ["Snowgoog"],
     "epochs": [
       {
-        "epoch": 1794211200000,
-        "test": "17942112e5>c.asNumber(a.engine.getGameAttribute(\"NONdummies\")[10])"
+        "epoch": 1799654400000,
+        "test": "17996544e5>c.asNumber(a.engine.getGameAttribute(\"NONdummies\")[10])"
       },
       {
-        "epoch": 1794211200000,
-        "test": "c.asNumber(a.engine.getGameAttribute(\"NONdummies\")[10])<17942112e5+864e5*Math.max(0,u.getServerVarLoad(\"EventTimerBypass\"))"
+        "epoch": 1799654400000,
+        "test": "c.asNumber(a.engine.getGameAttribute(\"NONdummies\")[10])<17996544e5+864e5*Math.max(0,t.getServerVarLoad(\"EventTimerBypass\"))"
       }
     ],
     "names": {
-      "Event_EndedSentence": "Event_ends_Nov_9th",
-      "Event_EndedSentence2": "Event_ends_Nov_9th",
-      "Event_NPCtype": "Falloween_Pumpkin",
-      "Event_CritterTown": "Critter5",
-      "Event_Game_Name": "The_Wheel",
-      "Event_BoxDrop": "Quest79",
-      "Event_BigPetName": "Pipsqueak",
-      "Event_BoxDropNAME": "Treats",
-      "Event_InProgSentence": "Get_Event_Points_by_spinning_the_Wheel!_Collect_50_Treats",
-      "Event_SpectacularPetType": "173",
+      "Event_EndedSentence": "Event_ends_Jan_4th",
+      "Event_EndedSentence2": "Event_ends_Jan_4th",
+      "Event_NPCtype": "Giftmas_Blobulyte",
+      "Event_CritterTown": "Critter7",
+      "Event_Game_Name": "The_Ticket",
+      "Event_BoxDrop": "Quest113",
+      "Event_BigPetName": "Guppy",
+      "Event_BoxDropNAME": "Presents",
+      "Event_InProgSentence": "Get_Event_Points_by_playing_the_Ticket!_Collect_50_Presents",
+      "Event_GameAnimation": "Ticketz",
+      "Event_SpectacularPetType": "178",
       "Event_SpectacularPetCost": "390"
     },
     "pityStarts": [

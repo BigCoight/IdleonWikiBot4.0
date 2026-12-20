@@ -4962,7 +4962,7 @@ export const initNpcRepo = () => {
                     "index": 11,
                     "kind": "None",
                     "text": new GameText("That's_a_great_choice!_I'm_curious_to_see_which_class_you_pick_on_your_next_character..._you'll_see_what_I_mean!"),
-                    "nextIndex": 12,
+                    "nextIndex": 11,
                     "levelRequirement": undefined,
                     "levelType": undefined,
                     "questIndex": undefined,

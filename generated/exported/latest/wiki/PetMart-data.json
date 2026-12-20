@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -16,8 +16,8 @@
     "template": "TableNote"
    },
    "values": {
-    "day": 299,
-    "date": "2026-12-13",
+    "day": 304,
+    "date": "2026-12-18",
     "badges": [
      10,
      15,
@@ -66,89 +66,89 @@
    ],
    "rows": [
     {
-     "name": "Rift Slug",
+     "name": "Pufferblob",
      "mart": "Pet Mart",
-     "picture_file": "Rift Slug Idle.gif",
-     "price": 3150,
-     "was": 3500,
-     "discount": 10
-    },
-    {
-     "name": "Equinox Broadbass",
-     "mart": "Pet Mart",
-     "picture_file": "Equinox Broadbass Idle.gif",
-     "price": 500,
+     "picture_file": "Pufferblob Idle.gif",
+     "price": 2750,
      "was": null,
      "discount": null
     },
     {
-     "name": "Shellslug",
+     "name": "Molti",
      "mart": "Pet Mart",
-     "picture_file": "Shellslug Idle.gif",
-     "price": 875,
-     "was": 1250,
-     "discount": 30
+     "picture_file": "Molti Idle.gif",
+     "price": 350,
+     "was": null,
+     "discount": null
+    },
+    {
+     "name": "Litterfish",
+     "mart": "Pet Mart",
+     "picture_file": "Litterfish Idle.gif",
+     "price": 480,
+     "was": 600,
+     "discount": 20
+    },
+    {
+     "name": "Mafioso",
+     "mart": "Pet Mart",
+     "picture_file": "Mafioso Idle.gif",
+     "price": 150,
+     "was": null,
+     "discount": null
     },
     {
      "name": "Spearfish",
      "mart": "Pet Mart",
      "picture_file": "Spearfish Idle.gif",
-     "price": 440,
-     "was": 550,
-     "discount": 20
-    },
-    {
-     "name": "Frog",
-     "mart": "Pet Mart",
-     "picture_file": "Frog Idle.gif",
-     "price": 240,
+     "price": 550,
      "was": null,
      "discount": null
     },
     {
-     "name": "Mr Pig",
+     "name": "Ancient Golem",
      "mart": "Pet Mart+",
-     "picture_file": "Mr Pig Idle.gif",
-     "price": 3500,
+     "picture_file": "Ancient Golem Idle.gif",
+     "price": 4700,
      "was": null,
      "discount": null
     },
     {
-     "name": "Abacus Frog",
+     "name": "Sandy Pot",
      "mart": "Pet Mart+",
-     "picture_file": "Abacus Frog Idle.gif",
-     "price": 1000,
+     "picture_file": "Sandy Pot Idle.gif",
+     "price": 800,
      "was": null,
      "discount": null
     },
     {
-     "name": "Frog",
+     "name": "Bloque",
      "mart": "Pet Mart+",
-     "picture_file": "Frog Idle.gif",
-     "price": 600,
-     "was": null,
-     "discount": null
+     "picture_file": "Bloque Idle.gif",
+     "price": 630,
+     "was": 700,
+     "discount": 10
     },
     {
-     "name": "Leek Spirit",
+     "name": "Whale",
      "mart": "Pet Mart+",
-     "picture_file": "Leek Spirit Idle.gif",
-     "price": 2900,
-     "was": null,
-     "discount": null
+     "picture_file": "Whale Idle.gif",
+     "price": 2520,
+     "was": 2800,
+     "discount": 10
     },
     {
-     "name": "Poisonic Frog",
+     "name": "Valenslime",
      "mart": "Pet Mart+",
-     "picture_file": "Poisonic Frog Idle.gif",
-     "price": 1500,
+     "picture_file": "Valenslime Idle.gif",
+     "price": 500,
      "was": null,
      "discount": null
     }
    ],
    "constant": {
-    "day": 299,
-    "date": "2026-12-13"
+    "day": 304,
+    "date": "2026-12-18"
    },
    "fields": [
     "date",
@@ -612,6 +612,13 @@
      "first": "2026-10-22"
     },
     {
+     "name": "Rift Hivemind",
+     "mart": "Pet Mart+",
+     "picture_file": "Rift Hivemind Idle.gif",
+     "base": 3500,
+     "first": "2026-12-16"
+    },
+    {
      "name": "Boomy Mine",
      "mart": "Pet Mart+",
      "picture_file": "Boomy Mine Idle.gif",
@@ -700,9 +707,9 @@
     "template": "TableNote"
    },
    "values": {
-    "days": 62,
+    "days": 67,
     "firstDate": "2026-10-13",
-    "lastDate": "2026-12-13",
+    "lastDate": "2026-12-18",
     "graphFrom": 30
    },
    "columns": [
@@ -770,12 +777,25 @@
    ],
    "rows": [
     {
+     "name": "Crystal Custard",
+     "mart": "Pet Mart",
+     "picture_file": "Crystal Custard Idle.gif",
+     "base": 1250,
+     "seen": 14,
+     "share": 0.208955223880597,
+     "discounted": 4,
+     "deepest": 10,
+     "last": "2026-12-15",
+     "mean_gap": 3.9,
+     "longest_gap": 10
+    },
+    {
      "name": "Balloonfish",
      "mart": "Pet Mart",
      "picture_file": "Balloonfish Idle.gif",
      "base": 3100,
      "seen": 13,
-     "share": 0.20967741935483872,
+     "share": 0.19402985074626866,
      "discounted": 0,
      "deepest": null,
      "last": "2026-12-12",
@@ -783,16 +803,42 @@
      "longest_gap": 13
     },
     {
-     "name": "Crystal Custard",
+     "name": "Bloque",
      "mart": "Pet Mart",
-     "picture_file": "Crystal Custard Idle.gif",
-     "base": 1250,
+     "picture_file": "Bloque Idle.gif",
+     "base": 250,
      "seen": 13,
-     "share": 0.20967741935483872,
-     "discounted": 4,
+     "share": 0.19402985074626866,
+     "discounted": 1,
+     "deepest": 30,
+     "last": "2026-12-15",
+     "mean_gap": 5.1,
+     "longest_gap": 11
+    },
+    {
+     "name": "Crystal Cuttlefish",
+     "mart": "Pet Mart",
+     "picture_file": "Crystal Cuttlefish Idle.gif",
+     "base": 1200,
+     "seen": 13,
+     "share": 0.19402985074626866,
+     "discounted": 1,
+     "deepest": 20,
+     "last": "2026-12-16",
+     "mean_gap": 5.1,
+     "longest_gap": 11
+    },
+    {
+     "name": "Mafioso",
+     "mart": "Pet Mart",
+     "picture_file": "Mafioso Idle.gif",
+     "base": 150,
+     "seen": 13,
+     "share": 0.19402985074626866,
+     "discounted": 1,
      "deepest": 10,
-     "last": "2026-12-12",
-     "mean_gap": 4,
+     "last": "2026-12-18",
+     "mean_gap": 5.4,
      "longest_gap": 10
     },
     {
@@ -801,7 +847,7 @@
      "picture_file": "Mashed Potato Idle.gif",
      "base": 550,
      "seen": 13,
-     "share": 0.20967741935483872,
+     "share": 0.19402985074626866,
      "discounted": 4,
      "deepest": 20,
      "last": "2026-12-05",
@@ -809,43 +855,30 @@
      "longest_gap": 11
     },
     {
-     "name": "Bloque",
-     "mart": "Pet Mart",
-     "picture_file": "Bloque Idle.gif",
-     "base": 250,
-     "seen": 12,
-     "share": 0.1935483870967742,
-     "discounted": 1,
-     "deepest": 30,
-     "last": "2026-12-07",
-     "mean_gap": 4.9,
-     "longest_gap": 11
-    },
-    {
-     "name": "Crystal Cuttlefish",
-     "mart": "Pet Mart",
-     "picture_file": "Crystal Cuttlefish Idle.gif",
-     "base": 1200,
-     "seen": 12,
-     "share": 0.1935483870967742,
-     "discounted": 1,
-     "deepest": 20,
-     "last": "2026-12-12",
-     "mean_gap": 5.3,
-     "longest_gap": 11
-    },
-    {
      "name": "Poisonic Frog",
      "mart": "Pet Mart",
      "picture_file": "Poisonic Frog Idle.gif",
      "base": 150,
-     "seen": 12,
-     "share": 0.1935483870967742,
+     "seen": 13,
+     "share": 0.19402985074626866,
      "discounted": 2,
      "deepest": 20,
-     "last": "2026-12-09",
-     "mean_gap": 4.4,
+     "last": "2026-12-16",
+     "mean_gap": 4.7,
      "longest_gap": 9
+    },
+    {
+     "name": "Spearfish",
+     "mart": "Pet Mart",
+     "picture_file": "Spearfish Idle.gif",
+     "base": 550,
+     "seen": 13,
+     "share": 0.19402985074626866,
+     "discounted": 6,
+     "deepest": 20,
+     "last": "2026-12-18",
+     "mean_gap": 5.2,
+     "longest_gap": 14
     },
     {
      "name": "Slime",
@@ -853,7 +886,7 @@
      "picture_file": "Slime Idle.gif",
      "base": 275,
      "seen": 12,
-     "share": 0.1935483870967742,
+     "share": 0.1791044776119403,
      "discounted": 1,
      "deepest": 20,
      "last": "2026-12-12",
@@ -861,17 +894,17 @@
      "longest_gap": 12
     },
     {
-     "name": "Spearfish",
+     "name": "Crystal Capybara",
      "mart": "Pet Mart",
-     "picture_file": "Spearfish Idle.gif",
-     "base": 550,
-     "seen": 12,
-     "share": 0.1935483870967742,
-     "discounted": 6,
+     "picture_file": "Crystal Capybara Idle.gif",
+     "base": 1200,
+     "seen": 11,
+     "share": 0.16417910447761194,
+     "discounted": 3,
      "deepest": 20,
-     "last": "2026-12-13",
-     "mean_gap": 5.3,
-     "longest_gap": 14
+     "last": "2026-12-17",
+     "mean_gap": 6,
+     "longest_gap": 11
     },
     {
      "name": "Eamsy Earl",
@@ -879,7 +912,7 @@
      "picture_file": "Eamsy Earl Idle.gif",
      "base": 1150,
      "seen": 11,
-     "share": 0.1774193548387097,
+     "share": 0.16417910447761194,
      "discounted": 1,
      "deepest": 10,
      "last": "2026-12-07",
@@ -887,17 +920,17 @@
      "longest_gap": 13
     },
     {
-     "name": "Mafioso",
+     "name": "Gigafrog",
      "mart": "Pet Mart",
-     "picture_file": "Mafioso Idle.gif",
-     "base": 150,
+     "picture_file": "Gigafrog Idle.gif",
+     "base": 600,
      "seen": 11,
-     "share": 0.1774193548387097,
-     "discounted": 1,
-     "deepest": 10,
-     "last": "2026-12-06",
-     "mean_gap": 5.3,
-     "longest_gap": 10
+     "share": 0.16417910447761194,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-17",
+     "mean_gap": 6.5,
+     "longest_gap": 15
     },
     {
      "name": "Purp Mushroom",
@@ -905,7 +938,7 @@
      "picture_file": "Purp Mushroom Idle.gif",
      "base": 100,
      "seen": 11,
-     "share": 0.1774193548387097,
+     "share": 0.16417910447761194,
      "discounted": 2,
      "deepest": 30,
      "last": "2026-12-12",
@@ -913,12 +946,25 @@
      "longest_gap": 15
     },
     {
+     "name": "Ancient Golem",
+     "mart": "Pet Mart",
+     "picture_file": "Ancient Golem Idle.gif",
+     "base": 3800,
+     "seen": 10,
+     "share": 0.14925373134328357,
+     "discounted": 2,
+     "deepest": 20,
+     "last": "2026-12-15",
+     "mean_gap": 5.2,
+     "longest_gap": 13
+    },
+    {
      "name": "Biggole Mole",
      "mart": "Pet Mart",
      "picture_file": "Biggole Mole Idle.gif",
      "base": 1150,
      "seen": 10,
-     "share": 0.16129032258064516,
+     "share": 0.14925373134328357,
      "discounted": 1,
      "deepest": 10,
      "last": "2026-12-09",
@@ -926,43 +972,43 @@
      "longest_gap": 13
     },
     {
-     "name": "Gigafrog",
+     "name": "Litterfish",
      "mart": "Pet Mart",
-     "picture_file": "Gigafrog Idle.gif",
+     "picture_file": "Litterfish Idle.gif",
      "base": 600,
      "seen": 10,
-     "share": 0.16129032258064516,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-12-10",
-     "mean_gap": 6.4,
-     "longest_gap": 15
-    },
-    {
-     "name": "Ancient Golem",
-     "mart": "Pet Mart",
-     "picture_file": "Ancient Golem Idle.gif",
-     "base": 3800,
-     "seen": 9,
-     "share": 0.14516129032258066,
+     "share": 0.14925373134328357,
      "discounted": 2,
      "deepest": 20,
-     "last": "2026-12-05",
-     "mean_gap": 4.8,
-     "longest_gap": 13
+     "last": "2026-12-18",
+     "mean_gap": 6.7,
+     "longest_gap": 17
     },
     {
-     "name": "Crystal Capybara",
+     "name": "Molti",
      "mart": "Pet Mart",
-     "picture_file": "Crystal Capybara Idle.gif",
-     "base": 1200,
-     "seen": 9,
-     "share": 0.14516129032258066,
+     "picture_file": "Molti Idle.gif",
+     "base": 350,
+     "seen": 10,
+     "share": 0.14925373134328357,
      "discounted": 2,
      "deepest": 10,
-     "last": "2026-12-09",
+     "last": "2026-12-18",
      "mean_gap": 6.4,
-     "longest_gap": 11
+     "longest_gap": 18
+    },
+    {
+     "name": "Baby Boa",
+     "mart": "Pet Mart",
+     "picture_file": "Baby Boa Idle.gif",
+     "base": 125,
+     "seen": 9,
+     "share": 0.13432835820895522,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-16",
+     "mean_gap": 7.8,
+     "longest_gap": 13
     },
     {
      "name": "Equinox Broadbass",
@@ -970,7 +1016,7 @@
      "picture_file": "Equinox Broadbass Idle.gif",
      "base": 500,
      "seen": 9,
-     "share": 0.14516129032258066,
+     "share": 0.13432835820895522,
      "discounted": 0,
      "deepest": null,
      "last": "2026-12-13",
@@ -978,17 +1024,69 @@
      "longest_gap": 19
     },
     {
-     "name": "Litterfish",
+     "name": "Leek Spirit",
      "mart": "Pet Mart",
-     "picture_file": "Litterfish Idle.gif",
-     "base": 600,
+     "picture_file": "Leek Spirit Idle.gif",
+     "base": 1250,
      "seen": 9,
-     "share": 0.14516129032258066,
-     "discounted": 1,
-     "deepest": 20,
-     "last": "2026-12-09",
-     "mean_gap": 6.4,
-     "longest_gap": 17
+     "share": 0.13432835820895522,
+     "discounted": 3,
+     "deepest": 50,
+     "last": "2026-12-16",
+     "mean_gap": 7.9,
+     "longest_gap": 20
+    },
+    {
+     "name": "Pufferblob",
+     "mart": "Pet Mart",
+     "picture_file": "Pufferblob Idle.gif",
+     "base": 2750,
+     "seen": 9,
+     "share": 0.13432835820895522,
+     "discounted": 3,
+     "deepest": 10,
+     "last": "2026-12-18",
+     "mean_gap": 7.8,
+     "longest_gap": 30
+    },
+    {
+     "name": "Quenchie",
+     "mart": "Pet Mart",
+     "picture_file": "Quenchie Idle.gif",
+     "base": 125,
+     "seen": 9,
+     "share": 0.13432835820895522,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-17",
+     "mean_gap": 7.2,
+     "longest_gap": 20
+    },
+    {
+     "name": "Rift Slug",
+     "mart": "Pet Mart",
+     "picture_file": "Rift Slug Idle.gif",
+     "base": 3500,
+     "seen": 9,
+     "share": 0.13432835820895522,
+     "discounted": 3,
+     "deepest": 30,
+     "last": "2026-12-17",
+     "mean_gap": 8,
+     "longest_gap": 22
+    },
+    {
+     "name": "Sandy Pot",
+     "mart": "Pet Mart",
+     "picture_file": "Sandy Pot Idle.gif",
+     "base": 260,
+     "seen": 9,
+     "share": 0.13432835820895522,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-16",
+     "mean_gap": 7.5,
+     "longest_gap": 16
     },
     {
      "name": "Sheepie",
@@ -996,7 +1094,7 @@
      "picture_file": "Sheepie Idle.gif",
      "base": 375,
      "seen": 9,
-     "share": 0.14516129032258066,
+     "share": 0.13432835820895522,
      "discounted": 2,
      "deepest": 20,
      "last": "2026-12-09",
@@ -1009,7 +1107,7 @@
      "picture_file": "Shellslug Idle.gif",
      "base": 1250,
      "seen": 9,
-     "share": 0.14516129032258066,
+     "share": 0.13432835820895522,
      "discounted": 4,
      "deepest": 30,
      "last": "2026-12-13",
@@ -1017,43 +1115,30 @@
      "longest_gap": 18
     },
     {
-     "name": "Baby Boa",
+     "name": "Bored Bean",
      "mart": "Pet Mart",
-     "picture_file": "Baby Boa Idle.gif",
-     "base": 125,
+     "picture_file": "Bored Bean Idle.gif",
+     "base": 325,
      "seen": 8,
-     "share": 0.12903225806451613,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-12-05",
-     "mean_gap": 7.3,
-     "longest_gap": 13
+     "share": 0.11940298507462686,
+     "discounted": 1,
+     "deepest": 20,
+     "last": "2026-12-16",
+     "mean_gap": 6.9,
+     "longest_gap": 22
     },
     {
-     "name": "Leek Spirit",
+     "name": "Flying Worm",
      "mart": "Pet Mart",
-     "picture_file": "Leek Spirit Idle.gif",
-     "base": 1250,
+     "picture_file": "Flying Worm Idle.gif",
+     "base": 500,
      "seen": 8,
-     "share": 0.12903225806451613,
-     "discounted": 3,
-     "deepest": 50,
-     "last": "2026-12-12",
-     "mean_gap": 8.3,
-     "longest_gap": 20
-    },
-    {
-     "name": "Molti",
-     "mart": "Pet Mart",
-     "picture_file": "Molti Idle.gif",
-     "base": 350,
-     "seen": 8,
-     "share": 0.12903225806451613,
+     "share": 0.11940298507462686,
      "discounted": 2,
      "deepest": 10,
-     "last": "2026-12-12",
-     "mean_gap": 7.4,
-     "longest_gap": 18
+     "last": "2026-12-17",
+     "mean_gap": 9.1,
+     "longest_gap": 17
     },
     {
      "name": "Rift Jocund",
@@ -1061,7 +1146,7 @@
      "picture_file": "Rift Jocund Idle.gif",
      "base": 2900,
      "seen": 8,
-     "share": 0.12903225806451613,
+     "share": 0.11940298507462686,
      "discounted": 3,
      "deepest": 50,
      "last": "2026-11-24",
@@ -1069,38 +1154,12 @@
      "longest_gap": 12
     },
     {
-     "name": "Sandy Pot",
-     "mart": "Pet Mart",
-     "picture_file": "Sandy Pot Idle.gif",
-     "base": 260,
-     "seen": 8,
-     "share": 0.12903225806451613,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-11-29",
-     "mean_gap": 6.3,
-     "longest_gap": 13
-    },
-    {
-     "name": "Bored Bean",
-     "mart": "Pet Mart",
-     "picture_file": "Bored Bean Idle.gif",
-     "base": 325,
-     "seen": 7,
-     "share": 0.11290322580645161,
-     "discounted": 1,
-     "deepest": 20,
-     "last": "2026-12-02",
-     "mean_gap": 5.8,
-     "longest_gap": 22
-    },
-    {
      "name": "Dedotated Ram",
      "mart": "Pet Mart",
      "picture_file": "Dedotated Ram Idle.gif",
      "base": 1600,
      "seen": 7,
-     "share": 0.11290322580645161,
+     "share": 0.1044776119402985,
      "discounted": 1,
      "deepest": 15,
      "last": "2026-12-09",
@@ -1108,25 +1167,12 @@
      "longest_gap": 12
     },
     {
-     "name": "Flying Worm",
-     "mart": "Pet Mart",
-     "picture_file": "Flying Worm Idle.gif",
-     "base": 500,
-     "seen": 7,
-     "share": 0.11290322580645161,
-     "discounted": 1,
-     "deepest": 10,
-     "last": "2026-12-05",
-     "mean_gap": 8.7,
-     "longest_gap": 17
-    },
-    {
      "name": "Green Mushroom",
      "mart": "Pet Mart",
      "picture_file": "Green Mushroom Idle.gif",
      "base": 100,
      "seen": 7,
-     "share": 0.11290322580645161,
+     "share": 0.1044776119402985,
      "discounted": 1,
      "deepest": 15,
      "last": "2026-12-04",
@@ -1134,51 +1180,12 @@
      "longest_gap": 20
     },
     {
-     "name": "Pufferblob",
-     "mart": "Pet Mart",
-     "picture_file": "Pufferblob Idle.gif",
-     "base": 2750,
-     "seen": 7,
-     "share": 0.11290322580645161,
-     "discounted": 3,
-     "deepest": 10,
-     "last": "2026-12-12",
-     "mean_gap": 9.3,
-     "longest_gap": 30
-    },
-    {
-     "name": "Quenchie",
-     "mart": "Pet Mart",
-     "picture_file": "Quenchie Idle.gif",
-     "base": 125,
-     "seen": 7,
-     "share": 0.11290322580645161,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-12-12",
-     "mean_gap": 8.8,
-     "longest_gap": 20
-    },
-    {
-     "name": "Rift Slug",
-     "mart": "Pet Mart",
-     "picture_file": "Rift Slug Idle.gif",
-     "base": 3500,
-     "seen": 7,
-     "share": 0.11290322580645161,
-     "discounted": 3,
-     "deepest": 30,
-     "last": "2026-12-13",
-     "mean_gap": 10,
-     "longest_gap": 22
-    },
-    {
      "name": "Samurai Guardian",
      "mart": "Pet Mart",
      "picture_file": "Samurai Guardian Idle.gif",
      "base": 3300,
      "seen": 7,
-     "share": 0.11290322580645161,
+     "share": 0.1044776119402985,
      "discounted": 2,
      "deepest": 30,
      "last": "2026-12-07",
@@ -1191,7 +1198,7 @@
      "picture_file": "Frog Idle.gif",
      "base": 240,
      "seen": 4,
-     "share": 0.06451612903225806,
+     "share": 0.05970149253731343,
      "discounted": 1,
      "deepest": 10,
      "last": "2026-12-13",
@@ -1204,7 +1211,7 @@
      "picture_file": "Whallamus Idle.gif",
      "base": 3400,
      "seen": 4,
-     "share": 0.06451612903225806,
+     "share": 0.05970149253731343,
      "discounted": 2,
      "deepest": 20,
      "last": "2026-11-22",
@@ -1216,51 +1223,64 @@
      "mart": "Pet Mart+",
      "picture_file": "Poisonic Frog Idle.gif",
      "base": 1500,
-     "seen": 16,
-     "share": 0.25806451612903225,
-     "discounted": 4,
+     "seen": 17,
+     "share": 0.2537313432835821,
+     "discounted": 5,
      "deepest": 30,
-     "last": "2026-12-13",
-     "mean_gap": 3.7,
+     "last": "2026-12-16",
+     "mean_gap": 3.6,
      "longest_gap": 8
-    },
-    {
-     "name": "Sandy Pot",
-     "mart": "Pet Mart+",
-     "picture_file": "Sandy Pot Idle.gif",
-     "base": 800,
-     "seen": 16,
-     "share": 0.25806451612903225,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-12-12",
-     "mean_gap": 3.5,
-     "longest_gap": 6
     },
     {
      "name": "Purp Mushroom",
      "mart": "Pet Mart+",
      "picture_file": "Purp Mushroom Idle.gif",
      "base": 600,
-     "seen": 15,
-     "share": 0.24193548387096775,
-     "discounted": 1,
+     "seen": 17,
+     "share": 0.2537313432835821,
+     "discounted": 2,
      "deepest": 10,
-     "last": "2026-12-12",
-     "mean_gap": 4.2,
+     "last": "2026-12-16",
+     "mean_gap": 3.9,
      "longest_gap": 9
+    },
+    {
+     "name": "Sandy Pot",
+     "mart": "Pet Mart+",
+     "picture_file": "Sandy Pot Idle.gif",
+     "base": 800,
+     "seen": 17,
+     "share": 0.2537313432835821,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-18",
+     "mean_gap": 3.7,
+     "longest_gap": 7
     },
     {
      "name": "Abacus Frog",
      "mart": "Pet Mart+",
      "picture_file": "Abacus Frog Idle.gif",
      "base": 1000,
-     "seen": 14,
-     "share": 0.22580645161290322,
-     "discounted": 1,
-     "deepest": 10,
-     "last": "2026-12-13",
-     "mean_gap": 4.7,
+     "seen": 15,
+     "share": 0.22388059701492538,
+     "discounted": 2,
+     "deepest": 20,
+     "last": "2026-12-17",
+     "mean_gap": 4.6,
+     "longest_gap": 8
+    },
+    {
+     "name": "Dedotated Ram",
+     "mart": "Pet Mart+",
+     "picture_file": "Dedotated Ram Idle.gif",
+     "base": 2100,
+     "seen": 15,
+     "share": 0.22388059701492538,
+     "discounted": 4,
+     "deepest": 30,
+     "last": "2026-12-16",
+     "mean_gap": 4.6,
      "longest_gap": 8
     },
     {
@@ -1268,13 +1288,39 @@
      "mart": "Pet Mart+",
      "picture_file": "Molti Idle.gif",
      "base": 1400,
-     "seen": 14,
-     "share": 0.22580645161290322,
-     "discounted": 4,
-     "deepest": 10,
-     "last": "2026-12-12",
-     "mean_gap": 4.5,
+     "seen": 15,
+     "share": 0.22388059701492538,
+     "discounted": 5,
+     "deepest": 15,
+     "last": "2026-12-15",
+     "mean_gap": 4.4,
      "longest_gap": 10
+    },
+    {
+     "name": "Clammie",
+     "mart": "Pet Mart+",
+     "picture_file": "Clammie Idle.gif",
+     "base": 1200,
+     "seen": 14,
+     "share": 0.208955223880597,
+     "discounted": 2,
+     "deepest": 15,
+     "last": "2026-12-17",
+     "mean_gap": 4.8,
+     "longest_gap": 11
+    },
+    {
+     "name": "Santa Snake",
+     "mart": "Pet Mart+",
+     "picture_file": "Santa Snake Idle.gif",
+     "base": 450,
+     "seen": 14,
+     "share": 0.208955223880597,
+     "discounted": 8,
+     "deepest": 30,
+     "last": "2026-12-16",
+     "mean_gap": 4.8,
+     "longest_gap": 19
     },
     {
      "name": "Bored Bean",
@@ -1282,7 +1328,7 @@
      "picture_file": "Bored Bean Idle.gif",
      "base": 1200,
      "seen": 13,
-     "share": 0.20967741935483872,
+     "share": 0.19402985074626866,
      "discounted": 3,
      "deepest": 20,
      "last": "2026-12-12",
@@ -1290,43 +1336,17 @@
      "longest_gap": 11
     },
     {
-     "name": "Clammie",
+     "name": "Gelatinous Cuboid",
      "mart": "Pet Mart+",
-     "picture_file": "Clammie Idle.gif",
-     "base": 1200,
+     "picture_file": "Gelatinous Cuboid Idle.gif",
+     "base": 2500,
      "seen": 13,
-     "share": 0.20967741935483872,
+     "share": 0.19402985074626866,
      "discounted": 2,
-     "deepest": 15,
-     "last": "2026-12-06",
-     "mean_gap": 4.3,
-     "longest_gap": 9
-    },
-    {
-     "name": "Dedotated Ram",
-     "mart": "Pet Mart+",
-     "picture_file": "Dedotated Ram Idle.gif",
-     "base": 2100,
-     "seen": 13,
-     "share": 0.20967741935483872,
-     "discounted": 4,
-     "deepest": 30,
-     "last": "2026-12-09",
-     "mean_gap": 4.7,
-     "longest_gap": 8
-    },
-    {
-     "name": "Santa Snake",
-     "mart": "Pet Mart+",
-     "picture_file": "Santa Snake Idle.gif",
-     "base": 450,
-     "seen": 13,
-     "share": 0.20967741935483872,
-     "discounted": 8,
-     "deepest": 30,
-     "last": "2026-12-12",
-     "mean_gap": 4.9,
-     "longest_gap": 19
+     "deepest": 50,
+     "last": "2026-12-17",
+     "mean_gap": 5.1,
+     "longest_gap": 13
     },
     {
      "name": "Squirrel",
@@ -1334,7 +1354,7 @@
      "picture_file": "Squirrel Idle.gif",
      "base": 2700,
      "seen": 13,
-     "share": 0.20967741935483872,
+     "share": 0.19402985074626866,
      "discounted": 0,
      "deepest": null,
      "last": "2026-12-12",
@@ -1342,12 +1362,38 @@
      "longest_gap": 15
     },
     {
+     "name": "Cool Bird",
+     "mart": "Pet Mart+",
+     "picture_file": "Cool Bird Idle.gif",
+     "base": 2500,
+     "seen": 12,
+     "share": 0.1791044776119403,
+     "discounted": 3,
+     "deepest": 50,
+     "last": "2026-12-17",
+     "mean_gap": 5.8,
+     "longest_gap": 11
+    },
+    {
+     "name": "Frog",
+     "mart": "Pet Mart+",
+     "picture_file": "Frog Idle.gif",
+     "base": 600,
+     "seen": 12,
+     "share": 0.1791044776119403,
+     "discounted": 2,
+     "deepest": 20,
+     "last": "2026-12-16",
+     "mean_gap": 5.5,
+     "longest_gap": 11
+    },
+    {
      "name": "Leek Spirit",
      "mart": "Pet Mart+",
      "picture_file": "Leek Spirit Idle.gif",
      "base": 2900,
      "seen": 12,
-     "share": 0.1935483870967742,
+     "share": 0.1791044776119403,
      "discounted": 2,
      "deepest": 15,
      "last": "2026-12-13",
@@ -1355,41 +1401,15 @@
      "longest_gap": 15
     },
     {
-     "name": "Frog",
-     "mart": "Pet Mart+",
-     "picture_file": "Frog Idle.gif",
-     "base": 600,
-     "seen": 11,
-     "share": 0.1774193548387097,
-     "discounted": 2,
-     "deepest": 20,
-     "last": "2026-12-13",
-     "mean_gap": 5.8,
-     "longest_gap": 11
-    },
-    {
-     "name": "Gelatinous Cuboid",
-     "mart": "Pet Mart+",
-     "picture_file": "Gelatinous Cuboid Idle.gif",
-     "base": 2500,
-     "seen": 11,
-     "share": 0.1774193548387097,
-     "discounted": 1,
-     "deepest": 50,
-     "last": "2026-12-02",
-     "mean_gap": 4.6,
-     "longest_gap": 11
-    },
-    {
      "name": "Sheepie",
      "mart": "Pet Mart+",
      "picture_file": "Sheepie Idle.gif",
      "base": 1500,
-     "seen": 11,
-     "share": 0.1774193548387097,
+     "seen": 12,
+     "share": 0.1791044776119403,
      "discounted": 4,
      "deepest": 50,
-     "last": "2026-12-10",
+     "last": "2026-12-16",
      "mean_gap": 5.4,
      "longest_gap": 10
     },
@@ -1398,26 +1418,13 @@
      "mart": "Pet Mart+",
      "picture_file": "Whale Idle.gif",
      "base": 2800,
-     "seen": 11,
-     "share": 0.1774193548387097,
-     "discounted": 3,
+     "seen": 12,
+     "share": 0.1791044776119403,
+     "discounted": 4,
      "deepest": 20,
-     "last": "2026-12-07",
-     "mean_gap": 4.9,
+     "last": "2026-12-18",
+     "mean_gap": 5.5,
      "longest_gap": 12
-    },
-    {
-     "name": "Cool Bird",
-     "mart": "Pet Mart+",
-     "picture_file": "Cool Bird Idle.gif",
-     "base": 2500,
-     "seen": 10,
-     "share": 0.16129032258064516,
-     "discounted": 2,
-     "deepest": 50,
-     "last": "2026-12-12",
-     "mean_gap": 6.4,
-     "longest_gap": 11
     },
     {
      "name": "Crystal Custard",
@@ -1425,7 +1432,7 @@
      "picture_file": "Crystal Custard Idle.gif",
      "base": 1750,
      "seen": 10,
-     "share": 0.16129032258064516,
+     "share": 0.14925373134328357,
      "discounted": 3,
      "deepest": 50,
      "last": "2026-12-12",
@@ -1438,7 +1445,7 @@
      "picture_file": "Magician Grub Idle.gif",
      "base": 2500,
      "seen": 10,
-     "share": 0.16129032258064516,
+     "share": 0.14925373134328357,
      "discounted": 1,
      "deepest": 10,
      "last": "2026-12-10",
@@ -1450,13 +1457,26 @@
      "mart": "Pet Mart+",
      "picture_file": "Valenslime Idle.gif",
      "base": 500,
-     "seen": 9,
-     "share": 0.14516129032258066,
+     "seen": 10,
+     "share": 0.14925373134328357,
      "discounted": 1,
      "deepest": 20,
-     "last": "2026-12-04",
-     "mean_gap": 6.5,
-     "longest_gap": 13
+     "last": "2026-12-18",
+     "mean_gap": 7.3,
+     "longest_gap": 14
+    },
+    {
+     "name": "Crystal Glunko",
+     "mart": "Pet Mart+",
+     "picture_file": "Crystal Glunko Idle.gif",
+     "base": 4000,
+     "seen": 8,
+     "share": 0.11940298507462686,
+     "discounted": 3,
+     "deepest": 20,
+     "last": "2026-12-16",
+     "mean_gap": 9.1,
+     "longest_gap": 20
     },
     {
      "name": "Magni Pufferfin",
@@ -1464,7 +1484,7 @@
      "picture_file": "Magni Pufferfin Idle.gif",
      "base": 4750,
      "seen": 8,
-     "share": 0.12903225806451613,
+     "share": 0.11940298507462686,
      "discounted": 1,
      "deepest": 10,
      "last": "2026-12-09",
@@ -1477,7 +1497,7 @@
      "picture_file": "Quenchie Idle.gif",
      "base": 1400,
      "seen": 8,
-     "share": 0.12903225806451613,
+     "share": 0.11940298507462686,
      "discounted": 2,
      "deepest": 15,
      "last": "2026-12-09",
@@ -1485,17 +1505,30 @@
      "longest_gap": 15
     },
     {
-     "name": "Crystal Glunko",
+     "name": "Bloque",
      "mart": "Pet Mart+",
-     "picture_file": "Crystal Glunko Idle.gif",
-     "base": 4000,
+     "picture_file": "Bloque Idle.gif",
+     "base": 700,
      "seen": 7,
-     "share": 0.11290322580645161,
-     "discounted": 2,
-     "deepest": 20,
-     "last": "2026-12-12",
-     "mean_gap": 10,
-     "longest_gap": 20
+     "share": 0.1044776119402985,
+     "discounted": 4,
+     "deepest": 10,
+     "last": "2026-12-18",
+     "mean_gap": 10.5,
+     "longest_gap": 43
+    },
+    {
+     "name": "Ancient Golem",
+     "mart": "Pet Mart+",
+     "picture_file": "Ancient Golem Idle.gif",
+     "base": 4700,
+     "seen": 6,
+     "share": 0.08955223880597014,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-18",
+     "mean_gap": 12.8,
+     "longest_gap": 24
     },
     {
      "name": "Pufferblob",
@@ -1503,7 +1536,7 @@
      "picture_file": "Pufferblob Idle.gif",
      "base": 3500,
      "seen": 6,
-     "share": 0.0967741935483871,
+     "share": 0.08955223880597014,
      "discounted": 0,
      "deepest": null,
      "last": "2026-11-30",
@@ -1516,7 +1549,7 @@
      "picture_file": "Royal Egg Idle.gif",
      "base": 4300,
      "seen": 6,
-     "share": 0.0967741935483871,
+     "share": 0.08955223880597014,
      "discounted": 1,
      "deepest": 10,
      "last": "2026-12-02",
@@ -1524,30 +1557,17 @@
      "longest_gap": 24
     },
     {
-     "name": "Ancient Golem",
+     "name": "Boomy Mine",
      "mart": "Pet Mart+",
-     "picture_file": "Ancient Golem Idle.gif",
-     "base": 4700,
+     "picture_file": "Boomy Mine Idle.gif",
+     "base": 3700,
      "seen": 5,
-     "share": 0.08064516129032258,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-12-10",
-     "mean_gap": 14,
-     "longest_gap": 24
-    },
-    {
-     "name": "Bloque",
-     "mart": "Pet Mart+",
-     "picture_file": "Bloque Idle.gif",
-     "base": 700,
-     "seen": 5,
-     "share": 0.08064516129032258,
-     "discounted": 3,
-     "deepest": 10,
-     "last": "2026-11-03",
-     "mean_gap": 4.5,
-     "longest_gap": 7
+     "share": 0.07462686567164178,
+     "discounted": 1,
+     "deepest": 20,
+     "last": "2026-12-17",
+     "mean_gap": 13.8,
+     "longest_gap": 23
     },
     {
      "name": "Imperial Ogre",
@@ -1555,7 +1575,7 @@
      "picture_file": "Imperial Ogre Idle.gif",
      "base": 5500,
      "seen": 5,
-     "share": 0.08064516129032258,
+     "share": 0.07462686567164178,
      "discounted": 1,
      "deepest": 20,
      "last": "2026-12-09",
@@ -1568,7 +1588,7 @@
      "picture_file": "Mr Pig Idle.gif",
      "base": 3500,
      "seen": 5,
-     "share": 0.08064516129032258,
+     "share": 0.07462686567164178,
      "discounted": 3,
      "deepest": 15,
      "last": "2026-12-13",
@@ -1581,7 +1601,7 @@
      "picture_file": "Samurai Guardian Idle.gif",
      "base": 3800,
      "seen": 5,
-     "share": 0.08064516129032258,
+     "share": 0.07462686567164178,
      "discounted": 0,
      "deepest": null,
      "last": "2026-11-24",
@@ -1589,25 +1609,12 @@
      "longest_gap": 14
     },
     {
-     "name": "Boomy Mine",
-     "mart": "Pet Mart+",
-     "picture_file": "Boomy Mine Idle.gif",
-     "base": 3700,
-     "seen": 4,
-     "share": 0.06451612903225806,
-     "discounted": 0,
-     "deepest": null,
-     "last": "2026-12-03",
-     "mean_gap": 13.7,
-     "longest_gap": 23
-    },
-    {
      "name": "Rift Slug",
      "mart": "Pet Mart+",
      "picture_file": "Rift Slug Idle.gif",
      "base": 2500,
      "seen": 4,
-     "share": 0.06451612903225806,
+     "share": 0.05970149253731343,
      "discounted": 0,
      "deepest": null,
      "last": "2026-12-06",
@@ -1615,12 +1622,25 @@
      "longest_gap": 16
     },
     {
+     "name": "Bubba the Seal",
+     "mart": "Pet Mart+",
+     "picture_file": "Bubba the Seal Idle.gif",
+     "base": 4500,
+     "seen": 3,
+     "share": 0.04477611940298507,
+     "discounted": 1,
+     "deepest": 10,
+     "last": "2026-12-15",
+     "mean_gap": 29.5,
+     "longest_gap": 38
+    },
+    {
      "name": "King Doot",
      "mart": "Pet Mart+",
      "picture_file": "King Doot Idle.gif",
      "base": 3000,
      "seen": 3,
-     "share": 0.04838709677419355,
+     "share": 0.04477611940298507,
      "discounted": 0,
      "deepest": null,
      "last": "2026-11-21",
@@ -1628,34 +1648,34 @@
      "longest_gap": 23
     },
     {
-     "name": "Bubba the Seal",
-     "mart": "Pet Mart+",
-     "picture_file": "Bubba the Seal Idle.gif",
-     "base": 4500,
-     "seen": 2,
-     "share": 0.03225806451612903,
-     "discounted": 1,
-     "deepest": 10,
-     "last": "2026-11-23",
-     "mean_gap": 38,
-     "longest_gap": 38
-    },
-    {
      "name": "Smoke Devil",
      "mart": "Pet Mart+",
      "picture_file": "Smoke Devil Idle.gif",
      "base": 3750,
      "seen": 2,
-     "share": 0.03225806451612903,
+     "share": 0.029850746268656716,
      "discounted": 0,
      "deepest": null,
      "last": "2026-12-12",
      "mean_gap": 39,
      "longest_gap": 39
+    },
+    {
+     "name": "Rift Hivemind",
+     "mart": "Pet Mart+",
+     "picture_file": "Rift Hivemind Idle.gif",
+     "base": 3500,
+     "seen": 1,
+     "share": 0.014925373134328358,
+     "discounted": 0,
+     "deepest": null,
+     "last": "2026-12-16",
+     "mean_gap": null,
+     "longest_gap": null
     }
    ],
    "constant": {
-    "days": 62
+    "days": 67
    },
    "fields": [
     "base",
@@ -1708,62 +1728,62 @@
     {
      "discount": 10,
      "mart": "Pet Mart",
-     "times": 33,
-     "share": 0.1064516129032258
+     "times": 34,
+     "share": 0.10149253731343283
     },
     {
      "discount": 15,
      "mart": "Pet Mart",
      "times": 4,
-     "share": 0.012903225806451613
+     "share": 0.011940298507462687
     },
     {
      "discount": 20,
      "mart": "Pet Mart",
-     "times": 14,
-     "share": 0.04516129032258064
+     "times": 16,
+     "share": 0.04776119402985075
     },
     {
      "discount": 30,
      "mart": "Pet Mart",
      "times": 5,
-     "share": 0.016129032258064516
+     "share": 0.014925373134328358
     },
     {
      "discount": 50,
      "mart": "Pet Mart",
      "times": 2,
-     "share": 0.0064516129032258064
+     "share": 0.005970149253731343
     },
     {
      "discount": 10,
      "mart": "Pet Mart+",
-     "times": 27,
-     "share": 0.08709677419354839
+     "times": 31,
+     "share": 0.09253731343283582
     },
     {
      "discount": 15,
      "mart": "Pet Mart+",
-     "times": 12,
-     "share": 0.03870967741935484
+     "times": 14,
+     "share": 0.041791044776119404
     },
     {
      "discount": 20,
      "mart": "Pet Mart+",
-     "times": 11,
-     "share": 0.035483870967741936
+     "times": 14,
+     "share": 0.041791044776119404
     },
     {
      "discount": 30,
      "mart": "Pet Mart+",
-     "times": 5,
-     "share": 0.016129032258064516
+     "times": 6,
+     "share": 0.01791044776119403
     },
     {
      "discount": 50,
      "mart": "Pet Mart+",
      "times": 5,
-     "share": 0.016129032258064516
+     "share": 0.014925373134328358
     }
    ],
    "fields": [
@@ -2002,8 +2022,8 @@
     ],
     "readMinute": 17,
     "readEvery": 6,
-    "lastReading": "2026-12-13 13:35",
-    "lastReadingAt": "2026-12-13T21:35:17Z"
+    "lastReading": "2026-12-18 13:58",
+    "lastReadingAt": "2026-12-18T21:58:50Z"
    },
    "rows": [],
    "fields": []

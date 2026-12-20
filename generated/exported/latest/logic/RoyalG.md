@@ -193,8 +193,8 @@ return RoyalG("BarExpRate_Base", t, 1)
 cache.DNSM.rBarXPdn = 1 + Thingies("OrbletMarketBonus", 6, 0) / 100
 if t == 4:
     cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgBonus", 65, 0) / 100)
-if Spelunk("ShopUpgBonus", 77, 0) >= 1 and t == save.RoyalG[3][7]:
-    cache.DNSM.rBarXPdn *= (1 + Spelunk("ShopUpgBonus", 77, 0) / 100)
+if RoyalG("ArmoryUpgBonus", 77, 0) >= 1 and t == save.RoyalG[3][7]:
+    cache.DNSM.rBarXPdn *= (1 + RoyalG("ArmoryUpgBonus", 77, 0) / 100)
 return (1 + RoyalG("UnitSpecEffect", ["1", "3", "5", "6", "7"][floor(t)], 0) / 100)
     * cache.DNSM.rBarXPdn
 ```
@@ -260,7 +260,8 @@ if len(save.RoyalMaps[floor(t)]) < 2 then 0
 ### KingdomEnabled
 
 ```python
-if save.CharacterClass == 16 then 1 else 0
+if save.CharacterClass != 16
+    or isShiftDown() then 0 else 1
 ```
 
 **Reads:** `CharacterClass`  

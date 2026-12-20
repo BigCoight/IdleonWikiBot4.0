@@ -3655,7 +3655,7 @@ export const initArcadeShop = () => {
                 "per": 0,
                 "base": 0,
                 "every": 0,
-                "x1": 5,
+                "x1": 25,
                 "x2": 100,
                 "round": "",
                 "formula": ""
@@ -3682,21 +3682,21 @@ export const initArcadeShop = () => {
             },
             "costToMax": 284977,
             "costToMaxReduced": 170991,
-            "maxBonus": 2.5,
-            "maxBonusOwned": 5,
-            "topBonus": 30.2970297029703,
+            "maxBonus": 12.5,
+            "maxBonusOwned": 25,
+            "topBonus": 151.4851485148515,
             "steps": [
                 {
                     "index": 72,
                     "level": 101,
-                    "value": 5.024875621890548,
-                    "withCompanion": 10.049751243781095
+                    "value": 25.124378109452735,
+                    "withCompanion": 50.24875621890547
                 },
                 {
                     "index": 72,
                     "level": 102,
-                    "value": 15.14851485148515,
-                    "withCompanion": 30.2970297029703
+                    "value": 75.74257425742574,
+                    "withCompanion": 151.4851485148515
                 }
             ]
         }),

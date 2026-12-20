@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "General",
  "system": "Hints",
@@ -87,6 +87,1637 @@
     }
    ],
    "size": 18150
+  },
+  {
+   "build": "0.2.32",
+   "old": "0.2.31a",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Shrines 其",
+       "key": "2:10",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Place shrines on any map. All players on that map will get its bonus!<br>Level up shrines by claiming AFK time while on the Shrine's map.<br>IMPORTANT: If you move the shine, it will LOSE ALL EXP TO NEXT LEVEL.<br>The shrine will not level down though, don't worry!<br>Also, shoutout to you for actually reading these hints!",
+         "after": "Place shrines on any map. All players on that map will get its bonus!<br>Level up shrines by claiming AFK time while on the Shrine's map.<br>IMPORTANT: If you move the shrine, it will LOSE ALL EXP TO NEXT LEVEL.<br>The shrine will not level down though, don't worry!<br>Also, shoutout to you for actually reading these hints!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 4260
+  },
+  {
+   "build": "0.2.20",
+   "old": "0.2.12b",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Hint Intro 传",
+       "key": "0:0",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Hints will tell you specific details you'd not realize on your own.<br>Fun fact:You can BUY ALL in shops by dragging your finger to the right edge of the screen while pressing the plus button!",
+         "after": "Hints will tell you specific details you'd not realize on your own! Like how the QUICK button in the bottom left of shops makes the plus button on items Buy All!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 2790
+  },
+  {
+   "build": "0.1.91",
+   "old": "0.1.90b",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Hint Intro 传",
+       "key": "0:0",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Hint Intro",
+         "after": "Hint Intro 传"
+        },
+        {
+         "label": "Hint",
+         "before": "So... what are Hints? Every time you encounter a new feature within the game, youll get a new hint.<br>These hints will tell you specific details about the feature that you'd probably not realize on your own.<br>Whenever you're confused, remember to go look at the Hint for it!<br>Fun fact:You can BUY ALL in shops by dragging your finger to the right edge of the screen while pressing the plus button!",
+         "after": "Hints will tell you specific details you'd not realize on your own.<br>Fun fact:You can BUY ALL in shops by dragging your finger to the right edge of the screen while pressing the plus button!"
+        }
+       ]
+      },
+      {
+       "name": "Game Overview 伪",
+       "key": "0:1",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Game Overview",
+         "after": "Game Overview 伪"
+        },
+        {
+         "label": "Hint",
+         "before": "Wondering what IdleOn is all about? At the start, you juggle between fighting monsters for cash and collecting resources to make items. However, you'll soon make new characters, who you specialize into certain Skills. You could have a Mining Berserker, who gets the best Ores for your Smithing Bowman to make into amazing armor for your Battle Mage to use to beat up monsters! You'll eventually build up a little family of adventurers who all work together to help you get to new zones and unlock more content!",
+         "after": "Juggle between fighting monsters for cash and collecting resources to make items.<br>Create new characters, specialize them to more efficiently farm resources, and defeat the boss at the end of each world to progress!"
+        }
+       ]
+      },
+      {
+       "name": "NPCs 伯",
+       "key": "0:2",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "NPCs",
+         "after": "NPCs 伯"
+        },
+        {
+         "label": "Hint",
+         "before": "Quests are NOT useless in this game, and I put actual effort into making them wacky and fun!<br>MOST IMPORTANTLY, many quests give unique items and equipment that are super helpful for progressing in game!<br>Also, the Piggy NPC's are the best NPC's!",
+         "after": "Many quests give unique items and equipment that are super helpful for progressing in game!<br>YOU DONT NEED TO DO QUESTS ON EVERY CHARACTER, only if you want to.<br>Also, the Piggy NPC's are the best NPC's!"
+        }
+       ]
+      },
+      {
+       "name": "Talents 估",
+       "key": "0:3",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Talents",
+         "after": "Talents 估"
+        },
+        {
+         "label": "Hint",
+         "before": "You get 3 Talent Points per Class Level, which is the levels you get from fighting monsters.<br>You also get 1 Point every time you level up a specialized Skill.<br>Eventually you'll choose Class Advancements, which unlock separate Talent Tabs.<br>Each of these tabs have their own separate Talent Points, so you don't have to worry about which tab you want to focus on, since you can focus on them all!",
+         "after": "You get 3 Talent Points per Class Level, which is the levels you get from fighting monsters.<br>You also get 1 Point every time you level up a specialized Skill.<br>Eventually you'll choose Class Advancements, which unlock separate Talent Tabs.<br>Each of these tabs have their own separate Talent Points."
+        }
+       ]
+      },
+      {
+       "name": "Specialized Skills 伴",
+       "key": "0:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Specialized Skills",
+         "after": "Specialized Skills 伴"
+        },
+        {
+         "label": "Hint",
+         "before": "Every major branch of class has its own unique Specialized Skills to focus on.<br>Warriors focus on Mining and Fishing.<br>Archers focus on Smithing and Catching.<br>Mages focus on Choppin and Alchemy.",
+         "after": "Warriors specialize in Mining, Fishing, Construction, Cooking, and Gaming.<br>Archers specialize in Smithing, Catching, Trapping, Breeding, and Sailing.<br>Mages specialize in Choppin, Alchemy, Worship, Lab, and Divinity."
+        }
+       ]
+      },
+      {
+       "name": "New Characters 似",
+       "key": "0:5",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "New Characters",
+         "after": "New Characters 似"
+        },
+        {
+         "label": "Hint",
+         "before": "Make new characters ASAP! Like... go do it RIGHT NOW, just close and open the app!<br>ALL of your characters work all the time, so you can play on one, while the others gather materials for you!<br>You won't get through the game with only one character, but don't worry! You can still focus on a main character, and treat the rest as minions!",
+         "after": "Make new characters ASAP at the main menu!<br>ALL of your characters work all the time, so you can play on one, while the others gather materials for you!"
+        }
+       ]
+      },
+      {
+       "name": "Auto Movement 但",
+       "key": "0:6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Auto Movement",
+         "after": "Auto Movement 但"
+        },
+        {
+         "label": "Hint",
+         "before": "IMPORTANT; You do NOT need to have this on to get AFK gains.<br>Auto move makes your character move around and attack monsters without your input. It will not change maps, or turn in quests, or anything like that. It's perfect if you're interruped IRL but you don't want to close the game.",
+         "after": "You do NOT need to have this on to get AFK gains, it just allows you to farm with the game still open."
+        }
+       ]
+      },
+      {
+       "name": "Tools 位",
+       "key": "0:7",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Tools",
+         "after": "Tools 位"
+        },
+        {
+         "label": "Hint",
+         "before": "Stats count even when you're not active in the skill that the tool is for. For example, equipping a pickaxe with x2 STR will give your character x2 STR even when you aren't mining.",
+         "after": "Stats from tools count at all times. For example, equipping a pickaxe with x2 STR will give your character x2 STR even when you aren't mining."
+        }
+       ]
+      },
+      {
+       "name": "Carrying Capacity 低",
+       "key": "0:8",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Carrying Capacity",
+         "after": "Carrying Capacity 低"
+        },
+        {
+         "label": "Hint",
+         "before": "Each item type has a max amount you can carry in a single inventory slot. Use Carry Capacity Bags, found from quests and other places, to increase these maximum amounts!<br>These Max Capacities are not shared between characters, which means new characters you make will start with low carry capacities!",
+         "after": "Each item type has a max amount you can carry in a single inventory slot. Use Carry Capacity Bags crafted at the Anvil to increase these maximum amounts!<br>These Max Capacities character specific, which means new characters you make will start with low carry capacities!"
+        }
+       ]
+      },
+      {
+       "name": "Hit Chance 住",
+       "key": "0:9",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Hit Chance",
+         "after": "Hit Chance 住"
+        },
+        {
+         "label": "Hint",
+         "before": "Open up Afk Info, found in the menu button in the bottom right. Looking at the bar in the bottom left of this Afk Info, the number under the 5% is the required accuracy needed for 5% accuracy. Anything under 5% is counted as 0%, so imagine this number as the 'minimum required accuracy'.",
+         "after": "Increase hit chance by getting Accuracy. WARRIORS need WIS, ARCHERS need STR, and MAGES need AGI. Oh, and the secret 4th class uses LUK."
+        }
+       ]
+      },
+      {
+       "name": "Attack Moves 佐",
+       "key": "0:10",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Attack Moves",
+         "after": "Attack Moves 佐"
+        },
+        {
+         "label": "Hint",
+         "before": "Assign Attack Moves by pressing the red flag in the bottom left of the Talent Window!<br>Your character will use them while you're offline, so you should upgrade them even if you don't play actively!",
+         "after": "Your character will use them while you're offline, so you should upgrade them even if you don't play actively as they boost AFK gains, but only if they are assigned to your attack bar!"
+        }
+       ]
+      },
+      {
+       "name": "Mining 佑",
+       "key": "0:11",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Mining",
+         "after": "Mining 佑"
+        },
+        {
+         "label": "Hint",
+         "before": "Mining Efficiency, explained below, is your main Mining Stat. It determines successful mine chance, and affects multi-ore drop chance. Also, the higher your Mining Efficiency is compared to the Efficiency Required to mine the rock, the more Ore you'll get from each drop.<br>Required Efficiency can be found in AFK info, and is the number underneath the 5% in the bottom left.<br>Mining Efficiency is increased with Mining Power, which you mainly get from pickaxes, as well as your STR stat and mining level.",
+         "after": "Mining Efficiency is increased with Mining Power (from Pickaxe), as well as your STR stat and mining level.<br>Ores require a certain Efficiency to be mined, and you get BONUS ORES if you have a really high Eff!"
+        }
+       ]
+      },
+      {
+       "name": "Smithing 体",
+       "key": "0:12",
+       "picture": "Smithing.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Smithing",
+         "after": "Smithing 体"
+        }
+       ]
+      },
+      {
+       "name": "Choppin 何",
+       "key": "0:13",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Choppin",
+         "after": "Choppin 何"
+        },
+        {
+         "label": "Hint",
+         "before": "Choppin works exactly like mining, except WIS is the main boosting stat, not STR.<br>Trees also drop leaves from the minigame based on which world it's in.",
+         "after": "Choppin works exactly like mining, except Efficiency is boosted by WIS stat.<br>Trees also drop leaves from the minigame based on which world it's in."
+        }
+       ]
+      },
+      {
+       "name": "Colosseums 余",
+       "key": "0:14",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Colosseums",
+         "after": "Colosseums 余"
+        }
+       ]
+      },
+      {
+       "name": "Defence 作",
+       "key": "0:15",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Defence",
+         "after": "Defence 作"
+        }
+       ]
+      },
+      {
+       "name": "Special Talents 你",
+       "key": "0:16",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Special Talents",
+         "after": "Special Talents 你"
+        }
+       ]
+      },
+      {
+       "name": "Upgrade Stones 佣",
+       "key": "0:17",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Upgrade Stones",
+         "after": "Upgrade Stones 佣"
+        }
+       ]
+      },
+      {
+       "name": "Cards 佩",
+       "key": "0:18",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Cards",
+         "after": "Cards 佩"
+        }
+       ]
+      },
+      {
+       "name": "Tasks 佳",
+       "key": "0:19",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Tasks",
+         "after": "Tasks 佳"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Monsters 使",
+       "key": "0:20",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Crystal Monsters",
+         "after": "Crystal Monsters 使"
+        }
+       ]
+      },
+      {
+       "name": "Golden Food 例",
+       "key": "0:21",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Golden Food",
+         "after": "Golden Food 例"
+        }
+       ]
+      },
+      {
+       "name": "Account Items 供",
+       "key": "0:22",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Account Items",
+         "after": "Account Items 供"
+        }
+       ]
+      },
+      {
+       "name": "Stamps 依",
+       "key": "0:23",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Stamps",
+         "after": "Stamps 依"
+        }
+       ]
+      },
+      {
+       "name": "Star Signs 侦",
+       "key": "0:24",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Star Signs",
+         "after": "Star Signs 侦"
+        }
+       ]
+      },
+      {
+       "name": "Guilds 侧",
+       "key": "0:25",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Guilds",
+         "after": "Guilds 侧"
+        }
+       ]
+      },
+      {
+       "name": "Yum Yum Desert 侵",
+       "key": "1:0",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Yum Yum Desert",
+         "after": "Yum Yum Desert 侵"
+        }
+       ]
+      },
+      {
+       "name": "Weekly Battles 兴",
+       "key": "1:1",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Party Dungeons",
+         "after": "Weekly Battles 兴"
+        },
+        {
+         "label": "Hint",
+         "before": "IMPORTANT: Your stats within the dungeon are 100% separate from your stats in the rest of the game.<br>You can upgrade dungeon stats and abilities with Dungeon Credits, which are the blue credits.<br>RNG items appear at random during each dungeon run. Complete achievements outside of dungeons to add new and improved RNG items to the possibility list!<br>Flurbos, the pink credits, are spent to unlock things used outside of dungeons.<br>Note from past-self: I hope dungeons are doing ok!",
+         "after": "Take turns with each character fighting a boss, earning trophies for each difficulty defeated.<br>Trophies are permanent, and wont expire.<br>Everyone fights the same boss, with the same choices, so you can share strategies!<br>Different UI can be equipped to all characters."
+        }
+       ]
+      },
+      {
+       "name": "Post Office 便",
+       "key": "1:2",
+       "picture": "Post office.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Post Office",
+         "after": "Post Office 便"
+        }
+       ]
+      },
+      {
+       "name": "Obols 俄",
+       "key": "1:3",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Obols",
+         "after": "Obols 俄"
+        }
+       ]
+      },
+      {
+       "name": "Fishing 俗",
+       "key": "1:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Fishing",
+         "after": "Fishing 俗"
+        }
+       ]
+      },
+      {
+       "name": "Alchemy 1 保",
+       "key": "1:5",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Alchemy 1",
+         "after": "Alchemy 1 保"
+        }
+       ]
+      },
+      {
+       "name": "Alchemy 2 保",
+       "key": "1:6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Alchemy 2",
+         "after": "Alchemy 2 保"
+        }
+       ]
+      },
+      {
+       "name": "Catching 信",
+       "key": "1:7",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Catching",
+         "after": "Catching 信"
+        }
+       ]
+      },
+      {
+       "name": "Achievements 俱",
+       "key": "1:8",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Achievements",
+         "after": "Achievements 俱"
+        },
+        {
+         "label": "Hint",
+         "before": "Achievement progress and rewards are shared between all of your characters.<br>Some rewards require you to play through the Steam version of the game to receive them.<br>IMPORTANT: All Steam-Exclusive achievements have 'non-essential' rewards like gems, and never include integral rewards like Trait Points or Teleportation Nodes.",
+         "after": "Achievement progress and rewards are shared between all of your characters.<br>Some rewards require you to play through the Steam version of the game to receive them."
+        }
+       ]
+      },
+      {
+       "name": "Skill Prowess 俩",
+       "key": "1:9",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Skill Prowess",
+         "after": "Skill Prowess 俩"
+        }
+       ]
+      },
+      {
+       "name": "Cross Platform Play 兵",
+       "key": "1:10",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Cross Platform Play 兵"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "You can play from PC and Mobile with your account, as long as you sign in with the same email! Android, iOS, Steam, they all work!"
+        }
+       ]
+      },
+      {
+       "name": "Frostbite Tundra 修",
+       "key": "2:0",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Frostbite Tundra",
+         "after": "Frostbite Tundra 修"
+        }
+       ]
+      },
+      {
+       "name": "Refinery 俱",
+       "key": "2:1",
+       "picture": "Refinery.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Refinery",
+         "after": "Refinery 俱"
+        }
+       ]
+      },
+      {
+       "name": "Prayers 倍",
+       "key": "2:2",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Prayers",
+         "after": "Prayers 倍"
+        }
+       ]
+      },
+      {
+       "name": "Trapping 倒",
+       "key": "2:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Trapping",
+         "after": "Trapping 倒"
+        }
+       ]
+      },
+      {
+       "name": "Worship 候",
+       "key": "2:5",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Worship",
+         "after": "Worship 候"
+        }
+       ]
+      },
+      {
+       "name": "Construction - Building 借",
+       "key": "2:6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Construction - Building",
+         "after": "Construction - Building 借"
+        }
+       ]
+      },
+      {
+       "name": "Construction - Cogs 倦",
+       "key": "2:7",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Construction - Cogs",
+         "after": "Construction - Cogs 倦"
+        }
+       ]
+      },
+      {
+       "name": "Tower Defence - Colours 债",
+       "key": "2:8",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Tower Defence - Colour",
+         "after": "Tower Defence - Colours 债"
+        }
+       ]
+      },
+      {
+       "name": "3D Printer 值",
+       "key": "2:9",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "3D Printer",
+         "after": "3D Printer 值"
+        }
+       ]
+      },
+      {
+       "name": "Shrines 其",
+       "key": "2:10",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Shrines",
+         "after": "Shrines 其"
+        }
+       ]
+      },
+      {
+       "name": "Multikill Rate 倾",
+       "key": "2:11",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Multikill Rate",
+         "after": "Multikill Rate 倾"
+        }
+       ]
+      },
+      {
+       "name": "Giant Monsters 假",
+       "key": "2:12",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Giant Monsters",
+         "after": "Giant Monsters 假"
+        }
+       ]
+      },
+      {
+       "name": "Hyperion Nebula 偏",
+       "key": "3:0",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Hyperion Nebula",
+         "after": "Hyperion Nebula 偏"
+        }
+       ]
+      },
+      {
+       "name": "Cooking 做",
+       "key": "3:1",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Cooking",
+         "after": "Cooking 做"
+        }
+       ]
+      },
+      {
+       "name": "Menu Diner 停",
+       "key": "3:2",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Menu Diner",
+         "after": "Menu Diner 停"
+        }
+       ]
+      },
+      {
+       "name": "Pets - Hatching 健",
+       "key": "3:3",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Pets - Hatching",
+         "after": "Pets - Hatching 健"
+        }
+       ]
+      },
+      {
+       "name": "Pets - Teams 健",
+       "key": "3:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Pets - Teams",
+         "after": "Pets - Teams 健"
+        }
+       ]
+      },
+      {
+       "name": "DNA Splicing 偷",
+       "key": "3:5",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "DNA Splicing",
+         "after": "DNA Splicing 偷"
+        }
+       ]
+      },
+      {
+       "name": "LAB - Mainframe 偿",
+       "key": "3:6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "LAB - Mainframe",
+         "after": "LAB - Mainframe 偿"
+        }
+       ]
+      },
+      {
+       "name": "LAB - Console 偿",
+       "key": "3:7",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "LAB - Console",
+         "after": "LAB - Console 偿"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 80745
+  },
+  {
+   "build": "0.1.59",
+   "old": "0.1.57b",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Game Overview",
+       "key": "0:1",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Wondering what the games is all about? At the start, you'll juggle between fighting monsters for cash and collecting resources to make items. However, you'll soon make new characters, who you specialize into certain Skills. You could have a Mining Berserker, who gets the best Ores for your Smithing Bowman to make into amazing armor for your Battle Mage to use to beat up monsters! You'll eventually build up a little family of adventurers who all work together to help you get to new zones and unlock more content!",
+         "after": "Wondering what IdleOn is all about? At the start, you juggle between fighting monsters for cash and collecting resources to make items. However, you'll soon make new characters, who you specialize into certain Skills. You could have a Mining Berserker, who gets the best Ores for your Smithing Bowman to make into amazing armor for your Battle Mage to use to beat up monsters! You'll eventually build up a little family of adventurers who all work together to help you get to new zones and unlock more content!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 6150
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Hyperion Nebula",
+       "key": "3:0",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Abyssal System",
+         "after": "Hyperion Nebula"
+        },
+        {
+         "label": "Hint",
+         "before": "You made it to world 4! This world is all about building things, as well as automation.<br>Tower defence, shrines, and critter traps are new mechanics featuring 'placeable' structures.<br>The 3d printer and refinery systems help automate resource collection, so your characters can go do more important things!",
+         "after": "You made it to world 4! This world puts the IDLE back in IdleOn, and features 3 skills dedicated to idle gameplay.<br>Pet Breeding and cooking both require minimal input while continuing for days inbetween play sessions!<br>Even better, the new LAB system allows you to 'deactivate' your players for massive bonuses, allow you to focus on a few characters instead of all of them!"
+        }
+       ]
+      },
+      {
+       "name": "Cooking",
+       "key": "3:1",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Whenever a 'cycle' finishes, every slot that you have turned 'ON' will produce 'power', so long as you have the required materials.<br>When you press 'Refine', you get Refinery Salts based on how much 'Power' you have.<br>If you refine at Max Power, that slot will level up, which increases the cost each cycle and the power each cycle.",
+         "after": "Unlock new recipes by selecting spices found from Pet Foraging.<br>After discovering a recipe, you can cook it.<br>Spend these cooked meals at the Menu Diner, or to level up Pet Upgrades.<br>Remember to upgrade your kitchens using spices!"
+        }
+       ]
+      },
+      {
+       "name": "Menu Diner",
+       "key": "3:2",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Menu",
+         "after": "Menu Diner"
+        },
+        {
+         "label": "Hint",
+         "before": "Double click on prayers to activate them, giving you their bonuses and curses.<br>The number of prayers you can activate at the same time is based on the highest level Wizard Class you have.<br>Unlock NEW prayers by reaching certain waves in Worship.",
+         "after": "Each meal time comes with its own permanent bonus.<br>This permanent bonus is active all the time, on all characters.<br>Boost these bonuses by leveling them up."
+        }
+       ]
+      },
+      {
+       "name": "Pets - Hatching",
+       "key": "3:3",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Double click on prayers to activate them, giving you their bonuses and curses.<br>The number of prayers you can activate at the same time is based on the highest level Wizard Class you have.<br>Unlock NEW prayers by reaching certain waves in Worship.",
+         "after": "Use eggs, which refill over time, to breed pets.<br>Pet Power, the number below the pet, is mainly based on your Breeding Lv. It affects its Damage, HP, and Forage Spd.<br>Upgrades in the 'Upgrade' tab are 100% necessary in order to unlock vital multipliers to your 'New Pet Chance'."
+        }
+       ]
+      },
+      {
+       "name": "Pets - Teams",
+       "key": "3:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Pets - Fighting",
+         "after": "Pets - Teams"
+        },
+        {
+         "label": "Hint",
+         "before": "There are 2 phases to building. First, you need to 'Build' using Build Rate from Cogs, then you need to 'Upgrade' using resources.<br>The top row contains Utilities, like the 3D Printer and Talent Book Library.<br>The middle row contains Wizard Defenders. YOU NEED THESE FOR WORSHIP.<br>The bottom row contains Shrines, which you can place anywhere in the game for bonuses.",
+         "after": "The Fenceyard is for Breedability and Shiny Pets. You'll know what these are later.<br>Only 'Forage Type' pets, shown in Green Squares like the Squirrel, will add to your Foraging speed.<br>Unlock the other 4 Fighting Slots in the Arena, unlocked at Lv.8 Breeding"
+        }
+       ]
+      },
+      {
+       "name": "DNA Splicing",
+       "key": "3:5",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Pets - Misc",
+         "after": "DNA Splicing"
+        },
+        {
+         "label": "Hint",
+         "before": "In order to boost your 'Build Rate', you need to place your characters and cogs on the Cog Board.<br>You can unlock new slots on the Cog Board by placing flags.<br>Create brand new Cogs by placing characters in the 'Cog Shelf'. Open the Cog Shelf with the top left button.<br>When you make a new Cog, it's stats are based on the highest construction level you have in your account. The higher your best Construction player, the better cog stats you'll get!",
+         "after": "The 1st Pet Multiplier is DNA upgrading.<br>You get DNA by 'splicing' AFK gains.<br>YOU MUST HAVE A DNA GUN TOOL EQUIPPED TO SPLICE. You can buy your 1st gun from the town shop.<br>The amount of DNA from splicing is based on the number of kills you got while AFK."
+        }
+       ]
+      },
+      {
+       "name": "LAB - Mainframe",
+       "key": "3:6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Intellect - Personal",
+         "after": "LAB - Mainframe"
+        },
+        {
+         "label": "Hint",
+         "before": "Pay attention to a monster's colour!<br>Grey monsters are normal.<br>Green monsters heal continuously when below 50% HP.<br>Red monsters apply a healing buff to nearby monsters when killed.<br>Blue monsters go invincible for a short time after taking 5 hits.<br>Orange mobs explode on death, stunning all nearby towers for a while.<br>Purple monsters teleport forward every time they are hit.",
+         "after": "Upload players to Activate them. Then, 'connect the dots' between your active players and bonuses!<br>Uploaded players must remain in their tubes to stay active. This way, you can ignore them fully and focus on your other characters!<br>Line Width goes up by 2 pixels per Lab Skill Lv."
+        }
+       ]
+      },
+      {
+       "name": "LAB - Console",
+       "key": "3:7",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Intellect - Family",
+         "after": "LAB - Console"
+        },
+        {
+         "label": "Hint",
+         "before": "Using the Star Talent in Page 2 of your Star Tab, you can add samples to the Printer!<br>The Quantity of the sample is always a % of your current AFK gains.<br>Every hour, the printer will AUTOMATICALLY add all printed materials to your Storage chest! Also, it works while you're offline, all day every day!",
+         "after": "Acquire Console Chips from the Chip Repository, which is unlocked by buying 3 Processor Chips from the town shop.<br>You do NOT need to have a character uploaded for their console chips to work."
+        }
+       ]
+      },
+      {
+       "name": "Speedrun Clock",
+       "key": "3:8",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Place shrines on any map. All players on that map will get its bonus!<br>Level up shrines by claiming AFK time while on the Shrine's map.<br>IMPORTANT: If you move the shine, it will LOSE ALL EXP TO NEXT LEVEL.<br>The shrine will not level down though, don't worry!<br>Also, shoutout to you for actually reading these hints!",
+         "after": "Filler"
+        }
+       ]
+      },
+      {
+       "name": "Endless Rift",
+       "key": "3:9",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "If you do 2x more damage than the max hp of a monster, you'll start Multikilling them, giving you EXTRA materials!<br>The more damage you do, the higher your Multikill Tier will be (shown as a Purple Bar in the AFK menu), and the higher your Multikill bonus will be!<br>FOR EXAMPLE: If a monster has 1000 HP, and you deal 8000 dmg per hit, you'd be in Tier 3. If your multikill rate was x50%, you'd have x150% multikill, which means you get x150% MORE materials from the monster!",
+         "after": "Filler"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 35400
+  },
+  {
+   "build": "0.1.40c",
+   "old": "0.1.40b",
+   "tables": [
+    {
+     "name": "Hint",
+     "new": [
+      {
+       "name": "Abyssal System",
+       "key": "3:0",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Hint",
+         "after": "You made it to world 4! This world is all about building things, as well as automation.<br>Tower defence, shrines, and critter traps are new mechanics featuring 'placeable' structures.<br>The 3d printer and refinery systems help automate resource collection, so your characters can go do more important things!"
+        }
+       ]
+      },
+      {
+       "name": "Cooking",
+       "key": "3:1",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Whenever a 'cycle' finishes, every slot that you have turned 'ON' will produce 'power', so long as you have the required materials.<br>When you press 'Refine', you get Refinery Salts based on how much 'Power' you have.<br>If you refine at Max Power, that slot will level up, which increases the cost each cycle and the power each cycle."
+        }
+       ]
+      },
+      {
+       "name": "Menu",
+       "key": "3:2",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Double click on prayers to activate them, giving you their bonuses and curses.<br>The number of prayers you can activate at the same time is based on the highest level Wizard Class you have.<br>Unlock NEW prayers by reaching certain waves in Worship."
+        }
+       ]
+      },
+      {
+       "name": "Pets - Hatching",
+       "key": "3:3",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Double click on prayers to activate them, giving you their bonuses and curses.<br>The number of prayers you can activate at the same time is based on the highest level Wizard Class you have.<br>Unlock NEW prayers by reaching certain waves in Worship."
+        }
+       ]
+      },
+      {
+       "name": "Pets - Fighting",
+       "key": "3:4",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Hint",
+         "after": "There are 2 phases to building. First, you need to 'Build' using Build Rate from Cogs, then you need to 'Upgrade' using resources.<br>The top row contains Utilities, like the 3D Printer and Talent Book Library.<br>The middle row contains Wizard Defenders. YOU NEED THESE FOR WORSHIP.<br>The bottom row contains Shrines, which you can place anywhere in the game for bonuses."
+        }
+       ]
+      },
+      {
+       "name": "Pets - Misc",
+       "key": "3:5",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Hint",
+         "after": "In order to boost your 'Build Rate', you need to place your characters and cogs on the Cog Board.<br>You can unlock new slots on the Cog Board by placing flags.<br>Create brand new Cogs by placing characters in the 'Cog Shelf'. Open the Cog Shelf with the top left button.<br>When you make a new Cog, it's stats are based on the highest construction level you have in your account. The higher your best Construction player, the better cog stats you'll get!"
+        }
+       ]
+      },
+      {
+       "name": "Intellect - Personal",
+       "key": "3:6",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Pay attention to a monster's colour!<br>Grey monsters are normal.<br>Green monsters heal continuously when below 50% HP.<br>Red monsters apply a healing buff to nearby monsters when killed.<br>Blue monsters go invincible for a short time after taking 5 hits.<br>Orange mobs explode on death, stunning all nearby towers for a while.<br>Purple monsters teleport forward every time they are hit."
+        }
+       ]
+      },
+      {
+       "name": "Intellect - Family",
+       "key": "3:7",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Using the Star Talent in Page 2 of your Star Tab, you can add samples to the Printer!<br>The Quantity of the sample is always a % of your current AFK gains.<br>Every hour, the printer will AUTOMATICALLY add all printed materials to your Storage chest! Also, it works while you're offline, all day every day!"
+        }
+       ]
+      },
+      {
+       "name": "Filler",
+       "key": "3:8",
+       "picture": "Filler.png",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Place shrines on any map. All players on that map will get its bonus!<br>Level up shrines by claiming AFK time while on the Shrine's map.<br>IMPORTANT: If you move the shine, it will LOSE ALL EXP TO NEXT LEVEL.<br>The shrine will not level down though, don't worry!<br>Also, shoutout to you for actually reading these hints!"
+        }
+       ]
+      },
+      {
+       "name": "Filler",
+       "key": "3:9",
+       "picture": "Filler.png",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Hint",
+         "after": "If you do 2x more damage than the max hp of a monster, you'll start Multikilling them, giving you EXTRA materials!<br>The more damage you do, the higher your Multikill Tier will be (shown as a Purple Bar in the AFK menu), and the higher your Multikill bonus will be!<br>FOR EXAMPLE: If a monster has 1000 HP, and you deal 8000 dmg per hit, you'd be in Tier 3. If your multikill rate was x50%, you'd have x150% multikill, which means you get x150% MORE materials from the monster!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 26885
+  },
+  {
+   "build": "0.1.30",
+   "old": "0.1.23b",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Upgrade Stones",
+       "key": "0:17",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Drag onto an equipment to boost it's stats, as long has the Equip as available Upgrade Slots left.<br>If a stone says Random Stat, that means it could give either STR, AGI, WIS, or LUK.<br>Most Stones only use up a Slot if it succeeds, but not all!",
+         "after": "Drag onto an equipment to boost it's stats, as long as the Equip has available Upgrade Slots left.<br>If a stone says Random Stat, that means it could give either STR, AGI, WIS, or LUK.<br>Most Stones only use up a Slot if it succeeds, but not all!"
+        }
+       ]
+      },
+      {
+       "name": "Party Dungeons",
+       "key": "1:1",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Join a group and enter the dungeon! Based on your contribution, and how quickly you complete the dungeon, youll earn rewards!",
+         "after": "IMPORTANT: Your stats within the dungeon are 100% separate from your stats in the rest of the game.<br>You can upgrade dungeon stats and abilities with Dungeon Credits, which are the blue credits.<br>RNG items appear at random during each dungeon run. Complete achievements outside of dungeons to add new and improved RNG items to the possibility list!<br>Flurbos, the pink credits, are spent to unlock things used outside of dungeons.<br>Note from past-self: I hope dungeons are doing ok!"
+        }
+       ]
+      },
+      {
+       "name": "Achievements",
+       "key": "1:8",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Multikill",
+         "after": "Achievements"
+        },
+        {
+         "label": "Hint",
+         "before": "Increases number of kills you get every kill. So if you have a multikill of 50%, 2 kills would count as 3!<br>IMPORTANT: This will NOT increase your exp rate, just the number of monster materials you get, and how quickly the next portal opens.<br>Basically, 2 kills would still give just 2 kills of EXP, but it will gives 3 kills of resources!",
+         "after": "Achievement progress and rewards are shared between all of your characters.<br>Some rewards require you to play through the Steam version of the game to receive them.<br>IMPORTANT: All Steam-Exclusive achievements have 'non-essential' rewards like gems, and never include integral rewards like Trait Points or Teleportation Nodes."
+        }
+       ]
+      },
+      {
+       "name": "Multikill Rate",
+       "key": "2:11",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "If you do 2x more damage than the max hp of a monster, you'll start Multikilling them, giving you EXTRA materials!<br>The more damage you do, the higher your Multikill Tier will be (shown as a Purple Bar in the AFK menu), and the higher your Multikill bonus will be!<br>FOR EXAMPLE: If a monster has 1000 HP, and you deal 8000 dmg per hit, you'd be in Tier 3. If your multikill rate was +50%, you'd have 150% multikill, which means you get +150% MORE materials from the monster!",
+         "after": "If you do 2x more damage than the max hp of a monster, you'll start Multikilling them, giving you EXTRA materials!<br>The more damage you do, the higher your Multikill Tier will be (shown as a Purple Bar in the AFK menu), and the higher your Multikill bonus will be!<br>FOR EXAMPLE: If a monster has 1000 HP, and you deal 8000 dmg per hit, you'd be in Tier 3. If your multikill rate was x50%, you'd have x150% multikill, which means you get x150% MORE materials from the monster!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 16560
+  },
+  {
+   "build": "0.1.21",
+   "old": "0.1.20b",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Frostbite Tundra",
+       "key": "2:0",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "You made it to world 3! This world is all about building things, as well as automation.<br>Tower defence, shrines, and critter traps are new mechanics featuring 'placeable' structures.<br>The auto harvester and refinery systems help automate resource collection, so your characters can go do more important things!",
+         "after": "You made it to world 3! This world is all about building things, as well as automation.<br>Tower defence, shrines, and critter traps are new mechanics featuring 'placeable' structures.<br>The 3d printer and refinery systems help automate resource collection, so your characters can go do more important things!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 4155
+  },
+  {
+   "build": "0.1.20b",
+   "old": "0.1.20a",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Choppin",
+       "key": "0:13",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Choppin works exactly like mining, except WIS is the main boosting stat, not STR.<br>Trees also drop leaves based on which world it's in.",
+         "after": "Choppin works exactly like mining, except WIS is the main boosting stat, not STR.<br>Trees also drop leaves from the minigame based on which world it's in."
+        }
+       ]
+      },
+      {
+       "name": "Giant Monsters",
+       "key": "2:12",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Giant Monsters"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "These absolute units drop 250x as much stuff as normal monsters.<br>Giant Monster Spawn chance goes DOWN every time you kill one. This resets every week!<br>You can see the exact chance for one to spawn in your player stats window!"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 4480
+  },
+  {
+   "build": "0.1.20",
+   "old": "0.1.14",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Choppin",
+       "key": "0:13",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "Choppin works exactly like mining, so go see the Mining Hint if you're stuck on that. However, Choppin is different there is only 1 of each tree type which never goes away.<br>Trees also drop leaves based on which region it's in. Eventually, trees will run out of leaves to drop, however they will regenerate leaves over time!",
+         "after": "Choppin works exactly like mining, except WIS is the main boosting stat, not STR.<br>Trees also drop leaves based on which world it's in."
+        }
+       ]
+      },
+      {
+       "name": "Multikill",
+       "key": "1:8",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Multikill"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Increases number of kills you get every kill. So if you have a multikill of 50%, 2 kills would count as 3!<br>IMPORTANT: This will NOT increase your exp rate, just the number of monster materials you get, and how quickly the next portal opens.<br>Basically, 2 kills would still give just 2 kills of EXP, but it will gives 3 kills of resources!"
+        }
+       ]
+      },
+      {
+       "name": "Skill Prowess",
+       "key": "1:9",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Skill Prowess"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Ever notice how the Green bar gets replaced with an Orange bar in the AFK Info for skills? Well, this happens once you get 100% resource chance.<br>Every time you fill this bar, more resources drop per stack! So instead of a drop being 1 resource, it'll be 2, then 3, then 4!<br>NOW THEN, 'Skill Prowess' is the bonus that makes it EASIER to fill up this orange bar! The higher your Prowess for a skill, the less Efficiency you'll need to fill the orange bar, and the more resources you'll get!"
+        }
+       ]
+      },
+      {
+       "name": "Frostbite Tundra",
+       "key": "2:0",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Frostbite Tundra"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "You made it to world 3! This world is all about building things, as well as automation.<br>Tower defence, shrines, and critter traps are new mechanics featuring 'placeable' structures.<br>The auto harvester and refinery systems help automate resource collection, so your characters can go do more important things!"
+        }
+       ]
+      },
+      {
+       "name": "Refinery",
+       "key": "2:1",
+       "picture": "Refinery.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Refinery"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Whenever a 'cycle' finishes, every slot that you have turned 'ON' will produce 'power', so long as you have the required materials.<br>When you press 'Refine', you get Refinery Salts based on how much 'Power' you have.<br>If you refine at Max Power, that slot will level up, which increases the cost each cycle and the power each cycle."
+        }
+       ]
+      },
+      {
+       "name": "Prayers",
+       "key": "2:2",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Prayers"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Double click on prayers to activate them, giving you their bonuses and curses.<br>The number of prayers you can activate at the same time is based on the highest level Wizard Class you have.<br>Unlock NEW prayers by reaching certain waves in Worship."
+        }
+       ]
+      },
+      {
+       "name": "Filler",
+       "key": "2:3",
+       "picture": "Filler.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Filler"
+        }
+       ]
+      },
+      {
+       "name": "Trapping",
+       "key": "2:4",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Trapping"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Place traps on platforms with critters to catch them.<br>Go talk to the 'Lord of the Hunt' NPC to unlock more Critter types to catch.<br>Craft and equip better box trap sets to have more options when placing traps."
+        }
+       ]
+      },
+      {
+       "name": "Worship",
+       "key": "2:5",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Worship"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Once you have a Skull Tool equipped, you will automatically gain 'Worship Charge' over time.<br>Spend charge to play Tower Defence, and get rewards based on how many waves you beat!<br>Or, you can spend charge to skip straight to the rewards, based on your Wave Hiscore from earlier.<br>Wizard Defenders, WHICH YOU NEED, are unlocked in Construction!"
+        }
+       ]
+      },
+      {
+       "name": "Construction - Building",
+       "key": "2:6",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Construction - Building"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "There are 2 phases to building. First, you need to 'Build' using Build Rate from Cogs, then you need to 'Upgrade' using resources.<br>The top row contains Utilities, like the 3D Printer and Talent Book Library.<br>The middle row contains Wizard Defenders. YOU NEED THESE FOR WORSHIP.<br>The bottom row contains Shrines, which you can place anywhere in the game for bonuses."
+        }
+       ]
+      },
+      {
+       "name": "Construction - Cogs",
+       "key": "2:7",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Construction - Cogs"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "In order to boost your 'Build Rate', you need to place your characters and cogs on the Cog Board.<br>You can unlock new slots on the Cog Board by placing flags.<br>Create brand new Cogs by placing characters in the 'Cog Shelf'. Open the Cog Shelf with the top left button.<br>When you make a new Cog, it's stats are based on the highest construction level you have in your account. The higher your best Construction player, the better cog stats you'll get!"
+        }
+       ]
+      },
+      {
+       "name": "Tower Defence - Colour",
+       "key": "2:8",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Tower Defence - Colour"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Pay attention to a monster's colour!<br>Grey monsters are normal.<br>Green monsters heal continuously when below 50% HP.<br>Red monsters apply a healing buff to nearby monsters when killed.<br>Blue monsters go invincible for a short time after taking 5 hits.<br>Orange mobs explode on death, stunning all nearby towers for a while.<br>Purple monsters teleport forward every time they are hit."
+        }
+       ]
+      },
+      {
+       "name": "3D Printer",
+       "key": "2:9",
+       "picture": "3D Printer.png",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "3D Printer"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Using the Star Talent in Page 2 of your Star Tab, you can add samples to the Printer!<br>The Quantity of the sample is always a % of your current AFK gains.<br>Every hour, the printer will AUTOMATICALLY add all printed materials to your Storage chest! Also, it works while you're offline, all day every day!"
+        }
+       ]
+      },
+      {
+       "name": "Shrines",
+       "key": "2:10",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Shrines"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "Place shrines on any map. All players on that map will get its bonus!<br>Level up shrines by claiming AFK time while on the Shrine's map.<br>IMPORTANT: If you move the shine, it will LOSE ALL EXP TO NEXT LEVEL.<br>The shrine will not level down though, don't worry!<br>Also, shoutout to you for actually reading these hints!"
+        }
+       ]
+      },
+      {
+       "name": "Multikill Rate",
+       "key": "2:11",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Blah",
+         "after": "Multikill Rate"
+        },
+        {
+         "label": "Hint",
+         "before": "Blah Blah",
+         "after": "If you do 2x more damage than the max hp of a monster, you'll start Multikilling them, giving you EXTRA materials!<br>The more damage you do, the higher your Multikill Tier will be (shown as a Purple Bar in the AFK menu), and the higher your Multikill bonus will be!<br>FOR EXAMPLE: If a monster has 1000 HP, and you deal 8000 dmg per hit, you'd be in Tier 3. If your multikill rate was +50%, you'd have 150% multikill, which means you get +150% MORE materials from the monster!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Blah",
+       "key": "2:12",
+       "picture": "Blah.png",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Blah Blah"
+        }
+       ]
+      },
+      {
+       "name": "Blah",
+       "key": "2:13",
+       "picture": "Blah.png",
+       "fields": [
+        {
+         "label": "World",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Num",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Hint",
+         "after": "Blah Blah"
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 40550
+  },
+  {
+   "build": "0.1.14",
+   "old": "0.1.13",
+   "tables": [
+    {
+     "name": "Hint",
+     "changed": [
+      {
+       "name": "Alchemy 1",
+       "key": "1:5",
+       "fields": [
+        {
+         "label": "Hint",
+         "before": "In the BREWING TAB, you assign players to cauldrons to fill up the big bar.<br>Once filled, you can empty it to unlock New Bubbles, or just upgrade the cauldron itself<br>Most bubbles are passive, so you always get their bonus. The large bubbles are Active, and must be equipped onto a character to get the bonus.<br>Note:The more 'full bars' a cauldron has, the slower the bar will fill, so empty your Cauldron Bars often!",
+         "after": "In the BREWING TAB, you assign players to cauldrons to fill up the big bar.<br>Once filled, you can empty it to unlock New Bubbles, or just upgrade the cauldron itself<br>Most bubbles are passive, so you always get their bonus. The large bubbles are Active, and must be equipped onto a character to get the bonus."
+        }
+       ]
+      }
+     ],
+     "table": "Hint",
+     "place": [
+      "General",
+      "Hints"
+     ],
+     "repository": "HintRepo"
+    }
+   ],
+   "size": 4680
   }
  ]
 }

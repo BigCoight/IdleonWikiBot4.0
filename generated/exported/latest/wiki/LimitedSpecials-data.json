@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -1405,7 +1405,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Cosmic Balls",
@@ -1420,7 +1420,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Emerald Bling Pendant",
@@ -1435,7 +1435,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Deathbringer Hood",
@@ -1450,7 +1450,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Windwalker Hood",
@@ -1465,7 +1465,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -1480,7 +1480,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Money Talks Chat Ring",
@@ -1495,7 +1495,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Dragonic Cauldron",
@@ -1510,7 +1510,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.41",
+     "period": "0.2.41",
      "heading": "July 6, 2025 &ndash; November 6, 2025",
      "banner": null,
      "name": "Super Tier Ribbon",
@@ -1525,7 +1525,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Arcanist Crown",
@@ -1540,7 +1540,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Arcane Rock",
@@ -1555,7 +1555,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Super Tier Ribbon",
@@ -1570,7 +1570,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -1585,7 +1585,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Elite Class Swap",
@@ -1600,7 +1600,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -1615,7 +1615,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Square Hyper Obol",
@@ -1630,7 +1630,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.40",
+     "period": "0.2.40",
      "heading": "June 23, 2025 &ndash; July 6, 2025",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -1645,7 +1645,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Complete Class Redo",
@@ -1660,7 +1660,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Rupie Slug",
@@ -1675,7 +1675,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -1690,7 +1690,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Emerald Bling Pendant",
@@ -1705,7 +1705,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Dragonic Cauldron",
@@ -1720,7 +1720,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Insta Onyx Statue",
@@ -1735,7 +1735,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -1750,7 +1750,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.38",
+     "period": "0.2.38",
      "heading": "June 7, 2025 &ndash; June 23, 2025",
      "banner": null,
      "name": "Spirit Card Pack",
@@ -1765,7 +1765,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "Lifetime Tickets",
@@ -1780,7 +1780,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "World 6 Kills Ring",
@@ -1795,7 +1795,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "Single Entry",
@@ -1810,7 +1810,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -1825,7 +1825,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "Biggy Arcade Balls",
@@ -1840,7 +1840,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "Free Balls",
@@ -1855,7 +1855,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "72 Hour Candy Maybe",
@@ -1870,7 +1870,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.37",
+     "period": "0.2.37",
      "heading": "May 29, 2025 &ndash; June 7, 2025",
      "banner": null,
      "name": "Elite Class Swap",
@@ -1885,7 +1885,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "Windwalker Hood",
@@ -1900,7 +1900,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "Aethermoons",
@@ -1915,7 +1915,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "Exalted Stamps",
@@ -1930,7 +1930,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "World 5 Kill Ring",
@@ -1945,7 +1945,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "World 4 Kill Ring",
@@ -1960,7 +1960,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "Super Tier Ribbon",
@@ -1975,7 +1975,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -1990,7 +1990,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.35",
+     "period": "0.2.35",
      "heading": "April 22, 2025 &ndash; May 29, 2025",
      "banner": null,
      "name": "Freebie",
@@ -2005,7 +2005,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Rupie Slug",
@@ -2020,7 +2020,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Equinox Penguins",
@@ -2035,7 +2035,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Deathblossom Pendant",
@@ -2050,7 +2050,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Dragonic Cauldron",
@@ -2065,7 +2065,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -2080,7 +2080,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2095,7 +2095,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Square Hyper Obol",
@@ -2110,7 +2110,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.34",
+     "period": "0.2.34",
      "heading": "March 21, 2025 &ndash; April 22, 2025",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -2125,7 +2125,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2140,7 +2140,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2155,7 +2155,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2170,7 +2170,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2185,7 +2185,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2200,7 +2200,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2215,7 +2215,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2230,7 +2230,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.31",
+     "period": "0.2.31",
      "heading": "March 12, 2025 &ndash; March 21, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2245,7 +2245,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "Emerald Bling Pendant",
@@ -2260,7 +2260,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "Giant Violet Cape",
@@ -2275,7 +2275,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "Giant Starflower Cape",
@@ -2290,7 +2290,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "72 Hour Candy Maybe",
@@ -2305,7 +2305,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "Elite Class Swap",
@@ -2320,7 +2320,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2335,7 +2335,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "Super Tier Ribbon",
@@ -2350,7 +2350,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.29",
+     "period": "0.2.29",
      "heading": "February 15, 2025 &ndash; March 12, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2365,7 +2365,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "Deathbringer Hood",
@@ -2380,7 +2380,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "Deathblossom Pendant",
@@ -2395,7 +2395,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2410,7 +2410,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "World 5 Kill Ring",
@@ -2425,7 +2425,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "Low Tier Ribbon",
@@ -2440,7 +2440,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "High Tier Ribbon",
@@ -2455,7 +2455,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "Super Tier Ribbon",
@@ -2470,7 +2470,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.26",
+     "period": "0.2.26",
      "heading": "January 19, 2025 &ndash; February 15, 2025",
      "banner": null,
      "name": "Square Hyper Obol",
@@ -2485,7 +2485,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Elemental Sorcerer Hat",
@@ -2500,7 +2500,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Crescent Moon Pendant",
@@ -2515,7 +2515,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Honk Chat Ring",
@@ -2530,7 +2530,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "2 Hour Lantern",
@@ -2545,7 +2545,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Siege Captain Hat",
@@ -2560,7 +2560,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Smolderin Card Pack",
@@ -2575,7 +2575,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Drop Rate Keychain",
@@ -2590,7 +2590,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.23",
+     "period": "0.2.23",
      "heading": "November 28, 2024 &ndash; January 19, 2025",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -2605,7 +2605,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "Equinox Pingy",
@@ -2620,7 +2620,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "Dragonic Cauldron",
@@ -2635,7 +2635,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "World 5 Kill Ring",
@@ -2650,7 +2650,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2665,7 +2665,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "Baller Nametag",
@@ -2680,7 +2680,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "Free Chainz",
@@ -2695,7 +2695,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "Idle Keychains",
@@ -2710,7 +2710,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.21",
+     "period": "0.2.21",
      "heading": "November 14, 2024 &ndash; November 28, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -2725,7 +2725,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "Blinding Lantern",
@@ -2740,7 +2740,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -2755,7 +2755,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "Elite Class Swap",
@@ -2770,7 +2770,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "Divinity Pearl",
@@ -2785,7 +2785,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "72 Hour Candy Maybe",
@@ -2800,7 +2800,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2815,7 +2815,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.20",
+     "period": "0.2.20",
      "heading": "November 7, 2024 &ndash; November 14, 2024",
      "banner": null,
      "name": "Deathblossom Pendant",
@@ -2830,7 +2830,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "Golden Oyster",
@@ -2845,7 +2845,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "75 Summer Coolers",
@@ -2860,7 +2860,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -2875,7 +2875,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -2890,7 +2890,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "Square Hyper Obol",
@@ -2905,7 +2905,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "Dungeon Card Pack",
@@ -2920,7 +2920,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "2 Hours Of Feathers",
@@ -2935,7 +2935,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.12b",
+     "period": "0.2.12b",
      "heading": "August 10, 2024 &ndash; November 7, 2024",
      "banner": null,
      "name": "2 Hours Of Fish",
@@ -2950,7 +2950,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "1 Hour Of Feathers",
@@ -2965,7 +2965,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "Megafeather Nametag",
@@ -2980,7 +2980,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "Elemental Sorcerer Hat",
@@ -2995,7 +2995,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "Gold Pocketwatch",
@@ -3010,7 +3010,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "Elite Class Swap",
@@ -3025,7 +3025,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -3040,7 +3040,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -3055,7 +3055,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.1a",
+     "period": "0.2.1a",
      "heading": "June 20, 2024 &ndash; August 10, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3070,7 +3070,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "1 Hour Of Feathers",
@@ -3085,7 +3085,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "Megafeather Nametag",
@@ -3100,7 +3100,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3115,7 +3115,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "Square Hyper Obol",
@@ -3130,7 +3130,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "World 3 Kill Ring",
@@ -3145,7 +3145,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -3160,7 +3160,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "Balling Nametag",
@@ -3175,7 +3175,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.1",
+     "period": "0.2.1",
      "heading": "June 8, 2024 &ndash; June 20, 2024",
      "banner": null,
      "name": "Damage Nametag",
@@ -3190,7 +3190,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "Deathblossom Pendant",
@@ -3205,7 +3205,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "Dragonic Cauldron",
@@ -3220,7 +3220,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "Random Cape",
@@ -3235,7 +3235,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -3250,7 +3250,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "World 4 Kill Ring",
@@ -3265,7 +3265,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -3280,7 +3280,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3295,7 +3295,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.08",
+     "period": "0.2.08",
      "heading": "May 10, 2024 &ndash; June 8, 2024",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -3310,7 +3310,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "Square Hyper Obol",
@@ -3325,7 +3325,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "Corgi Hat",
@@ -3340,7 +3340,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3355,7 +3355,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "Elite Class Swap",
@@ -3370,7 +3370,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "World 5 Kill Ring",
@@ -3385,7 +3385,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "World 3 Kill Ring",
@@ -3400,7 +3400,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -3415,7 +3415,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.04",
+     "period": "0.2.04",
      "heading": "March 15, 2024 &ndash; May 10, 2024",
      "banner": null,
      "name": "4 Star Cardifier",
@@ -3430,7 +3430,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "Random Cape",
@@ -3445,7 +3445,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "Balling Nametag",
@@ -3460,7 +3460,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "Money Talks Chat Ring",
@@ -3475,7 +3475,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "Gold Pocketwatch",
@@ -3490,7 +3490,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "72 Hour Candy Maybe",
@@ -3505,7 +3505,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3520,7 +3520,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "Free Balls",
@@ -3535,7 +3535,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.02",
+     "period": "0.2.02",
      "heading": "March 1, 2024 &ndash; March 15, 2024",
      "banner": null,
      "name": "Biggy Arcade Balls",
@@ -3550,7 +3550,7 @@
     },
     {
      "slot": 1,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "World 5 Kill Ring",
@@ -3565,7 +3565,7 @@
     },
     {
      "slot": 2,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "World 4 Kill Ring",
@@ -3580,7 +3580,7 @@
     },
     {
      "slot": 3,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "World 3 Kill Ring",
@@ -3595,7 +3595,7 @@
     },
     {
      "slot": 4,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "World 2 Kill Ring",
@@ -3610,7 +3610,7 @@
     },
     {
      "slot": 5,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -3625,7 +3625,7 @@
     },
     {
      "slot": 6,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "Crescent Moon Pendant",
@@ -3640,7 +3640,7 @@
     },
     {
      "slot": 7,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3655,7 +3655,7 @@
     },
     {
      "slot": 8,
-     "period": "O2.00",
+     "period": "0.2.00",
      "heading": "February 16, 2024 &ndash; March 1, 2024",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -3670,7 +3670,7 @@
     },
     {
      "slot": 1,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Falloween Treats",
@@ -3685,7 +3685,7 @@
     },
     {
      "slot": 2,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Dragonic Cauldron",
@@ -3700,7 +3700,7 @@
     },
     {
      "slot": 3,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Arcade Ballz",
@@ -3715,7 +3715,7 @@
     },
     {
      "slot": 4,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3730,7 +3730,7 @@
     },
     {
      "slot": 5,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Borzoi Topper",
@@ -3745,7 +3745,7 @@
     },
     {
      "slot": 6,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Battle Trophies",
@@ -3760,7 +3760,7 @@
     },
     {
      "slot": 7,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Gold Pocketwatch",
@@ -3775,7 +3775,7 @@
     },
     {
      "slot": 8,
-     "period": "O1.91a",
+     "period": "0.1.91a",
      "heading": "October 21, 2023 &ndash; February 16, 2024",
      "banner": null,
      "name": "Silver Pocketwatch",
@@ -3790,7 +3790,7 @@
     },
     {
      "slot": 1,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "Battle Trophies",
@@ -3805,7 +3805,7 @@
     },
     {
      "slot": 2,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "The Classic",
@@ -3820,7 +3820,7 @@
     },
     {
      "slot": 3,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -3835,7 +3835,7 @@
     },
     {
      "slot": 4,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "Large Exp Balloon",
@@ -3850,7 +3850,7 @@
     },
     {
      "slot": 5,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -3865,7 +3865,7 @@
     },
     {
      "slot": 6,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -3880,7 +3880,7 @@
     },
     {
      "slot": 7,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "Random Cape Equip",
@@ -3895,7 +3895,7 @@
     },
     {
      "slot": 8,
-     "period": "O1.90",
+     "period": "0.1.90",
      "heading": "September 16, 2023 &ndash; October 21, 2023",
      "banner": null,
      "name": "Elite Class Swap",
@@ -3910,7 +3910,7 @@
     },
     {
      "slot": 1,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "Island Bottles",
@@ -3925,7 +3925,7 @@
     },
     {
      "slot": 2,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "World 3 Kill Ring",
@@ -3940,7 +3940,7 @@
     },
     {
      "slot": 3,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "Discount Balls",
@@ -3955,7 +3955,7 @@
     },
     {
      "slot": 4,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "Elemental Sorcerer Hat",
@@ -3970,7 +3970,7 @@
     },
     {
      "slot": 5,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "Crescent Moon Pendant",
@@ -3985,7 +3985,7 @@
     },
     {
      "slot": 6,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "Bubble Chat Ring",
@@ -4000,7 +4000,7 @@
     },
     {
      "slot": 7,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "Holy Pearl",
@@ -4015,7 +4015,7 @@
     },
     {
      "slot": 8,
-     "period": "O1.88",
+     "period": "0.1.88",
      "heading": "August 6, 2023 &ndash; September 16, 2023",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -4030,7 +4030,7 @@
     },
     {
      "slot": 1,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "World 4 Kill Ring",
@@ -4045,7 +4045,7 @@
     },
     {
      "slot": 2,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "Mob Respawn Keychain",
@@ -4060,7 +4060,7 @@
     },
     {
      "slot": 3,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -4075,7 +4075,7 @@
     },
     {
      "slot": 4,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "Hat Premiumifier",
@@ -4090,7 +4090,7 @@
     },
     {
      "slot": 5,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -4105,7 +4105,7 @@
     },
     {
      "slot": 6,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -4120,7 +4120,7 @@
     },
     {
      "slot": 7,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "Smolderin Card Pack",
@@ -4135,7 +4135,7 @@
     },
     {
      "slot": 8,
-     "period": "O1.86",
+     "period": "0.1.86",
      "heading": "June 30, 2023 &ndash; August 6, 2023",
      "banner": null,
      "name": "Siege Captain Cap",
@@ -4150,7 +4150,7 @@
     },
     {
      "slot": 1,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "Crescent Moon Pendant",
@@ -4165,7 +4165,7 @@
     },
     {
      "slot": 2,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "Elite Class Swap",
@@ -4180,7 +4180,7 @@
     },
     {
      "slot": 3,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "Large Exp Balloon",
@@ -4195,7 +4195,7 @@
     },
     {
      "slot": 4,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -4210,7 +4210,7 @@
     },
     {
      "slot": 5,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "4 Star Cardifier",
@@ -4225,7 +4225,7 @@
     },
     {
      "slot": 6,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "5 Star Cardifier",
@@ -4240,7 +4240,7 @@
     },
     {
      "slot": 7,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "Money Talks Chat Ring",
@@ -4255,7 +4255,7 @@
     },
     {
      "slot": 8,
-     "period": "O1.81",
+     "period": "0.1.81",
      "heading": "April 28, 2023 &ndash; June 30, 2023",
      "banner": null,
      "name": "Honk Chat Ring",
@@ -4270,7 +4270,7 @@
     },
     {
      "slot": 1,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "Divinity Pearl",
@@ -4285,7 +4285,7 @@
     },
     {
      "slot": 2,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "Holy Pearl",
@@ -4300,7 +4300,7 @@
     },
     {
      "slot": 3,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -4315,7 +4315,7 @@
     },
     {
      "slot": 4,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "Bottled Wind",
@@ -4330,7 +4330,7 @@
     },
     {
      "slot": 5,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "Dungeon Dice",
@@ -4345,7 +4345,7 @@
     },
     {
      "slot": 6,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "World 4 Kill Ring",
@@ -4360,7 +4360,7 @@
     },
     {
      "slot": 7,
-     "period": "2023-04-01",
+     "period": "0.1.79",
      "heading": "March 31, 2023 &ndash; April 28, 2023",
      "banner": null,
      "name": "Purple Parasite",
@@ -4375,7 +4375,7 @@
     },
     {
      "slot": 1,
-     "period": "2023-03-03",
+     "period": "0.1.77",
      "heading": "March 3, 2023 &ndash; March 31, 2023",
      "banner": null,
      "name": "Elemental Sorcerer Hat",
@@ -4390,7 +4390,7 @@
     },
     {
      "slot": 2,
-     "period": "2023-03-03",
+     "period": "0.1.77",
      "heading": "March 3, 2023 &ndash; March 31, 2023",
      "banner": null,
      "name": "Drop Rate Keychain",
@@ -4405,7 +4405,7 @@
     },
     {
      "slot": 3,
-     "period": "2023-03-03",
+     "period": "0.1.77",
      "heading": "March 3, 2023 &ndash; March 31, 2023",
      "banner": null,
      "name": "Galaxy Card Pack",
@@ -4420,7 +4420,7 @@
     },
     {
      "slot": 4,
-     "period": "2023-03-03",
+     "period": "0.1.77",
      "heading": "March 3, 2023 &ndash; March 31, 2023",
      "banner": null,
      "name": "Smolderin Card Pack",
@@ -4435,7 +4435,7 @@
     },
     {
      "slot": 5,
-     "period": "2023-03-03",
+     "period": "0.1.77",
      "heading": "March 3, 2023 &ndash; March 31, 2023",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -4450,7 +4450,7 @@
     },
     {
      "slot": 6,
-     "period": "2023-03-03",
+     "period": "0.1.77",
      "heading": "March 3, 2023 &ndash; March 31, 2023",
      "banner": null,
      "name": "Honk Ring",
@@ -4465,7 +4465,7 @@
     },
     {
      "slot": 1,
-     "period": "2023-02-23",
+     "period": "0.1.76",
      "heading": "February 23, 2023 &ndash; March 3, 2023",
      "banner": null,
      "name": "Ancient Artifact",
@@ -4480,7 +4480,7 @@
     },
     {
      "slot": 2,
-     "period": "2023-02-23",
+     "period": "0.1.76",
      "heading": "February 23, 2023 &ndash; March 3, 2023",
      "banner": null,
      "name": "Pair Of Pearls",
@@ -4495,7 +4495,7 @@
     },
     {
      "slot": 3,
-     "period": "2023-02-23",
+     "period": "0.1.76",
      "heading": "February 23, 2023 &ndash; March 3, 2023",
      "banner": null,
      "name": "Dragonic Liquid Cauldron",
@@ -4510,7 +4510,7 @@
     },
     {
      "slot": 4,
-     "period": "2023-02-23",
+     "period": "0.1.76",
      "heading": "February 23, 2023 &ndash; March 3, 2023",
      "banner": null,
      "name": "Valenslime Boxes",
@@ -4525,7 +4525,7 @@
     },
     {
      "slot": 5,
-     "period": "2023-02-23",
+     "period": "0.1.76",
      "heading": "February 23, 2023 &ndash; March 3, 2023",
      "banner": null,
      "name": "Random Boss Obol",
@@ -4540,7 +4540,7 @@
     },
     {
      "slot": 7,
-     "period": "2023-02-23",
+     "period": "0.1.76",
      "heading": "February 23, 2023 &ndash; March 3, 2023",
      "banner": null,
      "name": "World 4 Kill Ring",
@@ -4555,7 +4555,7 @@
     },
     {
      "slot": 1,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -4570,7 +4570,7 @@
     },
     {
      "slot": 2,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Cosmic Time Candy",
@@ -4585,7 +4585,7 @@
     },
     {
      "slot": 3,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Freebie Candy",
@@ -4600,7 +4600,7 @@
     },
     {
      "slot": 4,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Valenslime Boxes",
@@ -4615,7 +4615,7 @@
     },
     {
      "slot": 5,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Siege Captain Cap",
@@ -4630,7 +4630,7 @@
     },
     {
      "slot": 6,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Corgi Topper Hat",
@@ -4645,7 +4645,7 @@
     },
     {
      "slot": 7,
-     "period": "2023-02-11",
+     "period": "0.1.75",
      "heading": "February 10, 2023 &ndash; February 23, 2023",
      "banner": null,
      "name": "Paper Bag Hat",
@@ -4660,7 +4660,7 @@
     },
     {
      "slot": 1,
-     "period": "2023-01-30",
+     "period": "0.1.74",
      "heading": "January 30, 2023 &ndash; February 10, 2023",
      "banner": null,
      "name": "Random Hyper Obol",
@@ -4675,7 +4675,7 @@
     },
     {
      "slot": 2,
-     "period": "2023-01-30",
+     "period": "0.1.74",
      "heading": "January 30, 2023 &ndash; February 10, 2023",
      "banner": null,
      "name": "Random Cape Equip",
@@ -4690,7 +4690,7 @@
     },
     {
      "slot": 3,
-     "period": "2023-01-30",
+     "period": "0.1.74",
      "heading": "January 30, 2023 &ndash; February 10, 2023",
      "banner": null,
      "name": "72 Hour Candy",
@@ -4705,7 +4705,7 @@
     },
     {
      "slot": 1,
-     "period": "2023-01-10",
+     "period": "0.1.72",
      "heading": "January 10, 2023 &ndash; January 30, 2023",
      "banner": null,
      "name": "World 2 Killer Ring",
@@ -4720,7 +4720,7 @@
     },
     {
      "slot": 2,
-     "period": "2023-01-10",
+     "period": "0.1.72",
      "heading": "January 10, 2023 &ndash; January 30, 2023",
      "banner": null,
      "name": "World 3 Killer Ring",
@@ -4735,7 +4735,7 @@
     },
     {
      "slot": 3,
-     "period": "2023-01-10",
+     "period": "0.1.72",
      "heading": "January 10, 2023 &ndash; January 30, 2023",
      "banner": null,
      "name": "World 4 Killer Ring",
@@ -4750,7 +4750,7 @@
     },
     {
      "slot": 4,
-     "period": "2023-01-10",
+     "period": "0.1.72",
      "heading": "January 10, 2023 &ndash; January 30, 2023",
      "banner": null,
      "name": "Crescent Moon Exp Pendant",
@@ -4765,7 +4765,7 @@
     },
     {
      "slot": 5,
-     "period": "2023-01-10",
+     "period": "0.1.72",
      "heading": "January 10, 2023 &ndash; January 30, 2023",
      "banner": null,
      "name": "Cosmic Candy",
@@ -4780,7 +4780,7 @@
     },
     {
      "slot": 1,
-     "period": "2022-09-15",
+     "period": "0.1.61a",
      "heading": "September 15, 2022 &ndash; January 10, 2023",
      "banner": null,
      "name": "Random Boss Obol",
@@ -4795,7 +4795,7 @@
     },
     {
      "slot": 2,
-     "period": "2022-09-15",
+     "period": "0.1.61a",
      "heading": "September 15, 2022 &ndash; January 10, 2023",
      "banner": null,
      "name": "Dragonic Liquid Cauldron",
@@ -4810,7 +4810,7 @@
     },
     {
      "slot": 3,
-     "period": "2022-09-15",
+     "period": "0.1.61a",
      "heading": "September 15, 2022 &ndash; January 10, 2023",
      "banner": null,
      "name": "Idle Skilling Keychain",
@@ -4825,7 +4825,7 @@
     },
     {
      "slot": 1,
-     "period": "2022-07-12",
+     "period": "0.1.60",
      "heading": "July 11, 2022 &ndash; September 15, 2022",
      "banner": null,
      "name": "Random Wing Equip",
@@ -4840,7 +4840,7 @@
     },
     {
      "slot": 2,
-     "period": "2022-07-12",
+     "period": "0.1.60",
      "heading": "July 11, 2022 &ndash; September 15, 2022",
      "banner": null,
      "name": "Star Blobultye Keychain",
@@ -4855,7 +4855,7 @@
     },
     {
      "slot": 3,
-     "period": "2022-07-12",
+     "period": "0.1.60",
      "heading": "July 11, 2022 &ndash; September 15, 2022",
      "banner": null,
      "name": "Cosmic Candy",

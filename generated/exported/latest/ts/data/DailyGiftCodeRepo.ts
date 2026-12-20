@@ -31,6 +31,11 @@ export const initDailyGiftCodeRepo = () => {
             "position": 4,
             "code": "QPZRYUIOG",
             "reward": new GameText("Hey_code_digger_lets_keep_these_codes_between_us_aight_homie")
+        }),
+        new DailyGiftCodeBase(5, <DailyGiftCodeModel>{
+            "position": 5,
+            "code": "MERRYXMAS",
+            "reward": new GameText("10_Event_Plays")
         })    
 ]
 }

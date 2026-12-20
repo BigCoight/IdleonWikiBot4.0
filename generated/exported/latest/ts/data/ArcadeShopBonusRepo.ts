@@ -1565,7 +1565,7 @@ export const initArcadeShopBonusRepo = () => {
                 "per": 0,
                 "base": 0,
                 "every": 0,
-                "x1": 5,
+                "x1": 25,
                 "x2": 100,
                 "round": "",
                 "formula": ""

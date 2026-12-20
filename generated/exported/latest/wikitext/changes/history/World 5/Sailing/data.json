@@ -1,10 +1,51 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 5",
  "system": "Sailing",
  "builds": [
+  {
+   "build": "1.27",
+   "old": "1.26",
+   "tables": [
+    {
+     "name": "Artifact",
+     "changed": [
+      {
+       "name": "Dreamcatcher",
+       "key": "Dreamcatcher",
+       "picture": "Dreamcatcher.png",
+       "fields": [
+        {
+         "label": "Qty bonus",
+         "before": "{{Numdisplay|2}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Ancient bonus qty",
+         "before": "{{Numdisplay|25}}",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Main cap",
+         "before": "{{Numdisplay|4}}",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Artifact",
+     "place": [
+      "World 5",
+      "Sailing",
+      "Artifacts"
+     ],
+     "repository": "SailingArtifactRepo"
+    }
+   ],
+   "size": 2485
+  },
   {
    "build": "1.23",
    "old": "1.22",
@@ -2530,6 +2571,1073 @@
     }
    ],
    "size": 3975
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Bog Log Guess",
+     "new": [
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|1}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|2}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|3}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|5}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|8}}"
+        }
+       ]
+      },
+      {
+       "name": "7",
+       "key": "7",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|12}}"
+        }
+       ]
+      },
+      {
+       "name": "8",
+       "key": "8",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|24}}"
+        }
+       ]
+      },
+      {
+       "name": "9",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|36}}"
+        }
+       ]
+      },
+      {
+       "name": "10",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|72}}"
+        }
+       ]
+      },
+      {
+       "name": "11",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|96}}"
+        }
+       ]
+      },
+      {
+       "name": "12",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|96}}"
+        }
+       ]
+      },
+      {
+       "name": "13",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Death cards",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Hours won",
+         "after": "{{Numdisplay|120}}"
+        }
+       ]
+      }
+     ],
+     "table": "Bog Log Guess",
+     "place": [
+      "World 5",
+      "Sailing"
+     ],
+     "repository": "BogLogGuessRepo",
+     "arrived": true
+    },
+    {
+     "name": "Island",
+     "new": [
+      {
+       "name": "Safari Island",
+       "key": "Safari Island",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|239}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|232}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|202}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|199}}"
+        }
+       ]
+      },
+      {
+       "name": "Beachy Coast",
+       "key": "Beachy Coast",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|3.5}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|94}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|321}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|188}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|290}}"
+        }
+       ]
+      },
+      {
+       "name": "Isolated Woods",
+       "key": "Isolated Woods",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|800}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "4.6.3"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|407}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|197}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|371}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|219}}"
+        }
+       ]
+      },
+      {
+       "name": "Rocky Peaks",
+       "key": "Rocky Peaks",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|6000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|281}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|334}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|216}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|355}}"
+        }
+       ]
+      },
+      {
+       "name": "Stormy North",
+       "key": "Stormy North",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|452}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|54}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|507}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|86}}"
+        }
+       ]
+      },
+      {
+       "name": "Snowy South",
+       "key": "Snowy South",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|120000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|55}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|216}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|450}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|202}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|415}}"
+        }
+       ]
+      },
+      {
+       "name": "Toxic Bay Inc",
+       "key": "Toxic Bay Inc",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|25000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|400000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|7.8}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|85}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|509}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|291}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|467}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|264}}"
+        }
+       ]
+      },
+      {
+       "name": "Candied Island",
+       "key": "Candied Island",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|100000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|400}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|424}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|336}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|444}}"
+        }
+       ]
+      },
+      {
+       "name": "Fungi Meadows",
+       "key": "Fungi Meadows",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|8000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|9.11}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|300}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|667}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|230}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|577}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|233}}"
+        }
+       ]
+      },
+      {
+       "name": "Cloudy Quay",
+       "key": "Cloudy Quay",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|30000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|600}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|669}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|99}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|664}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|145}}"
+        }
+       ]
+      },
+      {
+       "name": "Dungeon Cove",
+       "key": "Dungeon Cove",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|2000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|60000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|900}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|572}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|451}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|504}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|412}}"
+        }
+       ]
+      },
+      {
+       "name": "Crystal Enclave",
+       "key": "Crystal Enclave",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|120000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|1500}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|655}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|343}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|618}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|379}}"
+        }
+       ]
+      },
+      {
+       "name": "Petulent Garage",
+       "key": "Petulent Garage",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|15000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|400000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|13}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|859}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|97}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|808}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|63}}"
+        }
+       ]
+      },
+      {
+       "name": "Isle of Note",
+       "key": "Isle of Note",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|1200000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|14}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|865}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|264}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|826}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|305}}"
+        }
+       ]
+      },
+      {
+       "name": "The Edge",
+       "key": "The Edge",
+       "fields": [
+        {
+         "label": "Distance",
+         "after": "{{Numdisplay|100000000}}"
+        },
+        {
+         "label": "Relic 2",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Relic 3",
+         "after": "{{Numdisplay|-1}}"
+        },
+        {
+         "label": "Unlock quantity",
+         "after": "{{Numdisplay|2000000000}}"
+        },
+        {
+         "label": "Clouds revealed",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Exp per trip",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Artifacts",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Map x",
+         "after": "{{Numdisplay|791}}"
+        },
+        {
+         "label": "Map y",
+         "after": "{{Numdisplay|409}}"
+        },
+        {
+         "label": "Dock x",
+         "after": "{{Numdisplay|757}}"
+        },
+        {
+         "label": "Dock y",
+         "after": "{{Numdisplay|399}}"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Island",
+     "place": [
+      "World 5",
+      "Sailing"
+     ],
+     "repository": "SailingIslandRepo",
+     "arrived": true
+    },
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Min",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Boat Speed"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Min",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Loot Value"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Min",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Cloud Discover Rate"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Min",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Artifact Find Chance"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Min",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Max",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus",
+         "after": "+x% Rare Chest Chance"
+        }
+       ]
+      }
+     ],
+     "table": "Sailing Captain Bonus",
+     "place": [
+      "World 5",
+      "Sailing",
+      "Captains"
+     ],
+     "repository": "SailingCaptainBonusRepo",
+     "arrived": true
+    }
+   ],
+   "size": 66255,
+   "arrived": true
   }
  ]
 }

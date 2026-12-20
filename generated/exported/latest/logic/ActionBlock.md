@@ -34,13 +34,13 @@
 
 ### AddDPSDummyDmg
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
 if save.PixelHelperActor[24].ActorEvents_623._GenINFO[14] == 0:
     save.PixelHelperActor[24].ActorEvents_623._GenINFO[13] = 0
     save.PixelHelperActor[24].ActorEvents_623._GenINFO[22] = 0
-save.PixelHelperActor[24].ActorEvents_623._GenINFO[13] += i
+save.PixelHelperActor[24].ActorEvents_623._GenINFO[13] += s
 save.PixelHelperActor[24].ActorEvents_623._GenINFO[15] = 5
 save.PixelHelperActor[24].ActorEvents_623._GenINFO[22] += 1
 if save.PixelHelperActor[24].ActorEvents_623._GenINFO[14] == 0
@@ -77,14 +77,14 @@ for index in range(100):
     save.Breeding[3][8] += Breeding("GeneticsPerTrashPet", "0", 0, 0)
     steamachieve(59, 1)
     ActionBlock("GiveBreedEXP", "0", 0, 0)
-    f = 0
-    while f < len(save.Breeding[0]):
-        T = f
-        f += 1
-        if T + 1 == len(save.Breeding[0]):
-            save.Breeding[0][T] = 0
+    F = 0
+    while F < len(save.Breeding[0]):
+        f = F
+        F += 1
+        if f + 1 == len(save.Breeding[0]):
+            save.Breeding[0][f] = 0
         else:
-            save.Breeding[0][T] = save.Breeding[0][T + 1]
+            save.Breeding[0][f] = save.Breeding[0][f + 1]
 ```
 
 **Uses:** `ActionBlock`, `Breeding`, `steamachieve`  
@@ -94,12 +94,12 @@ for index in range(100):
 
 ### CompleteSpelunkTut
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
-if i == save.OptionsListAccount[478]:
-    save.OptionsListAccount[478] = round(i + 1)
-    if i == 5:
+if s == save.OptionsListAccount[478]:
+    save.OptionsListAccount[478] = round(s + 1)
+    if s == 5:
         save.Spelunk[4][0] = max(100, save.Spelunk[4][0])
 ```
 
@@ -182,20 +182,20 @@ if save.AchieveReg[183 = Cool Score!] == -1 and save.OptionsListAccount[56] > 0:
 
 ### GiveAtoms
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
-save.Divinity[39] += i
+save.Divinity[39] += s
 ```
 
 **Reads:** `Divinity`  
 
 ### GiveBreedEXP
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
-if i == 0:
+if s == 0:
     giveEXP(
         11.5,
         (
@@ -205,7 +205,7 @@ if i == 0:
         )
         * SkillStats("BreedingEXPmulti")
     )
-elif i == 1:
+elif s == 1:
     giveEXP(
         11.5,
         (
@@ -215,7 +215,7 @@ elif i == 1:
         )
         * SkillStats("BreedingEXPmulti")
     )
-elif i == 2:
+elif s == 2:
     giveEXP(
         11.5,
         (
@@ -232,18 +232,18 @@ elif i == 2:
 
 ### GiveCookRibbon
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
 save.OptionsListAccount[337] = 1
 for index in range(28):
     if save.Ribbon[index] == 0:
-        save.Ribbon[index] = i
+        save.Ribbon[index] = s
         break
     if index == 27:
         for index2 in range(28):
-            if save.Ribbon[index2] < i:
-                save.Ribbon[index2] = i
+            if save.Ribbon[index2] < s:
+                save.Ribbon[index2] = s
                 break
 ```
 
@@ -251,11 +251,11 @@ for index in range(28):
 
 ### GiveGiftbox
 
-**Inputs:** `i`, `s`
+**Inputs:** `s`, `r`
 
 ```python
-save.DailyGifts[3].push(i)
 save.DailyGifts[3].push(s)
+save.DailyGifts[3].push(r)
 ```
 
 **Uses:** `push`  
@@ -263,7 +263,7 @@ save.DailyGifts[3].push(s)
 
 ### GiveIdleSkillingReward
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
 OtherPlayers_entry = save.OtherPlayers[str(save.UserInfo[0])]
@@ -288,7 +288,7 @@ for index in range(len(save.GetPlayersUsernames)):
         FirebaseStorage.makeRandom(round(cache.DNSM.IdleSkillDN2))
         cache.DNSM.IdleSkillDN2 = FirebaseStorage.getRandom()
         cache.DNSM.IdleSkillDN2 = floor(1000000 * cache.DNSM.IdleSkillDN2)
-        if i == cache.DNSM.IdleSkillDN2:
+        if s == cache.DNSM.IdleSkillDN2:
             if save.OptionsListAccount[121] <= 0:
                 if save.OptionsListAccount[120] == index3
                     or index3 > save.OptionsListAccount[120]
@@ -298,8 +298,8 @@ for index in range(len(save.GetPlayersUsernames)):
                     if index3 == 0:
                         for index4 in range(10):
                             DropSomething(
-                                "PremiumGem", 30, 0, index4, 10, H[G].ActorEvents_20._PlayerNode, 0,
-                                (J[L].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
+                                "PremiumGem", 30, 0, index4, 10, H[A].ActorEvents_20._PlayerNode, 0,
+                                (J[S].getXCenter() - 16), OtherPlayers_entry.ActorEvents_20._PlayerNode
                             )
                     elif index3 == 1:
                         DropSomething(
@@ -415,7 +415,7 @@ while b < d:
     R = g[b++]
     save.ItemDefinitionsGET[str(R)] = save.DummyMap[str(R)]
 save.DummyMap = new StringMap()
-r = Engine.engine
+temp = Engine.engine
 save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions5.get())
 g = keys(save.DummyMap)
 d = len(g)
@@ -424,7 +424,7 @@ while b < d:
     R = g[b++]
     save.ItemDefinitionsGET[str(R)] = save.DummyMap[str(R)]
 save.DummyMap = new StringMap()
-r = Engine.engine
+temp = Engine.engine
 save.DummyMap = FirebaseStorage.deepCopyMap(ItemDefinitions6.get())
 g = keys(save.DummyMap)
 d = len(g)
@@ -487,11 +487,11 @@ for index in range(len(save.MapMonstersList)):
 
 ### MakeOutpost_RG
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
-if len(save.RoyalMaps[floor(i)]) < 3:
-    if i == 2 and save.RoyalG[3][3] == 2:
+if len(save.RoyalMaps[floor(s)]) < 3:
+    if s == 2 and save.RoyalG[3][3] == 2:
         save.RoyalG[3][3] = 3
     save.DummyList2 = []
     save.DummyList2.push(0)
@@ -507,14 +507,14 @@ if len(save.RoyalMaps[floor(i)]) < 3:
     save.DummyList2.push(0)
     save.DummyList2.push(211111111)
     save.DummyList2.push(0)
-    save.RoyalMaps[floor(i)] = save.DummyList2
+    save.RoyalMaps[floor(s)] = save.DummyList2
     save.DummyList2 = []
     y = cache.DNSM
     if cache.DNSM.TotKngdSt is set:
         y = cache.DNSM.TotKngdSt
         if cache.DNSM.TotKngdSt["4"] is set:
             if cache.DNSM.TotKngdSt["4"] is set:
-                deleter["4"]
+                delete_["4"]
 ```
 
 **Uses:** `push`  
@@ -527,17 +527,17 @@ if "PlayerSelect" != getCurrentSceneName()
     and "PlayerSwap" != getCurrentSceneName()
     and "Tutorial" not in getCurrentSceneName():
     y = cache.DNSM
-    temp = new StringMap()
-    y.ChipBbonusz = temp
+    o = new StringMap()
+    y.ChipBbonusz = o
     for index in range(7):
         Lab_entry = floor(save.Lab[1
           + save.GetPlayersUsernames.indexOf(save.UserInfo[0])][index])
         if save.Lab[1 + save.GetPlayersUsernames.indexOf(save.UserInfo[0])][index] != -1:
             y = cache.DNSM.ChipBbonusz
-            G = str(CustomLists.ChipDesc[Lab_entry][10])
-            temp = cache.DNSM.ChipBbonusz[str(CustomLists.ChipDesc[Lab_entry][10])]
+            A = str(CustomLists.ChipDesc[Lab_entry][10])
+            o = cache.DNSM.ChipBbonusz[str(CustomLists.ChipDesc[Lab_entry][10])]
               + CustomLists.ChipDesc[Lab_entry][11]
-            y[G] = temp
+            y[A] = o
     y = cache.DNSM.ChipBbonusz
     y.PlayerNAME = save.UserInfo[0]
 ```
@@ -549,12 +549,12 @@ if "PlayerSelect" != getCurrentSceneName()
 
 ### ReSync_Skill_Type_N1
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
 save.DummyNumber3 = 1
 save.DummyNumber4 = 0
-save.DummyNumber5 = i
+save.DummyNumber5 = s
 g = keys(save.PlayerDATABASE)
 d = len(g)
 b = 0
@@ -590,18 +590,18 @@ save.Exp0[floor(save.DummyNumber5)] = save.DummyNumber4
 
 ### RiftTaskProgress
 
-**Inputs:** `t`, `i`, `s`
+**Inputs:** `i`, `s`, `r`
 
 ```python
-if RiftStuff("RiftCompleted", 0) == 0 and i == RiftStuff("Task", 0):
-    if "add" == t:
-        save.Rift[1 = Rift task progress] += s
-    elif "total" == t:
-        if s > save.Rift[1 = Rift task progress]:
-            save.Rift[1 = Rift task progress] = s
-    elif "reset" == t:
+if RiftStuff("RiftCompleted", 0) == 0 and s == RiftStuff("Task", 0):
+    if "add" == i:
+        save.Rift[1 = Rift task progress] += r
+    elif "total" == i:
+        if r > save.Rift[1 = Rift task progress]:
+            save.Rift[1 = Rift task progress] = r
+    elif "reset" == i:
         save.Rift[1 = Rift task progress] = 0
-    elif not ("name" != t or save.UserInfo[0] in str(save.Rift[2]).split(",")):
+    elif not ("name" != i or save.UserInfo[0] in str(save.Rift[2]).split(",")):
         save.Rift[2] += (save.UserInfo[0] + ",")
         save.Rift[1 = Rift task progress] += 1
 ```
@@ -611,14 +611,14 @@ if RiftStuff("RiftCompleted", 0) == 0 and i == RiftStuff("Task", 0):
 
 ### ShimmerTrial
 
-**Inputs:** `i`, `s`
+**Inputs:** `s`, `r`
 
 ```python
-if save.PixelHelperActor[24].ActorEvents_623._GenINFO[21] == i
-    and s > save.OptionsListAccount[181]
+if save.PixelHelperActor[24].ActorEvents_623._GenINFO[21] == s
+    and r > save.OptionsListAccount[181]
     and save.OptionsListAccount[182] == 0
     and save.PixelHelperActor[24].ActorEvents_623._GenINFO[23] == 0:
-    save.OptionsListAccount[181] = s
+    save.OptionsListAccount[181] = r
 ```
 
 **Reads:** `OptionsListAccount`, `PixelHelperActor`  
@@ -627,82 +627,82 @@ if save.PixelHelperActor[24].ActorEvents_623._GenINFO[21] == i
 
 ### SwapPremStats
 
-**Inputs:** `i`
+**Inputs:** `s`
 
 ```python
-ItemDefinitionsGET_entry2 = save.ItemDefinitionsGET[str(save.InventoryOrder[floor(i
+ItemDefinitionsGET_entry2 = save.ItemDefinitionsGET[str(save.InventoryOrder[floor(s
   + 1)])]
-ItemDefinitionsGET_entry = save.ItemDefinitionsGET[str(save.InventoryOrder[floor(i
+ItemDefinitionsGET_entry = save.ItemDefinitionsGET[str(save.InventoryOrder[floor(s
   - 1)])]
-if i > 0
-    and i < len(save.InventoryOrder) - 1
-    and "StonePremStatswap" == str(save.InventoryOrder[floor(i)])
-    and (y = save.ItemDefinitionsGET, G = str(save.InventoryOrder[floor(i - 1)]), "PREMIUM_HELMET" == y[G].Type or save.ItemMap[floor(i - 1)].Premiumified == 1)
-    and (y = save.ItemDefinitionsGET, G = str(save.InventoryOrder[floor(i + 1)]), "PREMIUM_HELMET" == y[G].Type or save.ItemMap[floor(i + 1)].Premiumified == 1):
+if s > 0
+    and s < len(save.InventoryOrder) - 1
+    and "StonePremStatswap" == str(save.InventoryOrder[floor(s)])
+    and (y = save.ItemDefinitionsGET, A = str(save.InventoryOrder[floor(s - 1)]), "PREMIUM_HELMET" == y[A].Type or save.ItemMap[floor(s - 1)].Premiumified == 1)
+    and (y = save.ItemDefinitionsGET, A = str(save.InventoryOrder[floor(s + 1)]), "PREMIUM_HELMET" == y[A].Type or save.ItemMap[floor(s + 1)].Premiumified == 1):
     cache.DNSM.PremSwapUQtxt = "0"
     cache.DNSM.PremSwapUQval = 0
     y = save.ItemDefinitionsGET
-    if "PREMIUM_HELMET" == y[str(save.InventoryOrder[floor(i - 1)])].Type:
-        if save.ItemMap[floor(i - 1)].UQ2val != 0
-            or save.ItemMap[floor(i - 1)].UQ1val < 0:
+    if "PREMIUM_HELMET" == y[str(save.InventoryOrder[floor(s - 1)])].Type:
+        if save.ItemMap[floor(s - 1)].UQ2val != 0
+            or save.ItemMap[floor(s - 1)].UQ1val < 0:
             y = cache.DNSM
-            y.PremSwapUQtxt = str(save.ItemMap[floor(i - 1)].UQ2txt)
+            y.PremSwapUQtxt = str(save.ItemMap[floor(s - 1)].UQ2txt)
             y = cache.DNSM
-            y.PremSwapUQval = save.ItemMap[floor(i - 1)].UQ2val
+            y.PremSwapUQval = save.ItemMap[floor(s - 1)].UQ2val
         else:
             y = cache.DNSM
             y.PremSwapUQtxt = str(ItemDefinitionsGET_entry.UQ1txt)
             y = cache.DNSM
             y.PremSwapUQval = ItemDefinitionsGET_entry.UQ1val
         y = save.ItemDefinitionsGET
-        if "0" != str(y[str(save.InventoryOrder[floor(i - 1)])].UQ1txt):
-            y = save.ItemMap[floor(i - 1)]
-            temp = round(-1 * ItemDefinitionsGET_entry.UQ1val)
-            y.UQ1val = temp
-    elif save.ItemMap[floor(i - 1)].UQ2val > 0:
+        if "0" != str(y[str(save.InventoryOrder[floor(s - 1)])].UQ1txt):
+            y = save.ItemMap[floor(s - 1)]
+            o = round(-1 * ItemDefinitionsGET_entry.UQ1val)
+            y.UQ1val = o
+    elif save.ItemMap[floor(s - 1)].UQ2val > 0:
         y = cache.DNSM
-        y.PremSwapUQtxt = str(save.ItemMap[floor(i - 1)].UQ2txt)
+        y.PremSwapUQtxt = str(save.ItemMap[floor(s - 1)].UQ2txt)
         y = cache.DNSM
-        y.PremSwapUQval = save.ItemMap[floor(i - 1)].UQ2val
-    save.ItemMap[floor(i - 1)].UQ2txt = "0"
-    save.ItemMap[floor(i - 1)].UQ2val = 0
+        y.PremSwapUQval = save.ItemMap[floor(s - 1)].UQ2val
+    save.ItemMap[floor(s - 1)].UQ2txt = "0"
+    save.ItemMap[floor(s - 1)].UQ2val = 0
     y = save.ItemDefinitionsGET
-    if "PREMIUM_HELMET" == y[str(save.InventoryOrder[floor(i + 1)])].Type:
-        if save.ItemMap[floor(i + 1)].UQ2val != 0
-            or save.ItemMap[floor(i + 1)].UQ1val < 0:
-            y = save.ItemMap[floor(i - 1)]
-            y.UQ2txt = str(save.ItemMap[floor(i + 1)].UQ2txt)
-            y = save.ItemMap[floor(i - 1)]
-            y.UQ2val = save.ItemMap[floor(i + 1)].UQ2val
+    if "PREMIUM_HELMET" == y[str(save.InventoryOrder[floor(s + 1)])].Type:
+        if save.ItemMap[floor(s + 1)].UQ2val != 0
+            or save.ItemMap[floor(s + 1)].UQ1val < 0:
+            y = save.ItemMap[floor(s - 1)]
+            y.UQ2txt = str(save.ItemMap[floor(s + 1)].UQ2txt)
+            y = save.ItemMap[floor(s - 1)]
+            y.UQ2val = save.ItemMap[floor(s + 1)].UQ2val
         else:
-            y = save.ItemMap[floor(i - 1)]
+            y = save.ItemMap[floor(s - 1)]
             y.UQ2txt = str(ItemDefinitionsGET_entry2.UQ1txt)
-            y = save.ItemMap[floor(i - 1)]
+            y = save.ItemMap[floor(s - 1)]
             y.UQ2val = ItemDefinitionsGET_entry2.UQ1val
         y = save.ItemDefinitionsGET
-        if "0" != str(y[str(save.InventoryOrder[floor(i + 1)])].UQ1txt):
-            y = save.ItemMap[floor(i + 1)]
-            temp = round(-1 * ItemDefinitionsGET_entry2.UQ1val)
-            y.UQ1val = temp
+        if "0" != str(y[str(save.InventoryOrder[floor(s + 1)])].UQ1txt):
+            y = save.ItemMap[floor(s + 1)]
+            o = round(-1 * ItemDefinitionsGET_entry2.UQ1val)
+            y.UQ1val = o
     else:
-        save.ItemMap[floor(i + 1)].UQ2val
-        y = save.ItemMap[floor(i + 1)]
-        if "UQ2txt" in save.ItemMap[floor(i + 1)]:
-            y = save.ItemMap[floor(i - 1)]
-            y.UQ2txt = str(save.ItemMap[floor(i + 1)].UQ2txt)
+        save.ItemMap[floor(s + 1)].UQ2val
+        y = save.ItemMap[floor(s + 1)]
+        if "UQ2txt" in save.ItemMap[floor(s + 1)]:
+            y = save.ItemMap[floor(s - 1)]
+            y.UQ2txt = str(save.ItemMap[floor(s + 1)].UQ2txt)
         else:
-            save.ItemMap[floor(i - 1)].UQ2txt = "0"
-        y = save.ItemMap[floor(i - 1)]
-        y.UQ2val = save.ItemMap[floor(i + 1)].UQ2val
+            save.ItemMap[floor(s - 1)].UQ2txt = "0"
+        y = save.ItemMap[floor(s - 1)]
+        y.UQ2val = save.ItemMap[floor(s + 1)].UQ2val
     y = save.ItemDefinitionsGET
-    K = "PREMIUM_HELMET" != y[str(save.InventoryOrder[floor(i - 1)])].Type
-        and save.ItemMap[floor(i + 1)].UQ2val == 0
-    y = save.ItemMap[floor(i + 1)]
+    K = "PREMIUM_HELMET" != y[str(save.InventoryOrder[floor(s - 1)])].Type
+        and save.ItemMap[floor(s + 1)].UQ2val == 0
+    y = save.ItemMap[floor(s + 1)]
     y.UQ2txt = str(cache.DNSM.PremSwapUQtxt)
-    y = save.ItemMap[floor(i + 1)]
+    y = save.ItemMap[floor(s + 1)]
     y.UQ2val = cache.DNSM.PremSwapUQval
     y = save.ItemDefinitionsGET
-    K = "PREMIUM_HELMET" != y[str(save.InventoryOrder[floor(i + 1)])].Type
+    K = "PREMIUM_HELMET" != y[str(save.InventoryOrder[floor(s + 1)])].Type
         and cache.DNSM.PremSwapUQval == 0
     save.DummyPixelType = 10
     save.DummyNumber = randomInt(120, 140)
@@ -745,11 +745,11 @@ if i > 0
 
 ### WormholeMob
 
-**Inputs:** `t`, `i`
+**Inputs:** `i`, `s`
 
 ```python
-save.PixelHelperActor[8].ActorEvents_481._GenINFO[84] += i
-save.PixelHelperActor[8].ActorEvents_481._GenINFO[85] = t
+save.PixelHelperActor[8].ActorEvents_481._GenINFO[84] += s
+save.PixelHelperActor[8].ActorEvents_481._GenINFO[85] = i
 if save.CurrentMap == 166:
     save.PixelHelperActor[8].ActorEvents_481._GenINFO[85] = CustomLists.RiftStuff[2 = WormholeMob][floor(RiftStuff("Mob", 0))]
 ```

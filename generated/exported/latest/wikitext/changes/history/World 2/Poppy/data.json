@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 2",
  "system": "Poppy",
@@ -33,6 +33,805 @@
     }
    ],
    "size": 1595
+  },
+  {
+   "build": "0.2.25",
+   "old": "0.2.24a",
+   "tables": [
+    {
+     "name": "Upgrade",
+     "changed": [
+      {
+       "name": "Multihook Fishing",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Name",
+         "before": "Mutlihook Fishing",
+         "after": "Multihook Fishing"
+        }
+       ]
+      }
+     ],
+     "table": "Poppy Upgrade",
+     "place": [
+      "World 2",
+      "Poppy"
+     ],
+     "repository": "PoppyUpgradeRepo"
+    }
+   ],
+   "size": 1305
+  },
+  {
+   "build": "0.2.1a",
+   "old": "0.2.1",
+   "tables": [
+    {
+     "name": "Bonus",
+     "new": [
+      {
+       "name": "0",
+       "key": "0",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% Fish Efficiency"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "1",
+       "key": "1",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{3 per level} Defence"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "2",
+       "key": "2",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{5 per level}% Fishing XP"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "3",
+       "key": "3",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% Accuracy"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "4",
+       "key": "4",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{2 per level}% Total DMG"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "5",
+       "key": "5",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{0.5 per level}% AFK Gains"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|0.5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|50}} · {{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}}"
+        }
+       ]
+      },
+      {
+       "name": "6",
+       "key": "6",
+       "fields": [
+        {
+         "label": "Bonus",
+         "after": "+{3 per level}% Cash"
+        },
+        {
+         "label": "Amount",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Poppy Bonus",
+     "place": [
+      "World 2",
+      "Poppy"
+     ],
+     "repository": "PoppyBonusRepo",
+     "arrived": true
+    },
+    {
+     "name": "Upgrade",
+     "new": [
+      {
+       "name": "tasty Fishbait",
+       "key": "9",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.06}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch {10 per level} Fish every 30 seconds"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Quick Reeling",
+       "key": "10",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{5 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|150}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Description",
+         "after": "Bluefin fishing speed is ]x Faster"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Shiny Lure",
+       "key": "11",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3.5}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|2500}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch Shiny Fish at a rate of {50 per level}%/hr"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonuses from Poppy",
+       "key": "12",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{10 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|10000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Gain a permanent bonus for outside this map!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "fishy discount",
+       "key": "13",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{10 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|30000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.13}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|250000}}"
+        },
+        {
+         "label": "Description",
+         "after": "All fish upgrades are ~% cheaper"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Juicy Worm",
+       "key": "14",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|150000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.07}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch +{50 per level} more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|50}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}} · {{Numdisplay|5000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Fisheroo Reset",
+       "key": "15",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|25000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Reset all upgrades and fish for bonuses!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Fishing Buddy",
+       "key": "16",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{1 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1200000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|7.5}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|600000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Recruit a new Bluefin fisherman!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Lightning Quickness",
+       "key": "17",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{5 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|600000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|4000000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Shiny fishing speed is ]x faster"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Fisheroo Investing",
+       "key": "18",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|7500000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.7}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|14000000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Next Fisheroo Reset gives +{1 per level} more pts!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mutlihook Fishing",
+       "key": "19",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|20000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.12}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|80000000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch +{200 per level} more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|200}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|2000000}} · {{Numdisplay|20000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Greatest Catch",
+       "key": "20",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{5 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1500000000000}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Unlock",
+         "after": "{{Numdisplay|400000000000}}"
+        },
+        {
+         "label": "Description",
+         "after": "Reset it all. Gain a permanent Megafish"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Super Yummy bait",
+       "key": "21",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch +{100 per level} more Bluefin Fish each time"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|100}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|10000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bonus Catching",
+       "key": "22",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{700 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Description",
+         "after": "+?% chance for extra shiny catches"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|70000}} · {{Numdisplay|700000}} · {{Numdisplay|7000000}} · {{Numdisplay|70000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bluefin Frenzy",
+       "key": "23",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Boosts the amount of Bluefin Fish caught by +{8 per level}%"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Fishy Reductions",
+       "key": "24",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{15 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Description",
+         "after": "All bluefin fish upgrades are ~% cheaper"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Super Tarbait",
+       "key": "25",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{5 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.15}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch Tartar Fish ]x faster"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Tarrific Resets",
+       "key": "26",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Next Fisheroo Reset gives +{1 per level} more pts to spend!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mongo Multipliers",
+       "key": "27",
+       "fields": [
+        {
+         "label": "Bonus curve",
+         "after": "{30 per level}"
+        },
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.1}}"
+        },
+        {
+         "label": "Description",
+         "after": "Multipliers in Shiny Fishing show up ?% more often!"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|3000000}}"
+        }
+       ]
+      },
+      {
+       "name": "King Worm",
+       "key": "28",
+       "fields": [
+        {
+         "label": "Cost",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Cost exponent",
+         "after": "{{Numdisplay|1.2}}"
+        },
+        {
+         "label": "Description",
+         "after": "Catch +{1000 per level} more Bluefin Fish every 100 seconds"
+        },
+        {
+         "label": "Bonus per level",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100000}} · {{Numdisplay|1000000}} · {{Numdisplay|10000000}} · {{Numdisplay|100000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Poppy Upgrade",
+     "place": [
+      "World 2",
+      "Poppy"
+     ],
+     "repository": "PoppyUpgradeRepo",
+     "arrived": true
+    }
+   ],
+   "size": 65320,
+   "arrived": true
   }
  ]
 }

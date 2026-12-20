@@ -10,5 +10,6 @@ export interface RecipeModel {
     craftNumber: number,
     tab: number,
     sellPrice?: number,
-    detailedRecipe?: DetailedRecipeModel
+    detailedRecipe?: DetailedRecipeModel,
+    defined?: boolean
 }

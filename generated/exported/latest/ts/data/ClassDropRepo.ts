@@ -6123,86 +6123,86 @@ export const initClassDropRepo = () => {
         new ClassDropBase(1019, <ClassDropModel>{
             "item": "Bone0",
             "chance": 0.25,
-            "quantity": 7.943282347242816,
+            "quantity": 45.181867919765544,
             "most": 2
         }),
         new ClassDropBase(1020, <ClassDropModel>{
             "item": "Dust0",
             "chance": 0.25,
-            "quantity": 4.256699612603923,
+            "quantity": 24.21236351211229,
             "most": 2
         }),
         new ClassDropBase(1021, <ClassDropModel>{
-            "item": "EquipmentBowsTempest3",
-            "chance": 0.000625,
-            "quantity": undefined,
-            "most": 1
-        }),
-        new ClassDropBase(1022, <ClassDropModel>{
-            "item": "EquipmentRingsTempest5",
-            "chance": 0.0005,
-            "quantity": undefined,
-            "most": 1
-        }),
-        new ClassDropBase(1023, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1024, <ClassDropModel>{
+        new ClassDropBase(1022, <ClassDropModel>{
             "item": "Tach0",
             "chance": 0.25,
-            "quantity": 4.256699612603923,
+            "quantity": 24.21236351211229,
             "most": 2
         }),
-        new ClassDropBase(1025, <ClassDropModel>{
+        new ClassDropBase(1023, <ClassDropModel>{
             "item": "Bone0",
             "chance": 0.25,
             "quantity": 7.943282347242816,
             "most": 2
         }),
-        new ClassDropBase(1026, <ClassDropModel>{
+        new ClassDropBase(1024, <ClassDropModel>{
             "item": "Dust0",
             "chance": 0.25,
             "quantity": 4.256699612603923,
             "most": 2
         }),
-        new ClassDropBase(1027, <ClassDropModel>{
+        new ClassDropBase(1025, <ClassDropModel>{
             "item": "EquipmentBowsTempest3",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1028, <ClassDropModel>{
+        new ClassDropBase(1026, <ClassDropModel>{
             "item": "EquipmentRingsTempest5",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1029, <ClassDropModel>{
+        new ClassDropBase(1027, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1030, <ClassDropModel>{
+        new ClassDropBase(1028, <ClassDropModel>{
             "item": "Tach0",
             "chance": 0.25,
             "quantity": 4.256699612603923,
             "most": 2
         }),
-        new ClassDropBase(1031, <ClassDropModel>{
+        new ClassDropBase(1029, <ClassDropModel>{
             "item": "Bone0",
             "chance": 0.25,
-            "quantity": 45.181867919765544,
+            "quantity": 7.943282347242816,
             "most": 2
         }),
-        new ClassDropBase(1032, <ClassDropModel>{
+        new ClassDropBase(1030, <ClassDropModel>{
             "item": "Dust0",
             "chance": 0.25,
-            "quantity": 24.21236351211229,
+            "quantity": 4.256699612603923,
             "most": 2
+        }),
+        new ClassDropBase(1031, <ClassDropModel>{
+            "item": "EquipmentBowsTempest3",
+            "chance": 0.000625,
+            "quantity": undefined,
+            "most": 1
+        }),
+        new ClassDropBase(1032, <ClassDropModel>{
+            "item": "EquipmentRingsTempest5",
+            "chance": 0.0005,
+            "quantity": undefined,
+            "most": 1
         }),
         new ClassDropBase(1033, <ClassDropModel>{
             "item": "Dust4",
@@ -6213,7 +6213,7 @@ export const initClassDropRepo = () => {
         new ClassDropBase(1034, <ClassDropModel>{
             "item": "Tach0",
             "chance": 0.25,
-            "quantity": 24.21236351211229,
+            "quantity": 4.256699612603923,
             "most": 2
         }),
         new ClassDropBase(1035, <ClassDropModel>{
@@ -6313,1380 +6313,1404 @@ export const initClassDropRepo = () => {
             "most": 2
         }),
         new ClassDropBase(1051, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 45.181867919765544,
+            "most": 2
+        }),
+        new ClassDropBase(1052, <ClassDropModel>{
+            "item": "Dust0",
+            "chance": 0.25,
+            "quantity": 24.21236351211229,
+            "most": 2
+        }),
+        new ClassDropBase(1053, <ClassDropModel>{
+            "item": "Dust4",
+            "chance": 0.0001,
+            "quantity": undefined,
+            "most": 1
+        }),
+        new ClassDropBase(1054, <ClassDropModel>{
+            "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 24.21236351211229,
+            "most": 2
+        }),
+        new ClassDropBase(1055, <ClassDropModel>{
             "item": "RGenh",
             "chance": 0.001,
             "quantity": 1,
             "most": 1
         }),
-        new ClassDropBase(1052, <ClassDropModel>{
+        new ClassDropBase(1056, <ClassDropModel>{
             "item": "RGenhB",
             "chance": 1,
             "quantity": 1,
             "most": 1
         }),
-        new ClassDropBase(1053, <ClassDropModel>{
+        new ClassDropBase(1057, <ClassDropModel>{
             "item": "Bone0",
             "chance": 0.25,
             "quantity": 1,
             "most": 2
         }),
-        new ClassDropBase(1054, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1055, <ClassDropModel>{
-            "item": "EquipmentBowsTempest0",
-            "chance": 0.000625,
-            "quantity": undefined,
-            "most": 1
-        }),
-        new ClassDropBase(1056, <ClassDropModel>{
-            "item": "EquipmentRingsTempest0",
-            "chance": 0.0005,
-            "quantity": undefined,
-            "most": 1
-        }),
-        new ClassDropBase(1057, <ClassDropModel>{
-            "item": "Dust4",
-            "chance": 0.0001,
-            "quantity": undefined,
-            "most": 1
-        }),
         new ClassDropBase(1058, <ClassDropModel>{
-            "item": "Tach0",
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1059, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1060, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1061, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1062, <ClassDropModel>{
+        new ClassDropBase(1060, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1063, <ClassDropModel>{
+        new ClassDropBase(1061, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1064, <ClassDropModel>{
+        new ClassDropBase(1062, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1063, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1064, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1065, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1066, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1067, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1068, <ClassDropModel>{
+        new ClassDropBase(1066, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1069, <ClassDropModel>{
+        new ClassDropBase(1067, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1070, <ClassDropModel>{
+        new ClassDropBase(1068, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1069, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1070, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1071, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1072, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1073, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1074, <ClassDropModel>{
+        new ClassDropBase(1072, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1075, <ClassDropModel>{
+        new ClassDropBase(1073, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1076, <ClassDropModel>{
+        new ClassDropBase(1074, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1075, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1076, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1077, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1078, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1079, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1080, <ClassDropModel>{
+        new ClassDropBase(1078, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1081, <ClassDropModel>{
+        new ClassDropBase(1079, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1082, <ClassDropModel>{
+        new ClassDropBase(1080, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1081, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1082, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1083, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1084, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1085, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1086, <ClassDropModel>{
+        new ClassDropBase(1084, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1087, <ClassDropModel>{
+        new ClassDropBase(1085, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1088, <ClassDropModel>{
+        new ClassDropBase(1086, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1087, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1088, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1089, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1090, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1091, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1092, <ClassDropModel>{
+        new ClassDropBase(1090, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1093, <ClassDropModel>{
+        new ClassDropBase(1091, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1094, <ClassDropModel>{
+        new ClassDropBase(1092, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1093, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1094, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1095, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1096, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1097, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1098, <ClassDropModel>{
+        new ClassDropBase(1096, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1099, <ClassDropModel>{
+        new ClassDropBase(1097, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1100, <ClassDropModel>{
+        new ClassDropBase(1098, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1099, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1100, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1101, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1102, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1103, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1104, <ClassDropModel>{
+        new ClassDropBase(1102, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1105, <ClassDropModel>{
+        new ClassDropBase(1103, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1106, <ClassDropModel>{
+        new ClassDropBase(1104, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1105, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1106, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1107, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1108, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1109, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1110, <ClassDropModel>{
+        new ClassDropBase(1108, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1111, <ClassDropModel>{
+        new ClassDropBase(1109, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1112, <ClassDropModel>{
+        new ClassDropBase(1110, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1111, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1112, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1113, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1114, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1115, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1116, <ClassDropModel>{
+        new ClassDropBase(1114, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1117, <ClassDropModel>{
+        new ClassDropBase(1115, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1118, <ClassDropModel>{
+        new ClassDropBase(1116, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1117, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1118, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1119, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1120, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1121, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1122, <ClassDropModel>{
+        new ClassDropBase(1120, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1123, <ClassDropModel>{
+        new ClassDropBase(1121, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1124, <ClassDropModel>{
+        new ClassDropBase(1122, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1123, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1124, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1125, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1126, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1127, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1128, <ClassDropModel>{
+        new ClassDropBase(1126, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1129, <ClassDropModel>{
+        new ClassDropBase(1127, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1130, <ClassDropModel>{
+        new ClassDropBase(1128, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1129, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1130, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1131, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1132, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1133, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1134, <ClassDropModel>{
+        new ClassDropBase(1132, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1135, <ClassDropModel>{
+        new ClassDropBase(1133, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1136, <ClassDropModel>{
+        new ClassDropBase(1134, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1135, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1136, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1137, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1138, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1139, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1140, <ClassDropModel>{
+        new ClassDropBase(1138, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1141, <ClassDropModel>{
+        new ClassDropBase(1139, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1142, <ClassDropModel>{
+        new ClassDropBase(1140, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1141, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1142, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1143, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1144, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1145, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1146, <ClassDropModel>{
+        new ClassDropBase(1144, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1147, <ClassDropModel>{
+        new ClassDropBase(1145, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1148, <ClassDropModel>{
+        new ClassDropBase(1146, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1147, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1148, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1149, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1150, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1151, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1152, <ClassDropModel>{
+        new ClassDropBase(1150, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1153, <ClassDropModel>{
+        new ClassDropBase(1151, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1154, <ClassDropModel>{
+        new ClassDropBase(1152, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1153, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1154, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1155, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1156, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1157, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1158, <ClassDropModel>{
+        new ClassDropBase(1156, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1159, <ClassDropModel>{
+        new ClassDropBase(1157, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1160, <ClassDropModel>{
+        new ClassDropBase(1158, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1159, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1160, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1161, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1162, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1163, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1164, <ClassDropModel>{
+        new ClassDropBase(1162, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1165, <ClassDropModel>{
+        new ClassDropBase(1163, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1166, <ClassDropModel>{
+        new ClassDropBase(1164, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1165, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1166, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1167, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1168, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1169, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1170, <ClassDropModel>{
+        new ClassDropBase(1168, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1171, <ClassDropModel>{
+        new ClassDropBase(1169, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1172, <ClassDropModel>{
+        new ClassDropBase(1170, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1171, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1172, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1173, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1174, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1175, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1176, <ClassDropModel>{
+        new ClassDropBase(1174, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1177, <ClassDropModel>{
+        new ClassDropBase(1175, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1178, <ClassDropModel>{
+        new ClassDropBase(1176, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1177, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1178, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1179, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1180, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1181, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1182, <ClassDropModel>{
+        new ClassDropBase(1180, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1183, <ClassDropModel>{
+        new ClassDropBase(1181, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1184, <ClassDropModel>{
+        new ClassDropBase(1182, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1183, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1184, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1185, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1186, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1187, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1188, <ClassDropModel>{
+        new ClassDropBase(1186, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1189, <ClassDropModel>{
+        new ClassDropBase(1187, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1190, <ClassDropModel>{
+        new ClassDropBase(1188, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1189, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1190, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1191, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1192, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1193, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1194, <ClassDropModel>{
+        new ClassDropBase(1192, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1195, <ClassDropModel>{
+        new ClassDropBase(1193, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1196, <ClassDropModel>{
+        new ClassDropBase(1194, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1195, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1196, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1197, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1198, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1199, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1200, <ClassDropModel>{
+        new ClassDropBase(1198, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1201, <ClassDropModel>{
+        new ClassDropBase(1199, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1202, <ClassDropModel>{
+        new ClassDropBase(1200, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1201, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1202, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1203, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1204, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1205, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1206, <ClassDropModel>{
+        new ClassDropBase(1204, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1207, <ClassDropModel>{
+        new ClassDropBase(1205, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1208, <ClassDropModel>{
+        new ClassDropBase(1206, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1207, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1208, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1209, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1210, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1211, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1212, <ClassDropModel>{
+        new ClassDropBase(1210, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1213, <ClassDropModel>{
+        new ClassDropBase(1211, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1214, <ClassDropModel>{
+        new ClassDropBase(1212, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1213, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1214, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1215, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1216, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1217, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1218, <ClassDropModel>{
+        new ClassDropBase(1216, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1219, <ClassDropModel>{
+        new ClassDropBase(1217, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1220, <ClassDropModel>{
+        new ClassDropBase(1218, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1219, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1220, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1221, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1222, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1223, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1224, <ClassDropModel>{
+        new ClassDropBase(1222, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1225, <ClassDropModel>{
+        new ClassDropBase(1223, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1226, <ClassDropModel>{
+        new ClassDropBase(1224, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1225, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1226, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1227, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1228, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1229, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1230, <ClassDropModel>{
+        new ClassDropBase(1228, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1231, <ClassDropModel>{
+        new ClassDropBase(1229, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1232, <ClassDropModel>{
+        new ClassDropBase(1230, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1231, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1232, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1233, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1234, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1235, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1236, <ClassDropModel>{
+        new ClassDropBase(1234, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1237, <ClassDropModel>{
+        new ClassDropBase(1235, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1238, <ClassDropModel>{
+        new ClassDropBase(1236, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1237, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1238, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1239, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1240, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1241, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1242, <ClassDropModel>{
+        new ClassDropBase(1240, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1243, <ClassDropModel>{
+        new ClassDropBase(1241, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1244, <ClassDropModel>{
+        new ClassDropBase(1242, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1243, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1244, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1245, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1246, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1247, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1248, <ClassDropModel>{
+        new ClassDropBase(1246, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1249, <ClassDropModel>{
+        new ClassDropBase(1247, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1250, <ClassDropModel>{
+        new ClassDropBase(1248, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1249, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1250, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1251, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1252, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1253, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1254, <ClassDropModel>{
+        new ClassDropBase(1252, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1255, <ClassDropModel>{
+        new ClassDropBase(1253, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1256, <ClassDropModel>{
+        new ClassDropBase(1254, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1255, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1256, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1257, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1258, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1259, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1260, <ClassDropModel>{
+        new ClassDropBase(1258, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1261, <ClassDropModel>{
+        new ClassDropBase(1259, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1262, <ClassDropModel>{
+        new ClassDropBase(1260, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1261, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1262, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1263, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1264, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1265, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1266, <ClassDropModel>{
+        new ClassDropBase(1264, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1267, <ClassDropModel>{
+        new ClassDropBase(1265, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1268, <ClassDropModel>{
+        new ClassDropBase(1266, <ClassDropModel>{
             "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1267, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
+        new ClassDropBase(1268, <ClassDropModel>{
+            "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
         new ClassDropBase(1269, <ClassDropModel>{
-            "item": "Bone0",
-            "chance": 0.25,
-            "quantity": 1,
-            "most": 2
-        }),
-        new ClassDropBase(1270, <ClassDropModel>{
-            "item": "Dust0",
-            "chance": 0.25,
-            "quantity": 0.5358867312681466,
-            "most": 2
-        }),
-        new ClassDropBase(1271, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1272, <ClassDropModel>{
+        new ClassDropBase(1270, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1273, <ClassDropModel>{
+        new ClassDropBase(1271, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1274, <ClassDropModel>{
+        new ClassDropBase(1272, <ClassDropModel>{
             "item": "Tach0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
-        new ClassDropBase(1275, <ClassDropModel>{
+        new ClassDropBase(1273, <ClassDropModel>{
             "item": "Bone0",
             "chance": 0.25,
             "quantity": 1,
             "most": 2
         }),
-        new ClassDropBase(1276, <ClassDropModel>{
+        new ClassDropBase(1274, <ClassDropModel>{
             "item": "Dust0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,
             "most": 2
         }),
-        new ClassDropBase(1277, <ClassDropModel>{
+        new ClassDropBase(1275, <ClassDropModel>{
             "item": "EquipmentBowsTempest0",
             "chance": 0.000625,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1278, <ClassDropModel>{
+        new ClassDropBase(1276, <ClassDropModel>{
             "item": "EquipmentRingsTempest0",
             "chance": 0.0005,
             "quantity": undefined,
             "most": 1
         }),
-        new ClassDropBase(1279, <ClassDropModel>{
+        new ClassDropBase(1277, <ClassDropModel>{
             "item": "Dust4",
             "chance": 0.0001,
             "quantity": undefined,
             "most": 1
         }),
+        new ClassDropBase(1278, <ClassDropModel>{
+            "item": "Tach0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1279, <ClassDropModel>{
+            "item": "Bone0",
+            "chance": 0.25,
+            "quantity": 1,
+            "most": 2
+        }),
         new ClassDropBase(1280, <ClassDropModel>{
+            "item": "Dust0",
+            "chance": 0.25,
+            "quantity": 0.5358867312681466,
+            "most": 2
+        }),
+        new ClassDropBase(1281, <ClassDropModel>{
+            "item": "EquipmentBowsTempest0",
+            "chance": 0.000625,
+            "quantity": undefined,
+            "most": 1
+        }),
+        new ClassDropBase(1282, <ClassDropModel>{
+            "item": "EquipmentRingsTempest0",
+            "chance": 0.0005,
+            "quantity": undefined,
+            "most": 1
+        }),
+        new ClassDropBase(1283, <ClassDropModel>{
+            "item": "Dust4",
+            "chance": 0.0001,
+            "quantity": undefined,
+            "most": 1
+        }),
+        new ClassDropBase(1284, <ClassDropModel>{
             "item": "Tach0",
             "chance": 0.25,
             "quantity": 0.5358867312681466,

@@ -23,7 +23,7 @@ export const initRoyalOutpostRepo = () => {
         new RoyalOutpostBase(2, <RoyalOutpostModel>{
             "mapId": 3,
             "map": "Miningz1",
-            "kills": 471.1456284666359,
+            "kills": 5000000,
             "world": 0,
             "worldReached": true
         }),
@@ -121,7 +121,7 @@ export const initRoyalOutpostRepo = () => {
         new RoyalOutpostBase(16, <RoyalOutpostModel>{
             "mapId": 25,
             "map": "Miningz2",
-            "kills": 2677.7580000000003,
+            "kills": 75000000,
             "world": 0,
             "worldReached": true
         }),
@@ -170,21 +170,21 @@ export const initRoyalOutpostRepo = () => {
         new RoyalOutpostBase(23, <RoyalOutpostModel>{
             "mapId": 33,
             "map": "Miningz3",
-            "kills": 6502.195079276952,
+            "kills": 350000000,
             "world": 0,
             "worldReached": true
         }),
         new RoyalOutpostBase(24, <RoyalOutpostModel>{
             "mapId": 34,
             "map": "Miningz4",
-            "kills": 9516.122675141522,
+            "kills": 1500000000,
             "world": 0,
             "worldReached": true
         }),
         new RoyalOutpostBase(25, <RoyalOutpostModel>{
             "mapId": 35,
             "map": "Miningz5",
-            "kills": 14718.416325000004,
+            "kills": 8000000000,
             "world": 0,
             "worldReached": true
         }),
@@ -198,14 +198,14 @@ export const initRoyalOutpostRepo = () => {
         new RoyalOutpostBase(27, <RoyalOutpostModel>{
             "mapId": 44,
             "map": "Miningz6",
-            "kills": 30922.19464197835,
+            "kills": 25000000000,
             "world": 0,
             "worldReached": true
         }),
         new RoyalOutpostBase(28, <RoyalOutpostModel>{
             "mapId": 45,
             "map": "Miningz7",
-            "kills": 48470.247178500016,
+            "kills": 100000000000,
             "world": 0,
             "worldReached": true
         }),

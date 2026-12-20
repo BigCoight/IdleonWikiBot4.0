@@ -1,6 +1,6 @@
 {
  "_generated": {
-  "from": "1.26"
+  "from": "1.27"
  },
  "area": "World 4",
  "system": "Cooking",
@@ -9147,6 +9147,2560 @@
     }
    ],
    "size": 248640
+  },
+  {
+   "build": "0.2.21",
+   "old": "0.2.20b",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Cabbage",
+       "key": "Cabbage",
+       "picture": "Cabbage.png",
+       "fields": [
+        {
+         "label": "Bonus text",
+         "before": "+{5 per level}% All Cooking Spd per 10 upgrade Lvs",
+         "after": "+{5 per level}% Cooking Spd per 10 Kitchen LVs"
+        },
+        {
+         "label": "Description",
+         "before": "This is a MONUMENTALLY IMPORTANT vegetable, as well as upgrade.",
+         "after": "More speed every 10 total kitchen upgrade LVs! That's one IMPORTANT vegetable!"
+        }
+       ]
+      },
+      {
+       "name": "Eggplant",
+       "key": "Eggplant",
+       "picture": "Eggplant.png",
+       "fields": [
+        {
+         "label": "Bonus text",
+         "before": "+{5 per level}% Pet Breedability Speed in Fenceyard",
+         "after": "+{5 per level}% Pet Breedability Speed"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 3855
+  },
+  {
+   "build": "0.2.00",
+   "old": "0.1.91a",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "cooking",
+       "key": "cooking",
+       "fields": [
+        {
+         "label": "Spice recipe numbers",
+         "inside": [
+          {
+           "label": "21",
+           "after": "{{Numdisplay|58}}"
+          },
+          {
+           "label": "22",
+           "after": "{{Numdisplay|60}}"
+          },
+          {
+           "label": "23",
+           "after": "{{Numdisplay|63}}"
+          },
+          {
+           "label": "24",
+           "after": "{{Numdisplay|66}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Rules",
+     "place": [
+      "World 4",
+      "Cooking"
+     ],
+     "repository": "CookingRulesRepo"
+    },
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Turkey a la Thank",
+       "key": "Turkey a la Thank",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Do I smell gratitude? Oh, no that's colonialization...",
+         "after": "Do I smell gratitude? Oh, no, that's colonialization..."
+        }
+       ]
+      },
+      {
+       "name": "Cauliflower",
+       "key": "Cauliflower",
+       "picture": "Cauliflower.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "The white part is called Curd. Welp, time to recategorize this as an educational game!",
+         "after": "The white part is called Curd! Hmm, time to recategorize this as an educational game!"
+        }
+       ]
+      },
+      {
+       "name": "Sausy Sausage",
+       "key": "Sausy Sausage",
+       "picture": "Sausy Sausage.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Plump innit! Would go great with some mommy milk!",
+         "after": "Plump innit! Would go great with some momey milk!"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Head Chef Geustloaf",
+       "key": "Head Chef Geustloaf",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|10000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% Bits Gained in Gaming"
+        },
+        {
+         "label": "Description",
+         "after": "How DARE you question the honorable Chef Geustloaf's cooking abilities!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Seasoned Marrow",
+       "key": "Seasoned Marrow",
+       "picture": "Seasoned Marrow.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|350000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{3 per level}% Farming EXP"
+        },
+        {
+         "label": "Description",
+         "after": "You ate all the edible stuff around the bone? Why not try the stuff inside the bone!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sticky Bun",
+       "key": "Sticky Bun",
+       "picture": "Sticky Bun.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|700000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% All Summoning Essence Gain"
+        },
+        {
+         "label": "Description",
+         "after": "This frosting better be made of superglue or I'm suing for false advertising."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Frazzleberry",
+       "key": "Frazzleberry",
+       "picture": "Frazzleberry.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|1000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Sneaking EXP"
+        },
+        {
+         "label": "Description",
+         "after": "Big. Blue. Beautiful. Boing. Boat. Broom. Balls. Backgammon. Bort."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Misterloin Steak",
+       "key": "Misterloin Steak",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|1700000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{6 per level}% Jade gain from Sneaking"
+        },
+        {
+         "label": "Description",
+         "after": "Make sure to paint on the grill marks to really give it that extra taste!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Large Pohayoh",
+       "key": "Large Pohayoh",
+       "picture": "Large Pohayoh.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|6000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Summoning EXP"
+        },
+        {
+         "label": "Description",
+         "after": "Aye lad if thah ain't tha larjes' fookin' poh'ay'oh eyev evah seen wih me own eyes!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bill Jack Pepper",
+       "key": "Bill Jack Pepper",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|35000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% Crop Evolution Chance"
+        },
+        {
+         "label": "Description",
+         "after": "It's Him."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Burned Marshmallow",
+       "key": "Burned Marshmallow",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|90000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{40 per level}% Meal Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "IMPORTANT, this bonus DOUBLES at Farming Lv 50. Triples at Farming Lv 100, and so on!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}} · {{Numdisplay|4000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Yumi Peachring",
+       "key": "Yumi Peachring",
+       "picture": "Yumi Peachring.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|800000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% All Golden Food bonus"
+        },
+        {
+         "label": "Description",
+         "after": "Don't disrespect the ring. All hail the ring."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Plumpcakes",
+       "key": "Plumpcakes",
+       "picture": "Plumpcakes.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|6000000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{6 per level}% Total Damage"
+        },
+        {
+         "label": "Description",
+         "after": "Ohhh, they're called 'plump'cakes because they're dummy thicc can I get an amen!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Nyanborgir",
+       "key": "Nyanborgir",
+       "picture": "Nyanborgir.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|50000000000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{9 per level}% Crop Evolution Chance"
+        },
+        {
+         "label": "Description",
+         "after": "It's the greatest meal ever! Bonus DOUBLES at Summoning Lv 50, Triples at 100, etc"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|900}} · {{Numdisplay|9000}} · {{Numdisplay|90000}} · {{Numdisplay|900000}}"
+        }
+       ]
+      }
+     ],
+     "removed": [
+      {
+       "name": "Head Chef Bread",
+       "key": "Head Chef Bread",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|10000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "before": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "before": "+{4 per level}% Bits Gained in Gaming"
+        },
+        {
+         "label": "Description",
+         "before": "How DARE you question the honorable Chef Geustloaf's cooking abilities!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "before": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 39455
+  },
+  {
+   "build": "0.1.80",
+   "old": "0.1.79a",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Mashed Potato",
+       "key": "Mashed Potato",
+       "picture": "Mashed Potato.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "This nutritious meal reminds me of the Mashed Potato monster from IdleOn, the video game!",
+         "after": "This nutritious meal reminds me of the potato monster from that IdleOn video game!"
+        }
+       ]
+      },
+      {
+       "name": "Kiwi Fruit",
+       "key": "Kiwi Fruit",
+       "picture": "Kiwi Fruit.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Is there a reason these are so hard to cook? Are you just like... cutting it in half?",
+         "after": "Is there a reason these are so hard to cook? Aren't you just like... cutting it in half?"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 3810
+  },
+  {
+   "build": "0.1.70",
+   "old": "0.1.61b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "cooking",
+       "key": "cooking",
+       "fields": [
+        {
+         "label": "Spice recipe numbers",
+         "inside": [
+          {
+           "label": "18",
+           "before": "{{Numdisplay|51}}",
+           "after": "{{Numdisplay|50}}"
+          },
+          {
+           "label": "20",
+           "before": "{{Numdisplay|57}}",
+           "after": "{{Numdisplay|56}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Rules",
+     "place": [
+      "World 4",
+      "Cooking"
+     ],
+     "repository": "CookingRulesRepo"
+    },
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Pumpkin",
+       "key": "Pumpkin",
+       "picture": "Pumpkin.png",
+       "fields": [
+        {
+         "label": "Bonus text",
+         "before": "+{2 per level}% EXP from World 1 Mobs",
+         "after": "+{2 per level}% Liquid Cap for liquids 1 and 2"
+        }
+       ]
+      },
+      {
+       "name": "Cotton Candy",
+       "key": "Cotton Candy",
+       "picture": "Cotton Candy.png",
+       "fields": [
+        {
+         "label": "Bonus text",
+         "before": "+{2 per level}% EXP from World 1 Mobs",
+         "after": "+{2 per level}% Divinity EXP"
+        }
+       ]
+      }
+     ],
+     "new": [
+      {
+       "name": "Head Chef Bread",
+       "key": "Head Chef Bread",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|10000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% Bits Gained in Gaming"
+        },
+        {
+         "label": "Description",
+         "after": "How DARE you question the honorable Chef Geustloaf's cooking abilities!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Kiwi Fruit",
+       "key": "Kiwi Fruit",
+       "picture": "Kiwi Fruit.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|14000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Liquid Cap for liquids 3 and 4"
+        },
+        {
+         "label": "Description",
+         "after": "Is there a reason these are so hard to cook? Are you just like... cutting it in half?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Popped Corn",
+       "key": "Popped Corn",
+       "picture": "Popped Corn.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|20000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Sailing Speed"
+        },
+        {
+         "label": "Description",
+         "after": "Effectively no different than a normal bowl of popcorn, but it's still impressive!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Double Cherry",
+       "key": "Double Cherry",
+       "picture": "Double Cherry.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|32000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|30}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{30 per level}% Meal Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "So like... why did the yellow circle want these again? This bonus is pretty bad."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}} · {{Numdisplay|3000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Ratatouey",
+       "key": "Ratatouey",
+       "picture": "Ratatouey.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|52000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|8}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{8 per level}% Lower Kitchen Upgrade costs"
+        },
+        {
+         "label": "Description",
+         "after": "Hey cmon man how should I know how to spell Ratatouille, there's no France remember?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|800}} · {{Numdisplay|8000}} · {{Numdisplay|80000}} · {{Numdisplay|800000}}"
+        }
+       ]
+      },
+      {
+       "name": "Giant Tomato",
+       "key": "Giant Tomato",
+       "picture": "Giant Tomato.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|90000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% Gaming EXP"
+        },
+        {
+         "label": "Description",
+         "after": "It's big, it's large, it's round, it's red, and it'll fill you up thats for sure!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Wrath Grapes",
+       "key": "Wrath Grapes",
+       "picture": "Wrath Grapes.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|130000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% Divinity EXP"
+        },
+        {
+         "label": "Description",
+         "after": "I'd be angry too if I were a grape."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sausy Sausage",
+       "key": "Sausy Sausage",
+       "picture": "Sausy Sausage.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|225000000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{6 per level}% Bits Gained in Gaming"
+        },
+        {
+         "label": "Description",
+         "after": "Plump innit! Would go great with some mommy milk!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 26670
+  },
+  {
+   "build": "0.1.59",
+   "old": "0.1.57b",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Leek",
+       "key": "Leek",
+       "picture": "Leek.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Leek! More importantly, prowess lowers the efficiency needed when AFK bar is orange.",
+         "after": "Prowess lowers the efficiency needed when efficiency bar is orange in AFK info"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 2070
+  },
+  {
+   "build": "0.1.56",
+   "old": "0.1.55",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Wedding Cake",
+       "key": "Wedding Cake",
+       "picture": "Wedding Cake.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|13500000}}",
+         "after": "{{Numdisplay|135000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Eel",
+       "key": "Eel",
+       "picture": "Eel.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|20000000}}",
+         "after": "{{Numdisplay|200000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whipped Cocoa",
+       "key": "Whipped Cocoa",
+       "picture": "Whipped Cocoa.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|30000000}}",
+         "after": "{{Numdisplay|300000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Onion",
+       "key": "Onion",
+       "picture": "Onion.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|50000000}}",
+         "after": "{{Numdisplay|500000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Soda",
+       "key": "Soda",
+       "picture": "Soda.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|70000000}}",
+         "after": "{{Numdisplay|700000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sushi Roll",
+       "key": "Sushi Roll",
+       "picture": "Sushi Roll.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|90000000}}",
+         "after": "{{Numdisplay|900000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Buncha Banana",
+       "key": "Buncha Banana",
+       "picture": "Buncha Banana.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|125000000}}",
+         "after": "{{Numdisplay|1250000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pumpkin",
+       "key": "Pumpkin",
+       "picture": "Pumpkin.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|170000000}}",
+         "after": "{{Numdisplay|1700000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cotton Candy",
+       "key": "Cotton Candy",
+       "picture": "Cotton Candy.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|400000000}}",
+         "after": "{{Numdisplay|4000000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Massive Fig",
+       "key": "Massive Fig",
+       "picture": "Massive Fig.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|700000000}}",
+         "after": "{{Numdisplay|7000000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 9845
+  },
+  {
+   "build": "0.1.53",
+   "old": "0.1.52",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Massive Fig",
+       "key": "Massive Fig",
+       "picture": "Massive Fig.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "before": "{{Numdisplay|600000000}}",
+         "after": "{{Numdisplay|700000000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 1605
+  },
+  {
+   "build": "0.1.51a",
+   "old": "0.1.51",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Spaghetti",
+       "key": "Spaghetti",
+       "picture": "Spaghetti.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Your mom mad this. It's her spaghetti.",
+         "after": "Your mom made this. It's her spaghetti."
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 1720
+  },
+  {
+   "build": "0.1.50c",
+   "old": "0.1.50b",
+   "tables": [
+    {
+     "name": "Meal",
+     "changed": [
+      {
+       "name": "Spaghetti",
+       "key": "Spaghetti",
+       "picture": "Spaghetti.png",
+       "fields": [
+        {
+         "label": "Description",
+         "before": "Mama mia mahhh spaghettiiiiiiii!",
+         "after": "Your mom mad this. It's her spaghetti."
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo"
+    }
+   ],
+   "size": 1685
+  },
+  {
+   "build": "0.1.50",
+   "old": "0.1.40c",
+   "tables": [
+    {
+     "name": "Meal",
+     "new": [
+      {
+       "name": "Turkey a la Thank",
+       "key": "Turkey a la Thank",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Total Damage"
+        },
+        {
+         "label": "Description",
+         "after": "Do I smell gratitude? Oh, no that's colonialization..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Egg",
+       "key": "Egg",
+       "picture": "Egg.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% Meal Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "It's just an egg."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Salad",
+       "key": "Salad",
+       "picture": "Salad.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{3 per level}% Cash from Monsters"
+        },
+        {
+         "label": "Description",
+         "after": "Yea uhm, could I get a burger, but hold the meat and buns?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pie",
+       "key": "Pie",
+       "picture": "Pie.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|40}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% New Recipe Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "Cartoon characters with a fear of levitation HATE the smell of this!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Frenk Fries",
+       "key": "Frenk Fries",
+       "picture": "Frenk Fries.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|60}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% New Pet Breeding Odds"
+        },
+        {
+         "label": "Description",
+         "after": "You're breeding pets in outer space, don't be shocked that there's no France!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Spaghetti",
+       "key": "Spaghetti",
+       "picture": "Spaghetti.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|90}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% Breeding EXP"
+        },
+        {
+         "label": "Description",
+         "after": "Mama mia mahhh spaghettiiiiiiii!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Corn",
+       "key": "Corn",
+       "picture": "Corn.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|125}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Skill Efficiency"
+        },
+        {
+         "label": "Description",
+         "after": "To think the government is subsidizing this... its bonus is terrible!!!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Garlic Bread",
+       "key": "Garlic Bread",
+       "picture": "Garlic Bread.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|175}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% VIP Library Membership"
+        },
+        {
+         "label": "Description",
+         "after": "The letter H ain't lookin' so good after eating a few of these..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Garlicless Bread",
+       "key": "Garlicless Bread",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|250}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Lab EXP"
+        },
+        {
+         "label": "Description",
+         "after": "Many revolutions in the world originate from an increase in the price of bread"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pizza",
+       "key": "Pizza",
+       "picture": "Pizza.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|350}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|9}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{9 per level}% New Pet Breeding Odds"
+        },
+        {
+         "label": "Description",
+         "after": "Mama mia mahhh piiiiiiiizzza!!! Wait I already did that joke, replace this one"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|900}} · {{Numdisplay|9000}} · {{Numdisplay|90000}} · {{Numdisplay|900000}}"
+        }
+       ]
+      },
+      {
+       "name": "Apple",
+       "key": "Apple",
+       "picture": "Apple.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|500}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level} Base DEF"
+        },
+        {
+         "label": "Description",
+         "after": "Aw jeez Richard, I sure am hungry for apples!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pancakes",
+       "key": "Pancakes",
+       "picture": "Pancakes.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|700}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}Px Line Width in Lab Mainframe"
+        },
+        {
+         "label": "Description",
+         "after": "Ohhh, they're called 'pan'cakes because they're like cakes made in a pan haha"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Corndog",
+       "key": "Corndog",
+       "picture": "Corndog.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|1000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|12}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{12 per level}% Meal Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "Ohhh, they're called 'corn'dogs because... wait, why are they called corndogs?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1200}} · {{Numdisplay|12000}} · {{Numdisplay|120000}} · {{Numdisplay|1200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cabbage",
+       "key": "Cabbage",
+       "picture": "Cabbage.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|1400}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% All Cooking Spd per 10 upgrade Lvs"
+        },
+        {
+         "label": "Description",
+         "after": "This is a MONUMENTALLY IMPORTANT vegetable, as well as upgrade."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Potato Pea Pastry",
+       "key": "Potato Pea Pastry",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|2000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Lower Egg Incubator Time"
+        },
+        {
+         "label": "Description",
+         "after": "Yuhhhh it's that Triple P threat! Look out for them P's bro!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Dango",
+       "key": "Dango",
+       "picture": "Dango.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|3000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Lower Kitchen Upgrade Costs"
+        },
+        {
+         "label": "Description",
+         "after": "Look, I'm not sure what these are either, just go with it."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sourish Fish",
+       "key": "Sourish Fish",
+       "picture": "Sourish Fish.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|4000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% VIP Library Membership"
+        },
+        {
+         "label": "Description",
+         "after": "Shhh stop saying they're sweet, you're gonna get me in trouble!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Octoplop",
+       "key": "Octoplop",
+       "picture": "Octoplop.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|5000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Total Damage"
+        },
+        {
+         "label": "Description",
+         "after": "They really did just plop an octopus on a plate and call it a day."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Croissant",
+       "key": "Croissant",
+       "picture": "Croissant.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|8000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Pet Fighting Damage"
+        },
+        {
+         "label": "Description",
+         "after": "Carl loves these!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Canopy",
+       "key": "Canopy",
+       "picture": "Canopy.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|12500}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|10}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{10 per level}% New Recipe Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "...oh, you said 'Can of Pea's. You know, that does make a lot more sense."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}} · {{Numdisplay|1000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cannoli",
+       "key": "Cannoli",
+       "picture": "Cannoli.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|20000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Points earned in Tower Defence"
+        },
+        {
+         "label": "Description",
+         "after": "Ain't got no joke for this one, it's existence is enough of a joke."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cheese",
+       "key": "Cheese",
+       "picture": "Cheese.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|35000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% Cooking EXP"
+        },
+        {
+         "label": "Description",
+         "after": "Sourced organically, straight from the moon!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sawdust",
+       "key": "Sawdust",
+       "picture": "Sawdust.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|50000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% Lab EXP"
+        },
+        {
+         "label": "Description",
+         "after": "'Id rather starve than eat that' - Angie, 2021"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Eggplant",
+       "key": "Eggplant",
+       "picture": "Eggplant.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|75000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|5}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{5 per level}% Pet Breedability Speed in Fenceyard"
+        },
+        {
+         "label": "Description",
+         "after": "Idk what you Zoomers are up to with those eggplant emojis, but I don't like it..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|500}} · {{Numdisplay|5000}} · {{Numdisplay|50000}} · {{Numdisplay|500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cheesy Bread",
+       "key": "Cheesy Bread",
+       "picture": "Cheesy Bread.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|110000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Total Accuracy"
+        },
+        {
+         "label": "Description",
+         "after": "Another bread meal? Wow so unoriginal, I'm glad I already left a 1 star rating."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Wild Boar",
+       "key": "Wild Boar",
+       "picture": "Wild Boar.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|200000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}Px Line Width in Lab Mainframe"
+        },
+        {
+         "label": "Description",
+         "after": "It's not really wild anymore is it, it looks kinda dead and roasted."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Donut",
+       "key": "Donut",
+       "picture": "Donut.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|300000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|15}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{15 per level}% New Pet Breeding Odds"
+        },
+        {
+         "label": "Description",
+         "after": "Mmmmm... doooooooonut..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|1500}} · {{Numdisplay|15000}} · {{Numdisplay|150000}} · {{Numdisplay|1500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Riceball",
+       "key": "Riceball",
+       "picture": "Riceball.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|500000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{3 per level}% Skill Efficiency"
+        },
+        {
+         "label": "Description",
+         "after": "Dude it's just a ball of rice, like what do you want me to say about it?"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cauliflower",
+       "key": "Cauliflower",
+       "picture": "Cauliflower.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|750000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Basic Atk Speed"
+        },
+        {
+         "label": "Description",
+         "after": "The white part is called Curd. Welp, time to recategorize this as an educational game!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Durian Fruit",
+       "key": "Durian Fruit",
+       "picture": "Durian Fruit.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|1000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{6 per level}% Lower Kitchen Upgrade costs"
+        },
+        {
+         "label": "Description",
+         "after": "This must have been in the room when Kurt said it smelled like 'teen spirit'..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Orange",
+       "key": "Orange",
+       "picture": "Orange.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|1500000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{3 per level}% VIP Library Membership"
+        },
+        {
+         "label": "Description",
+         "after": "The true arch-nemesis of rappers and poets alike."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Bunt Cake",
+       "key": "Bunt Cake",
+       "picture": "Bunt Cake.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|3000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{7 per level}% Cash from Monsters"
+        },
+        {
+         "label": "Description",
+         "after": "Bunt cake more like Punt cake because I'm kicking this trash straight to the garbage."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|700}} · {{Numdisplay|7000}} · {{Numdisplay|70000}} · {{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "Chocolate Truffle",
+       "key": "Chocolate Truffle",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|5000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|25}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{25 per level}% New Pet Breeding Odds"
+        },
+        {
+         "label": "Description",
+         "after": "I mean it's got a bite taken out of it, pretty gross."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2500}} · {{Numdisplay|25000}} · {{Numdisplay|250000}} · {{Numdisplay|2500000}}"
+        }
+       ]
+      },
+      {
+       "name": "Leek",
+       "key": "Leek",
+       "picture": "Leek.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|8000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% skilling prowess"
+        },
+        {
+         "label": "Description",
+         "after": "Leek! More importantly, prowess lowers the efficiency needed when AFK bar is orange."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Fortune Cookie",
+       "key": "Fortune Cookie",
+       "picture": "Fortune Cookie.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|12000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% Faster Library checkout Speed"
+        },
+        {
+         "label": "Description",
+         "after": "It reads: 'Salvation lies not within enjoying video games, but from gitting gud at them'"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pretzel",
+       "key": "Pretzel",
+       "picture": "Pretzel.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{7 per level}% Lab EXP"
+        },
+        {
+         "label": "Description",
+         "after": "I love pretzels, people really be sleepin' on the versatility they bring to the table!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|700}} · {{Numdisplay|7000}} · {{Numdisplay|70000}} · {{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sea Urchin",
+       "key": "Sea Urchin",
+       "picture": "Sea Urchin.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|30000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Critters from traps"
+        },
+        {
+         "label": "Description",
+         "after": "At least one person reading this has eating one of these. Oh, it's you? Good for you."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mashed Potato",
+       "key": "Mashed Potato",
+       "picture": "Mashed Potato.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|40000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|6}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{6 per level}% Cooking EXP"
+        },
+        {
+         "label": "Description",
+         "after": "This nutritious meal reminds me of the Mashed Potato monster from IdleOn, the video game!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|600}} · {{Numdisplay|6000}} · {{Numdisplay|60000}} · {{Numdisplay|600000}}"
+        }
+       ]
+      },
+      {
+       "name": "Mutton",
+       "key": "Mutton",
+       "picture": "Mutton.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|90000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Crit Chance"
+        },
+        {
+         "label": "Description",
+         "after": "Yeap I tell you hwat Bobby, this is a real man's meal right here!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Wedding Cake",
+       "key": "Wedding Cake",
+       "picture": "Wedding Cake.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|13500000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% Pet Fighting Damage"
+        },
+        {
+         "label": "Description",
+         "after": "Imagine getting married lol so cringe haha am I right??!?! High-five, fellow kids!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Eel",
+       "key": "Eel",
+       "picture": "Eel.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|20000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|1}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{1 per level}% Line Width in Lab Mainframe"
+        },
+        {
+         "label": "Description",
+         "after": "The younger sibling of the Loch Ness Monster. He's real, but no one really cares."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|100}} · {{Numdisplay|1000}} · {{Numdisplay|10000}} · {{Numdisplay|100000}}"
+        }
+       ]
+      },
+      {
+       "name": "Whipped Cocoa",
+       "key": "Whipped Cocoa",
+       "picture": "Whipped Cocoa.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|30000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level}% Skill Efficiency"
+        },
+        {
+         "label": "Description",
+         "after": "Why is this being served on a plate? Was the cup not good enough for you??"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Onion",
+       "key": "Onion",
+       "picture": "Onion.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|50000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{3 per level}% Total Damage"
+        },
+        {
+         "label": "Description",
+         "after": "No, I'm not crying, this onion is just stimulating the lachrymal glands in my eyes."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      },
+      {
+       "name": "Soda",
+       "key": "Soda",
+       "picture": "Soda.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|70000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|20}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{20 per level}% Meal Cooking Speed"
+        },
+        {
+         "label": "Description",
+         "after": "Yea those red marks are grill marks, our chef doesn't know what he's doing."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}} · {{Numdisplay|2000000}}"
+        }
+       ]
+      },
+      {
+       "name": "Sushi Roll",
+       "key": "Sushi Roll",
+       "picture": "Sushi Roll.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|90000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|7}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{7 per level}% VIP Library Membership"
+        },
+        {
+         "label": "Description",
+         "after": "For something called a 'sushi roll', it isn't moving around very much."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|700}} · {{Numdisplay|7000}} · {{Numdisplay|70000}} · {{Numdisplay|700000}}"
+        }
+       ]
+      },
+      {
+       "name": "Buncha Banana",
+       "key": "Buncha Banana",
+       "picture": "Buncha Banana.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|125000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|4}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{4 per level} Max LVs for TP Pete Star Talent"
+        },
+        {
+         "label": "Description",
+         "after": "Straight from the island of Karjama! Or something like that, starts with a K at least."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|400}} · {{Numdisplay|4000}} · {{Numdisplay|40000}} · {{Numdisplay|400000}}"
+        }
+       ]
+      },
+      {
+       "name": "Pumpkin",
+       "key": "Pumpkin",
+       "picture": "Pumpkin.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|170000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% EXP from World 1 Mobs"
+        },
+        {
+         "label": "Description",
+         "after": "According to the author of the Iliad, its value should peak right around January..."
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Cotton Candy",
+       "key": "Cotton Candy",
+       "picture": "Cotton Candy.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|400000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|2}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{2 per level}% EXP from World 1 Mobs"
+        },
+        {
+         "label": "Description",
+         "after": "The most exquisite of fairground cuisine!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|200}} · {{Numdisplay|2000}} · {{Numdisplay|20000}} · {{Numdisplay|200000}}"
+        }
+       ]
+      },
+      {
+       "name": "Massive Fig",
+       "key": "Massive Fig",
+       "picture": "Massive Fig.png",
+       "fields": [
+        {
+         "label": "Cooking req",
+         "after": "{{Numdisplay|600000000}}"
+        },
+        {
+         "label": "Bonus qty",
+         "after": "{{Numdisplay|3}}"
+        },
+        {
+         "label": "Bonus text",
+         "after": "+{3 per level}% Total Damage"
+        },
+        {
+         "label": "Description",
+         "after": "This thing has gotta weigh at least 30!"
+        },
+        {
+         "label": "At level 100 · 1,000 · 10,000 · 100,000",
+         "after": "{{Numdisplay|300}} · {{Numdisplay|3000}} · {{Numdisplay|30000}} · {{Numdisplay|300000}}"
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Meal",
+     "place": [
+      "World 4",
+      "Cooking",
+      "Meals"
+     ],
+     "repository": "CookingMealRepo",
+     "arrived": true
+    }
+   ],
+   "size": 130805
+  },
+  {
+   "build": "0.1.40c",
+   "old": "0.1.40b",
+   "tables": [
+    {
+     "name": "Rules",
+     "changed": [
+      {
+       "name": "cooking",
+       "key": "cooking",
+       "fields": [
+        {
+         "label": "Spice recipe numbers",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|0}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|3}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|5}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|8}}"
+          },
+          {
+           "label": "5",
+           "after": "{{Numdisplay|10}}"
+          },
+          {
+           "label": "6",
+           "after": "{{Numdisplay|13}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|15}}"
+          },
+          {
+           "label": "8",
+           "after": "{{Numdisplay|19}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|20}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|23}}"
+          },
+          {
+           "label": "11",
+           "after": "{{Numdisplay|27}}"
+          },
+          {
+           "label": "12",
+           "after": "{{Numdisplay|31}}"
+          },
+          {
+           "label": "13",
+           "after": "{{Numdisplay|33}}"
+          },
+          {
+           "label": "14",
+           "after": "{{Numdisplay|37}}"
+          },
+          {
+           "label": "15",
+           "after": "{{Numdisplay|41}}"
+          },
+          {
+           "label": "16",
+           "after": "{{Numdisplay|45}}"
+          },
+          {
+           "label": "17",
+           "after": "{{Numdisplay|48}}"
+          },
+          {
+           "label": "18",
+           "after": "{{Numdisplay|51}}"
+          },
+          {
+           "label": "19",
+           "after": "{{Numdisplay|53}}"
+          },
+          {
+           "label": "20",
+           "after": "{{Numdisplay|57}}"
+          }
+         ]
+        },
+        {
+         "label": "New recipe odds",
+         "inside": [
+          {
+           "label": "1",
+           "after": "{{Numdisplay|1}}"
+          },
+          {
+           "label": "2",
+           "after": "{{Numdisplay|0.2}}"
+          },
+          {
+           "label": "3",
+           "after": "{{Numdisplay|0.1}}"
+          },
+          {
+           "label": "4",
+           "after": "{{Numdisplay|0.05}}"
+          },
+          {
+           "label": "5",
+           "after": "{{Numdisplay|0.02}}"
+          },
+          {
+           "label": "6",
+           "after": "{{Numdisplay|0.01}}"
+          },
+          {
+           "label": "7",
+           "after": "{{Numdisplay|0.004}}"
+          },
+          {
+           "label": "8",
+           "after": "{{Numdisplay|0.001}}"
+          },
+          {
+           "label": "9",
+           "after": "{{Numdisplay|0.0005}}"
+          },
+          {
+           "label": "10",
+           "after": "{{Numdisplay|0.0003}}"
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "table": "Cooking Rules",
+     "place": [
+      "World 4",
+      "Cooking"
+     ],
+     "repository": "CookingRulesRepo"
+    }
+   ],
+   "size": 8370
   }
  ]
 }

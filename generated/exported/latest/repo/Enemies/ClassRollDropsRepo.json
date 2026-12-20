@@ -922,7 +922,7 @@
             "id": "w7b5",
             "name": "Jellofish",
             "area": "Jellofish Fields",
-            "hp": 5999999999999999529969516544,
+            "hp": 1000000000000000013287555072,
             "coins": 150000000,
             "item": {"id": "Bone3", "name": "Bone3"},
             "quantity": 22828243.39211143
@@ -931,7 +931,7 @@
             "id": "w7b6",
             "name": "Kelpfish",
             "area": "Where the Kelp Meets Trench",
-            "hp": 99999999999999991433150857216,
+            "hp": 19999999999999999166239473664,
             "coins": 250000000,
             "item": {"id": "Bone3", "name": "Bone3"},
             "quantity": 36152657.309785254
@@ -940,7 +940,7 @@
             "id": "w7b7",
             "name": "Mantaray",
             "area": "Trench Precipice",
-            "hp": 9999999999999999635896294965248,
+            "hp": 500000000000000009942312419328,
             "coins": 600000000,
             "item": {"id": "Bone2", "name": "Bone2"},
             "quantity": 79494236.75601165
@@ -949,7 +949,7 @@
             "id": "w7b8",
             "name": "Glowfish",
             "area": "The Glowing Underbelly",
-            "hp": 4999999999999999727876154935214080,
+            "hp": 9999999999999999635896294965248,
             "coins": 2500000000,
             "item": {"id": "Bone0", "name": "Bone0"},
             "quantity": 287174588.7492589
@@ -958,7 +958,7 @@
             "id": "w7b9",
             "name": "Ancientfish",
             "area": "Ancient Fissure",
-            "hp": 299999999999999990590098323753926656,
+            "hp": 499999999999999972787615493521408,
             "coins": 3500000000,
             "item": {"id": "Bone1", "name": "Bone1"},
             "quantity": 388741779.9059122
@@ -967,7 +967,7 @@
             "id": "w7b10",
             "name": "Magni Pufferfin",
             "area": "Molten Edge",
-            "hp": 2000000000000000084841274748035923968,
+            "hp": 1999999999999999891150461974085632,
             "coins": 5000000000,
             "item": {"id": "Bone1", "name": "Bone1"},
             "quantity": 535886713.0372802
@@ -1834,6 +1834,15 @@
       {
         "id": "fallEvent2",
         "name": "Halloween Grave",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Bone0", "name": "Bone0"},
+        "quantity": 45.181867919765544
+      },
+      {
+        "id": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
         "area": null,
         "hp": 750000,
         "coins": 69,
@@ -3170,7 +3179,7 @@
             "id": "w7b5",
             "name": "Jellofish",
             "area": "Jellofish Fields",
-            "hp": 5999999999999999529969516544,
+            "hp": 1000000000000000013287555072,
             "coins": 150000000,
             "item": {"id": "Tach4", "name": "Tach4"},
             "quantity": 2730220.569415354
@@ -3179,7 +3188,7 @@
             "id": "w7b6",
             "name": "Kelpfish",
             "area": "Where the Kelp Meets Trench",
-            "hp": 99999999999999991433150857216,
+            "hp": 19999999999999999166239473664,
             "coins": 250000000,
             "item": {"id": "Tach2", "name": "Tach2"},
             "quantity": 13450413.29829759
@@ -3188,7 +3197,7 @@
             "id": "w7b7",
             "name": "Mantaray",
             "area": "Trench Precipice",
-            "hp": 9999999999999999635896294965248,
+            "hp": 500000000000000009942312419328,
             "coins": 600000000,
             "item": {"id": "Tach4", "name": "Tach4"},
             "quantity": 9120055.51013166
@@ -3197,7 +3206,7 @@
             "id": "w7b8",
             "name": "Glowfish",
             "area": "The Glowing Underbelly",
-            "hp": 4999999999999999727876154935214080,
+            "hp": 9999999999999999635896294965248,
             "coins": 2500000000,
             "item": {"id": "Tach3", "name": "Tach3"},
             "quantity": 67464075.61846066
@@ -3206,7 +3215,7 @@
             "id": "w7b9",
             "name": "Ancientfish",
             "area": "Ancient Fissure",
-            "hp": 299999999999999990590098323753926656,
+            "hp": 499999999999999972787615493521408,
             "coins": 3500000000,
             "item": {"id": "Tach2", "name": "Tach2"},
             "quantity": 144627880.403471
@@ -3215,7 +3224,7 @@
             "id": "w7b10",
             "name": "Magni Pufferfin",
             "area": "Molten Edge",
-            "hp": 2000000000000000084841274748035923968,
+            "hp": 1999999999999999891150461974085632,
             "coins": 5000000000,
             "item": {"id": "Tach1", "name": "Tach1"},
             "quantity": 287174575.8780938
@@ -4019,6 +4028,15 @@
       {
         "id": "fallEvent2",
         "name": "Halloween Grave",
+        "area": null,
+        "hp": 750000,
+        "coins": 69,
+        "item": {"id": "Tach0", "name": "Tach0"},
+        "quantity": 24.21236351211229
+      },
+      {
+        "id": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
         "area": null,
         "hp": 750000,
         "coins": 69,

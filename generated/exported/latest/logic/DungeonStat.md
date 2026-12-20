@@ -181,7 +181,7 @@ min(
 ```python
 if GetBuffBonuses(615, 1) == 1 then 1
     else (
-        t = cache.DNSM, i = 4
+        i = cache.DNSM, s = 4
         + CardBonus(63 = +{ Base Dungeon Damage)
         + (
             DungeonCalc("TraitBonus", 7)
@@ -206,7 +206,7 @@ if GetBuffBonuses(615, 1) == 1 then 1
             )
         )
         + pow(DungeonStat("Weapon_Power")
-          / 3, 2), t.DungDMG = i, i = [], (t = cache.DNSM).DungDMGlist = i, cache.DNSM.DungDMGlist.push((1
+          / 3, 2), i.DungDMG = s, s = [], (i = cache.DNSM).DungDMGlist = s, cache.DNSM.DungDMGlist.push((1
           + EtcBonus("32" = % TOTAL DAMAGE)
           / 100) * (1 + (cache.DNSM.DungeonStats.pctDmg
           + cache.DNSM.DungeonStats.fullMpDmg

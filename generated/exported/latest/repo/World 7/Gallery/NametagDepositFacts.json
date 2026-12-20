@@ -1,7 +1,7 @@
 {
-  "1": {"deposited": 1, "multiplier": 1},
-  "2": {"deposited": 2, "multiplier": 1.6},
-  "3": {"deposited": 3, "multiplier": 2},
-  "4": {"deposited": 4, "multiplier": 2.3},
-  "5": {"deposited": 5, "multiplier": 2.5}
+  "1": {"deposited": 1, "multiplier": 1, "eventShopMultiplier": 1, "eventShopUpgrade": 72},
+  "2": {"deposited": 2, "multiplier": 1.6, "eventShopMultiplier": 1.6, "eventShopUpgrade": 72},
+  "3": {"deposited": 3, "multiplier": 2, "eventShopMultiplier": 2, "eventShopUpgrade": 72},
+  "4": {"deposited": 4, "multiplier": 2.3, "eventShopMultiplier": 2.3, "eventShopUpgrade": 72},
+  "5": {"deposited": 5, "multiplier": 2.5, "eventShopMultiplier": 3, "eventShopUpgrade": 72}
 }

@@ -421,61 +421,68 @@ export const initPetMartPoolRepo = () => {
         }),
         new PetMartPoolEntryBase(59, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
+            "name": "Rift Hivemind",
+            "base": 3500,
+            "first": "2026-12-16",
+            "since": "2026-10-13"
+        }),
+        new PetMartPoolEntryBase(60, <PetMartPoolEntryModel>{
+            "mart": "Pet Mart+",
             "name": "Boomy Mine",
             "base": 3700,
             "first": "2026-10-23",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(60, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(61, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Smoke Devil",
             "base": 3750,
             "first": "2026-11-02",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(61, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(62, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Samurai Guardian",
             "base": 3800,
             "first": "2026-10-21",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(62, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(63, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Crystal Glunko",
             "base": 4000,
             "first": "2026-10-13",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(63, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(64, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Royal Egg",
             "base": 4300,
             "first": "2026-10-14",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(64, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(65, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Bubba the Seal",
             "base": 4500,
             "first": "2026-10-16",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(65, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(66, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Ancient Golem",
             "base": 4700,
             "first": "2026-10-15",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(66, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(67, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Magni Pufferfin",
             "base": 4750,
             "first": "2026-10-17",
             "since": "2026-10-13"
         }),
-        new PetMartPoolEntryBase(67, <PetMartPoolEntryModel>{
+        new PetMartPoolEntryBase(68, <PetMartPoolEntryModel>{
             "mart": "Pet Mart+",
             "name": "Imperial Ogre",
             "base": 5500,

@@ -15,10 +15,10 @@
 **The whole function.** It dispatches on no key, so all of it is one rule and every argument is an input.
 
 ```python
-if "SpoopyYes" == FirebaseStorage.getServerVarLoadString("EventActive")
+if "Snowgoog" == FirebaseStorage.getServerVarLoadString("EventActive")
     and (
-        save.NONdummies[10] < 1794211200000
-        or save.NONdummies[10] < 1794211200000 + 86400000
+        save.NONdummies[10] < 1799654400000
+        or save.NONdummies[10] < 1799654400000 + 86400000
         * max(0, FirebaseStorage.getServerVarLoad("EventTimerBypass"))
     ) then "On" else "NahOff"
 ```

@@ -1,5 +1,6 @@
 {
   "Misc": {
+    "name": "Gem or Arcade Ball",
     "chance": 0.5,
     "first": {"item": "PremiumGem", "name": null},
     "firstLeast": 10,

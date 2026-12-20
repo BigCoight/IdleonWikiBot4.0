@@ -10435,7 +10435,7 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
+        "available": false
       },
       {
         "kind": "Drop",
@@ -10609,14 +10609,14 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 1,
-        "chance": 0.03367003367003367,
+        "chance": 0.025252525252525252,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       }
     ]
@@ -11091,14 +11091,14 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 1,
-        "chance": 0.03367003367003367,
+        "chance": 0.025252525252525252,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -11295,20 +11295,36 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 1,
-        "chance": 0.09090909090909091,
+        "chance": 0.030303030303030304,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
         "kind": "Drop",
         "reference": "xmasEvent4",
         "name": "Big Ol Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
         "page": "",
         "quantity": 1,
         "chance": 0,
@@ -11407,6 +11423,28 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Halloween 2026"],
+        "available": true
+      }
+    ]
+  },
+  "CardsY26": {
+    "item": "CardsY26",
+    "displayName": "Giftmas Snowman Friend Card",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.06060606060606061,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
         "available": true
       }
     ]
@@ -19548,20 +19586,36 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 1,
-        "chance": 0.0010101010101009526,
+        "chance": 0.0010101010101010244,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
         "kind": "Drop",
         "reference": "xmasEvent4",
         "name": "Big Ol Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
         "page": "",
         "quantity": 1,
         "chance": 0.001,
@@ -20041,6 +20095,38 @@
         "runtime": false,
         "when": ["Giftmas 2025"],
         "available": false
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
       }
     ]
   },
@@ -20061,13 +20147,29 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
         "kind": "Drop",
         "reference": "xmasEvent4",
         "name": "Big Ol Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
         "page": "",
         "quantity": 1,
         "chance": 0.001,
@@ -20099,13 +20201,29 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
         "kind": "Drop",
         "reference": "xmasEvent4",
         "name": "Big Ol Giftmas Box",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
         "page": "",
         "quantity": 1,
         "chance": 0.001,
@@ -20214,6 +20332,22 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Valenslimes Day 2026"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
         "available": true
       },
       {
@@ -20742,7 +20876,7 @@
   },
   "EquipmentHats151": {
     "item": "EquipmentHats151",
-    "displayName": null,
+    "displayName": "Brimstone Fullhelm",
     "sources": [
       {
         "kind": "Recipe",
@@ -20794,6 +20928,44 @@
         "condition": "",
         "origin": "ItemCodeGrantRepo",
         "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  "EquipmentHats153": {
+    "item": "EquipmentHats153",
+    "displayName": "Comfy Fur Hat",
+    "sources": [
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0010101010101010244,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
         "runtime": false,
         "when": [],
         "available": true
@@ -22084,7 +22256,7 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
+        "available": false
       },
       {
         "kind": "Drop",
@@ -23720,7 +23892,7 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
+        "available": false
       },
       {
         "kind": "Drop",
@@ -23962,7 +24134,7 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
+        "available": false
       },
       {
         "kind": "Drop",
@@ -25668,14 +25840,14 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 1,
-        "chance": 0.0010101010101010244,
+        "chance": 0.0005050505050504763,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -25701,6 +25873,22 @@
         "page": "",
         "quantity": 1,
         "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0005,
         "table": "",
         "rolls": null,
         "condition": "",
@@ -25862,14 +26050,14 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 1,
-        "chance": 0.0010101010101010244,
+        "chance": 0.0005050505050505481,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -25879,6 +26067,22 @@
         "page": "",
         "quantity": 1,
         "chance": 0.001,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "MonsterDropRepo",
+        "namedBy": "Monster",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Drop",
+        "reference": "xmasEvent5",
+        "name": "Giftmas Snowman Friend",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.0005,
         "table": "",
         "rolls": null,
         "condition": "",
@@ -25924,7 +26128,7 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2025"],
-        "available": true
+        "available": false
       },
       {
         "kind": "Code",
@@ -26323,6 +26527,22 @@
         "available": false
       },
       {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
+        "available": true
+      },
+      {
         "kind": "Code",
         "reference": "",
         "name": "",
@@ -26668,7 +26888,7 @@
         "namedBy": "Kind",
         "runtime": false,
         "when": ["Halloween 2026"],
-        "available": true
+        "available": false
       }
     ]
   },
@@ -26676,6 +26896,60 @@
     "item": "EquipmentNametag45",
     "displayName": "Evermine Nametag",
     "sources": [
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
+  "EquipmentNametag46": {
+    "item": "EquipmentNametag46",
+    "displayName": "Wreath Nametag",
+    "sources": [
+      {
+        "kind": "EventMinigame",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": 0.021,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
+        "available": true
+      },
       {
         "kind": "Code",
         "reference": "",
@@ -26912,7 +27186,7 @@
         "namedBy": "Kind",
         "runtime": false,
         "when": ["Halloween 2026"],
-        "available": true
+        "available": false
       }
     ]
   },
@@ -39510,7 +39784,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -40474,6 +40748,22 @@
         "available": true
       },
       {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": null,
+        "chance": 0.0025252525252525255,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
+        "available": true
+      },
+      {
         "kind": "Drop",
         "reference": "ghost",
         "name": "Ghost",
@@ -40608,6 +40898,22 @@
         "available": true
       },
       {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": null,
+        "chance": 0.0025252525252525255,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
+        "available": true
+      },
+      {
         "kind": "Drop",
         "reference": "ghost",
         "name": "Ghost",
@@ -40707,6 +41013,22 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": null,
+        "chance": 0.0025252525252525255,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
         "available": true
       },
       {
@@ -40841,6 +41163,22 @@
         "namedBy": "Item",
         "runtime": false,
         "when": ["Giftmas 2024"],
+        "available": true
+      },
+      {
+        "kind": "EventBox",
+        "reference": "Quest113",
+        "name": "Giftmas Gift",
+        "page": "",
+        "quantity": null,
+        "chance": 0.0025252525252525255,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "TimelySourceRepo",
+        "namedBy": "Item",
+        "runtime": false,
+        "when": ["Giftmas 2026"],
         "available": true
       },
       {
@@ -54798,15 +55136,15 @@
         "name": "",
         "page": "",
         "quantity": 200,
-        "chance": 0.36634,
+        "chance": 0.33,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Kind",
         "runtime": false,
-        "when": ["Summer Break 2025"],
-        "available": false
+        "when": ["Summer Break 2025", "Giftmas 2026"],
+        "available": true
       },
       {
         "kind": "EventBox",
@@ -54830,14 +55168,14 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": 2,
-        "chance": 0.042424242424242455,
+        "chance": 0.04343434343434341,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -55268,14 +55606,14 @@
         "name": "Giftmas Gift",
         "page": "",
         "quantity": null,
-        "chance": 0.35353535353535354,
+        "chance": 0.3434343434343434,
         "table": "",
         "rolls": null,
         "condition": "",
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -81261,7 +81599,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -84338,6 +84676,60 @@
       }
     ]
   },
+  "Quest113": {
+    "item": "Quest113",
+    "displayName": "Giftmas Gift",
+    "sources": [
+      {
+        "kind": "EventDrop",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 1,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "EventBoxDropRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "Code",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 500,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Unnamed",
+        "runtime": false,
+        "when": [],
+        "available": true
+      },
+      {
+        "kind": "GemShop",
+        "reference": "",
+        "name": "",
+        "page": "",
+        "quantity": 500,
+        "chance": null,
+        "table": "",
+        "rolls": null,
+        "condition": "",
+        "origin": "ItemCodeGrantRepo",
+        "namedBy": "Kind",
+        "runtime": false,
+        "when": [],
+        "available": true
+      }
+    ]
+  },
   "Quest114": {
     "item": "Quest114",
     "displayName": "Glimmerwick Candle",
@@ -84394,7 +84786,7 @@
         "namedBy": "Kind",
         "runtime": false,
         "when": ["Halloween 2026"],
-        "available": true
+        "available": false
       },
       {
         "kind": "LimitedSpecial",
@@ -84568,7 +84960,7 @@
         "namedBy": "Kind",
         "runtime": false,
         "when": ["Summer Break 2026", "Cropfall 2026", "Halloween 2026"],
-        "available": true
+        "available": false
       }
     ]
   },
@@ -93779,22 +94171,6 @@
         "available": false
       },
       {
-        "kind": "EventDrop",
-        "reference": "",
-        "name": "",
-        "page": "",
-        "quantity": 1,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "EventBoxDropRepo",
-        "namedBy": "Kind",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
         "kind": "Quest",
         "reference": "Falloween Pumpkin",
         "name": "The Spookyness",
@@ -93870,22 +94246,6 @@
         "condition": "",
         "origin": "NpcRepo",
         "namedBy": "Row",
-        "runtime": false,
-        "when": [],
-        "available": true
-      },
-      {
-        "kind": "Code",
-        "reference": "",
-        "name": "A chat command",
-        "page": "",
-        "quantity": 2,
-        "chance": null,
-        "table": "",
-        "rolls": null,
-        "condition": "",
-        "origin": "ItemCodeGrantRepo",
-        "namedBy": "Handler",
         "runtime": false,
         "when": [],
         "available": true
@@ -124243,7 +124603,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -124943,7 +125303,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -125669,7 +126029,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -126443,7 +126803,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {
@@ -127105,7 +127465,7 @@
         "origin": "TimelySourceRepo",
         "namedBy": "Item",
         "runtime": false,
-        "when": ["Giftmas 2025"],
+        "when": ["Giftmas 2025", "Giftmas 2026"],
         "available": true
       },
       {

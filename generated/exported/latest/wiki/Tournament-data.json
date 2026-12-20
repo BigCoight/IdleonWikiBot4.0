@@ -1,7 +1,7 @@
 {
  "_generated": {
   "by": "IdleonWikiBot",
-  "from": "1.26",
+  "from": "1.27",
   "notice": "This page is written by IdleonWikiBot from the game's own files. **Do not edit it**: the next run replaces it and your change is lost. Anything wrong here is wrong in the bot, and is fixed there."
  },
  "_tables": {
@@ -65,6 +65,11 @@
      "season": 6,
      "start": "2026-10-18 13:00",
      "end": "2026-12-13 12:00"
+    },
+    {
+     "season": 7,
+     "start": "2026-12-13 12:00",
+     "end": "2027-01-03 12:00"
     }
    ],
    "constant": {
@@ -125,7 +130,7 @@
     }
    ],
    "constant": {
-    "seasons": "6"
+    "seasons": "6, 7"
    },
    "fields": [
     "difficulty",
@@ -163,15 +168,15 @@
     },
     {
      "name": "Silver",
-     "points": 16
+     "points": 3
     },
     {
      "name": "Gold",
-     "points": 112
+     "points": 13
     }
    ],
    "constant": {
-    "season": 6
+    "season": 7
    },
    "fields": [
     "name",
@@ -205,7 +210,7 @@
       "raid": "The Watery Grave"
      }
     ],
-    "date": "2026-12-13"
+    "date": "2026-12-18"
    },
    "columns": [
     {
@@ -990,8 +995,8 @@
     ],
     "readMinute": 17,
     "readEvery": 6,
-    "lastReading": "2026-12-13 13:35",
-    "lastReadingAt": "2026-12-13T21:35:17Z"
+    "lastReading": "2026-12-18 13:58",
+    "lastReadingAt": "2026-12-18T21:58:50Z"
    },
    "rows": [],
    "fields": []
