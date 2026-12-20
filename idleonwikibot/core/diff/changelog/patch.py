@@ -16,7 +16,7 @@ def build(
     logic: LogicDiff | None,
     old_version: str,
     new_version: str,
-    limit: int = PAGE_LIMIT,
+    limit: int | None = PAGE_LIMIT,
     value_limit: int | None = VALUE_LIMIT,
     names: Names = UNRESOLVED,
 ) -> PatchPages:
@@ -27,7 +27,8 @@ def build(
     one. A page that exists says something changed.
 
     Args:
-        limit: Entries listed on one page before the rest become a count.
+        limit: Entries listed on one page before the rest become a count, or
+            ``None`` for every entry: a page a person publishes lists them all.
         value_limit: How much of one value is shown, or ``None`` for all of it.
             The app and the terminal want the default; a page a person publishes
             wants ``None``, because a value cut on a page is not the value.

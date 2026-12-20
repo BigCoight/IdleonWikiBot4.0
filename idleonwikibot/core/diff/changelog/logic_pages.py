@@ -51,7 +51,7 @@ def _rule_line(change: RuleChange) -> RuleLine:
     )
 
 
-def logic_pages(diff: LogicDiff, limit: int = PAGE_LIMIT) -> list[Page]:
+def logic_pages(diff: LogicDiff, limit: int | None = PAGE_LIMIT) -> list[Page]:
     """A page per logic function, including the ones that arrived or vanished.
 
     A wholly new function gets a page listing its rules rather than a line on
@@ -106,7 +106,7 @@ def logic_pages(diff: LogicDiff, limit: int = PAGE_LIMIT) -> list[Page]:
                 removed=removed,
                 changed=changed,
                 rules=rules[:limit],
-                more=max(0, len(rules) - limit),
+                more=0 if limit is None else max(0, len(rules) - limit),
             )
         )
     return found
