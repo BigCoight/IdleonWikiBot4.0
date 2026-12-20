@@ -152,7 +152,12 @@ class Version:
         return generated_files.json_files(self.directory)
 
     def has_section(self, name: str) -> bool:
-        return generated_files.exists(self.directory / f"{name}.json")
+        """Whether the build holds a section. One it lacks is noted as read, so what is
+        built without it is keyed to its absence and rebuilt once it appears."""
+        present = generated_files.exists(self.directory / f"{name}.json")
+        if not present:
+            note_section(name)
+        return present
 
     def available_sections(self) -> list[str]:
         return sorted(path.stem for path in self.files() if not path.stem.startswith("_"))
