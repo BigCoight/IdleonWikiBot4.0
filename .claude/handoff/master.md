@@ -5,8 +5,8 @@
 - Events/Giftmas/2026 created and listed on Events/Giftmas. Module:Events/data.json and Module:EventPets/data.json sent (Guppy odds live).
 - Module:Worlds: mining nodes use `%s Vein.png`.
 
-## Running now
-- **Hotfix update** (Steam build of 2026-12-20 13:17, likely 1.27a): `update --wiki-reads` started from main, with its log in `IdleonWork/hotfix-update.log`. When it finishes, read the step lines and "what broke", then the changelog (`generated/exported/<label>/changelog.md`). Dry-run `wiki-update --version <label>` and bring the maintainer the go. Pages from an older build need `--include`. Don't use a timeout under 60 minutes on a send: the checks before saving take about 50 minutes for the item pages.
+## 1.27a (hotfix, 2026-12-20)
+- Captured and sent: 7 data pages (Item, Tournament, Leaderboards, PetMart, FriendBonuses, Gaming, EventPets), plus the ItemData Cargo rebuild (The Slab shows Evermine and Wreath Nametags). No changelog page: the 1.27 → 1.27a comparison has 0 tables, because every change was in hidden fields or server data. Bonuses and Caverns are still held for W115.
 
 ## Done since the first handoff
 - D4's Daily Gift prize (merged ff98083df), File:Daily Gift.png, Module:Events/data.json, and 3 lines in Module:Events (live revision on 107473; repo copy matches). Events/Giftmas/2026 shows the Daily Gift and Guppy.

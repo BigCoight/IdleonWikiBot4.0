@@ -1,0 +1,70 @@
+{
+ "event": "Snowgoog",
+ "name": "The_Ticket",
+ "epochs": [
+  1799654400000,
+  1799654400000
+ ],
+ "lineup": [
+  {
+   "index": 3,
+   "name": "Equinox_Enhancement",
+   "price": 15
+  },
+  {
+   "index": 25,
+   "name": "Coolral",
+   "price": 30
+  },
+  {
+   "index": 41,
+   "name": "Golden_Registrant",
+   "price": 15
+  },
+  {
+   "index": 68,
+   "name": "Sharp_Pickaxe",
+   "price": 25
+  },
+  {
+   "index": 38,
+   "name": "Glimbo_Coupon",
+   "price": 60
+  },
+  {
+   "index": 42,
+   "name": "Glass_Dice",
+   "price": 35
+  },
+  {
+   "index": 69,
+   "name": "Golden_Vine",
+   "price": 60
+  },
+  {
+   "index": 70,
+   "name": "Lil_Sack",
+   "price": 70
+  },
+  {
+   "index": 71,
+   "name": "Omega_Balls",
+   "price": 200
+  },
+  {
+   "index": 46,
+   "name": "Research_Registrant",
+   "price": 180
+  },
+  {
+   "index": 47,
+   "name": "Monumental_Reverence",
+   "price": 175
+  },
+  {
+   "index": 72,
+   "name": "Nametag_Opus",
+   "price": 300
+  }
+ ]
+}
