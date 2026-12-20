@@ -110,14 +110,15 @@ def _shifted(rows: list[RowLine]) -> tuple[PageNote, set[str]] | None:
 
 def data_pages(
     diff: ExportDiff,
-    limit: int = PAGE_LIMIT,
+    limit: int | None = PAGE_LIMIT,
     value_limit: int | None = VALUE_LIMIT,
     names: Names = UNRESOLVED,
 ) -> list[Page]:
     """A page per repository that a patch touched.
 
     Args:
-        limit: Rows listed on one page before the rest become a count.
+        limit: Rows listed on one page before the rest become a count, or
+            ``None`` for every row.
         value_limit: How much of one value is shown, or ``None`` for all of it.
     """
     found = []
@@ -134,7 +135,17 @@ def data_pages(
         # The note stands in for the rows, so they leave the table. It carries
         # its own count, which is what keeps the summary line's arithmetic
         # closing over a page that no longer lists them.
-        rows = [row for row in every if row.key not in covered]
+        # Asked the way a renderer asks it: a row that arrived or vanished is
+        # written whatever it holds, because that it exists at all is the news,
+        # and a row that only *changed* is written when it has something left to
+        # say. A row with nothing to say is dropped before the page is cut, so
+        # rows changed only in hidden fields never push a shown change past the
+        # limit: `ItemRepo` on a patch that renumbers `slab_order` has over a
+        # thousand of them.
+        rows = [
+            row for row in every
+            if row.key not in covered and (row.kind != "changed" or row.fields)
+        ]
         # **A row this page reports by nothing is counted by nothing.** A
         # changed row whose every difference was in a field the model hides is
         # not listed and has no note standing in for it, so counting it says a
@@ -149,12 +160,7 @@ def data_pages(
         state = "changed"
         if repo.only_in:
             state = "added" if repo.only_in == diff.new_version else "removed"
-        # Asked the way a renderer asks it: a row that arrived or vanished is
-        # written whatever it holds, because that it exists at all is the news,
-        # and a row that only *changed* is written when it has something left to
-        # say. Anything else is a heading that refuses to say what happened.
-        writes = [row for row in rows if row.kind != "changed" or row.fields]
-        if not writes and not notes and not repo.only_in:
+        if not rows and not notes and not repo.only_in:
             # **A page with nothing on it is not a page.** Every row this
             # repository changed was changed only in fields it hides, so there
             # is nothing to list and no note standing in for anything:
@@ -176,7 +182,7 @@ def data_pages(
                 removed=len(repo.removed),
                 changed=changed,
                 rows=rows[:limit],
-                more=max(0, len(rows) - limit),
+                more=0 if limit is None else max(0, len(rows) - limit),
                 shape_only=sum(1 for row in rows if row.shape_only),
                 notes=tuple(notes),
             )

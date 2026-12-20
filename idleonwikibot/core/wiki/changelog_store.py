@@ -203,7 +203,7 @@ def store(report: Changelog, names: Names) -> Stored:
 def _drawn(
     stored: Stored, pictures: PictureIndex | None, names: Names, export: Mapping[str, Any]
 ) -> Built:
-    pages = build(stored.diff, None, stored.old, stored.new, value_limit=None, names=names)
+    pages = build(stored.diff, None, stored.old, stored.new, limit=None, value_limit=None, names=names)
     touched = [one.name for one in stored.diff.repos]
     absent = frozenset(stored.absent_before)
     held = changelog_page_held(
