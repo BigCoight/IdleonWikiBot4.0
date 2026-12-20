@@ -303,7 +303,7 @@ def run_wiki_update(args: argparse.Namespace) -> int:
         for one in sending:
             run.built.reads.synced[one.page.title] = update_plan.content_hash(one.page.text)
         write_local(args, label, owned, run.built.reads)
-    return sent or refused
+    return sent  # a held or refused page is named in the plan; it fails no page that was sent
 
 
 def _readers_to_check(

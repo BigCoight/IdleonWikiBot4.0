@@ -15,6 +15,7 @@ from __future__ import annotations
 
 import gzip
 import json
+import os
 from collections.abc import Iterator
 from pathlib import Path
 
@@ -105,6 +106,22 @@ def _walked(layer: Path, recursive: bool) -> Iterator[Path]:
         return
     for pattern in (f"*{COMPACTS}", f"*{COMPACTS}{COMPACTED}"):
         yield from (layer.rglob(pattern) if recursive else layer.glob(pattern))
+
+
+def keep_cache(path: Path, text: str) -> None:
+    """Replace a cache file whole: written aside, then renamed over.
+
+    Parallel workers write one at once, and on Windows a rename over a file
+    another process is replacing fails. A cache only saves time, so a write that
+    loses that race is dropped and the other worker's copy stands.
+    """
+    path.parent.mkdir(parents=True, exist_ok=True)
+    aside = path.with_name(f"{path.name}.{os.getpid()}")
+    aside.write_text(text, encoding="utf-8")
+    try:
+        os.replace(aside, path)
+    except PermissionError:
+        aside.unlink(missing_ok=True)
 
 
 def compact(path: Path) -> int:
