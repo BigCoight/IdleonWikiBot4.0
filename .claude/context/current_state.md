@@ -15,6 +15,7 @@ task.
 | [`state/port.md`](state/port.md) | the 3.0 port gap |
 | [`state/structural.md`](state/structural.md) | structural debt and the layout |
 | [`state/findings.md`](state/findings.md) | what past workers found while building |
+| [`state/issue-2-part-6.md`](state/issue-2-part-6.md) | the bugs of issue 2, Part 6, traced in the game's code, and which have a wiki note |
 
 Your dispatch prompt names the ones your task needs.
 
