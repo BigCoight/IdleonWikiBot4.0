@@ -15,7 +15,8 @@ beside ``exported/latest/``:
   (:mod:`core.store.event_prizes`);
 - ``friend_bonuses.json`` -- the friend bonuses, their curve and which the code
   offers (the ``friend_bonuses`` fact);
-- ``event_pets.json`` -- the event pet gambles (the ``event_pet_gambles`` fact).
+- ``event_pets.json`` -- the event pet gambles (the ``event_pet_gambles`` fact);
+- ``gift_codes.json`` -- the codes the Daily Gifts screen accepts (:mod:`core.store.gift_codes`).
 
 Each file is ``{"builds": [...]}``, **one record per capture, oldest build
 first**, every capture included: one that sold nothing records an empty value
@@ -50,7 +51,12 @@ from idleonwikibot.core.extract.errors import ExtractionError
 from idleonwikibot.core.extract.facts import FACTS_SECTION, read_facts
 from idleonwikibot.core.extract.locate import parse
 from idleonwikibot.core.extract.sections import Extractor
-from idleonwikibot.core.store import event_prizes, event_shop, limited_specials
+from idleonwikibot.core.store import (
+    event_prizes,
+    event_shop,
+    gift_codes,
+    limited_specials,
+)
 from idleonwikibot.core.store.archive import Archive
 from idleonwikibot.core.store.entry import VersionEntry
 from idleonwikibot.core.store.published import published
@@ -71,7 +77,8 @@ EVENT_SHOP = ("event_shop.json", "edition")
 EVENT_PRIZES = ("event_prizes.json", "prizes")
 FRIEND_BONUSES_FILE = ("friend_bonuses.json", "bonuses")
 EVENT_PETS = ("event_pets.json", "gambles")
-SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP, EVENT_PRIZES, FRIEND_BONUSES_FILE, EVENT_PETS)
+GIFT_CODES = ("gift_codes.json", "codes")
+SUBJECTS = (LIMITED_SPECIALS, EVENT_SHOP, EVENT_PRIZES, FRIEND_BONUSES_FILE, EVENT_PETS, GIFT_CODES)
 
 #: The facts read as a subject's value whole, by file: None where the build has
 #: no record of it.
@@ -85,7 +92,7 @@ COMPACT = {EVENT_PRIZES[0]: EVENT_PRIZES[1]}
 SAME = "same"
 
 #: The sections a record is read from, by subject.
-_SECTIONS = (limited_specials.SECTION, event_shop.UPGRADES_SECTION, event_prizes.MONSTERS)
+_SECTIONS = (limited_specials.SECTION, event_shop.UPGRADES_SECTION, event_prizes.MONSTERS, gift_codes.SECTION)
 
 
 def folder(exported_root: Path) -> Path:
@@ -183,6 +190,7 @@ def values_of_sections(directory: Path) -> dict[str, Any]:
         LIMITED_SPECIALS[0]: limited_specials.recorded(limited_specials.lineup_of_sections(directory)),
         EVENT_SHOP[0]: event_shop.edition_of_sections(directory),
         EVENT_PRIZES[0]: event_prizes.of_sections(directory),
+        GIFT_CODES[0]: gift_codes.of_sections(directory),
         **{name: facts.get(fact.name) for name, fact in WHOLE_FACTS.items()},
     }
 
@@ -199,25 +207,20 @@ def values_of_bundle(data: bytes) -> dict[str, Any]:
         for one in extractor.candidates()
         if extractor.section_name(one) in _SECTIONS
     }
-    mtx = (
-        extractor.evaluate(sections[limited_specials.SECTION])
-        if limited_specials.SECTION in sections
-        else []
-    )
-    ninja = (
-        extractor.evaluate(sections[event_shop.UPGRADES_SECTION])
-        if event_shop.UPGRADES_SECTION in sections
-        else []
-    )
+    def evaluated[T](name: str, empty: T) -> T:
+        """A section's value in this bundle, read as the type of ``empty``, which it is where the build has none."""
+        return extractor.evaluate(sections[name]) if name in sections else empty
+
     monsters = (
         set(extractor.evaluate(sections[event_prizes.MONSTERS]))
         if event_prizes.MONSTERS in sections
         else set()
     )
     return {
-        LIMITED_SPECIALS[0]: limited_specials.recorded(limited_specials.lineup(mtx)),
-        EVENT_SHOP[0]: event_shop.edition(dict(facts), ninja),
+        LIMITED_SPECIALS[0]: limited_specials.recorded(limited_specials.lineup(evaluated(limited_specials.SECTION, []))),
+        EVENT_SHOP[0]: event_shop.edition(dict(facts), evaluated(event_shop.UPGRADES_SECTION, [])),
         EVENT_PRIZES[0]: event_prizes.value(dict(facts), monsters),
+        GIFT_CODES[0]: gift_codes.recorded(evaluated(gift_codes.SECTION, [])),
         **{name: facts.get(fact.name) for name, fact in WHOLE_FACTS.items()},
     }
 

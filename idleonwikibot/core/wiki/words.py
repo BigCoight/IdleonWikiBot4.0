@@ -91,6 +91,12 @@ def span(start: str, end: str) -> str:
     return f"{start} &ndash; {end}"
 
 
+def available(start: str | None, first: str, end: str | None, last: str, current: bool) -> str:
+    """The days something was in the game, ``December 13, 2026 &ndash; Current``: from the day its first build
+    was published to the day of the first build without it, each a build's name (:func:`dated`) where the day is unknown."""
+    return span(dated(start, first), "Current" if current else dated(end, last))
+
+
 def capitalised(name: object) -> str:
     """The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's."""
     return string.capwords(str(name).lower())

@@ -13,17 +13,24 @@ numbers the module's calendar draws each day from.
   plushie's set, and each level's bonus with the copies it needs.
 - **Misc** (`DailyGiftMiscRewardRepo`): what the ``Misc`` reward gives: one item at a chance, else the
   other, each with the fewest and most it gives.
-- **Codes** (`DailyGiftCodeRepo`): every code the code screen holds, with its text.
+- **Codes** (`DailyGiftCodeHistoryRepo`): every code the code screen has held, with its text and the
+  days it was accepted, the oldest first.
 """
 
 from __future__ import annotations
 
+from idleonwikibot.core.wiki import declare as d
+from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, Values
+from idleonwikibot.core.wiki.words import available
+from idleonwikibot.models.account.daily_gifts.daily_gift_code_run import DailyGiftCodeRun
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.daily_gifts.daily_gift_calendar_facts import (
     DailyGiftCalendarFacts,
 )
-from idleonwikibot.repos.account.daily_gifts.daily_gift_code_repo import DailyGiftCodeRepo
+from idleonwikibot.repos.account.daily_gifts.daily_gift_code_history_repo import (
+    DailyGiftCodeHistoryRepo,
+)
 from idleonwikibot.repos.account.daily_gifts.daily_gift_misc_reward_repo import (
     DailyGiftMiscRewardRepo,
 )
@@ -42,6 +49,16 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
 )
 
 
+class CodeShown(d.Shown[DailyGiftCodeRun]):
+    """A code with the days it was accepted: ``December 13, 2026 – Current``."""
+
+    availability: str
+
+    @classmethod
+    def of(cls, one: DailyGiftCodeRun, source: Source, **given: object) -> CodeShown:
+        return super().of(one, source, availability=available(one.published, one.first, one.ended, one.last, one.current))
+
+
 class DailyGifts(Subject):
     """The Daily Gifts tables and the calendar's numbers, data only: ``Module:Daily Gifts`` lays them out."""
 
@@ -53,7 +70,8 @@ class DailyGifts(Subject):
     boxes = Values(DailyGiftBoxQuantities, key="box")
     plushies = Table(DailyGiftPlushieRepo, key="plushie", fields=("set", "name", "rarity"))
     plushie_levels = Values(DailyGiftPlushieLevelsCopies, group="plushie")
-    codes = Values(DailyGiftCodeRepo, key="position")
+    codes = Table(DailyGiftCodeHistoryRepo, key="code", row=CodeShown, notes=False,
+                  hidden=("first", "last", "published", "ended", "current"))
     calendar = Values(DailyGiftCalendarFacts)
     sets_open = Values(DailyGiftSetsOpenRepo)
     top_level = Values(DailyGiftTopLevelRepo)

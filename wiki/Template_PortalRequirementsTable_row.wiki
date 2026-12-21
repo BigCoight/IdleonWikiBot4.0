@@ -1,6 +1,6 @@
 <includeonly><tr>
 <td rowspan='{{#vardefineecho:rowspan|{{#expr:{{#count:{{{portalreqs|}}}|,}} + 1}}}}'>[[Worlds#{{{area}}}|{{{area}}}]]</td>
-<td rowspan='{{#var:rowspan}}'>{{#if:{{{skillname|}}}|{{#invoke:Loops|arraymap|{{{targets}}}|,|a|[[File:a.png|30px]]|\s}}|{{#invoke:Loops|arraymap|{{{targets}}}|,|a|[[File:a Idle.gif|30px]]|\n}}}}</td>
+<td rowspan='{{#var:rowspan}}'>{{#if:{{{skillname|}}}|{{#invoke:Loops|arraymap|{{{targets}}}|,|a|[[File:a.png|30px]]|&#32;}}|{{#invoke:Loops|arraymap|{{{targets}}}|,|a|[[File:a Idle.gif|30px]]|\n}}}}</td>
 <td rowspan='{{#var:rowspan}}'>{{#if:{{{skillname|}}}|—|{{{mobAmount|}}}}}</td>
 <td rowspan='{{#var:rowspan}}'>{{#if:{{{characters|}}}|{{Numdisplay|{{{characters}}}}}{{#if:{{{charactersTo|}}}|&#32;(to [[Worlds#{{{charactersTo}}}|{{{charactersTo}}}]])}}|—}}</td>
 {{#invoke:Loops|portalRowLoop

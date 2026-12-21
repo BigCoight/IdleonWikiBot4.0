@@ -61,6 +61,7 @@ What the package already holds, by need. Search this and the other catalogues (`
 - `long_day` (`core.wiki.words`): ``2026-09-18`` as ``September 18, 2026``
 - `dated` (`core.wiki.words`): A day as :func:`long_day` writes it, or the build (``Version 1.02``) where it is not known
 - `span` (`core.wiki.words`): From ``start`` to ``end``, with an en dash: ``March 17, 2026 &ndash; Current``
+- `available` (`core.wiki.words`): The days something was in the game, ``December 13, 2026 &ndash; Current``: from the day its first build was published to the day of the first build without it, each a build's name (:func:`dated`) where the day is unknown
 - `capitalised` (`core.wiki.words`): The game's words as the wiki writes a name of them, each capitalised once: a purchase's, a talent's
 - `yes_no` (`core.wiki.words`): A flag as a table cell says it: ``Yes`` or ``No``
 - `blank_if_none` (`core.wiki.words`): ``text``, or the empty text a page tests for where there is none
