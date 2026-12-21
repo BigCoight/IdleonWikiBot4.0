@@ -6,7 +6,7 @@
 - Module:Worlds: mining nodes use `%s Vein.png`.
 
 ## 1.27a (hotfix, 2026-12-20)
-- Captured and sent: 7 data pages (Item, Tournament, Leaderboards, PetMart, FriendBonuses, Gaming, EventPets), plus the ItemData Cargo rebuild (The Slab shows Evermine and Wreath Nametags). No changelog page: the 1.27 → 1.27a comparison has 0 tables, because every change was in hidden fields or server data. Bonuses and Caverns are still held for W115.
+- Captured and sent: 7 data pages (Item, Tournament, Leaderboards, PetMart, FriendBonuses, Gaming, EventPets), plus the ItemData Cargo rebuild (The Slab shows Evermine and Wreath Nametags). Changelog/1.27a live 2026-12-21 after C1's fix (one table: the Wreath Nametag text), and 1.27a added to builds.json by hand. Bonuses and Caverns are still held for W115.
 
 ## Done since the first handoff
 - D4's Daily Gift prize (merged ff98083df), File:Daily Gift.png, Module:Events/data.json, and 3 lines in Module:Events (live revision on 107473; repo copy matches). Events/Giftmas/2026 shows the Daily Gift and Guppy.
