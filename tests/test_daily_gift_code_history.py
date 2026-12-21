@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from idleonwikibot.core.store import history
+from idleonwikibot.core.wiki.words import available
 from idleonwikibot.repos._core.version import Version
 from idleonwikibot.repos.account.daily_gifts.daily_gift_code_history_repo import (
     DailyGiftCodeHistoryRepo,
@@ -67,3 +68,11 @@ def test_a_code_that_leaves_ends_on_the_day_of_the_first_build_without_it(tmp_pa
 def test_rows_run_in_the_order_the_codes_arrived(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     codes = _codes(tmp_path, monkeypatch)
     assert [one.code for one in codes.as_list] == ["STAYS", "LEAVES", "ARRIVES"]
+
+
+def test_availability_is_dates_once_the_builds_are_dated_and_builds_before(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    codes = _codes(tmp_path, monkeypatch)
+    left, arrived = codes.require("LEAVES 1.00"), codes.require("ARRIVES 1.01")
+    assert available(left.published, left.first, left.ended, left.last, left.current) == "January 10, 2026 &ndash; March 30, 2026"
+    assert available(arrived.published, arrived.first, arrived.ended, arrived.last, arrived.current) == "February 20, 2026 &ndash; Current"
+    assert available(None, "1.26", None, "1.27a", True) == "Version 1.26 &ndash; Current"

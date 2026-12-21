@@ -22,7 +22,7 @@ from __future__ import annotations
 from idleonwikibot.core.wiki import declare as d
 from idleonwikibot.core.wiki.source import Source
 from idleonwikibot.core.wiki.subject import Subject, Table, Values
-from idleonwikibot.core.wiki.words import dated, span
+from idleonwikibot.core.wiki.words import available
 from idleonwikibot.models.account.daily_gifts.daily_gift_code_run import DailyGiftCodeRun
 from idleonwikibot.repos._core.places import Place
 from idleonwikibot.repos.account.daily_gifts.daily_gift_calendar_facts import (
@@ -48,9 +48,6 @@ from idleonwikibot.repos.account.daily_gifts.daily_gift_value_repos import (
     DailyGiftTopLevelRepo,
 )
 
-#: What a code's availability ends with while the newest build still holds it.
-CURRENT = "Current"
-
 
 class CodeShown(d.Shown[DailyGiftCodeRun]):
     """A code with the days it was accepted: ``December 13, 2026 – Current``."""
@@ -59,8 +56,7 @@ class CodeShown(d.Shown[DailyGiftCodeRun]):
 
     @classmethod
     def of(cls, one: DailyGiftCodeRun, source: Source, **given: object) -> CodeShown:
-        end = CURRENT if one.current else dated(one.ended, one.last)
-        return super().of(one, source, availability=span(dated(one.published, one.first), end))
+        return super().of(one, source, availability=available(one.published, one.first, one.ended, one.last, one.current))
 
 
 class DailyGifts(Subject):
