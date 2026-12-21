@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 from collections.abc import Mapping
 from typing import Any
@@ -180,6 +181,18 @@ def _row(row: RowLine, page: Page, repo: RepoDiff, cells: Cells) -> dict[str, An
     return {"name": name, "key": row.key, "fields": fields}
 
 
+def said_once(rows: list[dict[str, Json]]) -> list[dict[str, Json]]:
+    """The rows without those a reader sees twice: one drawn as an earlier row is, all but its key.
+
+    The game keeps copies of an item under one name (a nametag and its replica),
+    and a patch changes both alike.
+    """
+    first: dict[str, dict[str, Json]] = {}
+    for row in rows:
+        first.setdefault(json.dumps({**row, "key": ""}, sort_keys=True), row)
+    return list(first.values())
+
+
 def system(
     page: Page,
     repo: RepoDiff,
@@ -198,7 +211,7 @@ def system(
     cells = Cells(page.slug, export=export or {}, pictures=pictures, names=names)
     out: dict[str, Any] = {"name": page.title}
     for kind, key in (("changed", "changed"), ("added", "new"), ("removed", "removed")):
-        rows = [drawn for one in page.rows if one.kind == kind and (drawn := _row(one, page, repo, cells))]
+        rows = said_once([drawn for one in page.rows if one.kind == kind and (drawn := _row(one, page, repo, cells))])
         if rows:
             out[key] = rows
     undecided |= cells.undecided
