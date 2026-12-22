@@ -1,56 +1,240 @@
-/* The History footer, drawn by Module:History over Template:Changelog/styles.css:
-   a row's narrow fields flow several to a line, a group of fields keeps a line
-   of its own, and narrow rows sit several to a line in the table's grid. */
+/* The History section, drawn by Module:History: builds down the left, newest first, and
+   beside each the changed values in three columns that line up from the first build to the
+   last. Colours come from the skin's theme; old values are red and new ones green in both. */
 
-/* A footer sits beside a page's floated infobox, to its left and narrowed by
-   it, never under it: its own block formatting context, as the cards' block. */
-.cl-history {
+/* Beside a floated infobox, never under it. */
+.hs {
 	display: flow-root;
 }
 
-.cl-history .cl-row {
+.hs-top {
+	margin: 0 0 10px;
+}
+
+.hs-foot {
+	margin: 8px 0 0;
+}
+
+.hs small,
+.hs-sum {
+	color: var(--contrast-1);
+	opacity: 0.75;
+}
+
+.hs-head,
+.hs-build {
+	display: grid;
+	grid-template-columns: 124px minmax(0, 1fr);
+	column-gap: 14px;
+}
+
+.hs-head > .hs-row {
+	padding-left: 18px;
+	font-weight: bold;
+}
+
+/* A build's toggle: its name and day, and folded what it holds in a line of its own. */
+.hs-build > .mw-collapsible-toggle {
+	float: none;
+	cursor: pointer;
+}
+
+.hs-build.mw-collapsed > .mw-collapsible-toggle {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: 124px minmax(0, 1fr);
+	column-gap: 14px;
+}
+
+.hs-when {
+	padding: 4px 0 12px;
+	text-align: right;
+}
+
+.hs-when b {
+	font-size: 112%;
+}
+
+.hs-when small {
+	display: block;
+}
+
+.hs-when::before {
+	content: "\25BE  ";
+}
+
+.mw-collapsed > .mw-collapsible-toggle > .hs-when::before {
+	content: "\25B8  ";
+}
+
+.hs-build:not(.mw-collapsed) > .mw-collapsible-toggle > .hs-sum {
+	display: none;
+}
+
+/* The timeline: a line down the left of the rows, a dot at each build. */
+.hs-sum,
+.hs-build > .mw-collapsible-content {
+	position: relative;
+	padding: 4px 0 12px 18px;
+	border-left: 3px solid var(--contrast-3);
+}
+
+.hs-sum::before,
+.hs-build > .mw-collapsible-content::before {
+	content: "";
+	position: absolute;
+	top: 9px;
+	left: -9px;
+	width: 15px;
+	height: 15px;
+	border-radius: 50%;
+	background-color: var(--accent-1);
+}
+
+.hs-row {
+	display: grid;
+	grid-template-columns: 28fr 36fr 36fr;
+	column-gap: 2px;
+	margin-top: 2px;
+}
+
+.hs-row > div {
+	min-width: 0;
+	padding: 3px 8px;
+	overflow-wrap: break-word;
+}
+
+.hs-row img {
+	max-width: 100%;
+	width: auto;
+	height: auto;
+	max-height: 26px;
+	vertical-align: middle;
+}
+
+.hs-old {
+	background-color: rgba(220, 60, 50, 0.2);
+}
+
+.hs-new {
+	background-color: rgba(40, 165, 85, 0.2);
+}
+
+/* A table's heading: the deeper, the further in and the paler. */
+.hs-table > .mw-collapsible-toggle {
+	float: none;
+	margin-top: 2px;
+	padding: 3px 8px;
+	background-color: var(--accent-3);
+	font-weight: bold;
+	cursor: pointer;
+}
+
+.hs-table small {
+	font-weight: normal;
+}
+
+.hs-depth-2 > .mw-collapsible-toggle {
+	padding-left: 26px;
+	background-color: var(--highlight-contrast);
+}
+
+.hs-depth-3 > .mw-collapsible-toggle {
+	padding-left: 44px;
+	background-color: var(--highlight-contrast);
+}
+
+.hs-table > .mw-collapsible-toggle::before,
+.hs-more > .mw-collapsible-toggle::before {
+	content: "\25BE  ";
+}
+
+.hs-table.mw-collapsed > .mw-collapsible-toggle::before,
+.hs-more.mw-collapsed > .mw-collapsible-toggle::before {
+	content: "\25B8  ";
+}
+
+/* The values of new rows, and the names of a new table's. */
+.hs-more > .mw-collapsible-toggle {
+	float: none;
+	color: var(--link);
+	cursor: pointer;
+}
+
+/* The older builds: their button stands below them, in line with the rows. */
+.hs-rest {
 	display: flex;
-	flex-wrap: wrap;
-	column-gap: 18px;
-	align-items: baseline;
+	flex-direction: column;
+	align-items: stretch;
 }
 
-.cl-history .cl-row > .cl-name,
-.cl-history .cl-group {
-	flex-basis: 100%;
-}
-
-.cl-history .cl-inside {
-	display: flex;
-	flex-wrap: wrap;
-	column-gap: 18px;
-	margin-left: 14px;
-}
-
-.cl-history .cl-field,
-.cl-history .cl-inside .cl-field {
-	margin-left: 0;
-}
-
-.cl-history-arrived {
-	margin: 10px 12px;
-}
-
-.cl-history-link,
-.cl-introduced {
-	margin: 8px 12px;
-}
-
-/* A field's label is the wiki's word, not the game's: a chip, as on GameTable's
-   cards, so it never reads as part of the text that follows it. */
-.cl-history .cl-label {
-	display: inline-block;
-	margin-right: 4px;
-	padding: 0 8px;
+.hs-rest > .mw-collapsible-toggle {
+	order: 1;
+	align-self: flex-start;
+	margin: 4px 0 0 156px;
+	padding: 4px 14px;
 	border: 1px solid var(--contrast-3);
-	border-radius: 12px;
-	background-color: var(--base-1);
-	font-size: 85%;
-	font-style: normal;
-	white-space: nowrap;
+	border-radius: 4px;
+	color: var(--link);
+	cursor: pointer;
+}
+
+.hs-rest.mw-collapsed > .mw-collapsible-toggle > .hs-hide,
+.hs-rest:not(.mw-collapsed) > .mw-collapsible-toggle > .hs-show {
+	display: none;
+}
+
+/* Fold all: the gadget's own button, so it is never drawn where it cannot work. */
+.hs-all button {
+	padding: 3px 0;
+	border: 0;
+	background: none;
+	color: var(--link);
+	font: inherit;
+	cursor: pointer;
+}
+
+/* On a phone a build's name and day sit above its rows. */
+@media (max-width: 760px) {
+	.hs-head,
+	.hs-build,
+	.hs-build.mw-collapsed > .mw-collapsible-toggle {
+		display: block;
+	}
+
+	.hs-when {
+		padding-bottom: 2px;
+		text-align: left;
+	}
+
+	.hs-when small {
+		display: inline;
+		margin-left: 8px;
+	}
+
+	.hs-head > .hs-row {
+		padding-left: 0;
+	}
+
+	.hs-sum,
+	.hs-build > .mw-collapsible-content {
+		padding-left: 0;
+		border-left: 0;
+	}
+
+	.hs-sum::before,
+	.hs-build > .mw-collapsible-content::before {
+		display: none;
+	}
+
+	.hs-row > div {
+		padding: 3px 4px;
+	}
+
+	.hs-rest > .mw-collapsible-toggle {
+		align-self: stretch;
+		margin-left: 0;
+		padding: 8px;
+		text-align: center;
+	}
 }
