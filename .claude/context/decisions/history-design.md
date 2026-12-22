@@ -2,7 +2,7 @@
 
 The one current spec for History on the wiki's item, enemy, NPC, class and system pages, and for entries a person adds by hand. Where an older decision file differs, this one holds. Figures were measured on 2026-12-22 (data of build 1.25 unless said).
 
-**Status: waiting for the maintainer's sign-off.** The layout (§2) is agreed. §4's three defaults are marked *to confirm*.
+**Status: signed off by the maintainer, 2026-12-22.** The agreed sample, with every layout compared and hand-written entries: <https://claude.ai/artifact/8nj5w5Pcx2hNZfNXWNB6hc> (private to the maintainer), layout "Timeline, before and after".
 
 ## 1. Where it is drawn
 
@@ -92,8 +92,8 @@ An editor adds what the game's data does not show, above all a change in how som
 | `version` | The build, as its changelog page names it. An early build answers to its old and its new name. Required. |
 | `group` | The category, then any headings below it, split at commas. Required. |
 | `before`, `after` | Wikitext. One may be left out: only `after` reads as new, only `before` as removed. |
-| `what` | Optional: the text in the What column. Without it, the last heading of `group` is used. *To confirm.* |
-| `page` | Optional: the article whose History also shows the entry. Needed for an item, enemy, NPC or class; a system is found from `group`. *To confirm.* |
+| `what` | Optional: the text in the What column. Without it, the last heading of `group` is used. |
+| `page` | Optional: the article whose History also shows the entry. Needed for an item, enemy, NPC or class; a system is found from `group`. |
 
 ### Where an entry lands
 
@@ -101,7 +101,7 @@ An editor adds what the game's data does not show, above all a change in how som
 2. The entry goes at the **bottom** of the deepest heading matched.
 3. A heading not found is made: below the last one matched, or as a new category at the end of the page.
 4. Entries keep the order they are written in.
-5. A small `Editor` tag marks each one, so a reader can tell it from the game's data. *To confirm.*
+5. A small `Editor` tag marks each one, so a reader can tell it from the game's data.
 6. Entries count in their headings' totals, and follow the same one-row rule (§2).
 
 ### Where the calls are kept
