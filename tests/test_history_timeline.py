@@ -144,6 +144,14 @@ def test_what_changed_faces_what_it_was() -> None:
     assert "'''Introduced''' before [[Changelog/0.1.13|0.1.13]] <small>(before the Steam release)</small>" in drawn
 
 
+def test_a_source_that_only_gained_terms_is_a_change_with_an_empty_cell() -> None:
+    sources: Json = [{"kind": "Drop", "name": "Frog", "before": "", "after": "2x"}, {"kind": "Vendor", "name": "Shop", "after": "1x"}]
+    held: Json = {"entities": {"item:Santa Hat": {"builds": [{"build": "1.23", "tables": [], "sources": sources}]}}}
+    drawn = _drawn("item", "Santa Hat", {f"Module:History/pages/{bucket('item', 'Santa Hat')}/data.json": held})
+    assert '<div>Drop: Frog</div><div class="hs-old"></div><div class="hs-new">2x</div>' in drawn
+    assert '<div>Vendor: Shop</div><div></div><div class="hs-new">1x</div>' in drawn
+
+
 def test_a_limited_special_says_its_periods() -> None:
     assert "0.2.41 · 0.2.02 to 0.2.03 · 0.1.81 to 0.1.85a" in _drawn("item", "Wealth Ring")
 
