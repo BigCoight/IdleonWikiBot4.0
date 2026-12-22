@@ -1,10 +1,10 @@
 # Master handoff (2026-12-22)
 
 ## Now
-- **T6** (`local_7fd6bf3a-6720-4467-9181-3998726c94c5`): part 1 merged; part 2 (772f7eb7a, the 350 s of page rebuilds) is being compared, do not merge before that is clean. **`facts-history`** (36 minutes) is due on main after part 2 merges, once, with the maintainer's go.
+- **T6** merged, both parts (9633fd94c). **Due on main: `facts-history`** (24 to 36 minutes), with the maintainer's go; then `promote-overlay claude/task-t6-0c6433 --dry-run`, and its overlay can go. **W26** may start now (approved for after T6's timed runs), then L4.
 - **C4** is the maintainer's next priority (2026-12-22): agents allowed, run by the master, plan in `tasks/C4-clean-the-whole-codebase.md`.
 - **W26** filed: every hidden cap in the bonus groups, plus the Menagerie cost question (#14's last two boxes).
-- **History**: the data (W27) and the timeline (W28) are merged, not on the wiki. W29 is merged too. **W30**, the release, is started on its dry runs: four gos, and the data waits for the dates of 1.25 to 1.27a. The release sends every changelog page's data again (new wording, `year`, The Slab). Known false arrival: Tempest Gear on 1.00e. L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code.
+- **History**: the data (W27) and the timeline (W28) are merged, not on the wiki. W29 is merged too. **W30**, the release, is ready and waits for the maintainer's word to start: four gos, and the data waits for the dates of 1.25 to 1.27a. The release sends every changelog page's data again (new wording, `year`, The Slab). Known false arrival: Tempest Gear on 1.00e. L5 (logic drafts) waits for L2's formula parts. C4 needs nobody else writing code.
 - **W24** merged and live; the Gift Codes box on #14 stays open until its dates show (SteamDB rows for 1.25 to 1.27a needed in `docs/steam-manifests.md`; 1.27a's manifest is 7035348944154185679).
 - **L3** merged; its write-ups are posted on #2.
 - **Archived 2026-12-22:** the L3, T4, D4, W24 and W121 sessions. W121's 225 unmerged commits are also on `keep/w121-cool-solomon`.
@@ -36,9 +36,7 @@ T5 (code reads survive renames), C3 (data page diffs). Plus C1 items.
 T4 (player sprites), D4 (1.27 read), the changelog pet links, the event pet gamble.
 
 ## Failing on main, not fixed
-- `test_rederive_is_asked_for` (`core/store/player_items.py` not on its list), `test_a_published_page_is_whole[PetMart]` (`offer.discount`), `test_every_bookkeeping_field_is_confirmed_by_its_model` (`DailyGiftCodeRun.code`).
-
-## Generated-data notes
+- `test_rederive_is_asked_for` (`core/store/player_items.py` not on its list), `test_a_published_page_is_whole[PetMart]` (`offer.discount`), `test_an_unbound_term_is_refused_not_read_as_zero` (an unbound `Companions` is not refused; failed before T6 too), `test_no_catch_swallows_a_refusal`, `test_docs` (one command line of the guide), `test_a_pool_writes_what_one_process_writes` (`problems.json`), `test_no_index_is_left_without_a_place` (`world_7/ore_muncher`).
 - `generated/sections/1.27.broken` and `generated/exported/1.27.broken` are the first broken capture. They can be deleted by name once nothing needs them.
 - A worktree's overlay holds what a branch built. Main needs the server snapshot files (`_server_vars.json`, `_server_tournament.json`) kept when an overlay is copied in.
 
